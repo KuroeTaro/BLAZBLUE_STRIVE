@@ -872,6 +872,7 @@ function load_game_scene_config_char_RP()
     config_game_scene_RP = {}
     -- 随机数发生器:只给视觉特效用,不动全局的 love.math.random;每次加载新建一次(L / R 种子不同)
     config_game_scene_RP["6SP_P_arua_RNG"] = love.math.newRandomGenerator(os.time())
+    config_game_scene_RP["5UA_100_heat_follow_arua_RNG"] = love.math.newRandomGenerator(os.time() + 1)
     -- 6SP_P 诅咒光环(_VFX.lua 的 insert_VFX_game_scene_char_TRM_6SP_P_arua / _character_function.lua 使用)
     -- 长度类参数以 shader.unit 世界单位为 1.0;shader 表里的每一项都会按同名 uniform 送进 shader
     config_game_scene_RP["6SP_P_arua"] = {
@@ -935,6 +936,80 @@ function load_game_scene_config_char_RP()
             lum_min = 0.0,           -- 最暗处亮度(0 = 黑)
             lum_max = 1.0,           -- 最亮处亮度(1 = tint 原色)
             lum_gamma = 2.0   -- 亮度曲线:1 = 线性;>1 中间调变暗、整体更暗(最亮处不变);<1 反之
+        }
+    }
+    -- 5UA_100_heat_follow 光环(_VFX.lua 的 insert_VFX_game_scene_char_TRM_5UA_100_heat_follow_arua 使用)
+    -- 长度类参数以 unit 世界单位为 1.0,时间类参数以 tick 为单位(参考序列帧 1 张 = 1 tick);
+    -- shader 表里的每一项都会按同名 uniform 送进 shader(shaders/characters/TRM/5UA_100_heat_follow_arua.glsl)
+    config_game_scene_RP["5UA_100_heat_follow_arua"] = {
+        -- Lua 端
+        unit = 800,                 -- 长度单位(世界单位)
+        center_dx = 0,              -- 圆心相对角色脚底的水平偏移(世界单位,乘朝向)
+        center_dy = -170,           -- 圆心相对角色脚底的竖直偏移(世界单位,负 = 往上)
+        time_step = 1,              -- 每 tick 时间前进多少(1 = 和参考序列帧同速;<1 放慢)
+        interrupt_fade_time = 8,    -- 动作被打断 / 结束后多少 tick 淡出
+        blend_mode = "alpha",       -- 混合模式(中心黑洞是不透明的黑,要用 alpha)
+        draw_table = "VFX_common_front_table", -- 画在角色前面(黑洞盖住角色);"VFX_common_back_table" = 画在角色后面
+        shader = {
+            -- 扩散曲线(外沿和洞共用)
+            grow_time = 26,             -- 扩散用时
+            grow_power = 2.0,           -- 扩散曲线:越大开头越快、结尾越慢
+            -- 外沿
+            ring_radius_start = 0.65,   -- 外沿起始半径
+            ring_radius_end = 2.25,     -- 外沿最终半径
+            ring_width = 0.5,           -- 外沿羽化宽度(占外沿半径的比例):越大外圈越朦胧
+            -- 内沿(中心的洞)
+            hole_radius_start = 0.2,    -- 洞起始半径(起手时角色身体露出来的范围)
+            hole_radius_end = 0.65,     -- 洞最终半径
+            hole_softness = 0.07,       -- 洞边缘羽化宽度
+            ring_rise_start = 0.2,      -- 起手时从内沿往外多远变实
+            ring_rise = 0.4,            -- 扩散完后从内沿往外多远变实(洞边最暗,往外越来越满)
+            -- 中心黑洞
+            core_start = 4,             -- 黑洞开始显现
+            core_fade_time = 5,         -- 黑洞显现用时
+            core_opacity = 1.0,         -- 黑洞不透明度(0 = 不盖住角色)
+            core_color = {0,0,0},       -- 黑洞颜色
+            -- 坍缩(洞缩小、被噪波填上)
+            collapse_start = 64,        -- 坍缩开始
+            collapse_time = 12,         -- 坍缩用时
+            collapse_shrink = 0.35,     -- 坍缩时洞缩小的比例
+            collapse_shrink_outer = 0.15, -- 坍缩时外沿缩小的比例
+            fill_speed = 0.2,           -- 噪波填洞的速度:越大填得越满
+            fill_softness = 0.1,        -- 填洞噪波块的边缘宽度(>0)
+            -- 余烟 / 淡入淡出
+            fog_start = 77,             -- 变成余烟开始(黑洞同时消失)
+            fog_time = 3,               -- 变暗用时(参考里是突然变暗)
+            fog_level = 0.45,           -- 刚变成余烟时的亮度(相对主环)
+            fog_level_end = 0.2,        -- 余烟最终亮度
+            fog_settle_time = 15,       -- 从 fog_level 变到 fog_level_end 用时
+            fog_spread = 0.35,          -- 余烟期间外沿再扩散的比例
+            fade_in_time = 2,           -- 起手淡入
+            end_time = 178,             -- 结束(到了就移除)
+            end_fade_time = 45,         -- 结束前淡出用时
+            -- 噪波
+            noise_scale = 3.0,          -- 频率(每单位几个周期):越大烟团越碎
+            noise_octaves = 4,          -- 烟的复杂度(层数 1-8,可以是小数;越大越耗)
+            noise_roughness = 0.5,      -- 每层衰减:越大细节越多
+            noise_contrast = 2.0,       -- alpha 对比度:越大烟团之间的黑缝越明显
+            noise_brightness = 0.6,     -- alpha 偏移:越大实心面积越多
+            warp_scale = 0.6,           -- domain warp 频率(相对 noise_scale)
+            warp_octaves = 2,           -- domain warp 复杂度(算两次,越大越耗)
+            warp_strength = 0.8,        -- domain warp 强度:越大越像翻滚的烟
+            streak_density = 5.0,       -- 径向丝的密度
+            streak_octaves = 3,         -- 径向丝的复杂度
+            radial_stretch = 3.0,       -- 径向丝沿半径拉长的倍数
+            streak_mix = 0.3,           -- 径向丝的比例(0 = 只有烟)
+            streak_inner = 0.3,         -- 从多大半径开始出现径向丝
+            spread_speed = 0.006,       -- 图案随时间放大的速度(往外扩散)
+            evolve_speed = 0.015,       -- 烟自己翻滚的速度
+            edge_distort = 0.3,         -- 内外沿被噪波扭曲的幅度(0 = 正圆)
+            -- 颜色
+            tint = {0.0,0.0,0.0},     -- 颜色(参考里是纯绿)
+            lum_contrast = 1.5,         -- 亮度对比度
+            lum_brightness = 0.4,       -- 亮度偏移
+            lum_min = 0.45,             -- 最暗处亮度
+            lum_max = 1.0,              -- 最亮处亮度
+            lum_gamma = 1.0             -- 亮度曲线:1 = 线性;>1 中间调变暗;<1 中间调变亮
         }
     }
 end
@@ -2020,6 +2095,23 @@ function order_load_game_scene_char_RP_shader(load_order)
                     shader:send("area_size",{unit*2,unit*2})
                     shader:send("noise_offset",{0,0})
                 end,define_table
+            )
+        end,
+        -- 5UA_100_heat_follow 光环(程序化生成)
+        -- 游戏里是全屏 rectangle,混合模式用 config 的;暖机前按主环稳定时的状态送一次参数
+        [3] = function()
+            local config = config_game_scene_RP["5UA_100_heat_follow_arua"]
+            shader_game_scene_RP["5UA_100_heat_follow_arua"] = warm_up_record_shader(
+                "shaders/characters/TRM/5UA_100_heat_follow_arua.glsl",config["blend_mode"],"rectangle",function(shader)
+                    for name,value in pairs(config["shader"]) do
+                        shader:send(name,value)
+                    end
+                    shader:send("time",40)
+                    shader:send("center",{4,4})
+                    shader:send("unit_px",4)
+                    shader:send("opacity",1)
+                    shader:send("noise_offset",{0,0})
+                end
             )
         end
     }

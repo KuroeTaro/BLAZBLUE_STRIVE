@@ -1116,6 +1116,102 @@ function insert_VFX_game_scene_char_TRM_6SP_S_move(obj_char)
     end
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
+function insert_VFX_game_scene_char_TRM_5UA_100_heat_follow_arua(obj_char)
+    -- 5UA_100_heat_follow 光环(shaders/characters/TRM/5UA_100_heat_follow_arua.glsl)
+    -- 以角色身上一点为圆心、圆形为基底向外扩散的分形噪波,画面全部由 shader 逐像素生成,不用序列帧
+    -- 参考:asset/game_scene/characters/TRM/texture/_IMG/move_VFX/5UA_100_heat_follow_ease_arua
+    -- 参数在 left.lua / right.lua 的 load_game_scene_config_char_LP / RP 里,shader 在 order_load_game_scene_char_LP / RP_shader 里建
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local side = obj_char["player_side"]
+    local shader = common_game_scene_get_shader(side)["5UA_100_heat_follow_arua"]
+    local side_config = common_game_scene_get_config(side)
+    local config = side_config["5UA_100_heat_follow_arua"]
+    local shader_config = config["shader"]
+    local RNG = side_config["5UA_100_heat_follow_arua_RNG"]
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["life"] = 1
+    obj_VFX[1] = obj_char["x"] + obj_char[5]*config["center_dx"]
+    obj_VFX[2] = obj_char["y"] + obj_char[6]*config["center_dy"]
+    obj_VFX[3] = obj_char[3]
+    obj_VFX[4] = 1 -- 整体不透明度(被打断 / 动作结束时淡出)
+    obj_VFX[5] = obj_char[5]
+    obj_VFX[6] = obj_char[6]
+    obj_VFX[7] = 0
+    obj_VFX[8] = 0
+    obj_VFX["state"] = "play"
+    obj_VFX["status_name"] = "TRM_5UA_100_heat_follow_arua"
+    -- shader 用的连续时间(单位:tick,参考序列帧 1 张 = 1 tick),只增不跳
+    obj_VFX["shader_time"] = 0
+    -- 每次释放随机一个噪波偏移,图案不重复
+    obj_VFX["noise_offset"] = {RNG:random()*100,RNG:random()*100}
+    -- draw 里复用的表(圆心的屏幕坐标),不每帧新建
+    obj_VFX["center"] = {0,0}
+    -- config 里的 shader 参数在释放时送一次(shader 会一直保留 uniform 的值,不用每帧送)
+    -- shader 子表里的每一项都必须是 shader 里用到的 uniform
+    for name,value in pairs(shader_config) do
+        shader:send(name,value)
+    end
+    obj_VFX["update"] = function()
+        local char_state = obj_char["state"]
+        if obj_VFX["state"] == "play" then
+            if char_state == "5UA_follow" then
+                obj_VFX["shader_time"] = obj_VFX["shader_time"] + config["time_step"]
+            elseif char_state == "hitstop" or char_state == "wallbreak_hit" then
+                -- do_nothing
+            else
+                -- 被打断 / 动作结束:接着播,interrupt_fade_time 内淡出
+                obj_VFX["state"] = "end"
+            end
+        end
+        if obj_VFX["state"] == "end" then
+            obj_VFX["shader_time"] = obj_VFX["shader_time"] + config["time_step"]
+            obj_VFX[4] = obj_VFX[4] - 1/config["interrupt_fade_time"]
+            if obj_VFX[4] <= 0 then
+                obj_VFX["life"] = 0
+            end
+        end
+        if obj_VFX["shader_time"] >= shader_config["end_time"] then
+            obj_VFX["life"] = 0
+        end
+    end
+    obj_VFX["draw_sync"] = function()
+        obj_VFX[1] = obj_char["x"] + obj_char[5]*config["center_dx"]
+        obj_VFX[2] = obj_char["y"] + obj_char[6]*config["center_dy"]
+        obj_VFX[3] = obj_char[3]
+    end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        if obj_VFX[4] <= 0 then
+            return
+        end
+        -- 圆心投影到屏幕(和 draw_3d_point_to_2D 同一套透视,结果写进复用的表)
+        local scale = draw_resolution_correction(800)/(obj_VFX[3] - obj_camera[3])
+        local center = obj_VFX["center"]
+        center[1] = scale*(obj_VFX[1] - obj_camera[1]) + draw_resolution_correction(800)
+        center[2] = scale*(obj_VFX[2] - obj_camera[2]) + draw_resolution_correction(450)
+        -- 只送每帧会变的(L / R 各自一个 shader,同一侧同时只有一个这个光环)
+        shader:send("time",obj_VFX["shader_time"])
+        shader:send("center",center)
+        shader:send("unit_px",config["unit"]*scale)
+        shader:send("opacity",obj_VFX[4])
+        shader:send("noise_offset",obj_VFX["noise_offset"])
+        local previous_shader = love.graphics.getShader()
+        love.graphics.setShader(shader)
+        love.graphics.setColor(1,1,1,1)
+        -- 中心黑洞要盖住角色,所以默认 alpha 混合(shader 输出 (颜色, alpha))
+        love.graphics.setBlendMode(config["blend_mode"])
+        -- 只画圆的包围盒(外沿最大半径 + 边缘扭曲),包围盒以外的像素不跑 shader
+        local radius = (shader_config["ring_radius_end"]*(1 + shader_config["fog_spread"])
+            + shader_config["edge_distort"])*config["unit"]*scale
+        love.graphics.rectangle("fill",center[1] - radius,center[2] - radius,radius*2,radius*2)
+        love.graphics.setBlendMode("alpha")
+        love.graphics.setShader(previous_shader)
+    end
+    table.insert(obj_char[config["draw_table"]],obj_VFX)
+end
 -- attachment
 function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)
     local obj_VFX = {0,0,0,1,1,1,0,0}

@@ -9365,6 +9365,8 @@ function load_game_scene_anim_char_TRM_5UA_100_heat_follow(
         hit_side_obj_char["anchor_pos"] = {665,690}
         -- visual_front
         CHARACTER_VISUAL_FRONT = hit_side
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_5UA_100_heat_follow_arua(hit_side_obj_char)
     end
     res[6] = function()
         -- draw_correction

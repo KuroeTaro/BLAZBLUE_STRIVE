@@ -495,10 +495,10 @@ function update_game_scene_training_wallbreak()
         return
     end
     -- character
-    update_game_scene_char_LP_projectile()
-    update_game_scene_char_LP_VFX()
-    update_game_scene_char_RP_projectile()
-    update_game_scene_char_RP_VFX()
+    -- update_game_scene_char_LP_projectile()
+    -- update_game_scene_char_LP_VFX()
+    -- update_game_scene_char_RP_projectile()
+    -- update_game_scene_char_RP_VFX()
     -- stage
     update_game_scene_stage_wallbreak()
     -- 场景出口
