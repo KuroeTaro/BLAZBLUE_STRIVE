@@ -526,13 +526,76 @@ end
 -- 由 update_game_scene_online_match_main 驱动。
 
 -- 过场阶段用:收发+预测这一帧的对面输入,不打快照(过场没有命中判定,不需要回滚)
+-- 联机对局"卡住等同步"的屏幕提示:淡入/保持,给intro阶段和main()共用,
+-- 避免好几个update_block各自重复一遍HUD状态机代码。
+function rollback_online_match_stall_hud_show()
+    local obj_sync_hud = obj_HUD_game_scene_rollback_data_synchronizing
+    if obj_sync_hud["state"] ~= "stalling" then
+        init_point_linear_anim_with(
+            obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1
+        )
+        obj_sync_hud["state"] = "stalling"
+    else
+        point_linear_animator(
+            obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1
+        )
+    end
+end
+-- 卡住结束后让提示ease_out,给intro阶段和main()共用
+function rollback_online_match_stall_hud_hide_if_needed()
+    local obj_sync_hud = obj_HUD_game_scene_rollback_data_synchronizing
+    if obj_sync_hud["state"] == "stalling" then
+        init_point_linear_anim_with(
+            obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
+        )
+        obj_sync_hud["state"] = "ease_out"
+    elseif obj_sync_hud["state"] == "ease_out" then
+        point_linear_animator(
+            obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
+        )
+        if get_point_linear_anim_end_state(
+            obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
+        ) then
+            obj_sync_hud["state"] = "default"
+        end
+    end
+end
+-- 过场阶段用:收发+预测这一帧的对面输入,不打快照(过场没有命中判定,不需要回滚)。
+-- 返回true表示这一帧正常推进(调用方应该照常跑剩下的过场逻辑,并让SCENE_TIMER+1);
+-- 返回false表示预测窗口追不上,这一帧原地卡住(调用方应该直接return,
+-- 跳过SCENE_TIMER自增和所有过场视觉/角色更新)。
+--
+-- 这是修复"双方异世界"问题的关键一环:之前这个函数完全没有节流,两边各自按自己的
+-- 真实时钟推进intro阶段的帧号,只要其中一边实际的love.update()调用节奏比另一边快
+-- (哪怕只快一点点,比如掉帧、vsync差异、系统调度抖动累积),intro结束、进入正式
+-- 对局(main)时两边的ROLLBACK_CURRENT_FRAME就已经不对齐了——这个偏移量会一直带
+-- 到对局里,导致"标着同一个帧号的两份记录"其实对应着双方完全不同的真实模拟时刻,
+-- 也就是"双方异世界"(实测日志里frame=10时两边角色的动画计数器f已经差了25,
+-- 正是这个偏移造成的)。现在intro阶段也套用和main()完全一样的节流规则
+-- (rollback_is_synchronizing()),确保从握手完成那一刻起,两边的帧号就严格锁在
+-- 同一个预测窗口内,不会在intro期间偷偷跑出偏移。
 function rollback_online_match_advance_intro_frame()
     rollback_receive_remote_inputs()
     local frame = ROLLBACK_CURRENT_FRAME
+    if rollback_is_synchronizing() then
+        local existing_entry = ROLLBACK_INPUT_STATE_TABLE[frame]
+        local local_packed
+        if existing_entry and existing_entry["local_packed"] then
+            local_packed = existing_entry["local_packed"]
+        else
+            local_packed = rollback_record_local_input(frame)
+        end
+        rollback_send_local_input(frame,local_packed)
+        rollback_apply_remote_input_for_frame(frame)
+        rollback_online_match_stall_hud_show()
+        return false
+    end
+    rollback_online_match_stall_hud_hide_if_needed()
     local local_packed = rollback_record_local_input(frame)
     rollback_send_local_input(frame,local_packed)
     rollback_apply_remote_input_for_frame(frame)
     ROLLBACK_CURRENT_FRAME = frame + 1
+    return true
 end
 
 -- 用于检测如果当前输入同步/回滚追不上(或者还没完成开局握手)时暂停游戏的update_block:
@@ -596,7 +659,9 @@ function update_game_scene_online_match_synchronizing()
     end
 end
 function update_game_scene_online_match_before_ease_in()
-    rollback_online_match_advance_intro_frame()
+    if not rollback_online_match_advance_intro_frame() then
+        return
+    end
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     -- 状态出口
@@ -616,7 +681,9 @@ function update_game_scene_online_match_before_ease_in()
     end
 end
 function update_game_scene_online_match_black_solid_ease_in()
-    rollback_online_match_advance_intro_frame()
+    if not rollback_online_match_advance_intro_frame() then
+        return
+    end
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
@@ -636,7 +703,9 @@ function update_game_scene_online_match_black_solid_ease_in()
     end
 end
 function update_game_scene_online_match_annoucer_ease_in()
-    rollback_online_match_advance_intro_frame()
+    if not rollback_online_match_advance_intro_frame() then
+        return
+    end
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
@@ -738,7 +807,6 @@ end
 function update_game_scene_online_match_main()
     rollback_receive_remote_inputs()
     local frame = ROLLBACK_CURRENT_FRAME
-    local obj_sync_hud = obj_HUD_game_scene_rollback_data_synchronizing
     if rollback_is_synchronizing() then
         -- 已经记录过这一帧的本机输入就不要用"现在读到的按键"覆盖掉(那一帧的输入已经定稿,
         -- 卡住期间玩家还在按的键属于"下一帧",等恢复推进时才会被记录),只重发已有的
@@ -751,33 +819,10 @@ function update_game_scene_online_match_main()
         end
         rollback_send_local_input(frame,local_packed)
         rollback_apply_remote_input_for_frame(frame)
-        if obj_sync_hud["state"] ~= "stalling" then
-            init_point_linear_anim_with(
-                obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1
-            )
-            obj_sync_hud["state"] = "stalling"
-        else
-            point_linear_animator(
-                obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1
-            )
-        end
+        rollback_online_match_stall_hud_show()
         return
     end
-    if obj_sync_hud["state"] == "stalling" then
-        init_point_linear_anim_with(
-            obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
-        )
-        obj_sync_hud["state"] = "ease_out"
-    elseif obj_sync_hud["state"] == "ease_out" then
-        point_linear_animator(
-            obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
-        )
-        if get_point_linear_anim_end_state(
-            obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
-        ) then
-            obj_sync_hud["state"] = "default"
-        end
-    end
+    rollback_online_match_stall_hud_hide_if_needed()
     rollback_snapshot_state(frame)
     local local_packed = rollback_record_local_input(frame)
     rollback_send_local_input(frame,local_packed)
@@ -1080,7 +1125,11 @@ function rollback_online_match_main_core()
     end
 end
 function update_game_scene_online_match_wallbreak()
-    rollback_online_match_advance_intro_frame()
+    -- 虽然函数名带"intro",但这个场景没有命中判定/快照,复用同一套"收发+预测,
+    -- 不推进就stall"逻辑是对的——道理和intro阶段完全一样,同样需要节流防止帧号错位。
+    if not rollback_online_match_advance_intro_frame() then
+        return
+    end
     local obj_stage_main = obj_stage_game_scene_main
     -- movie_cover_loop
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
