@@ -412,6 +412,16 @@ end
 -- 范围内"的字段,回滚后若不一起还原,贴墙相关的边缘判定会用错误的"上一帧状态"
 -- 做对比,可能导致贴墙触发时机错位,是和异世界同一类、但尚未被实测复现的风险,
 -- 这次主动堵上,不等它先出现在日志里才修。
+-- 修复记录(第三例同一类风险,这次是实测发现的,不是主动排查):
+-- obj_stage_game_scene_camera也是独立于char_LP/RP/obj_stage_game_scene_main之外的裸全局
+-- 变量,同样没有被快照覆盖过。它本身的3d_pos_x/y/z只是纯视觉机位,不直接参与碰撞判定,
+-- 但camera["state"](main/active/wallbreak等)决定了update_game_scene_stage_camera_pos_sub()
+-- 要不要在这一帧运行——而这个函数正是重新计算mid_collision_anchor的地方。实测在一局
+-- 测试里复现到:LP.x/RP.x两边完全一致的同一帧,mid_collision_anchor却一边正常刷新、
+-- 一边停留在上一帧的旧值,根源就是camera["state"]两边不一致,导致"要不要刷新锚点"
+-- 这件事本身就两边不同步。这次虽然没有触发到真正的碰撞修正(两人没有同时拉开超过
+-- 1840),没有造成实际的位置错位,但原理和mid_collision_anchor、wallstick是同一类,
+-- 一起补上,不留这个缺口。
 function rollback_snapshot_state(frame)
     ROLLBACK_GAME_CACHE_TABLE[frame] = {
         char_LP = rollback_deep_copy_state(obj_char_game_scene_char_LP),
@@ -419,6 +429,7 @@ function rollback_snapshot_state(frame)
         stage = rollback_deep_copy_state(obj_stage_game_scene_main),
         mid_collision_anchor = obj_stage_game_scene_mid_collision_anchor,
         wallstick = rollback_deep_copy_state(obj_stage_game_scene_wallstick),
+        camera = rollback_deep_copy_state(obj_stage_game_scene_camera),
         -- 输入边缘检测状态机(是否刚按下/正在按住/刚松开)也必须跟着快照/还原:
         -- 它不是挂在char_LP/RP表下面的字段,是独立的全局表,而且判定"刚按下"需要
         -- 对比"这一帧"和"上一帧"的指令,如果回滚后不把它还原到frame开始前的状态
@@ -440,6 +451,7 @@ function rollback_restore_state(frame)
     rollback_restore_table_in_place(obj_stage_game_scene_main,snapshot.stage)
     obj_stage_game_scene_mid_collision_anchor = snapshot.mid_collision_anchor
     rollback_restore_table_in_place(obj_stage_game_scene_wallstick,snapshot.wallstick)
+    rollback_restore_table_in_place(obj_stage_game_scene_camera,snapshot.camera)
     rollback_restore_table_in_place(INPUT_SYS_CURRENT_COMMAND_STATE["L"],snapshot.input_state_L)
     rollback_restore_table_in_place(INPUT_SYS_CURRENT_COMMAND_STATE["R"],snapshot.input_state_R)
     return true
