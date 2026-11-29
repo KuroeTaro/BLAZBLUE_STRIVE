@@ -390,11 +390,35 @@ function rollback_restore_table_in_place(dst,src)
 end
 
 -- 给frame这一帧"开始模拟之前"的状态打快照(LP/RP/舞台)
+-- 修复记录(找到真实"异世界"根因的一个具体实例):obj_stage_game_scene_mid_collision_anchor
+-- 是独立于char_LP/RP/obj_stage_game_scene_main之外的一个裸全局变量(alpha.lua里单独
+-- 声明,每帧在update_game_scene_stage_camera_pos_sub里用双方当前x坐标重新算一次:
+-- (LP.x + RP.x)/2),但collision_pushbox_state_relocate_in_character_x每帧都会读它——
+-- 双方分开太远(超过1840)时用它把两人同时拽回合理间距。
+-- 这个变量之前完全没有被快照/恢复覆盖:一旦触发回滚,char_LP/RP正确地被倒回了,但这个
+-- 锚点被原地留在"回滚发生那一刻"的未来值上。重算第一帧时,碰撞代码读到的是这个
+-- "穿越"过来的错误锚点,算出的钳制结果就和原始模拟不一样——这个误差从此混进正式
+-- 状态,不属于快照范围,后续也没有机制能把它纠正回来,表现为一段无法自愈的真实位置
+-- 分歧(实测复现:两边f/direction_input/velocity/physics_lock全部一致,唯独x不同,
+-- 且稳定在同一个值——正是这个"自洽钳制公式"的数学特征)。
+-- 修复记录(和mid_collision_anchor同一类风险,主动排查后补上):
+-- obj_stage_game_scene_wallstick也是独立于char_LP/RP/obj_stage_game_scene_main之外的
+-- 裸全局变量(alpha.lua里单独声明),但它携带的不是纯视觉状态——
+-- update_game_scene_test_and_apply_wallstick_sub(main_blocks.lua)每个模拟tick都会
+-- 读写它:对比本帧collision_side和上一帧的collision_side_cache来判定"刚撞墙"的边缘,
+-- 决定要不要让角色进入贴墙锁定(obj_wallstick["state"]从off/ease_in/pause/ease_out
+-- 切换,pause_countdown倒数),这个state反过来会影响角色的wallhurt_wallstick_on_side、
+-- physics_lock等字段。和mid_collision_anchor一样是"每帧参与确定性运算、但不在快照
+-- 范围内"的字段,回滚后若不一起还原,贴墙相关的边缘判定会用错误的"上一帧状态"
+-- 做对比,可能导致贴墙触发时机错位,是和异世界同一类、但尚未被实测复现的风险,
+-- 这次主动堵上,不等它先出现在日志里才修。
 function rollback_snapshot_state(frame)
     ROLLBACK_GAME_CACHE_TABLE[frame] = {
         char_LP = rollback_deep_copy_state(obj_char_game_scene_char_LP),
         char_RP = rollback_deep_copy_state(obj_char_game_scene_char_RP),
         stage = rollback_deep_copy_state(obj_stage_game_scene_main),
+        mid_collision_anchor = obj_stage_game_scene_mid_collision_anchor,
+        wallstick = rollback_deep_copy_state(obj_stage_game_scene_wallstick),
         -- 输入边缘检测状态机(是否刚按下/正在按住/刚松开)也必须跟着快照/还原:
         -- 它不是挂在char_LP/RP表下面的字段,是独立的全局表,而且判定"刚按下"需要
         -- 对比"这一帧"和"上一帧"的指令,如果回滚后不把它还原到frame开始前的状态
@@ -414,6 +438,8 @@ function rollback_restore_state(frame)
     rollback_restore_table_in_place(obj_char_game_scene_char_LP,snapshot.char_LP)
     rollback_restore_table_in_place(obj_char_game_scene_char_RP,snapshot.char_RP)
     rollback_restore_table_in_place(obj_stage_game_scene_main,snapshot.stage)
+    obj_stage_game_scene_mid_collision_anchor = snapshot.mid_collision_anchor
+    rollback_restore_table_in_place(obj_stage_game_scene_wallstick,snapshot.wallstick)
     rollback_restore_table_in_place(INPUT_SYS_CURRENT_COMMAND_STATE["L"],snapshot.input_state_L)
     rollback_restore_table_in_place(INPUT_SYS_CURRENT_COMMAND_STATE["R"],snapshot.input_state_R)
     return true

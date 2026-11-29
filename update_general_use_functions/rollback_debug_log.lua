@@ -68,7 +68,15 @@ function rollback_debug_snapshot_string(frame)
         return
             "LP:" .. rollback_debug_serialize_value(obj_char_game_scene_char_LP) ..
             "|RP:" .. rollback_debug_serialize_value(obj_char_game_scene_char_RP) ..
-            "|STAGE:" .. rollback_debug_serialize_value(obj_stage_game_scene_main)
+            "|STAGE:" .. rollback_debug_serialize_value(obj_stage_game_scene_main) ..
+            -- 这是独立于char_LP/RP/obj_stage_game_scene_main之外的裸全局变量,曾经没有被
+            -- rollback_snapshot_state/rollback_restore_state覆盖,导致过一次真实的、
+            -- 不会自愈的位置分歧(详见rollback_netcode.lua里的修复记录注释)。显式记进日志,
+            -- 方便以后比对时第一时间看到它是不是两边不一致的源头,不用再靠间接推理。
+            "|ANCHOR:" .. tostring(obj_stage_game_scene_mid_collision_anchor) ..
+            -- 同一类风险,主动排查后补上(详见rollback_netcode.lua里的注释):贴墙相关的
+            -- 边缘判定状态,独立于char_LP/RP之外
+            "|WALLSTICK:" .. rollback_debug_serialize_value(obj_stage_game_scene_wallstick)
     end)
     if ok then
         return result
