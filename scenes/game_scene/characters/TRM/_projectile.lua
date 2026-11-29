@@ -186,10 +186,11 @@ function insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(hit_side_obj
     -- draw
     obj_projectile["draw"] = function()
         local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
-        if obj_projectile["sprite_sheet"] == "5H_hit_projectile" then
-            obj_projectile[1] = hurt_side_obj_char["x"] - 160
-            obj_projectile[2] = hurt_side_obj_char["y"] - 
-            hurt_side_obj_char["shot_sys_reticle_height_offset"][hurt_side_obj_char["pushbox"][4]] - 160
+        -- 命中弹绘制位置跟随角色准星; shot_sys 为 off 时准星已失效, 保持当前 obj_projectile[1][2]
+        if obj_projectile["sprite_sheet"] == "5H_hit_projectile"
+        and hit_side_obj_char["shot_sys_state"] ~= "off" then
+            obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
+            obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
         end
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
@@ -1779,6 +1780,12 @@ function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_si
     -- draw
     obj_projectile["draw"] = function()
         local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
+        -- 命中弹绘制位置跟随角色准星; shot_sys 为 off 时准星已失效, 保持当前 obj_projectile[1][2]
+        if obj_projectile["sprite_sheet"] == "4SP_S_H_hit_projectile"
+        and hit_side_obj_char["shot_sys_state"] ~= "off" then
+            obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
+            obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
+        end
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
