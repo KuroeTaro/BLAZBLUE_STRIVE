@@ -1,4 +1,11 @@
 local socket = require "socket"
+-- 快照时按引用保留、不逐层深拷贝的字段:
+-- character_animation是角色创建一次动作后就不再被原地修改的只读关键帧表(里面存的是闭包函数),
+-- 真正会变化的帧号计数器("f"/"FCT"/"LCT"/"LCD")都存在角色自己身上,不在这张表里,
+-- 所以这里引用保留是安全的,能省掉每帧重复深拷贝一大串关键帧闭包表的开销。
+local ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS = {
+    ["character_animation"] = true
+}
 -- GGPO 风格的输入预测与回滚(rollback netcode)
 -- 收发用的是和 _UDP_network_example 一样的 LuaSocket UDP:
 --   NETWORK_REMOTE_UDP:send(...) 发给对面
@@ -26,10 +33,11 @@ local socket = require "socket"
 
 -- 建立UDP连接并重置所有回滚状态,每次进入online_match时调用一次
 function init_rollback_netcode()
+    local ip_config = NETWORK_IP_TABLE[NETWORK_MATCH_SIDE]
     NETWORK_LOCAL_UDP = socket.udp()
     NETWORK_REMOTE_UDP = socket.udp()
-    NETWORK_LOCAL_UDP:setsockname(NETWORK_LOCAL_IP,NETWORK_LOCAL_PORT)
-    NETWORK_REMOTE_UDP:setpeername(NETWORK_REMOTE_IP,NETWORK_REMOTE_PORT)
+    NETWORK_LOCAL_UDP:setsockname(ip_config["local_ip"],ip_config["local_port"])
+    NETWORK_REMOTE_UDP:setpeername(ip_config["remote_ip"],ip_config["remote_port"])
     NETWORK_LOCAL_UDP:settimeout(0)
     NETWORK_REMOTE_UDP:settimeout(0)
     ROLLBACK_INPUT_TABLE = {}
@@ -41,7 +49,7 @@ function init_rollback_netcode()
     ROLLBACK_CURRENT_FRAME = 0
     ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME = -1
     ROLLBACK_RESIMULATING = false
-    NETWORK_ROLLBACK_MATCH_STARTED = false
+    NETWORK_MATCH_STARTED = false
 end
 
 -- 把一侧20个指令的0/1状态打包成一个整数,方便一次性比较/收发
@@ -175,7 +183,11 @@ function rollback_deep_copy_state(value,seen)
     local copy = {}
     seen[value] = copy
     for k,v in pairs(value) do
-        copy[rollback_deep_copy_state(k,seen)] = rollback_deep_copy_state(v,seen)
+        if ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS[k] then
+            copy[k] = v -- 只读模板,按引用保留,不递归深拷贝
+        else
+            copy[rollback_deep_copy_state(k,seen)] = rollback_deep_copy_state(v,seen)
+        end
     end
     return copy
 end
@@ -187,7 +199,9 @@ function rollback_restore_table_in_place(dst,src)
         dst[k] = nil
     end
     for k,v in pairs(src) do
-        if type(v) == "table" then
+        if ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS[k] then
+            dst[k] = v
+        elseif type(v) == "table" then
             dst[k] = rollback_deep_copy_state(v)
         else
             dst[k] = v

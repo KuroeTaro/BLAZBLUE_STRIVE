@@ -539,9 +539,9 @@ end
 -- ease_in HUD_rollback_data_synchronizing在屏幕中央,同步结束后ease_out,再继续游戏
 function update_game_scene_online_match_synchronizing()
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
-    if not NETWORK_ROLLBACK_INITED then
+    if not NETWORK_INITED then
         init_rollback_netcode()
-        NETWORK_ROLLBACK_INITED = true
+        NETWORK_INITED = true
     end
     -- 握手/失步重连阶段:只收发,不跑游戏模拟
     rollback_receive_remote_inputs()
@@ -571,12 +571,12 @@ function update_game_scene_online_match_synchronizing()
             obj,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
         ) then
             obj["state"] = "default"
-            if NETWORK_ROLLBACK_MATCH_STARTED then
+            if NETWORK_MATCH_STARTED then
                 -- 对局中途失步,追上后回到战斗
                 current_update_block = update_game_scene_online_match_main
             else
                 -- 开局握手完成,第一次进入正式对局流程
-                NETWORK_ROLLBACK_MATCH_STARTED = true
+                NETWORK_MATCH_STARTED = true
                 SCENE_TIMER = 0
                 ROLLBACK_CURRENT_FRAME = 0
                 current_update_block = update_game_scene_online_match_before_ease_in

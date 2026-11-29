@@ -22,8 +22,8 @@ function set_debug_game_mode()
                 GAME_MODE = 2
                 SCENE_TIMER = 0
                 ROLLBACK_CURRENT_FRAME = 0
-                NETWORK_ROLLBACK_INITED = false
-                NETWORK_ROLLBACK_MATCH_STARTED = false
+                NETWORK_INITED = false
+                NETWORK_MATCH_STARTED = false
                 obj_HUD_game_scene_rollback_data_synchronizing["state"] = "default"
                 current_update_block = update_game_scene_online_match_synchronizing
             end
