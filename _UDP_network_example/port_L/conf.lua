@@ -4,6 +4,6 @@ function love.conf(tbl)
     tbl.window.height = 900
     tbl.window.x = 100
     tbl.window.y = 100
-    tbl.window.title = "Server"
+    tbl.window.title = "port_L"
     tbl.console = true
 end

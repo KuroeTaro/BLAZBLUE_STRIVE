@@ -1,8 +1,14 @@
 local socket = require "socket"
-local address, port = "100.64.35.24", 15111
-udp = socket.udp()
-udp:setpeername(address, port)
-udp:settimeout(0)
+local remote_ip = "100.64.35.24"
+local local_ip = "100.107.251.49"
+local_udp = socket.udp()
+remote_udp = socket.udp()
+local_udp:setsockname(local_ip, 28960)
+remote_udp:setpeername(remote_ip, 28961)
+local_udp:settimeout(0)
+remote_udp:settimeout(0)
+
+time = 0
 
 local greenX, greenY = '100', '100'
 local redX, redY = '400', '100'
@@ -16,13 +22,18 @@ function love.draw()
 
 end
 
-function love.update()
+function love.update(dt)
 	redX, redY = love.mouse.getPosition()
-	udp:send(tostring(redX)..'-'..tostring(redY))
-	data = udp:receive()
-	if data then
-		local p = split(data, '-')
+	remote_udp:send(tostring(redX)..'-'..tostring(redY))
+	data = local_udp:receive()
+	while data ~= nil do
+		last_data = data
+		data = local_udp:receive()
+	end
+	if last_data then
+		local p = split(last_data, '-')
 		greenX, greenY = p[1], p[2]
+		print(last_data)
 	end
 end
 
