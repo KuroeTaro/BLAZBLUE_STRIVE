@@ -576,9 +576,14 @@ end
 -- 同一个预测窗口内,不会在intro期间偷偷跑出偏移。
 function rollback_online_match_advance_intro_frame()
     rollback_receive_remote_inputs()
+    -- input delay相关:这两个必须每个真实tick都调用一次(不管下面是卡住还是正常推进),
+    -- 一个负责动态调整延迟帧数,一个负责把"现在"的按键提前登记到延迟目标帧上,
+    -- 详见rollback_netcode.lua里的注释
+    rollback_update_input_delay_target()
+    rollback_sample_raw_local_input()
     local frame = ROLLBACK_CURRENT_FRAME
     if rollback_is_synchronizing() then
-        -- 卡住期间每个真实帧都重新记录一次,内部会和之前已记录的值OR合并,
+        -- 卡住期间每个真实帧都重新记录一次,内部会从input delay队列读取,
         -- 不会丢失卡住期间瞬间按下又松开的操作
         local local_packed = rollback_record_local_input(frame)
         rollback_send_local_input(frame,local_packed)
@@ -812,11 +817,16 @@ end
 -- 对面能看到"你还在,只是慢了",追上后自然恢复,不会有永久错位。
 function update_game_scene_online_match_main()
     rollback_receive_remote_inputs()
+    -- input delay相关:这两个必须每个真实tick都调用一次(不管下面是卡住还是正常推进),
+    -- 一个负责动态调整延迟帧数,一个负责把"现在"的按键提前登记到延迟目标帧上,
+    -- 详见rollback_netcode.lua里的注释
+    rollback_update_input_delay_target()
+    rollback_sample_raw_local_input()
     local frame = ROLLBACK_CURRENT_FRAME
     if rollback_is_synchronizing() then
         -- 卡住期间每个真实帧都重新调用一次rollback_record_local_input,
-        -- 它内部会把这次读到的按键和之前已经记录的值做OR合并,不会丢失
-        -- 卡住期间瞬间按下又松开的操作(见rollback_netcode.lua里的详细注释)
+        -- 它内部会从input delay队列读取,不会丢失卡住期间瞬间按下又松开的操作
+        -- (见rollback_netcode.lua里的详细注释)
         local local_packed = rollback_record_local_input(frame)
         rollback_send_local_input(frame,local_packed)
         rollback_apply_remote_input_for_frame(frame)

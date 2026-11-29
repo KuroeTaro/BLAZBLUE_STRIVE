@@ -244,6 +244,15 @@ function draw_game_scene_HUD_rollback_data_synchronizing()
         debug_text = debug_text .. string.format(
             "  gap=%s/%s",tostring(ROLLBACK_CURRENT_FRAME - ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME),tostring(ROLLBACK_MAX_PREDICTION_FRAMES)
         )
+        -- input delay诊断:delay=当前实际生效的延迟帧数,latency=测得的网络延迟
+        -- 滑动平均(帧数,未显示表示还没有样本)
+        local latency_display = "none"
+        if NETWORK_MEASURED_LATENCY_EMA ~= nil then
+            latency_display = string.format("%.1f",NETWORK_MEASURED_LATENCY_EMA)
+        end
+        debug_text = debug_text .. string.format(
+            "  delay=%s  latency=%s",tostring(NETWORK_INPUT_DELAY_FRAMES),latency_display
+        )
         if NETWORK_BIND_OK == false then
             debug_text = debug_text .. "  [BIND FAILED] " .. tostring(NETWORK_BIND_ERROR)
             love.graphics.setColor(1,0.3,0.3,opacity)

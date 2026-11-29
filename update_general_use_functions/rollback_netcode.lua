@@ -87,6 +87,11 @@ function init_rollback_netcode()
         INPUT_SYS_CURRENT_COMMAND_STATE["L"][INPUT_SYS_COMMAND_TABLE[i]] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"][INPUT_SYS_COMMAND_TABLE[i]] = "Released"
     end
+    -- input delay相关状态一起重置,每次新开一局(或者失步重新握手)都从干净状态开始
+    NETWORK_INPUT_DELAY_QUEUE = {}
+    NETWORK_INPUT_DELAY_FRAMES = 0
+    NETWORK_MEASURED_LATENCY_EMA = nil
+    NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER = 0
 end
 
 -- 联机对局中,按"每一个被模拟的帧"驱动输入边缘检测状态机(是否刚按下/正在按住/刚松开),
@@ -135,9 +140,93 @@ function rollback_unpack_command_table(packed,out_command_table)
     end
 end
 
--- 记录本帧本机(NETWORK_MATCH_SIDE)的指令,返回打包值方便发送
+-- 用位运算风格的逐位OR,把两个打包值合并(任一方这一位是1,结果就是1)。
+-- 不依赖love2d的bit库,用和rollback_unpack_command_table一样的取模技巧逐位实现,
+-- 保证在任何Lua/LuaJIT环境下都能跑。input delay的队列(NETWORK_INPUT_DELAY_QUEUE)
+-- 就是靠这个函数,把同一个目标帧在卡住等同步期间被多次采样到的按键合并成一份,
+-- 不会丢失卡住期间按下又松开的操作。
+function rollback_pack_command_table_merge_or(packed_a,packed_b)
+    packed_a = packed_a or 0
+    packed_b = packed_b or 0
+    local merged = 0
+    for i = 1,20 do
+        local bit_value = 2^(i - 1)
+        local a_bit = (packed_a % (bit_value*2)) >= bit_value
+        local b_bit = (packed_b % (bit_value*2)) >= bit_value
+        if a_bit or b_bit then
+            merged = merged + bit_value
+        end
+    end
+    return merged
+end
+
+-- GGPO风格的input delay:把"现在"读到的本机按键,提前登记到delay帧之后的目标帧上。
+-- 故意让本机操作生效延后NETWORK_INPUT_DELAY_FRAMES帧,用这点固定、可预期的延迟去换
+-- "更少触发大跨度回滚"的概率——网络抖动经常落在这段缓冲区里被提前吸收掉,不用等真正
+-- 模拟到那一帧才发现预测错了,再触发一次长跨度的回滚重算。
+-- 必须每个真实tick都调用一次(不管这一tick是正常推进还是卡住等同步),写入目标是
+-- "ROLLBACK_CURRENT_FRAME + NETWORK_INPUT_DELAY_FRAMES"这个尚未轮到的未来帧号;
+-- 卡住期间ROLLBACK_CURRENT_FRAME不变,目标帧号也就不变,多次调用会在同一个目标帧上
+-- OR合并(复用rollback_pack_command_table_merge_or),不会丢失卡住期间按下又松开的操作
+-- (这和之前专门为"卡住期间丢指令"问题修的逻辑是同一个原理)。
+function rollback_sample_raw_local_input()
+    local target_frame = ROLLBACK_CURRENT_FRAME + NETWORK_INPUT_DELAY_FRAMES
+    local current_packed = rollback_pack_command_table(INPUT_SYS_CURRENT_COMMAND[NETWORK_MATCH_SIDE])
+    local previous_packed = NETWORK_INPUT_DELAY_QUEUE[target_frame]
+    NETWORK_INPUT_DELAY_QUEUE[target_frame] = rollback_pack_command_table_merge_or(previous_packed,current_packed)
+end
+
+-- 延迟测量(指数滑动平均):每次收到一个"比之前更新"的已确认对方帧号时,
+-- 用"本机当前帧号 - 这帧的帧号"作为一次延迟采样——这个差值本质上就是"这份数据在网络上
+-- 跑了多久,换算成帧数"。用滑动平均而不是瞬时值,避免单次网络抖动把delay改来改去
+-- (频繁变化的延迟本身就是另一种违和感,比稳定的延迟更难受)。
+function rollback_update_latency_estimate(confirmed_frame)
+    local sample = ROLLBACK_CURRENT_FRAME - confirmed_frame
+    if sample < 0 then
+        return
+    end
+    if NETWORK_MEASURED_LATENCY_EMA == nil then
+        NETWORK_MEASURED_LATENCY_EMA = sample
+    else
+        local alpha = 0.1
+        NETWORK_MEASURED_LATENCY_EMA = NETWORK_MEASURED_LATENCY_EMA*(1 - alpha) + sample*alpha
+    end
+end
+
+-- 每隔一段真实时间(不是每个真实tick)重新评估一次应该用多少帧输入延迟来补偿测得的
+-- 网络延迟。分配原则见_game_scenel_config.lua里的注释:预测窗口能"免费"吸收的部分优先
+-- 让它扛,只有测得延迟超出预测窗口预算时才加显式延迟补上超出的部分;且每次最多调整
+-- 1帧,把delay值本身的变化也摊得足够平滑,不会让玩家感觉到"延迟忽然跳了一下"。
+function rollback_update_input_delay_target()
+    NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER = NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER + 1
+    if NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER < 30 then
+        return
+    end
+    NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER = 0
+    if NETWORK_MEASURED_LATENCY_EMA == nil then
+        return
+    end
+    local desired = math.ceil(NETWORK_MEASURED_LATENCY_EMA) - ROLLBACK_MAX_PREDICTION_FRAMES
+    if desired < 0 then
+        desired = 0
+    elseif desired > NETWORK_INPUT_DELAY_FRAMES_MAX then
+        desired = NETWORK_INPUT_DELAY_FRAMES_MAX
+    end
+    if desired > NETWORK_INPUT_DELAY_FRAMES then
+        NETWORK_INPUT_DELAY_FRAMES = NETWORK_INPUT_DELAY_FRAMES + 1
+    elseif desired < NETWORK_INPUT_DELAY_FRAMES then
+        NETWORK_INPUT_DELAY_FRAMES = NETWORK_INPUT_DELAY_FRAMES - 1
+    end
+end
+
+-- 记录本帧本机(NETWORK_MATCH_SIDE)的指令,返回打包值方便发送。
+-- 现在不再直接读"现在"的键盘状态——那份工作已经被rollback_sample_raw_local_input
+-- 提前做过(在delay帧之前),这里只是把早就登记好的、属于这个frame的延迟值取出来用。
+-- 如果查不到(比如开局最早的NETWORK_INPUT_DELAY_FRAMES帧,delay队列里确实还没有
+-- 任何数据指向它们),就默认是"什么都没按"——这正是input delay netcode标准的开局
+-- 行为:最早这几帧确实还轮不到任何操作生效,玩家感觉不到(游戏刚开始本来就没人按键)。
 function rollback_record_local_input(frame)
-    local packed = rollback_pack_command_table(INPUT_SYS_CURRENT_COMMAND[NETWORK_MATCH_SIDE])
+    local packed = NETWORK_INPUT_DELAY_QUEUE[frame] or 0
     ROLLBACK_INPUT_STATE_TABLE[frame] = ROLLBACK_INPUT_STATE_TABLE[frame] or {}
     ROLLBACK_INPUT_STATE_TABLE[frame]["local_packed"] = packed
     return packed
@@ -193,6 +282,9 @@ function rollback_receive_remote_inputs()
                 ROLLBACK_INPUT_STATE_TABLE[frame]["remote_confirmed"] = true
                 if frame > ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME then
                     ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME = frame
+                    -- 每收到一个"更新"的已确认帧号,就用它采一次延迟样本,供
+                    -- rollback_update_input_delay_target用来动态调整input delay
+                    rollback_update_latency_estimate(frame)
                 end
             end
         end
@@ -339,12 +431,19 @@ function rollback_trim_history(before_frame)
             ROLLBACK_GAME_CACHE_TABLE[frame] = nil
         end
     end
+    -- input delay队列里,早于before_frame的条目同样已经被消费完、不会再被
+    -- rollback_record_local_input读取到,一起清掉避免表越打越大
+    for frame,_ in pairs(NETWORK_INPUT_DELAY_QUEUE) do
+        if frame < before_frame then
+            NETWORK_INPUT_DELAY_QUEUE[frame] = nil
+        end
+    end
 end
 
 -- 核心回滚:在[0,frame]范围内找"预测值和对面真实值不一致"的最早一帧;
 -- 找到就恢复到那一帧开始前的状态,再用simulate_frame_function逐帧
 -- 重新模拟回到frame(重新模拟期间ROLLBACK_RESIMULATING=true)。
--- simulate_frame_function:不带参数的函数,跑"一帧"确定性模拟。
+-- simulate_frame_function:接收这一帧的帧号作为参数的函数,跑"一帧"确定性模拟。
 function rollback_step_and_resync(frame,simulate_frame_function)
     local earliest_mismatch_frame = nil
     for check_frame = frame,0,-1 do
