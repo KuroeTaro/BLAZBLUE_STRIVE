@@ -27,7 +27,11 @@ NETWORK_MATCH_STARTED = false -- 是否已经完成过一次开局握手同步
 ROLLBACK_INPUT_TABLE = {}
 ROLLBACK_INPUT_STATE_TABLE = {}
 ROLLBACK_GAME_CACHE_TABLE = {}
-ROLLBACK_MAX_PREDICTION_FRAMES = 8 -- 预测超过这么多帧还没等到对面确认输入就暂停同步
+-- 预测超过这么多帧还没等到对面确认输入就原地卡住等同步。
+-- 8帧(约133ms往返预算)对纯局域网够用,但Tailscale经常要经DERP中继才能打通,
+-- 实测往返延迟轻松到60~150ms+,换算成帧数经常超过8,导致频繁卡顿。
+-- 调大到16(约266ms往返预算)给真实网络状况留足余量,仍然保持输入手感可用。
+ROLLBACK_MAX_PREDICTION_FRAMES = 16
 ROLLBACK_CURRENT_FRAME = 0 -- 本机已经模拟到的帧号,进入online_match时清零
 ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME = -1 -- 已确认(非预测)的对方最新帧号
 ROLLBACK_RESIMULATING = false -- 回滚重新模拟期间为true,方便特效/音效代码跳过重复触发

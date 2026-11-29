@@ -40,3 +40,7 @@ DEBUG_BOX_COLOR_RED = {1,0,0,0.5}
 DEBUG_CACHE_VALUES = {}
 -- \u5c0f\u952e\u76d8 1/2/3 \u5207\u6362 GAME_MODE(\u8bad\u7ec3/\u672c\u5730/\u8054\u673a)\u7684\u8c03\u8bd5\u5f00\u5173
 DEBUG_GAME_MODE_STATE = "Released"
+-- 联机对局双方状态同步调试记录(见 rollback_debug_log.lua)。
+-- true时每帧都会把LP/RP/舞台状态序列化落盘,方便事后拿两边的txt比对找分歧帧;
+-- 排查完同步问题后可以直接改成false,省掉每帧序列化的开销,不用删代码。
+ROLLBACK_DEBUG_LOG_ENABLED = true

@@ -578,6 +578,9 @@ function update_game_scene_online_match_synchronizing()
                 current_update_block = update_game_scene_online_match_main
             else
                 -- 开局握手完成,第一次进入正式对局流程
+                if rollback_debug_log_open then
+                    rollback_debug_log_open()
+                end
                 NETWORK_MATCH_STARTED = true
                 SCENE_TIMER = 0
                 ROLLBACK_CURRENT_FRAME = 0
@@ -723,23 +726,75 @@ function update_game_scene_online_match_annoucer_ease_in()
         obj_HUD_game_scene_timer["state"] = "off"
     end
 end
+-- online_match对局中(NETWORK_MATCH_STARTED已经为true)的主循环。
+-- 重要修正:预测窗口追不上对面时,这里"原地卡住"不推进模拟,但继续用真实帧号收发网络数据
+-- (不切换current_update_block、不发送无意义的占位包)。
+-- 之前的实现是切到update_game_scene_online_match_synchronizing整场景、改发"-1-0"这种假包,
+-- 这会导致"卡住的一方冻结了自己的帧号计数器,但对面毫不知情继续推进",
+-- 恢复后两边对"第N帧"的理解永久错位——你的输入被套用到对面完全不同的时间点,
+-- 模拟结果从此天差地别(双方异世界)。现在改成不切场景、不换协议,只是单纯不推进
+-- rollback_online_match_main_core(),这才是GGPO"stall"该有的行为:帧号语义全程不变,
+-- 对面能看到"你还在,只是慢了",追上后自然恢复,不会有永久错位。
 function update_game_scene_online_match_main()
     rollback_receive_remote_inputs()
     local frame = ROLLBACK_CURRENT_FRAME
+    local obj_sync_hud = obj_HUD_game_scene_rollback_data_synchronizing
+    if rollback_is_synchronizing() then
+        -- 已经记录过这一帧的本机输入就不要用"现在读到的按键"覆盖掉(那一帧的输入已经定稿,
+        -- 卡住期间玩家还在按的键属于"下一帧",等恢复推进时才会被记录),只重发已有的
+        local existing_entry = ROLLBACK_INPUT_STATE_TABLE[frame]
+        local local_packed
+        if existing_entry and existing_entry["local_packed"] then
+            local_packed = existing_entry["local_packed"]
+        else
+            local_packed = rollback_record_local_input(frame)
+        end
+        rollback_send_local_input(frame,local_packed)
+        rollback_apply_remote_input_for_frame(frame)
+        if obj_sync_hud["state"] ~= "stalling" then
+            init_point_linear_anim_with(
+                obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1
+            )
+            obj_sync_hud["state"] = "stalling"
+        else
+            point_linear_animator(
+                obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1
+            )
+        end
+        return
+    end
+    if obj_sync_hud["state"] == "stalling" then
+        init_point_linear_anim_with(
+            obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
+        )
+        obj_sync_hud["state"] = "ease_out"
+    elseif obj_sync_hud["state"] == "ease_out" then
+        point_linear_animator(
+            obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
+        )
+        if get_point_linear_anim_end_state(
+            obj_sync_hud,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
+        ) then
+            obj_sync_hud["state"] = "default"
+        end
+    end
     rollback_snapshot_state(frame)
     local local_packed = rollback_record_local_input(frame)
     rollback_send_local_input(frame,local_packed)
     rollback_apply_remote_input_for_frame(frame)
     rollback_online_match_main_core()
+    -- 调试记录(见rollback_debug_log.lua):这一帧刚结算完的状态先记一份(后面如果
+    -- 触发回滚,下面的rollback_step_and_resync重算时会覆盖掉这个记录)
+    if rollback_debug_log_capture then rollback_debug_log_capture(frame) end
     -- 检查刚刚收到的对面"真实"输入里有没有和之前预测不一致的帧,
     -- 有的话就回滚到那一帧重新模拟到现在
     rollback_step_and_resync(frame,rollback_online_match_main_core)
     rollback_trim_history(frame - ROLLBACK_MAX_PREDICTION_FRAMES)
-    ROLLBACK_CURRENT_FRAME = frame + 1
-    if rollback_is_synchronizing() then
-        obj_HUD_game_scene_rollback_data_synchronizing["state"] = "default"
-        current_update_block = update_game_scene_online_match_synchronizing
+    -- 把越过回滚阈值、确定不会再被改动的帧落盘(和上面trim用的是同一个阈值)
+    if rollback_debug_log_flush_up_to then
+        rollback_debug_log_flush_up_to(frame - ROLLBACK_MAX_PREDICTION_FRAMES)
     end
+    ROLLBACK_CURRENT_FRAME = frame + 1
 end
 -- online_match的确定性模拟核心,正常推进和回滚重新模拟都调用这一个函数。
 -- 和training_main几乎一致,只是去掉了"训练模式假人"相关的DEBUG_TRAINNING_*覆盖逻辑

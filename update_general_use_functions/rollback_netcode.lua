@@ -318,6 +318,10 @@ function rollback_step_and_resync(frame,simulate_frame_function)
         -- 刷新这一帧的快照:后续如果还要再回滚,用的是修正后的轨迹
         rollback_snapshot_state(resim_frame)
         simulate_frame_function()
+        -- 调试记录(见rollback_debug_log.lua):这一帧被重算了,覆盖式更新待落盘的状态字符串,
+        -- 保证最终写进txt的是回滚修正之后的版本。做存在性检查,这样删掉那个debug文件
+        -- 也不会导致这里报错。
+        if rollback_debug_log_capture then rollback_debug_log_capture(resim_frame) end
     end
     ROLLBACK_RESIMULATING = false
     return true

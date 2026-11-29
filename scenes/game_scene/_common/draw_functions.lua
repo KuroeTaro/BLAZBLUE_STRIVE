@@ -241,6 +241,9 @@ function draw_game_scene_HUD_rollback_data_synchronizing()
         debug_text = debug_text .. string.format(
             "  handshake=%s  match_started=%s",tostring(NETWORK_HANDSHAKE_RECEIVED),tostring(NETWORK_MATCH_STARTED)
         )
+        debug_text = debug_text .. string.format(
+            "  gap=%s/%s",tostring(ROLLBACK_CURRENT_FRAME - ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME),tostring(ROLLBACK_MAX_PREDICTION_FRAMES)
+        )
         if NETWORK_BIND_OK == false then
             debug_text = debug_text .. "  [BIND FAILED] " .. tostring(NETWORK_BIND_ERROR)
             love.graphics.setColor(1,0.3,0.3,opacity)

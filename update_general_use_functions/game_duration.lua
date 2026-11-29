@@ -60,6 +60,11 @@ end
 function modify_quit_game_reocrd()
     function love.quit()
         write_game_duration_record()
+        -- 联机同步调试日志(见rollback_debug_log.lua):把还没越过回滚阈值、一直留在
+        -- 内存里的最后几帧也落盘,不然关窗口的瞬间这些数据会直接丢失
+        if rollback_debug_log_flush_all then
+            rollback_debug_log_flush_all()
+        end
         return false
     end
 end
