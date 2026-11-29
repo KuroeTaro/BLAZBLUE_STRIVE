@@ -34,6 +34,13 @@ local ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS = {
 -- 建立UDP连接并重置所有回滚状态,每次进入online_match时调用一次
 function init_rollback_netcode()
     local ip_config = NETWORK_IP_TABLE[NETWORK_MATCH_SIDE]
+    -- 关掉上一次可能还开着的socket再建新的。
+    -- 这是"address already in use"的真正来源:每次重新进入update_game_scene_online_match_synchronizing
+    -- 都会调这个函数创建新的socket.udp()并bind,但旧的socket对象只是被Lua垃圾回收,
+    -- 底层OS端口不会立刻释放——如果是在调试阶段反复按小键盘3重试(或者一局刚结束又开新一局),
+    -- 上一个socket可能还占着同一个端口,新的setsockname就会在同一台机器上自己跟自己抢端口失败。
+    if NETWORK_LOCAL_UDP then NETWORK_LOCAL_UDP:close() end
+    if NETWORK_REMOTE_UDP then NETWORK_REMOTE_UDP:close() end
     NETWORK_LOCAL_UDP = socket.udp()
     NETWORK_REMOTE_UDP = socket.udp()
 -- setsockname/setpeername在LuaSocket里失败时是"静默返回nil,不会报错崩溃"(典型场景:
