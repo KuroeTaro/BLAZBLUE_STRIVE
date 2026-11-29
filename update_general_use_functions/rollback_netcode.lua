@@ -71,6 +71,7 @@ function init_rollback_netcode()
     ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME = -1
     ROLLBACK_RESIMULATING = false
     NETWORK_MATCH_STARTED = false
+    NETWORK_HANDSHAKE_RECEIVED = false
 end
 
 -- 把一侧20个指令的0/1状态打包成一个整数,方便一次性比较/收发
@@ -125,12 +126,19 @@ function rollback_send_handshake()
 end
 
 -- 收对面发来的所有包,解析出每一帧对面"真实"的输入,写进ROLLBACK_INPUT_STATE_TABLE
+-- 注意:握手包frame=-1本身不是正式对局帧,不写进ROLLBACK_INPUT_STATE_TABLE/不更新
+-- ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME,但只要收到了任何一个包(握手包也算),就说明
+-- UDP链路已经通了,用NETWORK_HANDSHAKE_RECEIVED单独记录这件事——这是开局阶段用来判断
+-- "可以结束同步、开始正式对局"的信号,不依赖"已经有正式帧被确认"这个会死锁的条件。
 function rollback_receive_remote_inputs()
     local data = NETWORK_LOCAL_UDP:receive()
     while data ~= nil do
         for frame_str,packed_str in data:gmatch("(-?%d+)-(%d+)") do
             local frame = tonumber(frame_str)
             local packed = tonumber(packed_str)
+            if frame ~= nil then
+                NETWORK_HANDSHAKE_RECEIVED = true
+            end
             if frame ~= nil and frame >= 0 then
                 ROLLBACK_INPUT_STATE_TABLE[frame] = ROLLBACK_INPUT_STATE_TABLE[frame] or {}
                 ROLLBACK_INPUT_STATE_TABLE[frame]["remote_packed"] = packed
@@ -187,6 +195,17 @@ function rollback_is_synchronizing()
         return true
     end
     return (ROLLBACK_CURRENT_FRAME - ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME) > ROLLBACK_MAX_PREDICTION_FRAMES
+end
+
+-- update_game_scene_online_match_synchronizing用来判断"能不能结束同步、继续游戏"的统一入口:
+-- 开局第一次握手时,还没有任何正式对局帧,只能靠NETWORK_HANDSHAKE_RECEIVED(收到过对面任意一个包)
+-- 来确认链路通了;一旦正式打过一次对局(NETWORK_MATCH_STARTED == true),中途失步重连就有
+-- 真实帧号可以用,改用rollback_is_synchronizing()判断预测窗口是否追上了。
+function rollback_sync_ready()
+    if NETWORK_MATCH_STARTED then
+        return not rollback_is_synchronizing()
+    end
+    return NETWORK_HANDSHAKE_RECEIVED
 end
 
 -- 通用深拷贝,用于给LP/RP/舞台打快照。

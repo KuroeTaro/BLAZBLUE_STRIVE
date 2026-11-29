@@ -557,7 +557,9 @@ function update_game_scene_online_match_synchronizing()
             obj["state"] = "holding"
         end
     elseif obj["state"] == "holding" then
-        if not rollback_is_synchronizing() then
+        -- 开局第一次用NETWORK_HANDSHAKE_RECEIVED判断链路是否已通,中途失步重连后(已经
+        -- NETWORK_MATCH_STARTED)才改用真实帧号的rollback_is_synchronizing(),避免死锁
+        if rollback_sync_ready() then
             init_point_linear_anim_with(
                 obj,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
             )
