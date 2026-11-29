@@ -79,6 +79,36 @@ function init_rollback_netcode()
     ROLLBACK_RESIMULATING = false
     NETWORK_MATCH_STARTED = false
     NETWORK_HANDSHAKE_RECEIVED = false
+    -- 把边缘检测状态机(是否刚按下/正在按住/刚松开)清回干净的初始状态。
+    -- 不重置的话,开局第一帧的边缘检测起点会是char_select等菜单阶段各自真实时钟下
+    -- 玩家随便乱按留下的状态——两台机器在菜单上按的键不可能一样,这个"起点不一致"
+    -- 会在正式对局第一帧就造成分歧,回滚算法"同输入必然同状态"的前提从源头被破坏。
+    for i = 1,20 do
+        INPUT_SYS_CURRENT_COMMAND_STATE["L"][INPUT_SYS_COMMAND_TABLE[i]] = "Released"
+        INPUT_SYS_CURRENT_COMMAND_STATE["R"][INPUT_SYS_COMMAND_TABLE[i]] = "Released"
+    end
+end
+
+-- 联机对局中,按"每一个被模拟的帧"驱动输入边缘检测状态机(是否刚按下/正在按住/刚松开),
+-- 取代input_sys.lua里update_input()按"每一个真实帧"驱动的做法。
+-- 这是修"异世界/指令丢失"问题的关键一环:之前边缘检测只在update_input()里算一次
+-- (每个真实帧一次),但rollback重算时一个真实帧里可能要连续重新模拟好几个历史帧,
+-- 这些历史帧会全部共用同一份"刚按下"判断,而不是各自历史上真实发生的按键序列。
+-- 现在改成每次"确定性模拟一帧"之前,都用这一帧专属的、已经落盘的输入数据
+-- (本机的local_packed、对面的ROLLBACK_INPUT_TABLE)重新跑一次边缘检测,
+-- 不管这一帧是第一次正常推进,还是回滚之后第N次重新模拟,结果都完全只取决于
+-- frame自己的数据和它之前的历史状态(由rollback_snapshot_state/rollback_restore_state
+-- 一起保存/还原),不会受"这是本机第几次真实的love.update()调用"影响。
+function rollback_input_sys_drive_frame(frame)
+    local entry = ROLLBACK_INPUT_STATE_TABLE[frame]
+    local local_packed = (entry and entry["local_packed"]) or 0
+    rollback_unpack_command_table(local_packed,INPUT_SYS_CURRENT_COMMAND[NETWORK_MATCH_SIDE])
+    for i = 1,20 do
+        local command_name = INPUT_SYS_COMMAND_TABLE[i]
+        INPUT_SYS_CURRENT_COMMAND[NETWORK_OTHER_SIDE][command_name] = ROLLBACK_INPUT_TABLE[command_name] or 0
+    end
+    state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE["L"],INPUT_SYS_CURRENT_COMMAND["L"])
+    state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE["R"],INPUT_SYS_CURRENT_COMMAND["R"])
 end
 
 -- 把一侧20个指令的0/1状态打包成一个整数,方便一次性比较/收发
@@ -261,7 +291,14 @@ function rollback_snapshot_state(frame)
     ROLLBACK_GAME_CACHE_TABLE[frame] = {
         char_LP = rollback_deep_copy_state(obj_char_game_scene_char_LP),
         char_RP = rollback_deep_copy_state(obj_char_game_scene_char_RP),
-        stage = rollback_deep_copy_state(obj_stage_game_scene_main)
+        stage = rollback_deep_copy_state(obj_stage_game_scene_main),
+        -- 输入边缘检测状态机(是否刚按下/正在按住/刚松开)也必须跟着快照/还原:
+        -- 它不是挂在char_LP/RP表下面的字段,是独立的全局表,而且判定"刚按下"需要
+        -- 对比"这一帧"和"上一帧"的指令,如果回滚后不把它还原到frame开始前的状态
+        -- 就直接用rollback_input_sys_drive_frame重新跑,边缘检测的"上一帧基准"
+        -- 会是错的(变成"回滚发生那一刻的状态"),必然得出错误的按下/松开判定。
+        input_state_L = rollback_deep_copy_state(INPUT_SYS_CURRENT_COMMAND_STATE["L"]),
+        input_state_R = rollback_deep_copy_state(INPUT_SYS_CURRENT_COMMAND_STATE["R"])
     }
 end
 
@@ -274,6 +311,8 @@ function rollback_restore_state(frame)
     rollback_restore_table_in_place(obj_char_game_scene_char_LP,snapshot.char_LP)
     rollback_restore_table_in_place(obj_char_game_scene_char_RP,snapshot.char_RP)
     rollback_restore_table_in_place(obj_stage_game_scene_main,snapshot.stage)
+    rollback_restore_table_in_place(INPUT_SYS_CURRENT_COMMAND_STATE["L"],snapshot.input_state_L)
+    rollback_restore_table_in_place(INPUT_SYS_CURRENT_COMMAND_STATE["R"],snapshot.input_state_R)
     return true
 end
 
@@ -317,7 +356,10 @@ function rollback_step_and_resync(frame,simulate_frame_function)
         rollback_apply_remote_input_for_frame(resim_frame)
         -- 刷新这一帧的快照:后续如果还要再回滚,用的是修正后的轨迹
         rollback_snapshot_state(resim_frame)
-        simulate_frame_function()
+        -- simulate_frame_function现在需要知道自己正在模拟的是哪一帧,这样它内部才能
+        -- 调用rollback_input_sys_drive_frame(resim_frame)跑出这一帧专属的边缘检测,
+        -- 而不是复用"回滚发生那个真实帧"时算出来的、对历史帧并不适用的边缘检测结果
+        simulate_frame_function(resim_frame)
         -- 调试记录(见rollback_debug_log.lua):这一帧被重算了,覆盖式更新待落盘的状态字符串,
         -- 保证最终写进txt的是回滚修正之后的版本。做存在性检查,这样删掉那个debug文件
         -- 也不会导致这里报错。

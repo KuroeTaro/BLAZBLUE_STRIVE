@@ -578,13 +578,9 @@ function rollback_online_match_advance_intro_frame()
     rollback_receive_remote_inputs()
     local frame = ROLLBACK_CURRENT_FRAME
     if rollback_is_synchronizing() then
-        local existing_entry = ROLLBACK_INPUT_STATE_TABLE[frame]
-        local local_packed
-        if existing_entry and existing_entry["local_packed"] then
-            local_packed = existing_entry["local_packed"]
-        else
-            local_packed = rollback_record_local_input(frame)
-        end
+        -- 卡住期间每个真实帧都重新记录一次,内部会和之前已记录的值OR合并,
+        -- 不会丢失卡住期间瞬间按下又松开的操作
+        local local_packed = rollback_record_local_input(frame)
         rollback_send_local_input(frame,local_packed)
         rollback_apply_remote_input_for_frame(frame)
         rollback_online_match_stall_hud_show()
@@ -594,6 +590,12 @@ function rollback_online_match_advance_intro_frame()
     local local_packed = rollback_record_local_input(frame)
     rollback_send_local_input(frame,local_packed)
     rollback_apply_remote_input_for_frame(frame)
+    -- 过场阶段从来不会被回滚重算(没有snapshot/restore),所以这里不用担心历史状态
+    -- 还原的问题,只是单纯顺着每一帧各自的数据往前跑一次边缘检测——但仍然需要显式调用,
+    -- 否则会继续吃之前input_sys.lua里"按真实帧算、比这一帧的网络数据晚了一拍"那个bug
+    -- (过场阶段同样读取INPUT_SYS_CURRENT_COMMAND_STATE,比如annoucer_ease_in里
+    -- 保存输入缓存的那几步)
+    rollback_input_sys_drive_frame(frame)
     ROLLBACK_CURRENT_FRAME = frame + 1
     return true
 end
@@ -812,15 +814,10 @@ function update_game_scene_online_match_main()
     rollback_receive_remote_inputs()
     local frame = ROLLBACK_CURRENT_FRAME
     if rollback_is_synchronizing() then
-        -- 已经记录过这一帧的本机输入就不要用"现在读到的按键"覆盖掉(那一帧的输入已经定稿,
-        -- 卡住期间玩家还在按的键属于"下一帧",等恢复推进时才会被记录),只重发已有的
-        local existing_entry = ROLLBACK_INPUT_STATE_TABLE[frame]
-        local local_packed
-        if existing_entry and existing_entry["local_packed"] then
-            local_packed = existing_entry["local_packed"]
-        else
-            local_packed = rollback_record_local_input(frame)
-        end
+        -- 卡住期间每个真实帧都重新调用一次rollback_record_local_input,
+        -- 它内部会把这次读到的按键和之前已经记录的值做OR合并,不会丢失
+        -- 卡住期间瞬间按下又松开的操作(见rollback_netcode.lua里的详细注释)
+        local local_packed = rollback_record_local_input(frame)
         rollback_send_local_input(frame,local_packed)
         rollback_apply_remote_input_for_frame(frame)
         rollback_online_match_stall_hud_show()
@@ -831,7 +828,7 @@ function update_game_scene_online_match_main()
     local local_packed = rollback_record_local_input(frame)
     rollback_send_local_input(frame,local_packed)
     rollback_apply_remote_input_for_frame(frame)
-    rollback_online_match_main_core()
+    rollback_online_match_main_core(frame)
     -- 调试记录(见rollback_debug_log.lua):这一帧刚结算完的状态先记一份(后面如果
     -- 触发回滚,下面的rollback_step_and_resync重算时会覆盖掉这个记录)
     if rollback_debug_log_capture then rollback_debug_log_capture(frame) end
@@ -850,7 +847,7 @@ end
 -- (在线对战双方都是真实玩家输入,不应该被这些调试开关影响),
 -- 并且把SCENE_TIMER/场景遮罩循环这类纯表现、与命中判定无关的状态在重新模拟时跳过,
 -- 避免回滚时被多算。
-function rollback_online_match_main_core()
+function rollback_online_match_main_core(frame)
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
     -- 更新VFX
     -- loop * COLLIDE_TICK
@@ -873,6 +870,11 @@ function rollback_online_match_main_core()
         state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
         SCENE_TIMER = SCENE_TIMER + 1
     end
+    -- 按"这一帧"专属的数据跑一次边缘检测(是否刚按下/正在按住/刚松开),不管这是第一次
+    -- 正常推进还是回滚之后第N次重新模拟这一帧,结果都只取决于frame自己的数据和
+    -- rollback_snapshot_state/rollback_restore_state保存/还原的历史状态,详见
+    -- rollback_netcode.lua里rollback_input_sys_drive_frame的注释
+    rollback_input_sys_drive_frame(frame)
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
     -- 获得输入 更新角色 状态 速度 和 碰撞盒

@@ -68,8 +68,17 @@ function update_input()
     get_input_sys_current_command(INPUT_SYS_CURRENT_COMMAND["L"],INPUT_SYS_CURRENT_CONTROLLER["L"])
     get_input_sys_current_command(INPUT_SYS_CURRENT_COMMAND["R"],INPUT_SYS_CURRENT_CONTROLLER["R"])
     --输入状态机
-    state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE["L"],INPUT_SYS_CURRENT_COMMAND["L"])
-    state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE["R"],INPUT_SYS_CURRENT_COMMAND["R"])
+    -- 联机对局进行中(NETWORK_MATCH_STARTED)时不在这里跑边缘检测:这里是"每个真实帧跑一次",
+    -- 但一次回滚可能要在同一个真实帧里连续重新模拟好几个历史帧,如果边缘检测(是否刚按下)
+    -- 只在这里算一次,那些历史帧会全部共用同一份"是否刚按下"的判断,而不是各自历史上
+    -- 真实发生的按键序列——这正是GGPO rollback要求"同输入=同状态"但这里被破坏的地方。
+    -- 联机对局中改为由rollback_input_sys_drive_frame(frame)按"每个被模拟的帧"驱动
+    -- (在rollback_netcode.lua里,随update_game_scene_online_match_main和
+    -- rollback_online_match_advance_intro_frame调用),这里就不要重复/抢先算一遍。
+    if GAME_MODE ~= 2 or not NETWORK_MATCH_STARTED then
+        state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE["L"],INPUT_SYS_CURRENT_COMMAND["L"])
+        state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE["R"],INPUT_SYS_CURRENT_COMMAND["R"])
+    end
 end
 --将手柄按键的值转化为指令表内的数值
 function get_joystick_buttom_command(js,button_name)

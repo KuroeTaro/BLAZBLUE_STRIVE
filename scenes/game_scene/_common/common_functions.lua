@@ -2201,5 +2201,16 @@ function common_game_scene_init_chars_match()
     MATCH_POINT["L"] = 0
     MATCH_POINT["R"] = 0
     common_game_scene_HUD_timer_reset()
+    -- 输入边缘检测状态机(是否刚按下/正在按住/刚松开)必须在这里(真正握手完成、双方
+    -- 确认同步的那一刻)清零,不能只在init_rollback_netcode()里清——那是握手开始前的
+    -- 更早时间点,握手等待期间(NETWORK_MATCH_STARTED还是false)input_sys.lua里的
+    -- update_input()仍然会按真实时间继续驱动这个状态机(两边玩家各自在等待画面上
+    -- 随便乱按真实键盘),等走到这里时早就被覆盖成两边不一致的值了。这里才是双方
+    -- 逻辑上真正对齐的同一个时刻,必须在这里兜底清零一次,保证第一个正式对局帧的
+    -- 边缘检测起点在两台机器上逐字节一致。
+    for i = 1,20 do
+        INPUT_SYS_CURRENT_COMMAND_STATE["L"][INPUT_SYS_COMMAND_TABLE[i]] = "Released"
+        INPUT_SYS_CURRENT_COMMAND_STATE["R"][INPUT_SYS_COMMAND_TABLE[i]] = "Released"
+    end
     preset_game_scene_match()
 end
