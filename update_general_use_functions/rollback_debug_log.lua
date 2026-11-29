@@ -21,7 +21,17 @@
 --   这些东西两边内存地址/引用必然不同,写进去只会造成误报的"不一致"。
 
 local SERIALIZE_SKIP_KEYS = {
-    ["character_animation"] = true
+    ["character_animation"] = true,
+    -- shot_sys_oroboros_aim_r:由math.atan2算出的瞄准角度。已核实它在全代码库里唯一的
+    -- 读取点是draw_game_scene_char_LP/RP_logic_graphic_pos_sync(left.lua/right.lua里的
+    -- draw_函数,纯粹定位武器贴图的绘制偏移),从未被任何会影响碰撞判定、投射物生成、
+    -- 或者对方状态的逻辑读取过——不参与双方交互,只是摆件贴图的朝向。
+    -- math.atan2属于IEEE754里"只要求足够接近真值、不要求位级一致"的超越函数,不同
+    -- 机器/运行库在最后1-2个二进制位上出现差异是业界公认、无法通过改游戏逻辑避免的
+    -- 已知现象(两份独立测试日志实测:只有这一个字段出现过小数点第7-8位的微小差异,
+    -- 其余所有靠加减乘除的字段全程逐字节一致)。跳过序列化,避免这个已确认无害的
+    -- ULP级噪声在未来的比对里被误报成"分歧"。
+    ["shot_sys_oroboros_aim_r"] = true
 }
 
 local ROLLBACK_DEBUG_LOG_PENDING = {}
