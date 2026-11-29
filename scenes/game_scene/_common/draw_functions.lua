@@ -227,6 +227,24 @@ function draw_game_scene_HUD_rollback_data_synchronizing()
     local text_height = font:getHeight()
     love.graphics.setColor(1,1,1,opacity)
     love.graphics.print(text,w/2 - text_width/2,h/2 - text_height/2)
+    -- 调试信息:当前是哪一侧、绑定的本机/对面IP端口、bind是否成功。
+    -- 两边都配成了同一侧(都是L或都是R)时,其中一边的setsockname会静默bind失败,
+    -- 永远卡在同步中——这行字就是用来一眼看出这种情况,不用去翻控制台。
+    if NETWORK_IP_TABLE and NETWORK_MATCH_SIDE then
+        local ip_config = NETWORK_IP_TABLE[NETWORK_MATCH_SIDE]
+        local debug_text = string.format(
+            "side=%s  local=%s:%s  remote=%s:%s",
+            tostring(NETWORK_MATCH_SIDE),
+            tostring(ip_config and ip_config["local_ip"]),tostring(ip_config and ip_config["local_port"]),
+            tostring(ip_config and ip_config["remote_ip"]),tostring(ip_config and ip_config["remote_port"])
+        )
+        if NETWORK_BIND_OK == false then
+            debug_text = debug_text .. "  [BIND FAILED] " .. tostring(NETWORK_BIND_ERROR)
+            love.graphics.setColor(1,0.3,0.3,opacity)
+        end
+        local debug_text_width = font:getWidth(debug_text)
+        love.graphics.print(debug_text,w/2 - debug_text_width/2,h/2 - text_height/2 + text_height + 4)
+    end
     love.graphics.setColor(1,1,1,1)
 end
 -- x_y_z_opacity_sx_sy_r_f

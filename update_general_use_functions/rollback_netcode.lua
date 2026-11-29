@@ -36,8 +36,29 @@ function init_rollback_netcode()
     local ip_config = NETWORK_IP_TABLE[NETWORK_MATCH_SIDE]
     NETWORK_LOCAL_UDP = socket.udp()
     NETWORK_REMOTE_UDP = socket.udp()
-    NETWORK_LOCAL_UDP:setsockname(ip_config["local_ip"],ip_config["local_port"])
-    NETWORK_REMOTE_UDP:setpeername(ip_config["remote_ip"],ip_config["remote_port"])
+-- setsockname/setpeername在LuaSocket里失败时是"静默返回nil,不会报错崩溃"(典型场景:
+-- 两边都配成了同一侧,这台机器的网卡根本没有NETWORK_IP_TABLE里配的那个本机IP,bind自然失败),
+-- 所以这里一定要检查返回值,把结果记到NETWORK_BIND_OK/NETWORK_BIND_ERROR,
+-- 方便update_game_scene_online_match_synchronizing在屏幕上直接显示出来,不用去翻控制台。
+    local bind_ok,bind_err = NETWORK_LOCAL_UDP:setsockname(ip_config["local_ip"],ip_config["local_port"])
+    local peer_ok,peer_err = NETWORK_REMOTE_UDP:setpeername(ip_config["remote_ip"],ip_config["remote_port"])
+    NETWORK_BIND_OK = (bind_ok ~= nil) and (peer_ok ~= nil)
+    if NETWORK_BIND_OK then
+        NETWORK_BIND_ERROR = nil
+        print(string.format(
+            "[rollback_netcode] side=%s local=%s:%d remote=%s:%d bind_ok",
+            NETWORK_MATCH_SIDE,ip_config["local_ip"],ip_config["local_port"],
+            ip_config["remote_ip"],ip_config["remote_port"]
+        ))
+    else
+        NETWORK_BIND_ERROR = tostring(bind_err or peer_err or "unknown_error")
+        print(string.format(
+            "[rollback_netcode] side=%s local=%s:%d remote=%s:%d BIND_FAILED: %s"..
+            " (本机网卡上没有local_ip这个地址时会这样失败——检查是不是两边都配成了同一侧NETWORK_MATCH_SIDE)",
+            NETWORK_MATCH_SIDE,ip_config["local_ip"],ip_config["local_port"],
+            ip_config["remote_ip"],ip_config["remote_port"],NETWORK_BIND_ERROR
+        ))
+    end
     NETWORK_LOCAL_UDP:settimeout(0)
     NETWORK_REMOTE_UDP:settimeout(0)
     ROLLBACK_INPUT_TABLE = {}
