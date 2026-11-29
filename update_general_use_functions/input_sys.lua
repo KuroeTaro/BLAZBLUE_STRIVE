@@ -272,12 +272,18 @@ function get_input_sys_current_command(INPUT_SYS_CURRENT_COMMAND,INPUT_SYS_CURRE
         end
         for i = 1,2 do
             if get_joystick_buttom_command(INPUT_SYS_CURRENT_CONTROLLER[2],INPUT_SYS_STICK_TABLE[i]) then
-                INPUT_SYS_CURRENT_COMMAND[INPUT_SYS_COMMAND_TABLE[i + 14]] = 1
+            INPUT_SYS_CURRENT_COMMAND[INPUT_SYS_COMMAND_TABLE[i + 14]] = 1
             else INPUT_SYS_CURRENT_COMMAND[INPUT_SYS_COMMAND_TABLE[i + 14]] = 0
             end
         end
     elseif INPUT_SYS_CURRENT_CONTROLLER[1] == "network" then
         -- rollback_netcode_predict_part_gose
+        -- rollback_netcode.lua每帧会在update_input()之前把这一帧(真实或预测)的对面
+        -- 指令写进INPUT_SYS_CURRENT_CONTROLLER[2](也就是ROLLBACK_INPUT_TABLE),这里只需要照抄进来
+        local network_source = INPUT_SYS_CURRENT_CONTROLLER[2]
+        for i = 1,20 do
+            INPUT_SYS_CURRENT_COMMAND[INPUT_SYS_COMMAND_TABLE[i]] = network_source[INPUT_SYS_COMMAND_TABLE[i]] or 0
+        end
     end
 end
 --输入状态机

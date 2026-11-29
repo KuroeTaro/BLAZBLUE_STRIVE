@@ -1,0 +1,263 @@
+local socket = require "socket"
+-- GGPO 风格的输入预测与回滚(rollback netcode)
+-- 收发用的是和 _UDP_network_example 一样的 LuaSocket UDP:
+--   NETWORK_REMOTE_UDP:send(...) 发给对面
+--   NETWORK_LOCAL_UDP:receive()  非阻塞收对面发来的包(收不到返回nil,不会卡住主循环)
+--
+-- 数据结构:
+--   ROLLBACK_INPUT_STATE_TABLE[frame] = {
+--       local_packed      = <本机这一帧按下的指令,打包成一个整数>,
+--       remote_packed     = <对面这一帧"真实"的指令,收到包之后才会写入>,
+--       remote_predicted  = <还没收到真实包之前,我们预测对面这一帧用的是什么>,
+--       remote_confirmed  = true/false  -- 对面这一帧是否已经有"真实"数据
+--   }
+--   ROLLBACK_INPUT_TABLE = 实时提供给 input_sys.lua "network" 分支读取的指令表,
+--       每帧由 rollback_apply_remote_input_for_frame 刷新一次
+--   ROLLBACK_GAME_CACHE_TABLE[frame] = 在"模拟frame这一帧之前"给LP/RP/舞台打的快照,
+--       回滚时用来恢复到frame开始前的状态,然后逐帧重新模拟到当前帧
+--
+-- 已知限制(留给后续迭代):
+--   1. 回滚重新模拟期间只跳过了SCENE_TIMER自增和movie_cover的循环(cosmetic),
+--      角色命中特效/音效(play_obj_audio、VFX插入等)目前没有接ROLLBACK_RESIMULATING开关,
+--      misprediction触发回滚时理论上可能重复播放一次特效/音效,后续可以把这些调用
+--      包一层 "if not ROLLBACK_RESIMULATING then ... end"。
+--   2. 每帧深拷贝LP/RP/舞台三张表做快照,角色数据量大时有性能成本,
+--      后续可以改成只拷贝真正需要回滚的字段,或改用增量式差异记录。
+
+-- 建立UDP连接并重置所有回滚状态,每次进入online_match时调用一次
+function init_rollback_netcode()
+    NETWORK_LOCAL_UDP = socket.udp()
+    NETWORK_REMOTE_UDP = socket.udp()
+    NETWORK_LOCAL_UDP:setsockname(NETWORK_LOCAL_IP,NETWORK_LOCAL_PORT)
+    NETWORK_REMOTE_UDP:setpeername(NETWORK_REMOTE_IP,NETWORK_REMOTE_PORT)
+    NETWORK_LOCAL_UDP:settimeout(0)
+    NETWORK_REMOTE_UDP:settimeout(0)
+    ROLLBACK_INPUT_TABLE = {}
+    for i = 1,20 do
+        ROLLBACK_INPUT_TABLE[INPUT_SYS_COMMAND_TABLE[i]] = 0
+    end
+    ROLLBACK_INPUT_STATE_TABLE = {}
+    ROLLBACK_GAME_CACHE_TABLE = {}
+    ROLLBACK_CURRENT_FRAME = 0
+    ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME = -1
+    ROLLBACK_RESIMULATING = false
+    NETWORK_ROLLBACK_MATCH_STARTED = false
+end
+
+-- 把一侧20个指令的0/1状态打包成一个整数,方便一次性比较/收发
+function rollback_pack_command_table(command_table)
+    local packed = 0
+    for i = 1,20 do
+        if command_table[INPUT_SYS_COMMAND_TABLE[i]] == 1 then
+            packed = packed + 2^(i - 1)
+        end
+    end
+    return packed
+end
+
+-- 反向操作:把打包的整数还原成指令表(写进out_command_table)
+function rollback_unpack_command_table(packed,out_command_table)
+    packed = packed or 0
+    for i = 1,20 do
+        local bit_value = 2^(i - 1)
+        if (packed % (bit_value*2)) >= bit_value then
+            out_command_table[INPUT_SYS_COMMAND_TABLE[i]] = 1
+        else
+            out_command_table[INPUT_SYS_COMMAND_TABLE[i]] = 0
+        end
+    end
+end
+
+-- 记录本帧本机(NETWORK_MATCH_SIDE)的指令,返回打包值方便发送
+function rollback_record_local_input(frame)
+    local packed = rollback_pack_command_table(INPUT_SYS_CURRENT_COMMAND[NETWORK_MATCH_SIDE])
+    ROLLBACK_INPUT_STATE_TABLE[frame] = ROLLBACK_INPUT_STATE_TABLE[frame] or {}
+    ROLLBACK_INPUT_STATE_TABLE[frame]["local_packed"] = packed
+    return packed
+end
+
+-- 发送本帧(外加最近几帧)本机输入给对面,多发几帧是为了抵消偶发的UDP丢包
+function rollback_send_local_input(frame,packed)
+    local resend_count = 3
+    local message = tostring(frame) .. "-" .. tostring(packed)
+    for i = 1,resend_count - 1 do
+        local past_frame = frame - i
+        local past_entry = ROLLBACK_INPUT_STATE_TABLE[past_frame]
+        if past_entry and past_entry["local_packed"] then
+            message = message .. "," .. tostring(past_frame) .. "-" .. tostring(past_entry["local_packed"])
+        end
+    end
+    NETWORK_REMOTE_UDP:send(message)
+end
+
+-- 握手包:同步阶段也用同样的格式发,frame用-1表示"这不是正式对局帧,只是在等你"
+function rollback_send_handshake()
+    NETWORK_REMOTE_UDP:send("-1-0")
+end
+
+-- 收对面发来的所有包,解析出每一帧对面"真实"的输入,写进ROLLBACK_INPUT_STATE_TABLE
+function rollback_receive_remote_inputs()
+    local data = NETWORK_LOCAL_UDP:receive()
+    while data ~= nil do
+        for frame_str,packed_str in data:gmatch("(-?%d+)-(%d+)") do
+            local frame = tonumber(frame_str)
+            local packed = tonumber(packed_str)
+            if frame ~= nil and frame >= 0 then
+                ROLLBACK_INPUT_STATE_TABLE[frame] = ROLLBACK_INPUT_STATE_TABLE[frame] or {}
+                ROLLBACK_INPUT_STATE_TABLE[frame]["remote_packed"] = packed
+                ROLLBACK_INPUT_STATE_TABLE[frame]["remote_confirmed"] = true
+                if frame > ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME then
+                    ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME = frame
+                end
+            end
+        end
+        data = NETWORK_LOCAL_UDP:receive()
+    end
+end
+
+-- GGPO经典预测:这一帧如果已经收到对面真实输入就用真实的,
+-- 否则假设"对面还在继续刚才的动作",沿用最近一次已知(真实或预测)的输入
+function rollback_predicted_remote_packed(frame)
+    local entry = ROLLBACK_INPUT_STATE_TABLE[frame]
+    if entry and entry["remote_confirmed"] then
+        return entry["remote_packed"]
+    end
+    if entry and entry["remote_predicted"] then
+        return entry["remote_predicted"]
+    end
+    local look_back_frame = frame - 1
+    while look_back_frame >= 0 do
+        local look_back_entry = ROLLBACK_INPUT_STATE_TABLE[look_back_frame]
+        if look_back_entry then
+            if look_back_entry["remote_confirmed"] then
+                return look_back_entry["remote_packed"]
+            elseif look_back_entry["remote_predicted"] then
+                return look_back_entry["remote_predicted"]
+            end
+        end
+        look_back_frame = look_back_frame - 1
+    end
+    return 0 -- 刚开局,完全没有任何对面数据:当作什么都没按
+end
+
+-- 把frame这一帧"该用的对面输入"(真实或预测)写进ROLLBACK_INPUT_TABLE,
+-- input_sys.lua里"network"控制器分支读到的就是这一帧的值
+function rollback_apply_remote_input_for_frame(frame)
+    local packed = rollback_predicted_remote_packed(frame)
+    local entry = ROLLBACK_INPUT_STATE_TABLE[frame]
+    if entry and not entry["remote_confirmed"] then
+        entry["remote_predicted"] = packed
+    end
+    rollback_unpack_command_table(packed,ROLLBACK_INPUT_TABLE)
+end
+
+-- 对局中如果预测窗口超过上限(太久没等到对面真实输入),就要暂停等同步;
+-- 开局阶段(还一帧都没收到过)也算在"需要同步"里,这样握手和中途失步能共用一套判断
+function rollback_is_synchronizing()
+    if ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME < 0 then
+        return true
+    end
+    return (ROLLBACK_CURRENT_FRAME - ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME) > ROLLBACK_MAX_PREDICTION_FRAMES
+end
+
+-- 通用深拷贝,用于给LP/RP/舞台打快照。
+-- 函数/userdata(行为闭包、love的Image/Source/Joystick等)按引用保留,不深拷贝,
+-- 因为它们是"行为"或底层资源,不是需要回滚的模拟状态。
+function rollback_deep_copy_state(value,seen)
+    local value_type = type(value)
+    if value_type ~= "table" then
+        return value
+    end
+    seen = seen or {}
+    if seen[value] then
+        return seen[value]
+    end
+    local copy = {}
+    seen[value] = copy
+    for k,v in pairs(value) do
+        copy[rollback_deep_copy_state(k,seen)] = rollback_deep_copy_state(v,seen)
+    end
+    return copy
+end
+
+-- 把src的内容原地覆盖进dst(保持dst这个table的身份不变,
+-- 这样别处拿着obj_char_game_scene_char_LP这类引用的代码不用重新获取引用)
+function rollback_restore_table_in_place(dst,src)
+    for k,_ in pairs(dst) do
+        dst[k] = nil
+    end
+    for k,v in pairs(src) do
+        if type(v) == "table" then
+            dst[k] = rollback_deep_copy_state(v)
+        else
+            dst[k] = v
+        end
+    end
+end
+
+-- 给frame这一帧"开始模拟之前"的状态打快照(LP/RP/舞台)
+function rollback_snapshot_state(frame)
+    ROLLBACK_GAME_CACHE_TABLE[frame] = {
+        char_LP = rollback_deep_copy_state(obj_char_game_scene_char_LP),
+        char_RP = rollback_deep_copy_state(obj_char_game_scene_char_RP),
+        stage = rollback_deep_copy_state(obj_stage_game_scene_main)
+    }
+end
+
+-- 把frame这一帧"开始模拟之前"的状态恢复回去
+function rollback_restore_state(frame)
+    local snapshot = ROLLBACK_GAME_CACHE_TABLE[frame]
+    if not snapshot then
+        return false
+    end
+    rollback_restore_table_in_place(obj_char_game_scene_char_LP,snapshot.char_LP)
+    rollback_restore_table_in_place(obj_char_game_scene_char_RP,snapshot.char_RP)
+    rollback_restore_table_in_place(obj_stage_game_scene_main,snapshot.stage)
+    return true
+end
+
+-- 清理太旧、已经不可能再回滚到的历史记录,避免表越打越大
+function rollback_trim_history(before_frame)
+    for frame,_ in pairs(ROLLBACK_INPUT_STATE_TABLE) do
+        if frame < before_frame then
+            ROLLBACK_INPUT_STATE_TABLE[frame] = nil
+        end
+    end
+    for frame,_ in pairs(ROLLBACK_GAME_CACHE_TABLE) do
+        if frame < before_frame then
+            ROLLBACK_GAME_CACHE_TABLE[frame] = nil
+        end
+    end
+end
+
+-- 核心回滚:在[0,frame]范围内找"预测值和对面真实值不一致"的最早一帧;
+-- 找到就恢复到那一帧开始前的状态,再用simulate_frame_function逐帧
+-- 重新模拟回到frame(重新模拟期间ROLLBACK_RESIMULATING=true)。
+-- simulate_frame_function:不带参数的函数,跑"一帧"确定性模拟。
+function rollback_step_and_resync(frame,simulate_frame_function)
+    local earliest_mismatch_frame = nil
+    for check_frame = frame,0,-1 do
+        local entry = ROLLBACK_INPUT_STATE_TABLE[check_frame]
+        if not entry or not ROLLBACK_GAME_CACHE_TABLE[check_frame] then
+            break -- 再往前没有快照了,没法回滚得更远
+        end
+        if entry["remote_confirmed"] and entry["remote_predicted"]
+        and entry["remote_predicted"] ~= entry["remote_packed"] then
+            earliest_mismatch_frame = check_frame
+        end
+    end
+    if not earliest_mismatch_frame then
+        return false
+    end
+    ROLLBACK_RESIMULATING = true
+    ROLLBACK_LAST_ROLLBACK_FRAME = earliest_mismatch_frame
+    rollback_restore_state(earliest_mismatch_frame)
+    for resim_frame = earliest_mismatch_frame,frame do
+        rollback_apply_remote_input_for_frame(resim_frame)
+        -- 刷新这一帧的快照:后续如果还要再回滚,用的是修正后的轨迹
+        rollback_snapshot_state(resim_frame)
+        simulate_frame_function()
+    end
+    ROLLBACK_RESIMULATING = false
+    return true
+end

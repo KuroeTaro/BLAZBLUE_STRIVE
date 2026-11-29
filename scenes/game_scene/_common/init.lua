@@ -214,6 +214,12 @@ function load_game_scene_announcer_HUD_obj()
     obj_HUD_game_scene_background_gauge["LCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_background_gauge["LCD"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_background_gauge["state"] = "default"
+    -- rollback_data_synchronizing(联机对战:输入同步/回滚追不上时,暂停游戏用的屏幕中央提示)
+    obj_HUD_game_scene_rollback_data_synchronizing = {0,0,nil,0,1,1,0,0}
+    obj_HUD_game_scene_rollback_data_synchronizing["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_HUD_game_scene_rollback_data_synchronizing["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_HUD_game_scene_rollback_data_synchronizing["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_HUD_game_scene_rollback_data_synchronizing["state"] = "default"
 end
 function load_game_scene_announcer_HUD_anim()
     -- solid_ease_in
@@ -248,6 +254,22 @@ function load_game_scene_announcer_HUD_anim()
     anim_UI_point_linear_game_scene_timer_ease_out_opacity_1_0["length"] = 10
     anim_UI_point_linear_game_scene_timer_ease_out_opacity_1_0["loop"] = false
     anim_UI_point_linear_game_scene_timer_ease_out_opacity_1_0["fix_type"] = true
+    -- rollback_sync_ease_in(联机同步提示淡入)
+    anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1 = {}
+    anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1[0] = {0,15}
+    anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1[15] = {1,15}
+    anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1["prop"] = 4
+    anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1["length"] = 15
+    anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1["loop"] = false
+    anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1["fix_type"] = true
+    -- rollback_sync_ease_out(联机同步提示淡出)
+    anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0 = {}
+    anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0[0] = {1,15}
+    anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0[15] = {0,15}
+    anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0["prop"] = 4
+    anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0["length"] = 15
+    anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0["loop"] = false
+    anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0["fix_type"] = true
     -- overdrive_brighness_ease_in
     anim_char_point_linear_game_scene_overdrive_brightness_ease_in = {}
     anim_char_point_linear_game_scene_overdrive_brightness_ease_in[0] = {0,32}

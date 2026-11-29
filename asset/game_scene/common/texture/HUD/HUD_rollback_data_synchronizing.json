@@ -1,0 +1,20 @@
+{"frames": {
+
+0:
+{
+	"frame": {"x":0,"y":0,"w":500,"h":240},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":500,"h":240},
+	"sourceSize": {"w":500,"h":240}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "spritesheet.png",
+	"format": "RGBA8888",
+	"size": {"w":500,"h":240},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:99071a039fb1886e331d62c3edc2aa81:c0815a0a495ec92ce5e0cfc32cee76e6:729adc6043343cfda41c447ce8f464d6$"
+}
+}

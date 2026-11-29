@@ -208,6 +208,26 @@ function draw_game_scene_main()
     draw_game_scene_char_RP_hitbox()
     -- 绘制ease in black solid
     draw_solid(obj_UI_game_scene_black_solid)
+    -- 绘制联机同步提示(屏幕中央,简单文字,opacity由point_linear_anim驱动)
+    draw_game_scene_HUD_rollback_data_synchronizing()
+end
+-- 联机对战:输入同步/回滚追不上时,在屏幕中央提示"同步中",
+-- 没有做专门的贴图资源,先用文字占位,后续可以换成正式美术
+function draw_game_scene_HUD_rollback_data_synchronizing()
+    local obj = obj_HUD_game_scene_rollback_data_synchronizing
+    local opacity = obj[4]
+    if opacity == 0 then
+        return
+    end
+    local text = "SYNCHRONIZING..."
+    local font = love.graphics.getFont()
+    local w = love.graphics.getWidth()
+    local h = love.graphics.getHeight()
+    local text_width = font:getWidth(text)
+    local text_height = font:getHeight()
+    love.graphics.setColor(1,1,1,opacity)
+    love.graphics.print(text,w/2 - text_width/2,h/2 - text_height/2)
+    love.graphics.setColor(1,1,1,1)
 end
 -- x_y_z_opacity_sx_sy_r_f
 function draw_game_scene_add_to_sprite_batch_round_timer(

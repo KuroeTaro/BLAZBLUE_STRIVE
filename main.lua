@@ -136,6 +136,7 @@ function love.update()
 	DEBUG_GC_TIME = love.timer.getTime() - gc_time
 	-- trainning_mode_debug_low_ver
 	-- change_later
+	set_debug_game_mode()
 	set_pause()
 	set_show_info()
 	set_show_hitbox()

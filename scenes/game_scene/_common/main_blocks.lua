@@ -519,11 +519,79 @@ function update_game_scene_local_match_before_ease_in()
     update_game_scene_char_RP()
 end
 -- online_match
+-- 输入通过 rollback_netcode.lua 收发,预测/回滚算法见该文件注释。
+-- before_ease_in/black_solid_ease_in/annoucer_ease_in/wallbreak这几段过场
+-- 没有命中判定,只保持帧号和输入序列连续(不打快照,不做回滚);
+-- 真正会修正错误预测、触发重新模拟的回滚只发生在 rollback_online_match_main_core 里,
+-- 由 update_game_scene_online_match_main 驱动。
+
+-- 过场阶段用:收发+预测这一帧的对面输入,不打快照(过场没有命中判定,不需要回滚)
+function rollback_online_match_advance_intro_frame()
+    rollback_receive_remote_inputs()
+    local frame = ROLLBACK_CURRENT_FRAME
+    local local_packed = rollback_record_local_input(frame)
+    rollback_send_local_input(frame,local_packed)
+    rollback_apply_remote_input_for_frame(frame)
+    ROLLBACK_CURRENT_FRAME = frame + 1
+end
+
+-- 用于检测如果当前输入同步/回滚追不上(或者还没完成开局握手)时暂停游戏的update_block:
+-- ease_in HUD_rollback_data_synchronizing在屏幕中央,同步结束后ease_out,再继续游戏
 function update_game_scene_online_match_synchronizing()
-    update_game_scene_char_LP()
-    update_game_scene_char_RP()
+    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
+    if not NETWORK_ROLLBACK_INITED then
+        init_rollback_netcode()
+        NETWORK_ROLLBACK_INITED = true
+    end
+    -- 握手/失步重连阶段:只收发,不跑游戏模拟
+    rollback_receive_remote_inputs()
+    rollback_send_handshake()
+    local obj = obj_HUD_game_scene_rollback_data_synchronizing
+    if obj["state"] == "ease_in" then
+        point_linear_animator(
+            obj,anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1
+        )
+        if get_point_linear_anim_end_state(
+            obj,anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1
+        ) then
+            obj["state"] = "holding"
+        end
+    elseif obj["state"] == "holding" then
+        if not rollback_is_synchronizing() then
+            init_point_linear_anim_with(
+                obj,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
+            )
+            obj["state"] = "ease_out"
+        end
+    elseif obj["state"] == "ease_out" then
+        point_linear_animator(
+            obj,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
+        )
+        if get_point_linear_anim_end_state(
+            obj,anim_UI_point_linear_game_scene_rollback_sync_ease_out_opacity_1_0
+        ) then
+            obj["state"] = "default"
+            if NETWORK_ROLLBACK_MATCH_STARTED then
+                -- 对局中途失步,追上后回到战斗
+                current_update_block = update_game_scene_online_match_main
+            else
+                -- 开局握手完成,第一次进入正式对局流程
+                NETWORK_ROLLBACK_MATCH_STARTED = true
+                SCENE_TIMER = 0
+                ROLLBACK_CURRENT_FRAME = 0
+                current_update_block = update_game_scene_online_match_before_ease_in
+            end
+        end
+    else
+        -- 刚被切入这个update_block(第一次开局,或者main里检测到失步跳回来的)
+        init_point_linear_anim_with(
+            obj,anim_UI_point_linear_game_scene_rollback_sync_ease_in_opacity_0_1
+        )
+        obj["state"] = "ease_in"
+    end
 end
 function update_game_scene_online_match_before_ease_in()
+    rollback_online_match_advance_intro_frame()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     -- 状态出口
@@ -533,16 +601,17 @@ function update_game_scene_online_match_before_ease_in()
             obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
         )
         if not TRAINING_MODE_CONFIG["announcer"] then
-            current_update_block = update_game_scene_training_black_solid_ease_in
+            current_update_block = update_game_scene_online_match_black_solid_ease_in
             common_game_scene_HUD_toggle_dynamic(1)
         else
-            current_update_block = update_game_scene_training_annoucer_ease_in
+            current_update_block = update_game_scene_online_match_annoucer_ease_in
             common_game_scene_HUD_toggle_ease_in(1)
             play_obj_audio(audio_SFX_game_scene_common["annoucer_ease_in"])
         end
     end
 end
 function update_game_scene_online_match_black_solid_ease_in()
+    rollback_online_match_advance_intro_frame()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
@@ -556,12 +625,13 @@ function update_game_scene_online_match_black_solid_ease_in()
     )
     then
         SCENE_TIMER = 0
-        current_update_block = update_game_scene_training_main
+        current_update_block = update_game_scene_online_match_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
     end
 end
 function update_game_scene_online_match_annoucer_ease_in()
+    rollback_online_match_advance_intro_frame()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
@@ -636,14 +706,14 @@ function update_game_scene_online_match_annoucer_ease_in()
     elseif SCENE_TIMER == 180 then
         SCENE_TIMER = 0
         -- 改变char_LP RP的状态到可运行
-        current_update_block = update_game_scene_training_main
+        current_update_block = update_game_scene_online_match_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
         obj_char_game_scene_char_LP["input_sys_state"] = "load" -- none_save_load
         obj_char_game_scene_char_RP["input_sys_state"] = "load" -- none_save_load
         obj_char_game_scene_char_LP["input_sys_state_negative_edge"] = "load" -- none_save_load
         obj_char_game_scene_char_RP["input_sys_state_negative_edge"] = "load" -- none_save_load
-        update_game_scene_training_main()
+        update_game_scene_online_match_main()
         -- HUD
         common_game_scene_HUD_toggle_dynamic(1)
         common_game_scene_HUD_toggle_ease_in(0)
@@ -652,6 +722,29 @@ function update_game_scene_online_match_annoucer_ease_in()
     end
 end
 function update_game_scene_online_match_main()
+    rollback_receive_remote_inputs()
+    local frame = ROLLBACK_CURRENT_FRAME
+    rollback_snapshot_state(frame)
+    local local_packed = rollback_record_local_input(frame)
+    rollback_send_local_input(frame,local_packed)
+    rollback_apply_remote_input_for_frame(frame)
+    rollback_online_match_main_core()
+    -- 检查刚刚收到的对面"真实"输入里有没有和之前预测不一致的帧,
+    -- 有的话就回滚到那一帧重新模拟到现在
+    rollback_step_and_resync(frame,rollback_online_match_main_core)
+    rollback_trim_history(frame - ROLLBACK_MAX_PREDICTION_FRAMES)
+    ROLLBACK_CURRENT_FRAME = frame + 1
+    if rollback_is_synchronizing() then
+        obj_HUD_game_scene_rollback_data_synchronizing["state"] = "default"
+        current_update_block = update_game_scene_online_match_synchronizing
+    end
+end
+-- online_match的确定性模拟核心,正常推进和回滚重新模拟都调用这一个函数。
+-- 和training_main几乎一致,只是去掉了"训练模式假人"相关的DEBUG_TRAINNING_*覆盖逻辑
+-- (在线对战双方都是真实玩家输入,不应该被这些调试开关影响),
+-- 并且把SCENE_TIMER/场景遮罩循环这类纯表现、与命中判定无关的状态在重新模拟时跳过,
+-- 避免回滚时被多算。
+function rollback_online_match_main_core()
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
     -- 更新VFX
     -- loop * COLLIDE_TICK
@@ -670,17 +763,12 @@ function update_game_scene_online_match_main()
     -- 取整飞行道具位置
     -- 更新HUD
     -- 更新场景
-    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
-    SCENE_TIMER = SCENE_TIMER + 1
+    if not ROLLBACK_RESIMULATING then
+        state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
+        SCENE_TIMER = SCENE_TIMER + 1
+    end
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
-    -- debug_delete_after
-    if DEBUG_TRAINNING_SPAWN_STATE == "Pressing" and DEBUG_TRAINNING_TOGGLE then
-        SCENE_TIMER = 5
-        common_game_scene_init_chars_trainning()
-        current_update_block = update_game_scene_training_before_ease_in
-        return
-    end
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
     -- 会被game_speed限制
     state_machine_char_game_scene_char_LP_input_sys_cache()
@@ -689,23 +777,6 @@ function update_game_scene_online_match_main()
     state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
     common_game_scene_update_input_sys_direction(char_LP,char_RP)
     common_game_scene_update_input_sys_direction(char_RP,char_LP)
-    -- debug_delete_after
-    if DEBUG_TRAINNING_TOGGLE then
-        INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"] = "Released"
-        INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"] = "Released"
-        INPUT_SYS_CURRENT_COMMAND_STATE["R"]["up"] = "Released"
-        INPUT_SYS_CURRENT_COMMAND_STATE["R"]["down"] = "Released"
-        if DEBUG_TRAINNING_HEIGHT == 2 then
-            INPUT_SYS_CURRENT_COMMAND_STATE["R"]["down"] = "Holding"
-        elseif DEBUG_TRAINNING_HEIGHT == 8 then
-            INPUT_SYS_CURRENT_COMMAND_STATE["R"]["up"] = "Holding"
-        end
-        obj_char_game_scene_char_RP["direction_input"] = DEBUG_TRAINNING_HEIGHT
-        if obj_char_game_scene_char_RP["state"] == "wallstick" or
-        obj_char_game_scene_char_RP["state"] == "knockdown" then
-            obj_char_game_scene_char_RP["direction_input"] = DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS
-        end
-    end
     -- game_speed_countdown
     -- countdown -> game_speed_application(last_frame) -> actual_use(apply_on_character_update_and_objects_intercation)
     common_update_game_scene_char_game_speed_abnormal_realtime_countdown(char_LP)
@@ -714,25 +785,6 @@ function update_game_scene_online_match_main()
     -- 更新角色
     -- -> uncommon_countdown -> uncommon_state_application(current_frame_by_character_update) -> actual_use(apply_on_objects_intercation)
     update_game_scene_char()
-    -- debug_delete_after
-    if DEBUG_TRAINNING_TOGGLE then
-        if DEBUG_TRAINNING_BLOCK ~= 0 and obj_char_game_scene_char_RP["hurt_state_target"] == "idle" then
-            if DEBUG_TRAINNING_HEIGHT == 2 then
-                obj_char_game_scene_char_RP["direction_input"] = 1
-            elseif DEBUG_TRAINNING_HEIGHT == 5 then
-                obj_char_game_scene_char_RP["direction_input"] = 4
-            elseif DEBUG_TRAINNING_HEIGHT == 8 then
-                obj_char_game_scene_char_RP["direction_input"] = 4
-            end
-            if DEBUG_TRAINNING_BLOCK == 2 then
-                INPUT_SYS_CURRENT_COMMAND_STATE["R"]["correction_left"] = "Holding"
-                INPUT_SYS_CURRENT_COMMAND_STATE["R"]["correction_right"] = "Holding"
-            end
-        end
-        if DEBUG_TRAINNING_COUNTER and obj_char_game_scene_char_RP["hurt_state_target"] ~= "unblock" then
-            obj_char_game_scene_char_RP["hurt_state_target"] = "counter"
-        end
-    end
     local char_LP_velocity = char_LP["velocity"]
     local char_RP_velocity = char_RP["velocity"]
     local char_LP_final_game_speed = common_game_scene_get_character_effective_game_speed(char_LP)
@@ -891,44 +943,6 @@ function update_game_scene_online_match_main()
         if LP_hurt_throw_accur and RP_hurt_throw_accur then
             common_update_game_scene_char_throw_clash()
         end
-        -- debug_delete_after
-        if (DEBUG_TRAINNING_THROW_CLASH and DEBUG_TRAINNING_TOGGLE) then
-            if (char_LP["state"] == "throw_testing" and char_RP["state"] == "throw_tested") then
-                char_LP["state"] = "throw_teched"
-                char_LP["physics_lock"] = false
-                char_LP["character_animation"] = load_game_scene_anim_char_common_0_Launcher_throw_tech(
-                    char_LP,char_RP,"teched"
-                )
-                init_character_anim_with(
-                    char_LP,char_LP["character_animation"]
-                )
-                char_RP["state"] = "throw_teching"
-                char_RP["physics_lock"] = false
-                char_RP["character_animation"] = load_game_scene_anim_char_common_0_Launcher_throw_tech(
-                    char_RP,char_LP,"teching"
-                )
-                init_character_anim_with(
-                    char_RP,char_RP["character_animation"]
-                )
-            elseif (char_RP["state"] == "throw_testing" and char_LP["state"] == "throw_tested") then
-                char_RP["state"] = "throw_teched"
-                char_RP["physics_lock"] = false
-                char_RP["character_animation"] = load_game_scene_anim_char_common_0_Launcher_throw_tech(
-                    char_RP,char_LP,"teched"
-                )
-                init_character_anim_with(
-                    char_RP,char_RP["character_animation"]
-                )
-                char_LP["state"] = "throw_teching"
-                char_LP["physics_lock"] = false
-                char_LP["character_animation"] = load_game_scene_anim_char_common_0_Launcher_throw_tech(
-                    char_LP,char_RP,"teching"
-                )
-                init_character_anim_with(
-                    char_LP,char_LP["character_animation"]
-                )
-            end
-        end
         -- 保留双康后的LP_hurt_strike_accur RP_hurt_strike_accur
         local LP_hurt_strike_accur = collision_strike_hit_confirm_test(char_RP,char_LP) -- (obj_hit,obj_hurt)
         local RP_hurt_strike_accur = collision_strike_hit_confirm_test(char_LP,char_RP)
@@ -1005,20 +1019,15 @@ function update_game_scene_online_match_main()
     update_character_frame_info(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
     if obj_stage_game_scene_main["state"] == "wallbreak" then
-        current_update_block = update_game_scene_training_wallbreak
+        current_update_block = update_game_scene_online_match_wallbreak
     end
 end
 function update_game_scene_online_match_wallbreak()
+    rollback_online_match_advance_intro_frame()
     local obj_stage_main = obj_stage_game_scene_main
     -- movie_cover_loop
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     SCENE_TIMER = SCENE_TIMER + 1
-    if DEBUG_TRAINNING_SPAWN_STATE == "Pressing" and DEBUG_TRAINNING_TOGGLE then
-        SCENE_TIMER = 5
-        common_game_scene_init_chars_trainning()
-        current_update_block = update_game_scene_training_before_ease_in
-        return
-    end
     -- character
     -- update_game_scene_char_LP_projectile()
     -- update_game_scene_char_LP_VFX()
@@ -1034,7 +1043,7 @@ function update_game_scene_online_match_wallbreak()
             obj_stage_main["wallbreak_hit_side_obj_char"],
             obj_stage_main["wallbreak_hurt_side_obj_char"]
         )
-        current_update_block = update_game_scene_training_main
+        current_update_block = update_game_scene_online_match_main
     end
 end
 -- sub_function

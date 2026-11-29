@@ -1,3 +1,56 @@
+-- 小键盘1/2/3切换当前GAME_MODE(1=训练 2=本地 3=联机),方便单机调试三套update_block
+-- 注意:这只是切换"当前模拟用哪一套update_block",角色/舞台沿用当前game_scene里已经
+-- 加载好的那一份,不会重新走选人/读图流程;切到联机(kp3)会重置回滚状态并进入
+-- update_game_scene_online_match_synchronizing(先走一次开局握手)
+function set_debug_game_mode()
+    local switch =
+    {
+        ["Released"] = function()
+            if love.keyboard.isDown("kp1") then
+                DEBUG_GAME_MODE_STATE = "Pressing"
+                GAME_MODE = 0
+                SCENE_TIMER = 0
+                common_game_scene_init_chars_trainning()
+                current_update_block = update_game_scene_training_before_ease_in
+            elseif love.keyboard.isDown("kp2") then
+                DEBUG_GAME_MODE_STATE = "Pressing"
+                GAME_MODE = 1
+                SCENE_TIMER = 0
+                current_update_block = update_game_scene_local_match_before_ease_in
+            elseif love.keyboard.isDown("kp3") then
+                DEBUG_GAME_MODE_STATE = "Pressing"
+                GAME_MODE = 2
+                SCENE_TIMER = 0
+                ROLLBACK_CURRENT_FRAME = 0
+                NETWORK_ROLLBACK_INITED = false
+                NETWORK_ROLLBACK_MATCH_STARTED = false
+                obj_HUD_game_scene_rollback_data_synchronizing["state"] = "default"
+                current_update_block = update_game_scene_online_match_synchronizing
+            end
+        end,
+        ["Releasing"] = function()
+            if love.keyboard.isDown("kp1") or love.keyboard.isDown("kp2") or love.keyboard.isDown("kp3") then
+                DEBUG_GAME_MODE_STATE = "Pressing"
+            else
+                DEBUG_GAME_MODE_STATE = "Released"
+            end
+        end,
+        ["Pressing"] = function()
+            if love.keyboard.isDown("kp1") or love.keyboard.isDown("kp2") or love.keyboard.isDown("kp3") then
+                DEBUG_GAME_MODE_STATE = "Holding"
+            else
+                DEBUG_GAME_MODE_STATE = "Releasing"
+            end
+        end,
+        ["Holding"] = function()
+            if not (love.keyboard.isDown("kp1") or love.keyboard.isDown("kp2") or love.keyboard.isDown("kp3")) then
+                DEBUG_GAME_MODE_STATE = "Releasing"
+            end
+        end
+    }
+    local this_function = switch[DEBUG_GAME_MODE_STATE]
+    if this_function then this_function() end
+end
 function set_pause()
     local switch =
     {

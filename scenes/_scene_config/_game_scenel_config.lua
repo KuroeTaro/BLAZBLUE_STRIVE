@@ -16,6 +16,17 @@ NETWORK_OTHER_SIDE = "R"
 ROLLBACK_INPUT_TABLE = {}
 ROLLBACK_INPUT_STATE_TABLE = {}
 ROLLBACK_GAME_CACHE_TABLE = {}
+-- rollback_netcode(GGPO风格输入预测/回滚,详见 rollback_netcode.lua)
+NETWORK_LOCAL_IP = "127.0.0.1"
+NETWORK_LOCAL_PORT = 28960
+NETWORK_REMOTE_IP = "127.0.0.1"
+NETWORK_REMOTE_PORT = 28961
+ROLLBACK_MAX_PREDICTION_FRAMES = 8 -- 预测超过这么多帧还没等到对面确认输入就暂停同步
+ROLLBACK_CURRENT_FRAME = 0 -- 本机已经模拟到的帧号,进入online_match时清零
+ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME = -1 -- 已确认(非预测)的对方最新帧号
+ROLLBACK_RESIMULATING = false -- 回滚重新模拟期间为true,方便特效/音效代码跳过重复触发
+NETWORK_ROLLBACK_INITED = false -- 本局UDP是否已经建立
+NETWORK_ROLLBACK_MATCH_STARTED = false -- 是否已经完成过一次开局握手同步
 -- draw & HUD
 ROUND_COUNTER = 1
 ROUND_FT = 2
