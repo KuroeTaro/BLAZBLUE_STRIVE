@@ -33,7 +33,6 @@ function love.update(dt)
 	if last_data then
 		local p = split(last_data, '-')
 		redX, redY = p[1], p[2]
-		print(last_data)
 	end
 end
 
