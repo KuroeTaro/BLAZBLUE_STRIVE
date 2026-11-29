@@ -1,5 +1,5 @@
 local socket = require "socket"
-local address, port = "172.16.0.99", 15111
+local address, port = "100.64.35.24", 15111
 udp = socket.udp()
 udp:setpeername(address, port)
 udp:settimeout(0)

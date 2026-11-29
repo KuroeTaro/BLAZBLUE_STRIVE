@@ -1,6 +1,6 @@
 local socket = require('socket')
 udp = socket.udp()
-udp:setsockname("172.16.0.99", 15111)
+udp:setsockname("100.107.251.49", 15111)
 udp:settimeout(0)
 
 local greenX, greenY = '100', '100'
