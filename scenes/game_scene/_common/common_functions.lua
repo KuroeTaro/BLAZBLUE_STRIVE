@@ -2172,3 +2172,34 @@ function common_game_scene_init_chars_trainning()
     end
     preset_game_scene_training()
 end
+-- online_match(以及之后local_match接上时也能直接用)的"新一局比赛开始"初始化。
+-- 这个函数要解决的问题:之前的联机流程里,角色/舞台的初始状态完全来自
+-- char_select->load_scene->game_scene这条异步的场景切换(每台机器各走各的真实时钟,
+-- 耗时不保证一致),直到握手完成那一刻都没有一次"双方都执行同一段确定性代码、
+-- 把状态拉回到完全相同的起点"的步骤——全靠"加载时写的是同一批硬编码默认值"这个隐性假设
+-- 撑着,一旦以后加了对局中/局间的其他逻辑(连不上重连、下一局不重新走场景切换等),
+-- 这个隐性假设随时可能被破坏,回滚算法的"同输入同状态"前提也就没了保证。
+-- 所以显式写一个"和训练模式debug重置"对应的match版本,在开局握手完成(双方都确认同步)
+-- 那一刻被双方各自调用一次,不依赖任何本机实时输入或本机独有状态,保证两边跑完
+-- 这个函数后内存里的角色/舞台状态逐字节一致。
+-- 和训练模式版本的关键区别:不读取DEBUG_TRAINNING_SPAWN_*(那些是靠L侧键盘实时输入
+-- 决定出生点,两台机器的按键状态不可能保证一致,绝对不能用在这里),直接用对称的
+-- 标准开局站位(和load_game_scene_obj_char_LP/RP里硬编码的默认值一致:LP x=-320朝右,
+-- RP x=320朝左)。
+function common_game_scene_init_chars_match()
+    load_game_scene_common_obj()
+    load_game_scene_common_anim()
+    if CHAR_SELECT_LR["L"] == CHAR_SELECT_LR["R"] then
+        obj_char_game_scene_char_RP["brightness"] = -0.5
+        obj_char_game_scene_char_RP["brightness_const"] = -0.5
+        obj_char_game_scene_char_RP["brightness_overdrive_const"] = -0.3
+        obj_char_game_scene_char_RP["contrast"] = 1
+    end
+    ROUND_COUNTER = 1
+    WIN_MARK["L"] = 0
+    WIN_MARK["R"] = 0
+    MATCH_POINT["L"] = 0
+    MATCH_POINT["R"] = 0
+    common_game_scene_HUD_timer_reset()
+    preset_game_scene_match()
+end

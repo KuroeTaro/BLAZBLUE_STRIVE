@@ -641,6 +641,10 @@ function update_game_scene_online_match_synchronizing()
                 current_update_block = update_game_scene_online_match_main
             else
                 -- 开局握手完成,第一次进入正式对局流程
+                -- 关卡/角色初始化:双方各自在这个逻辑上完全相同的时刻调用同一个确定性函数,
+                -- 把状态拉回到完全一致的标准开局起点(不依赖char_select->load_scene这段
+                -- 各走各的真实时钟的异步过程留下的状态),详见common_game_scene_init_chars_match
+                common_game_scene_init_chars_match()
                 if rollback_debug_log_open then
                     rollback_debug_log_open()
                 end
