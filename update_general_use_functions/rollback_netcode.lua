@@ -144,8 +144,19 @@ function rollback_record_local_input(frame)
 end
 
 -- 发送本帧(外加最近几帧)本机输入给对面,多发几帧是为了抵消偶发的UDP丢包
+-- 修复记录:之前这里固定只带3帧冗余(当前帧+过去2帧),但"追不上就卡住等同步"的判断
+-- 阈值ROLLBACK_MAX_PREDICTION_FRAMES是16帧——两个数字不匹配:如果某一帧连续丢了3个包
+-- (现实网络完全可能,尤其经Tailscale中继转发时),这一帧的数据就永久丢失、永远不会再被
+-- 重传,而"是否卡住"的判断只看"目前确认到的最新帧号是否追上",不检查中间有没有"洞",
+-- 只要后面某一帧凑巧被确认上,判断逻辑就认为"追上了",完全不会发现中间那几帧从未被
+-- 真正确认过——于是预测错误的值会一直沿用,直到某次迟来的重传恰好命中、触发一次大跨度
+-- 回滚才被纠正(实测复现过连续71帧的真实位置错位,远超3帧能兜底的范围)。
+-- 现在把重传窗口扩大到和ROLLBACK_MAX_PREDICTION_FRAMES完全对齐:只要这16帧内随便哪个
+-- UDP包能过,这一帧的数据就不会被彻底丢失。这些数据本来就一直留在ROLLBACK_INPUT_STATE_TABLE
+-- 里(rollback_trim_history清理的边界正好也是这同一个阈值),不是新增的内存开销,只是
+-- 把它们都塞进同一个UDP包发出去——16帧的指令数据体量很小,远没有逼近UDP包的实际大小限制。
 function rollback_send_local_input(frame,packed)
-    local resend_count = 3
+    local resend_count = ROLLBACK_MAX_PREDICTION_FRAMES
     local message = tostring(frame) .. "-" .. tostring(packed)
     for i = 1,resend_count - 1 do
         local past_frame = frame - i
