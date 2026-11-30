@@ -1,6 +1,6 @@
 -- [[人类可读源]] 正常 Lua 闭包写法, 运行时**不加载**这个文件.
 -- 改完跑: node tools/netplay/build_game_scene_ops.js
--- 生成物: 见 tools/netplay/build_game_scene_ops.js 里的 PAIRS 映射
+-- 生成物: scenes/game_scene 下同相对路径的文件(本文件在 _source 下, 不会被加载)
 
 -- insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot
 -- 1-8 type life x y velocity projectile_clash_type f
