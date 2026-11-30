@@ -290,6 +290,12 @@ function rollback_receive_remote_inputs()
                 ROLLBACK_INPUT_STATE_TABLE[frame] = ROLLBACK_INPUT_STATE_TABLE[frame] or {}
                 ROLLBACK_INPUT_STATE_TABLE[frame]["remote_packed"] = packed
                 ROLLBACK_INPUT_STATE_TABLE[frame]["remote_confirmed"] = true
+                -- 网络层诊断(见rollback_netlog.lua):记录每个"比之前更新"的确认帧——
+                -- 如果这里显示确认包其实一直在稳定到达,但角色位置/状态还是持续分叉,
+                -- 就说明问题不在"收不到确认",而在"收到确认之后没有正确触发/完成回滚纠正"
+                if frame > ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME and rollback_netlog_confirm then
+                    rollback_netlog_confirm(frame,packed)
+                end
                 if frame > ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME then
                     ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME = frame
                 end
@@ -585,6 +591,11 @@ function rollback_step_and_resync(frame,simulate_frame_function)
     if not earliest_mismatch_frame then
         return false
     end
+    -- 网络层诊断(见rollback_netlog.lua):记录这次回滚纠正的起止帧和跨度——如果两边
+    -- 已经连续分叉很久、这里却一次resync记录都没有,就说明不是"纠正迟迟没触发"
+    -- (netcode层问题),而是从分叉发生那一刻起,回滚机制本身就从未判定出
+    -- remote_predicted和remote_packed不一致(游戏逻辑/预测本身的问题)
+    if rollback_netlog_resync then rollback_netlog_resync(earliest_mismatch_frame,frame) end
     ROLLBACK_RESIMULATING = true
     ROLLBACK_LAST_ROLLBACK_FRAME = earliest_mismatch_frame
     rollback_restore_state(earliest_mismatch_frame)

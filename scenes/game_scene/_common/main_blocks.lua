@@ -578,6 +578,9 @@ function update_game_scene_online_match_synchronizing()
                     if rollback_debug_log_open then
                         rollback_debug_log_open()
                     end
+                    if rollback_netlog_open then
+                        rollback_netlog_open()
+                    end
                     NETWORK_MATCH_STARTED = true
                     SCENE_TIMER = 0
                     ROLLBACK_CURRENT_FRAME = 0
@@ -728,7 +731,13 @@ end
 function update_game_scene_online_match_main()
     rollback_receive_remote_inputs()
     local frame = ROLLBACK_CURRENT_FRAME
-    if rollback_is_synchronizing() then
+    local is_sync = rollback_is_synchronizing()
+    -- 网络层诊断(见rollback_netlog.lua,由NETWORK_DIAGNOSTIC_LOG_ENABLED开关控制):
+    -- 记录这一真实tick是不是在原地卡住等同步,配合confirm/resync记录,排查"连续多帧
+    -- 完全分叉、没有任何回滚纠正介入"这类异常到底是netcode层没触发纠正,还是游戏
+    -- 逻辑层本身就算出了不同结果
+    if rollback_netlog_tick then rollback_netlog_tick(frame,is_sync) end
+    if is_sync then
         -- 卡住期间每个真实帧都重新调用一次rollback_record_local_input,
         -- 它内部会从input delay队列读取,不会丢失卡住期间瞬间按下又松开的操作
         -- (见rollback_netcode.lua里的详细注释)

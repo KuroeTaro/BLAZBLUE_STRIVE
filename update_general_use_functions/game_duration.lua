@@ -65,6 +65,11 @@ function modify_quit_game_reocrd()
         if rollback_debug_log_flush_all then
             rollback_debug_log_flush_all()
         end
+        -- 网络层诊断日志(见rollback_netlog.lua):同样把缓冲区里剩下的行落盘,
+        -- 否则关窗口瞬间内存里攒着没写的那部分诊断记录会直接丢失
+        if rollback_netlog_flush_all then
+            rollback_netlog_flush_all()
+        end
         return false
     end
 end
