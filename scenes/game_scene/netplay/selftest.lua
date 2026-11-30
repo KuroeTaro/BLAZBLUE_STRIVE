@@ -7,7 +7,7 @@ function netplay_selftest_boot()
     NETPLAY.local_side = "L"
     NETPLAY.online = false
     DEBUG_TRAINNING_TOGGLE = false
-    for frame = 0,900 do
+    for frame = 0,1200 do
         netplay_input_set("L",frame,0)
         netplay_input_set("R",frame,0)
     end
@@ -121,7 +121,7 @@ function netplay_selftest_run()
         end
     end
     check("resim mid-wallbreak",same_mid,mid_bad or string.format("%d frames",last - mid))
-    -- 3) 回到 wallbreak 之前: 状态回 main, 世界 hash 与 base 一致
+    -- 3) 回到 wallbreak 之前
     netplay_restore_frame(base)
     local restored = netplay_hash_world()
     check("restore fidelity @base",restored == base_hash,string.format(
@@ -133,7 +133,7 @@ function netplay_selftest_run()
     end
     check("wallbreak undone",obj_stage_game_scene_main["state"] == "main",
         string.format("state=%s",obj_stage_game_scene_main["state"]))
-    -- 4) 从墙破已生效的帧重算: 逐帧一致
+    -- 4) 从墙破已生效的帧重算
     netplay_restore_frame(base + 4)
     netplay_resim_frames(base + 4,last)
     local same_all = true
@@ -164,7 +164,7 @@ function netplay_selftest_run()
     check("replay vfx/sfx count",same_count,"per-frame match")
     check("no duplicate audio",NETPLAY.sfx_play_count == sfx_after_A,
         string.format("after rollback %d -> %d",sfx_after_A,NETPLAY.sfx_play_count))
-    -- 5) 战斗: 拉近距离按 P 打出命中, 检验 VFX / 音效 / 投物
+    -- 5) 战斗: 近身 5P 命中
     for _ = 1,10 do
         netplay_advance()
     end
@@ -213,6 +213,44 @@ function netplay_selftest_run()
     check("vfx count after rollback",netplay_count_vfx() == vfx2[last2],string.format(
         "now=%d want=%d",netplay_count_vfx(),vfx2[last2]
     ))
+    -- 6) 招式冒烟: 逐个按键轮换 120 帧, 再回滚 60 帧重算
+    for _ = 1,10 do
+        netplay_advance()
+    end
+    local base3 = NETPLAY.frame
+    local script = {16,32,64,128,272,512,8192,4096,20,22,18,17}
+    local hashes3 = {}
+    for i = 1,120 do
+        local frame = NETPLAY.frame + 1
+        local slot = (math.floor((i - 1)/6) % #script) + 1
+        local phase_in_slot = (i - 1) % 6
+        local bits = 0
+        if phase_in_slot < 3 then
+            bits = script[slot]
+        end
+        netplay_input_set("L",frame,bits)
+        netplay_input_set("R",frame,0)
+        netplay_advance()
+        hashes3[frame] = NETPLAY.hash[frame]
+    end
+    local last3 = NETPLAY.frame
+    local roll3 = base3 + 60
+    netplay_restore_frame(roll3)
+    netplay_resim_frames(roll3,last3)
+    local same3 = true
+    local bad3 = nil
+    for frame = roll3 + 1,last3 do
+        if NETPLAY.hash[frame] ~= hashes3[frame] then
+            same3 = false
+            if not bad3 then
+                bad3 = string.format("frame %d got %s want %s",frame,
+                    netplay_selftest_hash_text(NETPLAY.hash[frame]),
+                    netplay_selftest_hash_text(hashes3[frame]))
+            end
+        end
+    end
+    check("moves smoke 120f",last3 - base3 == 120,string.format("%d frames",last3 - base3))
+    check("moves rollback resim",same3,bad3 or string.format("%d frames",last3 - roll3))
     netplay_selftest_log(string.format(
         "rollbacks=%d resim_frames=%d roots=%d vfx=%d sfx_played=%d",
         NETPLAY.rollback_count,NETPLAY.resim_frame_count,
@@ -233,11 +271,11 @@ function netplay_selftest_update()
         return
     end
     st.started = true
-    local ok,err = pcall(netplay_selftest_run)
+    local ok,err = xpcall(netplay_selftest_run,debug.traceback)
     if not ok then
         print("[netplay selftest] ERROR " .. tostring(err))
-        print(debug.traceback())
         st.fail_count = 1
     end
     st.done = true
+    love.event.quit((st.fail_count and st.fail_count > 0) and 1 or 0)
 end

@@ -334,6 +334,7 @@ function netplay_init()
         netplay_new()
     end
     netplay_build_roots()
+    netplay_mark_readonly_tables()
     netplay_install_random()
     netplay_wrap_fx_functions()
     NETPLAY.ready = true

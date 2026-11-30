@@ -8,6 +8,29 @@
 --   应用队列(装闭包)                 -> 浅拷贝数组(元素按引用)
 local state_bit = require("bit")
 
+-- 全局只读配置表(hurtbox/pushbox/anchor/...): 绝不能被"原地恢复"写坏
+NETPLAY_READONLY = setmetatable({},{__mode = "k"})
+function netplay_mark_readonly(t,depth)
+    depth = depth or 0
+    if type(t) ~= "table" or depth > 5 or NETPLAY_READONLY[t] then
+        return
+    end
+    NETPLAY_READONLY[t] = true
+    for _,v in pairs(t) do
+        if type(v) == "table" then
+            netplay_mark_readonly(v,depth + 1)
+        end
+    end
+end
+function netplay_mark_readonly_tables()
+    for name,value in pairs(_G) do
+        if type(name) == "string" and type(value) == "table"
+        and name:find("_data_",1,true)
+        then
+            netplay_mark_readonly(value,0)
+        end
+    end
+end
 NETPLAY_CONTAINER_KEYS = {
     projectile_front_table = true,
     projectile_back_table = true,
@@ -135,6 +158,28 @@ function netplay_restore_pure_table(dst,src)
         end
     end
 end
+-- 纯表原地恢复: 保留子表身份, 不破坏多引用(动画表被多处引用)
+function netplay_restore_pure_in_place(dst,src)
+    for k,v in pairs(src) do
+        if type(v) == "table" then
+            local dv = dst[k]
+            if type(dv) == "table" and not NETPLAY_READONLY[dv]
+            and getmetatable(dv) == nil
+            then
+                netplay_restore_pure_in_place(dv,v)
+            else
+                dst[k] = netplay_deepcopy(v)
+            end
+        else
+            dst[k] = v
+        end
+    end
+    for k in pairs(dst) do
+        if src[k] == nil then
+            dst[k] = nil
+        end
+    end
+end
 -- 快照 -> 原地恢复(保持对象身份, 闭包捕获的 self 不会失效)
 function netplay_restore_obj(obj,snap)
     for k,v in pairs(snap) do
@@ -143,9 +188,16 @@ function netplay_restore_obj(obj,snap)
             and not netplay_key_is_behavior(k)
             and not netplay_key_is_ref_list(k)
         if restore_in_place then
-            -- 必须给一份新的纯表: 角色表里的 hurtbox_table/pushbox 等是直接引用
-            -- 全局 config 表的, 原地写会改坏全局数据
-            obj[k] = netplay_deepcopy(v)
+            local dst = obj[k]
+            if type(dst) == "table" and not NETPLAY_READONLY[dst]
+            and getmetatable(dst) == nil
+            then
+                -- 原地恢复: 动画表/子对象被多处引用时, 身份必须保持不变
+                netplay_restore_pure_in_place(dst,v)
+            else
+                -- 只读配置别名: 换成副本, 避免写坏全局数据
+                obj[k] = netplay_deepcopy(v)
+            end
         elseif type(v) == "table" and netplay_key_is_ref_list(k) then
             local list = {}
             for i = 1,#v do

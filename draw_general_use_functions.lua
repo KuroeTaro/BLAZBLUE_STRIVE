@@ -118,7 +118,10 @@ function draw_2d_image_sprite_batch(obj,image_sprite_sheet,quad_name)
     if opacity == 0 then
         return
     end
-    local frame = image_sprite_sheet["frames"][quad_name]
+    local frame = image_sprite_sheet["frames"][quad_name or 0]
+    if frame == nil then
+        return
+    end
     local quad = love.graphics.newQuad(frame[1],frame[2],frame[3],frame[4],frame[5],frame[6])
     image_sprite_sheet["sprite_batch"]:setColor(1,1,1,opacity)
     image_sprite_sheet["sprite_batch"]:add(quad,x,y,r,sx,sy)

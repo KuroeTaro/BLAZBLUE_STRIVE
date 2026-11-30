@@ -224,44 +224,12 @@ function load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_main(
     res["prop_f"] = "f"
     res["anim_length"] = 40
     for i = 0,19 do
-        res[i*2] = function()
-            -- draw_correction
-            obj_projectile[8] = i
-        end
+        res[i*2] = {{"set",{"v",obj_projectile},{"n",8},{"v",i}}}
     end
-    res[0] = function()
-        -- state
-        obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
-        obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
-        if hit_side_test_shot_sys_at_the_ready_ban_state then
-            obj_projectile["projectile_active"] = false
-        end
-        -- draw_correction
-        obj_projectile[8] = 0
-        -- play_SFX
-        play_obj_audio(obj_projectile["hit_whiff_SFX"])
-    end
-    res[1] = function()
-        -- state
-        obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
-        obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
-        if hit_side_test_shot_sys_at_the_ready_ban_state then
-            obj_projectile["projectile_active"] = false
-        end
-    end
-    res[2] = function()
-        -- state
-        obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
-        obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
-        -- collide
-        obj_projectile["hitbox_table"] = {}
-        obj_projectile["projectile_active"] = false
-        -- draw_correction
-        obj_projectile[8] = 1
-    end
-    res[40] = function()
-        -- animation_end
-    end
+    res[0] = {{"set",{"v",obj_projectile},{"n",1},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_reticle"}},{"n",1}}},{"set",{"v",obj_projectile},{"n",2},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_reticle"}},{"n",2}}},{"if",{"v",hit_side_test_shot_sys_at_the_ready_ban_state},{{"set",{"v",obj_projectile},{"s","projectile_active"},{"b",false}}},nil},{"set",{"v",obj_projectile},{"n",8},{"n",0}},{"call",{"g","play_obj_audio"},{{"idx",{"v",obj_projectile},{"s","hit_whiff_SFX"}}}}}
+    res[1] = {{"set",{"v",obj_projectile},{"n",1},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_reticle"}},{"n",1}}},{"set",{"v",obj_projectile},{"n",2},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_reticle"}},{"n",2}}},{"if",{"v",hit_side_test_shot_sys_at_the_ready_ban_state},{{"set",{"v",obj_projectile},{"s","projectile_active"},{"b",false}}},nil}}
+    res[2] = {{"set",{"v",obj_projectile},{"n",1},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_reticle"}},{"n",1}}},{"set",{"v",obj_projectile},{"n",2},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_reticle"}},{"n",2}}},{"set",{"v",obj_projectile},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_projectile},{"s","projectile_active"},{"b",false}},{"set",{"v",obj_projectile},{"n",8},{"n",1}}}
+    res[40] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_ground_block(
@@ -282,85 +250,12 @@ function load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_ground_block(
     res["prop_f"] = "f"
     res["anim_length"] = 12
     res["block_type"] = "normal"
-    res[0] = function()
-        -- state
-        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
-        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
-        hurt_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
-        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
-        hurt_side_obj_char["idle_cancel"] = false
-        -- state_number
-        local hurt_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hurt_side]
-        local hurt_side_FD_block =
-            test_input_sys_press_or_hold(hurt_side_input["correction_left"])
-            or test_input_sys_press_or_hold(hurt_side_input["correction_right"])
-        common_game_scene_projectile_apply_hurt_velocity(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
-            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-            fix_direction,velocity_center
-        )
-        common_game_scene_projectile_apply_damage(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"block",hurt_side_FD_block
-        )
-        -- enemy_friend_interaction
-        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
-        hurt_side_obj_char["wallhurt_wallstickable"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
-        hurt_side_obj_char["strike_inv"] = false
-        hurt_side_obj_char["strike_inv_countdown"] = 0
-        hurt_side_obj_char["throw_inv"] = true
-        hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5
-        hurt_side_obj_char["projectile_inv"] = false
-        hurt_side_obj_char["projectile_inv_countdown"] = 0
-        -- frame_data
-        hurt_side_obj_char["startup_frame"] = 0
-        hurt_side_obj_char["active_frame"] = 0
-        hurt_side_obj_char["recovery_frame"] = 0
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-        -- collide
-        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
-        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-        hurt_side_obj_char["hitbox_table"] = {}
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
-        hurt_side_obj_char["collision_ground_height_offset"] = 0
-        -- draw_correction
-        hurt_side_obj_char[8] = 5
-        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
-        -- insert_VFX
-        insert_VFX_game_scene_stage_smoke_horizontal_shot(
-            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
-            hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][2],0.5,-1,1,0
-        )
-        -- character_uncommon_init
-        character_uncommon_init()
-    end
-    res[3] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 3
-    end
-    res[6] = function()
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-        -- draw_correction
-        hurt_side_obj_char[8] = 2
-    end
-    res[9] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 1
-    end
-    res[10] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 0
-    end
-    res[12] = function()
-        -- animation_end
-    end
+    res[0] = {{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",hurt_side_obj_char},{"s","height"},{"v",height}},{"set",{"v",hurt_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hurt_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hurt_side_obj_char},{"s","idle_cancel"},{"b",false}},{"local","hurt_side_input",{"idx",{"g","INPUT_SYS_CURRENT_COMMAND_STATE"},{"v",hurt_side}}},{"local","hurt_side_FD_block",{"lg","or",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"lv","hurt_side_input"},{"s","correction_left"}}}},{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"lv","hurt_side_input"},{"s","correction_right"}}}}}},{"call",{"g","common_game_scene_projectile_apply_hurt_velocity"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"v",hurt_horizontal_velocity},{"v",hurt_horizontal_friction},{"v",hurt_horizontal_velocity_correction},{"v",hurt_vertical_velocity},{"v",hurt_vertical_gravity},{"v",hurt_vertical_gravity_correction},{"v",fix_direction},{"v",velocity_center}}},{"call",{"g","common_game_scene_projectile_apply_damage"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"s","block"},{"lv","hurt_side_FD_block"}}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstick_on_side"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstickable"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_with_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_without_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreak_adv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv_countdown"},{"bin","+",{"idx",{"v",res},{"s","anim_length"}},{"n",5}}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"idx",{"idx",{"v",hurt_side_pushbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",5}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"idx",{"v",hurt_side_anchor_data},{"v",sprite_sheet}}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hurt_side_obj_char},{"idx",{"idx",{"idx",{"v",hurt_side_VFX_spawn_anchor_data},{"s","stage_VFX_spawn_anchor"}},{"v",sprite_sheet}},{"n",1}},{"idx",{"idx",{"idx",{"v",hurt_side_VFX_spawn_anchor_data},{"s","stage_VFX_spawn_anchor"}},{"v",sprite_sheet}},{"n",2}},{"n",0.5},{"un","-",{"n",1}},{"n",1},{"n",0}}},{"call",{"v",character_uncommon_init},{}}}
+    res[3] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",3}}}
+    res[6] = {{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",2}}}
+    res[9] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",1}}}
+    res[10] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",0}}}
+    res[12] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_air_block(
@@ -406,115 +301,17 @@ function load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_air_block(
     res["prop_f"] = "f"
     res["anim_length"] = 32
     res["block_type"] = "normal"
-    res[0] = function()
-        -- state
-        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
-        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
-        hurt_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
-        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
-        hurt_side_obj_char["idle_cancel"] = false
-        -- state_number
-        local hurt_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hurt_side]
-        local hurt_side_FD_block =
-            test_input_sys_press_or_hold(hurt_side_input["correction_left"])
-            or test_input_sys_press_or_hold(hurt_side_input["correction_right"])
-        common_game_scene_projectile_apply_hurt_velocity(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
-            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-            fix_direction,velocity_center
-        )
-        common_game_scene_projectile_apply_damage(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"block",hurt_side_FD_block
-        )
-        -- enemy_friend_interaction
-        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
-        hurt_side_obj_char["wallhurt_wallstickable"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
-        hurt_side_obj_char["strike_inv"] = false
-        hurt_side_obj_char["strike_inv_countdown"] = 0
-        hurt_side_obj_char["throw_inv"] = true
-        hurt_side_obj_char["throw_inv_countdown"] = 1
-        hurt_side_obj_char["projectile_inv"] = false
-        hurt_side_obj_char["projectile_inv_countdown"] = 0
-        -- frame_data
-        hurt_side_obj_char["startup_frame"] = 0
-        hurt_side_obj_char["active_frame"] = 0
-        hurt_side_obj_char["recovery_frame"] = 0
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-        -- collide
-        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
-        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-        hurt_side_obj_char["hitbox_table"] = {}
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
-        hurt_side_obj_char["collision_ground_height_offset"] = 185
-        -- draw_correction
-        hurt_side_obj_char[8] = 5
-        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
-        -- character_uncommon_init
-        character_uncommon_init()
-    end
-    res[3] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 4
-        -- update
-        update_before_land()
-    end
-    res[6] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 3
-        -- update
-        update_before_land()
-    end
-    res[9] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 2
-        -- update
-        update_before_land()
-    end
-    res[12] = function()
-        -- state
-        hurt_side_obj_char["f"] = 3
-        -- draw_correction
-        hurt_side_obj_char[8] = 4
-        -- update
-        update_before_land()
-    end
-    res[13] = function()
-        -- land_animation_start
-    end
-    res[16] = function()
-        -- collide
-        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][6]
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][6]
-        hurt_side_obj_char["collision_ground_height_offset"] = 0
-        -- draw_correction
-        hurt_side_obj_char[8] = 6
-    end
-    res[22] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][7]
-        -- draw_correction
-        hurt_side_obj_char[8] = 7
-    end
-    res[26] = function()
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-    end
-    res[28] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][8]
-        -- draw_correction
-        hurt_side_obj_char[8] = 8
-    end
-    res[32] = function()
-        -- animation_end
-    end
+    res[0] = {{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",hurt_side_obj_char},{"s","height"},{"v",height}},{"set",{"v",hurt_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hurt_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hurt_side_obj_char},{"s","idle_cancel"},{"b",false}},{"local","hurt_side_input",{"idx",{"g","INPUT_SYS_CURRENT_COMMAND_STATE"},{"v",hurt_side}}},{"local","hurt_side_FD_block",{"lg","or",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"lv","hurt_side_input"},{"s","correction_left"}}}},{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"lv","hurt_side_input"},{"s","correction_right"}}}}}},{"call",{"g","common_game_scene_projectile_apply_hurt_velocity"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"v",hurt_horizontal_velocity},{"v",hurt_horizontal_friction},{"v",hurt_horizontal_velocity_correction},{"v",hurt_vertical_velocity},{"v",hurt_vertical_gravity},{"v",hurt_vertical_gravity_correction},{"v",fix_direction},{"v",velocity_center}}},{"call",{"g","common_game_scene_projectile_apply_damage"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"s","block"},{"lv","hurt_side_FD_block"}}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstick_on_side"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstickable"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_with_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_without_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreak_adv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv_countdown"},{"n",1}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"idx",{"idx",{"v",hurt_side_pushbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",5}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"idx",{"v",hurt_side_anchor_data},{"v",sprite_sheet}}},{"call",{"v",character_uncommon_init},{}}}
+    res[3] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",4}},{"call",{"v",update_before_land},{}}}
+    res[6] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",3}},{"call",{"v",update_before_land},{}}}
+    res[9] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",2}},{"call",{"v",update_before_land},{}}}
+    res[12] = {{"set",{"v",hurt_side_obj_char},{"s","f"},{"n",3}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",4}},{"call",{"v",update_before_land},{}}}
+    res[13] = {}
+    res[16] = {{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"idx",{"idx",{"v",hurt_side_pushbox_data},{"v",sprite_sheet}},{"n",6}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",6}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",6}}}
+    res[22] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",7}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",7}}}
+    res[26] = {{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}}}
+    res[28] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",8}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",8}}}
+    res[32] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_ground_hurt(
@@ -534,85 +331,12 @@ function load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_ground_hurt(
     local hurt_side_VFX_spawn_anchor_data = common_game_scene_get_VFX_spawn_anchor(hurt_side)
     res["prop_f"] = "f"
     res["anim_length"] = 15
-    res[0] = function()
-        -- state
-        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
-        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
-        hurt_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
-        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
-        hurt_side_obj_char["idle_cancel"] = false
-        -- state_number
-        common_game_scene_projectile_apply_hurt_velocity(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
-            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-            fix_direction,velocity_center
-        )
-        common_game_scene_projectile_apply_damage(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"hurt",false
-        )
-        -- enemy_friend_interaction
-        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
-        hurt_side_obj_char["wallhurt_wallstickable"] = true
-        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = true
-        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
-        hurt_side_obj_char["strike_inv"] = false
-        hurt_side_obj_char["strike_inv_countdown"] = 0
-        hurt_side_obj_char["throw_inv"] = true
-        hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5
-        hurt_side_obj_char["projectile_inv"] = false
-        hurt_side_obj_char["projectile_inv_countdown"] = 0
-        -- frame_data
-        hurt_side_obj_char["startup_frame"] = 0
-        hurt_side_obj_char["active_frame"] = 0
-        hurt_side_obj_char["recovery_frame"] = 0
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-        -- collide
-        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
-        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-        hurt_side_obj_char["hitbox_table"] = {}
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
-        hurt_side_obj_char["collision_ground_height_offset"] = 0
-        -- draw_correction
-        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
-        -- insert_VFX
-        insert_VFX_game_scene_stage_smoke_horizontal_shot(
-            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
-            hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][2],0.5,-1,1,0
-        )
-        -- character_uncommon_init
-        character_uncommon_init()
-    end
-    res[1] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][2]
-        -- draw_correction
-        hurt_side_obj_char[8] = 2
-    end
-    res[10] = function()
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-    end
-    res[11] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][1]
-        -- draw_correction
-        hurt_side_obj_char[8] = 1
-    end
-    res[13] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
-        -- draw_correction
-        hurt_side_obj_char[8] = 0
-    end
-    res[15] = function()
-        -- animation_end
-    end
+    res[0] = {{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",hurt_side_obj_char},{"s","height"},{"v",height}},{"set",{"v",hurt_side_obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",hurt_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hurt_side_obj_char},{"s","idle_cancel"},{"b",false}},{"call",{"g","common_game_scene_projectile_apply_hurt_velocity"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"v",hurt_horizontal_velocity},{"v",hurt_horizontal_friction},{"v",hurt_horizontal_velocity_correction},{"v",hurt_vertical_velocity},{"v",hurt_vertical_gravity},{"v",hurt_vertical_gravity_correction},{"v",fix_direction},{"v",velocity_center}}},{"call",{"g","common_game_scene_projectile_apply_damage"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"s","hurt"},{"b",false}}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstick_on_side"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstickable"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_with_wallstick"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_without_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreak_adv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv_countdown"},{"bin","+",{"idx",{"v",res},{"s","anim_length"}},{"n",5}}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"idx",{"idx",{"v",hurt_side_pushbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"call",{"g","common_game_scene_hurt_animation_oscillator_obj_8"},{{"v",hurt_side_obj_char},{"n",0},{"n",1}}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"idx",{"v",hurt_side_anchor_data},{"v",sprite_sheet}}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hurt_side_obj_char},{"idx",{"idx",{"idx",{"v",hurt_side_VFX_spawn_anchor_data},{"s","stage_VFX_spawn_anchor"}},{"v",sprite_sheet}},{"n",1}},{"idx",{"idx",{"idx",{"v",hurt_side_VFX_spawn_anchor_data},{"s","stage_VFX_spawn_anchor"}},{"v",sprite_sheet}},{"n",2}},{"n",0.5},{"un","-",{"n",1}},{"n",1},{"n",0}}},{"call",{"v",character_uncommon_init},{}}}
+    res[1] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",2}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",2}}}
+    res[10] = {{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}}}
+    res[11] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",1}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",1}}}
+    res[13] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",0}}}
+    res[15] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_air_and_OTG_hurt(
@@ -637,157 +361,21 @@ function load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_air_and_OTG_hu
     res["prop_f"] = "f"
     res["anim_length"] = 34
     for i = 0,33 do
-        res[i] = function()
-            update_before_land()
-        end
+        res[i] = {{"call",{"v",update_before_land},{}}}
     end
-    res[0] = function()
-        -- state
-        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
-        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
-        hurt_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
-        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
-        hurt_side_obj_char["idle_cancel"] = false
-        -- state_number
-        common_game_scene_projectile_apply_hurt_velocity(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
-            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-            fix_direction,velocity_center
-        )
-        common_game_scene_projectile_apply_damage(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"hurt",false
-        )
-        -- enemy_friend_interaction
-        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
-        hurt_side_obj_char["wallhurt_wallstickable"] = true
-        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = true
-        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
-        hurt_side_obj_char["self_wallbounce_hurt_animation"] = self_wallbounce_hurt_animation
-        hurt_side_obj_char["self_groundbounce_hurt_animation"] = self_groundbounce_hurt_animation
-        hurt_side_obj_char["self_knockdown_animation"] = self_knockdown_animation
-        hurt_side_obj_char["self_knockdown_recovery_animation"] = self_knockdown_recovery_animation
-        hurt_side_obj_char["strike_inv"] = false
-        hurt_side_obj_char["strike_inv_countdown"] = 0
-        hurt_side_obj_char["throw_inv"] = true
-        hurt_side_obj_char["throw_inv_countdown"] = 1
-        hurt_side_obj_char["projectile_inv"] = false
-        hurt_side_obj_char["projectile_inv_countdown"] = 0
-        -- frame_data
-        hurt_side_obj_char["startup_frame"] = 0
-        hurt_side_obj_char["active_frame"] = 0
-        hurt_side_obj_char["recovery_frame"] = 0
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-        -- collide
-        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
-        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-        hurt_side_obj_char["hitbox_table"] = {}
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
-        hurt_side_obj_char["collision_ground_height_offset"] = 185
-        -- draw_correction
-        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
-        -- update
-        update_before_land()
-        -- character_uncommon_init
-        character_uncommon_init()
-    end
-    res[1] = function()
-        -- state
-        hurt_side_obj_char["state_cache"] = state_cache
-        -- update
-        update_before_land()
-    end
-    res[3] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][1]
-        -- draw_correction
-        hurt_side_obj_char[8] = 2
-        -- update
-        update_before_land()
-    end
-    res[9] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][3]
-        -- draw_correction
-        hurt_side_obj_char[8] = 3
-        -- update
-        update_before_land()
-    end
-    res[12] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 4
-        -- update
-        update_before_land()
-    end
-    res[15] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][5]
-        -- draw_correction
-        hurt_side_obj_char[8] = 5
-        -- update
-        update_before_land()
-    end
-    res[18] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 6
-        -- update
-        update_before_land()
-    end
-    res[21] = function()
-        -- state
-        if hurt_side_obj_char["velocity"][2] <= math.abs(hurt_side_obj_char["velocity"][1])*2 then
-            -- collide
-            hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][7]
-            -- draw_correction
-            hurt_side_obj_char[8] = 7
-        else
-            -- state
-            hurt_side_obj_char["f"] = 15
-            -- draw_correction
-            hurt_side_obj_char[8] = 5
-        end
-        -- update
-        update_before_land()
-    end
-    res[24] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][8]
-        -- draw_correction
-        hurt_side_obj_char[8] = 8
-        -- update
-        update_before_land()
-    end
-    res[27] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][9]
-        -- draw_correction
-        hurt_side_obj_char[8] = 9
-        -- update
-        update_before_land()
-    end
-    res[30] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 10
-        -- update
-        update_before_land()
-    end
-    res[33] = function()
-        -- state
-        hurt_side_obj_char["f"] = 27
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][9]
-        -- draw_correction
-        hurt_side_obj_char[8] = 9
-        -- update
-        update_before_land()
-    end
-    res[34] = function()
-        -- animation_end
-    end
+    res[0] = {{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",hurt_side_obj_char},{"s","height"},{"v",height}},{"set",{"v",hurt_side_obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",hurt_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hurt_side_obj_char},{"s","idle_cancel"},{"b",false}},{"call",{"g","common_game_scene_projectile_apply_hurt_velocity"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"v",hurt_horizontal_velocity},{"v",hurt_horizontal_friction},{"v",hurt_horizontal_velocity_correction},{"v",hurt_vertical_velocity},{"v",hurt_vertical_gravity},{"v",hurt_vertical_gravity_correction},{"v",fix_direction},{"v",velocity_center}}},{"call",{"g","common_game_scene_projectile_apply_damage"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"s","hurt"},{"b",false}}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstick_on_side"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstickable"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_with_wallstick"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_without_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreak_adv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","self_wallbounce_hurt_animation"},{"v",self_wallbounce_hurt_animation}},{"set",{"v",hurt_side_obj_char},{"s","self_groundbounce_hurt_animation"},{"v",self_groundbounce_hurt_animation}},{"set",{"v",hurt_side_obj_char},{"s","self_knockdown_animation"},{"v",self_knockdown_animation}},{"set",{"v",hurt_side_obj_char},{"s","self_knockdown_recovery_animation"},{"v",self_knockdown_recovery_animation}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv_countdown"},{"n",1}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"idx",{"idx",{"v",hurt_side_pushbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"call",{"g","common_game_scene_hurt_animation_oscillator_obj_8"},{{"v",hurt_side_obj_char},{"n",0},{"n",1}}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"idx",{"v",hurt_side_anchor_data},{"v",sprite_sheet}}},{"call",{"v",update_before_land},{}},{"call",{"v",character_uncommon_init},{}}}
+    res[1] = {{"set",{"v",hurt_side_obj_char},{"s","state_cache"},{"v",state_cache}},{"call",{"v",update_before_land},{}}}
+    res[3] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",1}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",2}},{"call",{"v",update_before_land},{}}}
+    res[9] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",3}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",3}},{"call",{"v",update_before_land},{}}}
+    res[12] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",4}},{"call",{"v",update_before_land},{}}}
+    res[15] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",5}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",5}},{"call",{"v",update_before_land},{}}}
+    res[18] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",6}},{"call",{"v",update_before_land},{}}}
+    res[21] = {{"if",{"bin","<=",{"idx",{"idx",{"v",hurt_side_obj_char},{"s","velocity"}},{"n",2}},{"bin","*",{"call",{"mem",{"g","math"},"abs"},{{"idx",{"idx",{"v",hurt_side_obj_char},{"s","velocity"}},{"n",1}}}},{"n",2}}},{{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",7}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",7}}},{{"set",{"v",hurt_side_obj_char},{"s","f"},{"n",15}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",5}}}},{"call",{"v",update_before_land},{}}}
+    res[24] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",8}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",8}},{"call",{"v",update_before_land},{}}}
+    res[27] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",9}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",9}},{"call",{"v",update_before_land},{}}}
+    res[30] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",10}},{"call",{"v",update_before_land},{}}}
+    res[33] = {{"set",{"v",hurt_side_obj_char},{"s","f"},{"n",27}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",9}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",9}},{"call",{"v",update_before_land},{}}}
+    res[34] = {}
     return res
 end
 -- insert_projectile_game_scene_char_TRM_6SP_P
@@ -1037,27 +625,11 @@ function load_game_scene_anim_char_TRM_6SP_P_projectile_spawn(
     local res = {}
     res["prop_f"] = "f"
     res["anim_length"] = 4
-    res[0] = function()
-        obj_projectile["spawn_offset_x"] = 105.0
-        obj_projectile["spawn_offset_y"] = -175.0
-        obj_projectile[8] = 0
-    end
-    res[1] = function()
-        obj_projectile["spawn_offset_x"] = 111.7
-        obj_projectile["spawn_offset_y"] = -175.8
-    end
-    res[2] = function()
-        obj_projectile["spawn_offset_x"] = 118.3
-        obj_projectile["spawn_offset_y"] = -176.6
-        obj_projectile[8] = 1
-    end
-    res[3] = function()
-        obj_projectile["spawn_offset_x"] = 125.0
-        obj_projectile["spawn_offset_y"] = -177.5
-    end
-    res[4] = function()
-        -- animation_end
-    end
+    res[0] = {{"set",{"v",obj_projectile},{"s","spawn_offset_x"},{"n",105.0}},{"set",{"v",obj_projectile},{"s","spawn_offset_y"},{"un","-",{"n",175.0}}},{"set",{"v",obj_projectile},{"n",8},{"n",0}}}
+    res[1] = {{"set",{"v",obj_projectile},{"s","spawn_offset_x"},{"n",111.7}},{"set",{"v",obj_projectile},{"s","spawn_offset_y"},{"un","-",{"n",175.8}}}}
+    res[2] = {{"set",{"v",obj_projectile},{"s","spawn_offset_x"},{"n",118.3}},{"set",{"v",obj_projectile},{"s","spawn_offset_y"},{"un","-",{"n",176.6}}},{"set",{"v",obj_projectile},{"n",8},{"n",1}}}
+    res[3] = {{"set",{"v",obj_projectile},{"s","spawn_offset_x"},{"n",125.0}},{"set",{"v",obj_projectile},{"s","spawn_offset_y"},{"un","-",{"n",177.5}}}}
+    res[4] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_6SP_P_projectile_in_air(
@@ -1067,15 +639,10 @@ function load_game_scene_anim_char_TRM_6SP_P_projectile_in_air(
     res["prop_f"] = "f"
     res["anim_length"] = 61
     for i = 0,29 do
-        res[i*2] = function() obj_projectile[8] = i end
+        res[i*2] = {{"set",{"v",obj_projectile},{"n",8},{"v",i}}}
     end
-    res[60] = function()
-        obj_projectile[8] = 0
-        obj_projectile["f"] = 0
-    end
-    res[61] = function()
-        -- animation_end
-    end
+    res[60] = {{"set",{"v",obj_projectile},{"n",8},{"n",0}},{"set",{"v",obj_projectile},{"s","f"},{"n",0}}}
+    res[61] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_6SP_P_projectile_blast(
@@ -1085,11 +652,9 @@ function load_game_scene_anim_char_TRM_6SP_P_projectile_blast(
     res["prop_f"] = "f"
     res["anim_length"] = 45
     for i = 0,22 do
-        res[i*2] = function() obj_projectile[8] = i end
+        res[i*2] = {{"set",{"v",obj_projectile},{"n",8},{"v",i}}}
     end
-    res[45] = function()
-        -- animation_end
-    end
+    res[45] = {}
     return res
 end
 -- insert_projectile_game_scene_char_TRM_6SP_K
@@ -1478,11 +1043,9 @@ function load_game_scene_anim_char_TRM_6SP_K_projectile_ease_in(
     res["prop_f"] = "f"
     res["anim_length"] = 32
     for i = 0,7 do
-        res[i*4] = function() obj_projectile[8] = i end
+        res[i*4] = {{"set",{"v",obj_projectile},{"n",8},{"v",i}}}
     end
-    res[32] = function()
-        -- animation_end
-    end
+    res[32] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_6SP_K_projectile_ease_out(
@@ -1492,11 +1055,9 @@ function load_game_scene_anim_char_TRM_6SP_K_projectile_ease_out(
     res["prop_f"] = "f"
     res["anim_length"] = 20
     for i = 0,4 do
-        res[i*4] = function() obj_projectile[8] = i end
+        res[i*4] = {{"set",{"v",obj_projectile},{"n",8},{"v",i}}}
     end
-    res[20] = function()
-        -- animation_end
-    end
+    res[20] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_6SP_K_projectile_hurt(
@@ -1506,11 +1067,9 @@ function load_game_scene_anim_char_TRM_6SP_K_projectile_hurt(
     res["prop_f"] = "f"
     res["anim_length"] = 20
     for i = 0,4 do
-        res[i*4] = function() obj_projectile[8] = i end
+        res[i*4] = {{"set",{"v",obj_projectile},{"n",8},{"v",i}}}
     end
-    res[20] = function()
-        -- animation_end
-    end
+    res[20] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_6SP_K_projectile_idle(
@@ -1520,15 +1079,10 @@ function load_game_scene_anim_char_TRM_6SP_K_projectile_idle(
     res["prop_f"] = "f"
     res["anim_length"] = 61
     for i = 0,14 do
-        res[i*4] = function() obj_projectile[8] = i end
+        res[i*4] = {{"set",{"v",obj_projectile},{"n",8},{"v",i}}}
     end
-    res[60] = function()
-        obj_projectile[8] = 0
-        obj_projectile["f"] = 0
-    end
-    res[61] = function()
-        -- animation_end
-    end
+    res[60] = {{"set",{"v",obj_projectile},{"n",8},{"n",0}},{"set",{"v",obj_projectile},{"s","f"},{"n",0}}}
+    res[61] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_6SP_K_projectile_buff(
@@ -1538,15 +1092,10 @@ function load_game_scene_anim_char_TRM_6SP_K_projectile_buff(
     res["prop_f"] = "projectile_buff_f"
     res["anim_length"] = 61
     for i = 0,27 do
-        res[i] = function() obj_projectile["projectile_buff"][8] = i end
+        res[i] = {{"set",{"idx",{"v",obj_projectile},{"s","projectile_buff"}},{"n",8},{"v",i}}}
     end
-    res[60] = function()
-        obj_projectile["projectile_buff"][8] = 0
-        obj_projectile["projectile_buff_f"] = 0
-    end
-    res[61] = function()
-        -- animation_end
-    end
+    res[60] = {{"set",{"idx",{"v",obj_projectile},{"s","projectile_buff"}},{"n",8},{"n",0}},{"set",{"v",obj_projectile},{"s","projectile_buff_f"},{"n",0}}}
+    res[61] = {}
     return res
 end
 -- insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot
@@ -1819,44 +1368,12 @@ function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_main(
     res["prop_f"] = "f"
     res["anim_length"] = 40
     for i = 0,19 do
-        res[i*2] = function()
-            -- draw_correction
-            obj_projectile[8] = i
-        end
+        res[i*2] = {{"set",{"v",obj_projectile},{"n",8},{"v",i}}}
     end
-    res[0] = function()
-        -- state
-        obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
-        obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
-        if hit_side_test_shot_sys_ban_state then
-            obj_projectile["projectile_active"] = false
-        end
-        -- draw_correction
-        obj_projectile[8] = 0
-        -- play_SFX
-        play_obj_audio(obj_projectile["hit_whiff_SFX"])
-    end
-    res[1] = function()
-        -- state
-        obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
-        obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
-        if hit_side_test_shot_sys_ban_state then
-            obj_projectile["projectile_active"] = false
-        end
-    end
-    res[2] = function()
-        -- state
-        obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
-        obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
-        -- collide
-        obj_projectile["hitbox_table"] = {}
-        obj_projectile["projectile_active"] = false
-        -- draw_correction
-        obj_projectile[8] = 1
-    end
-    res[40] = function()
-        -- animation_end
-    end
+    res[0] = {{"set",{"v",obj_projectile},{"n",1},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_reticle"}},{"n",1}}},{"set",{"v",obj_projectile},{"n",2},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_reticle"}},{"n",2}}},{"if",{"v",hit_side_test_shot_sys_ban_state},{{"set",{"v",obj_projectile},{"s","projectile_active"},{"b",false}}},nil},{"set",{"v",obj_projectile},{"n",8},{"n",0}},{"call",{"g","play_obj_audio"},{{"idx",{"v",obj_projectile},{"s","hit_whiff_SFX"}}}}}
+    res[1] = {{"set",{"v",obj_projectile},{"n",1},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_reticle"}},{"n",1}}},{"set",{"v",obj_projectile},{"n",2},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_reticle"}},{"n",2}}},{"if",{"v",hit_side_test_shot_sys_ban_state},{{"set",{"v",obj_projectile},{"s","projectile_active"},{"b",false}}},nil}}
+    res[2] = {{"set",{"v",obj_projectile},{"n",1},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_reticle"}},{"n",1}}},{"set",{"v",obj_projectile},{"n",2},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_reticle"}},{"n",2}}},{"set",{"v",obj_projectile},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_projectile},{"s","projectile_active"},{"b",false}},{"set",{"v",obj_projectile},{"n",8},{"n",1}}}
+    res[40] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_hurt(
@@ -1881,98 +1398,15 @@ function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_hurt(
     res["prop_f"] = "f"
     res["anim_length"] = 17
     for i = 0,16 do
-        res[i] = function()
-            update_before_land()
-        end
+        res[i] = {{"call",{"v",update_before_land},{}}}
     end
-    res[0] = function()
-        -- state
-        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
-        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
-        hurt_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
-        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
-        hurt_side_obj_char["idle_cancel"] = false
-        -- state_number
-        common_game_scene_projectile_apply_hurt_velocity(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
-            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-            fix_direction,velocity_center
-        )
-        common_game_scene_projectile_apply_damage(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"hurt",false
-        )
-        -- enemy_friend_interaction
-        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
-        hurt_side_obj_char["wallhurt_wallstickable"] = true
-        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = true
-        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
-        hurt_side_obj_char["self_wallbounce_hurt_animation"] = self_wallbounce_hurt_animation
-        hurt_side_obj_char["self_groundbounce_hurt_animation"] = self_groundbounce_hurt_animation
-        hurt_side_obj_char["self_knockdown_animation"] = self_knockdown_animation
-        hurt_side_obj_char["self_knockdown_recovery_animation"] = self_knockdown_recovery_animation
-        hurt_side_obj_char["strike_inv"] = false
-        hurt_side_obj_char["strike_inv_countdown"] = 0
-        hurt_side_obj_char["throw_inv"] = true
-        hurt_side_obj_char["throw_inv_countdown"] = 1
-        hurt_side_obj_char["projectile_inv"] = false
-        hurt_side_obj_char["projectile_inv_countdown"] = 0
-        -- frame_data
-        hurt_side_obj_char["startup_frame"] = 0
-        hurt_side_obj_char["active_frame"] = 0
-        hurt_side_obj_char["recovery_frame"] = 0
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-        -- collide
-        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
-        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-        hurt_side_obj_char["hitbox_table"] = {}
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
-        hurt_side_obj_char["collision_ground_height_offset"] = 185
-        -- draw_correction
-        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
-        -- update
-        update_before_land()
-        -- character_uncommon_init
-        character_uncommon_init()
-    end
-    res[1] = function()
-        -- state
-        hurt_side_obj_char["state_cache"] = state_cache
-        -- update
-        update_before_land()
-    end
-    res[4] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 1
-        -- update
-        update_before_land()
-    end
-    res[8] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 2
-        -- update
-        update_before_land()
-    end
-    res[12] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 3
-        -- update
-        update_before_land()
-    end
-    res[16] = function()
-        -- state
-        hurt_side_obj_char["f"] = 0
-        hurt_side_obj_char[8] = 0
-        -- update
-        update_before_land()
-    end
-    res[17] = function()
-        -- animation_end
-    end
+    res[0] = {{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",hurt_side_obj_char},{"s","height"},{"v",height}},{"set",{"v",hurt_side_obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",hurt_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hurt_side_obj_char},{"s","idle_cancel"},{"b",false}},{"call",{"g","common_game_scene_projectile_apply_hurt_velocity"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"v",hurt_horizontal_velocity},{"v",hurt_horizontal_friction},{"v",hurt_horizontal_velocity_correction},{"v",hurt_vertical_velocity},{"v",hurt_vertical_gravity},{"v",hurt_vertical_gravity_correction},{"v",fix_direction},{"v",velocity_center}}},{"call",{"g","common_game_scene_projectile_apply_damage"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"s","hurt"},{"b",false}}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstick_on_side"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstickable"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_with_wallstick"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_without_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreak_adv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","self_wallbounce_hurt_animation"},{"v",self_wallbounce_hurt_animation}},{"set",{"v",hurt_side_obj_char},{"s","self_groundbounce_hurt_animation"},{"v",self_groundbounce_hurt_animation}},{"set",{"v",hurt_side_obj_char},{"s","self_knockdown_animation"},{"v",self_knockdown_animation}},{"set",{"v",hurt_side_obj_char},{"s","self_knockdown_recovery_animation"},{"v",self_knockdown_recovery_animation}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv_countdown"},{"n",1}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"idx",{"idx",{"v",hurt_side_pushbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"call",{"g","common_game_scene_hurt_animation_oscillator_obj_8"},{{"v",hurt_side_obj_char},{"n",0},{"n",1}}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"idx",{"v",hurt_side_anchor_data},{"v",sprite_sheet}}},{"call",{"v",update_before_land},{}},{"call",{"v",character_uncommon_init},{}}}
+    res[1] = {{"set",{"v",hurt_side_obj_char},{"s","state_cache"},{"v",state_cache}},{"call",{"v",update_before_land},{}}}
+    res[4] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",1}},{"call",{"v",update_before_land},{}}}
+    res[8] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",2}},{"call",{"v",update_before_land},{}}}
+    res[12] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",3}},{"call",{"v",update_before_land},{}}}
+    res[16] = {{"set",{"v",hurt_side_obj_char},{"s","f"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",0}},{"call",{"v",update_before_land},{}}}
+    res[17] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_ground_block(
@@ -1993,91 +1427,14 @@ function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_ground_b
     res["prop_f"] = "f"
     res["anim_length"] = 23
     res["block_type"] = "normal"
-    res[0] = function()
-        -- state
-        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
-        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
-        hurt_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
-        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
-        hurt_side_obj_char["idle_cancel"] = false
-        -- state_number
-        local hurt_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hurt_side]
-        local hurt_side_FD_block =
-            test_input_sys_press_or_hold(hurt_side_input["correction_left"])
-            or test_input_sys_press_or_hold(hurt_side_input["correction_right"])
-        common_game_scene_projectile_apply_hurt_velocity(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
-            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-            fix_direction,velocity_center
-        )
-        common_game_scene_projectile_apply_damage(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"block",hurt_side_FD_block
-        )
-        -- enemy_friend_interaction
-        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
-        hurt_side_obj_char["wallhurt_wallstickable"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
-        hurt_side_obj_char["strike_inv"] = false
-        hurt_side_obj_char["strike_inv_countdown"] = 0
-        hurt_side_obj_char["throw_inv"] = true
-        hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5
-        hurt_side_obj_char["projectile_inv"] = false
-        hurt_side_obj_char["projectile_inv_countdown"] = 0
-        -- frame_data
-        hurt_side_obj_char["startup_frame"] = 0
-        hurt_side_obj_char["active_frame"] = 0
-        hurt_side_obj_char["recovery_frame"] = 0
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-        -- collide
-        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
-        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-        hurt_side_obj_char["hitbox_table"] = {}
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
-        hurt_side_obj_char["collision_ground_height_offset"] = 0
-        -- draw_correction
-        hurt_side_obj_char[8] = 5
-        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
-        -- insert_VFX
-        insert_VFX_game_scene_stage_smoke_horizontal_shot(
-            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
-            hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][2],0.5,-1,1,0
-        )
-        -- character_uncommon_init
-        character_uncommon_init()
-    end
-    res[1] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 4
-    end
-    res[7] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 3
-    end
-    res[12] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 2
-    end
-    res[15] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 1
-    end
-    res[18] = function()
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-    end
-    res[19] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 0
-    end
-    res[23] = function()
-        -- animation_end
-    end
+    res[0] = {{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",hurt_side_obj_char},{"s","height"},{"v",height}},{"set",{"v",hurt_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hurt_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hurt_side_obj_char},{"s","idle_cancel"},{"b",false}},{"local","hurt_side_input",{"idx",{"g","INPUT_SYS_CURRENT_COMMAND_STATE"},{"v",hurt_side}}},{"local","hurt_side_FD_block",{"lg","or",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"lv","hurt_side_input"},{"s","correction_left"}}}},{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"lv","hurt_side_input"},{"s","correction_right"}}}}}},{"call",{"g","common_game_scene_projectile_apply_hurt_velocity"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"v",hurt_horizontal_velocity},{"v",hurt_horizontal_friction},{"v",hurt_horizontal_velocity_correction},{"v",hurt_vertical_velocity},{"v",hurt_vertical_gravity},{"v",hurt_vertical_gravity_correction},{"v",fix_direction},{"v",velocity_center}}},{"call",{"g","common_game_scene_projectile_apply_damage"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"s","block"},{"lv","hurt_side_FD_block"}}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstick_on_side"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstickable"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_with_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_without_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreak_adv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv_countdown"},{"bin","+",{"idx",{"v",res},{"s","anim_length"}},{"n",5}}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"idx",{"idx",{"v",hurt_side_pushbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",5}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"idx",{"v",hurt_side_anchor_data},{"v",sprite_sheet}}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hurt_side_obj_char},{"idx",{"idx",{"idx",{"v",hurt_side_VFX_spawn_anchor_data},{"s","stage_VFX_spawn_anchor"}},{"v",sprite_sheet}},{"n",1}},{"idx",{"idx",{"idx",{"v",hurt_side_VFX_spawn_anchor_data},{"s","stage_VFX_spawn_anchor"}},{"v",sprite_sheet}},{"n",2}},{"n",0.5},{"un","-",{"n",1}},{"n",1},{"n",0}}},{"call",{"v",character_uncommon_init},{}}}
+    res[1] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",4}}}
+    res[7] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",3}}}
+    res[12] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",2}}}
+    res[15] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",1}}}
+    res[18] = {{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}}}
+    res[19] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",0}}}
+    res[23] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_air_block(
@@ -2123,122 +1480,22 @@ function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_air_bloc
         end
     end
     for i = 0,12 do
-        res[i] = function()
-            update_before_land()
-        end
+        res[i] = {{"call",{"v",update_before_land},{}}}
     end
     res["prop_f"] = "f"
     res["anim_length"] = 32
     res["block_type"] = "normal"
-    res[0] = function()
-        -- state
-        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
-        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
-        hurt_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
-        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
-        hurt_side_obj_char["idle_cancel"] = false
-        -- state_number
-        local hurt_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hurt_side]
-        local hurt_side_FD_block =
-            test_input_sys_press_or_hold(hurt_side_input["correction_left"])
-            or test_input_sys_press_or_hold(hurt_side_input["correction_right"])
-        common_game_scene_projectile_apply_hurt_velocity(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
-            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-            fix_direction,velocity_center
-        )
-        common_game_scene_projectile_apply_damage(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"block",hurt_side_FD_block
-        )
-        -- enemy_friend_interaction
-        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
-        hurt_side_obj_char["wallhurt_wallstickable"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
-        hurt_side_obj_char["strike_inv"] = false
-        hurt_side_obj_char["strike_inv_countdown"] = 0
-        hurt_side_obj_char["throw_inv"] = true
-        hurt_side_obj_char["throw_inv_countdown"] = 1
-        hurt_side_obj_char["projectile_inv"] = false
-        hurt_side_obj_char["projectile_inv_countdown"] = 0
-        -- frame_data
-        hurt_side_obj_char["startup_frame"] = 0
-        hurt_side_obj_char["active_frame"] = 0
-        hurt_side_obj_char["recovery_frame"] = 0
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-        -- collide
-        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
-        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-        hurt_side_obj_char["hitbox_table"] = {}
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
-        hurt_side_obj_char["collision_ground_height_offset"] = 185
-        -- draw_correction
-        hurt_side_obj_char[8] = 5
-        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
-        -- character_uncommon_init
-        character_uncommon_init()
-    end
-    res[1] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 4
-        -- update
-        update_before_land()
-    end
-    res[6] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 3
-        -- update
-        update_before_land()
-    end
-    res[9] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 2
-        -- update
-        update_before_land()
-    end
-    res[12] = function()
-        -- state
-        hurt_side_obj_char["f"] = 3
-        -- draw_correction
-        hurt_side_obj_char[8] = 4
-        -- update
-        update_before_land()
-    end
-    res[13] = function()
-        -- land_animation_start
-    end
-    res[16] = function()
-        -- collide
-        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][6]
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][6]
-        hurt_side_obj_char["collision_ground_height_offset"] = 0
-        -- draw_correction
-        hurt_side_obj_char[8] = 6
-    end
-    res[22] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][7]
-        -- draw_correction
-        hurt_side_obj_char[8] = 7
-    end
-    res[27] = function()
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-    end
-    res[28] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][8]
-        -- draw_correction
-        hurt_side_obj_char[8] = 8
-    end
-    res[32] = function()
-        -- animation_end
-    end
+    res[0] = {{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",hurt_side_obj_char},{"s","height"},{"v",height}},{"set",{"v",hurt_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hurt_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hurt_side_obj_char},{"s","idle_cancel"},{"b",false}},{"local","hurt_side_input",{"idx",{"g","INPUT_SYS_CURRENT_COMMAND_STATE"},{"v",hurt_side}}},{"local","hurt_side_FD_block",{"lg","or",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"lv","hurt_side_input"},{"s","correction_left"}}}},{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"lv","hurt_side_input"},{"s","correction_right"}}}}}},{"call",{"g","common_game_scene_projectile_apply_hurt_velocity"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"v",hurt_horizontal_velocity},{"v",hurt_horizontal_friction},{"v",hurt_horizontal_velocity_correction},{"v",hurt_vertical_velocity},{"v",hurt_vertical_gravity},{"v",hurt_vertical_gravity_correction},{"v",fix_direction},{"v",velocity_center}}},{"call",{"g","common_game_scene_projectile_apply_damage"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"s","block"},{"lv","hurt_side_FD_block"}}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstick_on_side"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstickable"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_with_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_without_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreak_adv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv_countdown"},{"n",1}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"idx",{"idx",{"v",hurt_side_pushbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",5}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"idx",{"v",hurt_side_anchor_data},{"v",sprite_sheet}}},{"call",{"v",character_uncommon_init},{}}}
+    res[1] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",4}},{"call",{"v",update_before_land},{}}}
+    res[6] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",3}},{"call",{"v",update_before_land},{}}}
+    res[9] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",2}},{"call",{"v",update_before_land},{}}}
+    res[12] = {{"set",{"v",hurt_side_obj_char},{"s","f"},{"n",3}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",4}},{"call",{"v",update_before_land},{}}}
+    res[13] = {}
+    res[16] = {{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"idx",{"idx",{"v",hurt_side_pushbox_data},{"v",sprite_sheet}},{"n",6}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",6}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",6}}}
+    res[22] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",7}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",7}}}
+    res[27] = {{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}}}
+    res[28] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",8}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",8}}}
+    res[32] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_clean_hit_guard_crash_block(
@@ -2259,87 +1516,13 @@ function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_clean_hi
     res["prop_f"] = "f"
     res["anim_length"] = 35
     res["block_type"] = "guard_crash"
-    res[0] = function()
-        -- state
-        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
-        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
-        hurt_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
-        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
-        hurt_side_obj_char["idle_cancel"] = false
-        -- state_number
-        local hurt_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hurt_side]
-        local hurt_side_FD_block =
-            test_input_sys_press_or_hold(hurt_side_input["correction_left"])
-            or test_input_sys_press_or_hold(hurt_side_input["correction_right"])
-        common_game_scene_projectile_apply_hurt_velocity(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
-            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-            fix_direction,velocity_center
-        )
-        common_game_scene_projectile_apply_damage(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"block",hurt_side_FD_block
-        )
-        -- enemy_friend_interaction
-        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
-        hurt_side_obj_char["wallhurt_wallstickable"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
-        hurt_side_obj_char["strike_inv"] = false
-        hurt_side_obj_char["strike_inv_countdown"] = 0
-        hurt_side_obj_char["throw_inv"] = true
-        hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"]
-        hurt_side_obj_char["projectile_inv"] = false
-        hurt_side_obj_char["projectile_inv_countdown"] = 0
-        -- frame_data
-        hurt_side_obj_char["startup_frame"] = 0
-        hurt_side_obj_char["active_frame"] = 0
-        hurt_side_obj_char["recovery_frame"] = 0
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-        -- collide
-        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
-        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-        hurt_side_obj_char["hitbox_table"] = {}
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
-        hurt_side_obj_char["collision_ground_height_offset"] = 0
-        -- draw_correction
-        hurt_side_obj_char[8] = 0
-        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
-        -- insert_VFX
-        insert_VFX_game_scene_stage_smoke_horizontal_shot(
-            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
-            hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][2],0.5,-1,1,0
-        )
-        -- character_uncommon_init
-        character_uncommon_init()
-    end
-    res[1] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 1
-    end
-    res[7] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 2
-    end
-    res[21] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 3
-    end
-    res[27] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 4
-    end
-    res[30] = function()
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-    end
-    res[35] = function()
-        -- animation_end
-    end
+    res[0] = {{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",hurt_side_obj_char},{"s","height"},{"v",height}},{"set",{"v",hurt_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hurt_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hurt_side_obj_char},{"s","idle_cancel"},{"b",false}},{"local","hurt_side_input",{"idx",{"g","INPUT_SYS_CURRENT_COMMAND_STATE"},{"v",hurt_side}}},{"local","hurt_side_FD_block",{"lg","or",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"lv","hurt_side_input"},{"s","correction_left"}}}},{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"lv","hurt_side_input"},{"s","correction_right"}}}}}},{"call",{"g","common_game_scene_projectile_apply_hurt_velocity"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"v",hurt_horizontal_velocity},{"v",hurt_horizontal_friction},{"v",hurt_horizontal_velocity_correction},{"v",hurt_vertical_velocity},{"v",hurt_vertical_gravity},{"v",hurt_vertical_gravity_correction},{"v",fix_direction},{"v",velocity_center}}},{"call",{"g","common_game_scene_projectile_apply_damage"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"s","block"},{"lv","hurt_side_FD_block"}}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstick_on_side"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstickable"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_with_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_without_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreak_adv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv_countdown"},{"idx",{"v",res},{"s","anim_length"}}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"idx",{"idx",{"v",hurt_side_pushbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"v",sprite_sheet}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"idx",{"v",hurt_side_anchor_data},{"v",sprite_sheet}}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hurt_side_obj_char},{"idx",{"idx",{"idx",{"v",hurt_side_VFX_spawn_anchor_data},{"s","stage_VFX_spawn_anchor"}},{"v",sprite_sheet}},{"n",1}},{"idx",{"idx",{"idx",{"v",hurt_side_VFX_spawn_anchor_data},{"s","stage_VFX_spawn_anchor"}},{"v",sprite_sheet}},{"n",2}},{"n",0.5},{"un","-",{"n",1}},{"n",1},{"n",0}}},{"call",{"v",character_uncommon_init},{}}}
+    res[1] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",1}}}
+    res[7] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",2}}}
+    res[21] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",3}}}
+    res[27] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",4}}}
+    res[30] = {{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}}}
+    res[35] = {}
     return res
 end
 function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_clean_hit_guard_crash_air_block(
@@ -2387,123 +1570,21 @@ function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_clean_hi
         end
     end
     for i = 0,23 do
-        res[i] = function()
-            update_before_land()
-        end
+        res[i] = {{"call",{"v",update_before_land},{}}}
     end
     res["prop_f"] = "f"
     res["anim_length"] = 43
     res["block_type"] = "guard_crash"
-    res[0] = function()
-        -- state
-        hurt_side_obj_char["sprite_sheet"] = "1_4_7_air_block_guard_crash"
-        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
-        hurt_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
-        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
-        hurt_side_obj_char["idle_cancel"] = false
-        -- state_number
-        local hurt_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hurt_side]
-        local hurt_side_FD_block =
-            test_input_sys_press_or_hold(hurt_side_input["correction_left"])
-            or test_input_sys_press_or_hold(hurt_side_input["correction_right"])
-        common_game_scene_projectile_apply_hurt_velocity(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
-            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-            fix_direction,velocity_center
-        )
-        common_game_scene_projectile_apply_damage(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"block",hurt_side_FD_block
-        )
-        -- enemy_friend_interaction
-        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
-        hurt_side_obj_char["wallhurt_wallstickable"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
-        hurt_side_obj_char["strike_inv"] = false
-        hurt_side_obj_char["strike_inv_countdown"] = 0
-        hurt_side_obj_char["throw_inv"] = true
-        hurt_side_obj_char["throw_inv_countdown"] = 1
-        hurt_side_obj_char["projectile_inv"] = false
-        hurt_side_obj_char["projectile_inv_countdown"] = 0
-        -- frame_data
-        hurt_side_obj_char["startup_frame"] = 0
-        hurt_side_obj_char["active_frame"] = 0
-        hurt_side_obj_char["recovery_frame"] = 0
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-        -- collide
-        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data["1_4_7_air_block_guard_crash"][0]
-        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-        hurt_side_obj_char["hitbox_table"] = {}
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data["1_4_7_air_block_guard_crash"][0]
-        hurt_side_obj_char["collision_ground_height_offset"] = 185
-        -- draw_correction
-        hurt_side_obj_char[8] = 0
-        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data["1_4_7_air_block_guard_crash"]
-        -- character_uncommon_init
-        character_uncommon_init()
-    end
-    res[1] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 1
-        -- update
-        update_before_land()
-    end
-    res[5] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 2
-        -- update
-        update_before_land()
-    end
-    res[13] = function()
-        -- draw_correction
-        hurt_side_obj_char[8] = 3
-        -- update
-        update_before_land()
-    end
-    res[23] = function()
-        -- state
-        hurt_side_obj_char["f"] = 22
-        -- draw_correction
-        hurt_side_obj_char[8] = 4
-        -- update
-        update_before_land()
-    end
-    res[24] = function()
-        -- land_animation_start
-    end
-    res[27] = function()
-        -- state
-        hurt_side_obj_char["sprite_sheet"] = "1_4_7_air_block"
-        -- collide
-        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data["1_4_7_air_block"][6]
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data["1_4_7_air_block"][6]
-        hurt_side_obj_char["collision_ground_height_offset"] = 0
-        -- draw_correction
-        hurt_side_obj_char[8] = 6
-    end
-    res[33] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data["1_4_7_air_block"][7]
-        -- draw_correction
-        hurt_side_obj_char[8] = 7
-    end
-    res[38] = function()
-        -- input_sys_cache
-        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
-    end
-    res[39] = function()
-        -- collide
-        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data["1_4_7_air_block"][8]
-        -- draw_correction
-        hurt_side_obj_char[8] = 8
-    end
-    res[43] = function()
-        -- animation_end
-    end
+    res[0] = {{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"s","1_4_7_air_block_guard_crash"}},{"set",{"v",hurt_side_obj_char},{"s","height"},{"v",height}},{"set",{"v",hurt_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hurt_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hurt_side_obj_char},{"s","idle_cancel"},{"b",false}},{"local","hurt_side_input",{"idx",{"g","INPUT_SYS_CURRENT_COMMAND_STATE"},{"v",hurt_side}}},{"local","hurt_side_FD_block",{"lg","or",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"lv","hurt_side_input"},{"s","correction_left"}}}},{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"lv","hurt_side_input"},{"s","correction_right"}}}}}},{"call",{"g","common_game_scene_projectile_apply_hurt_velocity"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"v",hurt_horizontal_velocity},{"v",hurt_horizontal_friction},{"v",hurt_horizontal_velocity_correction},{"v",hurt_vertical_velocity},{"v",hurt_vertical_gravity},{"v",hurt_vertical_gravity_correction},{"v",fix_direction},{"v",velocity_center}}},{"call",{"g","common_game_scene_projectile_apply_damage"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"s","block"},{"lv","hurt_side_FD_block"}}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstick_on_side"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstickable"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_with_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_without_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreak_adv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv_countdown"},{"n",1}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"idx",{"idx",{"v",hurt_side_pushbox_data},{"s","1_4_7_air_block_guard_crash"}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","1_4_7_air_block_guard_crash"}},{"n",0}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"idx",{"v",hurt_side_anchor_data},{"s","1_4_7_air_block_guard_crash"}}},{"call",{"v",character_uncommon_init},{}}}
+    res[1] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",1}},{"call",{"v",update_before_land},{}}}
+    res[5] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",2}},{"call",{"v",update_before_land},{}}}
+    res[13] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",3}},{"call",{"v",update_before_land},{}}}
+    res[23] = {{"set",{"v",hurt_side_obj_char},{"s","f"},{"n",22}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",4}},{"call",{"v",update_before_land},{}}}
+    res[24] = {}
+    res[27] = {{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"s","1_4_7_air_block"}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"idx",{"idx",{"v",hurt_side_pushbox_data},{"s","1_4_7_air_block"}},{"n",6}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","1_4_7_air_block"}},{"n",6}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",6}}}
+    res[33] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","1_4_7_air_block"}},{"n",7}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",7}}}
+    res[38] = {{"set",{"v",hurt_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hurt_side}}},{{"v",hurt_side_obj_char}}}}
+    res[39] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","1_4_7_air_block"}},{"n",8}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",8}}}
+    res[43] = {}
     return res
 end

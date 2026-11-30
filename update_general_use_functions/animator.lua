@@ -178,9 +178,16 @@ function character_animator(
 )
     local f = obj_char[anim["prop_f"]]
     obj_char[anim["prop_f"]] = f + 1
-    local key_frame_funciton = anim[f + 1]
-    if key_frame_funciton then
-        key_frame_funciton()
+    local key_frame_event = anim[f + 1]
+    if key_frame_event then
+        if type(key_frame_event) == "function" then
+            key_frame_event()
+        else
+            -- 编译后的帧事件是纯数据 op 列表
+            local prev = netplay_anim_locals_begin()
+            netplay_anim_run(key_frame_event)
+            netplay_anim_locals_end(prev)
+        end
     end
 end
 function get_character_anim_end_state(
@@ -206,9 +213,15 @@ function stage_animator(
 )
     local f = obj_stage[anim["prop_f"]]
     obj_stage[anim["prop_f"]] = f + 1
-    local key_frame_funciton = anim[f + 1]
-    if key_frame_funciton then
-        key_frame_funciton()
+    local key_frame_event = anim[f + 1]
+    if key_frame_event then
+        if type(key_frame_event) == "function" then
+            key_frame_event()
+        else
+            local prev = netplay_anim_locals_begin()
+            netplay_anim_run(key_frame_event)
+            netplay_anim_locals_end(prev)
+        end
     end
 end
 function get_stage_anim_end_state(
