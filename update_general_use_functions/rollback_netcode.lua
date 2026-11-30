@@ -47,7 +47,12 @@ local ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS = {
     ["wallstick_hurt_animation"] = true,
     ["shot_sys_animation"] = true,
     ["hurtstop_wiggle_x_animation"] = true,
-    ["hurtstop_wiggle_y_animation"] = true
+    ["hurtstop_wiggle_y_animation"] = true,
+    -- VFX/projectile closure containers: each obj_VFX["c"] / obj_projectile["c"] holds
+    -- update/draw/draw_sync/enemy_interact_function etc closures that capture the data table
+    -- (obj_VFX / obj_projectile) itself as an upvalue. Preserving the reference means
+    -- the closures continue operating on the actual live data table - not a snapshot copy.
+    ["c"] = true
 }
 -- 修复记录(wallbreak_hit_side_obj_char/wallbreak_hurt_side_obj_char——"VFX残留"+卡顿加重
 -- 的根因,是这次递归修复本身新引入的回归):stage/alpha.lua里这两个字段不是普通嵌套数据,
@@ -462,19 +467,17 @@ end
 -- 实测复现为直接读到nil崩溃(update_general_use_functions/animator.lua:38)。
 -- 这11个字段必须维持旧的"整表替换"行为:只读取原始对象生成新拷贝,从不原地改写原始对象
 -- 的字段,所以原始对象的闭包始终能读到自己创建时就有的字段,不会被跨类型污染。
-local ROLLBACK_SNAPSHOT_WHOLESALE_REPLACE_KEYS = {
-    ["VFX_HUD_table"] = true,
-    ["VFX_black_overlay_table"] = true,
-    ["VFX_common_front_table"] = true,
-    ["VFX_common_back_table"] = true,
-    ["VFX_hit_front_table"] = true,
-    ["VFX_hit_back_table"] = true,
-    ["VFX_status_front_table"] = true,
-    ["VFX_status_back_table"] = true,
-    ["projectile_front_table"] = true,
-    ["projectile_back_table"] = true,
-    ["projectile_burst_RC_table"] = true
-}
+-- 修复记录(VFX/projectile闭包与数据分离,WHOLESALE_REPLACE不再需要):
+-- 原来的11个VFX/projectile动态数组需要"整表替换"是因为闭包和数据混在同一个table里——
+-- 回滚恢复时整表替换虽然不会污染原始table内容,但闭包(upvalue)捕获的始终是原始table对象,
+-- 管理层(life判定、insert/remove)却在操作深拷贝出来的新对象,两者脱钩导致VFX残留。
+-- 现在已经把所有闭包字段(update/draw/draw_sync/enemy_interact_function等)分离到
+-- obj_VFX["c"] / obj_projectile["c"]子表里:
+--   - "c"字段通过ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS按引用保留(快照/恢复不动它)
+--   - 数据字段留在obj_VFX/obj_projectile顶层,通过默认的递归原地覆写保持身份
+--   - 这样闭包的upvalue(obj_VFX本体)在恢复后和管理层看到的始终是同一个对象
+-- WHOLESALE_REPLACE这张表现在为空,保留变量避免修改代码里的if判断逻辑
+local ROLLBACK_SNAPSHOT_WHOLESALE_REPLACE_KEYS = {}
 function rollback_restore_table_in_place(dst,src)
     -- 先清掉dst里src已经没有的key(src里有的key会在下面被覆盖,不用先清后写两次)
     for k,_ in pairs(dst) do

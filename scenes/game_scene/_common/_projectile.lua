@@ -215,14 +215,47 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
         nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
     )
     obj_projectile["projectile_active"] = true
-    obj_projectile["projectile_counter_ver_function"] = function() end
+
     obj_projectile["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_special_projectile
     obj_projectile["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_RC_red
     obj_projectile["hit_SFX"] = hit_side_move_SFX_table["red_RC_hit"]
     obj_projectile["hit_block_SFX"] = hit_side_move_SFX_table["red_RC_block"]
     obj_projectile["hit_counter_SFX"] = hit_side_move_SFX_table["red_RC_counter"]
     obj_projectile["hit_whiff_SFX"] = hit_side_move_SFX_table["red_RC_whiff"]
-    obj_projectile["enemy_interact_function"] = function()
+
+    -- animation
+        -- projectile_animation
+    obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_RC_main(obj_projectile)
+    init_character_anim_without(
+        obj_projectile,obj_projectile["projectile_animation"]
+    )
+        -- camera_animation
+    obj_projectile["camera_x_shake_anim"] = nil
+    obj_projectile["camera_y_shake_anim"] = nil
+    obj_projectile["camera_enclosing_anim"] = nil
+    obj_projectile["enclose_position_offset"] = {0,0,0}
+    -- update
+
+    -- update_sub_frame
+
+    -- draw
+
+    -- uncommon_nil
+    -- projectile_init_fix
+    if hit_side_obj_char["height"] == "air" then
+        obj_projectile["y_offset"] = 150
+    else
+        obj_projectile["y_offset"] = 280
+    end
+    obj_projectile["x"] = hit_side_obj_char["x"]
+    obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+    obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
+    obj_projectile[2] = obj_projectile["y"] - 600
+    obj_projectile[5] = hit_side_obj_char[5]
+    -- insert_projectile
+        obj_projectile["c"] = {
+        projectile_counter_ver_function = function() end,
+        enemy_interact_function = function()
         -- if_hit
         if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
         and obj_projectile["projectile_active"] and (not hurt_side_obj_char["strike_inv"]) then
@@ -253,20 +286,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
                 hit_side_obj_char,hurt_side_obj_char,obj_projectile
             )
         end
-    end
-    -- animation
-        -- projectile_animation
-    obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_RC_main(obj_projectile)
-    init_character_anim_without(
-        obj_projectile,obj_projectile["projectile_animation"]
-    )
-        -- camera_animation
-    obj_projectile["camera_x_shake_anim"] = nil
-    obj_projectile["camera_y_shake_anim"] = nil
-    obj_projectile["camera_enclosing_anim"] = nil
-    obj_projectile["enclose_position_offset"] = {0,0,0}
-    -- update
-    obj_projectile["update"] = function()
+    end,
+        update = function()
         if hit_side_obj_char["height"] == "air" then
             obj_projectile["y_offset"] = 150
         else
@@ -278,14 +299,12 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
             obj_projectile,obj_projectile["projectile_animation"]
         )
         obj_projectile["life"] = obj_projectile["life"] - 1
-    end
-    -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
+    end,
+        update_sub_frame = function()
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    end
-    -- draw
-    obj_projectile["draw"] = function()
+    end,
+        draw = function()
         obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
         obj_projectile[2] = obj_projectile["y"] - 600
         obj_projectile[5] = hit_side_obj_char[5]
@@ -296,21 +315,9 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
         love.graphics.setColor(shockwave_color[1],shockwave_color[2],shockwave_color[3],0.5)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setColor(1,1,1,1)
-    end
-    -- uncommon_nil
-    -- projectile_init_fix
-    if hit_side_obj_char["height"] == "air" then
-        obj_projectile["y_offset"] = 150
-    else
-        obj_projectile["y_offset"] = 280
-    end
-    obj_projectile["x"] = hit_side_obj_char["x"]
-    obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
-    obj_projectile[2] = obj_projectile["y"] - 600
-    obj_projectile[5] = hit_side_obj_char[5]
-    -- insert_projectile
-    table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
+    end,
+    }
+table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
 end
 function load_game_scene_anim_char_RC_red_projectile_ground_block(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,fix_direction,velocity_center,sprite_sheet,height,state_cache,
@@ -781,20 +788,7 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
     -- enemy_interact_function
     obj_projectile["hitbox_table"] = {{0,0,1000,800},{0,0,800,1000}}
     obj_projectile["projectile_active"] = true
-    obj_projectile["enemy_interact_function"] = function()
-        -- if_hit
-        if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
-        and obj_projectile["projectile_active"] then
-            -- physics_lock
-            hurt_side_obj_char["physics_lock"] = false
-            -- projectile_hit_active
-            obj_projectile["projectile_active"] = false
-            -- common_hurt_function
-            common_game_scene_projectile_RC_blue_purple_hurt_function(
-                hit_side_obj_char,hurt_side_obj_char,{1,2,1,59,45 - 27,nil}
-            )
-        end
-    end
+
     -- animation
         -- projectile_animation
     obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_RC_main(obj_projectile)
@@ -802,37 +796,11 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
         obj_projectile,obj_projectile["projectile_animation"]
     )
     -- update
-    obj_projectile["update"] = function()
-        if hit_side_obj_char["height"] == "air" then
-            obj_projectile["y_offset"] = 150
-        else
-            obj_projectile["y_offset"] = 280
-        end
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-        character_animator(
-            obj_projectile,obj_projectile["projectile_animation"]
-        )
-        obj_projectile["life"] = obj_projectile["life"] - 1
-    end
+
     -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    end
+
     -- draw
-    obj_projectile["draw"] = function()
-        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
-        obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
-        image_sprite_sheet["sprite_batch"]:clear()
-        draw_3d_image_sprite_batch(
-            obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
-        )
-        love.graphics.setColor(shockwave_color[1],shockwave_color[2],shockwave_color[3],0.5)
-        love.graphics.draw(image_sprite_sheet["sprite_batch"])
-        love.graphics.setColor(1,1,1,1)
-    end
+
     -- uncommon
     -- projectile_init_fix
     if hit_side_obj_char["height"] == "air" then
@@ -846,7 +814,52 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
     obj_projectile[2] = obj_projectile["y"] - 600
     obj_projectile[5] = hit_side_obj_char[5]
     -- insert_projectile
-    table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
+        obj_projectile["c"] = {
+        enemy_interact_function = function()
+        -- if_hit
+        if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
+        and obj_projectile["projectile_active"] then
+            -- physics_lock
+            hurt_side_obj_char["physics_lock"] = false
+            -- projectile_hit_active
+            obj_projectile["projectile_active"] = false
+            -- common_hurt_function
+            common_game_scene_projectile_RC_blue_purple_hurt_function(
+                hit_side_obj_char,hurt_side_obj_char,{1,2,1,59,45 - 27,nil}
+            )
+        end
+    end,
+        update = function()
+        if hit_side_obj_char["height"] == "air" then
+            obj_projectile["y_offset"] = 150
+        else
+            obj_projectile["y_offset"] = 280
+        end
+        obj_projectile["x"] = hit_side_obj_char["x"]
+        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+        character_animator(
+            obj_projectile,obj_projectile["projectile_animation"]
+        )
+        obj_projectile["life"] = obj_projectile["life"] - 1
+    end,
+        update_sub_frame = function()
+        obj_projectile["x"] = hit_side_obj_char["x"]
+        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+    end,
+        draw = function()
+        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
+        obj_projectile[2] = obj_projectile["y"] - 600
+        obj_projectile[5] = hit_side_obj_char[5]
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
+        )
+        love.graphics.setColor(shockwave_color[1],shockwave_color[2],shockwave_color[3],0.5)
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setColor(1,1,1,1)
+    end,
+    }
+table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
 end
 -- insert_projectile_game_scene_char_common_RC_shockwave_purple
 -- 1-8 type life x y velocity projectile_clash_type f
@@ -874,20 +887,7 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
     -- enemy_interact_function
     obj_projectile["hitbox_table"] = {{0,0,1000,800},{0,0,800,1000}}
     obj_projectile["projectile_active"] = true
-    obj_projectile["enemy_interact_function"] = function()
-        -- if_hit
-        if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
-        and obj_projectile["projectile_active"] then
-            -- physics_lock
-            hurt_side_obj_char["physics_lock"] = false
-            -- projectile_hit_active
-            obj_projectile["projectile_active"] = false
-            -- common_hurt_function
-            common_game_scene_projectile_RC_blue_purple_hurt_function(
-                hit_side_obj_char,hurt_side_obj_char,{1,2,1,19,45 - 27,nil}
-            )
-        end
-    end
+
     -- animation
         -- projectile_animation
     obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_RC_main(obj_projectile)
@@ -895,37 +895,11 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
         obj_projectile,obj_projectile["projectile_animation"]
     )
     -- update
-    obj_projectile["update"] = function()
-        if hit_side_obj_char["height"] == "air" then
-            obj_projectile["y_offset"] = 150
-        else
-            obj_projectile["y_offset"] = 280
-        end
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-        character_animator(
-            obj_projectile,obj_projectile["projectile_animation"]
-        )
-        obj_projectile["life"] = obj_projectile["life"] - 1
-    end
+
     -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    end
+
     -- draw
-    obj_projectile["draw"] = function()
-        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
-        obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
-        image_sprite_sheet["sprite_batch"]:clear()
-        draw_3d_image_sprite_batch(
-            obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
-        )
-        love.graphics.setColor(shockwave_color[1],shockwave_color[2],shockwave_color[3],0.5)
-        love.graphics.draw(image_sprite_sheet["sprite_batch"])
-        love.graphics.setColor(1,1,1,1)
-    end
+
     -- uncommon
     -- projectile_init_fix
     if hit_side_obj_char["height"] == "air" then
@@ -939,7 +913,52 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
     obj_projectile[2] = obj_projectile["y"] - 600
     obj_projectile[5] = hit_side_obj_char[5]
     -- insert_projectile
-    table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
+        obj_projectile["c"] = {
+        enemy_interact_function = function()
+        -- if_hit
+        if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
+        and obj_projectile["projectile_active"] then
+            -- physics_lock
+            hurt_side_obj_char["physics_lock"] = false
+            -- projectile_hit_active
+            obj_projectile["projectile_active"] = false
+            -- common_hurt_function
+            common_game_scene_projectile_RC_blue_purple_hurt_function(
+                hit_side_obj_char,hurt_side_obj_char,{1,2,1,19,45 - 27,nil}
+            )
+        end
+    end,
+        update = function()
+        if hit_side_obj_char["height"] == "air" then
+            obj_projectile["y_offset"] = 150
+        else
+            obj_projectile["y_offset"] = 280
+        end
+        obj_projectile["x"] = hit_side_obj_char["x"]
+        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+        character_animator(
+            obj_projectile,obj_projectile["projectile_animation"]
+        )
+        obj_projectile["life"] = obj_projectile["life"] - 1
+    end,
+        update_sub_frame = function()
+        obj_projectile["x"] = hit_side_obj_char["x"]
+        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+    end,
+        draw = function()
+        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
+        obj_projectile[2] = obj_projectile["y"] - 600
+        obj_projectile[5] = hit_side_obj_char[5]
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
+        )
+        love.graphics.setColor(shockwave_color[1],shockwave_color[2],shockwave_color[3],0.5)
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setColor(1,1,1,1)
+    end,
+    }
+table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
 end
 -- insert_projectile_game_scene_char_common_RC_shockwave_yellow
 -- 1-8 type life x y velocity projectile_clash_type f
@@ -1058,14 +1077,48 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
         nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
     )
     obj_projectile["projectile_active"] = true
-    obj_projectile["projectile_counter_ver_function"] = function() end
-    obj_projectile["hit_VFX_insert_function"] = function() end
+
+
     obj_projectile["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_RC_yellow
     obj_projectile["hit_SFX"] = hit_side_move_SFX_table["yellow_RC_hit"]
     obj_projectile["hit_block_SFX"] = hit_side_move_SFX_table["yellow_RC_block"]
     obj_projectile["hit_counter_SFX"] = hit_side_move_SFX_table["yellow_RC_counter"]
     obj_projectile["hit_whiff_SFX"] = hit_side_move_SFX_table["yellow_RC_whiff"]
-    obj_projectile["enemy_interact_function"] = function()
+
+    -- animation
+        -- projectile_animation
+    obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_RC_main(obj_projectile)
+    init_character_anim_without(
+        obj_projectile,obj_projectile["projectile_animation"]
+    )
+        -- camera_animation
+    obj_projectile["camera_x_shake_anim"] = nil
+    obj_projectile["camera_y_shake_anim"] = nil
+    obj_projectile["camera_enclosing_anim"] = nil
+    obj_projectile["enclose_position_offset"] = {0,0,0}
+    -- update
+
+    -- update_sub_frame
+
+    -- draw
+
+    -- uncommon_nil
+    -- projectile_init_fix
+    if hit_side_obj_char["height"] == "air" then
+        obj_projectile["y_offset"] = 150
+    else
+        obj_projectile["y_offset"] = 280
+    end
+    obj_projectile["x"] = hit_side_obj_char["x"]
+    obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+    obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
+    obj_projectile[2] = obj_projectile["y"] - 600
+    obj_projectile[5] = hit_side_obj_char[5]
+    -- insert_projectile
+        obj_projectile["c"] = {
+        projectile_counter_ver_function = function() end,
+        hit_VFX_insert_function = function() end,
+        enemy_interact_function = function()
         -- if_hit
         if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
         and obj_projectile["projectile_active"] and (not hurt_side_obj_char["strike_inv"]) then
@@ -1096,20 +1149,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
                 hit_side_obj_char,hurt_side_obj_char,obj_projectile
             )
         end
-    end
-    -- animation
-        -- projectile_animation
-    obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_RC_main(obj_projectile)
-    init_character_anim_without(
-        obj_projectile,obj_projectile["projectile_animation"]
-    )
-        -- camera_animation
-    obj_projectile["camera_x_shake_anim"] = nil
-    obj_projectile["camera_y_shake_anim"] = nil
-    obj_projectile["camera_enclosing_anim"] = nil
-    obj_projectile["enclose_position_offset"] = {0,0,0}
-    -- update
-    obj_projectile["update"] = function()
+    end,
+        update = function()
         if hit_side_obj_char["height"] == "air" then
             obj_projectile["y_offset"] = 150
         else
@@ -1121,14 +1162,12 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
             obj_projectile,obj_projectile["projectile_animation"]
         )
         obj_projectile["life"] = obj_projectile["life"] - 1
-    end
-    -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
+    end,
+        update_sub_frame = function()
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    end
-    -- draw
-    obj_projectile["draw"] = function()
+    end,
+        draw = function()
         obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
         obj_projectile[2] = obj_projectile["y"] - 600
         obj_projectile[5] = hit_side_obj_char[5]
@@ -1139,21 +1178,9 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
         love.graphics.setColor(shockwave_color[1],shockwave_color[2],shockwave_color[3],0.5)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setColor(1,1,1,1)
-    end
-    -- uncommon_nil
-    -- projectile_init_fix
-    if hit_side_obj_char["height"] == "air" then
-        obj_projectile["y_offset"] = 150
-    else
-        obj_projectile["y_offset"] = 280
-    end
-    obj_projectile["x"] = hit_side_obj_char["x"]
-    obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
-    obj_projectile[2] = obj_projectile["y"] - 600
-    obj_projectile[5] = hit_side_obj_char[5]
-    -- insert_projectile
-    table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
+    end,
+    }
+table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
 end
 function load_game_scene_anim_char_RC_yellow_projectile_ground_block(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,fix_direction,velocity_center,sprite_sheet,height,state_cache,
@@ -1748,11 +1775,45 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
         nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
     )
     obj_projectile["projectile_active"] = false
-    obj_projectile["projectile_counter_ver_function"] = function() end
-    obj_projectile["hit_VFX_insert_function"] = function() end
+
+
     -- 目前没有 burst 专用的 block VFX,沿用 RC_yellow 的(同一套 block_ver1 通用特效)
     obj_projectile["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_burst
-    obj_projectile["enemy_interact_function"] = function()
+
+    -- animation
+        -- projectile_animation
+    obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_burst_shockwave(obj_projectile)
+    init_character_anim_without(
+        obj_projectile,obj_projectile["projectile_animation"]
+    )
+        -- camera_animation
+    obj_projectile["camera_x_shake_anim"] = nil
+    obj_projectile["camera_y_shake_anim"] = nil
+    obj_projectile["camera_enclosing_anim"] = nil
+    obj_projectile["enclose_position_offset"] = {0,0,0}
+    -- update
+
+    -- update_sub_frame
+
+    -- draw
+
+    -- uncommon_nil
+    -- projectile_init_fix
+    if hit_side_obj_char["height"] == "air" then
+        obj_projectile["y_offset"] = 150
+    else
+        obj_projectile["y_offset"] = 280
+    end
+    obj_projectile["x"] = hit_side_obj_char["x"]
+    obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+    obj_projectile[1] = obj_projectile["x"]
+    obj_projectile[2] = obj_projectile["y"]
+    obj_projectile[5] = hit_side_obj_char[5]
+    -- insert_projectile
+        obj_projectile["c"] = {
+        projectile_counter_ver_function = function() end,
+        hit_VFX_insert_function = function() end,
+        enemy_interact_function = function()
         -- if_hit
         if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
         and obj_projectile["projectile_active"] and (not hurt_side_obj_char["strike_inv"]) then
@@ -1769,20 +1830,8 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
                 hit_side_obj_char,hurt_side_obj_char,obj_projectile
             )
         end
-    end
-    -- animation
-        -- projectile_animation
-    obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_burst_shockwave(obj_projectile)
-    init_character_anim_without(
-        obj_projectile,obj_projectile["projectile_animation"]
-    )
-        -- camera_animation
-    obj_projectile["camera_x_shake_anim"] = nil
-    obj_projectile["camera_y_shake_anim"] = nil
-    obj_projectile["camera_enclosing_anim"] = nil
-    obj_projectile["enclose_position_offset"] = {0,0,0}
-    -- update
-    obj_projectile["update"] = function()
+    end,
+        update = function()
         if hit_side_obj_char["height"] == "air" then
             obj_projectile["y_offset"] = 150
         else
@@ -1794,14 +1843,12 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
             obj_projectile,obj_projectile["projectile_animation"]
         )
         obj_projectile["life"] = obj_projectile["life"] - 1
-    end
-    -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
+    end,
+        update_sub_frame = function()
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    end
-    -- draw
-    obj_projectile["draw"] = function()
+    end,
+        draw = function()
         -- [1][2] 直接放世界坐标:shader 自己按 center 求值,不需要序列帧的锚点偏移
         obj_projectile[1] = obj_projectile["x"]
         obj_projectile[2] = obj_projectile["y"]
@@ -1813,21 +1860,9 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
                 shader,obj_projectile,obj_projectile[8],obj_projectile[4]
             )
         end
-    end
-    -- uncommon_nil
-    -- projectile_init_fix
-    if hit_side_obj_char["height"] == "air" then
-        obj_projectile["y_offset"] = 150
-    else
-        obj_projectile["y_offset"] = 280
-    end
-    obj_projectile["x"] = hit_side_obj_char["x"]
-    obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    obj_projectile[1] = obj_projectile["x"]
-    obj_projectile[2] = obj_projectile["y"]
-    obj_projectile[5] = hit_side_obj_char[5]
-    -- insert_projectile
-    table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
+    end,
+    }
+table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
 end
 function load_game_scene_anim_char_burst_shockwave_projectile_ground_block(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,fix_direction,velocity_center,sprite_sheet,height,state_cache,

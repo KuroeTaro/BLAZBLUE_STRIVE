@@ -27,19 +27,20 @@ function insert_VFX_game_scene_char_burst_front(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["frame_animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         frame_animator(
             obj_VFX,obj_VFX["frame_animation"]
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     -- 每帧跟随角色刷新位置
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
         obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_burst_front
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -50,6 +51,7 @@ function insert_VFX_game_scene_char_burst_front(obj_char)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_burst_back(obj_char)
@@ -85,14 +87,15 @@ function insert_VFX_game_scene_char_burst_back(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["frame_animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         frame_animator(
             obj_VFX,obj_VFX["frame_animation"]
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     -- 每帧跟随角色刷新位置
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         if obj_char["height"] == "air" then
             y_offset = 690
         else
@@ -102,7 +105,7 @@ function insert_VFX_game_scene_char_burst_back(obj_char)
         obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_burst_back
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -111,6 +114,7 @@ function insert_VFX_game_scene_char_burst_back(obj_char)
         )
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 -- overdrive
@@ -137,7 +141,8 @@ function insert_VFX_game_scene_char_overdrive_badge(obj_char)
     obj_VFX["LCD"]["scale_anim"] = 0
     init_point_linear_anim_without(obj_VFX,anim.scale)
     init_point_linear_anim_without(obj_VFX,anim.alpha)
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         point_linear_animator(obj_VFX,anim.scale)
         point_linear_animator(obj_VFX,anim.alpha)
         obj_VFX["life"] = obj_VFX["life"] - 1
@@ -147,13 +152,15 @@ function insert_VFX_game_scene_char_overdrive_badge(obj_char)
     end
     -- 只在第一次绘制时同步一次位置:徽章固定在 OD 起手的世界坐标上,
     -- 之后的镜头推拉由 draw_3d_point_to_2D 每帧重新投影
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         obj_VFX[1] = obj_char["x"]
         obj_VFX[2] = obj_char["y"] - obj_char[6]*(obj_VFX["y_offset"] - 500)
         obj_VFX[3] = obj_char[3]
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         obj_VFX["draw_sync"]()
         local opacity = obj_VFX[4]
         if opacity <= 0 then
@@ -172,6 +179,7 @@ function insert_VFX_game_scene_char_overdrive_badge(obj_char)
         love.graphics.setColor(1,1,1,1)
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_overdrive_badge_partical(obj_char)
@@ -196,7 +204,8 @@ function insert_VFX_game_scene_char_overdrive_badge_partical(obj_char)
     obj_VFX["LCT"]["scale_anim"] = 0
     obj_VFX["LCD"]["scale_anim"] = 0
     init_point_linear_anim_without(obj_VFX,OVERDRIVE_BADGE_ANIM.scale)
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         -- 帧号只用于粒子的 phase / 时间轴;缩放交给 point_linear_anim
         obj_VFX["f"] = obj_VFX["f"] + 1
         if obj_VFX["f"] >= 1 then
@@ -209,13 +218,15 @@ function insert_VFX_game_scene_char_overdrive_badge_partical(obj_char)
             obj_VFX["life"] = 0
         end
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         obj_VFX[1] = obj_char["x"]
         obj_VFX[2] = obj_char["y"] - obj_char[6]*(obj_VFX["y_offset"] - 500)
         obj_VFX[3] = obj_char[3]
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         obj_VFX["draw_sync"]()
         draw_VFX_game_scene_overdrive_badge_partical(
             obj_VFX,shader_game_scene_overdrive_badge_partical_3d,
@@ -223,6 +234,7 @@ function insert_VFX_game_scene_char_overdrive_badge_partical(obj_char)
             obj_VFX[8],obj_VFX[4]
         )
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_overdrive_airflow(obj_char)
@@ -244,7 +256,8 @@ function insert_VFX_game_scene_char_overdrive_airflow(obj_char)
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         obj_VFX["f"] = obj_VFX["f"] + 1
         if obj_VFX["f"] >= 1 then
             obj_VFX["f"] = 0
@@ -255,7 +268,7 @@ function insert_VFX_game_scene_char_overdrive_airflow(obj_char)
             obj_VFX["life"] = 0
         end
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         if obj_char["height"] == "air" then
             obj_VFX["y_offset"] = 645
         else
@@ -267,9 +280,11 @@ function insert_VFX_game_scene_char_overdrive_airflow(obj_char)
         obj_VFX[5] = obj_char[5]*2
         obj_VFX[6] = obj_char[6]*2
         obj_VFX[7] = obj_char[7]
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_overdrive_airflow
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -280,6 +295,7 @@ function insert_VFX_game_scene_char_overdrive_airflow(obj_char)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_overdrive_black_overlay(active_op_side_obj_char)
@@ -319,7 +335,8 @@ function insert_VFX_game_scene_char_overdrive_black_overlay(active_op_side_obj_c
     init_point_linear_anim_without(
         obj_VFX,obj_VFX["opacity_ease_in_anim"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         local switch = {
             ["ease_in"] = function()
                 point_linear_animator(
@@ -350,9 +367,10 @@ function insert_VFX_game_scene_char_overdrive_black_overlay(active_op_side_obj_c
         if this_function then this_function() end
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         draw_solid(obj_VFX)
     end
+    }
     table.insert(active_op_side_obj_char["VFX_black_overlay_table"],obj_VFX)
 end
 -- RC
@@ -388,13 +406,14 @@ function insert_VFX_game_scene_char_RC_badge(obj_char,image_sprite_sheet,scale,c
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         frame_animator(
             obj_VFX,obj_VFX["animation"]
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         if obj_char["height"] == "air" then
             y_offset = 600*scale + 150
         else
@@ -402,9 +421,11 @@ function insert_VFX_game_scene_char_RC_badge(obj_char,image_sprite_sheet,scale,c
         end
         obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
         obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
@@ -416,6 +437,7 @@ function insert_VFX_game_scene_char_RC_badge(obj_char,image_sprite_sheet,scale,c
         love.graphics.setColor(1,1,1,1)
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_RC_blast(obj_char,opacity,scale,color)
@@ -451,14 +473,15 @@ function insert_VFX_game_scene_char_RC_blast(obj_char,opacity,scale,color)
     init_frame_anim_without(
         obj_VFX,obj_VFX["frame_animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         frame_animator(
             obj_VFX,obj_VFX["frame_animation"]
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     -- 每帧跟随角色刷新位置
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         if obj_char["height"] == "air" then
             y_offset = 540*scale + 150
         else
@@ -468,7 +491,7 @@ function insert_VFX_game_scene_char_RC_blast(obj_char,opacity,scale,color)
         obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_RC_blast
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -479,6 +502,7 @@ function insert_VFX_game_scene_char_RC_blast(obj_char,opacity,scale,color)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setColor(1,1,1,1)
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_RC_partical(obj_char,color)
@@ -501,7 +525,8 @@ function insert_VFX_game_scene_char_RC_partical(obj_char,color)
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         obj_VFX["f"] = obj_VFX["f"] + 1
         if obj_VFX["f"] >= 1 then
             obj_VFX[8] = obj_VFX[8] + 1
@@ -509,7 +534,7 @@ function insert_VFX_game_scene_char_RC_partical(obj_char,color)
         end
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         if obj_char["height"] == "air" then
             obj_VFX["y_offset"] = 750
         else
@@ -521,9 +546,11 @@ function insert_VFX_game_scene_char_RC_partical(obj_char,color)
         obj_VFX[5] = obj_char[5]
         obj_VFX[6] = obj_char[6]
         obj_VFX[7] = obj_char[7]
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
@@ -533,6 +560,7 @@ function insert_VFX_game_scene_char_RC_partical(obj_char,color)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setColor(1,1,1,1)
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_RC_black_overlay(obj_char)
@@ -553,21 +581,23 @@ function insert_VFX_game_scene_char_RC_black_overlay(obj_char)
     init_point_linear_anim_without(
         obj_VFX,obj_VFX["opacity_anim"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         point_linear_animator(
             obj_VFX,obj_VFX["opacity_anim"]
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         -- obj_VFX["draw_sync"]()
         love.graphics.setColor(0,0,0,obj_VFX[4])
         love.graphics.rectangle("fill",0,0,love.graphics.getWidth(),love.graphics.getHeight())
         love.graphics.setColor(1,1,1,1)
     end
+    }
     table.insert(obj_char["VFX_black_overlay_table"],obj_VFX)
 end
 -- UA
@@ -593,7 +623,8 @@ function insert_VFX_game_scene_char_UA(obj_char,layer,x_offset,y_offset)
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         obj_VFX["f"] = obj_VFX["f"] + 1
         if obj_VFX["f"] >= 2 then
             obj_VFX[8] = obj_VFX[8] + 1
@@ -601,7 +632,7 @@ function insert_VFX_game_scene_char_UA(obj_char,layer,x_offset,y_offset)
         end
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
         obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
         obj_VFX[3] = obj_char[3]
@@ -610,7 +641,7 @@ function insert_VFX_game_scene_char_UA(obj_char,layer,x_offset,y_offset)
         obj_VFX[7] = obj_char[7]
         obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
@@ -618,6 +649,7 @@ function insert_VFX_game_scene_char_UA(obj_char,layer,x_offset,y_offset)
         )
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
     end
+    }
     table.insert(obj_char[VFX_insert_table],obj_VFX)
 end
 -- insert_VFX_game_scene_char_UA(obj_char_game_scene_char_LP,"front",915,1080) insert_VFX_game_scene_char_UA(obj_char_game_scene_char_LP,"back",915,1080)
@@ -676,7 +708,8 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver0(active_op_side_obj_
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -685,7 +718,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver0(active_op_side_obj_
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
         local active_op_center_r = active_op_side_obj_char[5]*active_op_r
@@ -705,9 +738,11 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver0(active_op_side_obj_
         obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
         obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
         obj_VFX[7] = active_op_center_r
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver0
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -718,6 +753,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver0(active_op_side_obj_
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_char,passive_op_side_obj_char)
@@ -776,7 +812,8 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -785,7 +822,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
         local active_op_center_r = active_op_side_obj_char[5]*active_op_r
@@ -805,9 +842,11 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
         obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
         obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
         obj_VFX[7] = active_op_center_r
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver1
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -818,6 +857,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
     -- air_blow
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -872,7 +912,8 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -881,7 +922,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
         local active_op_center_r = active_op_side_obj_char[5]*active_op_r
@@ -909,9 +950,11 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
         obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
         obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
         obj_VFX[7] = active_op_center_r
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_air_blow
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -922,6 +965,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_counter_blast_attack_socket_ver0(active_op_side_obj_char,passive_op_side_obj_char)
@@ -987,7 +1031,8 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver0(active_op_s
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -996,7 +1041,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver0(active_op_s
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
         local active_op_center_r = active_op_side_obj_char[5]*active_op_r
@@ -1016,9 +1061,11 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver0(active_op_s
         obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
         obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
         obj_VFX[7] = active_op_center_r
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver0_counter
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -1029,6 +1076,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver0(active_op_s
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_side_obj_char,passive_op_side_obj_char)
@@ -1088,7 +1136,8 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -1097,7 +1146,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
         local active_op_center_r = active_op_side_obj_char[5]*active_op_r
@@ -1117,9 +1166,11 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
         obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
         obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
         obj_VFX[7] = active_op_center_r
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver1
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -1130,6 +1181,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
     -- air_blow
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -1184,7 +1236,8 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] ~= "hitstop"
         or passive_op_side_obj_char["state_cache"] == "wallstick" then
             frame_animator(
@@ -1193,7 +1246,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
             obj_VFX["life"] = obj_VFX["life"] - 1
         end
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
         local active_op_center_r = active_op_side_obj_char[5]*active_op_r
@@ -1221,9 +1274,11 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
         obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
         obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
         obj_VFX[7] = active_op_center_r
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_air_blow
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -1234,6 +1289,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
     -- counter_glow
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -1279,7 +1335,8 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     init_point_linear_anim_without(
         obj_VFX,obj_VFX["opacity_point_linear_animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -1288,7 +1345,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
         local active_op_center_r = active_op_side_obj_char[5]*active_op_r
@@ -1316,9 +1373,11 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
         obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
         obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
         obj_VFX[7] = active_op_center_r
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image = image_VFX_game_scene_counter_glow
         obj_VFX["draw_sync"]()
         love.graphics.setBlendMode("add")
@@ -1327,6 +1386,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
         love.graphics.setColor(1,1,1,1)
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_back_table"],obj_VFX)
     -- partical
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -1352,7 +1412,8 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -1362,12 +1423,13 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     -- 粒子场改由 shader 按摄像机位置实时重建,不再需要序列图与 2D 锚点
-    obj_VFX["draw"] = function()
+        draw = function()
         draw_VFX_game_scene_partical_3d_canvas(
             obj_VFX,shader_game_scene_counter_partical_3d,
             obj_VFX[8],draw_VFX_game_scene_partical_3d_counter_opacity(obj_VFX[8])
         )
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_block_blast_attack_socket_ver0(active_op_side_obj_char,passive_op_side_obj_char)
@@ -1425,7 +1487,8 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver0(active_op_sid
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -1434,7 +1497,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver0(active_op_sid
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
         local active_op_center_r = active_op_side_obj_char[5]*active_op_r
@@ -1454,9 +1517,11 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver0(active_op_sid
         obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
         obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
         obj_VFX[7] = active_op_center_r
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver0
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -1467,6 +1532,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver0(active_op_sid
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_side_obj_char,passive_op_side_obj_char)
@@ -1526,7 +1592,8 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -1535,7 +1602,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
         local active_op_center_r = active_op_side_obj_char[5]*active_op_r
@@ -1555,9 +1622,11 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
         obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
         obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
         obj_VFX[7] = active_op_center_r
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver1
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -1568,6 +1637,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
     -- air_blow
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -1622,7 +1692,8 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -1631,7 +1702,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
         local active_op_center_r = active_op_side_obj_char[5]*active_op_r
@@ -1659,9 +1730,11 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
         obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
         obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
         obj_VFX[7] = active_op_center_r
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_air_blow
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -1672,6 +1745,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_blast_dynamic_ver0(active_op_side_obj_char,passive_op_side_obj_char)
@@ -1719,7 +1793,8 @@ function insert_VFX_game_scene_char_blast_dynamic_ver0(active_op_side_obj_char,p
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -1728,9 +1803,9 @@ function insert_VFX_game_scene_char_blast_dynamic_ver0(active_op_side_obj_char,p
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver0
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -1741,6 +1816,7 @@ function insert_VFX_game_scene_char_blast_dynamic_ver0(active_op_side_obj_char,p
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,passive_op_side_obj_char)
@@ -1790,7 +1866,8 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -1799,9 +1876,9 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver1
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -1812,6 +1889,7 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
     -- air_blow
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -1858,7 +1936,8 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -1867,9 +1946,9 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_air_blow
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -1880,6 +1959,7 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_counter_blast_dynamic_ver0(active_op_side_obj_char,passive_op_side_obj_char)
@@ -1935,7 +2015,8 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver0(active_op_side_ob
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -1944,9 +2025,9 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver0(active_op_side_ob
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver0_counter
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -1957,6 +2038,7 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver0(active_op_side_ob
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_obj_char,passive_op_side_obj_char)
@@ -2006,7 +2088,8 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -2015,9 +2098,9 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver1
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -2028,6 +2111,7 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
     -- air_blow
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -2069,7 +2153,8 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -2078,9 +2163,9 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_air_blow
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -2091,6 +2176,7 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
     -- counter_glow
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -2123,7 +2209,8 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     init_point_linear_anim_without(
         obj_VFX,obj_VFX["opacity_point_linear_animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -2132,9 +2219,9 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image = image_VFX_game_scene_counter_glow
         obj_VFX["draw_sync"]()
         love.graphics.setBlendMode("add")
@@ -2143,6 +2230,7 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
         love.graphics.setColor(1,1,1,1)
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_back_table"],obj_VFX)
     -- partical
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -2168,7 +2256,8 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -2178,12 +2267,13 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     -- 粒子场改由 shader 按摄像机位置实时重建,不再需要序列图与 2D 锚点
-    obj_VFX["draw"] = function()
+        draw = function()
         draw_VFX_game_scene_partical_3d_canvas(
             obj_VFX,shader_game_scene_counter_partical_3d,
             obj_VFX[8],draw_VFX_game_scene_partical_3d_counter_opacity(obj_VFX[8])
         )
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_block_blast_dynamic_ver0(active_op_side_obj_char,passive_op_side_obj_char)
@@ -2232,7 +2322,8 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver0(active_op_side_obj_
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -2241,9 +2332,9 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver0(active_op_side_obj_
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver0
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -2254,6 +2345,7 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver0(active_op_side_obj_
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_char,passive_op_side_obj_char)
@@ -2304,7 +2396,8 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -2313,9 +2406,9 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver1
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -2326,6 +2419,7 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
     -- air_blow
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -2372,7 +2466,8 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -2381,9 +2476,9 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_air_blow
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -2394,6 +2489,7 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_blast_special(active_op_side_obj_char,passive_op_side_obj_char)
@@ -2481,7 +2577,8 @@ function insert_VFX_game_scene_char_blast_special(active_op_side_obj_char,passiv
     obj_VFX["animation"]["prop"] = 8
     obj_VFX["animation"]["length"] = 26
     obj_VFX["animation"]["loop"] = false
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -2490,7 +2587,7 @@ function insert_VFX_game_scene_char_blast_special(active_op_side_obj_char,passiv
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
         local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
         local dx = -1410
@@ -2552,9 +2649,11 @@ function insert_VFX_game_scene_char_blast_special(active_op_side_obj_char,passiv
             [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
                 active_op_side_obj_char[6],0,0}
         }
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_special_lighting_0
         obj_VFX["draw_sync"]()
         love.graphics.setColor(255/255,175/255,60/255,1)
@@ -2583,6 +2682,7 @@ function insert_VFX_game_scene_char_blast_special(active_op_side_obj_char,passiv
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setColor(1,1,1,1)
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_back_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_char,passive_op_side_obj_char)
@@ -2670,7 +2770,8 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
     obj_VFX["animation"]["prop"] = 8
     obj_VFX["animation"]["length"] = 26
     obj_VFX["animation"]["loop"] = false
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -2679,7 +2780,7 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
         local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
         local dx = -1410
@@ -2741,9 +2842,11 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
             [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
                 active_op_side_obj_char[6],0,0}
         }
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_special_lighting_0
         obj_VFX["draw_sync"]()
         love.graphics.setColor(255/255,175/255,60/255,1)
@@ -2772,6 +2875,7 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setColor(1,1,1,1)
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_back_table"],obj_VFX)
     -- partical
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -2797,7 +2901,8 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -2807,12 +2912,13 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     -- 粒子场改由 shader 按摄像机位置实时重建,不再需要序列图与 2D 锚点
-    obj_VFX["draw"] = function()
+        draw = function()
         draw_VFX_game_scene_partical_3d_canvas(
             obj_VFX,shader_game_scene_counter_partical_3d,
             obj_VFX[8],draw_VFX_game_scene_partical_3d_counter_opacity(obj_VFX[8])
         )
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_blast_special_projectile(active_op_side_obj_char,passive_op_side_obj_char)
@@ -2900,7 +3006,8 @@ function insert_VFX_game_scene_char_blast_special_projectile(active_op_side_obj_
     obj_VFX["animation"]["prop"] = 8
     obj_VFX["animation"]["length"] = 37
     obj_VFX["animation"]["loop"] = false
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -2909,7 +3016,7 @@ function insert_VFX_game_scene_char_blast_special_projectile(active_op_side_obj_
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
         local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
         local dx = -1410
@@ -2971,9 +3078,11 @@ function insert_VFX_game_scene_char_blast_special_projectile(active_op_side_obj_
             [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
                 active_op_side_obj_char[6],0,0}
         }
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_special_lighting_0
         obj_VFX["draw_sync"]()
         love.graphics.setColor(255/255,175/255,60/255,1)
@@ -3002,6 +3111,7 @@ function insert_VFX_game_scene_char_blast_special_projectile(active_op_side_obj_
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setColor(1,1,1,1)
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_back_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_side_obj_char,passive_op_side_obj_char)
@@ -3089,7 +3199,8 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
     obj_VFX["animation"]["prop"] = 8
     obj_VFX["animation"]["length"] = 37
     obj_VFX["animation"]["loop"] = false
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -3098,7 +3209,7 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
         local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
         local dx = -1410
@@ -3160,9 +3271,11 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
             [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
                 active_op_side_obj_char[6],0,0}
         }
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_special_lighting_0
         obj_VFX["draw_sync"]()
         love.graphics.setColor(255/255,175/255,60/255,1)
@@ -3191,6 +3304,7 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setColor(1,1,1,1)
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_back_table"],obj_VFX)
     -- partical
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -3216,7 +3330,8 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if active_op_side_obj_char["state"] == "hitstop" then
             return
         end
@@ -3226,12 +3341,13 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     -- 粒子场改由 shader 按摄像机位置实时重建,不再需要序列图与 2D 锚点
-    obj_VFX["draw"] = function()
+        draw = function()
         draw_VFX_game_scene_partical_3d_canvas(
             obj_VFX,shader_game_scene_counter_partical_3d,
             obj_VFX[8],draw_VFX_game_scene_partical_3d_counter_opacity(obj_VFX[8])
         )
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 -- block
@@ -3292,7 +3408,8 @@ function insert_VFX_game_scene_char_FD_block(obj_char)
     obj_VFX[6] = obj_char[6]
     obj_VFX[7] = 0
     obj_VFX[8] = 0
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         if obj_VFX["state"] == "active" then
             -- active:持续跟踪角色位置 + 循环命中环
             local char_state = obj_char["state"]
@@ -3323,7 +3440,7 @@ function insert_VFX_game_scene_char_FD_block(obj_char)
         obj_VFX["opacity"] = obj_VFX["opacity_cache"] * ratio
         obj_VFX["impact_alpha"] = obj_VFX["impact_alpha_cache"] * ratio
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         if obj_VFX["state"] ~= "active" then
             -- ease_out:位置停在离开时的那一帧
             return
@@ -3335,7 +3452,7 @@ function insert_VFX_game_scene_char_FD_block(obj_char)
         obj_VFX[5] = obj_char[5]
         obj_VFX[6] = obj_char[6]
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         obj_VFX["draw_sync"]()
         if love.graphics.getCanvas() == nil then
             draw_VFX_game_scene_char_FD_block(
@@ -3343,6 +3460,7 @@ function insert_VFX_game_scene_char_FD_block(obj_char)
             )
         end
     end
+    }
     FD_block_apply_frame(obj_VFX,config)
     table.insert(obj_char["VFX_hit_front_table"],obj_VFX)
     return obj_VFX
@@ -3381,20 +3499,21 @@ function insert_VFX_game_scene_char_block_ver0(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         frame_animator(
             obj_VFX,obj_VFX["animation"]
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
         obj_VFX[5] = obj_char[5]
         obj_VFX[6] = obj_char[6]
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_block_ver0
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -3405,6 +3524,7 @@ function insert_VFX_game_scene_char_block_ver0(obj_char)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_block_ver1(obj_char)
@@ -3442,20 +3562,21 @@ function insert_VFX_game_scene_char_block_ver1(obj_char)
         obj_VFX,obj_VFX["animation"]
     )
     obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         frame_animator(
             obj_VFX,obj_VFX["animation"]
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
         obj_VFX[5] = obj_char[5]
         obj_VFX[6] = obj_char[6]
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_block_ver1
         obj_VFX["draw_sync"]()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
@@ -3468,6 +3589,7 @@ function insert_VFX_game_scene_char_block_ver1(obj_char)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_block_burst(obj_char)
@@ -3505,20 +3627,21 @@ function insert_VFX_game_scene_char_block_burst(obj_char)
         obj_VFX,obj_VFX["animation"]
     )
     obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         frame_animator(
             obj_VFX,obj_VFX["animation"]
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
         obj_VFX[5] = obj_char[5]
         obj_VFX[6] = obj_char[6]
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_block_ver1
         obj_VFX["draw_sync"]()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
@@ -3531,6 +3654,7 @@ function insert_VFX_game_scene_char_block_burst(obj_char)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_block_RC_red(obj_char)
@@ -3568,20 +3692,21 @@ function insert_VFX_game_scene_char_block_RC_red(obj_char)
         obj_VFX,obj_VFX["animation"]
     )
     obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         frame_animator(
             obj_VFX,obj_VFX["animation"]
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
         obj_VFX[5] = obj_char[5]
         obj_VFX[6] = obj_char[6]
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_block_ver1
         obj_VFX["draw_sync"]()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
@@ -3594,6 +3719,7 @@ function insert_VFX_game_scene_char_block_RC_red(obj_char)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_block_RC_yellow(obj_char)
@@ -3631,20 +3757,21 @@ function insert_VFX_game_scene_char_block_RC_yellow(obj_char)
         obj_VFX,obj_VFX["animation"]
     )
     obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         frame_animator(
             obj_VFX,obj_VFX["animation"]
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
         obj_VFX[5] = obj_char[5]
         obj_VFX[6] = obj_char[6]
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_block_ver1
         obj_VFX["draw_sync"]()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
@@ -3657,6 +3784,7 @@ function insert_VFX_game_scene_char_block_RC_yellow(obj_char)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_throw_tech(active_op_side_obj_char,passive_op_side_obj_char,x,y,opacity,sx,sy,r)
@@ -3677,7 +3805,8 @@ function insert_VFX_game_scene_char_throw_tech(active_op_side_obj_char,passive_o
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         obj_VFX["f"] = obj_VFX["f"] + 1
         if obj_VFX["f"] >= 2 then
             obj_VFX[8] = math.min(obj_VFX[8] + 1,24)
@@ -3685,15 +3814,17 @@ function insert_VFX_game_scene_char_throw_tech(active_op_side_obj_char,passive_o
         end
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         obj_VFX[1] = (active_op_side_obj_char["x"] + passive_op_side_obj_char["x"])/2 + active_op_side_obj_char[5]*(x)
         obj_VFX[2] = (active_op_side_obj_char["y"] + passive_op_side_obj_char["y"])/2 + active_op_side_obj_char[6]*(y)
         obj_VFX[3] = active_op_side_obj_char[3]
         obj_VFX[5] = active_op_side_obj_char[5]*sx
         obj_VFX[6] = active_op_side_obj_char[6]*sy
-        obj_VFX["draw_sync"] = function() end
+            obj_VFX["c"] = {
+    draw_sync = function() end
+    }
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_throw_tech
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -3704,6 +3835,7 @@ function insert_VFX_game_scene_char_throw_tech(active_op_side_obj_char,passive_o
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(active_op_side_obj_char["VFX_hit_back_table"],obj_VFX)
 end
 -- smoke
@@ -3733,7 +3865,8 @@ function insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,x,y,opacity,sx,sy,
         obj_VFX,obj_VFX["opacity_point_linear_animation"]
     )
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         point_linear_animator(
             obj_VFX,obj_VFX["opacity_point_linear_animation"]
         )
@@ -3747,7 +3880,7 @@ function insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,x,y,opacity,sx,sy,
         end
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x-math.random()*150)
         -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
         -- obj_VFX[3] = obj_char[3]
@@ -3756,7 +3889,7 @@ function insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,x,y,opacity,sx,sy,
         -- obj_VFX[8] = math.random(5)
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_dash_shot
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -3765,6 +3898,7 @@ function insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,x,y,opacity,sx,sy,
         )
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
     end
+    }
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_stage_smoke_horizontal_shot(
@@ -3783,7 +3917,8 @@ function insert_VFX_game_scene_stage_smoke_horizontal_shot(
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         obj_VFX["f"] = obj_VFX["f"] + 1
         if obj_VFX["f"] >= 3 then
             obj_VFX[8] = math.min(obj_VFX[8] + 1,24)
@@ -3791,7 +3926,7 @@ function insert_VFX_game_scene_stage_smoke_horizontal_shot(
         end
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
         -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
         -- obj_VFX[3] = obj_char[3]
@@ -3799,7 +3934,7 @@ function insert_VFX_game_scene_stage_smoke_horizontal_shot(
         -- obj_VFX[6] = obj_char[6]*sy
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_horizontal_shot
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -3808,6 +3943,7 @@ function insert_VFX_game_scene_stage_smoke_horizontal_shot(
         )
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 function insert_VFX_game_scene_stage_smoke_land_blow(
@@ -3826,7 +3962,8 @@ function insert_VFX_game_scene_stage_smoke_land_blow(
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         obj_VFX["f"] = obj_VFX["f"] + 1
         if obj_VFX["f"] >= 3 then
             obj_VFX[8] = math.min(obj_VFX[8] + 1,20)
@@ -3834,7 +3971,7 @@ function insert_VFX_game_scene_stage_smoke_land_blow(
         end
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
         -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
         -- obj_VFX[3] = obj_char[3]
@@ -3842,7 +3979,7 @@ function insert_VFX_game_scene_stage_smoke_land_blow(
         -- obj_VFX[6] = obj_char[6]*sy
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_land_blow
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -3851,6 +3988,7 @@ function insert_VFX_game_scene_stage_smoke_land_blow(
         )
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 function insert_VFX_game_scene_stage_smoke_vertical_shot(obj_char,x,y,opacity,sx,sy,r)
@@ -3867,7 +4005,8 @@ function insert_VFX_game_scene_stage_smoke_vertical_shot(obj_char,x,y,opacity,sx
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         obj_VFX["f"] = obj_VFX["f"] + 1
         if obj_VFX["f"] >= 2 then
             obj_VFX[8] = math.min(obj_VFX[8] + 1,17)
@@ -3875,7 +4014,7 @@ function insert_VFX_game_scene_stage_smoke_vertical_shot(obj_char,x,y,opacity,sx
         end
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
         -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
         -- obj_VFX[3] = obj_char[3]
@@ -3883,7 +4022,7 @@ function insert_VFX_game_scene_stage_smoke_vertical_shot(obj_char,x,y,opacity,sx
         -- obj_VFX[6] = obj_char[6]*sy
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_vertical_shot
         image_sprite_sheet["sprite_batch"]:clear()
         obj_VFX["draw_sync"]()
@@ -3892,6 +4031,7 @@ function insert_VFX_game_scene_stage_smoke_vertical_shot(obj_char,x,y,opacity,sx
         )
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 -- shockwave
@@ -3909,7 +4049,8 @@ function insert_VFX_game_scene_stage_4dash_air_backdash_shockwave(obj_char,x,y,o
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         obj_VFX["f"] = obj_VFX["f"] + 1
         if obj_VFX["f"] >= 2 then
             obj_VFX[8] = math.min(obj_VFX[8] + 1,12)
@@ -3920,7 +4061,7 @@ function insert_VFX_game_scene_stage_4dash_air_backdash_shockwave(obj_char,x,y,o
             obj_VFX["life"] = 0
         end
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
         -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
         -- obj_VFX[3] = obj_char[3]
@@ -3928,7 +4069,7 @@ function insert_VFX_game_scene_stage_4dash_air_backdash_shockwave(obj_char,x,y,o
         -- obj_VFX[6] = obj_char[6]*sy
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_air_dash_shockwave
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -3937,6 +4078,7 @@ function insert_VFX_game_scene_stage_4dash_air_backdash_shockwave(obj_char,x,y,o
         )
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 function insert_VFX_game_scene_stage_6dash_air_dash_shockwave(obj_char,x,y,opacity,sx,sy,r)
@@ -3953,7 +4095,8 @@ function insert_VFX_game_scene_stage_6dash_air_dash_shockwave(obj_char,x,y,opaci
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         obj_VFX["f"] = obj_VFX["f"] + 1
         if obj_VFX["f"] >= 2 then
             obj_VFX[8] = math.min(obj_VFX[8] + 1,12)
@@ -3965,10 +4108,10 @@ function insert_VFX_game_scene_stage_6dash_air_dash_shockwave(obj_char,x,y,opaci
             obj_VFX["life"] = 0
         end
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_air_dash_shockwave
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -3977,6 +4120,7 @@ function insert_VFX_game_scene_stage_6dash_air_dash_shockwave(obj_char,x,y,opaci
         )
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 -- burst
@@ -3994,7 +4138,8 @@ function insert_VFX_game_scne_stage_dash_cancel_blow(obj_char,x,y,opacity,sx,sy,
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         obj_VFX["f"] = obj_VFX["f"] + 1
         if obj_VFX["f"] >= 2 then
             obj_VFX[8] = math.min(obj_VFX[8] + 1,9)
@@ -4002,7 +4147,7 @@ function insert_VFX_game_scne_stage_dash_cancel_blow(obj_char,x,y,opacity,sx,sy,
         end
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
         obj_VFX[3] = obj_char[3]
@@ -4010,7 +4155,7 @@ function insert_VFX_game_scne_stage_dash_cancel_blow(obj_char,x,y,opacity,sx,sy,
         obj_VFX[6] = obj_char[6]*sy
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_dcc_blow
         obj_VFX["draw_sync"]()
         image_sprite_sheet["sprite_batch"]:clear()
@@ -4019,6 +4164,7 @@ function insert_VFX_game_scne_stage_dash_cancel_blow(obj_char,x,y,opacity,sx,sy,
         )
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 -- GP
@@ -4026,16 +4172,17 @@ function insert_VFX_game_scene_char_armor(obj_char)
     -- x_y_z_opacity_sx_sy_r_f
     local obj_VFX = {0,0,0,1,1,1,0,0}
     obj_VFX["life"] = 42
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         obj_VFX["life"] = 42
         if obj_char["state"] ~= "hurtstop" then
             obj_VFX["life"] = 0
         end
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         local active_op_opacity_cache = obj_char[4]
         local active_op_contrast_cache = obj_char["contrast"]
         local active_op_brightness_cache = obj_char["brightness"]
@@ -4054,6 +4201,7 @@ function insert_VFX_game_scene_char_armor(obj_char)
         obj_char["contrast"] = active_op_contrast_cache
         obj_char["brightness"] = active_op_brightness_cache
     end
+    }
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
 -- HUD
@@ -4106,7 +4254,8 @@ function insert_VFX_HUD_game_scene_counter_ver0_2(obj_char)
     obj_VFX["opacity_anim"]["loop"] = false
     obj_VFX["opacity_anim"]["fix_type"] = true
 -- update
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         point_linear_animator(
             obj_VFX,obj_VFX["y_anim"]
         )
@@ -4115,13 +4264,14 @@ function insert_VFX_HUD_game_scene_counter_ver0_2(obj_char)
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         -- obj_VFX["draw_sync"]()
         draw_2d_image(obj_VFX,obj_VFX["image"])
     end
+    }
     obj_char["VFX_HUD_table"] = {}
     table.insert(obj_char["VFX_HUD_table"],obj_VFX)
 end
@@ -4220,7 +4370,8 @@ function insert_VFX_HUD_game_scene_counter_ver3(obj_char)
     obj_VFX["opacity_anim"]["loop"] = false
     obj_VFX["opacity_anim"]["fix_type"] = true
 -- update
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         point_linear_animator(
             obj_VFX,obj_VFX["sx_anim"]
         )
@@ -4234,17 +4385,18 @@ function insert_VFX_HUD_game_scene_counter_ver3(obj_char)
         obj_VFX[2] = obj_VFX["y"] - obj_VFX[6]*(200)
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         -- obj_VFX[1] = obj_VFX["x"] - obj_VFX[5]*(600)
         -- obj_VFX[2] = obj_VFX["y"] - obj_VFX[6]*(200)
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         -- obj_VFX["draw_sync"]()
         love.graphics.setBlendMode("add")
         draw_2d_image(obj_VFX,obj_VFX["image"])
         love.graphics.setBlendMode("alpha")
     end
+    }
     table.insert(obj_char["VFX_HUD_table"],obj_VFX)
 -- black_overlay
     local obj_VFX = {0,0,0,0.5,0,0,0,0}
@@ -4264,21 +4416,23 @@ function insert_VFX_HUD_game_scene_counter_ver3(obj_char)
     init_point_linear_anim_without(
         obj_VFX,obj_VFX["opacity_anim"]
     )
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         point_linear_animator(
             obj_VFX,obj_VFX["opacity_anim"]
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         -- obj_VFX["draw_sync"]()
         love.graphics.setColor(0,0,0,obj_VFX[4])
         love.graphics.rectangle("fill",0,0,width,height)
         love.graphics.setColor(1,1,1,1)
     end
+    }
     table.insert(obj_char["VFX_black_overlay_table"],obj_VFX)
 end
 function insert_VFX_HUD_game_scene_punish(obj_char)
@@ -4330,7 +4484,8 @@ function insert_VFX_HUD_game_scene_punish(obj_char)
     obj_VFX["opacity_anim"]["loop"] = false
     obj_VFX["opacity_anim"]["fix_type"] = true
 -- update
-    obj_VFX["update"] = function()
+        obj_VFX["c"] = {
+    update = function()
         point_linear_animator(
             obj_VFX,obj_VFX["y_anim"]
         )
@@ -4339,13 +4494,14 @@ function insert_VFX_HUD_game_scene_punish(obj_char)
         )
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
-    obj_VFX["draw_sync"] = function()
+        draw_sync = function()
         -- obj_VFX["draw_sync"] = function() end
     end
-    obj_VFX["draw"] = function()
+        draw = function()
         -- obj_VFX["draw_sync"]()
         draw_2d_image(obj_VFX,obj_VFX["image"])
     end
+    }
     obj_char["VFX_HUD_table"] = {}
     table.insert(obj_char["VFX_HUD_table"],obj_VFX)
 end

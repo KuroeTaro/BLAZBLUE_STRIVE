@@ -10535,21 +10535,21 @@ end
 function update_game_scene_char_RP_projectile()
     for i = #obj_char_game_scene_char_RP["projectile_burst_RC_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["projectile_burst_RC_table"][i]
-        object["update"](object)
+        object["c"]["update"]()
         if object["life"] <= 0 then
             table.remove(obj_char_game_scene_char_RP["projectile_burst_RC_table"],i) -- 寿命耗尽，从列表中移除
         end
     end
     for i = #obj_char_game_scene_char_RP["projectile_front_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["projectile_front_table"][i]
-        object["update"](object)
+        object["c"]["update"]()
         if object["life"] <= 0 then
             table.remove(obj_char_game_scene_char_RP["projectile_front_table"],i) -- 寿命耗尽，从列表中移除
         end
     end
     for i = #obj_char_game_scene_char_RP["projectile_back_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["projectile_back_table"][i]
-        object["update"](object)
+        object["c"]["update"]()
         if object["life"] <= 0 then
             table.remove(obj_char_game_scene_char_RP["projectile_back_table"],i) -- 寿命耗尽，从列表中移除
         end
@@ -10558,68 +10558,68 @@ end
 function draw_game_scene_char_RP_projectile_front()
     for i = #obj_char_game_scene_char_RP["projectile_front_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["projectile_front_table"][i]
-        object["draw"]()
+        object["c"]["draw"]()
     end
 end
 function draw_game_scene_char_RP_projectile_back()
     for i = #obj_char_game_scene_char_RP["projectile_back_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["projectile_back_table"][i]
-        object["draw"]()
+        object["c"]["draw"]()
     end
 end
 function draw_game_scene_char_RP_projectile_RC()
     for i = #obj_char_game_scene_char_RP["projectile_burst_RC_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["projectile_burst_RC_table"][i]
-        object["draw"]()
+        object["c"]["draw"]()
     end
 end
 -- VFX
 function update_game_scene_char_RP_VFX()
     for i = #obj_char_game_scene_char_RP["VFX_HUD_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["VFX_HUD_table"][i]
-        object["update"](object)
+        object["c"]["update"]()
         if object["life"] <= 0 then
             table.remove(obj_char_game_scene_char_RP["VFX_HUD_table"],i) -- 寿命耗尽，从列表中移除
         end
     end
     for i = #obj_char_game_scene_char_RP["VFX_hit_front_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["VFX_hit_front_table"][i]
-        object["update"](object)
+        object["c"]["update"]()
         if object["life"] <= 0 then
             table.remove(obj_char_game_scene_char_RP["VFX_hit_front_table"],i) -- 寿命耗尽，从列表中移除
         end
     end
     for i = #obj_char_game_scene_char_RP["VFX_status_front_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["VFX_status_front_table"][i]
-        object["update"](object)
+        object["c"]["update"]()
         if object["life"] <= 0 then
             table.remove(obj_char_game_scene_char_RP["VFX_status_front_table"],i) -- 寿命耗尽，从列表中移除
         end
     end
     for i = #obj_char_game_scene_char_RP["VFX_common_front_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["VFX_common_front_table"][i]
-        object["update"](object)
+        object["c"]["update"]()
         if object["life"] <= 0 then
             table.remove(obj_char_game_scene_char_RP["VFX_common_front_table"],i) -- 寿命耗尽，从列表中移除
         end
     end
     for i = #obj_char_game_scene_char_RP["VFX_hit_back_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["VFX_hit_back_table"][i]
-        object["update"](object)
+        object["c"]["update"]()
         if object["life"] <= 0 then
             table.remove(obj_char_game_scene_char_RP["VFX_hit_back_table"],i) -- 寿命耗尽，从列表中移除
         end
     end
     for i = #obj_char_game_scene_char_RP["VFX_status_back_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["VFX_status_back_table"][i]
-        object["update"](object)
+        object["c"]["update"]()
         if object["life"] <= 0 then
             table.remove(obj_char_game_scene_char_RP["VFX_status_back_table"],i) -- 寿命耗尽，从列表中移除
         end
     end
     for i = #obj_char_game_scene_char_RP["VFX_common_back_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["VFX_common_back_table"][i]
-        object["update"](object)
+        object["c"]["update"]()
         if object["life"] <= 0 then
             table.remove(obj_char_game_scene_char_RP["VFX_common_back_table"],i) -- 寿命耗尽，从列表中移除
         end
@@ -10628,41 +10628,41 @@ end
 function draw_game_scene_char_RP_VFX_HUD()
     for i = 1,#obj_char_game_scene_char_RP["VFX_HUD_table"],1 do
         local object = obj_char_game_scene_char_RP["VFX_HUD_table"][i]
-        object["draw"]()
+        object["c"]["draw"]()
     end
 end
 function draw_game_scene_char_RP_VFX_front()
     for i = 1,#obj_char_game_scene_char_RP["VFX_common_front_table"],1 do
         local object = obj_char_game_scene_char_RP["VFX_common_front_table"][i]
-        object["draw"]()
+        object["c"]["draw"]()
     end
     for i = 1,#obj_char_game_scene_char_RP["VFX_status_front_table"],1 do
         local object = obj_char_game_scene_char_RP["VFX_status_front_table"][i]
-        object["draw"]()
+        object["c"]["draw"]()
     end
     for i = 1,#obj_char_game_scene_char_RP["VFX_hit_front_table"],1 do
         local object = obj_char_game_scene_char_RP["VFX_hit_front_table"][i]
-        object["draw"]()
+        object["c"]["draw"]()
     end
 end
 function draw_game_scene_char_RP_VFX_back()
     for i = 1,#obj_char_game_scene_char_RP["VFX_common_back_table"],1 do
         local object = obj_char_game_scene_char_RP["VFX_common_back_table"][i]
-        object["draw"]()
+        object["c"]["draw"]()
     end
     for i = 1,#obj_char_game_scene_char_RP["VFX_status_back_table"],1 do
         local object = obj_char_game_scene_char_RP["VFX_status_back_table"][i]
-        object["draw"]()
+        object["c"]["draw"]()
     end
     for i = 1,#obj_char_game_scene_char_RP["VFX_hit_back_table"],1 do
         local object = obj_char_game_scene_char_RP["VFX_hit_back_table"][i]
-        object["draw"]()
+        object["c"]["draw"]()
     end
 end
 function update_game_scene_char_RP_black_overlay()
     for i = #obj_char_game_scene_char_RP["VFX_black_overlay_table"],1,-1 do -- 反向遍历，便于删除元素
         local object = obj_char_game_scene_char_RP["VFX_black_overlay_table"][i]
-        object["update"](object)
+        object["c"]["update"]()
         if object["life"] <= 0 then
             table.remove(obj_char_game_scene_char_RP["VFX_black_overlay_table"],i) -- 寿命耗尽，从列表中移除
         end
@@ -10671,7 +10671,7 @@ end
 function draw_game_scene_char_RP_black_overlay()
     for i = 1,#obj_char_game_scene_char_RP["VFX_black_overlay_table"],1 do
         local object = obj_char_game_scene_char_RP["VFX_black_overlay_table"][i]
-        object["draw"]()
+        object["c"]["draw"]()
     end
 end
 -- gauge_update_function

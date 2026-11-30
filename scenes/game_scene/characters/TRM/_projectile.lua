@@ -104,7 +104,48 @@ function insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(hit_side_obj
     obj_projectile["hit_counter_SFX"] = hit_side_move_SFX_table["5H_projectile_counter"]
     obj_projectile["hit_whiff_SFX"] = hit_side_move_SFX_table["5H_projectile_whiff"]
     obj_projectile["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
-    obj_projectile["enemy_interact_function"] = function()
+
+    -- friendly_interact_function_nil
+    -- friction_update_function_nil
+    -- gravity_update_function_nil
+    -- animation
+        -- projectile_animation
+        -- this projectile is spwaned by an attchment of charcter,so the animation is init and play at same frame with spawning.
+    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_main(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile
+    )
+    init_character_anim_with(
+        obj_projectile,obj_projectile["projectile_animation"]
+    )
+        -- camera_animation
+    obj_projectile["camera_x_shake_anim"] = nil
+    obj_projectile["camera_y_shake_anim"] = nil
+    obj_projectile["camera_enclosing_anim"] = nil
+    obj_projectile["enclose_position_offset"] = nil
+    obj_projectile["camera_x_shake_anim"],obj_projectile["camera_y_shake_anim"] =
+    common_game_scene_hit_load_camera_shake_anim(0.25,15)
+    obj_projectile["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+    -- update
+
+    -- update_sub_frame
+
+    -- draw
+
+    -- uncommon_nil
+    -- projectile_init_fix
+    obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
+    obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
+    if (hit_side_obj_char["shot_sys_aim_process"][1] >= hit_side_obj_char["shot_sys_aim_process"][3]) then
+        obj_projectile["sprite_sheet"] = "5H_hit_projectile"
+        obj_projectile["hitbox_table"] = {{0,0,200,200}}
+        obj_projectile["projectile_active"] = true
+    end
+    character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+        hit_side_obj_char,hurt_side_obj_char
+    )
+    -- insert_projectile
+        obj_projectile["c"] = {
+        enemy_interact_function = function()
         if collision_projectile_hit_confirm_test(obj_projectile,hurt_side_obj_char) then
             -- projectile_active
             obj_projectile["projectile_active"] = false
@@ -148,43 +189,20 @@ function insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(hit_side_obj
             -- common_hurt_function
             common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
         end
-    end
-    -- friendly_interact_function_nil
-    -- friction_update_function_nil
-    -- gravity_update_function_nil
-    -- animation
-        -- projectile_animation
-        -- this projectile is spwaned by an attchment of charcter,so the animation is init and play at same frame with spawning.
-    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_main(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile
-    )
-    init_character_anim_with(
-        obj_projectile,obj_projectile["projectile_animation"]
-    )
-        -- camera_animation
-    obj_projectile["camera_x_shake_anim"] = nil
-    obj_projectile["camera_y_shake_anim"] = nil
-    obj_projectile["camera_enclosing_anim"] = nil
-    obj_projectile["enclose_position_offset"] = nil
-    obj_projectile["camera_x_shake_anim"],obj_projectile["camera_y_shake_anim"] =
-    common_game_scene_hit_load_camera_shake_anim(0.25,15)
-    obj_projectile["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
-    -- update
-    obj_projectile["update"] = function()
+    end,
+        update = function()
         obj_projectile["x"] = hurt_side_obj_char["x"]
         obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char[6]*hurt_side_obj_char["pushbox"][4]/2
         character_animator(
             obj_projectile,obj_projectile["projectile_animation"]
         )
         obj_projectile["life"] = obj_projectile["life"] - 1
-    end
-    -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
+    end,
+        update_sub_frame = function()
         obj_projectile["x"] = hurt_side_obj_char["x"]
         obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char[6]*hurt_side_obj_char["pushbox"][4]/2
-    end
-    -- draw
-    obj_projectile["draw"] = function()
+    end,
+        draw = function()
         local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
         -- 命中弹绘制位置跟随角色准星; shot_sys 为 off 时准星已失效, 保持当前 obj_projectile[1][2]
         if obj_projectile["sprite_sheet"] == "5H_hit_projectile"
@@ -199,21 +217,9 @@ function insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(hit_side_obj
         love.graphics.setBlendMode("add")
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
-    end
-    -- uncommon_nil
-    -- projectile_init_fix
-    obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
-    obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
-    if (hit_side_obj_char["shot_sys_aim_process"][1] >= hit_side_obj_char["shot_sys_aim_process"][3]) then
-        obj_projectile["sprite_sheet"] = "5H_hit_projectile"
-        obj_projectile["hitbox_table"] = {{0,0,200,200}}
-        obj_projectile["projectile_active"] = true
-    end
-    character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
-        hit_side_obj_char,hurt_side_obj_char
-    )
-    -- insert_projectile
-    table.insert(hit_side_obj_char["projectile_front_table"],obj_projectile)
+    end,
+    }
+table.insert(hit_side_obj_char["projectile_front_table"],obj_projectile)
 end
 function load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_main(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile
@@ -825,7 +831,38 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
     obj_projectile["hit_SFX"] = hit_side_move_SFX_table["6SP_P_curse_ball_hit"]
     obj_projectile["hit_whiff_SFX"] = hit_side_move_SFX_table["6SP_P_whiff"]
     obj_projectile["ground_bounce_SFX"] = hit_side_move_SFX_table["6SP_P_curse_ball_ground_bounce"]
-    obj_projectile["hit_VFX_insert_function"] = function()
+
+
+    -- gravity_update_function
+    obj_projectile["gravity"] = 0
+
+    -- animation
+        -- projectile_animation
+        -- this projectile is spwaned by an attchment of charcter,so the animation is init and play at same frame with spawning
+    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_P_projectile_spawn(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile
+    )
+    init_character_anim_without(
+        obj_projectile,obj_projectile["projectile_animation"]
+    )
+    -- update
+
+    -- update_sub_frame
+
+    -- draw
+
+    -- uncommon
+    obj_projectile["spawn_offset_x"] = 0
+    obj_projectile["spawn_offset_y"] = 0
+    -- projectile_init_fix
+    obj_projectile["x"] = hit_side_obj_char["x"] + obj_projectile["spawn_offset_x"]*hit_side_obj_char[5]
+    obj_projectile["y"] = hit_side_obj_char["y"] + obj_projectile["spawn_offset_y"]
+    obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*80
+    obj_projectile[2] = obj_projectile["y"] - 80
+    obj_projectile[5] = hit_side_obj_char[5]
+    -- insert_projectile
+        obj_projectile["c"] = {
+        hit_VFX_insert_function = function()
         for i = 1,#hurt_side_obj_char["VFX_status_back_table"] do
             local current_VFX = hurt_side_obj_char["VFX_status_back_table"][i]
             if current_VFX["status_name"] == "TRM_6SP_P_arua" and current_VFX["state"] ~= "end" then
@@ -833,8 +870,8 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
             end
         end
         insert_VFX_game_scene_char_TRM_6SP_P_arua(hit_side_obj_char,hurt_side_obj_char)
-    end
-    obj_projectile["enemy_interact_function"] = function()
+    end,
+        enemy_interact_function = function()
         if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
         or collision_projectile_hit_confirm_test(obj_projectile,hurt_side_obj_char)
         then
@@ -863,27 +900,15 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
             hit_side_obj_char["shot_sys_curse"] = true
             hit_side_obj_char["shot_sys_curse_countdown"] = 420
         end
-    end
-    -- gravity_update_function
-    obj_projectile["gravity"] = 0
-    obj_projectile["gravity_update_function"] = function()
+    end,
+        gravity_update_function = function()
         -- 实时判定(冻结/物理锁时立即停止累加重力), 不读 owner 的缓存字段
         if not common_game_scene_character_run_at_this_sub_frame(hit_side_obj_char) then
             return
         end
         obj_projectile["velocity"][2] = obj_projectile["velocity"][2] + obj_projectile["gravity"]
-    end
-    -- animation
-        -- projectile_animation
-        -- this projectile is spwaned by an attchment of charcter,so the animation is init and play at same frame with spawning
-    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_P_projectile_spawn(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile
-    )
-    init_character_anim_without(
-        obj_projectile,obj_projectile["projectile_animation"]
-    )
-    -- update
-    obj_projectile["update"] = function()
+    end,
+        update = function()
         -- 实时判定(慢速只跑逻辑帧/冻结停止), 不读 owner 的缓存字段
         if not common_game_scene_character_run_at_this_frame(hit_side_obj_char) then
             return
@@ -949,9 +974,8 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
         }
         local this_function = switch[obj_projectile["state"]]
         if this_function then this_function() end
-    end
-    -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
+    end,
+        update_sub_frame = function()
         -- 实时判定(冻结/物理锁时立即停止), 不读 owner 的缓存字段
         if not common_game_scene_character_run_at_this_sub_frame(hit_side_obj_char) then
             return
@@ -975,9 +999,8 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
         }
         local this_function = switch[obj_projectile["state"]]
         if this_function then this_function() end
-    end
-    -- draw
-    obj_projectile["draw"] = function()
+    end,
+        draw = function()
         local switch = {
             ["spawn"] = function()
                 local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
@@ -1018,18 +1041,9 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
         }
         local this_function = switch[obj_projectile["state"]]
         if this_function then this_function() end
-    end
-    -- uncommon
-    obj_projectile["spawn_offset_x"] = 0
-    obj_projectile["spawn_offset_y"] = 0
-    -- projectile_init_fix
-    obj_projectile["x"] = hit_side_obj_char["x"] + obj_projectile["spawn_offset_x"]*hit_side_obj_char[5]
-    obj_projectile["y"] = hit_side_obj_char["y"] + obj_projectile["spawn_offset_y"]
-    obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*80
-    obj_projectile[2] = obj_projectile["y"] - 80
-    obj_projectile[5] = hit_side_obj_char[5]
-    -- insert_projectile
-    table.insert(hit_side_obj_char["projectile_front_table"],obj_projectile)
+    end,
+    }
+table.insert(hit_side_obj_char["projectile_front_table"],obj_projectile)
 end
 function load_game_scene_anim_char_TRM_6SP_P_projectile_spawn(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile
@@ -1146,7 +1160,84 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
     obj_projectile["sprite_sheet"] = "6SP_K_scapegoat_ease_in_projectile"
     -- projectile_clashed_function
     obj_projectile["projectile_clash_box_table"] = {{0,-215,170,430},{0,-445,100,30}}
-    obj_projectile["projectile_clashed_function"] = function()
+
+    -- enemy_interact_function
+    obj_projectile["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+    obj_projectile["projectile_active"] = true
+    obj_projectile["ease_in_SFX"] = active_side_move_SFX_table["6SP_K_scapegoat_ease_in"]
+    obj_projectile["ease_out_SFX"] = active_side_move_SFX_table["6SP_K_scapegoat_ease_out"]
+
+    -- animation
+    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_K_projectile_ease_in(
+        active_op_side_obj_char,passive_op_side_obj_char,obj_projectile
+    )
+    init_character_anim_without(
+        obj_projectile,obj_projectile["projectile_animation"]
+    )
+    -- update
+
+    -- update_sub_frame
+
+    -- draw_sync
+
+    -- draw
+
+    -- uncommon
+    -- compatibility_with_common_hit_function
+    obj_projectile["state_cache"] = "none"
+    obj_projectile["hurt_state"] = "none"
+    obj_projectile["direction_input"] = 5
+    obj_projectile["player_side"] = active_side
+    obj_projectile["risk_gauge"] = {0,1}
+    -- compatibility_with_common_hit_VFX_insert_function
+    obj_projectile["VFX_hit_front_table"] = {}
+    obj_projectile["VFX_hit_back_table"] = {}
+    -- compatibility_with_hurtstop
+    obj_projectile["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_projectile["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_projectile["hit_hurt_blockstop_countdown"] = 0
+    obj_projectile["hit_hurt_block_slowdown_countdown"] = 0
+    obj_projectile["hurtstop_wiggle_x_animation"] = nil
+    obj_projectile["hurtstop_wiggle_y_animation"] = nil
+    obj_projectile["hurtstop_wiggle_x"] = 0
+    obj_projectile["hurtstop_wiggle_y"] = 0
+    obj_projectile["hurtstop_wiggle_current_x"] = 0
+    obj_projectile["hurtstop_wiggle_current_y"] = 0
+    -- compatibility_draw
+    obj_projectile["contrast"] = active_op_side_obj_char["contrast"]
+    obj_projectile["brightness"] = active_op_side_obj_char["brightness_const"]
+    -- unique
+    obj_projectile["projectile_name"] = "scapegoat"
+    obj_projectile["projectile_exist_countdown"] = 240
+    obj_projectile["projectile_anchor_pos"] = {185,515}
+    obj_projectile["projectile_buff"] = {0,0,0,1,1,1,0,0}
+    obj_projectile["projectile_buff_f"] = 0
+    obj_projectile["projectile_buff_sprite_sheet"] = "6SP_K_scapegoat_buff_flow_projectile"
+    obj_projectile["projectile_buff_animation"] = nil
+    obj_projectile["projectile_buff_anchor_pos"] = {180,375}
+    -- projectile_init_fix
+    obj_projectile["x"] = active_op_side_obj_char["x"]
+    obj_projectile["y"] = 0
+    obj_projectile[1] = obj_projectile["x"] - active_op_side_obj_char[5]*obj_projectile["projectile_anchor_pos"][1]
+    obj_projectile[2] = obj_projectile["y"] - obj_projectile["projectile_anchor_pos"][2]
+    obj_projectile[5] = active_op_side_obj_char[5]
+    obj_projectile["projectile_buff"][1] =
+    active_op_side_obj_char["x"] - active_op_side_obj_char[5]*obj_projectile["projectile_buff_anchor_pos"][1]
+    obj_projectile["projectile_buff"][2] =
+    active_op_side_obj_char["y"] - obj_projectile["projectile_buff_anchor_pos"][2]
+    obj_projectile["projectile_buff"][5] = active_op_side_obj_char[5]
+    -- insert_projectile
+    -- 上一个 scapegoat 还存在时, 先让它 ease_out 收招再召唤新的(场上同时只有一个可用的 scapegoat)
+    for j = 1,#active_side_projectile_back_table do
+        local current_projectile = active_side_projectile_back_table[j]
+        -- 只顶替还存活(ease_in/idle)的; 已在收招/受击的交给它自己的状态机走完
+        if current_projectile["projectile_name"] == "scapegoat"
+        and current_projectile["projectile_active"] then
+            scapegoat_projectile_ease_out(current_projectile)
+        end
+    end
+        obj_projectile["c"] = {
+        projectile_clashed_function = function()
         -- hurt_state_init
         obj_projectile["sprite_sheet"] = "6SP_K_scapegoat_hurt_projectile"
         obj_projectile["state"] = "hurt"
@@ -1163,13 +1254,8 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
         )
         -- shot_sys_scapegoat
         active_op_side_obj_char["shot_sys_scapegoat_exist"] = false
-    end
-    -- enemy_interact_function
-    obj_projectile["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
-    obj_projectile["projectile_active"] = true
-    obj_projectile["ease_in_SFX"] = active_side_move_SFX_table["6SP_K_scapegoat_ease_in"]
-    obj_projectile["ease_out_SFX"] = active_side_move_SFX_table["6SP_K_scapegoat_ease_out"]
-    obj_projectile["enemy_interact_function"] = function()
+    end,
+        enemy_interact_function = function()
         if collision_strike_hit_confirm_test(passive_op_side_obj_char,obj_projectile)
         and obj_projectile["projectile_active"] then
             -- hit_side_hit_function
@@ -1231,16 +1317,8 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
             play_obj_audio(obj_projectile["ease_out_SFX"])
             stop_obj_audio(obj_projectile["ease_in_SFX"])
         end
-    end
-    -- animation
-    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_K_projectile_ease_in(
-        active_op_side_obj_char,passive_op_side_obj_char,obj_projectile
-    )
-    init_character_anim_without(
-        obj_projectile,obj_projectile["projectile_animation"]
-    )
-    -- update
-    obj_projectile["update"] = function()
+    end,
+        update = function()
         -- 实时判定(慢速只跑逻辑帧/冻结停止), 不读 owner 的缓存字段
         if not common_game_scene_character_run_at_this_frame(active_op_side_obj_char) then
             return
@@ -1323,19 +1401,16 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
         }
         local this_function = switch[obj_projectile["state"]]
         if this_function then this_function() end
-    end
-    -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
-    end
-    -- draw_sync
-    obj_projectile["draw_sync"] = function()
+    end,
+        update_sub_frame = function()
+    end,
+        draw_sync = function()
         obj_projectile[1] = obj_projectile["x"] + obj_projectile["hurtstop_wiggle_current_x"] -
         obj_projectile[5]*obj_projectile["projectile_anchor_pos"][1]
         obj_projectile[2] = obj_projectile["y"] + obj_projectile["hurtstop_wiggle_current_y"] -
         obj_projectile[6]*obj_projectile["projectile_anchor_pos"][2]
-    end
-    -- draw
-    obj_projectile["draw"] = function()
+    end,
+        draw = function()
         local shader = shader_game_scene_brightness_contrast
         shader:send("contrast",obj_projectile["contrast"])
         shader:send("brightness",obj_projectile["brightness"])
@@ -1414,62 +1489,9 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
         local this_function = switch[obj_projectile["state"]]
         obj_projectile["draw_sync"]()
         if this_function then this_function() end
-    end
-    -- uncommon
-    -- compatibility_with_common_hit_function
-    obj_projectile["state_cache"] = "none"
-    obj_projectile["hurt_state"] = "none"
-    obj_projectile["direction_input"] = 5
-    obj_projectile["player_side"] = active_side
-    obj_projectile["risk_gauge"] = {0,1}
-    -- compatibility_with_common_hit_VFX_insert_function
-    obj_projectile["VFX_hit_front_table"] = {}
-    obj_projectile["VFX_hit_back_table"] = {}
-    -- compatibility_with_hurtstop
-    obj_projectile["LCT"] = {0,0,0,0,0,0,0,0}
-    obj_projectile["LCD"] = {0,0,0,0,0,0,0,0}
-    obj_projectile["hit_hurt_blockstop_countdown"] = 0
-    obj_projectile["hit_hurt_block_slowdown_countdown"] = 0
-    obj_projectile["hurtstop_wiggle_x_animation"] = nil
-    obj_projectile["hurtstop_wiggle_y_animation"] = nil
-    obj_projectile["hurtstop_wiggle_x"] = 0
-    obj_projectile["hurtstop_wiggle_y"] = 0
-    obj_projectile["hurtstop_wiggle_current_x"] = 0
-    obj_projectile["hurtstop_wiggle_current_y"] = 0
-    -- compatibility_draw
-    obj_projectile["contrast"] = active_op_side_obj_char["contrast"]
-    obj_projectile["brightness"] = active_op_side_obj_char["brightness_const"]
-    -- unique
-    obj_projectile["projectile_name"] = "scapegoat"
-    obj_projectile["projectile_exist_countdown"] = 240
-    obj_projectile["projectile_anchor_pos"] = {185,515}
-    obj_projectile["projectile_buff"] = {0,0,0,1,1,1,0,0}
-    obj_projectile["projectile_buff_f"] = 0
-    obj_projectile["projectile_buff_sprite_sheet"] = "6SP_K_scapegoat_buff_flow_projectile"
-    obj_projectile["projectile_buff_animation"] = nil
-    obj_projectile["projectile_buff_anchor_pos"] = {180,375}
-    -- projectile_init_fix
-    obj_projectile["x"] = active_op_side_obj_char["x"]
-    obj_projectile["y"] = 0
-    obj_projectile[1] = obj_projectile["x"] - active_op_side_obj_char[5]*obj_projectile["projectile_anchor_pos"][1]
-    obj_projectile[2] = obj_projectile["y"] - obj_projectile["projectile_anchor_pos"][2]
-    obj_projectile[5] = active_op_side_obj_char[5]
-    obj_projectile["projectile_buff"][1] =
-    active_op_side_obj_char["x"] - active_op_side_obj_char[5]*obj_projectile["projectile_buff_anchor_pos"][1]
-    obj_projectile["projectile_buff"][2] =
-    active_op_side_obj_char["y"] - obj_projectile["projectile_buff_anchor_pos"][2]
-    obj_projectile["projectile_buff"][5] = active_op_side_obj_char[5]
-    -- insert_projectile
-    -- 上一个 scapegoat 还存在时, 先让它 ease_out 收招再召唤新的(场上同时只有一个可用的 scapegoat)
-    for j = 1,#active_side_projectile_back_table do
-        local current_projectile = active_side_projectile_back_table[j]
-        -- 只顶替还存活(ease_in/idle)的; 已在收招/受击的交给它自己的状态机走完
-        if current_projectile["projectile_name"] == "scapegoat"
-        and current_projectile["projectile_active"] then
-            scapegoat_projectile_ease_out(current_projectile)
-        end
-    end
-    table.insert(active_op_side_obj_char["projectile_back_table"],obj_projectile)
+    end,
+    }
+table.insert(active_op_side_obj_char["projectile_back_table"],obj_projectile)
 end
 function load_game_scene_anim_char_TRM_6SP_K_projectile_ease_in(
     active_op_side_obj_char,passive_op_side_obj_char,obj_projectile
@@ -1696,7 +1718,48 @@ function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_si
     obj_projectile["hit_block_SFX"] = hit_side_move_SFX_table["4SP_S_H_projectile_block"]
     obj_projectile["hit_counter_SFX"] = hit_side_move_SFX_table["4SP_S_H_projectile_counter"]
     obj_projectile["hit_whiff_SFX"] = hit_side_move_SFX_table["4SP_S_H_projectile_whiff"]
-    obj_projectile["enemy_interact_function"] = function()
+
+    -- friendly_interact_function_nil
+    -- friction_update_function_nil
+    -- gravity_update_function_nil
+    -- animation
+        -- projectile_animation
+        -- this projectile is spwaned by an attchment of charcter,so the animation is init and play at same frame with spawning.
+    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_main(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile
+    )
+    init_character_anim_with(
+        obj_projectile,obj_projectile["projectile_animation"]
+    )
+        -- camera_animation
+    obj_projectile["camera_x_shake_anim"] = nil
+    obj_projectile["camera_y_shake_anim"] = nil
+    obj_projectile["camera_enclosing_anim"] = nil
+    obj_projectile["enclose_position_offset"] = nil
+    obj_projectile["camera_x_shake_anim"],obj_projectile["camera_y_shake_anim"] =
+    common_game_scene_hit_load_camera_shake_anim(0.35,15)
+    obj_projectile["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+    -- update
+
+    -- update_sub_frame
+
+    -- draw
+
+    -- uncommon_nil
+    -- projectile_init_fix
+    obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
+    obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
+    if (hit_side_obj_char["shot_sys_aim_process"][1] >= hit_side_obj_char["shot_sys_aim_process"][3]) then
+        obj_projectile["sprite_sheet"] = "4SP_S_H_hit_projectile"
+        obj_projectile["hitbox_table"] = {{0,0,200,200}}
+        obj_projectile["projectile_active"] = true
+    end
+    character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+        hit_side_obj_char,hurt_side_obj_char
+    )
+    -- insert_projectile
+        obj_projectile["c"] = {
+        enemy_interact_function = function()
         if collision_projectile_hit_confirm_test(obj_projectile,hurt_side_obj_char) then
             -- projectile_active
             obj_projectile["projectile_active"] = false
@@ -1742,43 +1805,20 @@ function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_si
             -- common_hurt_function
             common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
         end
-    end
-    -- friendly_interact_function_nil
-    -- friction_update_function_nil
-    -- gravity_update_function_nil
-    -- animation
-        -- projectile_animation
-        -- this projectile is spwaned by an attchment of charcter,so the animation is init and play at same frame with spawning.
-    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_main(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile
-    )
-    init_character_anim_with(
-        obj_projectile,obj_projectile["projectile_animation"]
-    )
-        -- camera_animation
-    obj_projectile["camera_x_shake_anim"] = nil
-    obj_projectile["camera_y_shake_anim"] = nil
-    obj_projectile["camera_enclosing_anim"] = nil
-    obj_projectile["enclose_position_offset"] = nil
-    obj_projectile["camera_x_shake_anim"],obj_projectile["camera_y_shake_anim"] =
-    common_game_scene_hit_load_camera_shake_anim(0.35,15)
-    obj_projectile["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
-    -- update
-    obj_projectile["update"] = function()
+    end,
+        update = function()
         obj_projectile["x"] = hurt_side_obj_char["x"]
         obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char[6]*hurt_side_obj_char["pushbox"][4]/2
         character_animator(
             obj_projectile,obj_projectile["projectile_animation"]
         )
         obj_projectile["life"] = obj_projectile["life"] - 1
-    end
-    -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
+    end,
+        update_sub_frame = function()
         obj_projectile["x"] = hurt_side_obj_char["x"]
         obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char[6]*hurt_side_obj_char["pushbox"][4]/2
-    end
-    -- draw
-    obj_projectile["draw"] = function()
+    end,
+        draw = function()
         local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
         -- 命中弹绘制位置跟随角色准星; shot_sys 为 off 时准星已失效, 保持当前 obj_projectile[1][2]
         if obj_projectile["sprite_sheet"] == "4SP_S_H_hit_projectile"
@@ -1793,21 +1833,9 @@ function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_si
         love.graphics.setBlendMode("add")
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
-    end
-    -- uncommon_nil
-    -- projectile_init_fix
-    obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
-    obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
-    if (hit_side_obj_char["shot_sys_aim_process"][1] >= hit_side_obj_char["shot_sys_aim_process"][3]) then
-        obj_projectile["sprite_sheet"] = "4SP_S_H_hit_projectile"
-        obj_projectile["hitbox_table"] = {{0,0,200,200}}
-        obj_projectile["projectile_active"] = true
-    end
-    character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
-        hit_side_obj_char,hurt_side_obj_char
-    )
-    -- insert_projectile
-    table.insert(hit_side_obj_char["projectile_front_table"],obj_projectile)
+    end,
+    }
+table.insert(hit_side_obj_char["projectile_front_table"],obj_projectile)
 end
 function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_main(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile

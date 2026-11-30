@@ -300,19 +300,19 @@ function update_game_scene_training_core_main()
         -- 更新飞行道具sub_frame位置
         for i = #char_LP["projectile_front_table"],1,-1 do -- 反向遍历，便于删除元素
             local current_projectile = char_LP["projectile_front_table"][i]
-            current_projectile["update_sub_frame"]()
+            current_projectile["c"]["update_sub_frame"]()
         end
         for i = #char_LP["projectile_back_table"],1,-1 do -- 反向遍历，便于删除元素
             local current_projectile = char_LP["projectile_back_table"][i]
-            current_projectile["update_sub_frame"]()
+            current_projectile["c"]["update_sub_frame"]()
         end
         for i = #char_RP["projectile_front_table"],1,-1 do -- 反向遍历，便于删除元素
             local current_projectile = char_RP["projectile_front_table"][i]
-            current_projectile["update_sub_frame"]()
+            current_projectile["c"]["update_sub_frame"]()
         end
         for i = #char_RP["projectile_back_table"],1,-1 do -- 反向遍历，便于删除元素
             local current_projectile = char_RP["projectile_back_table"][i]
-            current_projectile["update_sub_frame"]()
+            current_projectile["c"]["update_sub_frame"]()
         end
         -- enemy_interact_function
             -- strike_clash
@@ -323,11 +323,11 @@ function update_game_scene_training_core_main()
         -- 检测飞行道具人物交互
         for i = 1,#char_LP["projectile_burst_RC_table"] do
             local current_projectile = char_LP["projectile_burst_RC_table"][i]
-            current_projectile["enemy_interact_function"]()
+            current_projectile["c"]["enemy_interact_function"]()
         end
         for i = 1,#char_RP["projectile_burst_RC_table"] do
             local current_projectile = char_RP["projectile_burst_RC_table"][i]
-            current_projectile["enemy_interact_function"]()
+            current_projectile["c"]["enemy_interact_function"]()
         end
         -- projectile_interaction
         common_game_scene_projectile_pair_interact(
@@ -339,7 +339,7 @@ function update_game_scene_training_core_main()
             {char_LP["projectile_front_table"],char_LP["projectile_back_table"]},
             function(current_projectile)
                 if current_projectile["enemy_interact_function"] then
-                    current_projectile["enemy_interact_function"]()
+                    current_projectile["c"]["enemy_interact_function"]()
                 end
             end
         )
@@ -347,7 +347,7 @@ function update_game_scene_training_core_main()
             {char_RP["projectile_front_table"],char_RP["projectile_back_table"]},
             function(current_projectile)
                 if current_projectile["enemy_interact_function"] then
-                    current_projectile["enemy_interact_function"]()
+                    current_projectile["c"]["enemy_interact_function"]()
                 end
             end
         )
@@ -355,7 +355,7 @@ function update_game_scene_training_core_main()
             {char_LP["projectile_front_table"],char_LP["projectile_back_table"]},
             function(current_projectile)
                 if current_projectile["friendly_interact_function"] then
-                    current_projectile["friendly_interact_function"]()
+                    current_projectile["c"]["friendly_interact_function"]()
                 end
             end
         )
@@ -363,7 +363,7 @@ function update_game_scene_training_core_main()
             {char_RP["projectile_front_table"],char_RP["projectile_back_table"]},
             function(current_projectile)
                 if current_projectile["friendly_interact_function"] then
-                    current_projectile["friendly_interact_function"]()
+                    current_projectile["c"]["friendly_interact_function"]()
                 end
             end
         )
@@ -968,19 +968,19 @@ function update_game_scene_online_match_core_main(frame)
         -- 更新飞行道具sub_frame位置
         for i = #char_LP["projectile_front_table"],1,-1 do -- 反向遍历，便于删除元素
             local current_projectile = char_LP["projectile_front_table"][i]
-            current_projectile["update_sub_frame"]()
+            current_projectile["c"]["update_sub_frame"]()
         end
         for i = #char_LP["projectile_back_table"],1,-1 do -- 反向遍历，便于删除元素
             local current_projectile = char_LP["projectile_back_table"][i]
-            current_projectile["update_sub_frame"]()
+            current_projectile["c"]["update_sub_frame"]()
         end
         for i = #char_RP["projectile_front_table"],1,-1 do -- 反向遍历，便于删除元素
             local current_projectile = char_RP["projectile_front_table"][i]
-            current_projectile["update_sub_frame"]()
+            current_projectile["c"]["update_sub_frame"]()
         end
         for i = #char_RP["projectile_back_table"],1,-1 do -- 反向遍历，便于删除元素
             local current_projectile = char_RP["projectile_back_table"][i]
-            current_projectile["update_sub_frame"]()
+            current_projectile["c"]["update_sub_frame"]()
         end
         -- enemy_interact_function
             -- strike_clash
@@ -991,11 +991,11 @@ function update_game_scene_online_match_core_main(frame)
         -- 检测飞行道具人物交互
         for i = 1,#char_LP["projectile_burst_RC_table"] do
             local current_projectile = char_LP["projectile_burst_RC_table"][i]
-            current_projectile["enemy_interact_function"]()
+            current_projectile["c"]["enemy_interact_function"]()
         end
         for i = 1,#char_RP["projectile_burst_RC_table"] do
             local current_projectile = char_RP["projectile_burst_RC_table"][i]
-            current_projectile["enemy_interact_function"]()
+            current_projectile["c"]["enemy_interact_function"]()
         end
         -- projectile_interaction
         common_game_scene_projectile_pair_interact(
@@ -1007,7 +1007,7 @@ function update_game_scene_online_match_core_main(frame)
             {char_LP["projectile_front_table"],char_LP["projectile_back_table"]},
             function(current_projectile)
                 if current_projectile["enemy_interact_function"] then
-                    current_projectile["enemy_interact_function"]()
+                    current_projectile["c"]["enemy_interact_function"]()
                 end
             end
         )
@@ -1015,7 +1015,7 @@ function update_game_scene_online_match_core_main(frame)
             {char_RP["projectile_front_table"],char_RP["projectile_back_table"]},
             function(current_projectile)
                 if current_projectile["enemy_interact_function"] then
-                    current_projectile["enemy_interact_function"]()
+                    current_projectile["c"]["enemy_interact_function"]()
                 end
             end
         )
@@ -1023,7 +1023,7 @@ function update_game_scene_online_match_core_main(frame)
             {char_LP["projectile_front_table"],char_LP["projectile_back_table"]},
             function(current_projectile)
                 if current_projectile["friendly_interact_function"] then
-                    current_projectile["friendly_interact_function"]()
+                    current_projectile["c"]["friendly_interact_function"]()
                 end
             end
         )
@@ -1031,7 +1031,7 @@ function update_game_scene_online_match_core_main(frame)
             {char_RP["projectile_front_table"],char_RP["projectile_back_table"]},
             function(current_projectile)
                 if current_projectile["friendly_interact_function"] then
-                    current_projectile["friendly_interact_function"]()
+                    current_projectile["c"]["friendly_interact_function"]()
                 end
             end
         )
@@ -1282,13 +1282,13 @@ function update_game_scene_friction()
     for i = 1,#char_LP["projectile_front_table"] do
         local current_projectile = char_LP["projectile_front_table"][i]
         if current_projectile["friction_update_function"] then
-            current_projectile["friction_update_function"]()
+            current_projectile["c"]["friction_update_function"]()
         end
     end
     for i = 1,#char_LP["projectile_back_table"] do
         local current_projectile = char_LP["projectile_back_table"][i]
         if current_projectile["friction_update_function"] then
-            current_projectile["friction_update_function"]()
+            current_projectile["c"]["friction_update_function"]()
         end
     end
     char_RP["velocity_debug"][1] = char_RP["velocity"][1]
@@ -1306,13 +1306,13 @@ function update_game_scene_friction()
     for i = 1,#char_RP["projectile_front_table"] do
         local current_projectile = char_RP["projectile_front_table"][i]
         if current_projectile["friction_update_function"] then
-            current_projectile["friction_update_function"]()
+            current_projectile["c"]["friction_update_function"]()
         end
     end
     for i = 1,#char_RP["projectile_back_table"] do
         local current_projectile = char_RP["projectile_back_table"][i]
         if current_projectile["friction_update_function"] then
-            current_projectile["friction_update_function"]()
+            current_projectile["c"]["friction_update_function"]()
         end
     end
 end
@@ -1333,13 +1333,13 @@ function update_game_scene_gravity()
     for i = 1,#char_LP["projectile_front_table"] do
         local current_projectile = char_LP["projectile_front_table"][i]
         if current_projectile["gravity_update_function"] then
-            current_projectile["gravity_update_function"]()
+            current_projectile["c"]["gravity_update_function"]()
         end
     end
     for i = 1,#char_LP["projectile_back_table"] do
         local current_projectile = char_LP["projectile_back_table"][i]
         if current_projectile["gravity_update_function"] then
-            current_projectile["gravity_update_function"]()
+            current_projectile["c"]["gravity_update_function"]()
         end
     end
     if char_RP["y"] == 0 then
@@ -1354,13 +1354,13 @@ function update_game_scene_gravity()
     for i = 1,#char_RP["projectile_front_table"] do
         local current_projectile = char_RP["projectile_front_table"][i]
         if current_projectile["gravity_update_function"] then
-            current_projectile["gravity_update_function"]()
+            current_projectile["c"]["gravity_update_function"]()
         end
     end
     for i = 1,#char_RP["projectile_back_table"] do
         local current_projectile = char_RP["projectile_back_table"][i]
         if current_projectile["gravity_update_function"] then
-            current_projectile["gravity_update_function"]()
+            current_projectile["c"]["gravity_update_function"]()
         end
     end
 end
