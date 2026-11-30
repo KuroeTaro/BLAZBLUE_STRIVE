@@ -94,7 +94,7 @@ local ROLLBACK_SNAPSHOT_CHAR_ALIAS_KEYS = {
 function init_rollback_netcode()
     local ip_config = NETWORK_IP_TABLE[NETWORK_MATCH_SIDE]
     -- 关掉上一次可能还开着的socket再建新的。
-    -- 这是"address already in use"的真正来源:每次重新进入update_game_scene_online_match_synchronizing
+    -- 这是"address already in use"的真正来源:每次重新进入握手阶段(update_game_scene_online_match_handshake)
     -- 都会调这个函数创建新的socket.udp()并bind,但旧的socket对象只是被Lua垃圾回收,
     -- 底层OS端口不会立刻释放——如果是在调试阶段反复按小键盘3重试(或者一局刚结束又开新一局),
     -- 上一个socket可能还占着同一个端口,新的setsockname就会在同一台机器上自己跟自己抢端口失败。
@@ -105,7 +105,7 @@ function init_rollback_netcode()
 -- setsockname/setpeername在LuaSocket里失败时是"静默返回nil,不会报错崩溃"(典型场景:
 -- 两边都配成了同一侧,这台机器的网卡根本没有NETWORK_IP_TABLE里配的那个本机IP,bind自然失败),
 -- 所以这里一定要检查返回值,把结果记到NETWORK_BIND_OK/NETWORK_BIND_ERROR,
--- 方便update_game_scene_online_match_synchronizing在屏幕上直接显示出来,不用去翻控制台。
+-- 方便update_game_scene_online_match_handshake在屏幕上直接显示出来,不用去翻控制台。
     local bind_ok,bind_err = NETWORK_LOCAL_UDP:setsockname(ip_config["local_ip"],ip_config["local_port"])
     local peer_ok,peer_err = NETWORK_REMOTE_UDP:setpeername(ip_config["remote_ip"],ip_config["remote_port"])
     NETWORK_BIND_OK = (bind_ok ~= nil) and (peer_ok ~= nil)
@@ -387,7 +387,7 @@ function rollback_is_synchronizing()
     end
 end
 
--- update_game_scene_online_match_synchronizing用来判断"能不能结束同步、继续游戏"的统一入口:
+-- update_game_scene_online_match_handshake/update_game_scene_online_match用来判断"能不能结束同步、继续游戏"的统一入口:
 -- 开局第一次握手时,还没有任何正式对局帧,只能靠NETWORK_HANDSHAKE_RECEIVED(收到过对面任意一个包)
 -- 来确认链路通了;一旦正式打过一次对局(NETWORK_MATCH_STARTED == true),中途失步重连就有
 -- 真实帧号可以用,改用rollback_is_synchronizing()判断预测窗口是否追上了。

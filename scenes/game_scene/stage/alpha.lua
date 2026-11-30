@@ -17,6 +17,12 @@ function load_game_scene_obj_stage()
     obj_stage_game_scene_main = {0,0,0,1,1,1,0,0}
     obj_stage_game_scene_main["f"] = 0
     obj_stage_game_scene_main["state"] = "main"
+    -- online_match的子阶段(before_ease_in/black_solid_ease_in/annoucer_ease_in/
+    -- main/wallbreak)和专属计时器,存在这张表里是为了参与rollback_snapshot_state/
+    -- rollback_restore_state的快照保护,详见main_blocks.lua里update_game_scene_online_match
+    -- 的注释。nil默认值由update_game_scene_online_match自己当作"走握手"处理。
+    obj_stage_game_scene_main["online_match_sub_state"] = nil
+    obj_stage_game_scene_main["online_match_sub_state_timer"] = 0
     obj_stage_game_scene_main["wallbreak_hit_side_obj_char"] = nil
     obj_stage_game_scene_main["wallbreak_hurt_side_obj_char"] = nil
     obj_stage_game_scene_main["camera_active_application_table"] = {}

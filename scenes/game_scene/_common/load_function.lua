@@ -53,17 +53,21 @@ function load_game_scene_prep()
     LOADING_FUNCTION_AMOUNT = 20 -- 和线程数相同
     -- 训练模式
     if GAME_MODE == 0 then
-        NEXT_UPDATE_BLOCK = "update_game_scene_training_before_ease_in"
+        TRAINING_SUB_STATE = "before_ease_in"
+        NEXT_UPDATE_BLOCK = "update_game_scene_training"
         NEXT_DRAW_BLOCK = "draw_game_scene_main"
         NEXT_PRESET = "preset_game_scene_training"
     -- 本地多人模式
     elseif GAME_MODE == 1 then
-        NEXT_UPDATE_BLOCK = "update_game_scene_local_match_before_ease_in"
+        LOCAL_MATCH_SUB_STATE = "before_ease_in"
+        NEXT_UPDATE_BLOCK = "update_game_scene_local_match"
         NEXT_DRAW_BLOCK = "draw_game_scene_main"
         NEXT_PRESET = "preset_game_scene_match"
     -- 线上多人模式
     elseif GAME_MODE == 2 then
-        NEXT_UPDATE_BLOCK = "update_game_scene_online_match_synchronizing"
+        -- online_match_sub_state存在obj_stage_game_scene_main里,这里还没require/
+        -- 初始化好这张表,交给update_game_scene_online_match自己用nil默认走handshake
+        NEXT_UPDATE_BLOCK = "update_game_scene_online_match"
         NEXT_DRAW_BLOCK = "draw_game_scene_main"
         NEXT_PRESET = "preset_game_scene_match"
     end
