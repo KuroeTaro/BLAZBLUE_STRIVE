@@ -1,2 +1,4 @@
 rollback_log/rollback_debug_L.txt
 rollback_log/rollback_debug_R.txt
+rollback_log/rollback_netlog_L.txt
+rollback_log/rollback_netlog_R.txt
