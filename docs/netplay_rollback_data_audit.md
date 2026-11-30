@@ -173,8 +173,10 @@ _source/ 下的相对路径 == 运行时路径（去掉 _source 这一层）:
 
 scenes/game_scene/_source/_common/_anim.lua               -> scenes/game_scene/_common/_anim.lua
 scenes/game_scene/_source/_common/_projectile.lua         -> scenes/game_scene/_common/_projectile.lua
+scenes/game_scene/_source/_common/_VFX.lua                -> scenes/game_scene/_common/_VFX.lua
 scenes/game_scene/_source/characters/TRM/_anim.lua        -> scenes/game_scene/characters/TRM/_anim.lua
 scenes/game_scene/_source/characters/TRM/_projectile.lua  -> scenes/game_scene/characters/TRM/_projectile.lua
+scenes/game_scene/_source/characters/TRM/_VFX.lua         -> scenes/game_scene/characters/TRM/_VFX.lua
 ```
 
 构建脚本会**自动遍历** `_source/**/*.lua`，所以以后加新角色只要放

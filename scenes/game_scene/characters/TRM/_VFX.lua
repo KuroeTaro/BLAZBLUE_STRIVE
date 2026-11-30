@@ -1,3 +1,7 @@
+-- [[自动生成, 请勿手改]]
+-- 人类可读源: scenes/game_scene/_source/characters/TRM/_VFX.lua
+-- 源指纹: 530701e8717d
+-- 重新生成: node tools/netplay/build_game_scene_ops.js
 function insert_VFX_game_scene_char_TRM_2P_move(obj_char)
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera

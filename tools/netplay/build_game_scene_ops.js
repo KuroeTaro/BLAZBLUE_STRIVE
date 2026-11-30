@@ -62,8 +62,10 @@ for (const sourcePath of sources) {
   const targetPath = path.join(TARGET_ROOT, rel);
   const targetRel = path.relative(ROOT, targetPath).split(path.sep).join('/');
   const sourceText = fs.readFileSync(sourcePath, 'utf8');
+  // 源文件顶部的说明不要带进生成物(生成物自己有头部)
+  const sourceForCompile = sourceText.replace(/^-- \[\[人类可读源\]\][\s\S]*?\n\n/, '');
   const tmpPath = path.join(TMP, rel.replace(/[\\\/]/g, '__'));
-  fs.writeFileSync(tmpPath, sourceText);
+  fs.writeFileSync(tmpPath, sourceForCompile);
   run('compile_animations.js', ['--write', tmpPath]);
   run('compile_behaviors.js', ['--write', tmpPath]);
   run('patch_camera_calls.js', [tmpPath]);
