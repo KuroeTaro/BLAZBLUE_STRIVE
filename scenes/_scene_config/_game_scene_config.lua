@@ -47,6 +47,11 @@ ROLLBACK_RESIMULATING = false -- 回滚重新模拟期间为true,方便特效/�
 -- 不是被模拟的游戏状态,不需要也不应该被rollback_snapshot_state快照/还原
 -- (和NETWORK_MATCH_STARTED、ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME是同一类)。
 ROLLBACK_CATCHING_UP = false
+-- 网络层诊断日志开关(见rollback_netlog.lua):记录每个真实tick是否原地卡住等同步、
+-- gap多大、什么时候收到对面确认包、什么时候触发回滚纠正——用来排查"两边连续多帧
+-- 完全分叉、不像任何已知的有界分歧那种"的异常,区分是netcode层没触发纠正,还是
+-- 游戏逻辑层本身算出了不同结果。排查完记得关掉,避免每局都留下这份额外日志。
+NETWORK_DIAGNOSTIC_LOG_ENABLED = true
 -- draw & HUD
 ROUND_COUNTER = 1
 ROUND_FT = 2
