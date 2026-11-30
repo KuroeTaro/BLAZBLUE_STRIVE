@@ -49,6 +49,22 @@ local ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS = {
     ["hurtstop_wiggle_x_animation"] = true,
     ["hurtstop_wiggle_y_animation"] = true
 }
+-- 修复记录(wallbreak_hit_side_obj_char/wallbreak_hurt_side_obj_char——"VFX残留"+卡顿加重
+-- 的根因,是这次递归修复本身新引入的回归):stage/alpha.lua里这两个字段不是普通嵌套数据,
+-- 是直接把char_LP或char_RP本体(同一个table对象,不是拷贝)赋值进去的活体别名
+-- (obj_stage_game_scene_main["wallbreak_hit_side_obj_char"] = hit_side_obj_char,这个
+-- hit_side_obj_char一路溯源就是obj_char_game_scene_char_LP/RP本身),破墙期间一直有效,
+-- 直到状态切回"main"才置nil。旧的整表替换对它是安全的(只是换一个新table指针,不动旧
+-- 对象);但递归合并这次会在恢复stage时,把snapshot里独立深拷贝出来的旧内容直接原地写
+-- 回dst[k]——而dst[k]此刻由于还没被重置,仍然是活的char_LP/RP本体,这一写相当于在
+-- char_LP/RP刚刚被正确恢复之后,又用一份不同时间点的、脱钩的旧快照覆盖了一遍,表现为
+-- VFX表等被错误内容污染(残留)、以及由此引发更多次预测失配/卡住(卡顿加重)。
+-- 修复:快照/恢复都不把这两个字段当通用嵌套表处理,而是按"指向哪一侧角色"存一个标记,
+-- 恢复时重新链接到(已经被正确恢复过的)活的char_LP/RP引用,而不是复制或原地覆写内容。
+local ROLLBACK_SNAPSHOT_CHAR_ALIAS_KEYS = {
+    ["wallbreak_hit_side_obj_char"] = true,
+    ["wallbreak_hurt_side_obj_char"] = true
+}
 -- GGPO 风格的输入预测与回滚(rollback netcode)
 -- 收发用的是和 _UDP_network_example 一样的 LuaSocket UDP:
 --   NETWORK_REMOTE_UDP:send(...) 发给对面
@@ -378,6 +394,14 @@ function rollback_deep_copy_state(value,seen)
     for k,v in pairs(value) do
         if ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS[k] then
             copy[k] = v -- 只读模板,按引用保留,不递归深拷贝
+        elseif ROLLBACK_SNAPSHOT_CHAR_ALIAS_KEYS[k] then
+            -- v此刻是char_LP或char_RP本体(活体别名),不深拷贝其内容(那样会脱钩成独立
+            -- 快照),只记录"指向哪一侧",真正的内容由char_LP/RP各自的快照负责
+            if v == obj_char_game_scene_char_LP then
+                copy[k] = "__ROLLBACK_CHAR_ALIAS_LP__"
+            elseif v == obj_char_game_scene_char_RP then
+                copy[k] = "__ROLLBACK_CHAR_ALIAS_RP__"
+            end
         else
             copy[rollback_deep_copy_state(k,seen)] = rollback_deep_copy_state(v,seen)
         end
@@ -440,6 +464,12 @@ function rollback_restore_table_in_place(dst,src)
     for k,v in pairs(src) do
         if ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS[k] then
             dst[k] = v
+        elseif v == "__ROLLBACK_CHAR_ALIAS_LP__" then
+            -- 重新链接到活的char_LP引用(此刻已经被上面两行char_LP/RP的restore正确恢复过了),
+            -- 不是复制内容、也不是原地覆写进这个活对象——避免重复污染刚恢复好的角色状态
+            dst[k] = obj_char_game_scene_char_LP
+        elseif v == "__ROLLBACK_CHAR_ALIAS_RP__" then
+            dst[k] = obj_char_game_scene_char_RP
         elseif ROLLBACK_SNAPSHOT_WHOLESALE_REPLACE_KEYS[k] then
             dst[k] = rollback_deep_copy_state(v) -- 动态数组:整表替换,不原地覆写原始对象
         elseif type(v) == "table" then
