@@ -1,6 +1,6 @@
 love 11
 load draw_general_use_functions.lua                 OK 
-load scenes/_scene_config/_game_scenel_config.lua   OK 
+load scenes/_scene_config/_game_scene_config.lua   OK 
 load scenes/game_scene/_common/draw_functions.lua   OK 
 cfg charge: brightness=0.95 r_start=1.65 r_end=0.05 w_start=0.13 w_end=0.035 soft=1.15
 [left] char_x=300 -> badge center=(1100.0,470.0)

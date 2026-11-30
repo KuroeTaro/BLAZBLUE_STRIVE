@@ -1,4 +1,4 @@
-load scenes/_scene_config/_game_scenel_config.lua       OK 
+load scenes/_scene_config/_game_scene_config.lua       OK 
 load draw_general_use_functions.lua                     OK 
 load scenes/game_scene/_common/draw_functions.lua       OK 
 load scenes/game_scene/_common/_VFX.lua                 OK 

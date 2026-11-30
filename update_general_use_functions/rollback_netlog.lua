@@ -58,8 +58,10 @@ local function rollback_netlog_record(line)
     end
 end
 
--- 每个真实tick记一行:这一帧是不是在原地卡住等同步(is_sync),当前预测差距(gap)
--- 和预测窗口上限,当前实际生效的input delay帧数,测得的网络延迟滑动平均。
+-- 每个真实tick记一行:这一帧是不是在原地卡住等同步(is_sync),当前预测差距(gap)、
+-- 预测窗口上限,以及是否处于迟滞恢复的"追赶模式"(catching_up——卡住和恢复用不同
+-- 阈值,见rollback_netcode.lua里rollback_is_synchronizing的注释)。
+-- 修复记录:input delay机制已移除,这里不再记录delay/latency相关字段。
 -- is_sync=true的那几行如果连续出现很多次,就说明"冻结"是设计内的正常卡住等同步行为,
 -- 只是因为ROLLBACK_MAX_PREDICTION_FRAMES=7这么小,卡住状态理应很快结束——如果这里
 -- 看到is_sync=true持续了几十行,说明"卡住判断"本身有问题,值得继续往下查。
@@ -68,13 +70,9 @@ function rollback_netlog_tick(frame,is_sync)
         return
     end
     local gap = ROLLBACK_CURRENT_FRAME - ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME
-    local latency_display = "nil"
-    if NETWORK_MEASURED_LATENCY_EMA ~= nil then
-        latency_display = string.format("%.2f",NETWORK_MEASURED_LATENCY_EMA)
-    end
     rollback_netlog_record(string.format(
-        "TICK\tframe=%d\tgap=%d\tsync=%s\tdelay=%d\tlatency=%s",
-        frame,gap,tostring(is_sync),NETWORK_INPUT_DELAY_FRAMES,latency_display
+        "TICK\tframe=%d\tgap=%d\tsync=%s\tcatching_up=%s",
+        frame,gap,tostring(is_sync),tostring(ROLLBACK_CATCHING_UP)
     ))
 end
 

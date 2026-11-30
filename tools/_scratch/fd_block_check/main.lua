@@ -117,7 +117,7 @@ function love.load()
         "/scenes/game_scene/characters/TRM/right.lua",
         "/update_general_use_functions/animator.lua",
         "/scenes/game_scene/_common/_anim.lua",
-        "/scenes/_scene_config/_game_scenel_config.lua",
+        "/scenes/_scene_config/_game_scene_config.lua",
         "/scenes/game_scene/_common/common_functions.lua",
         "/scenes/game_scene/_common/_VFX.lua",
     }) do

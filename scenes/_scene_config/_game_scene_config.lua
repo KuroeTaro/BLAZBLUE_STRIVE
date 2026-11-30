@@ -31,24 +31,22 @@ ROLLBACK_GAME_CACHE_TABLE = {}
 -- 一次最多要连续重算多少帧(回滚burst越长,draw()只画burst结束那一刻的问题越明显——
 -- 角色奔跑中卡住、追上后瞬间跳到新位置、中间的刹车转身过渡动作全被夹在burst里一次性
 -- 模拟完但从没被画出来)。之前为了扛住Tailscale中继的高延迟调到过16帧,但burst越长,
--- 这种"看起来跳过了中间动作"的现象就越明显。现在调回7,用NETWORK_INPUT_DELAY_FRAMES
--- (见下面)主动吸收预测窗口扛不住的那部分延迟,而不是一路把预测窗口撑大。
+-- 这种"看起来跳过了中间动作"的现象就越明显。曾经试过用input delay主动吸收超出这个
+-- 预算的延迟,但那套机制在delay本身发生变化(调大/调小)的那一瞬间,会导致同一个目标帧
+-- 被两次采样撞上(OR合并,不丢指令但会把本该分开的两次操作混到一起)或者被跳过一帧
+-- (落回默认值"什么都没按"),属于一个新引入的、概率小但真实存在的输入正确性风险。
+-- 权衡之后去掉了input delay,改成单纯依赖"卡住等同步"兜底(配合下面的迟滞逻辑把
+-- 恢复判定做得更保守),不再用延迟去换"少触发回滚"。
 ROLLBACK_MAX_PREDICTION_FRAMES = 7
 ROLLBACK_CURRENT_FRAME = 0 -- 本机已经模拟到的帧号,进入online_match时清零
 ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME = -1 -- 已确认(非预测)的对方最新帧号
 ROLLBACK_RESIMULATING = false -- 回滚重新模拟期间为true,方便特效/音效代码跳过重复触发
--- GGPO风格的input delay(详见rollback_netcode.lua里的rollback_sample_raw_local_input/
--- rollback_update_input_delay_target):故意让本机操作生效延后这么多帧,用这点固定、
--- 可预期的延迟去换"更少触发大跨度回滚"的概率——网络抖动经常能被这段缓冲区提前吸收掉,
--- 不用等真正模拟到那一帧才发现预测错了、再回滚一大段。
--- 分配原则:ROLLBACK_MAX_PREDICTION_FRAMES这部分预测窗口是"免费"的(代价只是偶尔的小
--- 范围回滚,基本看不出来),只有测得的真实延迟超过这个预算时,才用输入延迟去补上超出
--- 的部分,优先把"免费"的那部分让给预测窗口扛,尽量减少玩家能直接感觉到的操作延迟。
-NETWORK_INPUT_DELAY_FRAMES = 0 -- 当前实际生效的延迟帧数,由rollback_update_input_delay_target动态调整
-NETWORK_INPUT_DELAY_FRAMES_MAX = 6 -- 延迟帧数的硬上限,超过这个说明网络确实太差,交给"卡住等同步"兜底,不再无止境加大手感延迟
-NETWORK_MEASURED_LATENCY_EMA = nil -- 延迟的指数滑动平均(单位:帧),nil表示还没有任何样本
-NETWORK_INPUT_DELAY_QUEUE = {} -- input delay的提前登记队列,key是"生效目标帧号",value是打包后的指令
-NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER = 0 -- 节流计数器:隔几个真实tick才重新评估一次delay,避免手感本身忽快忽慢
+-- 迟滞(hysteresis)标记:是否处于"卡住后的追赶模式"。详见rollback_netcode.lua里
+-- rollback_is_synchronizing的注释——进入卡住和退出卡住用不一样的判定条件,避免在
+-- 预测窗口临界值附近反复"卡一下、恢复一帧、又卡住"。这是网络连接层面的runtime状态,
+-- 不是被模拟的游戏状态,不需要也不应该被rollback_snapshot_state快照/还原
+-- (和NETWORK_MATCH_STARTED、ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME是同一类)。
+ROLLBACK_CATCHING_UP = false
 -- draw & HUD
 ROUND_COUNTER = 1
 ROUND_FT = 2

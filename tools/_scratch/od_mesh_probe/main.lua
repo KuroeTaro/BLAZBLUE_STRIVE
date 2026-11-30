@@ -21,7 +21,7 @@ function love.load()
         if cond then log("  ok   " .. name) else log("  FAIL " .. name); fails = fails + 1 end
     end
     for _, rel in ipairs({
-        "scenes/_scene_config/_game_scenel_config.lua",
+        "scenes/_scene_config/_game_scene_config.lua",
         "update_general_use_functions/common.lua"
     }) do
         local ok, err = pcall(dofile, REPO .. "/" .. rel)

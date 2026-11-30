@@ -70,11 +70,7 @@ function init_rollback_netcode()
     NETWORK_REMOTE_UDP:settimeout(0)
     NETWORK_MATCH_STARTED = false
     NETWORK_HANDSHAKE_RECEIVED = false
-    -- input delay相关状态一起重置,每次新开一局(或者失步重新握手)都从干净状态开始
-    NETWORK_INPUT_DELAY_QUEUE = {}
-    NETWORK_INPUT_DELAY_FRAMES = 0
-    NETWORK_MEASURED_LATENCY_EMA = nil
-    NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER = 0
+    ROLLBACK_CATCHING_UP = false
     -- 回滚相关的储存器
     ROLLBACK_INPUT_TABLE = {}
     for i = 1,20 do
@@ -143,9 +139,9 @@ end
 
 -- 用位运算风格的逐位OR,把两个打包值合并(任一方这一位是1,结果就是1)。
 -- 不依赖love2d的bit库,用和rollback_unpack_command_table一样的取模技巧逐位实现,
--- 保证在任何Lua/LuaJIT环境下都能跑。input delay的队列(NETWORK_INPUT_DELAY_QUEUE)
--- 就是靠这个函数,把同一个目标帧在卡住等同步期间被多次采样到的按键合并成一份,
--- 不会丢失卡住期间按下又松开的操作。
+-- 保证在任何Lua/LuaJIT环境下都能跑。rollback_record_local_input靠这个函数,
+-- 把同一帧在卡住等同步期间被多次采样到的按键合并成一份,不会丢失卡住期间按下又
+-- 松开的操作。
 function rollback_pack_command_table_merge_or(packed_a,packed_b)
     packed_a = packed_a or 0
     packed_b = packed_b or 0
@@ -161,90 +157,44 @@ function rollback_pack_command_table_merge_or(packed_a,packed_b)
     return merged
 end
 
--- GGPO风格的input delay:把"现在"读到的本机按键,提前登记到delay帧之后的目标帧上。
--- 故意让本机操作生效延后NETWORK_INPUT_DELAY_FRAMES帧,用这点固定、可预期的延迟去换
--- "更少触发大跨度回滚"的概率——网络抖动经常落在这段缓冲区里被提前吸收掉,不用等真正
--- 模拟到那一帧才发现预测错了,再触发一次长跨度的回滚重算。
--- 必须每个真实tick都调用一次(不管这一tick是正常推进还是卡住等同步),写入目标是
--- "ROLLBACK_CURRENT_FRAME + NETWORK_INPUT_DELAY_FRAMES"这个尚未轮到的未来帧号;
--- 卡住期间ROLLBACK_CURRENT_FRAME不变,目标帧号也就不变,多次调用会在同一个目标帧上
--- OR合并(复用rollback_pack_command_table_merge_or),不会丢失卡住期间按下又松开的操作
--- (这和之前专门为"卡住期间丢指令"问题修的逻辑是同一个原理)。
-function rollback_sample_raw_local_input()
-    local target_frame = ROLLBACK_CURRENT_FRAME + NETWORK_INPUT_DELAY_FRAMES
-    local current_packed = rollback_pack_command_table(INPUT_SYS_CURRENT_COMMAND[NETWORK_MATCH_SIDE])
-    local previous_packed = NETWORK_INPUT_DELAY_QUEUE[target_frame]
-    NETWORK_INPUT_DELAY_QUEUE[target_frame] = rollback_pack_command_table_merge_or(previous_packed,current_packed)
-end
-
--- 延迟测量(指数滑动平均):每次收到一个"比之前更新"的已确认对方帧号时,
--- 用"本机当前帧号 - 这帧的帧号"作为一次延迟采样——这个差值本质上就是"这份数据在网络上
--- 跑了多久,换算成帧数"。用滑动平均而不是瞬时值,避免单次网络抖动把delay改来改去
--- (频繁变化的延迟本身就是另一种违和感,比稳定的延迟更难受)。
-function rollback_update_latency_estimate(confirmed_frame)
-    local sample = ROLLBACK_CURRENT_FRAME - confirmed_frame
-    if sample < 0 then
-        return
-    end
-    if NETWORK_MEASURED_LATENCY_EMA == nil then
-        NETWORK_MEASURED_LATENCY_EMA = sample
-    else
-        local alpha = 0.1
-        NETWORK_MEASURED_LATENCY_EMA = NETWORK_MEASURED_LATENCY_EMA*(1 - alpha) + sample*alpha
-    end
-end
-
--- 每隔一段真实时间(不是每个真实tick)重新评估一次应该用多少帧输入延迟来补偿测得的
--- 网络延迟。分配原则见_game_scenel_config.lua里的注释:预测窗口能"免费"吸收的部分优先
--- 让它扛,只有测得延迟超出预测窗口预算时才加显式延迟补上超出的部分;且每次最多调整
--- 1帧,把delay值本身的变化也摊得足够平滑,不会让玩家感觉到"延迟忽然跳了一下"。
-function rollback_update_input_delay_target()
-    NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER = NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER + 1
-    if NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER < 30 then
-        return
-    end
-    NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER = 0
-    if NETWORK_MEASURED_LATENCY_EMA == nil then
-        return
-    end
-    local desired = math.ceil(NETWORK_MEASURED_LATENCY_EMA) - ROLLBACK_MAX_PREDICTION_FRAMES
-    if desired < 0 then
-        desired = 0
-    elseif desired > NETWORK_INPUT_DELAY_FRAMES_MAX then
-        desired = NETWORK_INPUT_DELAY_FRAMES_MAX
-    end
-    if desired > NETWORK_INPUT_DELAY_FRAMES then
-        NETWORK_INPUT_DELAY_FRAMES = NETWORK_INPUT_DELAY_FRAMES + 1
-    elseif desired < NETWORK_INPUT_DELAY_FRAMES then
-        NETWORK_INPUT_DELAY_FRAMES = NETWORK_INPUT_DELAY_FRAMES - 1
-    end
-end
+-- 修复记录:input delay机制已经移除。原因是它在delay本身发生变化(调大/调小)的
+-- 那一瞬间会制造一个新的输入正确性风险——同一个目标帧被两个真实tick(各自用着切换
+-- 前后不同的delay值)重复写入,OR合并下不会丢指令但会把本该分开的两次操作混到一起;
+-- 反过来delay变大时会有一帧被跳过、落回默认值"什么都没按"。这个风险虽然概率低(每30个
+-- 真实tick才可能触发一次delay调整),但权衡下来没必要为了"少几次小跨度回滚"去冒这个险,
+-- 干脆去掉,单纯靠扩大重传窗口(见下面rollback_send_local_input)+更保守的恢复判定
+-- (见rollback_is_synchronizing的迟滞逻辑)来扛网络抖动。
 
 -- 记录本帧本机(NETWORK_MATCH_SIDE)的指令,返回打包值方便发送。
--- 现在不再直接读"现在"的键盘状态——那份工作已经被rollback_sample_raw_local_input
--- 提前做过(在delay帧之前),这里只是把早就登记好的、属于这个frame的延迟值取出来用。
--- 如果查不到(比如开局最早的NETWORK_INPUT_DELAY_FRAMES帧,delay队列里确实还没有
--- 任何数据指向它们),就默认是"什么都没按"——这正是input delay netcode标准的开局
--- 行为:最早这几帧确实还轮不到任何操作生效,玩家感觉不到(游戏刚开始本来就没人按键)。
+-- 用OR合并而不是直接覆盖:frame在"卡住等同步"期间可能被反复调用好几次(真实时间被拉长),
+-- 如果直接覆盖,玩家在卡住期间按一下又松开的操作(发生在两次调用之间)就会被下一次调用
+-- 读到的"已经松开"的瞬时状态覆盖掉,整个按键动作凭空消失。改成OR合并后,只要卡住期间
+-- 的任意一个真实帧检测到按下,这一位就会被永久保留,不会被之后读到的"已经松开"状态
+-- 抹掉。非卡住(每帧都是全新frame,没有旧记录)时,这个合并相当于直接等于本次采样,
+-- 行为和最初的实现完全一致。
 function rollback_record_local_input(frame)
-    local packed = NETWORK_INPUT_DELAY_QUEUE[frame] or 0
+    local existing_entry = ROLLBACK_INPUT_STATE_TABLE[frame]
+    local previous_packed = existing_entry and existing_entry["local_packed"]
+    local current_packed = rollback_pack_command_table(INPUT_SYS_CURRENT_COMMAND[NETWORK_MATCH_SIDE])
+    local packed = rollback_pack_command_table_merge_or(previous_packed,current_packed)
     ROLLBACK_INPUT_STATE_TABLE[frame] = ROLLBACK_INPUT_STATE_TABLE[frame] or {}
     ROLLBACK_INPUT_STATE_TABLE[frame]["local_packed"] = packed
     return packed
 end
 
--- 发送本帧(外加最近几帧)本机输入给对面,多发几帧是为了抵消偶发的UDP丢包
+-- 发送本帧(外加最近几帧)本机输入给对面,多发几帧是为了抵消偶发的UDP丢包。
 -- 修复记录:之前这里固定只带3帧冗余(当前帧+过去2帧),但"追不上就卡住等同步"的判断
--- 阈值ROLLBACK_MAX_PREDICTION_FRAMES是16帧——两个数字不匹配:如果某一帧连续丢了3个包
--- (现实网络完全可能,尤其经Tailscale中继转发时),这一帧的数据就永久丢失、永远不会再被
--- 重传,而"是否卡住"的判断只看"目前确认到的最新帧号是否追上",不检查中间有没有"洞",
--- 只要后面某一帧凑巧被确认上,判断逻辑就认为"追上了",完全不会发现中间那几帧从未被
--- 真正确认过——于是预测错误的值会一直沿用,直到某次迟来的重传恰好命中、触发一次大跨度
--- 回滚才被纠正(实测复现过连续71帧的真实位置错位,远超3帧能兜底的范围)。
--- 现在把重传窗口扩大到和ROLLBACK_MAX_PREDICTION_FRAMES完全对齐:只要这16帧内随便哪个
--- UDP包能过,这一帧的数据就不会被彻底丢失。这些数据本来就一直留在ROLLBACK_INPUT_STATE_TABLE
--- 里(rollback_trim_history清理的边界正好也是这同一个阈值),不是新增的内存开销,只是
--- 把它们都塞进同一个UDP包发出去——16帧的指令数据体量很小,远没有逼近UDP包的实际大小限制。
+-- 阈值ROLLBACK_MAX_PREDICTION_FRAMES当时是16帧——两个数字不匹配:如果某一帧连续丢了
+-- 3个包(现实网络完全可能,尤其经Tailscale中继转发时),这一帧的数据就永久丢失、永远
+-- 不会再被重传,而"是否卡住"的判断只看"目前确认到的最新帧号是否追上",不检查中间有没有
+-- "洞",只要后面某一帧凑巧被确认上,判断逻辑就认为"追上了",完全不会发现中间那几帧从未
+-- 被真正确认过——于是预测错误的值会一直沿用,直到某次迟来的重传恰好命中、触发一次大
+-- 跨度回滚才被纠正(实测复现过连续71帧的真实位置错位,远超3帧能兜底的范围)。
+-- 现在把重传窗口扩大到和ROLLBACK_MAX_PREDICTION_FRAMES完全对齐(不管这个常量调成多少,
+-- 这里永远自动跟上):只要这个窗口内随便哪个UDP包能过,这一帧的数据就不会被彻底丢失。
+-- 这些数据本来就一直留在ROLLBACK_INPUT_STATE_TABLE里(rollback_trim_history清理的边界
+-- 正好也是这同一个阈值),不是新增的内存开销,只是把它们都塞进同一个UDP包发出去——
+-- 这么小的窗口(目前是7帧)的指令数据体量很小,远没有逼近UDP包的实际大小限制。
 function rollback_send_local_input(frame,packed)
     local resend_count = ROLLBACK_MAX_PREDICTION_FRAMES
     local message = tostring(frame) .. "-" .. tostring(packed)
@@ -283,9 +233,6 @@ function rollback_receive_remote_inputs()
                 ROLLBACK_INPUT_STATE_TABLE[frame]["remote_confirmed"] = true
                 if frame > ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME then
                     ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME = frame
-                    -- 每收到一个"更新"的已确认帧号,就用它采一次延迟样本,供
-                    -- rollback_update_input_delay_target用来动态调整input delay
-                    rollback_update_latency_estimate(frame)
                 end
             end
         end
@@ -330,12 +277,34 @@ function rollback_apply_remote_input_for_frame(frame)
 end
 
 -- 对局中如果预测窗口超过上限(太久没等到对面真实输入),就要暂停等同步;
--- 开局阶段(还一帧都没收到过)也算在"需要同步"里,这样握手和中途失步能共用一套判断
+-- 开局阶段(还一帧都没收到过)也算在"需要同步"里,这样握手和中途失步能共用一套判断。
+--
+-- 迟滞(hysteresis):进入卡住和退出卡住用不一样的判定条件,不是同一个阈值。
+-- 之前的版本只要差距一降到ROLLBACK_MAX_PREDICTION_FRAMES以内就立刻恢复推进,这在
+-- 网络抖动持续、差距在阈值附近来回跳动时,会反复"卡一下、推一帧、又卡住",体验更差。
+-- 现在改成:一旦差距第一次超过阈值触发卡住(ROLLBACK_CATCHING_UP=true),就不再用
+-- 原来那个阈值判断能不能恢复,而是必须等到gap<=0(对面已确认的帧号追上甚至反超本机
+-- 当前帧,等价于"原本排队等待确认的那些帧的指令已经全部到齐,一个不差")才解除卡住、
+-- 恢复正常推进。两个方向都不对称:进入卡住快(超一点就卡),退出卡住慢(必须彻底追平),
+-- 宁可多等一会儿也不要卡顿变成一种若隐若现的抽搐感。
 function rollback_is_synchronizing()
     if ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME < 0 then
         return true
     end
-    return (ROLLBACK_CURRENT_FRAME - ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME) > ROLLBACK_MAX_PREDICTION_FRAMES
+    local gap = ROLLBACK_CURRENT_FRAME - ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME
+    if ROLLBACK_CATCHING_UP then
+        if gap <= 0 then
+            ROLLBACK_CATCHING_UP = false
+            return false
+        end
+        return true
+    else
+        if gap > ROLLBACK_MAX_PREDICTION_FRAMES then
+            ROLLBACK_CATCHING_UP = true
+            return true
+        end
+        return false
+    end
 end
 
 -- update_game_scene_online_match_synchronizing用来判断"能不能结束同步、继续游戏"的统一入口:
@@ -468,13 +437,6 @@ function rollback_trim_history(before_frame)
     for frame,_ in pairs(ROLLBACK_GAME_CACHE_TABLE) do
         if frame < before_frame then
             ROLLBACK_GAME_CACHE_TABLE[frame] = nil
-        end
-    end
-    -- input delay队列里,早于before_frame的条目同样已经被消费完、不会再被
-    -- rollback_record_local_input读取到,一起清掉避免表越打越大
-    for frame,_ in pairs(NETWORK_INPUT_DELAY_QUEUE) do
-        if frame < before_frame then
-            NETWORK_INPUT_DELAY_QUEUE[frame] = nil
         end
     end
 end

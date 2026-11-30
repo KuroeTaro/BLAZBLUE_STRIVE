@@ -105,7 +105,7 @@ end
 function love.load()
     log("love " .. tostring(love.getVersion()))
     for _, rel in ipairs({ "draw_general_use_functions.lua",
-                           "scenes/_scene_config/_game_scenel_config.lua",
+                           "scenes/_scene_config/_game_scene_config.lua",
                            "scenes/game_scene/_common/draw_functions.lua" }) do
         local ok, err = pcall(loadfile(REPO .. "/" .. rel))
         log(string.format("load %-46s %s %s", rel, ok and "OK" or "FAIL", ok and "" or tostring(err)))

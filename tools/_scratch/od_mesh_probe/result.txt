@@ -1,4 +1,4 @@
-load scenes/_scene_config/_game_scenel_config.lua         OK 
+load scenes/_scene_config/_game_scene_config.lua         OK 
 load update_general_use_functions/common.lua              OK 
 particle_count = 300
 建 300 颗粒子耗时 0.501 ms

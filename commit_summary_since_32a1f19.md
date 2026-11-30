@@ -23,7 +23,7 @@
 | `update_general_use_functions/rollback_netlog.lua` | 新增 | 5190 bytes |
 | `main.lua` | 修改 | +14 / -1 |
 | `scenes/_scene_config/_debug_config.lua` | 修改 | +4 / -0 |
-| `scenes/_scene_config/_game_scenel_config.lua` | 修改 | +30 / -7 |
+| `scenes/_scene_config/_game_scene_config.lua` | 修改 | +30 / -7 |
 | `scenes/game_scene/_common/common_functions.lua` | 修改 | +43 / -1 |
 | `scenes/game_scene/_common/draw_functions.lua` | 修改 | +33 / -0 |
 | `scenes/game_scene/_common/main_blocks.lua` | 修改 | +137 / -15 |
@@ -82,7 +82,7 @@ rem ============================================================
 rem BLAZBLUE_STRIVE 联机测试启动脚本 —— L 侧
 rem 用于 Tailscale 地址 100.64.35.24 这台机器(当前这台默认就是)。
 rem 双击直接运行,会用 --side=L 参数启动 love2d。
-rem _game_scenel_config.lua 里默认值本来就是 L,这个脚本主要是为了
+rem _game_scene_config.lua 里默认值本来就是 L,这个脚本主要是为了
 rem 和 launch_side_R.bat 配套、保持两边启动方式一致,方便以后交换角色测试。
 rem ============================================================
 rem 如果双击后黑窗口一闪而过或提示"不是内部或外部命令",
@@ -102,7 +102,7 @@ rem BLAZBLUE_STRIVE 联机测试启动脚本 —— R 侧
 rem 用于另一台机器(非 Tailscale 地址 100.64.35.24 的那台)。
 rem 双击直接运行,会用 --side=R 参数启动 love2d,
 rem main.lua 的 love.load 会据此把 NETWORK_MATCH_SIDE 覆盖成 "R",
-rem 不需要手动改 scenes/_scene_config/_game_scenel_config.lua。
+rem 不需要手动改 scenes/_scene_config/_game_scene_config.lua。
 rem ============================================================
 rem 如果双击后黑窗口一闪而过或提示"不是内部或外部命令",
 rem 说明你的系统 PATH 里没有 love2d 的可执行文件,
@@ -464,7 +464,7 @@ end
  	init_warm_up()
  	-- 所有可调配置都在 scenes/_scene_config 下,启动时一次性全部加载
  	require_all_in_folder("scenes/_scene_config")
-+	-- 联机测试用:命令行传 --side=L 或 --side=R 覆盖 _game_scenel_config.lua 里的默认值,
++	-- 联机测试用:命令行传 --side=L 或 --side=R 覆盖 _game_scene_config.lua 里的默认值,
 +	-- 不用改代码就能让两台机器分别跑L/R两侧(例如 love . --side=R)。
 +	if raw_args then
 +		for i = 1,#raw_args do
@@ -496,10 +496,10 @@ end
 +ROLLBACK_DEBUG_LOG_ENABLED = true
 ```
 
-### scenes/_scene_config/_game_scenel_config.lua  (+30 / -7)
+### scenes/_scene_config/_game_scene_config.lua  (+30 / -7)
 ```diff
---- a/scenes/_scene_config/_game_scenel_config.lua
-+++ b/scenes/_scene_config/_game_scenel_config.lua
+--- a/scenes/_scene_config/_game_scene_config.lua
++++ b/scenes/_scene_config/_game_scene_config.lua
 @@ -13,20 +13,42 @@
  -- network
  NETWORK_MATCH_SIDE = "L"
@@ -1154,7 +1154,7 @@ end
 +end
 +
 +-- 每隔一段真实时间(不是每个真实tick)重新评估一次应该用多少帧输入延迟来补偿测得的
-+-- 网络延迟。分配原则见_game_scenel_config.lua里的注释:预测窗口能"免费"吸收的部分优先
++-- 网络延迟。分配原则见_game_scene_config.lua里的注释:预测窗口能"免费"吸收的部分优先
 +-- 让它扛,只有测得延迟超出预测窗口预算时才加显式延迟补上超出的部分;且每次最多调整
 +-- 1帧,把delay值本身的变化也摊得足够平滑,不会让玩家感觉到"延迟忽然跳了一下"。
 +function rollback_update_input_delay_target()

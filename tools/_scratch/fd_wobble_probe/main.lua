@@ -27,7 +27,7 @@ end
 local shader, cv
 function love.load()
     for _, rel in ipairs({
-        "scenes/_scene_config/_game_scenel_config.lua",
+        "scenes/_scene_config/_game_scene_config.lua",
         "draw_general_use_functions.lua",
         "scenes/game_scene/_common/draw_functions.lua",
         "scenes/game_scene/_common/_VFX.lua"

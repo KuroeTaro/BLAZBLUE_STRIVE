@@ -98,7 +98,7 @@ function love.load(parsed_args,raw_args)
 	init_warm_up()
 	-- 所有可调配置都在 scenes/_scene_config 下,启动时一次性全部加载
 	require_all_in_folder("scenes/_scene_config")
-	-- 联机测试用:命令行传 --side=L 或 --side=R 覆盖 _game_scenel_config.lua 里的默认值,
+	-- 联机测试用:命令行传 --side=L 或 --side=R 覆盖 _game_scene_config.lua 里的默认值,
 	-- 不用改代码就能让两台机器分别跑L/R两侧(例如 love . --side=R)。
 	if raw_args then
 		for i = 1,#raw_args do

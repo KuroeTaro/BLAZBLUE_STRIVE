@@ -244,14 +244,11 @@ function draw_game_scene_HUD_rollback_data_synchronizing()
         debug_text = debug_text .. string.format(
             "  gap=%s/%s",tostring(ROLLBACK_CURRENT_FRAME - ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME),tostring(ROLLBACK_MAX_PREDICTION_FRAMES)
         )
-        -- input delay诊断:delay=当前实际生效的延迟帧数,latency=测得的网络延迟
-        -- 滑动平均(帧数,未显示表示还没有样本)
-        local latency_display = "none"
-        if NETWORK_MEASURED_LATENCY_EMA ~= nil then
-            latency_display = string.format("%.1f",NETWORK_MEASURED_LATENCY_EMA)
-        end
+        -- 卡住追赶模式:catching_up=true时表示正处在"迟滞恢复"的等待阶段,必须等
+        -- 差距完全清零才会解除,不是只要回到阈值内就恢复(详见rollback_netcode.lua
+        -- 里rollback_is_synchronizing的注释)
         debug_text = debug_text .. string.format(
-            "  delay=%s  latency=%s",tostring(NETWORK_INPUT_DELAY_FRAMES),latency_display
+            "  catching_up=%s",tostring(ROLLBACK_CATCHING_UP)
         )
         if NETWORK_BIND_OK == false then
             debug_text = debug_text .. "  [BIND FAILED] " .. tostring(NETWORK_BIND_ERROR)
