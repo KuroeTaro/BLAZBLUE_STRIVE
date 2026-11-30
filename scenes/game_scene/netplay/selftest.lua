@@ -1,0 +1,243 @@
+-- 回滚自检: 同步跑一段仿真, 回滚后重算, 比较逐帧 hash / VFX 数 / 音效数
+-- 触发: 环境变量 NETPLAY_SELFTEST=1, 进入 game_scene 训练模式后自动运行并退出
+function netplay_selftest_boot()
+    netplay_enable(false)
+    NETPLAY.selftest = {started = false,done = false,report = {},fail_count = 0}
+    NETPLAY.input_frozen = true
+    NETPLAY.local_side = "L"
+    NETPLAY.online = false
+    DEBUG_TRAINNING_TOGGLE = false
+    for frame = 0,900 do
+        netplay_input_set("L",frame,0)
+        netplay_input_set("R",frame,0)
+    end
+    print("[netplay selftest] boot ok, roots=" .. tostring(#NETPLAY.root_obj_names))
+end
+function netplay_selftest_should_takeover()
+    if not NETPLAY or not NETPLAY.selftest then
+        return false
+    end
+    if NETPLAY.selftest.done then
+        return true
+    end
+    if not NETPLAY.ready then
+        return false
+    end
+    if current_update_block ~= update_game_scene_training_main then
+        return false
+    end
+    if SCENE_TIMER < 20 then
+        return false
+    end
+    return true
+end
+function netplay_selftest_log(line)
+    local st = NETPLAY.selftest
+    st.report[#st.report + 1] = line
+    print("[netplay selftest] " .. line)
+end
+function netplay_selftest_hash_text(h)
+    return string.format("%08X",(h or 0) % 4294967296)
+end
+function netplay_selftest_diff_roots(saved)
+    local now = netplay_hash_roots()
+    local count = 0
+    for name,value in pairs(now) do
+        if saved[name] ~= value then
+            count = count + 1
+            if count <= 8 then
+                netplay_selftest_log("  diff root " .. name .. " " ..
+                    netplay_selftest_hash_text(saved[name]) .. " -> " ..
+                    netplay_selftest_hash_text(value))
+            end
+        end
+    end
+    netplay_selftest_log("  diff root count=" .. count)
+end
+function netplay_selftest_run()
+    local pass = 0
+    local fail = 0
+    local function check(name,ok,detail)
+        if ok then
+            pass = pass + 1
+            netplay_selftest_log("PASS " .. name .. (detail and ("  " .. detail) or ""))
+        else
+            fail = fail + 1
+            netplay_selftest_log("FAIL " .. name .. (detail and ("  " .. detail) or ""))
+        end
+    end
+    -- 0) 让场面跑稳
+    for _ = 1,40 do
+        netplay_advance()
+    end
+    local base = NETPLAY.frame
+    local base_hash = NETPLAY.hash[base]
+    local base_roots = netplay_hash_roots()
+    check("settle",base > 30,string.format(
+        "frame=%d state=%s hash=%s roots=%d",
+        base,obj_stage_game_scene_main["state"],
+        netplay_selftest_hash_text(base_hash),#NETPLAY.root_obj_names
+    ))
+    -- 1) 20 帧, 第 4 帧把 wallbreak 命令压进队列(第 5 帧生效)
+    local hashes = {}
+    local sfx_counts = {}
+    local vfx_counts = {}
+    local trigger = base + 4
+    for _ = 1,20 do
+        local frame = NETPLAY.frame + 1
+        if frame == trigger then
+            common_game_scene_apply_wallbreak(
+                obj_char_game_scene_char_LP,obj_char_game_scene_char_RP,1
+            )
+        end
+        netplay_advance()
+        hashes[frame] = NETPLAY.hash[frame]
+        sfx_counts[frame] = NETPLAY.last_event_count or 0
+        vfx_counts[frame] = netplay_count_vfx()
+    end
+    local last = NETPLAY.frame
+    local sfx_after_A = NETPLAY.sfx_play_count
+    check("wallbreak triggered",obj_stage_game_scene_main["state"] == "wallbreak",
+        string.format("frame=%d state=%s",last,obj_stage_game_scene_main["state"]))
+    -- 2) wallbreak 中途恢复 + 重算
+    local mid = base + 8
+    netplay_restore_frame(mid)
+    local mid_hash = netplay_hash_world()
+    check("restore fidelity @mid",mid_hash == hashes[mid],string.format(
+        "frame=%d got %s want %s",mid,
+        netplay_selftest_hash_text(mid_hash),netplay_selftest_hash_text(hashes[mid])
+    ))
+    netplay_resim_frames(mid,last)
+    local same_mid = true
+    local mid_bad = nil
+    for frame = mid + 1,last do
+        if NETPLAY.hash[frame] ~= hashes[frame] then
+            same_mid = false
+            if not mid_bad then
+                mid_bad = string.format("frame %d got %s want %s",frame,
+                    netplay_selftest_hash_text(NETPLAY.hash[frame]),
+                    netplay_selftest_hash_text(hashes[frame]))
+            end
+        end
+    end
+    check("resim mid-wallbreak",same_mid,mid_bad or string.format("%d frames",last - mid))
+    -- 3) 回到 wallbreak 之前: 状态回 main, 世界 hash 与 base 一致
+    netplay_restore_frame(base)
+    local restored = netplay_hash_world()
+    check("restore fidelity @base",restored == base_hash,string.format(
+        "got %s want %s",netplay_selftest_hash_text(restored),
+        netplay_selftest_hash_text(base_hash)
+    ))
+    if restored ~= base_hash then
+        netplay_selftest_diff_roots(base_roots)
+    end
+    check("wallbreak undone",obj_stage_game_scene_main["state"] == "main",
+        string.format("state=%s",obj_stage_game_scene_main["state"]))
+    -- 4) 从墙破已生效的帧重算: 逐帧一致
+    netplay_restore_frame(base + 4)
+    netplay_resim_frames(base + 4,last)
+    local same_all = true
+    local all_bad = nil
+    local same_count = true
+    for frame = base + 5,last do
+        if NETPLAY.hash[frame] ~= hashes[frame] then
+            same_all = false
+            if not all_bad then
+                all_bad = string.format("frame %d got %s want %s",frame,
+                    netplay_selftest_hash_text(NETPLAY.hash[frame]),
+                    netplay_selftest_hash_text(hashes[frame]))
+            end
+        end
+        if (NETPLAY.last_event_count or 0) ~= sfx_counts[frame]
+        or netplay_count_vfx() ~= vfx_counts[frame] then
+            same_count = false
+        end
+    end
+    -- 4b) 从 base 重算(没有触发): wallbreak 必须完全消失
+    netplay_restore_frame(base)
+    netplay_resim_frames(base,last)
+    local undone_ok = obj_stage_game_scene_main["state"] == "main"
+    local diverged = NETPLAY.hash[base + 5] ~= hashes[base + 5]
+    check("wallbreak not resimulated",undone_ok and diverged,
+        string.format("state=%s hash_changed=%s",obj_stage_game_scene_main["state"],tostring(diverged)))
+    check("replay determinism",same_all,all_bad or string.format("%d frames",last - base))
+    check("replay vfx/sfx count",same_count,"per-frame match")
+    check("no duplicate audio",NETPLAY.sfx_play_count == sfx_after_A,
+        string.format("after rollback %d -> %d",sfx_after_A,NETPLAY.sfx_play_count))
+    -- 5) 战斗: 拉近距离按 P 打出命中, 检验 VFX / 音效 / 投物
+    for _ = 1,10 do
+        netplay_advance()
+    end
+    obj_char_game_scene_char_LP["x"] = 60
+    obj_char_game_scene_char_RP["x"] = 220
+    obj_char_game_scene_char_LP["velocity"] = {0,0}
+    obj_char_game_scene_char_RP["velocity"] = {0,0}
+    netplay_advance()
+    local hashes2 = {}
+    local vfx2 = {}
+    local max_vfx = 0
+    for _ = 1,24 do
+        local frame = NETPLAY.frame + 1
+        netplay_input_set("L",frame,16) -- P
+        netplay_input_set("R",frame,0)
+        netplay_advance()
+        hashes2[frame] = NETPLAY.hash[frame]
+        vfx2[frame] = netplay_count_vfx()
+        if vfx2[frame] > max_vfx then
+            max_vfx = vfx2[frame]
+        end
+    end
+    local last2 = NETPLAY.frame
+    check("combat produced vfx",max_vfx > 0,string.format("max_vfx=%d",max_vfx))
+    local roll2 = last2 - 10
+    netplay_restore_frame(roll2)
+    check("combat restore fidelity",netplay_hash_world() == hashes2[roll2],string.format(
+        "frame=%d got %s want %s",roll2,
+        netplay_selftest_hash_text(netplay_hash_world()),
+        netplay_selftest_hash_text(hashes2[roll2])
+    ))
+    netplay_resim_frames(roll2,last2)
+    local same2 = true
+    local bad2 = nil
+    for frame = roll2 + 1,last2 do
+        if NETPLAY.hash[frame] ~= hashes2[frame] then
+            same2 = false
+            if not bad2 then
+                bad2 = string.format("frame %d got %s want %s",frame,
+                    netplay_selftest_hash_text(NETPLAY.hash[frame]),
+                    netplay_selftest_hash_text(hashes2[frame]))
+            end
+        end
+    end
+    check("combat rollback resim",same2,bad2 or string.format("%d frames",last2 - roll2))
+    check("vfx count after rollback",netplay_count_vfx() == vfx2[last2],string.format(
+        "now=%d want=%d",netplay_count_vfx(),vfx2[last2]
+    ))
+    netplay_selftest_log(string.format(
+        "rollbacks=%d resim_frames=%d roots=%d vfx=%d sfx_played=%d",
+        NETPLAY.rollback_count,NETPLAY.resim_frame_count,
+        #NETPLAY.root_obj_names,netplay_count_vfx(),NETPLAY.sfx_play_count
+    ))
+    netplay_selftest_log(string.format("RESULT pass=%d fail=%d",pass,fail))
+    NETPLAY.selftest.fail_count = fail
+    if fail > 0 then
+        print("[netplay selftest] FAILED")
+    else
+        print("[netplay selftest] ALL PASS")
+    end
+end
+function netplay_selftest_update()
+    local st = NETPLAY.selftest
+    if st.done then
+        love.event.quit((st.fail_count and st.fail_count > 0) and 1 or 0)
+        return
+    end
+    st.started = true
+    local ok,err = pcall(netplay_selftest_run)
+    if not ok then
+        print("[netplay selftest] ERROR " .. tostring(err))
+        print(debug.traceback())
+        st.fail_count = 1
+    end
+    st.done = true
+end

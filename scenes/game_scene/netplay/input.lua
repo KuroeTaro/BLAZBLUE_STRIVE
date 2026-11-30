@@ -1,0 +1,70 @@
+-- 按帧号索引的输入缓冲: 20 条指令压成 20 bit
+-- 输入只允许从 NETPLAY.input[side][frame] 读, 仿真内部不再读键盘
+local input_bit = require("bit")
+
+function netplay_input_clear()
+    NETPLAY.input = {L = {}, R = {}}
+    NETPLAY.input_hold = {L = 0, R = 0}
+end
+function netplay_input_table_to_bits(command)
+    local bits = 0
+    for i = 1,20 do
+        if command[INPUT_SYS_COMMAND_TABLE[i]] == 1 then
+            bits = input_bit.bor(bits,input_bit.lshift(1,i - 1))
+        end
+    end
+    return input_bit.tobit(bits)
+end
+function netplay_input_bits_to_table(bits,command)
+    for i = 1,20 do
+        local mask = input_bit.lshift(1,i - 1)
+        if input_bit.band(bits,mask) ~= 0 then
+            command[INPUT_SYS_COMMAND_TABLE[i]] = 1
+        else
+            command[INPUT_SYS_COMMAND_TABLE[i]] = 0
+        end
+    end
+end
+function netplay_input_set(side,frame,bits)
+    NETPLAY.input[side][frame] = input_bit.tobit(bits)
+end
+function netplay_input_get(side,frame)
+    local bits = NETPLAY.input[side][frame]
+    if bits == nil then
+        -- 没有这一帧的输入: 沿用上一帧(预测)
+        bits = NETPLAY.input_hold[side] or 0
+    end
+    return bits
+end
+function netplay_input_hold_commit(side,bits)
+    NETPLAY.input_hold[side] = bits
+    NETPLAY.input[side][NETPLAY.frame] = bits
+end
+-- 采样本地真实输入(键盘/手柄) -> bit
+function netplay_input_sample_local(side,frame)
+    local command = {}
+    for i = 1,20 do
+        command[INPUT_SYS_COMMAND_TABLE[i]] = 0
+    end
+    local controller = INPUT_SYS_CURRENT_CONTROLLER[side]
+    if controller and controller[1] ~= "network" then
+        get_input_sys_current_command(command,controller)
+    end
+    local bits = netplay_input_table_to_bits(command)
+    NETPLAY.input[side][frame] = bits
+    NETPLAY.input_hold[side] = bits
+    return bits
+end
+-- 把某一帧的输入写进全局 0/1 表, 并推进输入边沿状态机
+-- 回滚重算时这一步必须重放, 所以 STATE 也在快照根集里
+function netplay_input_apply(frame)
+    for _,side in ipairs({"L","R"}) do
+        local bits = netplay_input_get(side,frame)
+        if NETPLAY.input_frozen_side and NETPLAY.input_frozen_side[side] then
+            bits = NETPLAY.input_frozen_side[side]
+        end
+        local command = INPUT_SYS_CURRENT_COMMAND[side]
+        netplay_input_bits_to_table(bits,command)
+        state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE[side],command)
+    end
+end

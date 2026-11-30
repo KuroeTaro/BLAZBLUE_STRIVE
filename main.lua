@@ -126,6 +126,16 @@ function love.load()
 ---------------------------------------------------
 	current_update_block = update_load_scene_load_pre_timer
 	current_draw_block = function() end
+	-- 回滚自检: 跳过片头/选人, 直接进 game_scene 训练模式
+	NETPLAY_SELFTEST_MODE = (os.getenv("NETPLAY_SELFTEST") == "1")
+	if NETPLAY_SELFTEST_MODE then
+		GAME_MODE = 0
+		CHAR_SELECT_LR["L"] = 4
+		CHAR_SELECT_LR["R"] = 4
+		DEBUG_TRAINNING_TOGGLE = false
+		load_game_scene_prep()
+		load_scene_prep_routine()
+	end
 end
 function love.update()
 	-- http://127.0.0.1:8000
@@ -148,11 +158,21 @@ function love.update()
 	set_recovery()
 	set_throw_clash()
 	set_spawn_pos()
+	-- 回滚自检接管: 进入 game_scene 主循环后由 selftest 自己推进仿真
+	local selftest_takeover = NETPLAY_SELFTEST_MODE
+		and rawget(_G,"netplay_selftest_should_takeover") ~= nil
+		and netplay_selftest_should_takeover()
 	-- input
-	update_input()
+	if not selftest_takeover then
+		update_input()
+	end
 	if not DEBUG_PAUSE then
 		update_record_game_duration()
-		current_update_block()
+		if selftest_takeover then
+			netplay_selftest_update()
+		else
+			current_update_block()
+		end
 	end
 	FPS = love.timer.getFPS()
 	FRAMES_DRAWN = FRAMES_DRAWN + 1

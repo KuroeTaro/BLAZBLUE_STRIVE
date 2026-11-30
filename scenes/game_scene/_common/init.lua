@@ -286,6 +286,7 @@ function preset_game_scene_training()
     init_character_anim_with(
         char_RP,char_RP["character_animation"]
     )
+    netplay_scene_preset()
 end
 function preset_game_scene_match()
     local char_LP = obj_char_game_scene_char_LP
@@ -299,4 +300,5 @@ function preset_game_scene_match()
     init_character_anim_with(
         char_RP,char_RP["character_animation"]
     )
+    netplay_scene_preset()
 end

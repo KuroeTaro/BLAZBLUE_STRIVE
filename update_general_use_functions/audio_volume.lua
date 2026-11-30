@@ -33,9 +33,18 @@ function update_SFX_VOLUME(obj)
     obj["audio"]:setVolume(obj[1]*SFX_VOLUME/10)
 end
 function play_obj_audio(obj)
+    -- 联机/回滚: 仿真里只登记事件, 到"本端确认帧"再真正播放(不会重复)
+    if NETPLAY ~= nil and NETPLAY.capture_events then
+        netplay_emit_sfx(obj)
+        return
+    end
     love.audio.stop(obj["audio"])
     love.audio.play(obj["audio"])
 end
 function stop_obj_audio(obj)
+    if NETPLAY ~= nil and NETPLAY.capture_events then
+        netplay_events_emit({kind = "sfx_stop",obj = obj})
+        return
+    end
     love.audio.stop(obj["audio"])
 end
