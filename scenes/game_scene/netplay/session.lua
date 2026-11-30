@@ -464,6 +464,9 @@ function netplay_scene_preset()
     if NETPLAY_SELFTEST_MODE then
         netplay_selftest_boot()
     end
+    if NETPLAY_VFX_TEST_MODE then
+        netplay_vfxtest_boot()
+    end
     if GAME_MODE == 2 and NETPLAY_ONLINE_ENABLED then
         netplay_enable(true)
     end

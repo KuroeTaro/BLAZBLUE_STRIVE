@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('fs');
+const f='scenes/game_scene/characters/TRM/_anim.lua';
+let s=fs.readFileSync(f,'utf8');
+const before=(s.match(/\{"s",camera_active_application_table\}/g)||[]).length;
+s=s.split('{"s",camera_active_application_table}').join('{"s","camera_active_application_table"}');
+fs.writeFileSync(f,s);
+console.log('fixed unquoted keys:', before);
+const luaparse=require('./vendor/luaparse.js');
+luaparse.parse(s,{luaVersion:'5.1'});
+console.log('PARSE OK');

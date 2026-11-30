@@ -7,7 +7,7 @@ let luaparse;
 try { luaparse = require('./vendor/luaparse.js'); } catch (e) { luaparse = require('luaparse'); }
 const WRITE = process.argv[2] === '--write';
 const files = process.argv.slice(WRITE ? 3 : 2);
-const TARGET_METHODS = new Set(['update','enemy_interact_function','friction_update_function','gravity_update_function','projectile_clashed_function','projectile_counter_ver_function']);
+const TARGET_METHODS = new Set(['update','enemy_interact_function','friction_update_function','gravity_update_function','projectile_clashed_function','projectile_counter_ver_function','draw','draw_sync']);
 function q(s){
   return '"' + String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"')
     .replace(/\n/g,'\\n').replace(/\r/g,'\\r') + '"';
@@ -30,7 +30,11 @@ function compileFunction(fn, selfName, outerCaps){
         return '{"g",'+q(e.name)+'}';
       case 'MemberExpression': return '{"mem",'+ex(e.base,sc)+','+q(e.identifier.name)+'}';
       case 'IndexExpression': return '{"idx",'+ex(e.base,sc)+','+ex(e.index,sc)+'}';
-      case 'CallExpression': return '{"call",'+ex(e.base,sc)+',{'+e.arguments.map(a=>ex(a,sc)).join(',')+'}}';
+      case 'CallExpression':
+        if (e.base && e.base.type === 'MemberExpression' && e.base.indexer === ':') {
+          return '{"mcall",'+ex(e.base.base,sc)+','+q(e.base.identifier.name)+',{'+e.arguments.map(a=>ex(a,sc)).join(',')+'}}';
+        }
+        return '{"call",'+ex(e.base,sc)+',{'+e.arguments.map(a=>ex(a,sc)).join(',')+'}}';
       case 'UnaryExpression': return '{"un",'+q(e.operator)+','+ex(e.argument,sc)+'}';
       case 'BinaryExpression': return '{"bin",'+q(e.operator)+','+ex(e.left,sc)+','+ex(e.right,sc)+'}';
       case 'LogicalExpression': return '{"lg",'+q(e.operator)+','+ex(e.left,sc)+','+ex(e.right,sc)+'}';
@@ -68,7 +72,7 @@ function compileFunction(fn, selfName, outerCaps){
         const lhs = s.variables.map(v=>{
           if(v.type==='IndexExpression') return '{"idx",'+ex(v.base,sc)+','+ex(v.index,sc)+'}';
           if(v.type==='MemberExpression') return '{"mem",'+ex(v.base,sc)+','+q(v.identifier.name)+'}';
-          return '{"lv",'+q(v.name)+'}';
+          return sc.has(v.name) ? '{"lv",'+q(v.name)+'}' : '{"id",'+q(v.name)+'}';
         });
         return '{"setm",{'+lhs.join(',')+'},{'+(s.init||[]).map(x=>ex(x,sc)).join(',')+'}}';
       }
@@ -125,6 +129,7 @@ function convertFile(file){
               edits.push({start:init.range[0],end:init.range[1],
                 text:'netplay_behavior_fn('+ops+','+v.base.name+')'});
               ok++;
+              return; // 不再进入方法体: 避免嵌套方法产生重叠编辑
             }catch(err){
               skipped++;
               console.error('  skip '+file+' line '+(v.loc&&v.loc.start.line)+' '+key+': '+err.message);
@@ -138,7 +143,17 @@ function convertFile(file){
   edits.sort((a,b)=>b.start-a.start);
   let out=src;
   for(const e of edits) out=out.slice(0,e.start)+e.text+out.slice(e.end);
-  luaparse.parse(out,{luaVersion:'5.1', locations:true, ranges:true});
+  try {
+    luaparse.parse(out,{luaVersion:'5.1', locations:true, ranges:true});
+  } catch(err) {
+    const m = /\[(\d+):(\d+)\]/.exec(err.message);
+    if (m) {
+      const ln = parseInt(m[1],10), col = parseInt(m[2],10);
+      const line = out.split('\n')[ln-1] || '';
+      console.error('ERR line '+ln+' col '+col+' near: '+line.slice(Math.max(0,col-160),col+160));
+    }
+    throw err;
+  }
   if(WRITE) fs.writeFileSync(file,out);
   console.log(file+': compiled='+ok+' skipped='+skipped+' size '+src.length+' -> '+out.length+(WRITE?' (written)':''));
 }

@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('fs');
+const f='scenes/game_scene/characters/TRM/_anim.lua';
+let s=fs.readFileSync(f,'utf8');
+const oldS='{"setm",{{"lv","anim_stage_point_linear_game_scene_camera_shake_x"},{"lv","anim_stage_point_linear_game_scene_camera_shake_y"}}';
+const newS='{"setm",{{"id","anim_stage_point_linear_game_scene_camera_shake_x"},{"id","anim_stage_point_linear_game_scene_camera_shake_y"}}';
+const n=s.split(oldS).length-1;
+s=s.split(oldS).join(newS);
+fs.writeFileSync(f,s);
+require('./vendor/luaparse.js').parse(s,{luaVersion:'5.1'});
+console.log('fixed setm:',n,'PARSE OK');

@@ -128,7 +128,8 @@ function love.load()
 	current_draw_block = function() end
 	-- 回滚自检: 跳过片头/选人, 直接进 game_scene 训练模式
 	NETPLAY_SELFTEST_MODE = (os.getenv("NETPLAY_SELFTEST") == "1")
-	if NETPLAY_SELFTEST_MODE then
+	NETPLAY_VFX_TEST_MODE = (os.getenv("NETPLAY_VFX_TEST") == "1")
+	if NETPLAY_SELFTEST_MODE or NETPLAY_VFX_TEST_MODE then
 		GAME_MODE = 0
 		CHAR_SELECT_LR["L"] = 4
 		CHAR_SELECT_LR["R"] = 4
@@ -162,14 +163,19 @@ function love.update()
 	local selftest_takeover = NETPLAY_SELFTEST_MODE
 		and rawget(_G,"netplay_selftest_should_takeover") ~= nil
 		and netplay_selftest_should_takeover()
+	local vfxtest_takeover = NETPLAY_VFX_TEST_MODE
+		and rawget(_G,"netplay_vfxtest_should_takeover") ~= nil
+		and netplay_vfxtest_should_takeover()
 	-- input
-	if not selftest_takeover then
+	if not selftest_takeover and not vfxtest_takeover then
 		update_input()
 	end
 	if not DEBUG_PAUSE then
 		update_record_game_duration()
 		if selftest_takeover then
 			netplay_selftest_update()
+		elseif vfxtest_takeover then
+			netplay_vfxtest_update()
 		else
 			current_update_block()
 		end

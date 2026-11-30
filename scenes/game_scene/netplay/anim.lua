@@ -66,6 +66,19 @@ local function anim_eval(e)
         -- 内联函数参数: 每次求值建一个 thunk, 不写回 op 表
         -- (写回去会让动画表混进函数, 破坏纯数据/快照)
         return netplay_anim_fn(e[2])
+    elseif tag == "mcall" then
+        local base = anim_eval(e[2])
+        local fn = base[e[3]]
+        local args = e[4]
+        local count = #args
+        if count == 0 then
+            return fn(base)
+        end
+        local values = {}
+        for i = 1,count do
+            values[i] = anim_eval(args[i])
+        end
+        return fn(base,unpack(values,1,count))
     elseif tag == "call" then
         local fn = anim_eval(e[2])
         local args = e[3]
@@ -155,6 +168,8 @@ local function anim_assign(lhs,value)
     elseif tag == "mem" then
         local base = anim_eval_ref(lhs[2])
         base[lhs[3]] = value
+    elseif tag == "id" then
+        _G[lhs[2]] = value
     else
         anim_current_locals[lhs[2]] = value
     end

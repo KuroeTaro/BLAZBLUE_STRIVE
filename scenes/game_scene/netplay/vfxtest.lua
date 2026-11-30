@@ -1,0 +1,75 @@
+-- 视觉测试: 自动打几下 + 截图, 用来确认 VFX 出现位置和是否残留
+-- 触发: NETPLAY_VFX_TEST=1, 进训练场景主循环后接管 update
+NETPLAY_VFX_TEST = NETPLAY_VFX_TEST or {}
+function netplay_vfxtest_boot()
+    NETPLAY_VFX_TEST.active = false
+    NETPLAY_VFX_TEST.frame = 0
+    NETPLAY_VFX_TEST.shots = 0
+    NETPLAY_VFX_TEST.dir = love.filesystem.getSaveDirectory()
+    print("[vfx test] save dir: " .. tostring(NETPLAY_VFX_TEST.dir))
+    DEBUG_TRAINNING_TOGGLE = false
+    NETPLAY.input_frozen = true
+    NETPLAY.local_side = "L"
+    NETPLAY.online = false
+    if not NETPLAY.enabled then
+        netplay_enable(false)
+    end
+    for frame = 0,600 do
+        netplay_input_set("L",frame,0)
+        netplay_input_set("R",frame,0)
+    end
+end
+function netplay_vfxtest_should_takeover()
+    if not NETPLAY_VFX_TEST or not NETPLAY_VFX_TEST.dir then
+        return false
+    end
+    if current_update_block ~= update_game_scene_training_main then
+        return false
+    end
+    return SCENE_TIMER >= 20
+end
+function netplay_vfxtest_shot(name,frame)
+    local file = "vfx_" .. name .. ".png"
+    love.graphics.captureScreenshot(file)
+    NETPLAY_VFX_TEST.shots = NETPLAY_VFX_TEST.shots + 1
+    print(string.format("[vfx test] frame=%d shot=%s vfx=%d",
+        frame,file,netplay_count_vfx()))
+end
+function netplay_vfxtest_update()
+    local st = NETPLAY_VFX_TEST
+    st.frame = st.frame + 1
+    local f = st.frame
+    -- 先站稳
+    if f == 1 then
+        obj_char_game_scene_char_LP["x"] = 60
+        obj_char_game_scene_char_RP["x"] = 220
+    end
+    if f == 30 then
+        netplay_vfxtest_shot("idle",f)
+    end
+    -- 5P
+    if f >= 40 and f <= 44 then
+        netplay_input_set("L",NETPLAY.frame + 1,16)
+    end
+    -- 5S / 5H
+    if f >= 70 and f <= 74 then
+        netplay_input_set("L",NETPLAY.frame + 1,32)
+    end
+    if f >= 100 and f <= 104 then
+        netplay_input_set("L",NETPLAY.frame + 1,128)
+    end
+    netplay_advance()
+    if f == 46 then
+        netplay_vfxtest_shot("hit",f)
+    end
+    if f == 120 then
+        netplay_vfxtest_shot("after_hit",f)
+    end
+    if f == 200 then
+        netplay_vfxtest_shot("after_all",f)
+    end
+    if f >= 200 then
+        print("[vfx test] done, shots=" .. tostring(st.shots))
+        love.event.quit(0)
+    end
+end
