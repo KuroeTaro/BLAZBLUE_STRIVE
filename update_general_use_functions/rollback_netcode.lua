@@ -335,7 +335,22 @@ end
 function rollback_apply_remote_input_for_frame(frame)
     local packed = rollback_predicted_remote_packed(frame)
     local entry = ROLLBACK_INPUT_STATE_TABLE[frame]
-    if entry and not entry["remote_confirmed"] then
+    -- 修复记录(找到"同一个错判帧被反复重新回滚"的根因):这里原来只有"还没confirm"
+    -- 才更新remote_predicted,一旦某一帧被confirm,这个字段就永久冻结在confirm之前
+    -- 猜错的旧值上。但rollback_step_and_resync的扫描逻辑正是拿remote_predicted和
+    -- remote_packed比对来判断"要不要回滚"——remote_predicted永远不被更新,就意味着
+    -- 这个"不一致"的判定条件永远成立,只要这一帧还留在~7帧的历史窗口里没被裁剪掉,
+    -- 每一个真实tick都会把它重新当成"刚发现的新错判",重新触发一整轮从这一帧开始的
+    -- 完整回滚重算——不是纠正一次就结束,是同一个错判被反复重新发现、反复重算最多
+    -- 约ROLLBACK_MAX_PREDICTION_FRAMES次(实测RESYNC记录显示同一个起点被连续多个
+    -- 真实tick反复使用,直到超出trim窗口才被迫换成下一个还留在窗口里的错判帧)。
+    -- 这期间任何带副作用、按"只执行一次"设计的代码(比如VFX生成关键帧的
+    -- table.insert)都会被多算几遍,表现为VFX对象数量两端分叉、残留不消失。
+    -- 已核实remote_predicted在代码库里再无其它用途依赖它保持"冻结的原始错误值"
+    -- (HUD绘制、netlog诊断都不读这个字段),所以confirm之后也同步更新它是安全的——
+    -- 不再区分"是否已confirm",只要entry存在就把remote_predicted同步成这次实际套用
+    -- 的值,这样一帧一旦被纠正过,下次扫描就不会再把它误判成全新错判。
+    if entry then
         entry["remote_predicted"] = packed
     end
     rollback_unpack_command_table(packed,ROLLBACK_INPUT_TABLE)
