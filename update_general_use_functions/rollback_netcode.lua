@@ -14,11 +14,40 @@ local socket = require "socket"
 -- 没有搭配上"这类静默错位(而不是崩溃)的根因。已确认这三个字段在全部代码路径里都是整体
 -- 重新赋值、从未被就地改下标,所以不需要深拷贝保护内容不被别处修改,按引用保留既安全又省
 -- 开销。
+-- 修复记录(character_animation的整个"兄弟字段族"漏保护):character_animation从一开始就
+-- 被识别为"命中时整表赋值、之后被持续读取执行"的风险字段按引用保留,但代码里还有一整批
+-- 同类字段当时被漏掉——它们由攻击方在命中那一刻整表赋值到被打角色身上(不是逐字段改,是
+-- 换一整张全新的load_game_scene_anim_char_*返回的动画定义表),但要等被打角色真正进入
+-- 对应子状态(可能是几十甚至上百帧以后)才会被读取执行,这段"赋值到消费"之间的长窗口,
+-- 一旦跨越了一次回滚恢复点,默认的递归合并就会拿"当前实际绑定的某个变体动画表"去对齐
+-- "快照里可能是另一个变体的表结构"(不同变体关键帧数量、位置都不同),和VFX/oroboros同一
+-- 类"跨类型字段污染"。实测复现:self_knockdown_recovery_animation在两边分别变成了
+-- hard_recovery_down和soft_recovery_ground两种不同内容,角色着地那一刻两边播放了不同的
+-- 缓冲动画、速度也不一样(前一帧的位置/速度本身完全同步,只有这个字段内容不对等)。
+-- 已逐一确认下列字段全部属于同一种"命中时整表赋值、读取发生在更晚的帧"用法,按引用保留。
 local ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS = {
     ["character_animation"] = true,
     ["anchor_pos"] = true,
     ["hurtbox_table"] = true,
-    ["pushbox"] = true
+    ["pushbox"] = true,
+    ["stand_hurt_animation"] = true,
+    ["crouch_hurt_animation"] = true,
+    ["air_hurt_animation"] = true,
+    ["OTG_hurt_animation"] = true,
+    ["stand_block_animation"] = true,
+    ["crouch_block_animation"] = true,
+    ["air_block_animation"] = true,
+    ["self_knockdown_animation"] = true,
+    ["self_knockdown_recovery_animation"] = true,
+    ["self_wallbounce_hurt_animation"] = true,
+    ["self_groundbounce_hurt_animation"] = true,
+    ["throw_hurt_PRC_animation"] = true,
+    ["throw_hurt_success_animation"] = true,
+    ["throw_success_animation"] = true,
+    ["wallstick_hurt_animation"] = true,
+    ["shot_sys_animation"] = true,
+    ["hurtstop_wiggle_x_animation"] = true,
+    ["hurtstop_wiggle_y_animation"] = true
 }
 -- GGPO 风格的输入预测与回滚(rollback netcode)
 -- 收发用的是和 _UDP_network_example 一样的 LuaSocket UDP:
