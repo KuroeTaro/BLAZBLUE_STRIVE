@@ -68,6 +68,14 @@ function init_rollback_netcode()
     end
     NETWORK_LOCAL_UDP:settimeout(0)
     NETWORK_REMOTE_UDP:settimeout(0)
+    NETWORK_MATCH_STARTED = false
+    NETWORK_HANDSHAKE_RECEIVED = false
+    -- input delay相关状态一起重置,每次新开一局(或者失步重新握手)都从干净状态开始
+    NETWORK_INPUT_DELAY_QUEUE = {}
+    NETWORK_INPUT_DELAY_FRAMES = 0
+    NETWORK_MEASURED_LATENCY_EMA = nil
+    NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER = 0
+    -- 回滚相关的储存器
     ROLLBACK_INPUT_TABLE = {}
     for i = 1,20 do
         ROLLBACK_INPUT_TABLE[INPUT_SYS_COMMAND_TABLE[i]] = 0
@@ -77,8 +85,6 @@ function init_rollback_netcode()
     ROLLBACK_CURRENT_FRAME = 0
     ROLLBACK_LAST_CONFIRMED_REMOTE_FRAME = -1
     ROLLBACK_RESIMULATING = false
-    NETWORK_MATCH_STARTED = false
-    NETWORK_HANDSHAKE_RECEIVED = false
     -- 把边缘检测状态机(是否刚按下/正在按住/刚松开)清回干净的初始状态。
     -- 不重置的话,开局第一帧的边缘检测起点会是char_select等菜单阶段各自真实时钟下
     -- 玩家随便乱按留下的状态——两台机器在菜单上按的键不可能一样,这个"起点不一致"
@@ -87,11 +93,6 @@ function init_rollback_netcode()
         INPUT_SYS_CURRENT_COMMAND_STATE["L"][INPUT_SYS_COMMAND_TABLE[i]] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"][INPUT_SYS_COMMAND_TABLE[i]] = "Released"
     end
-    -- input delay相关状态一起重置,每次新开一局(或者失步重新握手)都从干净状态开始
-    NETWORK_INPUT_DELAY_QUEUE = {}
-    NETWORK_INPUT_DELAY_FRAMES = 0
-    NETWORK_MEASURED_LATENCY_EMA = nil
-    NETWORK_INPUT_DELAY_RECOMPUTE_COUNTER = 0
 end
 
 -- 联机对局中,按"每一个被模拟的帧"驱动输入边缘检测状态机(是否刚按下/正在按住/刚松开),
