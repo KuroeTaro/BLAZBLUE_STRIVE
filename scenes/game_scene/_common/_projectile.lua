@@ -1,3 +1,12 @@
+-- [[自动生成, 请勿手改]]
+-- 人类可读源: scenes/game_scene/_source/anim/common_projectile.lua
+-- 源指纹: e2c1554e622e
+-- 重新生成: node tools/netplay/build_game_scene_ops.js
+-- 编译器: compile_animations.js + compile_behaviors.js + patch_camera_ops.js
+-- [[人类可读源]] 正常 Lua 闭包写法, 运行时**不加载**这个文件.
+-- 改完跑: node tools/netplay/build_game_scene_ops.js
+-- 生成物: 见 tools/netplay/build_game_scene_ops.js 里的 PAIRS 映射
+
 -- global_projectile_prop_table
 -- 1-8 type life x y velocity projectile_clash_type f
 -- state_state_cache_physics_lock_sprite_sheet

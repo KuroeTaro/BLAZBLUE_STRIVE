@@ -164,6 +164,36 @@ VFX/投物的 `draw` / `draw_sync` 仍是闭包——它们只影响画面，属
 
 ---
 
+## 3.6 人类可读的源与生成物
+
+op 数据是给机器吃的，人手不该直接改它。仓库里保留一份**正常 Lua 闭包写法**的源：
+
+```
+scenes/game_scene/_source/anim/common_anim.lua        -> scenes/game_scene/_common/_anim.lua
+scenes/game_scene/_source/anim/char_anim.lua          -> scenes/game_scene/characters/TRM/_anim.lua
+scenes/game_scene/_source/anim/common_projectile.lua  -> scenes/game_scene/_common/_projectile.lua
+scenes/game_scene/_source/anim/char_projectile.lua    -> scenes/game_scene/characters/TRM/_projectile.lua
+```
+
+- `_source/**` 里的文件**不会被加载**（loader 只递归 `_common` 和 `netplay` 两个目录），
+  就是给人看的、给人改的，写法和改造前一模一样：
+  ```lua
+  res[3] = function()
+      obj_char["velocity"] = {0,0}
+      common_game_scene_play_SE(hit_side_obj_char["5P_SE"])
+  end
+  ```
+- 改完跑一条命令重新生成：
+  ```bash
+  node tools/netplay/build_game_scene_ops.js          # 生成
+  node tools/netplay/build_game_scene_ops.js --check  # 检查是否过期(过期 exit 1)
+  ```
+- 生成物开头有 `[[自动生成, 请勿手改]]` + 源路径 + 源指纹，改错文件一眼能看出来。
+- 流水线：`compile_animations` → `compile_behaviors` → `patch_camera_calls` → `patch_camera_ops`，
+  和手工改造时的顺序一致；同一份源重复构建输出字节一致（`--check` 为 ok）。
+
+---
+
 ## 4. 状态边界
 
 ### 进快照
