@@ -344,15 +344,42 @@ end
 
 -- 把src的内容原地覆盖进dst(保持dst这个table的身份不变,
 -- 这样别处拿着obj_char_game_scene_char_LP这类引用的代码不用重新获取引用)
+-- 修复记录(另一类"异世界"根因——不是漏快照,快照范围本身是对的,是恢复时的身份保护
+-- 没有递归到嵌套子table):原来遇到嵌套子table(比如char_LP["shot_sys_oroboros_front"])
+-- 是整表替换(dst[k] = rollback_deep_copy_state(v)),只保证了dst这个最外层表的身份
+-- 不变,没保证嵌套子table的身份。角色身上有一类写法:进入某个状态时把一个嵌套子table
+-- 对象(不是顶层char表)传给动画生成函数,生成函数内部的关键帧闭包把这个子table对象
+-- 本身捞出来存成固定变量,之后反复对这个固定引用赋值——TRM的shot_sys_oroboros_front/
+-- mid/back三个子表就是这种用法(这次用f_8计数器异常增长发现的具体实例:闭包里
+-- res[90]=function() obj["f_8"]=0 end,这个obj在创建那一刻就被固定死了)。
+-- 一旦对局中途发生任意一次回滚恢复(哪怕跟这个子表毫无关系的常规纠错),整表替换会把
+-- char_LP["shot_sys_oroboros_front"]换成一个全新的table对象——闭包手里攥着的还是
+-- 回滚前的旧对象,从此变成没人再读的"孤儿表":写旧表的操作(比如清零f_8)全部打空,
+-- 真正活着被读的新表不会被这些闭包操作触达,表现为"整数计数器一直往上爬、不受正常
+-- 关键帧清零逻辑约束,直到外部整体替换才被动归零"的现象。
+--
+-- 修复方式:不区分"顶层表"和"嵌套子表"分别特殊处理,让这个函数默认递归——只要
+-- dst[k]和src[k]两边都是table,就不整表替换,递归调用自身原地覆写内容,复用dst[k]
+-- 现有的table对象身份;只有dst[k]原本不是table(不存在/类型不对)时才新建。这样
+-- 无论闭包捞走的是顶层表还是任意深度的嵌套子表,它手里的引用在整次回滚恢复过程中
+-- 永远不会变成孤儿——不需要为具体字段单独维护一张"身份保留清单",新增的嵌套结构
+-- 自动继承这个保护。
 function rollback_restore_table_in_place(dst,src)
+    -- 先清掉dst里src已经没有的key(src里有的key会在下面被覆盖,不用先清后写两次)
     for k,_ in pairs(dst) do
-        dst[k] = nil
+        if src[k] == nil then
+            dst[k] = nil
+        end
     end
     for k,v in pairs(src) do
         if ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS[k] then
             dst[k] = v
         elseif type(v) == "table" then
-            dst[k] = rollback_deep_copy_state(v)
+            if type(dst[k]) == "table" then
+                rollback_restore_table_in_place(dst[k],v) -- 复用dst[k]的对象身份,递归覆写
+            else
+                dst[k] = rollback_deep_copy_state(v) -- dst[k]本来不存在/类型不对,才新建
+            end
         else
             dst[k] = v
         end
