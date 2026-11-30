@@ -9,6 +9,7 @@
 --   {"call",fn,{args}} {"un",op,e} {"bin",op,a,b} {"lg",op,a,b} {"tbl",{field,..}}
 local anim_current_locals = nil
 local anim_self = nil
+local anim_boxes = nil
 
 function netplay_anim_locals_begin()
     local prev = anim_current_locals
@@ -20,15 +21,30 @@ function netplay_anim_locals_end(prev)
 end
 -- 内联函数参数(function() ... end)会被编译成 op 列表 + 这个 thunk
 -- 行为外置: 绑定对象后的 op 执行器(VFX/projectile 的 update 等)
-function netplay_behavior_fn(ops,self_obj)
+-- 共享 upvalue 盒: 同一个 creator 里创建的方法共用一张表
+function netplay_boxes_of(obj,defaults)
+    local boxes = obj["__boxes"]
+    if boxes == nil then
+        boxes = {}
+        for name,value in pairs(defaults) do
+            boxes[name] = value
+        end
+        obj["__boxes"] = boxes
+    end
+    return boxes
+end
+function netplay_behavior_fn(ops,self_obj,boxes)
     return function()
         local prev_self = anim_self
         local prev_locals = anim_current_locals
+        local prev_boxes = anim_boxes
         anim_self = self_obj
+        anim_boxes = boxes
         anim_current_locals = {}
         netplay_anim_run(ops)
         anim_current_locals = prev_locals
         anim_self = prev_self
+        anim_boxes = prev_boxes
     end
 end
 function netplay_anim_fn(ops)
@@ -62,6 +78,11 @@ local function anim_eval(e)
         return nil
     elseif tag == "self" then
         return anim_self
+    elseif tag == "bx" then
+        if anim_boxes ~= nil then
+            return anim_boxes[e[2]]
+        end
+        return nil
     elseif tag == "fn" then
         -- 内联函数参数: 每次求值建一个 thunk, 不写回 op 表
         -- (写回去会让动画表混进函数, 破坏纯数据/快照)
@@ -168,13 +189,17 @@ local function anim_assign(lhs,value)
     elseif tag == "mem" then
         local base = anim_eval_ref(lhs[2])
         base[lhs[3]] = value
+    elseif tag == "bx" then
+        if anim_boxes ~= nil then
+            anim_boxes[lhs[2]] = value
+        end
     elseif tag == "id" then
         _G[lhs[2]] = value
     else
         anim_current_locals[lhs[2]] = value
     end
 end
-function netplay_anim_run(ops)
+local function netplay_anim_run_ops(ops)
     if anim_current_locals == nil then
         anim_current_locals = {}
     end
@@ -185,7 +210,7 @@ function netplay_anim_run(ops)
             local base = anim_eval_ref(op[2])
             local key = anim_eval_ref(op[3])
             base[key] = anim_eval_ref(op[4])
-        elseif tag == "call" then
+        elseif tag == "call" or tag == "mcall" then
             anim_eval_ref(op)
         elseif tag == "local" then
             if op[3] ~= nil then
@@ -197,13 +222,22 @@ function netplay_anim_run(ops)
             anim_current_locals[op[2]] = anim_eval_ref(op[3])
         elseif tag == "setid" then
             _G[op[2]] = anim_eval_ref(op[3])
+        elseif tag == "setbx" then
+            if anim_boxes ~= nil then
+                anim_boxes[op[2]] = anim_eval_ref(op[3])
+            end
         elseif tag == "if" then
             if anim_eval_ref(op[2]) then
                 if netplay_anim_run(op[3]) then
                     return true
                 end
             elseif op[4] ~= nil then
-                if netplay_anim_run(op[4]) then
+                local else_branch = op[4]
+                if else_branch[1] == "if" then
+                    -- elseif: 分支本身还是一个 if op
+                    else_branch = { else_branch }
+                end
+                if netplay_anim_run(else_branch) then
                     return true
                 end
             end
@@ -228,7 +262,23 @@ function netplay_anim_run(ops)
             for j = 1,#lhss do
                 anim_assign(lhss[j],values[j])
             end
+        else
+            error("netplay_anim_run: unknown op tag " .. tostring(tag))
         end
     end
     return false
+end
+function netplay_anim_run(ops)
+    if ops == nil then
+        return false
+    end
+    local own_boxes = ops["__boxes"]
+    if own_boxes == nil then
+        return netplay_anim_run_ops(ops)
+    end
+    local prev_boxes = anim_boxes
+    anim_boxes = own_boxes
+    local result = netplay_anim_run_ops(ops)
+    anim_boxes = prev_boxes
+    return result
 end

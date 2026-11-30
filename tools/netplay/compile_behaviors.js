@@ -1,18 +1,19 @@
 #!/usr/bin/env node
-// 把 VFX 对象上的 update 闭包编译成 op 数据(行为外置, 第一批只做 update)
-// 用 fs 读写; 生成 netplay_behavior_fn(ops, self)
+// 行为闭包 -> op 数据(带 upvalue 盒: 方法内被赋值的 creator local 变成共享 cell)
 'use strict';
 const fs = require('fs');
 let luaparse;
 try { luaparse = require('./vendor/luaparse.js'); } catch (e) { luaparse = require('luaparse'); }
 const WRITE = process.argv[2] === '--write';
 const files = process.argv.slice(WRITE ? 3 : 2);
-const TARGET_METHODS = new Set(['update','enemy_interact_function','friction_update_function','gravity_update_function','projectile_clashed_function','projectile_counter_ver_function','draw','draw_sync']);
+const TARGET_METHODS = new Set(['update','update_sub_frame','enemy_interact_function','friendly_interact_function',
+  'friction_update_function','gravity_update_function','projectile_clashed_function','projectile_counter_ver_function',
+  'draw','draw_sync']);
 function q(s){
   return '"' + String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"')
     .replace(/\n/g,'\\n').replace(/\r/g,'\\r') + '"';
 }
-function compileFunction(fn, selfName, outerCaps){
+function compileFunction(fn, selfName, outerCaps, boxed){
   const body = fn.body;
   const caps = new Set(outerCaps);
   caps.delete(selfName);
@@ -26,6 +27,7 @@ function compileFunction(fn, selfName, outerCaps){
       case 'Identifier':
         if(sc.has(e.name)) return '{"lv",'+q(e.name)+'}';
         if(e.name === selfName) return '{"self"}';
+        if(boxed.has(e.name)) return '{"bx",'+q(e.name)+'}';
         if(caps.has(e.name)) return '{"v",'+e.name+'}';
         return '{"g",'+q(e.name)+'}';
       case 'MemberExpression': return '{"mem",'+ex(e.base,sc)+','+q(e.identifier.name)+'}';
@@ -53,7 +55,11 @@ function compileFunction(fn, selfName, outerCaps){
     const sc = new Set(parentScope);
     const parts = [];
     for(const s of stmts){
-      parts.push(st(s, sc));
+      const __txt = st(s, sc);
+      if (__txt === 'nil' || __txt === '{}') {
+        console.error('SUSPECT stmt ' + s.type + ' @line ' + (s.loc && s.loc.start.line) + ' text=' + __txt);
+      }
+      parts.push(__txt);
       if(s.type==='LocalStatement') for(const v of s.variables) sc.add(v.name);
     }
     return '{'+parts.join(',')+'}';
@@ -66,13 +72,19 @@ function compileFunction(fn, selfName, outerCaps){
           const v = s.variables[0];
           if(v.type==='IndexExpression') return '{"set",'+ex(v.base,sc)+','+ex(v.index,sc)+','+value+'}';
           if(v.type==='MemberExpression') return '{"set",'+ex(v.base,sc)+','+q(v.identifier.name)+','+value+'}';
-          if(v.type==='Identifier') return sc.has(v.name) ? '{"setlv",'+q(v.name)+','+value+'}' : '{"setid",'+q(v.name)+','+value+'}';
+          if(v.type==='Identifier'){
+            if(sc.has(v.name)) return '{"setlv",'+q(v.name)+','+value+'}';
+            if(boxed.has(v.name)) return '{"setbx",'+q(v.name)+','+value+'}';
+            return '{"setid",'+q(v.name)+','+value+'}';
+          }
           throw new Error('assign '+v.type);
         }
         const lhs = s.variables.map(v=>{
           if(v.type==='IndexExpression') return '{"idx",'+ex(v.base,sc)+','+ex(v.index,sc)+'}';
           if(v.type==='MemberExpression') return '{"mem",'+ex(v.base,sc)+','+q(v.identifier.name)+'}';
-          return sc.has(v.name) ? '{"lv",'+q(v.name)+'}' : '{"id",'+q(v.name)+'}';
+          if(sc.has(v.name)) return '{"lv",'+q(v.name)+'}';
+          if(boxed.has(v.name)) return '{"bx",'+q(v.name)+'}';
+          return '{"id",'+q(v.name)+'}';
         });
         return '{"setm",{'+lhs.join(',')+'},{'+(s.init||[]).map(x=>ex(x,sc)).join(',')+'}}';
       }
@@ -97,10 +109,29 @@ function compileFunction(fn, selfName, outerCaps){
   }
   return block(body, new Set());
 }
+function collectAssignments(fnBody, caps, selfName){
+  const boxed = new Set();
+  (function w(n, shadow){
+    if(!n||typeof n!=='object')return;
+    if(Array.isArray(n)){ n.forEach(x=>w(x, shadow)); return; }
+    if(n.type==='LocalStatement'){
+      for(const v of n.variables) shadow.add(v.name);
+    }
+    if(n.type==='AssignmentStatement'){
+      for(const v of n.variables){
+        if(v.type==='Identifier' && caps.has(v.name) && !shadow.has(v.name) && v.name!==selfName){
+          boxed.add(v.name);
+        }
+      }
+    }
+    for(const k of Object.keys(n)) if(k!=='type') w(n[k], shadow);
+  })(fnBody, new Set());
+  return boxed;
+}
 function convertFile(file){
   const src = fs.readFileSync(file,'utf8');
   const ast = luaparse.parse(src,{luaVersion:'5.1', locations:true, ranges:true});
-  const edits=[]; let ok=0, skipped=0;
+  const edits=[]; let ok=0, skipped=0, boxedTotal=0;
   for(const fn of ast.body){
     if(fn.type!=='FunctionDeclaration') continue;
     const caps = new Set(fn.parameters.map(p=>p.name));
@@ -114,6 +145,8 @@ function convertFile(file){
       if(n.type==='ForGenericStatement') for(const v of n.variables) caps.add(v.name);
       for(const k of Object.keys(n)) if(k!=='type') w(n[k]);
     })(fn.body);
+    const boxed = collectAssignments(body, caps, null);
+    const boxedHere = new Set();
     (function w(n){
       if(!n||typeof n!=='object')return;
       if(Array.isArray(n)){n.forEach(w);return;}
@@ -125,11 +158,19 @@ function convertFile(file){
           const key = JSON.parse(v.index.raw);
           if(TARGET_METHODS.has(key)){
             try{
-              const ops = compileFunction(init, v.base.name, caps);
+              const self = v.base.name;
+              const methodBoxed = collectAssignments(init.body, caps, self);
+              for(const b of methodBoxed) boxedHere.add(b);
+              const ops = compileFunction(init, self, caps, methodBoxed);
+              let args = ops + ',' + self;
+              if(methodBoxed.size > 0){
+                const fields = Array.from(methodBoxed).map(nm=> nm + '=' + nm).join(',');
+                args += ',netplay_boxes_of(' + self + ',{' + fields + '})';
+              }
               edits.push({start:init.range[0],end:init.range[1],
-                text:'netplay_behavior_fn('+ops+','+v.base.name+')'});
+                text:'netplay_behavior_fn('+args+')'});
               ok++;
-              return; // 不再进入方法体: 避免嵌套方法产生重叠编辑
+              return;
             }catch(err){
               skipped++;
               console.error('  skip '+file+' line '+(v.loc&&v.loc.start.line)+' '+key+': '+err.message);
@@ -139,6 +180,7 @@ function convertFile(file){
       }
       for(const k of Object.keys(n)) if(k!=='type') w(n[k]);
     })(fn.body);
+    boxedTotal += boxedHere.size;
   }
   edits.sort((a,b)=>b.start-a.start);
   let out=src;
@@ -155,6 +197,6 @@ function convertFile(file){
     throw err;
   }
   if(WRITE) fs.writeFileSync(file,out);
-  console.log(file+': compiled='+ok+' skipped='+skipped+' size '+src.length+' -> '+out.length+(WRITE?' (written)':''));
+  console.log(file+': compiled='+ok+' skipped='+skipped+' boxed='+boxedTotal+(WRITE?' (written)':''));
 }
 for(const f of files) convertFile(f);

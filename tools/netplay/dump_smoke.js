@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('fs');
+const {execSync}=require('child_process');
+const orig=execSync('git show 65e7ce69:scenes/game_scene/_common/_VFX.lua',{maxBuffer:1<<28}).toString();
+const name='insert_VFX_game_scene_stage_smoke_horizontal_shot';
+const i=orig.indexOf('function '+name);
+const j=orig.indexOf('\nfunction ', i+10);
+console.log('=== ORIGINAL ===');
+console.log(orig.slice(i, Math.min(j, i+3500)));
+const conv=fs.readFileSync('scenes/game_scene/_common/_VFX.lua','utf8');
+const k=conv.indexOf('function '+name);
+const l=conv.indexOf('\nfunction ', k+10);
+console.log('=== CONVERTED ===');
+console.log(conv.slice(k, Math.min(l, k+2500)));

@@ -45,8 +45,8 @@ function convert(file){
     n++;
   }
   // 还原标记
-  src = src.split('"__camera_done__"').join(needle.slice(1,-1));
-  src = src.split('"__camera_skip__"').join(needle.slice(1,-1));
+  src = src.split('"__camera_done__"').join(needle);
+  src = src.split('"__camera_skip__"').join(needle);
   luaparse.parse(src,{luaVersion:'5.1',locations:true,ranges:true});
   fs.writeFileSync(file, src);
   console.log(file+': converted='+n);

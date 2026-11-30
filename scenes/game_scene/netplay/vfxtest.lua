@@ -28,7 +28,26 @@ function netplay_vfxtest_should_takeover()
     end
     return SCENE_TIMER >= 20
 end
+function netplay_vfxtest_dump(tag)
+    for _,side in ipairs({"L","R"}) do
+        local char = netplay_side_char(side)
+        for _,tn in ipairs(NETPLAY_VFX_TABLES) do
+            for i = 1,#char[tn] do
+                local o = char[tn][i]
+                print(string.format("[vfx dump] %s %s %s i=%d life=%s f8=%s x=%.1f y=%.1f a=%.2f",
+                    tag,side,tn,i,tostring(o["life"]),tostring(o[8]),
+                    tonumber(o[1]) or 0,tonumber(o[2]) or 0,tonumber(o[4]) or 0))
+            end
+        end
+    end
+    for name,obj in pairs(obj_stage_game_scene_main or {}) do
+        if type(name) == "string" and name:find("VFX",1,true) then
+            print("[vfx dump] stage " .. name)
+        end
+    end
+end
 function netplay_vfxtest_shot(name,frame)
+    netplay_vfxtest_dump(name)
     local file = "vfx_" .. name .. ".png"
     love.graphics.captureScreenshot(file)
     NETPLAY_VFX_TEST.shots = NETPLAY_VFX_TEST.shots + 1

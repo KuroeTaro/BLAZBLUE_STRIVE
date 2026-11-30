@@ -230,23 +230,9 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
     -- update
     obj_projectile["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",hit_side_obj_char},{"s","height"}},{"s","air"}},{{"set",{"self"},{"s","y_offset"},{"n",150}}},{{"set",{"self"},{"s","y_offset"},{"n",280}}}},{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_projectile)
     -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    end
+    obj_projectile["update_sub_frame"] = netplay_behavior_fn({{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}}},obj_projectile)
     -- draw
-    obj_projectile["draw"] = function()
-        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
-        obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
-        image_sprite_sheet["sprite_batch"]:clear()
-        draw_3d_image_sprite_batch(
-            obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
-        )
-        love.graphics.setColor(shockwave_color[1],shockwave_color[2],shockwave_color[3],0.5)
-        love.graphics.draw(image_sprite_sheet["sprite_batch"])
-        love.graphics.setColor(1,1,1,1)
-    end
+    obj_projectile["draw"] = netplay_behavior_fn({{"set",{"self"},{"n",1},{"bin","-",{"idx",{"self"},{"s","x"}},{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"n",600}}}},{"set",{"self"},{"n",2},{"bin","-",{"idx",{"self"},{"s","y"}},{"n",600}}},{"set",{"self"},{"n",5},{"idx",{"v",hit_side_obj_char},{"n",5}}},{"mcall",{"idx",{"v",image_sprite_sheet},{"s","sprite_batch"}},"clear",{}},{"call",{"g","draw_3d_image_sprite_batch"},{{"v",obj_camera},{"self"},{"v",image_sprite_sheet},{"idx",{"self"},{"n",8}}}},{"call",{"mem",{"mem",{"g","love"},"graphics"},"setColor"},{{"idx",{"v",shockwave_color},{"n",1}},{"idx",{"v",shockwave_color},{"n",2}},{"idx",{"v",shockwave_color},{"n",3}},{"n",0.5}}},{"call",{"mem",{"mem",{"g","love"},"graphics"},"draw"},{{"idx",{"v",image_sprite_sheet},{"s","sprite_batch"}}}},{"call",{"mem",{"mem",{"g","love"},"graphics"},"setColor"},{{"n",1},{"n",1},{"n",1},{"n",1}}}},obj_projectile)
     -- uncommon_nil
     -- projectile_init_fix
     if hit_side_obj_char["height"] == "air" then
@@ -419,23 +405,9 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
     -- update
     obj_projectile["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",hit_side_obj_char},{"s","height"}},{"s","air"}},{{"set",{"self"},{"s","y_offset"},{"n",150}}},{{"set",{"self"},{"s","y_offset"},{"n",280}}}},{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_projectile)
     -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    end
+    obj_projectile["update_sub_frame"] = netplay_behavior_fn({{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}}},obj_projectile)
     -- draw
-    obj_projectile["draw"] = function()
-        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
-        obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
-        image_sprite_sheet["sprite_batch"]:clear()
-        draw_3d_image_sprite_batch(
-            obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
-        )
-        love.graphics.setColor(shockwave_color[1],shockwave_color[2],shockwave_color[3],0.5)
-        love.graphics.draw(image_sprite_sheet["sprite_batch"])
-        love.graphics.setColor(1,1,1,1)
-    end
+    obj_projectile["draw"] = netplay_behavior_fn({{"set",{"self"},{"n",1},{"bin","-",{"idx",{"self"},{"s","x"}},{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"n",600}}}},{"set",{"self"},{"n",2},{"bin","-",{"idx",{"self"},{"s","y"}},{"n",600}}},{"set",{"self"},{"n",5},{"idx",{"v",hit_side_obj_char},{"n",5}}},{"mcall",{"idx",{"v",image_sprite_sheet},{"s","sprite_batch"}},"clear",{}},{"call",{"g","draw_3d_image_sprite_batch"},{{"v",obj_camera},{"self"},{"v",image_sprite_sheet},{"idx",{"self"},{"n",8}}}},{"call",{"mem",{"mem",{"g","love"},"graphics"},"setColor"},{{"idx",{"v",shockwave_color},{"n",1}},{"idx",{"v",shockwave_color},{"n",2}},{"idx",{"v",shockwave_color},{"n",3}},{"n",0.5}}},{"call",{"mem",{"mem",{"g","love"},"graphics"},"draw"},{{"idx",{"v",image_sprite_sheet},{"s","sprite_batch"}}}},{"call",{"mem",{"mem",{"g","love"},"graphics"},"setColor"},{{"n",1},{"n",1},{"n",1},{"n",1}}}},obj_projectile)
     -- uncommon
     -- projectile_init_fix
     if hit_side_obj_char["height"] == "air" then
@@ -487,23 +459,9 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
     -- update
     obj_projectile["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",hit_side_obj_char},{"s","height"}},{"s","air"}},{{"set",{"self"},{"s","y_offset"},{"n",150}}},{{"set",{"self"},{"s","y_offset"},{"n",280}}}},{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_projectile)
     -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    end
+    obj_projectile["update_sub_frame"] = netplay_behavior_fn({{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}}},obj_projectile)
     -- draw
-    obj_projectile["draw"] = function()
-        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
-        obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
-        image_sprite_sheet["sprite_batch"]:clear()
-        draw_3d_image_sprite_batch(
-            obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
-        )
-        love.graphics.setColor(shockwave_color[1],shockwave_color[2],shockwave_color[3],0.5)
-        love.graphics.draw(image_sprite_sheet["sprite_batch"])
-        love.graphics.setColor(1,1,1,1)
-    end
+    obj_projectile["draw"] = netplay_behavior_fn({{"set",{"self"},{"n",1},{"bin","-",{"idx",{"self"},{"s","x"}},{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"n",600}}}},{"set",{"self"},{"n",2},{"bin","-",{"idx",{"self"},{"s","y"}},{"n",600}}},{"set",{"self"},{"n",5},{"idx",{"v",hit_side_obj_char},{"n",5}}},{"mcall",{"idx",{"v",image_sprite_sheet},{"s","sprite_batch"}},"clear",{}},{"call",{"g","draw_3d_image_sprite_batch"},{{"v",obj_camera},{"self"},{"v",image_sprite_sheet},{"idx",{"self"},{"n",8}}}},{"call",{"mem",{"mem",{"g","love"},"graphics"},"setColor"},{{"idx",{"v",shockwave_color},{"n",1}},{"idx",{"v",shockwave_color},{"n",2}},{"idx",{"v",shockwave_color},{"n",3}},{"n",0.5}}},{"call",{"mem",{"mem",{"g","love"},"graphics"},"draw"},{{"idx",{"v",image_sprite_sheet},{"s","sprite_batch"}}}},{"call",{"mem",{"mem",{"g","love"},"graphics"},"setColor"},{{"n",1},{"n",1},{"n",1},{"n",1}}}},obj_projectile)
     -- uncommon
     -- projectile_init_fix
     if hit_side_obj_char["height"] == "air" then
@@ -658,23 +616,9 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
     -- update
     obj_projectile["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",hit_side_obj_char},{"s","height"}},{"s","air"}},{{"set",{"self"},{"s","y_offset"},{"n",150}}},{{"set",{"self"},{"s","y_offset"},{"n",280}}}},{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_projectile)
     -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    end
+    obj_projectile["update_sub_frame"] = netplay_behavior_fn({{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}}},obj_projectile)
     -- draw
-    obj_projectile["draw"] = function()
-        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
-        obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
-        image_sprite_sheet["sprite_batch"]:clear()
-        draw_3d_image_sprite_batch(
-            obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
-        )
-        love.graphics.setColor(shockwave_color[1],shockwave_color[2],shockwave_color[3],0.5)
-        love.graphics.draw(image_sprite_sheet["sprite_batch"])
-        love.graphics.setColor(1,1,1,1)
-    end
+    obj_projectile["draw"] = netplay_behavior_fn({{"set",{"self"},{"n",1},{"bin","-",{"idx",{"self"},{"s","x"}},{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"n",600}}}},{"set",{"self"},{"n",2},{"bin","-",{"idx",{"self"},{"s","y"}},{"n",600}}},{"set",{"self"},{"n",5},{"idx",{"v",hit_side_obj_char},{"n",5}}},{"mcall",{"idx",{"v",image_sprite_sheet},{"s","sprite_batch"}},"clear",{}},{"call",{"g","draw_3d_image_sprite_batch"},{{"v",obj_camera},{"self"},{"v",image_sprite_sheet},{"idx",{"self"},{"n",8}}}},{"call",{"mem",{"mem",{"g","love"},"graphics"},"setColor"},{{"idx",{"v",shockwave_color},{"n",1}},{"idx",{"v",shockwave_color},{"n",2}},{"idx",{"v",shockwave_color},{"n",3}},{"n",0.5}}},{"call",{"mem",{"mem",{"g","love"},"graphics"},"draw"},{{"idx",{"v",image_sprite_sheet},{"s","sprite_batch"}}}},{"call",{"mem",{"mem",{"g","love"},"graphics"},"setColor"},{{"n",1},{"n",1},{"n",1},{"n",1}}}},obj_projectile)
     -- uncommon_nil
     -- projectile_init_fix
     if hit_side_obj_char["height"] == "air" then
@@ -966,24 +910,9 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
     -- update
     obj_projectile["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",hit_side_obj_char},{"s","height"}},{"s","air"}},{{"set",{"self"},{"s","y_offset"},{"n",150}}},{{"set",{"self"},{"s","y_offset"},{"n",280}}}},{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_projectile)
     -- update_sub_frame
-    obj_projectile["update_sub_frame"] = function()
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    end
+    obj_projectile["update_sub_frame"] = netplay_behavior_fn({{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}}},obj_projectile)
     -- draw
-    obj_projectile["draw"] = function()
-        -- [1][2] 直接放世界坐标:shader 自己按 center 求值,不需要序列帧的锚点偏移
-        obj_projectile[1] = obj_projectile["x"]
-        obj_projectile[2] = obj_projectile["y"]
-        obj_projectile[5] = hit_side_obj_char[5]
-        -- 画角色阴影时 projectile["draw"] 也会被调用一次(画进 DRAW_CHARACTER_CANVAS),
-        -- 全屏 shader 会把那张 canvas 的 alpha 填满 -> 只在主画布(getCanvas() == nil)上画
-        if love.graphics.getCanvas() == nil then
-            draw_projectile_game_scene_burst_shockwave(
-                shader,obj_projectile,obj_projectile[8],obj_projectile[4]
-            )
-        end
-    end
+    obj_projectile["draw"] = netplay_behavior_fn({{"set",{"self"},{"n",1},{"idx",{"self"},{"s","x"}}},{"set",{"self"},{"n",2},{"idx",{"self"},{"s","y"}}},{"set",{"self"},{"n",5},{"idx",{"v",hit_side_obj_char},{"n",5}}},{"if",{"bin","==",{"call",{"mem",{"mem",{"g","love"},"graphics"},"getCanvas"},{}},{"nil"}},{{"call",{"g","draw_projectile_game_scene_burst_shockwave"},{{"v",shader},{"self"},{"idx",{"self"},{"n",8}},{"idx",{"self"},{"n",4}}}}},nil}},obj_projectile)
     -- uncommon_nil
     -- projectile_init_fix
     if hit_side_obj_char["height"] == "air" then
