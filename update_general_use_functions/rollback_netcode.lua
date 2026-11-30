@@ -3,8 +3,22 @@ local socket = require "socket"
 -- character_animation是角色创建一次动作后就不再被原地修改的只读关键帧表(里面存的是闭包函数),
 -- 真正会变化的帧号计数器("f"/"FCT"/"LCT"/"LCD")都存在角色自己身上,不在这张表里,
 -- 所以这里引用保留是安全的,能省掉每帧重复深拷贝一大串关键帧闭包表的开销。
+-- 修复记录(anchor_pos/hurtbox_table/pushbox静默数据腐蚀):这三个字段大多数时候被赋值
+-- 为字面量(比如{292,420}),但部分代码路径(_anim.lua/_projectile.lua/common_functions.lua)
+-- 是按sprite_sheet名字去全局静态查表(obj_anchor_data_game_scene_char_LP/RP等,角色加载时
+-- 一次性建好、从不被原地按下标修改)里取出一项,直接把角色字段指向查表结果——这一刻角色的
+-- 这个字段和全局模板共享的是同一个table对象。如果这时递归恢复把dst[k]当成"普通嵌套表"
+-- 原地覆写内容(而不是整表替换/引用保留),写的其实是全局模板本身:不会报错(字段都存在,
+-- 只是数值被改了),但会把全局查找表永久污染成回滚那一刻的错误值,此后整局比赛只要再查到
+-- 同一个sprite_sheet名字,读出来的都是被污染的数值,且没有任何自愈机制——这正是"anchor_pos
+-- 没有搭配上"这类静默错位(而不是崩溃)的根因。已确认这三个字段在全部代码路径里都是整体
+-- 重新赋值、从未被就地改下标,所以不需要深拷贝保护内容不被别处修改,按引用保留既安全又省
+-- 开销。
 local ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS = {
-    ["character_animation"] = true
+    ["character_animation"] = true,
+    ["anchor_pos"] = true,
+    ["hurtbox_table"] = true,
+    ["pushbox"] = true
 }
 -- GGPO 风格的输入预测与回滚(rollback netcode)
 -- 收发用的是和 _UDP_network_example 一样的 LuaSocket UDP:
@@ -364,6 +378,29 @@ end
 -- 无论闭包捞走的是顶层表还是任意深度的嵌套子表,它手里的引用在整次回滚恢复过程中
 -- 永远不会变成孤儿——不需要为具体字段单独维护一张"身份保留清单",新增的嵌套结构
 -- 自动继承这个保护。
+-- 修复记录(VFX/飞行道具类动态数组——11个字段):这些字段的用法和oroboros子表性质相反。
+-- 它们是"下标位置会随table.insert/table.remove整体插入删除"的动态数组,每个数组元素
+-- (VFX对象/projectile对象)的update/draw闭包在创建那一刻就把自己(这个table本身)
+-- 捞出来存成固定变量反复用。同一个下标此刻活着的对象,和快照记录那一刻那个下标的对象,
+-- 可能是完全不同的类型(比如UA特效用"f"计数器、cS_move特效用"animation"表)——递归合并
+-- 会拿"这个下标现在的对象"去对齐"快照里这个下标、可能是另一种类型的字段形状",第一步
+-- "清掉dst有而src没有的key"会把活对象正在用的字段直接删掉(反之也会塞进不需要的字段),
+-- 实测复现为直接读到nil崩溃(update_general_use_functions/animator.lua:38)。
+-- 这11个字段必须维持旧的"整表替换"行为:只读取原始对象生成新拷贝,从不原地改写原始对象
+-- 的字段,所以原始对象的闭包始终能读到自己创建时就有的字段,不会被跨类型污染。
+local ROLLBACK_SNAPSHOT_WHOLESALE_REPLACE_KEYS = {
+    ["VFX_HUD_table"] = true,
+    ["VFX_black_overlay_table"] = true,
+    ["VFX_common_front_table"] = true,
+    ["VFX_common_back_table"] = true,
+    ["VFX_hit_front_table"] = true,
+    ["VFX_hit_back_table"] = true,
+    ["VFX_status_front_table"] = true,
+    ["VFX_status_back_table"] = true,
+    ["projectile_front_table"] = true,
+    ["projectile_back_table"] = true,
+    ["projectile_burst_RC_table"] = true
+}
 function rollback_restore_table_in_place(dst,src)
     -- 先清掉dst里src已经没有的key(src里有的key会在下面被覆盖,不用先清后写两次)
     for k,_ in pairs(dst) do
@@ -374,6 +411,8 @@ function rollback_restore_table_in_place(dst,src)
     for k,v in pairs(src) do
         if ROLLBACK_SNAPSHOT_BY_REFERENCE_KEYS[k] then
             dst[k] = v
+        elseif ROLLBACK_SNAPSHOT_WHOLESALE_REPLACE_KEYS[k] then
+            dst[k] = rollback_deep_copy_state(v) -- 动态数组:整表替换,不原地覆写原始对象
         elseif type(v) == "table" then
             if type(dst[k]) == "table" then
                 rollback_restore_table_in_place(dst[k],v) -- 复用dst[k]的对象身份,递归覆写
