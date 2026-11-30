@@ -44,12 +44,8 @@ NETPLAY_CONTAINER_KEYS = {
     VFX_hit_back_table = true,
     VFX_black_overlay_table = true
 }
-NETPLAY_REF_LIST_KEYS = {
-    camera_active_application_table = true,
-    wallstick_char_obj_active_application_table = true,
-    wallstick_stage_obj_active_application_table = true,
-    wallbreak_active_application_table = true
-}
+-- 应用队列现在是纯数据命令(见 netplay/commands.lua), 不再按引用数组处理
+NETPLAY_REF_LIST_KEYS = {}
 function netplay_key_is_container(k)
     return type(k) == "string" and NETPLAY_CONTAINER_KEYS[k] == true
 end

@@ -27,12 +27,7 @@ function insert_VFX_game_scene_char_burst_front(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["frame_animation"]
     )
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["frame_animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","frame_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     -- 每帧跟随角色刷新位置
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
@@ -85,12 +80,7 @@ function insert_VFX_game_scene_char_burst_back(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["frame_animation"]
     )
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["frame_animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","frame_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     -- 每帧跟随角色刷新位置
     obj_VFX["draw_sync"] = function()
         if obj_char["height"] == "air" then
@@ -137,14 +127,7 @@ function insert_VFX_game_scene_char_overdrive_badge(obj_char)
     obj_VFX["LCD"]["scale_anim"] = 0
     init_point_linear_anim_without(obj_VFX,anim.scale)
     init_point_linear_anim_without(obj_VFX,anim.alpha)
-    obj_VFX["update"] = function()
-        point_linear_animator(obj_VFX,anim.scale)
-        point_linear_animator(obj_VFX,anim.alpha)
-        obj_VFX["life"] = obj_VFX["life"] - 1
-        if obj_char["state"] ~= "burst_overdrive" then
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","point_linear_animator"},{{"self"},{"mem",{"v",anim},"scale"}}},{"call",{"g","point_linear_animator"},{{"self"},{"mem",{"v",anim},"alpha"}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}},{"if",{"bin","~=",{"idx",{"v",obj_char},{"s","state"}},{"s","burst_overdrive"}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}},obj_VFX)
     -- 只在第一次绘制时同步一次位置:徽章固定在 OD 起手的世界坐标上,
     -- 之后的镜头推拉由 draw_3d_point_to_2D 每帧重新投影
     obj_VFX["draw_sync"] = function()
@@ -196,19 +179,7 @@ function insert_VFX_game_scene_char_overdrive_badge_partical(obj_char)
     obj_VFX["LCT"]["scale_anim"] = 0
     obj_VFX["LCD"]["scale_anim"] = 0
     init_point_linear_anim_without(obj_VFX,OVERDRIVE_BADGE_ANIM.scale)
-    obj_VFX["update"] = function()
-        -- 帧号只用于粒子的 phase / 时间轴;缩放交给 point_linear_anim
-        obj_VFX["f"] = obj_VFX["f"] + 1
-        if obj_VFX["f"] >= 1 then
-            obj_VFX["f"] = 0
-            obj_VFX[8] = obj_VFX[8] + 1
-        end
-        point_linear_animator(obj_VFX,OVERDRIVE_BADGE_ANIM.scale)
-        obj_VFX["life"] = obj_VFX["life"] - 1
-        if obj_char["state"] ~= "burst_overdrive" then
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"set",{"self"},{"s","f"},{"bin","+",{"idx",{"self"},{"s","f"}},{"n",1}}},{"if",{"bin",">=",{"idx",{"self"},{"s","f"}},{"n",1}},{{"set",{"self"},{"s","f"},{"n",0}},{"set",{"self"},{"n",8},{"bin","+",{"idx",{"self"},{"n",8}},{"n",1}}}},nil},{"call",{"g","point_linear_animator"},{{"self"},{"mem",{"g","OVERDRIVE_BADGE_ANIM"},"scale"}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}},{"if",{"bin","~=",{"idx",{"v",obj_char},{"s","state"}},{"s","burst_overdrive"}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"]
         obj_VFX[2] = obj_char["y"] - obj_char[6]*(obj_VFX["y_offset"] - 500)
@@ -244,17 +215,7 @@ function insert_VFX_game_scene_char_overdrive_airflow(obj_char)
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
-        obj_VFX["f"] = obj_VFX["f"] + 1
-        if obj_VFX["f"] >= 1 then
-            obj_VFX["f"] = 0
-            obj_VFX[8] = obj_VFX[8] + 1
-        end
-        obj_VFX["life"] = obj_VFX["life"] - 1
-        if obj_char["state"] ~= "burst_overdrive" then
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"set",{"self"},{"s","f"},{"bin","+",{"idx",{"self"},{"s","f"}},{"n",1}}},{"if",{"bin",">=",{"idx",{"self"},{"s","f"}},{"n",1}},{{"set",{"self"},{"s","f"},{"n",0}},{"set",{"self"},{"n",8},{"bin","+",{"idx",{"self"},{"n",8}},{"n",1}}}},nil},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}},{"if",{"bin","~=",{"idx",{"v",obj_char},{"s","state"}},{"s","burst_overdrive"}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         if obj_char["height"] == "air" then
             obj_VFX["y_offset"] = 645
@@ -319,37 +280,7 @@ function insert_VFX_game_scene_char_overdrive_black_overlay(active_op_side_obj_c
     init_point_linear_anim_without(
         obj_VFX,obj_VFX["opacity_ease_in_anim"]
     )
-    obj_VFX["update"] = function()
-        local switch = {
-            ["ease_in"] = function()
-                point_linear_animator(
-                    obj_VFX,obj_VFX["opacity_ease_in_anim"]
-                )
-                obj_VFX["life"] = 42
-                if active_op_side_obj_char["overdrive_gauge"][3] == "off" then
-                    obj_VFX["state"] = "ease_out"
-                    obj_VFX["life"] = 10
-                    obj_VFX[4] = 0.825
-                    init_point_linear_anim_with(
-                        obj_VFX,obj_VFX["opacity_ease_out_anim"]
-                    )
-                end
-            end,
-            ["ease_out"] = function()
-                point_linear_animator(
-                    obj_VFX,obj_VFX["opacity_ease_out_anim"]
-                )
-                if get_point_linear_anim_end_state(
-                    obj_VFX,obj_VFX["opacity_ease_out_anim"]
-                ) then
-                    obj_VFX["life"] = 0
-                end
-            end
-        }
-        local this_function = switch[obj_VFX["state"]]
-        if this_function then this_function() end
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"local","switch",{"tbl",{{"kv",{"s","ease_in"},{"fn",{{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","opacity_ease_in_anim"}}}},{"set",{"self"},{"s","life"},{"n",42}},{"if",{"bin","==",{"idx",{"idx",{"v",active_op_side_obj_char},{"s","overdrive_gauge"}},{"n",3}},{"s","off"}},{{"set",{"self"},{"s","state"},{"s","ease_out"}},{"set",{"self"},{"s","life"},{"n",10}},{"set",{"self"},{"n",4},{"n",0.825}},{"call",{"g","init_point_linear_anim_with"},{{"self"},{"idx",{"self"},{"s","opacity_ease_out_anim"}}}}},nil}}}},{"kv",{"s","ease_out"},{"fn",{{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","opacity_ease_out_anim"}}}},{"if",{"call",{"g","get_point_linear_anim_end_state"},{{"self"},{"idx",{"self"},{"s","opacity_ease_out_anim"}}}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}}}}}}},{"local","this_function",{"idx",{"lv","switch"},{"idx",{"self"},{"s","state"}}}},{"if",{"lv","this_function"},{{"call",{"lv","this_function"},{}}},nil},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw"] = function()
         draw_solid(obj_VFX)
     end
@@ -388,12 +319,7 @@ function insert_VFX_game_scene_char_RC_badge(obj_char,image_sprite_sheet,scale,c
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         if obj_char["height"] == "air" then
             y_offset = 600*scale + 150
@@ -451,12 +377,7 @@ function insert_VFX_game_scene_char_RC_blast(obj_char,opacity,scale,color)
     init_frame_anim_without(
         obj_VFX,obj_VFX["frame_animation"]
     )
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["frame_animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","frame_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     -- 每帧跟随角色刷新位置
     obj_VFX["draw_sync"] = function()
         if obj_char["height"] == "air" then
@@ -501,14 +422,7 @@ function insert_VFX_game_scene_char_RC_partical(obj_char,color)
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
-        obj_VFX["f"] = obj_VFX["f"] + 1
-        if obj_VFX["f"] >= 1 then
-            obj_VFX[8] = obj_VFX[8] + 1
-            obj_VFX["f"] = 0
-        end
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"set",{"self"},{"s","f"},{"bin","+",{"idx",{"self"},{"s","f"}},{"n",1}}},{"if",{"bin",">=",{"idx",{"self"},{"s","f"}},{"n",1}},{{"set",{"self"},{"n",8},{"bin","+",{"idx",{"self"},{"n",8}},{"n",1}}},{"set",{"self"},{"s","f"},{"n",0}}},nil},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         if obj_char["height"] == "air" then
             obj_VFX["y_offset"] = 750
@@ -553,12 +467,7 @@ function insert_VFX_game_scene_char_RC_black_overlay(obj_char)
     init_point_linear_anim_without(
         obj_VFX,obj_VFX["opacity_anim"]
     )
-    obj_VFX["update"] = function()
-        point_linear_animator(
-            obj_VFX,obj_VFX["opacity_anim"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","opacity_anim"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -593,14 +502,7 @@ function insert_VFX_game_scene_char_UA(obj_char,layer,x_offset,y_offset)
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
-        obj_VFX["f"] = obj_VFX["f"] + 1
-        if obj_VFX["f"] >= 2 then
-            obj_VFX[8] = obj_VFX[8] + 1
-            obj_VFX["f"] = 0
-        end
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"set",{"self"},{"s","f"},{"bin","+",{"idx",{"self"},{"s","f"}},{"n",1}}},{"if",{"bin",">=",{"idx",{"self"},{"s","f"}},{"n",2}},{{"set",{"self"},{"n",8},{"bin","+",{"idx",{"self"},{"n",8}},{"n",1}}},{"set",{"self"},{"s","f"},{"n",0}}},nil},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
         obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
@@ -676,15 +578,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver0(active_op_side_obj_
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
@@ -776,15 +670,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
@@ -872,15 +758,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
@@ -987,15 +865,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver0(active_op_s
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
@@ -1088,15 +958,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
@@ -1184,15 +1046,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] ~= "hitstop"
-        or passive_op_side_obj_char["state_cache"] == "wallstick" then
-            frame_animator(
-                obj_VFX,obj_VFX["animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"lg","or",{"bin","~=",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",passive_op_side_obj_char},{"s","state_cache"}},{"s","wallstick"}}},{{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},nil}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
@@ -1279,15 +1133,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     init_point_linear_anim_without(
         obj_VFX,obj_VFX["opacity_point_linear_animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["opacity_point_linear_animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","opacity_point_linear_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
@@ -1352,15 +1198,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     -- 粒子场改由 shader 按摄像机位置实时重建,不再需要序列图与 2D 锚点
     obj_VFX["draw"] = function()
         draw_VFX_game_scene_partical_3d_canvas(
@@ -1425,15 +1263,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver0(active_op_sid
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
@@ -1526,15 +1356,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
@@ -1622,15 +1444,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
@@ -1719,15 +1533,7 @@ function insert_VFX_game_scene_char_blast_dynamic_ver0(active_op_side_obj_char,p
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
     end
     obj_VFX["draw"] = function()
@@ -1790,15 +1596,7 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
     end
     obj_VFX["draw"] = function()
@@ -1858,15 +1656,7 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
     end
     obj_VFX["draw"] = function()
@@ -1935,15 +1725,7 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver0(active_op_side_ob
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
     end
     obj_VFX["draw"] = function()
@@ -2006,15 +1788,7 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
     end
     obj_VFX["draw"] = function()
@@ -2069,15 +1843,7 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
     end
     obj_VFX["draw"] = function()
@@ -2123,15 +1889,7 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     init_point_linear_anim_without(
         obj_VFX,obj_VFX["opacity_point_linear_animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["opacity_point_linear_animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","opacity_point_linear_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
     end
     obj_VFX["draw"] = function()
@@ -2168,15 +1926,7 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     -- 粒子场改由 shader 按摄像机位置实时重建,不再需要序列图与 2D 锚点
     obj_VFX["draw"] = function()
         draw_VFX_game_scene_partical_3d_canvas(
@@ -2232,15 +1982,7 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver0(active_op_side_obj_
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
     end
     obj_VFX["draw"] = function()
@@ -2304,15 +2046,7 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
     end
     obj_VFX["draw"] = function()
@@ -2372,15 +2106,7 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
     end
     obj_VFX["draw"] = function()
@@ -2481,15 +2207,7 @@ function insert_VFX_game_scene_char_blast_special(active_op_side_obj_char,passiv
     obj_VFX["animation"]["prop"] = 8
     obj_VFX["animation"]["length"] = 26
     obj_VFX["animation"]["loop"] = false
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
         local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
@@ -2670,15 +2388,7 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
     obj_VFX["animation"]["prop"] = 8
     obj_VFX["animation"]["length"] = 26
     obj_VFX["animation"]["loop"] = false
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
         local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
@@ -2797,15 +2507,7 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     -- 粒子场改由 shader 按摄像机位置实时重建,不再需要序列图与 2D 锚点
     obj_VFX["draw"] = function()
         draw_VFX_game_scene_partical_3d_canvas(
@@ -2900,15 +2602,7 @@ function insert_VFX_game_scene_char_blast_special_projectile(active_op_side_obj_
     obj_VFX["animation"]["prop"] = 8
     obj_VFX["animation"]["length"] = 37
     obj_VFX["animation"]["loop"] = false
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
         local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
@@ -3089,15 +2783,7 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
     obj_VFX["animation"]["prop"] = 8
     obj_VFX["animation"]["length"] = 37
     obj_VFX["animation"]["loop"] = false
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
         local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
@@ -3216,15 +2902,7 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if active_op_side_obj_char["state"] == "hitstop" then
-            return
-        end
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",active_op_side_obj_char},{"s","state"}},{"s","hitstop"}},{{"ret"}},nil},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     -- 粒子场改由 shader 按摄像机位置实时重建,不再需要序列图与 2D 锚点
     obj_VFX["draw"] = function()
         draw_VFX_game_scene_partical_3d_canvas(
@@ -3292,37 +2970,7 @@ function insert_VFX_game_scene_char_FD_block(obj_char)
     obj_VFX[6] = obj_char[6]
     obj_VFX[7] = 0
     obj_VFX[8] = 0
-    obj_VFX["update"] = function()
-        if obj_VFX["state"] == "active" then
-            -- active:持续跟踪角色位置 + 循环命中环
-            local char_state = obj_char["state"]
-            if char_state ~= "active_FD_block" and string.sub(char_state,1,5) ~= "block" then
-                -- 离开 FD / block:进 ease_out,先把当前透明度存下来
-                obj_VFX["state"] = "ease_out"
-                obj_VFX["ease_out_age"] = 0
-                obj_VFX["opacity_cache"] = obj_VFX["opacity"]
-                obj_VFX["impact_alpha_cache"] = obj_VFX["impact_alpha"]
-                return
-            end
-            obj_VFX["fade_age"] = obj_VFX["fade_age"] + 1
-            obj_VFX["frame_age"] = obj_VFX["frame_age"] + 1
-            FD_block_apply_frame(obj_VFX,config)
-            obj_VFX["opacity"] =
-                math.min(1.0,obj_VFX["fade_age"]/math.max(config.fade_in,1)) * config.stance_opacity
-            return
-        end
-        -- ease_out:不再跟踪角色位置,只把透明度(和环)淡出
-        obj_VFX["ease_out_age"] = obj_VFX["ease_out_age"] + 1
-        local ratio = 1.0 - obj_VFX["ease_out_age"]/math.max(config.ease_out_frame,1)
-        if ratio <= 0.0 then
-            obj_VFX["opacity"] = 0.0
-            obj_VFX["impact_alpha"] = 0.0
-            obj_VFX["life"] = 0
-            return
-        end
-        obj_VFX["opacity"] = obj_VFX["opacity_cache"] * ratio
-        obj_VFX["impact_alpha"] = obj_VFX["impact_alpha_cache"] * ratio
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"self"},{"s","state"}},{"s","active"}},{{"local","char_state",{"idx",{"v",obj_char},{"s","state"}}},{"if",{"lg","and",{"bin","~=",{"lv","char_state"},{"s","active_FD_block"}},{"bin","~=",{"call",{"mem",{"g","string"},"sub"},{{"lv","char_state"},{"n",1},{"n",5}}},{"s","block"}}},{{"set",{"self"},{"s","state"},{"s","ease_out"}},{"set",{"self"},{"s","ease_out_age"},{"n",0}},{"set",{"self"},{"s","opacity_cache"},{"idx",{"self"},{"s","opacity"}}},{"set",{"self"},{"s","impact_alpha_cache"},{"idx",{"self"},{"s","impact_alpha"}}},{"ret"}},nil},{"set",{"self"},{"s","fade_age"},{"bin","+",{"idx",{"self"},{"s","fade_age"}},{"n",1}}},{"set",{"self"},{"s","frame_age"},{"bin","+",{"idx",{"self"},{"s","frame_age"}},{"n",1}}},{"call",{"v",FD_block_apply_frame},{{"self"},{"v",config}}},{"set",{"self"},{"s","opacity"},{"bin","*",{"call",{"mem",{"g","math"},"min"},{{"n",1.0},{"bin","/",{"idx",{"self"},{"s","fade_age"}},{"call",{"mem",{"g","math"},"max"},{{"mem",{"v",config},"fade_in"},{"n",1}}}}}},{"mem",{"v",config},"stance_opacity"}}},{"ret"}},nil},{"set",{"self"},{"s","ease_out_age"},{"bin","+",{"idx",{"self"},{"s","ease_out_age"}},{"n",1}}},{"local","ratio",{"bin","-",{"n",1.0},{"bin","/",{"idx",{"self"},{"s","ease_out_age"}},{"call",{"mem",{"g","math"},"max"},{{"mem",{"v",config},"ease_out_frame"},{"n",1}}}}}},{"if",{"bin","<=",{"lv","ratio"},{"n",0.0}},{{"set",{"self"},{"s","opacity"},{"n",0.0}},{"set",{"self"},{"s","impact_alpha"},{"n",0.0}},{"set",{"self"},{"s","life"},{"n",0}},{"ret"}},nil},{"set",{"self"},{"s","opacity"},{"bin","*",{"idx",{"self"},{"s","opacity_cache"}},{"lv","ratio"}}},{"set",{"self"},{"s","impact_alpha"},{"bin","*",{"idx",{"self"},{"s","impact_alpha_cache"}},{"lv","ratio"}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         if obj_VFX["state"] ~= "active" then
             -- ease_out:位置停在离开时的那一帧
@@ -3381,12 +3029,7 @@ function insert_VFX_game_scene_char_block_ver0(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
@@ -3442,12 +3085,7 @@ function insert_VFX_game_scene_char_block_ver1(obj_char)
         obj_VFX,obj_VFX["animation"]
     )
     obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
@@ -3505,12 +3143,7 @@ function insert_VFX_game_scene_char_block_burst(obj_char)
         obj_VFX,obj_VFX["animation"]
     )
     obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
@@ -3568,12 +3201,7 @@ function insert_VFX_game_scene_char_block_RC_red(obj_char)
         obj_VFX,obj_VFX["animation"]
     )
     obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
@@ -3631,12 +3259,7 @@ function insert_VFX_game_scene_char_block_RC_yellow(obj_char)
         obj_VFX,obj_VFX["animation"]
     )
     obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
@@ -3677,14 +3300,7 @@ function insert_VFX_game_scene_char_throw_tech(active_op_side_obj_char,passive_o
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
-        obj_VFX["f"] = obj_VFX["f"] + 1
-        if obj_VFX["f"] >= 2 then
-            obj_VFX[8] = math.min(obj_VFX[8] + 1,24)
-            obj_VFX["f"] = 0
-        end
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"set",{"self"},{"s","f"},{"bin","+",{"idx",{"self"},{"s","f"}},{"n",1}}},{"if",{"bin",">=",{"idx",{"self"},{"s","f"}},{"n",2}},{{"set",{"self"},{"n",8},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"self"},{"n",8}},{"n",1}},{"n",24}}}},{"set",{"self"},{"s","f"},{"n",0}}},nil},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = (active_op_side_obj_char["x"] + passive_op_side_obj_char["x"])/2 + active_op_side_obj_char[5]*(x)
         obj_VFX[2] = (active_op_side_obj_char["y"] + passive_op_side_obj_char["y"])/2 + active_op_side_obj_char[6]*(y)
@@ -3733,20 +3349,7 @@ function insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,x,y,opacity,sx,sy,
         obj_VFX,obj_VFX["opacity_point_linear_animation"]
     )
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
-        point_linear_animator(
-            obj_VFX,obj_VFX["opacity_point_linear_animation"]
-        )
-        obj_VFX["f"] = obj_VFX["f"] + 1
-        if obj_VFX["f"] >= 3 then
-            obj_VFX[8] = math.min(obj_VFX[8] + 1,24)
-            if obj_VFX[8] == 6 then
-                obj_VFX[8] = 0
-            end
-            obj_VFX["f"] = 0
-        end
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","opacity_point_linear_animation"}}}},{"set",{"self"},{"s","f"},{"bin","+",{"idx",{"self"},{"s","f"}},{"n",1}}},{"if",{"bin",">=",{"idx",{"self"},{"s","f"}},{"n",3}},{{"set",{"self"},{"n",8},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"self"},{"n",8}},{"n",1}},{"n",24}}}},{"if",{"bin","==",{"idx",{"self"},{"n",8}},{"n",6}},{{"set",{"self"},{"n",8},{"n",0}}},nil},{"set",{"self"},{"s","f"},{"n",0}}},nil},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x-math.random()*150)
         -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
@@ -3783,14 +3386,7 @@ function insert_VFX_game_scene_stage_smoke_horizontal_shot(
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
-        obj_VFX["f"] = obj_VFX["f"] + 1
-        if obj_VFX["f"] >= 3 then
-            obj_VFX[8] = math.min(obj_VFX[8] + 1,24)
-            obj_VFX["f"] = 0
-        end
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"set",{"self"},{"s","f"},{"bin","+",{"idx",{"self"},{"s","f"}},{"n",1}}},{"if",{"bin",">=",{"idx",{"self"},{"s","f"}},{"n",3}},{{"set",{"self"},{"n",8},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"self"},{"n",8}},{"n",1}},{"n",24}}}},{"set",{"self"},{"s","f"},{"n",0}}},nil},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
         -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
@@ -3826,14 +3422,7 @@ function insert_VFX_game_scene_stage_smoke_land_blow(
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
-        obj_VFX["f"] = obj_VFX["f"] + 1
-        if obj_VFX["f"] >= 3 then
-            obj_VFX[8] = math.min(obj_VFX[8] + 1,20)
-            obj_VFX["f"] = 0
-        end
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"set",{"self"},{"s","f"},{"bin","+",{"idx",{"self"},{"s","f"}},{"n",1}}},{"if",{"bin",">=",{"idx",{"self"},{"s","f"}},{"n",3}},{{"set",{"self"},{"n",8},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"self"},{"n",8}},{"n",1}},{"n",20}}}},{"set",{"self"},{"s","f"},{"n",0}}},nil},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
         -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
@@ -3867,14 +3456,7 @@ function insert_VFX_game_scene_stage_smoke_vertical_shot(obj_char,x,y,opacity,sx
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
-        obj_VFX["f"] = obj_VFX["f"] + 1
-        if obj_VFX["f"] >= 2 then
-            obj_VFX[8] = math.min(obj_VFX[8] + 1,17)
-            obj_VFX["f"] = 0
-        end
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"set",{"self"},{"s","f"},{"bin","+",{"idx",{"self"},{"s","f"}},{"n",1}}},{"if",{"bin",">=",{"idx",{"self"},{"s","f"}},{"n",2}},{{"set",{"self"},{"n",8},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"self"},{"n",8}},{"n",1}},{"n",17}}}},{"set",{"self"},{"s","f"},{"n",0}}},nil},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
         -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
@@ -3909,17 +3491,7 @@ function insert_VFX_game_scene_stage_4dash_air_backdash_shockwave(obj_char,x,y,o
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
-        obj_VFX["f"] = obj_VFX["f"] + 1
-        if obj_VFX["f"] >= 2 then
-            obj_VFX[8] = math.min(obj_VFX[8] + 1,12)
-            obj_VFX["f"] = 0
-        end
-        obj_VFX["life"] = obj_VFX["life"] - 1
-        if obj_char["state"] == "burst_RC_blue" then
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"set",{"self"},{"s","f"},{"bin","+",{"idx",{"self"},{"s","f"}},{"n",1}}},{"if",{"bin",">=",{"idx",{"self"},{"s","f"}},{"n",2}},{{"set",{"self"},{"n",8},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"self"},{"n",8}},{"n",1}},{"n",12}}}},{"set",{"self"},{"s","f"},{"n",0}}},nil},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}},{"if",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","burst_RC_blue"}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
         -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
@@ -3953,18 +3525,7 @@ function insert_VFX_game_scene_stage_6dash_air_dash_shockwave(obj_char,x,y,opaci
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
-        obj_VFX["f"] = obj_VFX["f"] + 1
-        if obj_VFX["f"] >= 2 then
-            obj_VFX[8] = math.min(obj_VFX[8] + 1,12)
-            obj_VFX["f"] = 0
-        end
-        obj_VFX[1] = obj_VFX[1] - 0.2*obj_VFX[5]
-        obj_VFX["life"] = obj_VFX["life"] - 1
-        if obj_char["state"] == "burst_RC_blue" then
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"set",{"self"},{"s","f"},{"bin","+",{"idx",{"self"},{"s","f"}},{"n",1}}},{"if",{"bin",">=",{"idx",{"self"},{"s","f"}},{"n",2}},{{"set",{"self"},{"n",8},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"self"},{"n",8}},{"n",1}},{"n",12}}}},{"set",{"self"},{"s","f"},{"n",0}}},nil},{"set",{"self"},{"n",1},{"bin","-",{"idx",{"self"},{"n",1}},{"bin","*",{"n",0.2},{"idx",{"self"},{"n",5}}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}},{"if",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","burst_RC_blue"}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -3994,14 +3555,7 @@ function insert_VFX_game_scne_stage_dash_cancel_blow(obj_char,x,y,opacity,sx,sy,
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
-    obj_VFX["update"] = function()
-        obj_VFX["f"] = obj_VFX["f"] + 1
-        if obj_VFX["f"] >= 2 then
-            obj_VFX[8] = math.min(obj_VFX[8] + 1,9)
-            obj_VFX["f"] = 0
-        end
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"set",{"self"},{"s","f"},{"bin","+",{"idx",{"self"},{"s","f"}},{"n",1}}},{"if",{"bin",">=",{"idx",{"self"},{"s","f"}},{"n",2}},{{"set",{"self"},{"n",8},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"self"},{"n",8}},{"n",1}},{"n",9}}}},{"set",{"self"},{"s","f"},{"n",0}}},nil},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
@@ -4026,12 +3580,7 @@ function insert_VFX_game_scene_char_armor(obj_char)
     -- x_y_z_opacity_sx_sy_r_f
     local obj_VFX = {0,0,0,1,1,1,0,0}
     obj_VFX["life"] = 42
-    obj_VFX["update"] = function()
-        obj_VFX["life"] = 42
-        if obj_char["state"] ~= "hurtstop" then
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"set",{"self"},{"s","life"},{"n",42}},{"if",{"bin","~=",{"idx",{"v",obj_char},{"s","state"}},{"s","hurtstop"}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -4106,15 +3655,7 @@ function insert_VFX_HUD_game_scene_counter_ver0_2(obj_char)
     obj_VFX["opacity_anim"]["loop"] = false
     obj_VFX["opacity_anim"]["fix_type"] = true
 -- update
-    obj_VFX["update"] = function()
-        point_linear_animator(
-            obj_VFX,obj_VFX["y_anim"]
-        )
-        point_linear_animator(
-            obj_VFX,obj_VFX["opacity_anim"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","y_anim"}}}},{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","opacity_anim"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -4220,20 +3761,7 @@ function insert_VFX_HUD_game_scene_counter_ver3(obj_char)
     obj_VFX["opacity_anim"]["loop"] = false
     obj_VFX["opacity_anim"]["fix_type"] = true
 -- update
-    obj_VFX["update"] = function()
-        point_linear_animator(
-            obj_VFX,obj_VFX["sx_anim"]
-        )
-        point_linear_animator(
-            obj_VFX,obj_VFX["y_anim"]
-        )
-        point_linear_animator(
-            obj_VFX,obj_VFX["opacity_anim"]
-        )
-        obj_VFX[1] = obj_VFX["x"] - obj_VFX[5]*(600)
-        obj_VFX[2] = obj_VFX["y"] - obj_VFX[6]*(200)
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","sx_anim"}}}},{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","y_anim"}}}},{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","opacity_anim"}}}},{"set",{"self"},{"n",1},{"bin","-",{"idx",{"self"},{"s","x"}},{"bin","*",{"idx",{"self"},{"n",5}},{"n",600}}}},{"set",{"self"},{"n",2},{"bin","-",{"idx",{"self"},{"s","y"}},{"bin","*",{"idx",{"self"},{"n",6}},{"n",200}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         -- obj_VFX[1] = obj_VFX["x"] - obj_VFX[5]*(600)
         -- obj_VFX[2] = obj_VFX["y"] - obj_VFX[6]*(200)
@@ -4264,12 +3792,7 @@ function insert_VFX_HUD_game_scene_counter_ver3(obj_char)
     init_point_linear_anim_without(
         obj_VFX,obj_VFX["opacity_anim"]
     )
-    obj_VFX["update"] = function()
-        point_linear_animator(
-            obj_VFX,obj_VFX["opacity_anim"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","opacity_anim"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -4330,15 +3853,7 @@ function insert_VFX_HUD_game_scene_punish(obj_char)
     obj_VFX["opacity_anim"]["loop"] = false
     obj_VFX["opacity_anim"]["fix_type"] = true
 -- update
-    obj_VFX["update"] = function()
-        point_linear_animator(
-            obj_VFX,obj_VFX["y_anim"]
-        )
-        point_linear_animator(
-            obj_VFX,obj_VFX["opacity_anim"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","y_anim"}}}},{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","opacity_anim"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         -- obj_VFX["draw_sync"] = function() end
     end

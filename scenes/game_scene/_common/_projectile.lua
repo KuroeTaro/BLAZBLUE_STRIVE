@@ -208,45 +208,14 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
         nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
     )
     obj_projectile["projectile_active"] = true
-    obj_projectile["projectile_counter_ver_function"] = function() end
+    obj_projectile["projectile_counter_ver_function"] = netplay_behavior_fn({},obj_projectile)
     obj_projectile["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_special_projectile
     obj_projectile["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_RC_red
     obj_projectile["hit_SFX"] = hit_side_move_SFX_table["red_RC_hit"]
     obj_projectile["hit_block_SFX"] = hit_side_move_SFX_table["red_RC_block"]
     obj_projectile["hit_counter_SFX"] = hit_side_move_SFX_table["red_RC_counter"]
     obj_projectile["hit_whiff_SFX"] = hit_side_move_SFX_table["red_RC_whiff"]
-    obj_projectile["enemy_interact_function"] = function()
-        -- if_hit
-        if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
-        and obj_projectile["projectile_active"] and (not hurt_side_obj_char["strike_inv"]) then
-            -- projectile_active
-            obj_projectile["projectile_active"] = false
-            -- block_test
-            local block_bool = common_game_scene_test_block(obj_projectile,hurt_side_obj_char)
-            -- risk_gauge
-            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] and (not block_bool) then
-                hurt_side_obj_char["hurt_state"] = "counter"
-            end
-            -- insert_projectile_VFX_SFX_counter_apply
-            if hurt_side_obj_char["hurt_state"] == "counter" then -- idle_unblock_punish_counter_GP_parry
-                obj_projectile["projectile_counter_ver_function"]()
-                obj_projectile["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
-                play_obj_audio(obj_projectile["hit_counter_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            elseif not block_bool then
-                obj_projectile["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
-                play_obj_audio(obj_projectile["hit_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            else
-                play_obj_audio(obj_projectile["hit_block_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            end
-            -- common_hurt_function
-            common_game_scene_projectile_RC_red_yellow_hurt_function(
-                hit_side_obj_char,hurt_side_obj_char,obj_projectile
-            )
-        end
-    end
+    obj_projectile["enemy_interact_function"] = netplay_behavior_fn({{"if",{"lg","and",{"lg","and",{"call",{"g","collision_uncondicational_hit_confirm_test"},{{"self"},{"v",hurt_side_obj_char}}},{"idx",{"self"},{"s","projectile_active"}}},{"un","not",{"idx",{"v",hurt_side_obj_char},{"s","strike_inv"}}}},{{"set",{"self"},{"s","projectile_active"},{"b",false}},{"local","block_bool",{"call",{"g","common_game_scene_test_block"},{{"self"},{"v",hurt_side_obj_char}}}},{"if",{"lg","and",{"bin",">=",{"idx",{"idx",{"v",hurt_side_obj_char},{"s","risk_gauge"}},{"n",1}},{"idx",{"idx",{"v",hurt_side_obj_char},{"s","risk_gauge"}},{"n",2}}},{"un","not",{"lv","block_bool"}}},{{"set",{"v",hurt_side_obj_char},{"s","hurt_state"},{"s","counter"}}},nil},{"if",{"bin","==",{"idx",{"v",hurt_side_obj_char},{"s","hurt_state"}},{"s","counter"}},{{"call",{"idx",{"self"},{"s","projectile_counter_ver_function"}},{}},{"call",{"idx",{"self"},{"s","hit_VFX_insert_function"}},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_counter_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}}},{"if",{"un","not",{"lv","block_bool"}},{{"call",{"idx",{"self"},{"s","hit_VFX_insert_function"}},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}}},{{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_block_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}}}}},{"call",{"g","common_game_scene_projectile_RC_red_yellow_hurt_function"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"self"}}}},nil}},obj_projectile)
     -- animation
         -- projectile_animation
     obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_RC_main(obj_projectile)
@@ -259,19 +228,7 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
     obj_projectile["camera_enclosing_anim"] = nil
     obj_projectile["enclose_position_offset"] = {0,0,0}
     -- update
-    obj_projectile["update"] = function()
-        if hit_side_obj_char["height"] == "air" then
-            obj_projectile["y_offset"] = 150
-        else
-            obj_projectile["y_offset"] = 280
-        end
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-        character_animator(
-            obj_projectile,obj_projectile["projectile_animation"]
-        )
-        obj_projectile["life"] = obj_projectile["life"] - 1
-    end
+    obj_projectile["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",hit_side_obj_char},{"s","height"}},{"s","air"}},{{"set",{"self"},{"s","y_offset"},{"n",150}}},{{"set",{"self"},{"s","y_offset"},{"n",280}}}},{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_projectile)
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
         obj_projectile["x"] = hit_side_obj_char["x"]
@@ -452,20 +409,7 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
     -- enemy_interact_function
     obj_projectile["hitbox_table"] = {{0,0,1000,800},{0,0,800,1000}}
     obj_projectile["projectile_active"] = true
-    obj_projectile["enemy_interact_function"] = function()
-        -- if_hit
-        if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
-        and obj_projectile["projectile_active"] then
-            -- physics_lock
-            hurt_side_obj_char["physics_lock"] = false
-            -- projectile_hit_active
-            obj_projectile["projectile_active"] = false
-            -- common_hurt_function
-            common_game_scene_projectile_RC_blue_purple_hurt_function(
-                hit_side_obj_char,hurt_side_obj_char,{1,2,1,59,45 - 27,nil}
-            )
-        end
-    end
+    obj_projectile["enemy_interact_function"] = netplay_behavior_fn({{"if",{"lg","and",{"call",{"g","collision_uncondicational_hit_confirm_test"},{{"self"},{"v",hurt_side_obj_char}}},{"idx",{"self"},{"s","projectile_active"}}},{{"set",{"v",hurt_side_obj_char},{"s","physics_lock"},{"b",false}},{"set",{"self"},{"s","projectile_active"},{"b",false}},{"call",{"g","common_game_scene_projectile_RC_blue_purple_hurt_function"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"tbl",{{"pos",{"n",1}},{"pos",{"n",2}},{"pos",{"n",1}},{"pos",{"n",59}},{"pos",{"bin","-",{"n",45},{"n",27}}},{"pos",{"nil"}}}}}}},nil}},obj_projectile)
     -- animation
         -- projectile_animation
     obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_RC_main(obj_projectile)
@@ -473,19 +417,7 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
         obj_projectile,obj_projectile["projectile_animation"]
     )
     -- update
-    obj_projectile["update"] = function()
-        if hit_side_obj_char["height"] == "air" then
-            obj_projectile["y_offset"] = 150
-        else
-            obj_projectile["y_offset"] = 280
-        end
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-        character_animator(
-            obj_projectile,obj_projectile["projectile_animation"]
-        )
-        obj_projectile["life"] = obj_projectile["life"] - 1
-    end
+    obj_projectile["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",hit_side_obj_char},{"s","height"}},{"s","air"}},{{"set",{"self"},{"s","y_offset"},{"n",150}}},{{"set",{"self"},{"s","y_offset"},{"n",280}}}},{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_projectile)
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
         obj_projectile["x"] = hit_side_obj_char["x"]
@@ -545,20 +477,7 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
     -- enemy_interact_function
     obj_projectile["hitbox_table"] = {{0,0,1000,800},{0,0,800,1000}}
     obj_projectile["projectile_active"] = true
-    obj_projectile["enemy_interact_function"] = function()
-        -- if_hit
-        if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
-        and obj_projectile["projectile_active"] then
-            -- physics_lock
-            hurt_side_obj_char["physics_lock"] = false
-            -- projectile_hit_active
-            obj_projectile["projectile_active"] = false
-            -- common_hurt_function
-            common_game_scene_projectile_RC_blue_purple_hurt_function(
-                hit_side_obj_char,hurt_side_obj_char,{1,2,1,19,45 - 27,nil}
-            )
-        end
-    end
+    obj_projectile["enemy_interact_function"] = netplay_behavior_fn({{"if",{"lg","and",{"call",{"g","collision_uncondicational_hit_confirm_test"},{{"self"},{"v",hurt_side_obj_char}}},{"idx",{"self"},{"s","projectile_active"}}},{{"set",{"v",hurt_side_obj_char},{"s","physics_lock"},{"b",false}},{"set",{"self"},{"s","projectile_active"},{"b",false}},{"call",{"g","common_game_scene_projectile_RC_blue_purple_hurt_function"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"tbl",{{"pos",{"n",1}},{"pos",{"n",2}},{"pos",{"n",1}},{"pos",{"n",19}},{"pos",{"bin","-",{"n",45},{"n",27}}},{"pos",{"nil"}}}}}}},nil}},obj_projectile)
     -- animation
         -- projectile_animation
     obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_RC_main(obj_projectile)
@@ -566,19 +485,7 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
         obj_projectile,obj_projectile["projectile_animation"]
     )
     -- update
-    obj_projectile["update"] = function()
-        if hit_side_obj_char["height"] == "air" then
-            obj_projectile["y_offset"] = 150
-        else
-            obj_projectile["y_offset"] = 280
-        end
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-        character_animator(
-            obj_projectile,obj_projectile["projectile_animation"]
-        )
-        obj_projectile["life"] = obj_projectile["life"] - 1
-    end
+    obj_projectile["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",hit_side_obj_char},{"s","height"}},{"s","air"}},{{"set",{"self"},{"s","y_offset"},{"n",150}}},{{"set",{"self"},{"s","y_offset"},{"n",280}}}},{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_projectile)
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
         obj_projectile["x"] = hit_side_obj_char["x"]
@@ -729,45 +636,14 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
         nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
     )
     obj_projectile["projectile_active"] = true
-    obj_projectile["projectile_counter_ver_function"] = function() end
+    obj_projectile["projectile_counter_ver_function"] = netplay_behavior_fn({},obj_projectile)
     obj_projectile["hit_VFX_insert_function"] = function() end
     obj_projectile["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_RC_yellow
     obj_projectile["hit_SFX"] = hit_side_move_SFX_table["yellow_RC_hit"]
     obj_projectile["hit_block_SFX"] = hit_side_move_SFX_table["yellow_RC_block"]
     obj_projectile["hit_counter_SFX"] = hit_side_move_SFX_table["yellow_RC_counter"]
     obj_projectile["hit_whiff_SFX"] = hit_side_move_SFX_table["yellow_RC_whiff"]
-    obj_projectile["enemy_interact_function"] = function()
-        -- if_hit
-        if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
-        and obj_projectile["projectile_active"] and (not hurt_side_obj_char["strike_inv"]) then
-            -- projectile_active
-            obj_projectile["projectile_active"] = false
-            -- block_test
-            local block_bool = common_game_scene_test_block(obj_projectile,hurt_side_obj_char)
-            -- risk_gauge
-            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] and (not block_bool) then
-                hurt_side_obj_char["hurt_state"] = "counter"
-            end
-            -- insert_projectile_VFX_SFX_counter_apply
-            if hurt_side_obj_char["hurt_state"] == "counter" then -- idle_unblock_punish_counter_GP_parry
-                obj_projectile["projectile_counter_ver_function"]()
-                obj_projectile["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
-                play_obj_audio(obj_projectile["hit_counter_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            elseif not block_bool then
-                obj_projectile["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
-                play_obj_audio(obj_projectile["hit_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            else
-                play_obj_audio(obj_projectile["hit_block_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            end
-            -- common_hurt_function
-            common_game_scene_projectile_RC_red_yellow_hurt_function(
-                hit_side_obj_char,hurt_side_obj_char,obj_projectile
-            )
-        end
-    end
+    obj_projectile["enemy_interact_function"] = netplay_behavior_fn({{"if",{"lg","and",{"lg","and",{"call",{"g","collision_uncondicational_hit_confirm_test"},{{"self"},{"v",hurt_side_obj_char}}},{"idx",{"self"},{"s","projectile_active"}}},{"un","not",{"idx",{"v",hurt_side_obj_char},{"s","strike_inv"}}}},{{"set",{"self"},{"s","projectile_active"},{"b",false}},{"local","block_bool",{"call",{"g","common_game_scene_test_block"},{{"self"},{"v",hurt_side_obj_char}}}},{"if",{"lg","and",{"bin",">=",{"idx",{"idx",{"v",hurt_side_obj_char},{"s","risk_gauge"}},{"n",1}},{"idx",{"idx",{"v",hurt_side_obj_char},{"s","risk_gauge"}},{"n",2}}},{"un","not",{"lv","block_bool"}}},{{"set",{"v",hurt_side_obj_char},{"s","hurt_state"},{"s","counter"}}},nil},{"if",{"bin","==",{"idx",{"v",hurt_side_obj_char},{"s","hurt_state"}},{"s","counter"}},{{"call",{"idx",{"self"},{"s","projectile_counter_ver_function"}},{}},{"call",{"idx",{"self"},{"s","hit_VFX_insert_function"}},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_counter_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}}},{"if",{"un","not",{"lv","block_bool"}},{{"call",{"idx",{"self"},{"s","hit_VFX_insert_function"}},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}}},{{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_block_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}}}}},{"call",{"g","common_game_scene_projectile_RC_red_yellow_hurt_function"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"self"}}}},nil}},obj_projectile)
     -- animation
         -- projectile_animation
     obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_RC_main(obj_projectile)
@@ -780,19 +656,7 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
     obj_projectile["camera_enclosing_anim"] = nil
     obj_projectile["enclose_position_offset"] = {0,0,0}
     -- update
-    obj_projectile["update"] = function()
-        if hit_side_obj_char["height"] == "air" then
-            obj_projectile["y_offset"] = 150
-        else
-            obj_projectile["y_offset"] = 280
-        end
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-        character_animator(
-            obj_projectile,obj_projectile["projectile_animation"]
-        )
-        obj_projectile["life"] = obj_projectile["life"] - 1
-    end
+    obj_projectile["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",hit_side_obj_char},{"s","height"}},{"s","air"}},{{"set",{"self"},{"s","y_offset"},{"n",150}}},{{"set",{"self"},{"s","y_offset"},{"n",280}}}},{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_projectile)
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
         obj_projectile["x"] = hit_side_obj_char["x"]
@@ -1083,28 +947,11 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
         nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
     )
     obj_projectile["projectile_active"] = false
-    obj_projectile["projectile_counter_ver_function"] = function() end
+    obj_projectile["projectile_counter_ver_function"] = netplay_behavior_fn({},obj_projectile)
     obj_projectile["hit_VFX_insert_function"] = function() end
     -- 目前没有 burst 专用的 block VFX,沿用 RC_yellow 的(同一套 block_ver1 通用特效)
     obj_projectile["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_burst
-    obj_projectile["enemy_interact_function"] = function()
-        -- if_hit
-        if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
-        and obj_projectile["projectile_active"] and (not hurt_side_obj_char["strike_inv"]) then
-            -- projectile_active
-            obj_projectile["projectile_active"] = false
-            -- block_test
-            local block_bool = common_game_scene_test_block(obj_projectile,hurt_side_obj_char)
-            -- risk_gauge
-            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] and (not block_bool) then
-                hurt_side_obj_char["hurt_state"] = "counter"
-            end
-            -- common_hurt_function
-            common_game_scene_projectile_RC_red_yellow_hurt_function(
-                hit_side_obj_char,hurt_side_obj_char,obj_projectile
-            )
-        end
-    end
+    obj_projectile["enemy_interact_function"] = netplay_behavior_fn({{"if",{"lg","and",{"lg","and",{"call",{"g","collision_uncondicational_hit_confirm_test"},{{"self"},{"v",hurt_side_obj_char}}},{"idx",{"self"},{"s","projectile_active"}}},{"un","not",{"idx",{"v",hurt_side_obj_char},{"s","strike_inv"}}}},{{"set",{"self"},{"s","projectile_active"},{"b",false}},{"local","block_bool",{"call",{"g","common_game_scene_test_block"},{{"self"},{"v",hurt_side_obj_char}}}},{"if",{"lg","and",{"bin",">=",{"idx",{"idx",{"v",hurt_side_obj_char},{"s","risk_gauge"}},{"n",1}},{"idx",{"idx",{"v",hurt_side_obj_char},{"s","risk_gauge"}},{"n",2}}},{"un","not",{"lv","block_bool"}}},{{"set",{"v",hurt_side_obj_char},{"s","hurt_state"},{"s","counter"}}},nil},{"call",{"g","common_game_scene_projectile_RC_red_yellow_hurt_function"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"self"}}}},nil}},obj_projectile)
     -- animation
         -- projectile_animation
     obj_projectile["projectile_animation"] = load_game_scene_anim_projectile_burst_shockwave(obj_projectile)
@@ -1117,19 +964,7 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
     obj_projectile["camera_enclosing_anim"] = nil
     obj_projectile["enclose_position_offset"] = {0,0,0}
     -- update
-    obj_projectile["update"] = function()
-        if hit_side_obj_char["height"] == "air" then
-            obj_projectile["y_offset"] = 150
-        else
-            obj_projectile["y_offset"] = 280
-        end
-        obj_projectile["x"] = hit_side_obj_char["x"]
-        obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-        character_animator(
-            obj_projectile,obj_projectile["projectile_animation"]
-        )
-        obj_projectile["life"] = obj_projectile["life"] - 1
-    end
+    obj_projectile["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",hit_side_obj_char},{"s","height"}},{"s","air"}},{{"set",{"self"},{"s","y_offset"},{"n",150}}},{{"set",{"self"},{"s","y_offset"},{"n",280}}}},{"set",{"self"},{"s","x"},{"idx",{"v",hit_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","y_offset"}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_projectile)
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
         obj_projectile["x"] = hit_side_obj_char["x"]

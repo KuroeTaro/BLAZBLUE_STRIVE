@@ -251,6 +251,12 @@ function netplay_selftest_run()
     end
     check("moves smoke 120f",last3 - base3 == 120,string.format("%d frames",last3 - base3))
     check("moves rollback resim",same3,bad3 or string.format("%d frames",last3 - roll3))
+    local audit = netplay_audit_world()
+    netplay_selftest_log(string.format(
+        "audit: func_refs=%d userdata=%d object_refs=%d anim_refs=%d vfx=%d proj=%d",
+        audit.function_refs,audit.userdata_refs,audit.object_refs,
+        audit.animation_refs,audit.vfx_objects,audit.projectile_objects
+    ))
     netplay_selftest_log(string.format(
         "rollbacks=%d resim_frames=%d roots=%d vfx=%d sfx_played=%d",
         NETPLAY.rollback_count,NETPLAY.resim_frame_count,

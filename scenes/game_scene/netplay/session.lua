@@ -468,3 +468,52 @@ function netplay_scene_preset()
         netplay_enable(true)
     end
 end
+-- 统计当前世界快照里还剩多少"行为引用"(用于判断离可序列化还差多少)
+function netplay_audit_world()
+    local stats = {
+        objects = 0,
+        function_refs = 0,
+        userdata_refs = 0,
+        object_refs = 0,
+        animation_refs = 0,
+        vfx_objects = 0,
+        projectile_objects = 0
+    }
+    local function visit_object(obj)
+        for k,v in pairs(obj) do
+            local t = type(v)
+            if t == "function" then
+                stats.function_refs = stats.function_refs + 1
+            elseif t == "userdata" then
+                stats.userdata_refs = stats.userdata_refs + 1
+            elseif t == "table" then
+                if netplay_key_is_container(k) then
+                    for i = 1,#v do
+                        visit_object(v[i])
+                    end
+                elseif type(k) == "string" and k:find("animation",1,true) then
+                    stats.animation_refs = stats.animation_refs + 1
+                elseif not netplay_table_is_pure(v) then
+                    stats.object_refs = stats.object_refs + 1
+                end
+            end
+        end
+    end
+    for i = 1,#NETPLAY.root_obj_names do
+        local obj = _G[NETPLAY.root_obj_names[i]]
+        if obj ~= nil then
+            stats.objects = stats.objects + 1
+            visit_object(obj)
+        end
+    end
+    for _,side in ipairs({"L","R"}) do
+        local char = netplay_side_char(side)
+        for _,tn in ipairs(NETPLAY_VFX_TABLES) do
+            stats.vfx_objects = stats.vfx_objects + #char[tn]
+        end
+        for _,tn in ipairs(NETPLAY_PROJECTILE_TABLES) do
+            stats.projectile_objects = stats.projectile_objects + #char[tn]
+        end
+    end
+    return stats
+end

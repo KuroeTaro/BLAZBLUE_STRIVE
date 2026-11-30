@@ -77,17 +77,8 @@ end
 function common_game_scene_apply_wallbreak(hit_side_obj_char,hurt_side_obj_char,wallbreak_side)
     -- apply_extra_wallbreak_health_damage_and_knockout_special
     hurt_side_obj_char["wallhurt_wallstick_on_side"] = wallbreak_side
-    table.insert(
-        obj_stage_game_scene_main["wallbreak_active_application_table"],
-        function()
-            -- wallbreak_damage
-            common_game_scene_apply_wallbreak_damage(hurt_side_obj_char)
-            -- positive_bonus
-            common_game_scene_apply_positive_bonus(hit_side_obj_char)
-            load_game_scene_stage_apply_wallbreak_start_init(
-                hit_side_obj_char,hurt_side_obj_char
-            )
-        end
+    netplay_cmd_wallbreak(
+        hit_side_obj_char["player_side"],hurt_side_obj_char["player_side"],wallbreak_side
     )
 end
 -- side_get
@@ -509,20 +500,7 @@ function common_game_scene_strike_hurt_function_common_block(
     hurt_side_obj_char["hit_hurt_blockstop_countdown"] = hit_side_obj_char["hit_hurt_blockstop_countdown"]
     hurt_side_obj_char["last_hitstop_frame"] = 0
     -- camera_shake_enclose
-    table.insert(
-        obj_stage_main["camera_active_application_table"],
-        function()
-            anim_stage_point_linear_game_scene_camera_shake_x = hit_side_obj_char["camera_x_shake_anim"]
-            anim_stage_point_linear_game_scene_camera_shake_y = hit_side_obj_char["camera_y_shake_anim"]
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-            )
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-            )
-            obj_camera["state"] = "active"
-        end
-    )
+    netplay_cmd_camera(hit_side_obj_char,false)
     -- character_shake
     hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
     common_game_scene_create_hurtstop_wiggle_animation(
@@ -603,40 +581,9 @@ function common_game_scene_strike_hurt_function_common_hurt(
     end
     -- insert_camera_shake_enclose
     if not hit_side_obj_char["camera_enclosing_anim"]["nil_mark"] then
-        table.insert(
-            obj_stage_main["camera_active_application_table"],
-            function()
-                anim_stage_point_linear_game_scene_camera_enclosing = hit_side_obj_char["camera_enclosing_anim"]
-                anim_stage_point_linear_game_scene_camera_shake_x = hit_side_obj_char["camera_x_shake_anim"]
-                anim_stage_point_linear_game_scene_camera_shake_y = hit_side_obj_char["camera_y_shake_anim"]
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_enclosing
-                )
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-                )
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-                )
-                obj_camera["enclose_position_offset"] = hit_side_obj_char["enclose_position_offset"]
-                obj_camera["state"] = "active"
-            end
-        )
+        netplay_cmd_camera(hit_side_obj_char,true)
     else
-        table.insert(
-            obj_stage_main["camera_active_application_table"],
-            function()
-                anim_stage_point_linear_game_scene_camera_shake_x = hit_side_obj_char["camera_x_shake_anim"]
-                anim_stage_point_linear_game_scene_camera_shake_y = hit_side_obj_char["camera_y_shake_anim"]
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-                )
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-                )
-                obj_camera["state"] = "active"
-            end
-        )
+        netplay_cmd_camera(hit_side_obj_char,false)
     end
     -- character_shake
     hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
@@ -681,20 +628,7 @@ function common_game_scene_strike_hurt_function_common_armor(
     hurt_side_obj_char["hit_hurt_blockstop_countdown"] = hit_side_obj_char["hit_hurt_blockstop_countdown"]
     hurt_side_obj_char["last_hitstop_frame"] = 0
     -- camera_shake
-    table.insert(
-        obj_stage_main["camera_active_application_table"],
-        function()
-            anim_stage_point_linear_game_scene_camera_shake_x = hit_side_obj_char["camera_x_shake_anim"]
-            anim_stage_point_linear_game_scene_camera_shake_y = hit_side_obj_char["camera_y_shake_anim"]
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-            )
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-            )
-            obj_camera["state"] = "active"
-        end
-    )
+    netplay_cmd_camera(hit_side_obj_char,false)
     -- character_shake
     hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
     common_game_scene_create_hurtstop_wiggle_animation(
@@ -813,20 +747,7 @@ function common_game_scene_projectile_hurt_function_common_block(
     hurt_side_obj_char["hit_hurt_blockstop_countdown"] = obj_projectile["hit_hurt_blockstop_countdown"]
     hurt_side_obj_char["last_hitstop_frame"] = 0
     -- camera_shake_enclose
-    table.insert(
-        obj_stage_main["camera_active_application_table"],
-        function()
-            anim_stage_point_linear_game_scene_camera_shake_x = obj_projectile["camera_x_shake_anim"]
-            anim_stage_point_linear_game_scene_camera_shake_y = obj_projectile["camera_y_shake_anim"]
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-            )
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-            )
-            obj_camera["state"] = "active"
-        end
-    )
+    netplay_cmd_camera(obj_projectile,false)
     -- character_shake
     hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
     common_game_scene_create_hurtstop_wiggle_animation(
@@ -904,40 +825,9 @@ function common_game_scene_projectile_hurt_function_common_hurt(
     end
     -- insert_camera_shake_enclose
     if not obj_projectile["camera_enclosing_anim"]["nil_mark"] then
-        table.insert(
-            obj_stage_main["camera_active_application_table"],
-            function()
-                anim_stage_point_linear_game_scene_camera_enclosing = obj_projectile["camera_enclosing_anim"]
-                anim_stage_point_linear_game_scene_camera_shake_x = obj_projectile["camera_x_shake_anim"]
-                anim_stage_point_linear_game_scene_camera_shake_y = obj_projectile["camera_y_shake_anim"]
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_enclosing
-                )
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-                )
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-                )
-                obj_camera["enclose_position_offset"] = obj_projectile["enclose_position_offset"]
-                obj_camera["state"] = "active"
-            end
-        )
+        netplay_cmd_camera(obj_projectile,true)
     else
-        table.insert(
-            obj_stage_main["camera_active_application_table"],
-            function()
-                anim_stage_point_linear_game_scene_camera_shake_x = obj_projectile["camera_x_shake_anim"]
-                anim_stage_point_linear_game_scene_camera_shake_y = obj_projectile["camera_y_shake_anim"]
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-                )
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-                )
-                obj_camera["state"] = "active"
-            end
-        )
+        netplay_cmd_camera(obj_projectile,false)
     end
     -- character_shake
     hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
@@ -982,20 +872,7 @@ function common_game_scene_projectile_hurt_function_common_armor(
     hurt_side_obj_char["hit_hurt_blockstop_countdown"] = obj_projectile["hit_hurt_blockstop_countdown"]
     hurt_side_obj_char["last_hitstop_frame"] = 0
     -- camera_shake
-    table.insert(
-        obj_stage_main["camera_active_application_table"],
-        function()
-            anim_stage_point_linear_game_scene_camera_shake_x = obj_projectile["camera_x_shake_anim"]
-            anim_stage_point_linear_game_scene_camera_shake_y = obj_projectile["camera_y_shake_anim"]
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-            )
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-            )
-            obj_camera["state"] = "active"
-        end
-    )
+    netplay_cmd_camera(obj_projectile,false)
     -- character_shake
     hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
     common_game_scene_create_hurtstop_wiggle_animation(
@@ -1083,20 +960,7 @@ function common_game_scene_projectile_RC_red_yellow_hurt_function_common_block(
     -- camera_shake_enclose
     obj_projectile["camera_x_shake_anim"],obj_projectile["camera_y_shake_anim"] =
     common_game_scene_hit_load_camera_shake_anim(0.35,30)
-    table.insert(
-        obj_stage_main["camera_active_application_table"],
-        function()
-            anim_stage_point_linear_game_scene_camera_shake_x = obj_projectile["camera_x_shake_anim"]
-            anim_stage_point_linear_game_scene_camera_shake_y = obj_projectile["camera_y_shake_anim"]
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-            )
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-            )
-            obj_camera["state"] = "active"
-        end
-    )
+    netplay_cmd_camera(obj_projectile,false)
     -- block_animation
     if common_game_scene_check_crouch_direction(hurt_side_obj_char) and hurt_side_obj_char["height"] == "stand" then
         hurt_side_obj_char["height"] = "crouch"
@@ -1165,25 +1029,7 @@ function common_game_scene_projectile_RC_red_yellow_hurt_function_common_hurt(
         37.5,
         75
     }
-    table.insert(
-        obj_stage_main["camera_active_application_table"],
-        function()
-            anim_stage_point_linear_game_scene_camera_enclosing = obj_projectile["camera_enclosing_anim"]
-            anim_stage_point_linear_game_scene_camera_shake_x = obj_projectile["camera_x_shake_anim"]
-            anim_stage_point_linear_game_scene_camera_shake_y = obj_projectile["camera_y_shake_anim"]
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_enclosing
-            )
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-            )
-            init_point_linear_anim_without(
-                obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-            )
-            obj_camera["enclose_position_offset"] = obj_projectile["enclose_position_offset"]
-            obj_camera["state"] = "active"
-        end
-    )
+    netplay_cmd_camera(obj_projectile,true)
     -- hurt_animation
     if hurt_side_obj_char["height"] == "stand" then
         hurt_side_obj_char["character_animation"] = obj_projectile["stand_hurt_animation"]

@@ -104,51 +104,7 @@ function insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(hit_side_obj
     obj_projectile["hit_counter_SFX"] = hit_side_move_SFX_table["5H_projectile_counter"]
     obj_projectile["hit_whiff_SFX"] = hit_side_move_SFX_table["5H_projectile_whiff"]
     obj_projectile["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
-    obj_projectile["enemy_interact_function"] = function()
-        if collision_projectile_hit_confirm_test(obj_projectile,hurt_side_obj_char) then
-            -- projectile_active
-            obj_projectile["projectile_active"] = false
-            -- block_test
-            local hurt_side_block_bool = character_function_game_scene_TRM_shot_sys_at_the_ready_block_test(
-                obj_projectile,hurt_side_obj_char
-            )
-            -- risk_gauge
-            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] and
-            (not hurt_side_block_bool) then
-                hurt_side_obj_char["hurt_state"] = "counter"
-            end
-            -- counter/hit/block
-            if hurt_side_obj_char["hurt_state"] == "counter" then -- idle_unblock_punish_counter_GP_parry
-                -- state_number
-                obj_projectile["hit_damage"] = obj_projectile["hit_damage"]*1.1
-                -- insert_VFX
-                insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
-                    hit_side_obj_char,hurt_side_obj_char
-                )
-                -- play_SFX
-                play_obj_audio(obj_projectile["hit_counter_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            elseif not hurt_side_block_bool then
-                -- insert_VFX
-                insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
-                    hit_side_obj_char,hurt_side_obj_char
-                )
-                -- play_SFX
-                play_obj_audio(obj_projectile["hit_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            elseif hurt_side_block_bool then
-                -- insert_VFX
-                insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
-                    hit_side_obj_char,hurt_side_obj_char
-                )
-                -- play_SFX
-                play_obj_audio(obj_projectile["hit_block_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            end
-            -- common_hurt_function
-            common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
-        end
-    end
+    obj_projectile["enemy_interact_function"] = netplay_behavior_fn({{"if",{"call",{"g","collision_projectile_hit_confirm_test"},{{"self"},{"v",hurt_side_obj_char}}},{{"set",{"self"},{"s","projectile_active"},{"b",false}},{"local","hurt_side_block_bool",{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_block_test"},{{"self"},{"v",hurt_side_obj_char}}}},{"if",{"lg","and",{"bin",">=",{"idx",{"idx",{"v",hurt_side_obj_char},{"s","risk_gauge"}},{"n",1}},{"idx",{"idx",{"v",hurt_side_obj_char},{"s","risk_gauge"}},{"n",2}}},{"un","not",{"lv","hurt_side_block_bool"}}},{{"set",{"v",hurt_side_obj_char},{"s","hurt_state"},{"s","counter"}}},nil},{"if",{"bin","==",{"idx",{"v",hurt_side_obj_char},{"s","hurt_state"}},{"s","counter"}},{{"set",{"self"},{"s","hit_damage"},{"bin","*",{"idx",{"self"},{"s","hit_damage"}},{"n",1.1}}},{"call",{"g","insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_counter_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}}},{"if",{"un","not",{"lv","hurt_side_block_bool"}},{{"call",{"g","insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}}},{"if",{"lv","hurt_side_block_bool"},{{"call",{"g","insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_block_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}}},nil}}},{"call",{"g","common_game_scene_projectile_hurt_function"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"self"}}}},nil}},obj_projectile)
     -- friendly_interact_function_nil
     -- friction_update_function_nil
     -- gravity_update_function_nil
@@ -170,14 +126,7 @@ function insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(hit_side_obj
     common_game_scene_hit_load_camera_shake_anim(0.25,15)
     obj_projectile["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
     -- update
-    obj_projectile["update"] = function()
-        obj_projectile["x"] = hurt_side_obj_char["x"]
-        obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char[6]*hurt_side_obj_char["pushbox"][4]/2
-        character_animator(
-            obj_projectile,obj_projectile["projectile_animation"]
-        )
-        obj_projectile["life"] = obj_projectile["life"] - 1
-    end
+    obj_projectile["update"] = netplay_behavior_fn({{"set",{"self"},{"s","x"},{"idx",{"v",hurt_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"bin","/",{"bin","*",{"idx",{"v",hurt_side_obj_char},{"n",6}},{"idx",{"idx",{"v",hurt_side_obj_char},{"s","pushbox"}},{"n",4}}},{"n",2}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_projectile)
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
         obj_projectile["x"] = hurt_side_obj_char["x"]
@@ -422,45 +371,10 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
         end
         insert_VFX_game_scene_char_TRM_6SP_P_arua(hit_side_obj_char,hurt_side_obj_char)
     end
-    obj_projectile["enemy_interact_function"] = function()
-        if collision_uncondicational_hit_confirm_test(obj_projectile,hurt_side_obj_char)
-        or collision_projectile_hit_confirm_test(obj_projectile,hurt_side_obj_char)
-        then
-            -- blast_state_init
-            obj_projectile["velocity"] = {0,0}
-            obj_projectile["sprite_sheet"] = "6SP_P_curse_ball_blast_projectile"
-            obj_projectile["state"] = "blast"
-            obj_projectile["hitbox_table"] = {}
-            obj_projectile["projectile_active"] = false
-            -- insert_VFX
-            obj_projectile["hit_VFX_insert_function"]()
-            -- play_SFX
-            play_obj_audio(obj_projectile["hit_SFX"])
-            stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            stop_obj_audio(obj_projectile["ground_bounce_SFX"])
-            -- gravity_update_function
-            obj_projectile["gravity"] = 0
-            -- animation
-            obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_P_projectile_blast(
-                hit_side_obj_char,hurt_side_obj_char,obj_projectile
-            )
-            init_character_anim_with(
-                obj_projectile,obj_projectile["projectile_animation"]
-            )
-            -- shot_sys_curse
-            hit_side_obj_char["shot_sys_curse"] = true
-            hit_side_obj_char["shot_sys_curse_countdown"] = 420
-        end
-    end
+    obj_projectile["enemy_interact_function"] = netplay_behavior_fn({{"if",{"lg","or",{"call",{"g","collision_uncondicational_hit_confirm_test"},{{"self"},{"v",hurt_side_obj_char}}},{"call",{"g","collision_projectile_hit_confirm_test"},{{"self"},{"v",hurt_side_obj_char}}}},{{"set",{"self"},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"self"},{"s","sprite_sheet"},{"s","6SP_P_curse_ball_blast_projectile"}},{"set",{"self"},{"s","state"},{"s","blast"}},{"set",{"self"},{"s","hitbox_table"},{"tbl",{}}},{"set",{"self"},{"s","projectile_active"},{"b",false}},{"call",{"idx",{"self"},{"s","hit_VFX_insert_function"}},{}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","ground_bounce_SFX"}}}},{"set",{"self"},{"s","gravity"},{"n",0}},{"set",{"self"},{"s","projectile_animation"},{"call",{"g","load_game_scene_anim_char_TRM_6SP_P_projectile_blast"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"self"}}}},{"call",{"g","init_character_anim_with"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_curse"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_curse_countdown"},{"n",420}}},nil}},obj_projectile)
     -- gravity_update_function
     obj_projectile["gravity"] = 0
-    obj_projectile["gravity_update_function"] = function()
-        -- 实时判定(冻结/物理锁时立即停止累加重力), 不读 owner 的缓存字段
-        if not common_game_scene_character_run_at_this_sub_frame(hit_side_obj_char) then
-            return
-        end
-        obj_projectile["velocity"][2] = obj_projectile["velocity"][2] + obj_projectile["gravity"]
-    end
+    obj_projectile["gravity_update_function"] = netplay_behavior_fn({{"if",{"un","not",{"call",{"g","common_game_scene_character_run_at_this_sub_frame"},{{"v",hit_side_obj_char}}}},{{"ret"}},nil},{"set",{"idx",{"self"},{"s","velocity"}},{"n",2},{"bin","+",{"idx",{"idx",{"self"},{"s","velocity"}},{"n",2}},{"idx",{"self"},{"s","gravity"}}}}},obj_projectile)
     -- animation
         -- projectile_animation
         -- this projectile is spwaned by an attchment of charcter,so the animation is init and play at same frame with spawning
@@ -471,73 +385,7 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
         obj_projectile,obj_projectile["projectile_animation"]
     )
     -- update
-    obj_projectile["update"] = function()
-        -- 实时判定(慢速只跑逻辑帧/冻结停止), 不读 owner 的缓存字段
-        if not common_game_scene_character_run_at_this_frame(hit_side_obj_char) then
-            return
-        end
-        if hurt_side_obj_char["state_cache"] == "wallstick" then
-            return
-        end
-        local switch = {
-            ["spawn"] = function()
-                character_animator(
-                    obj_projectile,obj_projectile["projectile_animation"]
-                )
-                obj_projectile["x"] = hit_side_obj_char["x"] + hit_side_obj_char[5]*obj_projectile["spawn_offset_x"]
-                obj_projectile["y"] = hit_side_obj_char["y"] + obj_projectile["spawn_offset_y"]
-                if get_character_anim_end_state(
-                    obj_projectile,obj_projectile["projectile_animation"]
-                ) then
-                    obj_projectile[8] = 0
-                    obj_projectile["velocity"] = {obj_projectile[5]*60,-22.5}
-                    obj_projectile["state"] = "in_air"
-                    obj_projectile["hitbox_table"] = {{0,0,110,135},{0,0,135,110}}
-                    obj_projectile["gravity"] = 5
-                    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_P_projectile_in_air(
-                        hit_side_obj_char,hurt_side_obj_char,obj_projectile
-                    )
-                    init_character_anim_with(
-                        obj_projectile,obj_projectile["projectile_animation"]
-                    )
-                end
-            end,
-            ["in_air"] = function()
-                character_animator(
-                    obj_projectile,obj_projectile["projectile_animation"]
-                )
-                obj_projectile["life"] = obj_projectile["life"] - 1
-                if obj_projectile["life"] <= 45 then
-                    -- blast_state_init
-                    obj_projectile["velocity"] = {0,0}
-                    obj_projectile["state"] = "blast"
-                    obj_projectile["sprite_sheet"] = "6SP_P_curse_ball_blast_projectile"
-                    obj_projectile["hitbox_table"] = {}
-                    obj_projectile["projectile_active"] = false
-                    stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-                    obj_projectile["gravity"] = 0
-                    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_P_projectile_blast(
-                        hit_side_obj_char,hurt_side_obj_char,obj_projectile
-                    )
-                    init_character_anim_with(
-                        obj_projectile,obj_projectile["projectile_animation"]
-                    )
-                end
-            end,
-            ["blast"] = function()
-                character_animator(
-                    obj_projectile,obj_projectile["projectile_animation"]
-                )
-                if get_character_anim_end_state(
-                    obj_projectile,obj_projectile["projectile_animation"]
-                ) then
-                    obj_projectile["life"] = 0
-                end
-            end
-        }
-        local this_function = switch[obj_projectile["state"]]
-        if this_function then this_function() end
-    end
+    obj_projectile["update"] = netplay_behavior_fn({{"if",{"un","not",{"call",{"g","common_game_scene_character_run_at_this_frame"},{{"v",hit_side_obj_char}}}},{{"ret"}},nil},{"if",{"bin","==",{"idx",{"v",hurt_side_obj_char},{"s","state_cache"}},{"s","wallstick"}},{{"ret"}},nil},{"local","switch",{"tbl",{{"kv",{"s","spawn"},{"fn",{{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","x"},{"bin","+",{"idx",{"v",hit_side_obj_char},{"s","x"}},{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"idx",{"self"},{"s","spawn_offset_x"}}}}},{"set",{"self"},{"s","y"},{"bin","+",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"self"},{"s","spawn_offset_y"}}}},{"if",{"call",{"g","get_character_anim_end_state"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{{"set",{"self"},{"n",8},{"n",0}},{"set",{"self"},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"idx",{"self"},{"n",5}},{"n",60}}},{"pos",{"un","-",{"n",22.5}}}}}},{"set",{"self"},{"s","state"},{"s","in_air"}},{"set",{"self"},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}},{"pos",{"n",110}},{"pos",{"n",135}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}},{"pos",{"n",135}},{"pos",{"n",110}}}}}}}},{"set",{"self"},{"s","gravity"},{"n",5}},{"set",{"self"},{"s","projectile_animation"},{"call",{"g","load_game_scene_anim_char_TRM_6SP_P_projectile_in_air"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"self"}}}},{"call",{"g","init_character_anim_with"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}}},nil}}}},{"kv",{"s","in_air"},{"fn",{{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}},{"if",{"bin","<=",{"idx",{"self"},{"s","life"}},{"n",45}},{{"set",{"self"},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"self"},{"s","state"},{"s","blast"}},{"set",{"self"},{"s","sprite_sheet"},{"s","6SP_P_curse_ball_blast_projectile"}},{"set",{"self"},{"s","hitbox_table"},{"tbl",{}}},{"set",{"self"},{"s","projectile_active"},{"b",false}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}},{"set",{"self"},{"s","gravity"},{"n",0}},{"set",{"self"},{"s","projectile_animation"},{"call",{"g","load_game_scene_anim_char_TRM_6SP_P_projectile_blast"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"self"}}}},{"call",{"g","init_character_anim_with"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}}},nil}}}},{"kv",{"s","blast"},{"fn",{{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"if",{"call",{"g","get_character_anim_end_state"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}}}}}}},{"local","this_function",{"idx",{"lv","switch"},{"idx",{"self"},{"s","state"}}}},{"if",{"lv","this_function"},{{"call",{"lv","this_function"},{}}},nil}},obj_projectile)
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
         -- 实时判定(冻结/物理锁时立即停止), 不读 owner 的缓存字段
@@ -711,92 +559,13 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
     obj_projectile["sprite_sheet"] = "6SP_K_scapegoat_ease_in_projectile"
     -- projectile_clashed_function
     obj_projectile["projectile_clash_box_table"] = {{0,-215,170,430},{0,-445,100,30}}
-    obj_projectile["projectile_clashed_function"] = function()
-        -- hurt_state_init
-        obj_projectile["sprite_sheet"] = "6SP_K_scapegoat_hurt_projectile"
-        obj_projectile["state"] = "hurt"
-        obj_projectile["hurtbox_table"] = {}
-        -- play_SFX
-        play_obj_audio(obj_projectile["ease_out_SFX"])
-        stop_obj_audio(obj_projectile["ease_in_SFX"])
-        -- animation
-        obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_K_projectile_hurt(
-            active_op_side_obj_char,passive_op_side_obj_char,obj_projectile
-        )
-        init_character_anim_with(
-            obj_projectile,obj_projectile["projectile_animation"]
-        )
-        -- shot_sys_scapegoat
-        active_op_side_obj_char["shot_sys_scapegoat_exist"] = false
-    end
+    obj_projectile["projectile_clashed_function"] = netplay_behavior_fn({{"set",{"self"},{"s","sprite_sheet"},{"s","6SP_K_scapegoat_hurt_projectile"}},{"set",{"self"},{"s","state"},{"s","hurt"}},{"set",{"self"},{"s","hurtbox_table"},{"tbl",{}}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","ease_out_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","ease_in_SFX"}}}},{"set",{"self"},{"s","projectile_animation"},{"call",{"g","load_game_scene_anim_char_TRM_6SP_K_projectile_hurt"},{{"v",active_op_side_obj_char},{"v",passive_op_side_obj_char},{"self"}}}},{"call",{"g","init_character_anim_with"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"v",active_op_side_obj_char},{"s","shot_sys_scapegoat_exist"},{"b",false}}},obj_projectile)
     -- enemy_interact_function
     obj_projectile["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
     obj_projectile["projectile_active"] = true
     obj_projectile["ease_in_SFX"] = active_side_move_SFX_table["6SP_K_scapegoat_ease_in"]
     obj_projectile["ease_out_SFX"] = active_side_move_SFX_table["6SP_K_scapegoat_ease_out"]
-    obj_projectile["enemy_interact_function"] = function()
-        if collision_strike_hit_confirm_test(passive_op_side_obj_char,obj_projectile)
-        and obj_projectile["projectile_active"] then
-            -- hit_side_hit_function
-            passive_op_side_obj_char["hit_function"](passive_op_side_obj_char,obj_projectile)
-            -- state
-            obj_projectile["state_cache"] = "hurt"
-            obj_projectile["state"] = "hurtstop"
-            -- hit_hurt_blockstop_countdown
-            obj_projectile["hit_hurt_blockstop_countdown"] = passive_op_side_obj_char["hit_hurt_blockstop_countdown"]
-            -- camera_shake_enclose
-            table.insert(
-                obj_stage_main["camera_active_application_table"],
-                function()
-                    anim_stage_point_linear_game_scene_camera_shake_x = passive_op_side_obj_char["camera_x_shake_anim"]
-                    anim_stage_point_linear_game_scene_camera_shake_y = passive_op_side_obj_char["camera_y_shake_anim"]
-                    init_point_linear_anim_without(
-                        obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-                    )
-                    init_point_linear_anim_without(
-                        obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-                    )
-                    obj_camera["state"] = "active"
-                end
-            )
-            -- character_shake
-            obj_projectile["hurtstop_wiggle_x_animation"] =
-            common_game_scene_create_hurtstop_wiggle_animation(
-                obj_projectile["hit_hurt_blockstop_countdown"] - 1,"hurtstop_wiggle_x",15
-            )
-            obj_projectile["hurtstop_wiggle_y_animation"] =
-            common_game_scene_create_hurtstop_wiggle_animation(
-                obj_projectile["hit_hurt_blockstop_countdown"] - 1,"hurtstop_wiggle_y",7
-            )
-            init_point_linear_anim_with(
-                obj_projectile,obj_projectile["hurtstop_wiggle_x_animation"]
-            )
-            init_point_linear_anim_with(
-                obj_projectile,obj_projectile["hurtstop_wiggle_y_animation"]
-            )
-            obj_projectile["hurtstop_wiggle_current_x"] = (obj_projectile["hurtstop_wiggle_x"]*(math.random() - 0.5)*2)
-            obj_projectile["hurtstop_wiggle_current_y"] = (obj_projectile["hurtstop_wiggle_y"]*(math.random() - 0.5)*2)
-            -- animation
-            obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_K_projectile_hurt(
-                active_op_side_obj_char,passive_op_side_obj_char,obj_projectile
-            )
-            init_character_anim_with(
-                obj_projectile,obj_projectile["projectile_animation"]
-            )
-            -- uncommon
-            -- state
-            obj_projectile["projectile_active"] = false
-            -- collision
-            obj_projectile["hurtbox_table"] = {}
-            -- projectile_anchor_pos
-            obj_projectile["sprite_sheet"] = "6SP_K_scapegoat_hurt_projectile"
-            -- shot_sys_scapegoat
-            active_op_side_obj_char["shot_sys_scapegoat_exist"] = false
-            -- play_SFX
-            play_obj_audio(obj_projectile["ease_out_SFX"])
-            stop_obj_audio(obj_projectile["ease_in_SFX"])
-        end
-    end
+    obj_projectile["enemy_interact_function"] = netplay_behavior_fn({{"if",{"lg","and",{"call",{"g","collision_strike_hit_confirm_test"},{{"v",passive_op_side_obj_char},{"self"}}},{"idx",{"self"},{"s","projectile_active"}}},{{"call",{"idx",{"v",passive_op_side_obj_char},{"s","hit_function"}},{{"v",passive_op_side_obj_char},{"self"}}},{"set",{"self"},{"s","state_cache"},{"s","hurt"}},{"set",{"self"},{"s","state"},{"s","hurtstop"}},{"set",{"self"},{"s","hit_hurt_blockstop_countdown"},{"idx",{"v",passive_op_side_obj_char},{"s","hit_hurt_blockstop_countdown"}}},{"call",{"g","netplay_cmd_camera"},{{"v",passive_op_side_obj_char},{"b",false}}},{"set",{"self"},{"s","hurtstop_wiggle_x_animation"},{"call",{"g","common_game_scene_create_hurtstop_wiggle_animation"},{{"bin","-",{"idx",{"self"},{"s","hit_hurt_blockstop_countdown"}},{"n",1}},{"s","hurtstop_wiggle_x"},{"n",15}}}},{"set",{"self"},{"s","hurtstop_wiggle_y_animation"},{"call",{"g","common_game_scene_create_hurtstop_wiggle_animation"},{{"bin","-",{"idx",{"self"},{"s","hit_hurt_blockstop_countdown"}},{"n",1}},{"s","hurtstop_wiggle_y"},{"n",7}}}},{"call",{"g","init_point_linear_anim_with"},{{"self"},{"idx",{"self"},{"s","hurtstop_wiggle_x_animation"}}}},{"call",{"g","init_point_linear_anim_with"},{{"self"},{"idx",{"self"},{"s","hurtstop_wiggle_y_animation"}}}},{"set",{"self"},{"s","hurtstop_wiggle_current_x"},{"bin","*",{"bin","*",{"idx",{"self"},{"s","hurtstop_wiggle_x"}},{"bin","-",{"call",{"mem",{"g","math"},"random"},{}},{"n",0.5}}},{"n",2}}},{"set",{"self"},{"s","hurtstop_wiggle_current_y"},{"bin","*",{"bin","*",{"idx",{"self"},{"s","hurtstop_wiggle_y"}},{"bin","-",{"call",{"mem",{"g","math"},"random"},{}},{"n",0.5}}},{"n",2}}},{"set",{"self"},{"s","projectile_animation"},{"call",{"g","load_game_scene_anim_char_TRM_6SP_K_projectile_hurt"},{{"v",active_op_side_obj_char},{"v",passive_op_side_obj_char},{"self"}}}},{"call",{"g","init_character_anim_with"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","projectile_active"},{"b",false}},{"set",{"self"},{"s","hurtbox_table"},{"tbl",{}}},{"set",{"self"},{"s","sprite_sheet"},{"s","6SP_K_scapegoat_hurt_projectile"}},{"set",{"v",active_op_side_obj_char},{"s","shot_sys_scapegoat_exist"},{"b",false}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","ease_out_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","ease_in_SFX"}}}}},nil}},obj_projectile)
     -- animation
     obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_K_projectile_ease_in(
         active_op_side_obj_char,passive_op_side_obj_char,obj_projectile
@@ -805,90 +574,7 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
         obj_projectile,obj_projectile["projectile_animation"]
     )
     -- update
-    obj_projectile["update"] = function()
-        -- 实时判定(慢速只跑逻辑帧/冻结停止), 不读 owner 的缓存字段
-        if not common_game_scene_character_run_at_this_frame(active_op_side_obj_char) then
-            return
-        end
-        if passive_op_side_obj_char["state_cache"] == "wallstick" then
-            return
-        end
-        local switch = {
-            ["ease_in"] = function()
-                character_animator(
-                    obj_projectile,obj_projectile["projectile_animation"]
-                )
-                obj_projectile["projectile_exist_countdown"] = obj_projectile["projectile_exist_countdown"] - 1
-                if get_character_anim_end_state(
-                    obj_projectile,obj_projectile["projectile_animation"]
-                ) then
-                    -- state
-                    obj_projectile["state"] = "idle"
-                    obj_projectile["sprite_sheet"] = "6SP_K_scapegoat_idle_projectile"
-                    -- init_animation
-                    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_K_projectile_idle(
-                        active_op_side_obj_char,passive_op_side_obj_char,obj_projectile
-                    )
-                    obj_projectile["projectile_buff_animation"] = load_game_scene_anim_char_TRM_6SP_K_projectile_buff(
-                        active_op_side_obj_char,passive_op_side_obj_char,obj_projectile
-                    )
-                    init_character_anim_with(
-                        obj_projectile,obj_projectile["projectile_animation"]
-                    )
-                    init_character_anim_with(
-                        obj_projectile,obj_projectile["projectile_buff_animation"]
-                    )
-                    obj_projectile["f"] = 31
-                    character_animator(
-                        obj_projectile,obj_projectile["projectile_animation"]
-                    )
-                end
-            end,
-            ["idle"] = function()
-                character_animator(
-                    obj_projectile,obj_projectile["projectile_animation"]
-                )
-                character_animator(
-                    obj_projectile,obj_projectile["projectile_buff_animation"]
-                )
-                obj_projectile["projectile_exist_countdown"] = obj_projectile["projectile_exist_countdown"] - 1
-                if obj_projectile["projectile_exist_countdown"] <= 0 then
-                    -- ease_out_transition
-                    scapegoat_projectile_ease_out(obj_projectile)
-                    -- shot_sys_scapegoat
-                    active_op_side_obj_char["shot_sys_scapegoat_exist"] = false
-                end
-            end,
-            ["ease_out"] = function()
-                character_animator(
-                    obj_projectile,obj_projectile["projectile_animation"]
-                )
-                if get_character_anim_end_state(
-                    obj_projectile,obj_projectile["projectile_animation"]
-                ) then
-                    obj_projectile["life"] = 0
-                end
-            end,
-            ["hurt"] = function()
-                character_animator(
-                    obj_projectile,obj_projectile["projectile_animation"]
-                )
-                if get_character_anim_end_state(
-                    obj_projectile,obj_projectile["projectile_animation"]
-                ) then
-                    obj_projectile["life"] = 0
-                end
-            end,
-            ["hurtstop"] = function()
-                common_update_game_scene_char_blockstop_hurtstop_countdown(obj_projectile)
-                if obj_projectile["hit_hurt_blockstop_countdown"] <= 0 then
-                    obj_projectile["state"] = obj_projectile["state_cache"]
-                end
-            end
-        }
-        local this_function = switch[obj_projectile["state"]]
-        if this_function then this_function() end
-    end
+    obj_projectile["update"] = netplay_behavior_fn({{"if",{"un","not",{"call",{"g","common_game_scene_character_run_at_this_frame"},{{"v",active_op_side_obj_char}}}},{{"ret"}},nil},{"if",{"bin","==",{"idx",{"v",passive_op_side_obj_char},{"s","state_cache"}},{"s","wallstick"}},{{"ret"}},nil},{"local","switch",{"tbl",{{"kv",{"s","ease_in"},{"fn",{{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","projectile_exist_countdown"},{"bin","-",{"idx",{"self"},{"s","projectile_exist_countdown"}},{"n",1}}},{"if",{"call",{"g","get_character_anim_end_state"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{{"set",{"self"},{"s","state"},{"s","idle"}},{"set",{"self"},{"s","sprite_sheet"},{"s","6SP_K_scapegoat_idle_projectile"}},{"set",{"self"},{"s","projectile_animation"},{"call",{"g","load_game_scene_anim_char_TRM_6SP_K_projectile_idle"},{{"v",active_op_side_obj_char},{"v",passive_op_side_obj_char},{"self"}}}},{"set",{"self"},{"s","projectile_buff_animation"},{"call",{"g","load_game_scene_anim_char_TRM_6SP_K_projectile_buff"},{{"v",active_op_side_obj_char},{"v",passive_op_side_obj_char},{"self"}}}},{"call",{"g","init_character_anim_with"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"call",{"g","init_character_anim_with"},{{"self"},{"idx",{"self"},{"s","projectile_buff_animation"}}}},{"set",{"self"},{"s","f"},{"n",31}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}}},nil}}}},{"kv",{"s","idle"},{"fn",{{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_buff_animation"}}}},{"set",{"self"},{"s","projectile_exist_countdown"},{"bin","-",{"idx",{"self"},{"s","projectile_exist_countdown"}},{"n",1}}},{"if",{"bin","<=",{"idx",{"self"},{"s","projectile_exist_countdown"}},{"n",0}},{{"call",{"v",scapegoat_projectile_ease_out},{{"self"}}},{"set",{"v",active_op_side_obj_char},{"s","shot_sys_scapegoat_exist"},{"b",false}}},nil}}}},{"kv",{"s","ease_out"},{"fn",{{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"if",{"call",{"g","get_character_anim_end_state"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}}}},{"kv",{"s","hurt"},{"fn",{{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"if",{"call",{"g","get_character_anim_end_state"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}}}},{"kv",{"s","hurtstop"},{"fn",{{"call",{"g","common_update_game_scene_char_blockstop_hurtstop_countdown"},{{"self"}}},{"if",{"bin","<=",{"idx",{"self"},{"s","hit_hurt_blockstop_countdown"}},{"n",0}},{{"set",{"self"},{"s","state"},{"idx",{"self"},{"s","state_cache"}}}},nil}}}}}}},{"local","this_function",{"idx",{"lv","switch"},{"idx",{"self"},{"s","state"}}}},{"if",{"lv","this_function"},{{"call",{"lv","this_function"},{}}},nil}},obj_projectile)
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
     end
@@ -1245,53 +931,7 @@ function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_si
     obj_projectile["hit_block_SFX"] = hit_side_move_SFX_table["4SP_S_H_projectile_block"]
     obj_projectile["hit_counter_SFX"] = hit_side_move_SFX_table["4SP_S_H_projectile_counter"]
     obj_projectile["hit_whiff_SFX"] = hit_side_move_SFX_table["4SP_S_H_projectile_whiff"]
-    obj_projectile["enemy_interact_function"] = function()
-        if collision_projectile_hit_confirm_test(obj_projectile,hurt_side_obj_char) then
-            -- projectile_active
-            obj_projectile["projectile_active"] = false
-            -- block_test
-            local hurt_side_block_bool = character_function_game_scene_TRM_shot_sys_at_the_ready_block_test(
-                obj_projectile,hurt_side_obj_char
-            )
-            -- risk_gauge
-            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] and
-            (not hurt_side_block_bool) then
-                hurt_side_obj_char["hurt_state"] = "counter"
-            end
-            -- counter/hit/block
-            if hurt_side_obj_char["hurt_state"] == "counter" then -- idle_unblock_punish_counter_GP_parry
-                -- state_number
-                obj_projectile["hit_damage"] = obj_projectile["hit_damage"]*1.1
-                -- insert_VFX
-                insert_VFX_game_scene_char_blast_special_projectile(hit_side_obj_char,hurt_side_obj_char)
-                insert_VFX_game_scene_char_TRM_4SP_S_H_at_the_steady_projectile_hit_blast(
-                    hit_side_obj_char,hurt_side_obj_char
-                )
-                -- play_SFX
-                play_obj_audio(obj_projectile["hit_counter_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            elseif not hurt_side_block_bool then
-                -- insert_VFX
-                insert_VFX_game_scene_char_blast_special_projectile(hit_side_obj_char,hurt_side_obj_char)
-                insert_VFX_game_scene_char_TRM_4SP_S_H_at_the_steady_projectile_hit_blast(
-                    hit_side_obj_char,hurt_side_obj_char
-                )
-                -- play_SFX
-                play_obj_audio(obj_projectile["hit_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            elseif hurt_side_block_bool then
-                -- insert_VFX
-                insert_VFX_game_scene_char_TRM_4SP_S_H_at_the_steady_projectile_hit_blast(
-                    hit_side_obj_char,hurt_side_obj_char
-                )
-                -- play_SFX
-                play_obj_audio(obj_projectile["hit_block_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            end
-            -- common_hurt_function
-            common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
-        end
-    end
+    obj_projectile["enemy_interact_function"] = netplay_behavior_fn({{"if",{"call",{"g","collision_projectile_hit_confirm_test"},{{"self"},{"v",hurt_side_obj_char}}},{{"set",{"self"},{"s","projectile_active"},{"b",false}},{"local","hurt_side_block_bool",{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_block_test"},{{"self"},{"v",hurt_side_obj_char}}}},{"if",{"lg","and",{"bin",">=",{"idx",{"idx",{"v",hurt_side_obj_char},{"s","risk_gauge"}},{"n",1}},{"idx",{"idx",{"v",hurt_side_obj_char},{"s","risk_gauge"}},{"n",2}}},{"un","not",{"lv","hurt_side_block_bool"}}},{{"set",{"v",hurt_side_obj_char},{"s","hurt_state"},{"s","counter"}}},nil},{"if",{"bin","==",{"idx",{"v",hurt_side_obj_char},{"s","hurt_state"}},{"s","counter"}},{{"set",{"self"},{"s","hit_damage"},{"bin","*",{"idx",{"self"},{"s","hit_damage"}},{"n",1.1}}},{"call",{"g","insert_VFX_game_scene_char_blast_special_projectile"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","insert_VFX_game_scene_char_TRM_4SP_S_H_at_the_steady_projectile_hit_blast"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_counter_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}}},{"if",{"un","not",{"lv","hurt_side_block_bool"}},{{"call",{"g","insert_VFX_game_scene_char_blast_special_projectile"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","insert_VFX_game_scene_char_TRM_4SP_S_H_at_the_steady_projectile_hit_blast"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}}},{"if",{"lv","hurt_side_block_bool"},{{"call",{"g","insert_VFX_game_scene_char_TRM_4SP_S_H_at_the_steady_projectile_hit_blast"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"self"},{"s","hit_block_SFX"}}}},{"call",{"g","stop_obj_audio"},{{"idx",{"self"},{"s","hit_whiff_SFX"}}}}},nil}}},{"call",{"g","common_game_scene_projectile_hurt_function"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"self"}}}},nil}},obj_projectile)
     -- friendly_interact_function_nil
     -- friction_update_function_nil
     -- gravity_update_function_nil
@@ -1313,14 +953,7 @@ function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_si
     common_game_scene_hit_load_camera_shake_anim(0.35,15)
     obj_projectile["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
     -- update
-    obj_projectile["update"] = function()
-        obj_projectile["x"] = hurt_side_obj_char["x"]
-        obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char[6]*hurt_side_obj_char["pushbox"][4]/2
-        character_animator(
-            obj_projectile,obj_projectile["projectile_animation"]
-        )
-        obj_projectile["life"] = obj_projectile["life"] - 1
-    end
+    obj_projectile["update"] = netplay_behavior_fn({{"set",{"self"},{"s","x"},{"idx",{"v",hurt_side_obj_char},{"s","x"}}},{"set",{"self"},{"s","y"},{"bin","-",{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"bin","/",{"bin","*",{"idx",{"v",hurt_side_obj_char},{"n",6}},{"idx",{"idx",{"v",hurt_side_obj_char},{"s","pushbox"}},{"n",4}}},{"n",2}}}},{"call",{"g","character_animator"},{{"self"},{"idx",{"self"},{"s","projectile_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_projectile)
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
         obj_projectile["x"] = hurt_side_obj_char["x"]

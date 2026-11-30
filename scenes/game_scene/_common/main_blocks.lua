@@ -859,7 +859,7 @@ function update_game_scene_wallbreak_application_table()
         return
     end
     if #obj_stage_main["wallbreak_active_application_table"] == 1 then
-        obj_stage_main["wallbreak_active_application_table"][1]()
+        netplay_command_execute(obj_stage_main["wallbreak_active_application_table"][1])
         obj_stage_main["wallbreak_active_application_table"] = {}
     elseif #obj_stage_main["wallbreak_active_application_table"] > 1 then
         obj_stage_main["wallbreak_active_application_table"] = {}
@@ -878,7 +878,7 @@ function update_game_scene_wallstick_stage_obj_application_table()
             print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000002")
             return
         end
-        obj_stage_main["wallstick_stage_obj_active_application_table"][1]()
+        netplay_command_execute(obj_stage_main["wallstick_stage_obj_active_application_table"][1])
         obj_stage_main["wallstick_stage_obj_active_application_table"] = {}
     elseif #obj_stage_main["wallstick_stage_obj_active_application_table"] > 1 then
         obj_stage_main["wallstick_stage_obj_active_application_table"] = {}
@@ -901,7 +901,7 @@ function update_game_scene_wallstick_char_obj_application_table()
         end
         char_LP["collision_move_available_cache"] = char_LP["collision_move_available"]
         char_RP["collision_move_available_cache"] = char_RP["collision_move_available"]
-        obj_stage_main["wallstick_char_obj_active_application_table"][1]()
+        netplay_command_execute(obj_stage_main["wallstick_char_obj_active_application_table"][1])
         obj_stage_main["wallstick_char_obj_active_application_table"] = {}
     elseif #obj_stage_main["wallstick_char_obj_active_application_table"] > 1 then
         obj_stage_main["wallstick_char_obj_active_application_table"] = {}
@@ -915,7 +915,7 @@ function update_game_scene_camera_application_table()
         return
     end
     if #obj_stage_main["camera_active_application_table"] == 1 then
-        obj_stage_main["camera_active_application_table"][1]()
+        netplay_command_execute(obj_stage_main["camera_active_application_table"][1])
         obj_stage_main["camera_active_application_table"] = {}
     elseif #obj_stage_main["camera_active_application_table"] > 1 then
         -- 更新状态
@@ -968,90 +968,19 @@ function update_game_scene_test_and_apply_wallstick_sub(obj_char_a,obj_char_b)
         then
             -- camera_shake
             obj_stage_main["camera_active_application_table"] = {}
-            table.insert(
-                obj_stage_main["camera_active_application_table"],
-                function()
-                    anim_stage_point_linear_game_scene_camera_shake_x,
-                    anim_stage_point_linear_game_scene_camera_shake_y
-                    = common_game_scene_wallstick_load_camera_shake_anim(0.9)
-                    init_point_linear_anim_without(
-                        obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-                    )
-                    init_point_linear_anim_without(
-                        obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-                    )
-                    obj_camera["state"] = "active"
-                end
-            )
+            netplay_cmd_wallstick_camera(0.9)
             -- onwall_hit_effect_stage_obj (确认进入wallstick状态)
-            table.insert(
-                obj_stage_main["wallstick_stage_obj_active_application_table"],
-                function()
-                    obj_wallstick[4] = 1
-                    obj_wallstick["sprite_sheet"] = 1
-                    obj_wallstick["pause_countdown"] = 60
-                    init_frame_anim_with(
-                        obj_wallstick,anim_state_frame_game_scene_wallstick_ease_in
-                    )
-                    obj_wallstick["state"] = "ease_in"
-                end
-            )
+            netplay_cmd_wallstick_visual(1,60)
         -- not_engage_wallstick_but_shows_onwall_hit_effect_stage_obj
         else
-            table.insert(
-                obj_stage_main["wallstick_stage_obj_active_application_table"],
-                function()
-                    obj_wallstick[4] = 1
-                    obj_wallstick["sprite_sheet"] = 0
-                    obj_wallstick["pause_countdown"] = 0
-                    init_frame_anim_with(
-                        obj_wallstick,anim_state_frame_game_scene_wallstick_ease_in
-                    )
-                    obj_wallstick["state"] = "ease_in"
-                end
-            )
+            netplay_cmd_wallstick_visual(0,0)
         end
     end
     -- wallstick_state_change
     if obj_char_a["wallhurt_wallstickable"] and collision_side ~= 0
     and obj_char_a["wallstick_gauge"][1] >= obj_char_a["wallstick_gauge"][2]
     then
-        table.insert(
-            obj_stage_main["wallstick_char_obj_active_application_table"],
-            function()
-                -- init_wallsitck
-                obj_char_a[5] = -collision_side
-                obj_char_a["state_cache"] = "wallstick"
-                obj_char_a["state"] = "hurtstop"
-                obj_char_a["wallhurt_wallstick_on_side"] = collision_side
-                obj_char_a["physics_lock"] = true
-                -- init_animation
-                if obj_char_a["height"] == "air" then
-                    obj_char_a["character_animation"] =
-                    load_game_scene_anim_char_common_0_general_hurt_soft_knockdown_wallstick_air(obj_char_a)
-                    init_character_anim_with(
-                        obj_char_a,obj_char_a["character_animation"]
-                    )
-                else
-                    obj_char_a["character_animation"] =
-                    load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_wallstick_ground(obj_char_a)
-                    init_character_anim_with(
-                        obj_char_a,obj_char_a["character_animation"]
-                    )
-                end
-                -- hitstop
-                if obj_char_b["state"] ~= "hitstop" then
-                    obj_char_b["state_cache"] = obj_char_b["state"]
-                    obj_char_b["state"] = "hitstop"
-                    obj_char_b["physics_lock"] = true
-                end
-                -- hit_hurt_blockstop_countdown
-                obj_char_a["hit_hurt_blockstop_countdown"] = 30
-                obj_char_a["last_hitstop_frame"] = 0
-                obj_char_b["hit_hurt_blockstop_countdown"] = 30
-                obj_char_b["last_hitstop_frame"] = 0
-            end
-        )
+        netplay_cmd_wallstick_enter(obj_char_a["player_side"],collision_side)
     end
 end
 function update_game_scene_game_speed_sub_frame()

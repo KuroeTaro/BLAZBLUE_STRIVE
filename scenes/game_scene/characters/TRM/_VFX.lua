@@ -26,18 +26,7 @@ function insert_VFX_game_scene_char_TRM_2P_move(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if obj_char["state"] == "2P" then
-            frame_animator(
-                obj_VFX,obj_VFX["animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        elseif obj_char["state"] == "hitstop" or obj_char["state"] == "wallbreak_hit" then
-            -- do_nothing
-        else
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","2P"}},{{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},{"if",{"lg","or",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","wallbreak_hit"}}},{},{{"set",{"self"},{"s","life"},{"n",0}}}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(35)
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(-230)
@@ -88,18 +77,7 @@ function insert_VFX_game_scene_char_TRM_6P_move(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if obj_char["state"] == "6P" then
-            frame_animator(
-                obj_VFX,obj_VFX["animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        elseif obj_char["state"] == "hitstop" or obj_char["state"] == "wallbreak_hit" then
-            -- do_nothing
-        else
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","6P"}},{{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},{"if",{"lg","or",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","wallbreak_hit"}}},{},{{"set",{"self"},{"s","life"},{"n",0}}}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(-294)
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(-543)
@@ -149,18 +127,7 @@ function insert_VFX_game_scene_char_TRM_5P_move(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if obj_char["state"] == "5P" then
-            frame_animator(
-                obj_VFX,obj_VFX["animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        elseif obj_char["state"] == "hitstop" or obj_char["state"] == "wallbreak_hit" then
-            -- do_nothing
-        else
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","5P"}},{{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},{"if",{"lg","or",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","wallbreak_hit"}}},{},{{"set",{"self"},{"s","life"},{"n",0}}}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(56)
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(-468)
@@ -208,18 +175,7 @@ function insert_VFX_game_scene_char_TRM_2S_move(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if obj_char["state"] == "2S" then
-            frame_animator(
-                obj_VFX,obj_VFX["animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        elseif obj_char["state"] == "hitstop" or obj_char["state"] == "wallbreak_hit" then
-            -- do_nothing
-        else
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","2S"}},{{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},{"if",{"lg","or",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","wallbreak_hit"}}},{},{{"set",{"self"},{"s","life"},{"n",0}}}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(115)
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(-247)
@@ -272,18 +228,7 @@ function insert_VFX_game_scene_char_TRM_6S_move(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if obj_char["state"] == "6S" then
-            frame_animator(
-                obj_VFX,obj_VFX["animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        elseif obj_char["state"] == "hitstop" or obj_char["state"] == "wallbreak_hit" then
-            -- do_nothing
-        else
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","6S"}},{{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},{"if",{"lg","or",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","wallbreak_hit"}}},{},{{"set",{"self"},{"s","life"},{"n",0}}}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(-430)
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(-510)
@@ -336,18 +281,7 @@ function insert_VFX_game_scene_char_TRM_cS_move(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if obj_char["state"] == "cS" then
-            frame_animator(
-                obj_VFX,obj_VFX["animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        elseif obj_char["state"] == "hitstop" or obj_char["state"] == "wallbreak_hit" then
-            -- do_nothing
-        else
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","cS"}},{{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},{"if",{"lg","or",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","wallbreak_hit"}}},{},{{"set",{"self"},{"s","life"},{"n",0}}}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(140)
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(-440)
@@ -412,12 +346,7 @@ function insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
             obj_VFX[5] = -1
         end
     end
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         if hit_side_obj_char["x"] > hurt_side_obj_char["x"] then
             obj_VFX[1] = hit_side_obj_char["shot_sys_reticle"][1] + 230 + 160
@@ -470,18 +399,7 @@ function insert_VFX_game_scene_char_TRM_5Launcher_move_slash(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if obj_char["state"] == "5Launcher" then
-            frame_animator(
-                obj_VFX,obj_VFX["animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        elseif obj_char["state"] == "hitstop" or obj_char["state"] == "wallbreak_hit" then
-            -- do_nothing
-        else
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","5Launcher"}},{{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},{"if",{"lg","or",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","wallbreak_hit"}}},{},{{"set",{"self"},{"s","life"},{"n",0}}}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(-285)
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(-535)
@@ -529,18 +447,7 @@ function insert_VFX_game_scene_char_TRM_5Launcher_move_glow(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if obj_char["state"] == "5Launcher" then
-            frame_animator(
-                obj_VFX,obj_VFX["animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        elseif obj_char["state"] == "hitstop" or obj_char["state"] == "wallbreak_hit" then
-            -- do_nothing
-        else
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","5Launcher"}},{{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},{"if",{"lg","or",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","wallbreak_hit"}}},{},{{"set",{"self"},{"s","life"},{"n",0}}}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(-380)
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(-636)
@@ -591,16 +498,7 @@ function insert_VFX_game_scene_char_TRM_j5S_move(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if obj_char["state"] == "hitstop" or obj_char["state"] == "wallbreak_hit" then
-            -- do_nothing
-        else
-            frame_animator(
-                obj_VFX,obj_VFX["animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"lg","or",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","wallbreak_hit"}}},{},{{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         if obj_VFX["FCT"][8] < 7 and obj_char["state"] == "j5S" then
             obj_VFX[1] = obj_char["x"] + obj_char[5]*(-120)
@@ -699,22 +597,7 @@ function insert_VFX_game_scene_char_TRM_6SP_P_curse_ball_spawner(obj_char)
     init_point_linear_anim_without(
         obj_VFX,obj_VFX["opacity_point_linear_animation"]
     )
-    obj_VFX["update"] = function()
-        if obj_char["state"] == "hitstop" or obj_char["state"] == "wallbreak_hit" then
-            -- do_nothing
-        else
-            point_linear_animator(
-                obj_VFX,obj_VFX["x_point_linear_animation"]
-            )
-            point_linear_animator(
-                obj_VFX,obj_VFX["y_point_linear_animation"]
-            )
-            point_linear_animator(
-                obj_VFX,obj_VFX["opacity_point_linear_animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"lg","or",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","wallbreak_hit"}}},{},{{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","x_point_linear_animation"}}}},{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","y_point_linear_animation"}}}},{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","opacity_point_linear_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(obj_VFX["x_offset"])
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(obj_VFX["y_offset"])
@@ -789,22 +672,7 @@ function insert_VFX_game_scene_char_TRM_6SP_P_spawn_halo(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["frame_animation"]
     )
-    obj_VFX["update"] = function()
-        if obj_char["state"] == "hitstop" or obj_char["state"] == "wallbreak_hit" then
-            -- do_nothing
-        else
-            point_linear_animator(
-                obj_VFX,obj_VFX["x_point_linear_animation"]
-            )
-            point_linear_animator(
-                obj_VFX,obj_VFX["y_point_linear_animation"]
-            )
-            frame_animator(
-                obj_VFX,obj_VFX["frame_animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"lg","or",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","wallbreak_hit"}}},{},{{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","x_point_linear_animation"}}}},{"call",{"g","point_linear_animator"},{{"self"},{"idx",{"self"},{"s","y_point_linear_animation"}}}},{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","frame_animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(obj_VFX["x_offset"])
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(obj_VFX["y_offset"])
@@ -889,58 +757,7 @@ function insert_VFX_game_scene_char_TRM_6SP_P_arua(hit_side_obj_char,hurt_side_o
         obj_VFX["draw_sync"]()
         character_function_game_scene_TRM_6SP_P_arua_update_particles(obj_VFX,obj_VFX[1] + 400,obj_VFX[2] + 400,0.5)
     end
-    obj_VFX["update"] = function()
-        local switch = {
-            ["loop"] = function()
-                update_particles()
-                if hit_side_shot_sys_curse_ban_state[hit_side_obj_char["state"]]
-                or (not hit_side_obj_char["shot_sys_curse"]) then
-                    -- 结束:停止发射,等已有粒子自然死亡(最多一个 life)
-                    obj_VFX["state"] = "end"
-                    obj_VFX["emitting"] = false
-                    play_obj_audio(hit_side_move_SFX_table["6SP_P_curse_end"])
-                end
-                if hurt_side_obj_char["state"] == "wallbreak_hurt" then
-                    obj_VFX[4] = 0
-                    obj_VFX["state"] = "wallbreak"
-                end
-            end,
-            ["end"] = function()
-                update_particles()
-                -- 粒子全部死亡后关掉
-                if #obj_VFX["particles"] == 0
-                or hurt_side_obj_char["state"] == "wallbreak_hurt" then
-                    obj_VFX["life"] = 0
-                end
-            end,
-            ["wallbreak"] = function()
-                if hurt_side_obj_char["state"] ~= "wallbreak_hit"
-                and hurt_side_obj_char["state"] ~= "wallbreak_hurt" then
-                    -- 破墙结束:重新显示,粒子从 0 开始自然发射出来
-                    obj_VFX[4] = 1
-                    obj_VFX["state"] = "ease_in_after_wallbreak"
-                    -- 破墙后换了场地,旧粒子留在原来的世界坐标没有意义,全部在新位置重新出生
-                    obj_VFX["draw_sync"]()
-                    character_function_game_scene_TRM_6SP_P_arua_reset_particles(obj_VFX,obj_VFX[1] + 400,obj_VFX[2] + 400)
-                end
-            end,
-            ["ease_in_after_wallbreak"] = function()
-                update_particles()
-                obj_VFX["state"] = "loop"
-                if hit_side_shot_sys_curse_ban_state[hit_side_obj_char["state"]]
-                or (not hit_side_obj_char["shot_sys_curse"]) then
-                    obj_VFX["state"] = "end"
-                    obj_VFX["emitting"] = false
-                end
-                if hurt_side_obj_char["state"] == "wallbreak_hurt" then
-                    obj_VFX[4] = 0
-                    obj_VFX["state"] = "wallbreak"
-                end
-            end
-        }
-        local this_function = switch[obj_VFX["state"]]
-        if this_function then this_function() end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"local","switch",{"tbl",{{"kv",{"s","loop"},{"fn",{{"call",{"v",update_particles},{}},{"if",{"lg","or",{"idx",{"v",hit_side_shot_sys_curse_ban_state},{"idx",{"v",hit_side_obj_char},{"s","state"}}},{"un","not",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_curse"}}}},{{"set",{"self"},{"s","state"},{"s","end"}},{"set",{"self"},{"s","emitting"},{"b",false}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","6SP_P_curse_end"}}}}},nil},{"if",{"bin","==",{"idx",{"v",hurt_side_obj_char},{"s","state"}},{"s","wallbreak_hurt"}},{{"set",{"self"},{"n",4},{"n",0}},{"set",{"self"},{"s","state"},{"s","wallbreak"}}},nil}}}},{"kv",{"s","end"},{"fn",{{"call",{"v",update_particles},{}},{"if",{"lg","or",{"bin","==",{"un","#",{"idx",{"self"},{"s","particles"}}},{"n",0}},{"bin","==",{"idx",{"v",hurt_side_obj_char},{"s","state"}},{"s","wallbreak_hurt"}}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}}}},{"kv",{"s","wallbreak"},{"fn",{{"if",{"lg","and",{"bin","~=",{"idx",{"v",hurt_side_obj_char},{"s","state"}},{"s","wallbreak_hit"}},{"bin","~=",{"idx",{"v",hurt_side_obj_char},{"s","state"}},{"s","wallbreak_hurt"}}},{{"set",{"self"},{"n",4},{"n",1}},{"set",{"self"},{"s","state"},{"s","ease_in_after_wallbreak"}},{"call",{"idx",{"self"},{"s","draw_sync"}},{}},{"call",{"g","character_function_game_scene_TRM_6SP_P_arua_reset_particles"},{{"self"},{"bin","+",{"idx",{"self"},{"n",1}},{"n",400}},{"bin","+",{"idx",{"self"},{"n",2}},{"n",400}}}}},nil}}}},{"kv",{"s","ease_in_after_wallbreak"},{"fn",{{"call",{"v",update_particles},{}},{"set",{"self"},{"s","state"},{"s","loop"}},{"if",{"lg","or",{"idx",{"v",hit_side_shot_sys_curse_ban_state},{"idx",{"v",hit_side_obj_char},{"s","state"}}},{"un","not",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_curse"}}}},{{"set",{"self"},{"s","state"},{"s","end"}},{"set",{"self"},{"s","emitting"},{"b",false}}},nil},{"if",{"bin","==",{"idx",{"v",hurt_side_obj_char},{"s","state"}},{"s","wallbreak_hurt"}},{{"set",{"self"},{"n",4},{"n",0}},{"set",{"self"},{"s","state"},{"s","wallbreak"}}},nil}}}}}}},{"local","this_function",{"idx",{"lv","switch"},{"idx",{"self"},{"s","state"}}}},{"if",{"lv","this_function"},{{"call",{"lv","this_function"},{}}},nil}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         if hurt_side_obj_char["height"] == "air" then
             obj_VFX["y_offset"] = 550
@@ -1018,12 +835,7 @@ function insert_VFX_game_scene_char_TRM_4SP_S_H_at_the_steady_projectile_hit_bla
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         if hit_side_obj_char["x"] > hurt_side_obj_char["x"] then
             obj_VFX[1] = reticle_pos[1] + rot_dx_reverse
@@ -1083,18 +895,7 @@ function insert_VFX_game_scene_char_TRM_6SP_S_move(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        if obj_char["state"] == "6SP_S" then
-            frame_animator(
-                obj_VFX,obj_VFX["animation"]
-            )
-            obj_VFX["life"] = obj_VFX["life"] - 1
-        elseif obj_char["state"] == "hitstop" or obj_char["state"] == "wallbreak_hit" then
-            -- do_nothing
-        else
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"if",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","6SP_S"}},{{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},{"if",{"lg","or",{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","hitstop"}},{"bin","==",{"idx",{"v",obj_char},{"s","state"}},{"s","wallbreak_hit"}}},{},{{"set",{"self"},{"s","life"},{"n",0}}}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(-63)
         obj_VFX[2] = obj_char["y"] + obj_char[6]*(-727)
@@ -1154,29 +955,7 @@ function insert_VFX_game_scene_char_TRM_5UA_100_heat_follow_arua(obj_char)
     for name,value in pairs(shader_config) do
         shader:send(name,value)
     end
-    obj_VFX["update"] = function()
-        local char_state = obj_char["state"]
-        if obj_VFX["state"] == "play" then
-            if char_state == "5UA_follow" then
-                obj_VFX["shader_time"] = obj_VFX["shader_time"] + config["time_step"]
-            elseif char_state == "hitstop" or char_state == "wallbreak_hit" then
-                -- do_nothing
-            else
-                -- 被打断 / 动作结束:接着播,interrupt_fade_time 内淡出
-                obj_VFX["state"] = "end"
-            end
-        end
-        if obj_VFX["state"] == "end" then
-            obj_VFX["shader_time"] = obj_VFX["shader_time"] + config["time_step"]
-            obj_VFX[4] = obj_VFX[4] - 1/config["interrupt_fade_time"]
-            if obj_VFX[4] <= 0 then
-                obj_VFX["life"] = 0
-            end
-        end
-        if obj_VFX["shader_time"] >= shader_config["end_time"] then
-            obj_VFX["life"] = 0
-        end
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"local","char_state",{"idx",{"v",obj_char},{"s","state"}}},{"if",{"bin","==",{"idx",{"self"},{"s","state"}},{"s","play"}},{{"if",{"bin","==",{"lv","char_state"},{"s","5UA_follow"}},{{"set",{"self"},{"s","shader_time"},{"bin","+",{"idx",{"self"},{"s","shader_time"}},{"idx",{"v",config},{"s","time_step"}}}}},{"if",{"lg","or",{"bin","==",{"lv","char_state"},{"s","hitstop"}},{"bin","==",{"lv","char_state"},{"s","wallbreak_hit"}}},{},{{"set",{"self"},{"s","state"},{"s","end"}}}}}},nil},{"if",{"bin","==",{"idx",{"self"},{"s","state"}},{"s","end"}},{{"set",{"self"},{"s","shader_time"},{"bin","+",{"idx",{"self"},{"s","shader_time"}},{"idx",{"v",config},{"s","time_step"}}}},{"set",{"self"},{"n",4},{"bin","-",{"idx",{"self"},{"n",4}},{"bin","/",{"n",1},{"idx",{"v",config},{"s","interrupt_fade_time"}}}}},{"if",{"bin","<=",{"idx",{"self"},{"n",4}},{"n",0}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}},nil},{"if",{"bin",">=",{"idx",{"self"},{"s","shader_time"}},{"idx",{"v",shader_config},{"s","end_time"}}},{{"set",{"self"},{"s","life"},{"n",0}}},nil}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"] + obj_char[5]*config["center_dx"]
         obj_VFX[2] = obj_char["y"] + obj_char[6]*config["center_dy"]
@@ -1248,12 +1027,7 @@ function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         obj_VFX["y_offset"] = height_y_offset[obj_char["height"]]
         obj_VFX[1] = obj_char["x"] + obj_char[5]*(-370)
@@ -1325,12 +1099,7 @@ function insert_VFX_game_scene_char_TRM_oroboros_blast(obj_char,sprite_sheet)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX["update"] = function()
-        frame_animator(
-            obj_VFX,obj_VFX["animation"]
-        )
-        obj_VFX["life"] = obj_VFX["life"] - 1
-    end
+    obj_VFX["update"] = netplay_behavior_fn({{"call",{"g","frame_animator"},{{"self"},{"idx",{"self"},{"s","animation"}}}},{"set",{"self"},{"s","life"},{"bin","-",{"idx",{"self"},{"s","life"}},{"n",1}}}},obj_VFX)
     obj_VFX["draw_sync"] = function()
         local oroboros_pos = {
             obj_char["shot_sys_oroboros_ease_current"][1],obj_char["shot_sys_oroboros_ease_current"][2]

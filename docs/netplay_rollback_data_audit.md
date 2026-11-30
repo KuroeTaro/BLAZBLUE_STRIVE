@@ -129,6 +129,41 @@ node tools/netplay/compile_animations.js --write <file.lua>
 
 ---
 
+## 3.5 应用队列与行为外置
+
+### 应用队列 → 命令
+
+`*_active_application_table`（下一帧执行的延迟动作）不再装闭包，全部改成命令记录，
+共 17 处 push：
+
+| kind | 参数 | 执行体 |
+|---|---|---|
+| `camera` | `x,y[,enclosing,offset]`（已算好的 point_linear 动画） | 初始化相机抖动/包围 |
+| `wallstick_camera` | `multiplier` | 生成并初始化墙贴抖动 |
+| `wallstick_visual` | `sprite_sheet,pause` | 墙贴特效进入 ease_in |
+| `wallstick_enter` | `side,collision_side` | 贴墙状态/动画/对手 hitstop |
+| `wallbreak` | `hit_side,hurt_side,wallbreak_side` | 墙破伤害/正反馈/墙破动画 |
+
+队列本身现在是纯数据，会跟着快照一起存/恢复（不再按"闭包数组"特殊处理）。
+执行入口：`netplay/commands.lua` 的 `netplay_command_execute`。
+
+### 行为外置（第一批：update / interact）
+
+VFX 与投物的**仿真侧方法**已经从闭包编译成 op 数据：
+
+- VFX：76 个 `update`（`_common/_VFX.lua` 58 + `TRM/_VFX.lua` 18）
+- 投物：23 个（`update` / `update_sub_frame` / `enemy_interact_function` 等）
+
+生成形态：`obj["update"] = netplay_behavior_fn(ops, obj_VFX)`；
+`netplay_behavior_fn` 是绑定 self 的 op 执行器（op 里用 `{"self"}` 指对象）。
+VFX/投物的 `draw` / `draw_sync` 仍是闭包——它们只影响画面，属于下一批（需要视觉验证）。
+
+审计（自检末尾打印）：当前存活世界里还剩
+`func_refs≈29`（draw/draw_sync + 角色具名回调）、`object_refs≈8`（角色/舞台互相引用）、
+`anim_refs≈26`（动画槽位）、`userdata=0`。
+
+---
+
 ## 4. 状态边界
 
 ### 进快照
@@ -169,8 +204,9 @@ node tools/netplay/compile_animations.js --write <file.lua>
 
 1. **传输层**（按要求暂缓）：UDP/ENet、帧延迟、确认、握手+角色校验。
 2. **回滚触发**：现在只在自检里手动 restore/resim；联机要"远端输入到达 → 找最早分歧帧"。
-3. **应用队列命令化**：`*_active_application_table` 还是闭包数组，不能序列化。
-4. **VFX/投物的 update/draw 仍是闭包**（动画之外的最后一块行为层）。
+3. **VFX/投物的 draw / draw_sync 闭包**：表现层最后一块，需要肉眼验证（改坏了自检看不出来）。
+4. **可序列化快照**：目前快照是内存态（行为/资源按引用）。要做回放/观战/中途加入，
+   需要把具名回调（`hit_function` 等）编码成名字、把 VFX 排除或事件化。
 5. **desync 检测**：`netplay_hash_world()` 可用，但没接定期交换/报错。
 6. **退出/重开**：game_scene 仍无回选人/标题路径。
 
