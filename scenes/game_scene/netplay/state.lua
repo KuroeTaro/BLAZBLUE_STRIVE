@@ -143,6 +143,10 @@ function netplay_snapshot_obj(obj)
         local t = type(v)
         if t == "number" or t == "string" or t == "boolean" then
             snap[k] = v
+        elseif t == "function" then
+            -- 招式会往角色身上挂函数(命中特效插入函数等), 回滚必须能把它们也恢复,
+            -- 否则会残留上一招的特效/动作
+            snap[k] = v
         elseif t == "table" then
             if netplay_key_is_container(k) then
                 -- 容器单独处理
