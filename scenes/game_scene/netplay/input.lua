@@ -4,7 +4,31 @@ local input_bit = require("bit")
 
 function netplay_input_clear()
     NETPLAY.input = {L = {}, R = {}}
+    NETPLAY.input_state = {L = {}, R = {}}
     NETPLAY.input_hold = {L = 0, R = 0}
+end
+-- 状态机 4 态打包成 2bit/指令, 20 条指令 = 40bit(放进 double 里精确表示)
+local STATE_CODE = {Released = 0, Pressing = 1, Holding = 2, Releasing = 3}
+local CODE_STATE = {"Released", "Pressing", "Holding", "Releasing"}
+function netplay_input_state_pack(st)
+    local code = 0
+    local mul = 1
+    for k = 1,20 do
+        local name = INPUT_SYS_COMMAND_TABLE[k]
+        local c = STATE_CODE[st[name]] or 0
+        code = code + c * mul
+        mul = mul * 4
+    end
+    return code
+end
+function netplay_input_state_unpack(code, st)
+    local mul = 1
+    for k = 1,20 do
+        local name = INPUT_SYS_COMMAND_TABLE[k]
+        local c = math.floor(code / mul) % 4
+        st[name] = CODE_STATE[c + 1]
+        mul = mul * 4
+    end
 end
 function netplay_input_table_to_bits(command)
     local bits = 0

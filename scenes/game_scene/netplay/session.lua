@@ -563,6 +563,12 @@ function netplay_advance_step()
             tostring(NETWORK_MATCH_SIDE), tostring(NETPLAY.local_side),
             ctrl_name("L"), ctrl_name("R")))
     end
+    if os.getenv("NETPLAY_STDBG") == "1"
+    and (frame == 300 or frame == 600 or frame == 900) then
+        print(string.format("[stdbg] f=%d L=%s R=%s", frame,
+            tostring(netplay_input_state_pack(INPUT_SYS_CURRENT_COMMAND_STATE["L"])),
+            tostring(netplay_input_state_pack(INPUT_SYS_CURRENT_COMMAND_STATE["R"]))))
+    end
     NETPLAY.snapshot[frame] = netplay_snapshot_world(frame)
     if frame % 60 == 0 then
         NETPLAY.snap_hash[frame] = netplay_hash_snapshot(NETPLAY.snapshot[frame])

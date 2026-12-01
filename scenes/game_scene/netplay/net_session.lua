@@ -30,6 +30,9 @@ function S.new(sock, opts)
     self.used = {}               -- frame -> 远端输入实际用过的 bits
     self.rollback_frame = nil
     self.pending_hash = {}
+    self.local_states = {}
+    self.remote_states = {}
+    self.dirty_inputs = {}
     self.max_sent = 0
     self.remote_max = 0
     self.peer_ack = 0
@@ -141,6 +144,8 @@ function S:handle(pkt)
         if inp then
             local prev = self.remote_inputs[inp.frame]
             self.remote_inputs[inp.frame] = inp.mask
+            self.remote_states[inp.frame] = inp.state or 0
+            self.dirty_inputs[inp.frame] = true
             if inp.frame > (self.remote_max or 0) then
                 self.remote_max = inp.frame
             end
@@ -210,8 +215,9 @@ function S:confirmed_frame()
     return f
 end
 -- 发送本地输入: 冗余最近 input_delay+1 帧
-function S:send_input(frame, bits)
+function S:send_input(frame, bits, state)
     self.local_inputs[frame] = bits
+    self.local_states[frame] = state or 0
     if frame > self.max_sent then
         self.max_sent = frame
     end
@@ -220,7 +226,8 @@ function S:send_input(frame, bits)
     for back = 0, 7 do
         local f = frame - back
         if f >= 1 and self.local_inputs[f] ~= nil then
-            local pkt = protocol.pkt_input(self:next_seq(), f, self.local_inputs[f])
+            local pkt = protocol.pkt_input(self:next_seq(), f, self.local_inputs[f],
+                self.local_states[f])
             self:send_raw(pkt)
         end
     end
@@ -232,11 +239,18 @@ function S:send_hash(frame, hash)
 end
 function S:apply_to(input, side)
     local table_side = input[side]
-    for f, bits in pairs(self.remote_inputs) do
-        if table_side[f] == nil then
+    local table_state = NETPLAY.input_state and NETPLAY.input_state[side]
+    -- 只同步有变化的帧(最新的包是权威值, 迟到的修正要覆盖旧预测)
+    for f in pairs(self.dirty_inputs) do
+        local bits = self.remote_inputs[f]
+        if bits ~= nil and table_side[f] == nil then
             table_side[f] = bits
         end
+        if table_state ~= nil and table_state[f] == nil then
+            table_state[f] = self.remote_states[f] or 0
+        end
     end
+    self.dirty_inputs = {}
 end
 -- 重传对方还没确认的输入(补 UDP 丢包)
 function S:retransmit()
