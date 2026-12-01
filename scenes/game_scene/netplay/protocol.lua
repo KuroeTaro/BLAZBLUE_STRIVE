@@ -3,7 +3,7 @@
 local M = {}
 M.VERSION = 1
 -- 构建号: 只要改动了会影响仿真的东西就 +1, 握手时对不上会直接报错
-M.BUILD = 13
+M.BUILD = 14
 M.MAGIC_1 = 78 -- N
 M.MAGIC_2 = 80 -- P
 M.TYPE = {
