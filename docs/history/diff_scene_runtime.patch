@@ -1,0 +1,296 @@
+diff --git a/scenes/game_scene/_common/main_blocks.lua b/scenes/game_scene/_common/main_blocks.lua
+index 52d815ae..f3978bca 100644
+--- a/scenes/game_scene/_common/main_blocks.lua
++++ b/scenes/game_scene/_common/main_blocks.lua
+@@ -479,8 +479,7 @@ function update_game_scene_sim_core()
+     update_game_scene_application_table()
+     -- 更新场景
+     update_game_scene_stage()
+-    -- 更新HUD
+-    update_game_scene_HUD()
++    -- HUD 是表现层, 在 update_game_scene_presentation 里更新(不参与回滚)
+     -- 更新角色DEBUG信息
+     update_character_frame_adv_info_init(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
+     update_character_frame_adv_info_init(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
+@@ -488,12 +487,26 @@ function update_game_scene_sim_core()
+     update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
+ end
+ -- 唯一入口: 联机/回滚走 session, 单机直接推进(两者共用同一个 sim_core)
++-- 表现层: HUD / 播报 / UI 这类纯输出, 不进快照也不参与回滚
++function update_game_scene_presentation()
++    -- 表现层不允许消耗判定随机流
++    local prev_mode = NETPLAY and NETPLAY.rng_mode or nil
++    if NETPLAY ~= nil then
++        NETPLAY.rng_mode = "fx"
++    end
++    update_game_scene_HUD()
++    if NETPLAY ~= nil then
++        NETPLAY.rng_mode = prev_mode
++    end
++end
+ function update_game_scene_training_main()
+     if netplay_is_sim_active() then
+         netplay_advance()
++        update_game_scene_presentation()
+         return
+     end
+     update_game_scene_sim_core()
++    update_game_scene_presentation()
+ end
+ -- wallbreak 相位: 只推进舞台/角色动画, 结束时回到 main
+ -- 不再是独立的 update_block, 这样"预测出墙破 -> 回滚"可以整体撤销
+@@ -859,7 +872,7 @@ function update_game_scene_wallbreak_application_table()
+         return
+     end
+     if #obj_stage_main["wallbreak_active_application_table"] == 1 then
+-        obj_stage_main["wallbreak_active_application_table"][1]()
++        netplay_command_execute(obj_stage_main["wallbreak_active_application_table"][1])
+         obj_stage_main["wallbreak_active_application_table"] = {}
+     elseif #obj_stage_main["wallbreak_active_application_table"] > 1 then
+         obj_stage_main["wallbreak_active_application_table"] = {}
+@@ -878,7 +891,7 @@ function update_game_scene_wallstick_stage_obj_application_table()
+             print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000002")
+             return
+         end
+-        obj_stage_main["wallstick_stage_obj_active_application_table"][1]()
++        netplay_command_execute(obj_stage_main["wallstick_stage_obj_active_application_table"][1])
+         obj_stage_main["wallstick_stage_obj_active_application_table"] = {}
+     elseif #obj_stage_main["wallstick_stage_obj_active_application_table"] > 1 then
+         obj_stage_main["wallstick_stage_obj_active_application_table"] = {}
+@@ -901,7 +914,7 @@ function update_game_scene_wallstick_char_obj_application_table()
+         end
+         char_LP["collision_move_available_cache"] = char_LP["collision_move_available"]
+         char_RP["collision_move_available_cache"] = char_RP["collision_move_available"]
+-        obj_stage_main["wallstick_char_obj_active_application_table"][1]()
++        netplay_command_execute(obj_stage_main["wallstick_char_obj_active_application_table"][1])
+         obj_stage_main["wallstick_char_obj_active_application_table"] = {}
+     elseif #obj_stage_main["wallstick_char_obj_active_application_table"] > 1 then
+         obj_stage_main["wallstick_char_obj_active_application_table"] = {}
+@@ -915,7 +928,7 @@ function update_game_scene_camera_application_table()
+         return
+     end
+     if #obj_stage_main["camera_active_application_table"] == 1 then
+-        obj_stage_main["camera_active_application_table"][1]()
++        netplay_command_execute(obj_stage_main["camera_active_application_table"][1])
+         obj_stage_main["camera_active_application_table"] = {}
+     elseif #obj_stage_main["camera_active_application_table"] > 1 then
+         -- 更新状态
+@@ -968,90 +981,19 @@ function update_game_scene_test_and_apply_wallstick_sub(obj_char_a,obj_char_b)
+         then
+             -- camera_shake
+             obj_stage_main["camera_active_application_table"] = {}
+-            table.insert(
+-                obj_stage_main["camera_active_application_table"],
+-                function()
+-                    anim_stage_point_linear_game_scene_camera_shake_x,
+-                    anim_stage_point_linear_game_scene_camera_shake_y
+-                    = common_game_scene_wallstick_load_camera_shake_anim(0.9)
+-                    init_point_linear_anim_without(
+-                        obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+-                    )
+-                    init_point_linear_anim_without(
+-                        obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+-                    )
+-                    obj_camera["state"] = "active"
+-                end
+-            )
++            netplay_cmd_wallstick_camera(0.9)
+             -- onwall_hit_effect_stage_obj (确认进入wallstick状态)
+-            table.insert(
+-                obj_stage_main["wallstick_stage_obj_active_application_table"],
+-                function()
+-                    obj_wallstick[4] = 1
+-                    obj_wallstick["sprite_sheet"] = 1
+-                    obj_wallstick["pause_countdown"] = 60
+-                    init_frame_anim_with(
+-                        obj_wallstick,anim_state_frame_game_scene_wallstick_ease_in
+-                    )
+-                    obj_wallstick["state"] = "ease_in"
+-                end
+-            )
++            netplay_cmd_wallstick_visual(1,60)
+         -- not_engage_wallstick_but_shows_onwall_hit_effect_stage_obj
+         else
+-            table.insert(
+-                obj_stage_main["wallstick_stage_obj_active_application_table"],
+-                function()
+-                    obj_wallstick[4] = 1
+-                    obj_wallstick["sprite_sheet"] = 0
+-                    obj_wallstick["pause_countdown"] = 0
+-                    init_frame_anim_with(
+-                        obj_wallstick,anim_state_frame_game_scene_wallstick_ease_in
+-                    )
+-                    obj_wallstick["state"] = "ease_in"
+-                end
+-            )
++            netplay_cmd_wallstick_visual(0,0)
+         end
+     end
+     -- wallstick_state_change
+     if obj_char_a["wallhurt_wallstickable"] and collision_side ~= 0
+     and obj_char_a["wallstick_gauge"][1] >= obj_char_a["wallstick_gauge"][2]
+     then
+-        table.insert(
+-            obj_stage_main["wallstick_char_obj_active_application_table"],
+-            function()
+-                -- init_wallsitck
+-                obj_char_a[5] = -collision_side
+-                obj_char_a["state_cache"] = "wallstick"
+-                obj_char_a["state"] = "hurtstop"
+-                obj_char_a["wallhurt_wallstick_on_side"] = collision_side
+-                obj_char_a["physics_lock"] = true
+-                -- init_animation
+-                if obj_char_a["height"] == "air" then
+-                    obj_char_a["character_animation"] =
+-                    load_game_scene_anim_char_common_0_general_hurt_soft_knockdown_wallstick_air(obj_char_a)
+-                    init_character_anim_with(
+-                        obj_char_a,obj_char_a["character_animation"]
+-                    )
+-                else
+-                    obj_char_a["character_animation"] =
+-                    load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_wallstick_ground(obj_char_a)
+-                    init_character_anim_with(
+-                        obj_char_a,obj_char_a["character_animation"]
+-                    )
+-                end
+-                -- hitstop
+-                if obj_char_b["state"] ~= "hitstop" then
+-                    obj_char_b["state_cache"] = obj_char_b["state"]
+-                    obj_char_b["state"] = "hitstop"
+-                    obj_char_b["physics_lock"] = true
+-                end
+-                -- hit_hurt_blockstop_countdown
+-                obj_char_a["hit_hurt_blockstop_countdown"] = 30
+-                obj_char_a["last_hitstop_frame"] = 0
+-                obj_char_b["hit_hurt_blockstop_countdown"] = 30
+-                obj_char_b["last_hitstop_frame"] = 0
+-            end
+-        )
++        netplay_cmd_wallstick_enter(obj_char_a["player_side"],collision_side)
+     end
+ end
+ function update_game_scene_game_speed_sub_frame()
+@@ -1087,10 +1029,10 @@ function update_game_scene_HUD()
+     -- overdrive
+     update_game_scene_HUD_overdrive_text(obj_char_game_scene_char_LP,obj_HUD_game_scene_overdrive_text_LP)
+     update_game_scene_HUD_overdrive_text(obj_char_game_scene_char_RP,obj_HUD_game_scene_overdrive_text_RP)
++    -- 亮度由 overdrive_brightness VFX 在仿真里更新(不再在这里写角色字段)
+     update_game_scene_HUD_overdrive_timer(obj_char_game_scene_char_LP,obj_HUD_game_scene_overdrive_timer_LP)
+     update_game_scene_HUD_overdrive_timer(obj_char_game_scene_char_RP,obj_HUD_game_scene_overdrive_timer_RP)
+-    update_game_scene_HUD_overdrive_brightness(obj_char_game_scene_char_LP)
+-    update_game_scene_HUD_overdrive_brightness(obj_char_game_scene_char_RP)
++
+ end
+ function update_game_scene_HUD_timer(timer_obj)
+     local switch = {
+@@ -1266,52 +1208,4 @@ function update_game_scene_HUD_overdrive_timer(obj_char,timer_obj)
+     }
+     local this_function = switch[timer_obj["state"]]
+     if this_function then this_function() end
+-end
+-function update_game_scene_HUD_overdrive_brightness(obj_char)
+-    local overdrive_on = obj_char["overdrive_gauge"][3] == "on"
+-    local anim_ease_in = anim_char_point_linear_game_scene_overdrive_brightness_ease_in
+-    local anim_ease_out = anim_char_point_linear_game_scene_overdrive_brightness_ease_out
+-    if obj_char["overdrive_brightness_state"] == nil then
+-        obj_char["overdrive_brightness_state"] = "default"
+-    end
+-    local switch = {
+-        ["default"] = function()
+-            if overdrive_on then
+-                obj_char["overdrive_brightness_state"] = "ease_in"
+-                obj_char["brightness"] = obj_char["brightness_const"]
+-                init_point_linear_anim_with(obj_char,anim_ease_in)
+-            end
+-        end,
+-        ["ease_in"] = function()
+-            point_linear_animator(obj_char,anim_ease_in)
+-            if get_point_linear_anim_end_state(obj_char,anim_ease_in) then
+-                obj_char["overdrive_brightness_state"] = "active"
+-                obj_char["brightness"] = obj_char["brightness_overdrive_const"]
+-            elseif not overdrive_on then
+-                obj_char["overdrive_brightness_state"] = "ease_out"
+-                obj_char["brightness"] = obj_char["brightness_overdrive_const"]
+-                init_point_linear_anim_with(obj_char,anim_ease_out)
+-            end
+-        end,
+-        ["active"] = function()
+-            if not overdrive_on then
+-                obj_char["overdrive_brightness_state"] = "ease_out"
+-                obj_char["brightness"] = obj_char["brightness_overdrive_const"]
+-                init_point_linear_anim_with(obj_char,anim_ease_out)
+-            end
+-        end,
+-        ["ease_out"] = function()
+-            point_linear_animator(obj_char,anim_ease_out)
+-            if get_point_linear_anim_end_state(obj_char,anim_ease_out) then
+-                obj_char["overdrive_brightness_state"] = "default"
+-                obj_char["brightness"] = obj_char["brightness_const"]
+-            elseif overdrive_on then
+-                obj_char["overdrive_brightness_state"] = "ease_in"
+-                obj_char["brightness"] = obj_char["brightness_const"]
+-                init_point_linear_anim_with(obj_char,anim_ease_in)
+-            end
+-        end
+-    }
+-    local this_function = switch[obj_char["overdrive_brightness_state"]]
+-    if this_function then this_function() end
+ end
+\ No newline at end of file
+diff --git a/scenes/game_scene/characters/TRM/left.lua b/scenes/game_scene/characters/TRM/left.lua
+index 8fb3f1e1..958d3dbb 100644
+--- a/scenes/game_scene/characters/TRM/left.lua
++++ b/scenes/game_scene/characters/TRM/left.lua
+@@ -871,8 +871,8 @@ end
+ function load_game_scene_config_char_LP()
+     config_game_scene_LP = {}
+     -- 随机数发生器:只给视觉特效用,不动全局的 love.math.random;每次加载新建一次(L / R 种子不同)
+-    config_game_scene_LP["6SP_P_arua_RNG"] = love.math.newRandomGenerator(os.time())
+-    config_game_scene_LP["5UA_100_heat_follow_arua_RNG"] = love.math.newRandomGenerator(os.time() + 1)
++    config_game_scene_LP["6SP_P_arua_RNG"] = love.math.newRandomGenerator(0x6A09E667)
++    config_game_scene_LP["5UA_100_heat_follow_arua_RNG"] = love.math.newRandomGenerator(0xBB67AE85)
+     -- 6SP_P 诅咒光环(_VFX.lua 的 insert_VFX_game_scene_char_TRM_6SP_P_arua / _character_function.lua 使用)
+     -- 长度类参数以 shader.unit 世界单位为 1.0;shader 表里的每一项都会按同名 uniform 送进 shader
+     config_game_scene_LP["6SP_P_arua"] = {
+@@ -5679,25 +5679,7 @@ function state_gate_game_scene_char_LP_from_throw_success(
+         self_side_obj_char["camera_x_shake_anim"],self_side_obj_char["camera_y_shake_anim"] =
+         common_game_scene_nil_load_camear_shake_anim()
+         self_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+-        table.insert(
+-            obj_stage_main["camera_active_application_table"],
+-            function()
+-                anim_stage_point_linear_game_scene_camera_enclosing = self_side_obj_char["camera_enclosing_anim"]
+-                anim_stage_point_linear_game_scene_camera_shake_x = self_side_obj_char["camera_x_shake_anim"]
+-                anim_stage_point_linear_game_scene_camera_shake_y = self_side_obj_char["camera_y_shake_anim"]
+-                init_point_linear_anim_without(
+-                    obj_camera,anim_stage_point_linear_game_scene_camera_enclosing
+-                )
+-                init_point_linear_anim_without(
+-                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+-                )
+-                init_point_linear_anim_without(
+-                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+-                )
+-                obj_camera["enclose_position_offset"] = self_side_obj_char["enclose_position_offset"]
+-                obj_camera["state"] = "active"
+-            end
+-        )
++        netplay_cmd_camera(self_side_obj_char,true)
+         opponent_side_obj_char["state"] = "hurt"
+         opponent_side_obj_char["pushbox_opponent_collision_active"] = true
+         opponent_side_obj_char["physics_lock"] = false
+diff --git a/scenes/game_scene/characters/TRM/right.lua b/scenes/game_scene/characters/TRM/right.lua
+index 3d1e35cd..c88304aa 100644
+--- a/scenes/game_scene/characters/TRM/right.lua
++++ b/scenes/game_scene/characters/TRM/right.lua
+@@ -871,8 +871,8 @@ end
+ function load_game_scene_config_char_RP()
+     config_game_scene_RP = {}
+     -- 随机数发生器:只给视觉特效用,不动全局的 love.math.random;每次加载新建一次(L / R 种子不同)
+-    config_game_scene_RP["6SP_P_arua_RNG"] = love.math.newRandomGenerator(os.time())
+-    config_game_scene_RP["5UA_100_heat_follow_arua_RNG"] = love.math.newRandomGenerator(os.time() + 1)
++    config_game_scene_RP["6SP_P_arua_RNG"] = love.math.newRandomGenerator(0x6A09E667)
++    config_game_scene_RP["5UA_100_heat_follow_arua_RNG"] = love.math.newRandomGenerator(0xBB67AE85)
+     -- 6SP_P 诅咒光环(_VFX.lua 的 insert_VFX_game_scene_char_TRM_6SP_P_arua / _character_function.lua 使用)
+     -- 长度类参数以 shader.unit 世界单位为 1.0;shader 表里的每一项都会按同名 uniform 送进 shader
+     config_game_scene_RP["6SP_P_arua"] = {

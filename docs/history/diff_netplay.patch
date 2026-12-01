@@ -1,0 +1,2675 @@
+diff --git a/scenes/game_scene/netplay/anim.lua b/scenes/game_scene/netplay/anim.lua
+new file mode 100644
+index 00000000..09283a95
+--- /dev/null
++++ b/scenes/game_scene/netplay/anim.lua
+@@ -0,0 +1,284 @@
++-- 动画帧事件执行器
++-- 编译后 res[frame] 是纯数据 op 列表(配方见 tools 侧的动画编译器), 这里解释执行。
++-- op 格式:
++--   {"set",base,key,value}   {"setm",{{lhs},..},{rhs,..}}   {"local",name[,value]}
++--   {"setlv",name,value}     {"if",cond,thenOps[,elseOps]}  call 表达式本身
++-- 表达式:
++--   {"n",num} {"s",str} {"b",bool} {"nil"} {"v",value}(创建时捕获)
++--   {"g",name}(运行时全局) {"lv",name}(帧内局部) {"mem",base,key} {"idx",base,idx}
++--   {"call",fn,{args}} {"un",op,e} {"bin",op,a,b} {"lg",op,a,b} {"tbl",{field,..}}
++local anim_current_locals = nil
++local anim_self = nil
++local anim_boxes = nil
++
++function netplay_anim_locals_begin()
++    local prev = anim_current_locals
++    anim_current_locals = {}
++    return prev
++end
++function netplay_anim_locals_end(prev)
++    anim_current_locals = prev
++end
++-- 内联函数参数(function() ... end)会被编译成 op 列表 + 这个 thunk
++-- 行为外置: 绑定对象后的 op 执行器(VFX/projectile 的 update 等)
++-- 共享 upvalue 盒: 同一个 creator 里创建的方法共用一张表
++function netplay_boxes_of(obj,defaults)
++    local boxes = obj["__boxes"]
++    if boxes == nil then
++        boxes = {}
++        for name,value in pairs(defaults) do
++            boxes[name] = value
++        end
++        obj["__boxes"] = boxes
++    end
++    return boxes
++end
++function netplay_behavior_fn(ops,self_obj,boxes)
++    return function()
++        local prev_self = anim_self
++        local prev_locals = anim_current_locals
++        local prev_boxes = anim_boxes
++        anim_self = self_obj
++        anim_boxes = boxes
++        anim_current_locals = {}
++        netplay_anim_run(ops)
++        anim_current_locals = prev_locals
++        anim_self = prev_self
++        anim_boxes = prev_boxes
++    end
++end
++function netplay_anim_fn(ops)
++    local fn = function()
++        local prev = anim_current_locals
++        anim_current_locals = {}
++        netplay_anim_run(ops)
++        anim_current_locals = prev
++    end
++    return fn
++end
++local function anim_eval(e)
++    local tag = e[1]
++    if tag == "n" or tag == "s" or tag == "b" or tag == "v" then
++        return e[2]
++    elseif tag == "g" then
++        return _G[e[2]]
++    elseif tag == "lv" then
++        local locals = anim_current_locals
++        if locals then
++            return locals[e[2]]
++        end
++        return nil
++    elseif tag == "mem" then
++        return anim_eval(e[2])[e[3]]
++    elseif tag == "idx" then
++        local base = anim_eval(e[2])
++        local key = anim_eval(e[3])
++        return base[key]
++    elseif tag == "nil" then
++        return nil
++    elseif tag == "self" then
++        return anim_self
++    elseif tag == "bx" then
++        if anim_boxes ~= nil then
++            return anim_boxes[e[2]]
++        end
++        return nil
++    elseif tag == "fn" then
++        -- 内联函数参数: 每次求值建一个 thunk, 不写回 op 表
++        -- (写回去会让动画表混进函数, 破坏纯数据/快照)
++        return netplay_anim_fn(e[2])
++    elseif tag == "mcall" then
++        local base = anim_eval(e[2])
++        local fn = base[e[3]]
++        local args = e[4]
++        local count = #args
++        if count == 0 then
++            return fn(base)
++        end
++        local values = {}
++        for i = 1,count do
++            values[i] = anim_eval(args[i])
++        end
++        return fn(base,unpack(values,1,count))
++    elseif tag == "call" then
++        local fn = anim_eval(e[2])
++        local args = e[3]
++        local count = #args
++        if count == 0 then
++            return fn()
++        end
++        local values = {}
++        for i = 1,count do
++            values[i] = anim_eval(args[i])
++        end
++        return fn(unpack(values,1,count))
++    elseif tag == "un" then
++        local op = e[2]
++        if op == "-" then
++            return -anim_eval(e[3])
++        elseif op == "not" then
++            return not anim_eval(e[3])
++        end
++        return #anim_eval(e[3])
++    elseif tag == "bin" then
++        local op = e[2]
++        if op == ".." then
++            return anim_eval(e[3]) .. anim_eval(e[4])
++        elseif op == "==" then
++            return anim_eval(e[3]) == anim_eval(e[4])
++        elseif op == "~=" then
++            return anim_eval(e[3]) ~= anim_eval(e[4])
++        elseif op == "<" then
++            return anim_eval(e[3]) < anim_eval(e[4])
++        elseif op == "<=" then
++            return anim_eval(e[3]) <= anim_eval(e[4])
++        elseif op == ">" then
++            return anim_eval(e[3]) > anim_eval(e[4])
++        elseif op == ">=" then
++            return anim_eval(e[3]) >= anim_eval(e[4])
++        end
++        local a = anim_eval(e[3])
++        local b = anim_eval(e[4])
++        if op == "+" then
++            return a + b
++        elseif op == "-" then
++            return a - b
++        elseif op == "*" then
++            return a * b
++        elseif op == "/" then
++            return a / b
++        elseif op == "%" then
++            return a % b
++        end
++        return a ^ b
++    elseif tag == "lg" then
++        local a = anim_eval(e[3])
++        if e[2] == "and" then
++            if not a then
++                return a
++            end
++        else
++            if a then
++                return a
++            end
++        end
++        return anim_eval(e[4])
++    elseif tag == "tbl" then
++        local fields = e[2]
++        local res = {}
++        local pos = 0
++        for i = 1,#fields do
++            local field = fields[i]
++            if field[1] == "pos" then
++                pos = pos + 1
++                res[pos] = anim_eval(field[2])
++            else
++                res[anim_eval(field[2])] = anim_eval(field[3])
++            end
++        end
++        return res
++    end
++    error("netplay_anim: bad op tag " .. tostring(tag))
++end
++local anim_eval_ref = anim_eval
++local function anim_assign(lhs,value)
++    local tag = lhs[1]
++    if tag == "idx" then
++        local base = anim_eval_ref(lhs[2])
++        base[anim_eval_ref(lhs[3])] = value
++    elseif tag == "mem" then
++        local base = anim_eval_ref(lhs[2])
++        base[lhs[3]] = value
++    elseif tag == "bx" then
++        if anim_boxes ~= nil then
++            anim_boxes[lhs[2]] = value
++        end
++    elseif tag == "id" then
++        _G[lhs[2]] = value
++    else
++        anim_current_locals[lhs[2]] = value
++    end
++end
++local function netplay_anim_run_ops(ops)
++    if anim_current_locals == nil then
++        anim_current_locals = {}
++    end
++    for i = 1,#ops do
++        local op = ops[i]
++        local tag = op[1]
++        if tag == "set" then
++            local base = anim_eval_ref(op[2])
++            local key = anim_eval_ref(op[3])
++            base[key] = anim_eval_ref(op[4])
++        elseif tag == "call" or tag == "mcall" then
++            anim_eval_ref(op)
++        elseif tag == "local" then
++            if op[3] ~= nil then
++                anim_current_locals[op[2]] = anim_eval_ref(op[3])
++            else
++                anim_current_locals[op[2]] = nil
++            end
++        elseif tag == "setlv" then
++            anim_current_locals[op[2]] = anim_eval_ref(op[3])
++        elseif tag == "setid" then
++            _G[op[2]] = anim_eval_ref(op[3])
++        elseif tag == "setbx" then
++            if anim_boxes ~= nil then
++                anim_boxes[op[2]] = anim_eval_ref(op[3])
++            end
++        elseif tag == "if" then
++            if anim_eval_ref(op[2]) then
++                if netplay_anim_run(op[3]) then
++                    return true
++                end
++            elseif op[4] ~= nil then
++                local else_branch = op[4]
++                if else_branch[1] == "if" then
++                    -- elseif: 分支本身还是一个 if op
++                    else_branch = { else_branch }
++                end
++                if netplay_anim_run(else_branch) then
++                    return true
++                end
++            end
++        elseif tag == "ret" then
++            return true
++        elseif tag == "setm" then
++            local lhss = op[2]
++            local rhss = op[3]
++            local values = {}
++            local count = #rhss
++            if count == 1 then
++                values = { anim_eval_ref(rhss[1]) }
++            elseif count > 1 then
++                for j = 1,count - 1 do
++                    values[j] = anim_eval_ref(rhss[j])
++                end
++                local tail = { anim_eval_ref(rhss[count]) }
++                for j = 1,#tail do
++                    values[count - 1 + j] = tail[j]
++                end
++            end
++            for j = 1,#lhss do
++                anim_assign(lhss[j],values[j])
++            end
++        else
++            error("netplay_anim_run: unknown op tag " .. tostring(tag))
++        end
++    end
++    return false
++end
++function netplay_anim_run(ops)
++    if ops == nil then
++        return false
++    end
++    local own_boxes = ops["__boxes"]
++    if own_boxes == nil then
++        return netplay_anim_run_ops(ops)
++    end
++    local prev_boxes = anim_boxes
++    anim_boxes = own_boxes
++    local result = netplay_anim_run_ops(ops)
++    anim_boxes = prev_boxes
++    return result
++end
+\ No newline at end of file
+diff --git a/scenes/game_scene/netplay/commands.lua b/scenes/game_scene/netplay/commands.lua
+new file mode 100644
+index 00000000..f7b15283
+--- /dev/null
++++ b/scenes/game_scene/netplay/commands.lua
+@@ -0,0 +1,142 @@
++-- 应用队列命令(替代闭包队列, 让队列本身是可快照的纯数据)
++-- 队列里的每一项是 {kind = "...", ...}; 执行入口 netplay_command_execute
++function netplay_command_execute(cmd)
++    if type(cmd) == "function" then
++        cmd()
++        return
++    end
++    if type(cmd) ~= "table" then
++        return
++    end
++    local kind = cmd.kind
++    if kind == "camera" then
++        local camera = obj_stage_game_scene_camera
++        if cmd.x ~= nil then
++            anim_stage_point_linear_game_scene_camera_shake_x = cmd.x
++            init_point_linear_anim_without(camera,cmd.x)
++        end
++        if cmd.y ~= nil then
++            anim_stage_point_linear_game_scene_camera_shake_y = cmd.y
++            init_point_linear_anim_without(camera,cmd.y)
++        end
++        if cmd.enclosing ~= nil then
++            anim_stage_point_linear_game_scene_camera_enclosing = cmd.enclosing
++            init_point_linear_anim_without(camera,cmd.enclosing)
++        end
++        if cmd.offset ~= nil then
++            camera["enclose_position_offset"] = cmd.offset
++        end
++        camera["state"] = "active"
++    elseif kind == "wallstick_camera" then
++        local camera = obj_stage_game_scene_camera
++        anim_stage_point_linear_game_scene_camera_shake_x,
++        anim_stage_point_linear_game_scene_camera_shake_y
++        = common_game_scene_wallstick_load_camera_shake_anim(cmd.multiplier)
++        init_point_linear_anim_without(
++            camera,anim_stage_point_linear_game_scene_camera_shake_x
++        )
++        init_point_linear_anim_without(
++            camera,anim_stage_point_linear_game_scene_camera_shake_y
++        )
++        camera["state"] = "active"
++    elseif kind == "wallstick_visual" then
++        local wallstick = obj_stage_game_scene_wallstick
++        wallstick[4] = 1
++        wallstick["sprite_sheet"] = cmd.sprite_sheet
++        wallstick["pause_countdown"] = cmd.pause
++        init_frame_anim_with(
++            wallstick,anim_state_frame_game_scene_wallstick_ease_in
++        )
++        wallstick["state"] = "ease_in"
++    elseif kind == "wallstick_enter" then
++        local obj_char_a = netplay_side_char(cmd.side)
++        local obj_char_b = netplay_side_char((cmd.side == "L") and "R" or "L")
++        local collision_side = cmd.collision_side
++        -- init_wallsitck
++        obj_char_a[5] = -collision_side
++        obj_char_a["state_cache"] = "wallstick"
++        obj_char_a["state"] = "hurtstop"
++        obj_char_a["wallhurt_wallstick_on_side"] = collision_side
++        obj_char_a["physics_lock"] = true
++        -- init_animation
++        if obj_char_a["height"] == "air" then
++            obj_char_a["character_animation"] =
++            load_game_scene_anim_char_common_0_general_hurt_soft_knockdown_wallstick_air(obj_char_a)
++        else
++            obj_char_a["character_animation"] =
++            load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_wallstick_ground(obj_char_a)
++        end
++        init_character_anim_with(
++            obj_char_a,obj_char_a["character_animation"]
++        )
++        -- hitstop
++        if obj_char_b["state"] ~= "hitstop" then
++            obj_char_b["state_cache"] = obj_char_b["state"]
++            obj_char_b["state"] = "hitstop"
++            obj_char_b["physics_lock"] = true
++        end
++        -- hit_hurt_blockstop_countdown
++        obj_char_a["hit_hurt_blockstop_countdown"] = 30
++        obj_char_a["last_hitstop_frame"] = 0
++        obj_char_b["hit_hurt_blockstop_countdown"] = 30
++        obj_char_b["last_hitstop_frame"] = 0
++    elseif kind == "wallbreak" then
++        local hit_side_obj_char = netplay_side_char(cmd.hit_side)
++        local hurt_side_obj_char = netplay_side_char(cmd.hurt_side)
++        common_game_scene_apply_wallbreak_damage(hurt_side_obj_char)
++        common_game_scene_apply_positive_bonus(hit_side_obj_char)
++        load_game_scene_stage_apply_wallbreak_start_init(
++            hit_side_obj_char,hurt_side_obj_char
++        )
++    end
++end
++-- 压入相机命令(从角色/投物上取已经算好的 point_linear 动画)
++function netplay_cmd_camera(source,with_enclose)
++    local x = source["camera_x_shake_anim"]
++    local y = source["camera_y_shake_anim"]
++    if type(x) ~= "table" or x["prop"] == nil
++    or type(y) ~= "table" or y["prop"] == nil then
++        -- 防御: 没有有效抖动动画时用空动画, 避免相机 state=active 却拿到 {}
++        x,y = common_game_scene_nil_load_camear_shake_anim()
++    end
++    local cmd = {
++        kind = "camera",
++        x = x,
++        y = y
++    }
++    if with_enclose then
++        local enclosing = source["camera_enclosing_anim"]
++        if type(enclosing) == "table" and enclosing["prop"] ~= nil then
++            cmd.enclosing = enclosing
++            cmd.offset = source["enclose_position_offset"]
++        end
++    end
++    table.insert(
++        obj_stage_game_scene_main["camera_active_application_table"],cmd
++    )
++end
++function netplay_cmd_wallstick_camera(multiplier)
++    table.insert(
++        obj_stage_game_scene_main["camera_active_application_table"],
++        {kind = "wallstick_camera",multiplier = multiplier}
++    )
++end
++function netplay_cmd_wallstick_visual(sprite_sheet,pause)
++    table.insert(
++        obj_stage_game_scene_main["wallstick_stage_obj_active_application_table"],
++        {kind = "wallstick_visual",sprite_sheet = sprite_sheet,pause = pause}
++    )
++end
++function netplay_cmd_wallstick_enter(side,collision_side)
++    table.insert(
++        obj_stage_game_scene_main["wallstick_char_obj_active_application_table"],
++        {kind = "wallstick_enter",side = side,collision_side = collision_side}
++    )
++end
++function netplay_cmd_wallbreak(hit_side,hurt_side,wallbreak_side)
++    table.insert(
++        obj_stage_game_scene_main["wallbreak_active_application_table"],
++        {kind = "wallbreak",hit_side = hit_side,hurt_side = hurt_side,
++            wallbreak_side = wallbreak_side}
++    )
++end
+\ No newline at end of file
+diff --git a/scenes/game_scene/netplay/input.lua b/scenes/game_scene/netplay/input.lua
+index 7505dc1f..9ee8efe6 100644
+--- a/scenes/game_scene/netplay/input.lua
++++ b/scenes/game_scene/netplay/input.lua
+@@ -4,8 +4,32 @@ local input_bit = require("bit")
+ 
+ function netplay_input_clear()
+     NETPLAY.input = {L = {}, R = {}}
++    NETPLAY.input_state = {L = {}, R = {}}
+     NETPLAY.input_hold = {L = 0, R = 0}
+ end
++-- 状态机 4 态打包成 2bit/指令, 20 条指令 = 40bit(放进 double 里精确表示)
++local STATE_CODE = {Released = 0, Pressing = 1, Holding = 2, Releasing = 3}
++local CODE_STATE = {"Released", "Pressing", "Holding", "Releasing"}
++function netplay_input_state_pack(st)
++    local code = 0
++    local mul = 1
++    for k = 1,20 do
++        local name = INPUT_SYS_COMMAND_TABLE[k]
++        local c = STATE_CODE[st[name]] or 0
++        code = code + c * mul
++        mul = mul * 4
++    end
++    return code
++end
++function netplay_input_state_unpack(code, st)
++    local mul = 1
++    for k = 1,20 do
++        local name = INPUT_SYS_COMMAND_TABLE[k]
++        local c = math.floor(code / mul) % 4
++        st[name] = CODE_STATE[c + 1]
++        mul = mul * 4
++    end
++end
+ function netplay_input_table_to_bits(command)
+     local bits = 0
+     for i = 1,20 do
+@@ -40,8 +64,31 @@ function netplay_input_hold_commit(side,bits)
+     NETPLAY.input_hold[side] = bits
+     NETPLAY.input[side][NETPLAY.frame] = bits
+ end
++-- 测试用: 本地按帧生成确定性输入(不和键盘交互)
++function netplay_bot_bits(side,frame)
++    local period = 40
++    local phase = frame % period
++    local slot = math.floor(frame / period) % 6
++    local buttons = {16,32,64,128,256,16}
++    if phase < 4 then
++        return buttons[slot + 1]
++    end
++    if phase >= 10 and phase < 22 then
++        return (side == "L") and 8 or 4
++    end
++    if phase >= 26 and phase < 30 then
++        return 1
++    end
++    return 0
++end
+ -- 采样本地真实输入(键盘/手柄) -> bit
+ function netplay_input_sample_local(side,frame)
++    if NETPLAY.bot ~= nil then
++        local bits = netplay_bot_bits(side,frame)
++        NETPLAY.input[side][frame] = bits
++        NETPLAY.input_hold[side] = bits
++        return bits
++    end
+     local command = {}
+     for i = 1,20 do
+         command[INPUT_SYS_COMMAND_TABLE[i]] = 0
+@@ -57,14 +104,55 @@ function netplay_input_sample_local(side,frame)
+ end
+ -- 把某一帧的输入写进全局 0/1 表, 并推进输入边沿状态机
+ -- 回滚重算时这一步必须重放, 所以 STATE 也在快照根集里
++-- 输入轨迹环形缓冲(最近 300 帧), 用 kp0 落盘排查 hold 抖动
++local TRACE_MAX = 300
++function netplay_input_trace_push(frame,bits_l,bits_r)
++    if NETPLAY.resimulating then
++        return
++    end
++    NETPLAY.input_trace = NETPLAY.input_trace or {}
++    local t = NETPLAY.input_trace
++    local st = INPUT_SYS_CURRENT_COMMAND_STATE
++    t[#t + 1] = string.format("f=%d side=%s local=%s %s %s L_right=%s L_left=%s R_right=%s R_left=%s prevR=%s",
++        frame, tostring(os.getenv("NETPLAY_UDP_SIDE") or "?"),
++        tostring(NETPLAY.local_side), tostring(bits_l), tostring(bits_r),
++        tostring(st["L"]["right"]), tostring(st["L"]["left"]),
++        tostring(st["R"]["right"]), tostring(st["R"]["left"]),
++        tostring(NETPLAY.input["R"][frame - 1]))
++    while #t > TRACE_MAX do
++        table.remove(t,1)
++    end
++end
++function netplay_dump_input_trace()
++    if NETPLAY == nil or NETPLAY.input_trace == nil then
++        return false
++    end
++    local text = table.concat(NETPLAY.input_trace,"\n")
++    love.filesystem.write("input_trace_" ..
++        tostring(os.getenv("NETPLAY_UDP_SIDE") or "?") .. ".txt",text)
++    print("[netplay] input trace written, lines=" .. tostring(#NETPLAY.input_trace))
++    return true
++end
+ function netplay_input_apply(frame)
++    -- 输入延迟: 第 frame 帧使用第 frame-delay 帧的输入(两端一致)
++    local delay = NETPLAY.input_delay or 0
++    local read_frame = frame - delay
+     for _,side in ipairs({"L","R"}) do
+-        local bits = netplay_input_get(side,frame)
++        -- 延迟窗口之前统一按 0 处理, 两端必须一致(不能回退到本地 hold)
++        local bits = 0
++        if read_frame >= 0 then
++            bits = netplay_input_get(side,read_frame)
++        end
+         if NETPLAY.input_frozen_side and NETPLAY.input_frozen_side[side] then
+             bits = NETPLAY.input_frozen_side[side]
+         end
++        if NETPLAY.net ~= nil then
++            NETPLAY.net:note_used(side,read_frame,bits)
++        end
+         local command = INPUT_SYS_CURRENT_COMMAND[side]
+         netplay_input_bits_to_table(bits,command)
+         state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE[side],command)
++        if side == "L" then trace_l = bits else trace_r = bits end
+     end
+-end
++    netplay_input_trace_push(frame,trace_l or 0,trace_r or 0)
++end
+\ No newline at end of file
+diff --git a/scenes/game_scene/netplay/net_session.lua b/scenes/game_scene/netplay/net_session.lua
+new file mode 100644
+index 00000000..720f786f
+--- /dev/null
++++ b/scenes/game_scene/netplay/net_session.lua
+@@ -0,0 +1,299 @@
++-- 联机会话逻辑(与游戏解耦, 只用 transport + protocol)
++-- 负责: 握手 / 每帧输入冗余发送 / 远端输入缓冲 / 迟到的远端输入 -> 回滚点
++local protocol = require("scenes.game_scene.netplay.protocol")
++
++local S = {}
++S.__index = S
++
++function S.new(sock, opts)
++    opts = opts or {}
++    local self = setmetatable({}, S)
++    self.sock = sock
++    self.remote_ip = opts.remote_ip
++    self.remote_port = opts.remote_port
++    self.local_side = opts.local_side or "L"
++    self.remote_side = (self.local_side == "L") and "R" or "L"
++    self.input_delay = opts.input_delay or 2
++    self.session = opts.session or 0x5EED0001
++    self.char_l = opts.char_l or 4
++    self.char_r = opts.char_r or 4
++    self.name = opts.name or "player"
++    self.state = "idle"          -- idle -> handshaking -> ready
++    self.seq = 0
++    self.frame = 0               -- 外部每帧同步进来
++    self.last_hello = -10
++    self.need_ack = false
++    self.acked_session = nil
++    self.remote_session = nil
++    self.local_inputs = {}       -- frame -> bits
++    self.remote_inputs = {}      -- frame -> bits
++    self.used = {}               -- frame -> 远端输入实际用过的 bits
++    self.rollback_frame = nil
++    self.pending_hash = {}
++    self.local_states = {}
++    self.remote_states = {}
++    self.dirty_inputs = {}
++    self.max_sent = 0
++    self.remote_max = 0
++    self.peer_ack = 0
++    self.last_ack_sent = -1
++    self.rtt = nil
++    self.ping_sent = nil
++    self.stats = {sent = 0, recv = 0, bad = 0, rollbacks = 0, predicted = 0}
++    return self
++end
++function S:next_seq()
++    self.seq = self.seq + 1
++    return self.seq
++end
++function S:send_hello(ptype)
++    local pkt = protocol.pkt_hello(ptype, self:next_seq(), self.session,
++        self.char_l, self.char_r, self.name)
++    self:send_raw(pkt)
++    self.stats.sent = self.stats.sent + 1
++end
++function S:send_ack(session)
++    local pkt = protocol.pkt_hello(protocol.TYPE.HELLO_ACK, self:next_seq(), session,
++        self.char_l, self.char_r, self.name)
++    self:send_raw(pkt)
++    self.stats.sent = self.stats.sent + 1
++end
++function S:start_handshake()
++    self.state = "handshaking"
++    self.last_hello = -10
++    self:send_hello(protocol.TYPE.HELLO)
++end
++-- 每帧调用: 收包 + 握手重发
++function S:set_latency(ms)
++    self.latency = (ms or 0) / 1000
++    self.out_queue = self.out_queue or {}
++end
++function S:send_raw(data)
++    if self.latency and self.latency > 0 then
++        self.out_queue[#self.out_queue + 1] = {at = (self.now or 0) + self.latency, data = data}
++    else
++        self.sock:send_to(self.remote_ip, self.remote_port, data)
++    end
++end
++function S:flush_out()
++    if self.out_queue == nil then
++        return
++    end
++    local now = self.now or 0
++    local i = 1
++    while i <= #self.out_queue do
++        local item = self.out_queue[i]
++        if item.at <= now then
++            self.sock:send_to(self.remote_ip, self.remote_port, item.data)
++            table.remove(self.out_queue, i)
++        else
++            i = i + 1
++        end
++    end
++end
++function S:update(time_now)
++    self.now = time_now
++    self:flush_out()
++    local packets = self.sock:poll()
++    for _, p in ipairs(packets) do
++        local pkt = protocol.decode(p.data)
++        if pkt == nil then
++            self.stats.bad = self.stats.bad + 1
++        else
++            self.stats.recv = self.stats.recv + 1
++            self:handle(pkt)
++        end
++    end
++    if self.state == "ready" then
++        self:retransmit()
++        local ack = self:confirmed_frame()
++        self.ack_tick = (self.ack_tick or 0) + 1
++        if ack ~= self.last_ack_sent or self.ack_tick >= 10 then
++            self.last_ack_sent = ack
++            self.ack_tick = 0
++            self:send_raw(protocol.pkt_ack(self:next_seq(), ack))
++        end
++    end
++    if self.state == "handshaking" and (time_now - self.last_hello) > 0.25 then
++        self.last_hello = time_now
++        self:send_hello(protocol.TYPE.HELLO)
++    end
++end
++function S:handle(pkt)
++    local T = protocol.TYPE
++    if pkt.type == T.HELLO or pkt.type == T.HELLO_ACK then
++        local info = protocol.read_hello(pkt)
++        if info then
++            if pkt.type == T.HELLO then
++                -- 被连接方: 回一个带对方 session 的 ACK
++                self.remote_session = info.session
++                if self.acked_session ~= info.session then
++                    self.acked_session = info.session
++                    self:send_ack(info.session)
++                end
++                if self.state ~= "ready" then
++                    self.state = "ready"
++                end
++            elseif info.session == self.session then
++                -- 发起方: 看到自己的 session 被确认
++                self.state = "ready"
++            end
++        end
++    elseif pkt.type == T.INPUT then
++        local inp = protocol.read_input(pkt)
++        if inp then
++            local prev = self.remote_inputs[inp.frame]
++            self.remote_inputs[inp.frame] = inp.mask
++            self.remote_states[inp.frame] = inp.state or 0
++            self.dirty_inputs[inp.frame] = true
++            if inp.frame > (self.remote_max or 0) then
++                self.remote_max = inp.frame
++            end
++            if prev ~= inp.mask and self.used[inp.frame] ~= nil
++            and self.used[inp.frame] ~= inp.mask and inp.frame <= self.frame then
++                -- 这一帧已经用预测值算过了, 要回滚
++                if self.rollback_frame == nil or inp.frame < self.rollback_frame then
++                    self.rollback_frame = inp.frame
++                end
++            end
++        end
++    elseif pkt.type == T.ACK then
++        local ack, build = protocol.read_ack(pkt)
++        if #pkt.payload < 8 and self.build_warned ~= true then
++            self.build_warned = true
++            print("[net] BUILD MISMATCH: peer is running an older build (no build field)")
++        end
++        if build ~= nil and build ~= protocol.BUILD and self.build_warned ~= true then
++            self.build_warned = true
++            print(string.format("[net] BUILD MISMATCH local=%d remote=%d",
++                protocol.BUILD, build))
++        end
++        if ack ~= nil and ack > self.peer_ack then
++            self.peer_ack = ack
++        end
++    elseif pkt.type == T.HASH then
++        local info = protocol.read_hash(pkt)
++        if info then
++            self.pending_hash[info.frame] = info.hash
++        end
++    elseif pkt.type == T.PING then
++        local t = protocol.read_t(pkt)
++        if t then
++            local pong = protocol.pkt_ping(T.PONG, self:next_seq(), t)
++            self:send_raw(pong)
++        end
++    elseif pkt.type == T.PONG then
++        local t = protocol.read_t(pkt)
++        if t and self.ping_sent and self.ping_sent.t == t then
++            self.rtt = love.timer.getTime() - self.ping_sent.time
++        end
++    end
++end
++function S:ready()
++    return self.state == "ready"
++end
++function S:set_frame(frame)
++    self.frame = frame
++end
++-- 握手完成后等一小段再一起起跑(两边各自计时, 误差毫秒级)
++function S:started(now)
++    if self.state ~= "ready" then
++        return false
++    end
++    if self.start_at == nil then
++        self.start_at = now + 0.5
++    end
++    return now >= self.start_at
++end
++-- 连续收到的最远帧(用于确认帧/回收快照)
++function S:confirmed_frame()
++    local f = self.confirmed or 0
++    while self.remote_inputs[f + 1] ~= nil do
++        f = f + 1
++    end
++    self.confirmed = f
++    return f
++end
++-- 发送本地输入: 冗余最近 input_delay+1 帧
++function S:send_input(frame, bits, state)
++    self.local_inputs[frame] = bits
++    self.local_states[frame] = state or 0
++    if frame > self.max_sent then
++        self.max_sent = frame
++    end
++    self.stats.sent = self.stats.sent + 1
++    -- 冗余: 每个包带最近 8 帧输入, 丢一两个包也能补齐(不依赖 ACK 往返)
++    for back = 0, 7 do
++        local f = frame - back
++        if f >= 1 and self.local_inputs[f] ~= nil then
++            local pkt = protocol.pkt_input(self:next_seq(), f, self.local_inputs[f],
++                self.local_states[f])
++            self:send_raw(pkt)
++        end
++    end
++end
++-- 把收到的远端输入写进仿真的输入表(只补缺, 不覆盖已有)
++function S:send_hash(frame, hash)
++    local pkt = protocol.pkt_hash(self:next_seq(), frame, hash)
++    self:send_raw(pkt)
++end
++function S:apply_to(input, side)
++    -- 预测策略: 缺帧时沿用"最后一次确认的远端输入"(GGPO hold), 而不是默认松开
++    local cf = self:confirmed_frame()
++    if cf > 0 and self.remote_inputs[cf] ~= nil then
++        NETPLAY.input_hold[side] = self.remote_inputs[cf]
++    end
++    local table_side = input[side]
++    local table_state = NETPLAY.input_state and NETPLAY.input_state[side]
++    -- 只同步有变化的帧(最新的包是权威值, 迟到的修正要覆盖旧预测)
++    for f in pairs(self.dirty_inputs) do
++        local bits = self.remote_inputs[f]
++        if bits ~= nil and table_side[f] == nil then
++            table_side[f] = bits
++        end
++        if table_state ~= nil and table_state[f] == nil then
++            table_state[f] = self.remote_states[f] or 0
++        end
++    end
++    self.dirty_inputs = {}
++end
++-- 重传对方还没确认的输入(补 UDP 丢包)
++function S:retransmit()
++    if self.max_sent <= self.peer_ack then
++        return
++    end
++    -- 对方落后太多说明是"我方领先", 不是丢包, 不要灌旧帧
++    if self.max_sent - self.peer_ack > 32 then
++        return
++    end
++    local from = self.peer_ack + 1
++    local to = math.min(self.max_sent, from + 7)
++    for f = from,to do
++        if self.local_inputs[f] ~= nil then
++            local pkt = protocol.pkt_input(self:next_seq(), f, self.local_inputs[f])
++            self:send_raw(pkt)
++        end
++    end
++end
++function S:remote_bits(frame)
++    return self.remote_inputs[frame]
++end
++-- 记录"这一帧实际用了哪个输入", 用于判断迟到输入是否要回滚
++function S:note_used(side, frame, bits)
++    if side ~= self.remote_side then
++        return
++    end
++    if self.remote_inputs[frame] == nil then
++        self.stats.predicted = self.stats.predicted + 1
++    end
++    self.used[frame] = bits
++end
++function S:take_rollback()
++    local f = self.rollback_frame
++    self.rollback_frame = nil
++    if f ~= nil then
++        self.stats.rollbacks = self.stats.rollbacks + 1
++    end
++    return f
++end
++return S
+\ No newline at end of file
+diff --git a/scenes/game_scene/netplay/protocol.lua b/scenes/game_scene/netplay/protocol.lua
+new file mode 100644
+index 00000000..7df74cc2
+--- /dev/null
++++ b/scenes/game_scene/netplay/protocol.lua
+@@ -0,0 +1,109 @@
++-- UDP 报文编解码
++-- 头: "NP" | ver(1) | type(1) | seq(u32 LE)   共 8 字节
++local M = {}
++M.VERSION = 1
++-- 构建号: 只要改动了会影响仿真的东西就 +1, 握手时对不上会直接报错
++M.BUILD = 16
++M.MAGIC_1 = 78 -- N
++M.MAGIC_2 = 80 -- P
++M.TYPE = {
++    HELLO = 1,
++    HELLO_ACK = 2,
++    INPUT = 3,
++    PING = 4,
++    PONG = 5,
++    BYE = 6,
++    HASH = 7,
++    ACK = 8
++}
++local function u8(n) return string.char(n % 256) end
++local function u32(n)
++    n = n % 4294967296
++    return string.char(n % 256, math.floor(n / 256) % 256,
++        math.floor(n / 65536) % 256, math.floor(n / 16777216) % 256)
++end
++local function r32(s, off)
++    local a,b,c,d = s:byte(off, off + 3)
++    if not a then return nil end
++    return a + b * 256 + c * 65536 + d * 16777216
++end
++M.u32 = u32
++M.r32 = r32
++function M.encode(ptype, seq, payload)
++    payload = payload or ""
++    return string.char(M.MAGIC_1, M.MAGIC_2, M.VERSION, ptype) .. u32(seq) .. payload
++end
++function M.decode(data)
++    if type(data) ~= "string" or #data < 8 then
++        return nil, "short"
++    end
++    local a,b,ver,ptype = data:byte(1,4)
++    if a ~= M.MAGIC_1 or b ~= M.MAGIC_2 then
++        return nil, "magic"
++    end
++    if ver ~= M.VERSION then
++        return nil, "version"
++    end
++    local seq = r32(data, 5)
++    return {type = ptype, seq = seq, payload = data:sub(9)}
++end
++-- HELLO / HELLO_ACK: session(u32) char_l(u8) char_r(u8) name_len(u8) name
++function M.pkt_hello(ptype, seq, session, char_l, char_r, name)
++    name = tostring(name or "")
++    if #name > 32 then name = name:sub(1,32) end
++    return M.encode(ptype, seq, u32(session) .. u8(char_l) .. u8(char_r)
++        .. u8(#name) .. name)
++end
++function M.read_hello(pkt)
++    local p = pkt.payload
++    local session = r32(p, 1)
++    local cl, cr, nl = p:byte(5, 7)
++    if session == nil or cl == nil then return nil end
++    return {session = session, char_l = cl, char_r = cr, name = p:sub(8, 7 + (nl or 0))}
++end
++-- INPUT: frame(u32) mask(u32)
++-- INPUT: frame(u32) bits(u32) state_lo(u32) state_hi(u8)
++function M.pkt_input(seq, frame, mask, state)
++    state = state or 0
++    return M.encode(M.TYPE.INPUT, seq, u32(frame) .. u32(mask) ..
++        u32(state % 4294967296) .. u8(math.floor(state / 4294967296) % 256))
++end
++function M.read_input(pkt)
++    local payload = pkt.payload
++    local frame = r32(payload, 1)
++    local mask = r32(payload, 5)
++    if frame == nil or mask == nil then return nil end
++    local lo = r32(payload, 9)
++    local hi = payload:byte(13)
++    local state = 0
++    if lo ~= nil and hi ~= nil then
++        state = lo + hi * 4294967296
++    end
++    return {frame = frame, mask = mask, state = state}
++end
++-- PING/PONG: t(u32)
++function M.pkt_ping(ptype, seq, t)
++    return M.encode(ptype, seq, u32(t))
++end
++function M.read_t(pkt)
++    return r32(pkt.payload, 1)
++end
++-- ACK: ack(u32)  -- 我已经连续收到的对方帧号
++function M.pkt_ack(seq, ack)
++    return M.encode(M.TYPE.ACK, seq, u32(ack) .. u32(M.BUILD))
++end
++-- 返回 ack, build
++function M.read_ack(pkt)
++    return r32(pkt.payload, 1), r32(pkt.payload, 5)
++end
++-- HASH: frame(u32) hash(u32)
++function M.pkt_hash(seq, frame, hash)
++    return M.encode(M.TYPE.HASH, seq, u32(frame) .. u32(hash))
++end
++function M.read_hash(pkt)
++    local frame = r32(pkt.payload, 1)
++    local hash = r32(pkt.payload, 5)
++    if frame == nil then return nil end
++    return {frame = frame, hash = hash}
++end
++return M
+\ No newline at end of file
+diff --git a/scenes/game_scene/netplay/selftest.lua b/scenes/game_scene/netplay/selftest.lua
+index 34d1a4af..b864498c 100644
+--- a/scenes/game_scene/netplay/selftest.lua
++++ b/scenes/game_scene/netplay/selftest.lua
+@@ -2,12 +2,15 @@
+ -- 触发: 环境变量 NETPLAY_SELFTEST=1, 进入 game_scene 训练模式后自动运行并退出
+ function netplay_selftest_boot()
+     netplay_enable(false)
++    -- 自检会做 60 帧深回滚, 用更大的窗口
++    NETPLAY.max_snapshot = 200
++    NETPLAY.input_delay = 0
+     NETPLAY.selftest = {started = false,done = false,report = {},fail_count = 0}
+     NETPLAY.input_frozen = true
+     NETPLAY.local_side = "L"
+     NETPLAY.online = false
+     DEBUG_TRAINNING_TOGGLE = false
+-    for frame = 0,900 do
++    for frame = 0,1200 do
+         netplay_input_set("L",frame,0)
+         netplay_input_set("R",frame,0)
+     end
+@@ -66,6 +69,16 @@ function netplay_selftest_run()
+             netplay_selftest_log("FAIL " .. name .. (detail and ("  " .. detail) or ""))
+         end
+     end
++    -- 0) input_sys_state 快照/恢复往返测试(验证回滚能恢复状态机)
++    do
++        local st = INPUT_SYS_CURRENT_COMMAND_STATE
++        local orig = st["L"]["left"]
++        local snap = netplay_snapshot_obj(st)
++        st["L"]["left"] = "Holding"
++        netplay_restore_obj(st,snap)
++        check("input_sys_state restore",st["L"]["left"] == orig,
++            "left=" .. tostring(st["L"]["left"]))
++    end
+     -- 0) 让场面跑稳
+     for _ = 1,40 do
+         netplay_advance()
+@@ -121,7 +134,7 @@ function netplay_selftest_run()
+         end
+     end
+     check("resim mid-wallbreak",same_mid,mid_bad or string.format("%d frames",last - mid))
+-    -- 3) 回到 wallbreak 之前: 状态回 main, 世界 hash 与 base 一致
++    -- 3) 回到 wallbreak 之前
+     netplay_restore_frame(base)
+     local restored = netplay_hash_world()
+     check("restore fidelity @base",restored == base_hash,string.format(
+@@ -133,7 +146,7 @@ function netplay_selftest_run()
+     end
+     check("wallbreak undone",obj_stage_game_scene_main["state"] == "main",
+         string.format("state=%s",obj_stage_game_scene_main["state"]))
+-    -- 4) 从墙破已生效的帧重算: 逐帧一致
++    -- 4) 从墙破已生效的帧重算
+     netplay_restore_frame(base + 4)
+     netplay_resim_frames(base + 4,last)
+     local same_all = true
+@@ -164,7 +177,7 @@ function netplay_selftest_run()
+     check("replay vfx/sfx count",same_count,"per-frame match")
+     check("no duplicate audio",NETPLAY.sfx_play_count == sfx_after_A,
+         string.format("after rollback %d -> %d",sfx_after_A,NETPLAY.sfx_play_count))
+-    -- 5) 战斗: 拉近距离按 P 打出命中, 检验 VFX / 音效 / 投物
++    -- 5) 战斗: 近身 5P 命中
+     for _ = 1,10 do
+         netplay_advance()
+     end
+@@ -213,6 +226,73 @@ function netplay_selftest_run()
+     check("vfx count after rollback",netplay_count_vfx() == vfx2[last2],string.format(
+         "now=%d want=%d",netplay_count_vfx(),vfx2[last2]
+     ))
++    -- 5b) overdrive 亮度 VFX: 进 OD 变亮, 退出后恢复且 VFX 自己删除
++    for _ = 1,10 do
++        netplay_advance()
++    end
++    local od_char = obj_char_game_scene_char_LP
++    local od_const = od_char["brightness_const"]
++    local od_vfx_base = netplay_count_vfx()
++    insert_VFX_game_scene_char_overdrive_brightness(od_char)
++    for _ = 1,60 do
++        od_char["overdrive_gauge"][3] = "on"
++        od_char["overdrive_timer"] = {0,9,5,9}
++        netplay_advance()
++    end
++    local od_on = od_char["brightness"]
++    check("overdrive brightness up", od_on ~= od_const,
++        string.format("const=%.3f on=%.3f", od_const, od_on))
++    for _ = 1,240 do
++        od_char["overdrive_gauge"][3] = "off"
++        netplay_advance()
++    end
++    local od_off = od_char["brightness"]
++    check("overdrive brightness restored", math.abs(od_off - od_const) < 1e-6,
++        string.format("const=%.3f off=%.3f", od_const, od_off))
++    -- 6) 招式冒烟: 逐个按键轮换 120 帧, 再回滚 60 帧重算
++    for _ = 1,10 do
++        netplay_advance()
++    end
++    local base3 = NETPLAY.frame
++    local script = {16,32,64,128,272,512,8192,4096,20,22,18,17}
++    local hashes3 = {}
++    for i = 1,120 do
++        local frame = NETPLAY.frame + 1
++        local slot = (math.floor((i - 1)/6) % #script) + 1
++        local phase_in_slot = (i - 1) % 6
++        local bits = 0
++        if phase_in_slot < 3 then
++            bits = script[slot]
++        end
++        netplay_input_set("L",frame,bits)
++        netplay_input_set("R",frame,0)
++        netplay_advance()
++        hashes3[frame] = NETPLAY.hash[frame]
++    end
++    local last3 = NETPLAY.frame
++    local roll3 = base3 + 60
++    netplay_restore_frame(roll3)
++    netplay_resim_frames(roll3,last3)
++    local same3 = true
++    local bad3 = nil
++    for frame = roll3 + 1,last3 do
++        if NETPLAY.hash[frame] ~= hashes3[frame] then
++            same3 = false
++            if not bad3 then
++                bad3 = string.format("frame %d got %s want %s",frame,
++                    netplay_selftest_hash_text(NETPLAY.hash[frame]),
++                    netplay_selftest_hash_text(hashes3[frame]))
++            end
++        end
++    end
++    check("moves smoke 120f",last3 - base3 == 120,string.format("%d frames",last3 - base3))
++    check("moves rollback resim",same3,bad3 or string.format("%d frames",last3 - roll3))
++    local audit = netplay_audit_world()
++    netplay_selftest_log(string.format(
++        "audit: func_refs=%d userdata=%d object_refs=%d anim_refs=%d vfx=%d proj=%d",
++        audit.function_refs,audit.userdata_refs,audit.object_refs,
++        audit.animation_refs,audit.vfx_objects,audit.projectile_objects
++    ))
+     netplay_selftest_log(string.format(
+         "rollbacks=%d resim_frames=%d roots=%d vfx=%d sfx_played=%d",
+         NETPLAY.rollback_count,NETPLAY.resim_frame_count,
+@@ -233,11 +313,11 @@ function netplay_selftest_update()
+         return
+     end
+     st.started = true
+-    local ok,err = pcall(netplay_selftest_run)
++    local ok,err = xpcall(netplay_selftest_run,debug.traceback)
+     if not ok then
+         print("[netplay selftest] ERROR " .. tostring(err))
+-        print(debug.traceback())
+         st.fail_count = 1
+     end
+     st.done = true
+-end
++    love.event.quit((st.fail_count and st.fail_count > 0) and 1 or 0)
++end
+\ No newline at end of file
+diff --git a/scenes/game_scene/netplay/session.lua b/scenes/game_scene/netplay/session.lua
+index 9b444268..29320b45 100644
+--- a/scenes/game_scene/netplay/session.lua
++++ b/scenes/game_scene/netplay/session.lua
+@@ -9,7 +9,8 @@ function netplay_new()
+         online = false,
+         frame = 0,
+         confirmed_frame = 0,
+-        max_snapshot = 120,
++        -- 只留最近 10 帧快照(实测回滚距离 4~8 帧); 输入历史不受此限制, 用于回放
++    max_snapshot = tonumber(os.getenv("NETPLAY_SNAP_WINDOW") or "") or 10,
+         max_rollback = 30,
+         snapshot = {},
+         hash = {},
+@@ -29,32 +30,95 @@ function netplay_new()
+     NETPLAY.fx_rng = netplay_rng_new(0x24681357)
+ end
+ -- 找出所有需要进快照的全局(只在场景初始化时做一次)
++-- 快照对象登记表: 按类别 + 固定顺序生成, 顺序在两端一致
++-- 以后要缩小边界(比如把 HUD/播报/UI 移出仿真)只需要删对应的 add_prefix
+ function netplay_build_roots()
+     local names = {}
++    local function add(name)
++        if type(_G[name]) == "table" then
++            names[#names + 1] = name
++        end
++    end
++    local function add_prefix(prefix)
++        local list = {}
++        for name,value in pairs(_G) do
++            if type(name) == "string"
++            and name:sub(1,#prefix) == prefix
++            and type(value) == "table" then
++                list[#list + 1] = name
++            end
++        end
++        table.sort(list)
++        for k = 1,#list do
++            names[#names + 1] = list[k]
++        end
++    end
++    add("obj_char_game_scene_char_LP")
++    add("obj_char_game_scene_char_RP")
++    add_prefix("obj_stage_game_scene_")
++    -- HUD / 播报 / UI 已经移出仿真: 不进快照, 也不进 hash
++    add("ROUND_TIMER")
++    add("WIN_MARK")
++    add("MATCH_POINT")
++    add("INPUT_SYS_CURRENT_COMMAND")
++    add("INPUT_SYS_CURRENT_COMMAND_STATE")
++    NETPLAY.root_obj_names = names
++    NETPLAY.object_ids = {}
++    for k = 1,#names do
++        NETPLAY.object_ids[names[k]] = k
++    end
++    if os.getenv("NETPLAY_ASSERT_ROOTS") == "1" then
++        netplay_assert_roots_complete()
++    end
++end
++-- 开发期断言: 登记表要和"扫 _G"得到的集合一致, 防止漏登记
++-- 展示层对象: 不参与回滚/哈希(它们只读仿真状态, 不回写)
++NETPLAY_PRESENTATION_PREFIX = {
++    "obj_HUD_game_scene_",
++    "obj_annoucer_game_scene_",
++    "obj_UI_game_scene_"
++}
++local function netplay_is_presentation_name(name)
++    for i = 1,#NETPLAY_PRESENTATION_PREFIX do
++        local p = NETPLAY_PRESENTATION_PREFIX[i]
++        if name:sub(1,#p) == p then
++            return true
++        end
++    end
++    return false
++end
++function netplay_assert_roots_complete()
++    local registered = {}
++    for k = 1,#NETPLAY.root_obj_names do
++        registered[NETPLAY.root_obj_names[k]] = true
++    end
++    local scanned = {}
++    local scanned_count = 0
+     for name,value in pairs(_G) do
+-        if type(name) == "string"
+-        and type(value) == "table"
++        if type(name) == "string" and type(value) == "table"
+         and name:sub(1,4) == "obj_"
+         and name:find("game_scene",1,true)
+-        and not name:find("_data_",1,true)
+-        then
+-            names[#names + 1] = name
++        and not name:find("_data_",1,true) then
++            scanned[name] = true
++            scanned_count = scanned_count + 1
+         end
+     end
+-    local extra = {
+-        "ROUND_TIMER",
+-        "WIN_MARK",
+-        "MATCH_POINT",
+-        "INPUT_SYS_CURRENT_COMMAND",
+-        "INPUT_SYS_CURRENT_COMMAND_STATE"
+-    }
+-    for i = 1,#extra do
+-        if type(_G[extra[i]]) == "table" then
+-            names[#names + 1] = extra[i]
++    local missing, extra = 0, 0
++    for name in pairs(scanned) do
++        if not registered[name] and not netplay_is_presentation_name(name) then
++            missing = missing + 1
++            print("[netplay] root missing: " .. name)
+         end
+     end
+-    table.sort(names)
+-    NETPLAY.root_obj_names = names
++    for name in pairs(registered) do
++        if not scanned[name] and name:sub(1,4) == "obj_" then
++            extra = extra + 1
++            print("[netplay] root extra: " .. name)
++        end
++    end
++    print(string.format("[netplay] roots=%d scanned=%d missing=%d extra=%d (presentation excluded)",
++        #NETPLAY.root_obj_names, scanned_count, missing, extra))
++    return missing + extra
+ end
+ function netplay_root_pairs()
+     return NETPLAY.root_obj_names
+@@ -221,6 +285,33 @@ function netplay_restore_world(world)
+     netplay_restore_side_rng("R",world.side_rng.R)
+     NETPLAY.frame = world.frame
+ end
++-- 只对快照内容做 hash(不读活对象), 相同内容必然相同 hash
++function netplay_hash_snapshot(world)
++    local h = 2166136261
++    for i = 1,#NETPLAY.root_obj_names do
++        local snap = world.objs[i]
++        if snap ~= nil then
++            h = session_bit.tobit(h + netplay_hash_obj(snap) + i)
++        end
++    end
++    for name,value in pairs(world.scalars) do
++        if type(value) == "number" then
++            h = netplay_hash_number(h,value)
++        end
++    end
++    for _,side in ipairs({"L","R"}) do
++        local list = world.proj[side]
++        if list ~= nil then
++            for j = 1,#list do
++                h = session_bit.tobit(h + netplay_hash_projectile(list[j]) + j*131)
++            end
++        end
++    end
++    if world.rng ~= nil and world.rng.sim ~= nil then
++        h = netplay_hash_mix(h,world.rng.sim)
++    end
++    return h
++end
+ function netplay_hash_world()
+     local h = 2166136261
+     for i = 1,#NETPLAY.root_obj_names do
+@@ -334,6 +425,9 @@ function netplay_init()
+         netplay_new()
+     end
+     netplay_build_roots()
++    if os.getenv("NETPLAY_ASSERT_SHARED") == "1" then
++        print("[netplay] shared data aliases: " .. tostring(netplay_assert_no_shared_data()))
++    end
+     netplay_install_random()
+     netplay_wrap_fx_functions()
+     NETPLAY.ready = true
+@@ -342,22 +436,79 @@ function netplay_enable(online)
+     netplay_init()
+     NETPLAY.enabled = true
+     NETPLAY.online = online and true or false
++    -- 输入延迟默认 0: 实测延迟+回滚索引换算会引入不一致, 先关掉
++    NETPLAY.input_delay = tonumber(os.getenv("NETPLAY_INPUT_DELAY") or "0")
+     NETPLAY.frame = 0
+     NETPLAY.confirmed_frame = 0
+     NETPLAY.events_confirmed = 0
+     NETPLAY.snapshot = {}
+     NETPLAY.hash = {}
++    NETPLAY.snap_hash = {}
+     netplay_input_clear()
+     netplay_events_reset()
+     NETPLAY.sim_rng = netplay_rng_new(0x13572468)
+     NETPLAY.fx_rng = netplay_rng_new(0x24681357)
+ end
+ -- 推进一帧(唯一入口)
+-function netplay_advance()
++function netplay_advance_step()
++    if NETPLAY.net ~= nil then
++        local now = love.timer.getTime()
++        NETPLAY.net:set_frame(NETPLAY.frame)
++        NETPLAY.net:update(now)
++        NETPLAY.net:apply_to(NETPLAY.input, NETPLAY.net.remote_side)
++        if not NETPLAY.net:started(now) then
++            return
++        end
++        local rb = NETPLAY.net:take_rollback()
++        -- 输入 f 错了, 要恢复"f 之前"的状态再重算 f, 所以目标帧是 f-1
++        -- rb 是"输入帧", 带延迟时对应仿真帧 rb+delay
++        local delay = NETPLAY.input_delay or 0
++        local rb_target = (rb ~= nil) and (rb + delay - 1) or nil
++        if rb_target ~= nil and rb_target < 0 then
++            rb_target = 0
++        end
++        if rb_target ~= nil and rb_target <= NETPLAY.frame then
++            local dist = NETPLAY.frame - rb_target
++            if dist > (NETPLAY.max_rb_dist or 0) then
++                NETPLAY.max_rb_dist = dist
++            end
++            if rb_target < NETPLAY.frame - (NETPLAY.max_snapshot or 10) - 1 then
++                NETPLAY.rollback_too_far = (NETPLAY.rollback_too_far or 0) + 1
++                if NETPLAY.rollback_too_far <= 5 then
++                    print(string.format("[net] rollback beyond window target=%d cur=%d",
++                        rb_target, NETPLAY.frame))
++                end
++            end
++            if not netplay_rollback_to(rb_target) then
++                NETPLAY.rollback_fail = (NETPLAY.rollback_fail or 0) + 1
++                if NETPLAY.rollback_fail <= 5 then
++                    print(string.format("[net] rollback fail target=%d cur=%d", rb, NETPLAY.frame))
++                end
++            end
++        end
++    end
++    if NETPLAY.frame == 0 and NETPLAY.snapshot[0] == nil then
++        -- 开局重置判定随机流: 握手/过场期间任何消耗都不影响第 1 帧
++        if NETPLAY.net ~= nil then
++            NETPLAY.sim_rng = netplay_rng_new(0x13572468)
++        end
++        NETPLAY.snapshot[0] = netplay_snapshot_world(0)
++    end
+     local frame = NETPLAY.frame + 1
+     NETPLAY.frame = frame
+     if not NETPLAY.input_frozen then
+-        netplay_input_sample_local(NETPLAY.local_side or "L",frame)
++        local side = NETPLAY.local_side or "L"
++        local stored = NETPLAY.input[side] and NETPLAY.input[side][frame]
++        if stored ~= nil then
++            -- 回滚重算: 必须沿用当时记录的输入, 不能重新采样现在的键盘,
++            -- 否则历史输入会被改写, 表现为按住方向键时动作/动画反复切换
++            NETPLAY.input_hold[side] = stored
++        else
++            local bits = netplay_input_sample_local(side,frame)
++            if NETPLAY.net ~= nil then
++                NETPLAY.net:send_input(frame,bits)
++            end
++        end
+     end
+     netplay_fx_rng_reseed(frame,0)
+     netplay_input_apply(frame)
+@@ -366,17 +517,208 @@ function netplay_advance()
+     update_game_scene_sim_core()
+     NETPLAY.capture_events = false
+     netplay_stamp_vfx(frame)
++    if os.getenv("NETPLAY_UDP_INPUTLOG") == "1" and frame >= 55 and frame <= 65 then
++        print(string.format("[in] f=%d L=%s R=%s usedR=%s",
++            frame, tostring(NETPLAY.input["L"][frame]),
++            tostring(NETPLAY.input["R"][frame]),
++            tostring(NETPLAY.net and NETPLAY.net.used[frame])))
++    end
+     NETPLAY.last_event_count = netplay_events_count(frame)
+     NETPLAY.hash[frame] = netplay_hash_world()
++    local root_frame = tonumber(os.getenv("NETPLAY_UDP_ROOTFRAME") or "")
++    local snap_frame = tonumber(os.getenv("NETPLAY_UDP_SNAPDUMP") or "")
++    if snap_frame ~= nil and frame >= snap_frame + 30
++    and NETPLAY.snap_dumped ~= true then
++        NETPLAY.snap_dumped = netplay_dump_snapshot(snap_frame,os.getenv("NETPLAY_UDP_SIDE") or "?")
++    end
++    local dump_frame = tonumber(os.getenv("NETPLAY_UDP_STATEDUMP") or "")
++    if dump_frame ~= nil and frame == dump_frame
++    and (NETPLAY.net == nil or (NETPLAY.net.confirmed or 0) >= frame) then
++        netplay_state_dump(frame,os.getenv("NETPLAY_UDP_SIDE") or "?")
++    end
++    if root_frame ~= nil and frame == root_frame then
++        NETPLAY.root_at = netplay_hash_roots()
++        NETPLAY.dbg_at = {rng = tonumber(NETPLAY.sim_rng.s), proj = {}, scalar = {}}
++        for _,side in ipairs({"L","R"}) do
++            local char = netplay_side_char(side)
++            for _,tn in ipairs(NETPLAY_PROJECTILE_TABLES) do
++                for pi = 1,#char[tn] do
++                    NETPLAY.dbg_at.proj[#NETPLAY.dbg_at.proj + 1] =
++                        string.format("%s.%s.%d=%08X", side, tn, pi,
++                            netplay_hash_projectile(char[tn][pi]) % 4294967296)
++                end
++            end
++        end
++        for si = 1,#NETPLAY.root_scalar_names do
++            local nm = NETPLAY.root_scalar_names[si]
++            NETPLAY.dbg_at.scalar[nm] = _G[nm]
++        end
++    end
++    if frame == 1 then
++        local function ctrl_name(side)
++            local c = INPUT_SYS_CURRENT_CONTROLLER[side]
++            return c and tostring(c[1]) or "nil"
++        end
++        print(string.format("[netplay] input match=%s local=%s controllerL=%s controllerR=%s",
++            tostring(NETWORK_MATCH_SIDE), tostring(NETPLAY.local_side),
++            ctrl_name("L"), ctrl_name("R")))
++    end
++    if os.getenv("NETPLAY_STDBG") == "1"
++    and (frame == 300 or frame == 600 or frame == 900) then
++        print(string.format("[stdbg] f=%d L=%s R=%s", frame,
++            tostring(netplay_input_state_pack(INPUT_SYS_CURRENT_COMMAND_STATE["L"])),
++            tostring(netplay_input_state_pack(INPUT_SYS_CURRENT_COMMAND_STATE["R"]))))
++    end
++    -- 诊断: 走/冲刺时动画帧号 [8] 卡在 0
++    if os.getenv("NETPLAY_ANIMDBG") == "1" then
++        NETPLAY.anim_stuck = NETPLAY.anim_stuck or {}
++        for _,side in ipairs({"L","R"}) do
++            local c = netplay_side_char(side)
++            if c ~= nil then
++                local state = tostring(c["state"])
++                local anim0 = c["character_animation"]
++                -- 只统计真正用帧动画的状态(有 anim[1]), 点线性动画/滑步不算
++                local is_frame_anim = anim0 ~= nil and anim0[1] ~= nil
++                local is_move = (state:find("walk") ~= nil) or (state:find("dash") ~= nil)
++                if is_move and is_frame_anim and c[8] == 0 then
++                    NETPLAY.anim_stuck[side] = (NETPLAY.anim_stuck[side] or 0) + 1
++                    -- 走路动画本身很慢(帧时长数 tick), 阈值提高到 20 帧才算异常
++                    if NETPLAY.anim_stuck[side] == 20 then
++                        local anim = c["character_animation"]
++                        print(string.format(
++                            "[animdbg] side=%s state=%s f=%d stuck=%d [8]=%s FCT8=%s len=%s anim=%s resim=%s LCT1=%s",
++                            side, state, frame, NETPLAY.anim_stuck[side], tostring(c[8]),
++                            tostring(c["FCT"] and c["FCT"][8]),
++                            tostring(anim and anim["anim_length"]),
++                            tostring(anim), tostring(NETPLAY.resimulating),
++                            tostring(type(c["LCT"]) == "table" and
++                                (c["LCT"][1] .. "," .. c["LCT"][2] .. "," .. c["LCT"][3] .. "," .. c["LCT"][4]))))
++                        print(string.format(
++                            "[animdbg2] side=%s LCD=%s,%s,%s,%s gs=%s sub=%s lock=%s stop=%s",
++                            side,
++                            tostring(type(c["LCD"]) == "table" and c["LCD"][1]),
++                            tostring(type(c["LCD"]) == "table" and c["LCD"][2]),
++                            tostring(type(c["LCD"]) == "table" and c["LCD"][3]),
++                            tostring(type(c["LCD"]) == "table" and c["LCD"][4]),
++                            tostring(c["game_speed"]),
++                            tostring(c["game_speed_subframe"]),
++                            tostring(c["physics_lock"]),
++                            tostring(c["hit_hurt_blockstop_countdown"])))
++                    end
++                else
++                    NETPLAY.anim_stuck[side] = 0
++                end
++            end
++        end
++    end
+     NETPLAY.snapshot[frame] = netplay_snapshot_world(frame)
++    if frame % 60 == 0 then
++        NETPLAY.snap_hash[frame] = netplay_hash_snapshot(NETPLAY.snapshot[frame])
++    end
+     -- 本端确认帧(纯本地回滚时等于当前帧; 联网时由传输层推进)
+-    if not NETPLAY.online then
++    if NETPLAY.net ~= nil then
++        local confirmed = NETPLAY.net:confirmed_frame()
++        if confirmed > frame then
++            confirmed = frame
++        end
++        NETPLAY.confirmed_frame = confirmed
++        netplay_events_confirm(confirmed)
++        netplay_events_drop_until(confirmed)
++        -- 只校验"已经稳定"的帧: 回滚窗口内(比如 10 帧)的 hash 还可能被重算
++        -- 只校验"早就出了回滚窗口"的帧, 用不受 GC 影响的 snap_hash
++        local stable = confirmed - (NETPLAY.max_snapshot or 120) - 60
++        if stable >= 60 and stable % 60 == 0
++        and NETPLAY.snap_hash[stable] ~= nil
++        and NETPLAY.last_hash_sent ~= stable then
++            NETPLAY.last_hash_sent = stable
++            NETPLAY.net:send_hash(stable, math.floor(NETPLAY.snap_hash[stable]) % 4294967296)
++        end
++        -- hash 校验: 等这一帧出了快照窗口再比, 避免拿还会被重算的 hash 误判
++        do
++            local confirmed_now = NETPLAY.net.confirmed or 0
++            for f, remote in pairs(NETPLAY.net.pending_hash) do
++                if f <= confirmed_now - (NETPLAY.max_snapshot or 120) - 60 then
++                    local local_hash = NETPLAY.snap_hash[f]
++                    if local_hash ~= nil then
++                        local_hash = math.floor(local_hash) % 4294967296
++                        if local_hash ~= remote then
++                            -- 这一帧之后还可能被回滚重算, 先记下来, 过一段时间再复核
++                            NETPLAY.desync_pending = NETPLAY.desync_pending or {}
++                            NETPLAY.desync_pending[f] = remote
++                        end
++                    end
++                    NETPLAY.net.pending_hash[f] = nil
++                end
++            end
++        end
++        -- 复核: 等 600 帧之后再看最终 snap_hash, 仍然不同才算真的 desync
++        if NETPLAY.desync_pending ~= nil then
++            for f, remote in pairs(NETPLAY.desync_pending) do
++                if frame >= f + 600 then
++                    local final_hash = NETPLAY.snap_hash[f]
++                    if final_hash ~= nil
++                    and math.floor(final_hash) % 4294967296 ~= remote then
++                        NETPLAY.desync_count = (NETPLAY.desync_count or 0) + 1
++                        if NETPLAY.desync_count <= 8
++                        and os.getenv("NETPLAY_UDP_HASHCHECK") == "1" then
++                            print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
++                                f, math.floor(final_hash) % 4294967296, remote))
++                        end
++                    end
++                    NETPLAY.desync_pending[f] = nil
++                end
++            end
++        end
++        if NETPLAY.root_at ~= nil and NETPLAY.root_at_printed ~= true
++        and frame >= (tonumber(os.getenv("NETPLAY_UDP_ROOTFRAME") or "0") + (NETPLAY.max_snapshot or 120) + 1) then
++            NETPLAY.root_at_printed = true
++            for name, h in pairs(NETPLAY.root_at) do
++                print(string.format("[root] %s %08X", name, h % 4294967296))
++            end
++            local dbg = NETPLAY.dbg_at
++            if dbg ~= nil then
++                print(string.format("[dbg] rng=%s", tostring(dbg.rng)))
++                for _,line in ipairs(dbg.proj) do
++                    print("[dbg] proj " .. line)
++                end
++                for nm,val in pairs(dbg.scalar) do
++                    print("[dbg] scalar " .. nm .. " " .. tostring(val))
++                end
++            end
++        end
++        -- 只打印已经出了快照窗口的帧, 这种 hash 才是最终值
++        local stable_frame = frame - (NETPLAY.max_snapshot or 120) - 120
++        if os.getenv("NETPLAY_UDP_LOG") == "1"
++        and stable_frame >= 0 and stable_frame % 60 == 0
++        and NETPLAY.last_stable_log ~= stable_frame then
++            NETPLAY.last_stable_log = stable_frame
++            print(string.format("[net] conf=%d rb=%d fail=%d desync=%d maxdist=%d",
++                confirmed, NETPLAY.rollback_count,
++                NETPLAY.rollback_fail or 0, NETPLAY.desync_count or 0,
++                NETPLAY.max_rb_dist or 0))
++        end
++    elseif not NETPLAY.online then
+         NETPLAY.confirmed_frame = frame
+         netplay_events_confirm(frame)
+         netplay_events_drop_until(frame)
+     end
+     netplay_snapshot_gc()
+ end
++-- 对方输入领先太多时, 一帧内多跑几步追上去(最多 8 步)
++function netplay_advance()
++    netplay_advance_step()
++    if NETPLAY.net == nil or NETPLAY.net.state ~= "ready" then
++        return
++    end
++    if os.getenv("NETPLAY_NO_CATCHUP") == "1" then
++        return
++    end
++    local caught = 0
++    while caught < 8 and (NETPLAY.net.remote_max or 0) - NETPLAY.frame > 2 do
++        netplay_advance_step()
++        caught = caught + 1
++    end
++end
+ function netplay_snapshot_gc()
+     local oldest = NETPLAY.frame - NETPLAY.max_snapshot
+     if oldest <= 0 then
+@@ -384,8 +726,47 @@ function netplay_snapshot_gc()
+     end
+     for f in pairs(NETPLAY.snapshot) do
+         if f < oldest and f < (NETPLAY.confirmed_frame or 0) - 2 then
++            if f % 60 == 0 then
++                if os.getenv("NETPLAY_ROOTDUMP") == "1" and NETPLAY.snapshot[f] ~= nil then
++                    local world = NETPLAY.snapshot[f]
++                    local out = {}
++                    for i,name in ipairs(NETPLAY.root_obj_names) do
++                        out[#out + 1] = string.format("%s=%08X", name,
++                            netplay_hash_obj(world.objs[i] or {}) % 4294967296)
++                    end
++                    for i,item in ipairs(world.proj.L or {}) do
++                        out[#out + 1] = string.format("proj.L.%d=%08X", i,
++                            netplay_hash_projectile(item) % 4294967296)
++                    end
++                    for i,item in ipairs(world.proj.R or {}) do
++                        out[#out + 1] = string.format("proj.R.%d=%08X", i,
++                            netplay_hash_projectile(item) % 4294967296)
++                    end
++                    for name,value in pairs(world.scalars) do
++                        if type(value) == "number" then
++                            out[#out + 1] = string.format("%s=%.0f", name, value)
++                        end
++                    end
++                    out[#out + 1] = "rng.sim=" .. tostring(world.rng.sim)
++                    table.sort(out)
++                    love.filesystem.write("roots_" .. f .. "_" ..
++                        (os.getenv("NETPLAY_UDP_SIDE") or "?") .. ".txt",
++                        table.concat(out,"\n"))
++                end
++                if os.getenv("NETPLAY_SNAP_AUTODUMP") == "1" and NETPLAY.snapshot[f] ~= nil then
++                    local lines = netplay_snapshot_lines(NETPLAY.snapshot[f])
++                    love.filesystem.write("snapf_" .. f .. "_" ..
++                        (os.getenv("NETPLAY_UDP_SIDE") or "?") .. ".txt",
++                        table.concat(lines,"\n"))
++                end
++                -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
++                NETPLAY.snap_hash[f] = netplay_snapshot_text_hash(NETPLAY.snapshot[f])
++            end
+             NETPLAY.snapshot[f] = nil
+             NETPLAY.hash[f] = nil
++            if f < NETPLAY.frame - 2000 then
++                NETPLAY.snap_hash[f] = nil
++            end
+         end
+     end
+ end
+@@ -403,6 +784,7 @@ function netplay_restore_frame(target)
+ end
+ -- 从当前帧往后重算到 to(含)
+ function netplay_resim_frames(from,to)
++    NETPLAY.resimulating = true
+     for frame = from + 1,to do
+         NETPLAY.frame = frame
+         netplay_fx_rng_reseed(frame,0)
+@@ -417,6 +799,7 @@ function netplay_resim_frames(from,to)
+         NETPLAY.snapshot[frame] = netplay_snapshot_world(frame)
+         NETPLAY.resim_frame_count = NETPLAY.resim_frame_count + 1
+     end
++    NETPLAY.resimulating = false
+     netplay_events_drop_until(NETPLAY.events_confirmed or 0)
+ end
+ -- 回滚到 target 并重算回原来的当前帧
+@@ -463,7 +846,249 @@ function netplay_scene_preset()
+     if NETPLAY_SELFTEST_MODE then
+         netplay_selftest_boot()
+     end
+-    if GAME_MODE == 2 and NETPLAY_ONLINE_ENABLED then
++    if NETPLAY_VFX_TEST_MODE then
++        netplay_vfxtest_boot()
++    end
++    if NETPLAY_LOCAL_TEST_MODE then
++        -- 本地训练: 强制离线
++    elseif os.getenv("NETPLAY_UDP_PEER") ~= nil then
++        netplay_enable(true)
++        netplay_net_start_from_env()
++    elseif GAME_MODE == 2 and NETPLAY_ONLINE_ENABLED then
+         netplay_enable(true)
+     end
++end
++-- 统计当前世界快照里还剩多少"行为引用"(用于判断离可序列化还差多少)
++function netplay_audit_world()
++    local stats = {
++        objects = 0,
++        function_refs = 0,
++        userdata_refs = 0,
++        object_refs = 0,
++        animation_refs = 0,
++        vfx_objects = 0,
++        projectile_objects = 0
++    }
++    local function visit_object(obj)
++        for k,v in pairs(obj) do
++            local t = type(v)
++            if t == "function" then
++                stats.function_refs = stats.function_refs + 1
++            elseif t == "userdata" then
++                stats.userdata_refs = stats.userdata_refs + 1
++            elseif t == "table" then
++                if netplay_key_is_container(k) then
++                    for i = 1,#v do
++                        visit_object(v[i])
++                    end
++                elseif type(k) == "string" and k:find("animation",1,true) then
++                    stats.animation_refs = stats.animation_refs + 1
++                elseif not netplay_table_is_pure(v) then
++                    stats.object_refs = stats.object_refs + 1
++                end
++            end
++        end
++    end
++    for i = 1,#NETPLAY.root_obj_names do
++        local obj = _G[NETPLAY.root_obj_names[i]]
++        if obj ~= nil then
++            stats.objects = stats.objects + 1
++            visit_object(obj)
++        end
++    end
++    for _,side in ipairs({"L","R"}) do
++        local char = netplay_side_char(side)
++        for _,tn in ipairs(NETPLAY_VFX_TABLES) do
++            stats.vfx_objects = stats.vfx_objects + #char[tn]
++        end
++        for _,tn in ipairs(NETPLAY_PROJECTILE_TABLES) do
++            stats.projectile_objects = stats.projectile_objects + #char[tn]
++        end
++    end
++    return stats
++end
++-- 联机: 从环境变量读配置并开会话
++--   NETPLAY_UDP_PEER=ip:port   NETPLAY_UDP_BIND=ip:port   NETPLAY_UDP_SIDE=L|R   NETPLAY_UDP_DELAY=2
++function netplay_net_start_from_env()
++    local peer = os.getenv("NETPLAY_UDP_PEER")
++    if peer == nil then
++        return false
++    end
++    local peer_ip, peer_port = peer:match("^([^:]+):(%d+)$")
++    local bind = os.getenv("NETPLAY_UDP_BIND") or "0.0.0.0:28961"
++    local bind_ip, bind_port = bind:match("^([^:]+):(%d+)$")
++    local side = os.getenv("NETPLAY_UDP_SIDE") or "L"
++    local delay = tonumber(os.getenv("NETPLAY_UDP_DELAY") or "2")
++    if peer_ip == nil or bind_ip == nil then
++        print("[netplay] bad NETPLAY_UDP_PEER/BIND")
++        return false
++    end
++    local transport = require("scenes.game_scene.netplay.transport")
++    local net_session = require("scenes.game_scene.netplay.net_session")
++    local sock, err = transport.new()
++    if sock == nil then
++        print("[netplay] transport unavailable: " .. tostring(err))
++        return false
++    end
++    local ok, oerr = sock:open(bind_ip, tonumber(bind_port))
++    if not ok then
++        print("[netplay] bind failed: " .. tostring(oerr))
++        return false
++    end
++    local session_id = tonumber(os.getenv("NETPLAY_UDP_SESSION") or "0") or 0
++    if session_id == 0 then
++        session_id = 0x40000000 + (os.time() % 0x3FFFFFFF)
++    end
++    local net = net_session.new(sock, {
++        remote_ip = peer_ip,
++        remote_port = tonumber(peer_port),
++        local_side = side,
++        input_delay = delay,
++        session = session_id,
++        char_l = 4,
++        char_r = 4,
++        name = side
++    })
++    net.on_hash = function(frame, remote_hash)
++        local h = NETPLAY.hash[frame]
++        if h == nil then
++            return
++        end
++        if frame > NETPLAY.frame - (NETPLAY.max_snapshot or 120) - 1 then
++            return
++        end
++        local local_hash = math.floor(h) % 4294967296
++        if local_hash ~= remote_hash then
++            NETPLAY.desync_count = (NETPLAY.desync_count or 0) + 1
++            if NETPLAY.desync_count <= 8 then
++                print(string.format("[net] DESYNC frame=%d local=%08X remote=%08X",
++                    frame, local_hash, remote_hash))
++            end
++        end
++    end
++    net:set_latency(tonumber(os.getenv("NETPLAY_UDP_LATENCY_MS") or "0"))
++    if os.getenv("NETPLAY_UDP_BOT") == "1" then
++        NETPLAY.bot = true
++    end
++    NETPLAY.net = net
++    NETPLAY.online = true
++    NETPLAY.local_side = side
++    -- 关键: 游戏自己的控制器分配用的是 NETWORK_MATCH_SIDE(默认写死 "L"),
++    -- 非 L 侧会把键盘分配给对面, 本地这边拿到的是 {"network"} 控制器,
++    -- 采样出来就是 0/残值, 表现为 hold 指令一帧按下一帧松开
++    NETWORK_MATCH_SIDE = side
++    NETWORK_OTHER_SIDE = (side == "L") and "R" or "L"
++    if INPUT_SYS_CURRENT_CONTROLLER[side] == nil then
++        INPUT_SYS_CURRENT_CONTROLLER[side] = {"keyboard"}
++    end
++    net:start_handshake()
++    print(string.format("[netplay] udp bind=%s:%s peer=%s:%s side=%s session=%08X",
++        bind_ip, bind_port, peer_ip, peer_port, side, session_id))
++    return true
++end
++-- 调试: 把某个帧的完整仿真状态写成文本, 两边 diff 用
++local function netplay_dump_value(lines,prefix,v,depth)
++    local t = type(v)
++    if t == "number" or t == "string" or t == "boolean" then
++        lines[#lines + 1] = prefix .. "=" .. tostring(v)
++    elseif t == "table" and depth <= 4 and netplay_table_is_pure(v) then
++        for k,x in pairs(v) do
++            netplay_dump_value(lines,prefix .. "." .. tostring(k),x,depth + 1)
++        end
++    end
++end
++function netplay_state_dump(frame,side)
++    local lines = {}
++    for i = 1,#NETPLAY.root_obj_names do
++        local name = NETPLAY.root_obj_names[i]
++        local obj = _G[name]
++        if obj ~= nil then
++            netplay_dump_value(lines,name,obj,0)
++        end
++    end
++    for i = 1,#NETPLAY.root_scalar_names do
++        local nm = NETPLAY.root_scalar_names[i]
++        lines[#lines + 1] = nm .. "=" .. tostring(_G[nm])
++    end
++    for _,sd in ipairs({"L","R"}) do
++        local char = netplay_side_char(sd)
++        for _,tn in ipairs(NETPLAY_PROJECTILE_TABLES) do
++            for pi = 1,#char[tn] do
++                netplay_dump_value(lines,sd .. "." .. tn .. "." .. pi,char[tn][pi],0)
++            end
++        end
++    end
++    for f = frame - 6,frame + 6 do
++        lines[#lines + 1] = string.format("input.L.%d=%s",f,tostring(NETPLAY.input["L"][f]))
++        lines[#lines + 1] = string.format("input.R.%d=%s",f,tostring(NETPLAY.input["R"][f]))
++        if NETPLAY.net ~= nil then
++            lines[#lines + 1] = string.format("used.%d=%s",f,tostring(NETPLAY.net.used[f]))
++            lines[#lines + 1] = string.format("remote.%d=%s",f,tostring(NETPLAY.net.remote_inputs[f]))
++        end
++    end
++    lines[#lines + 1] = "hold.L=" .. tostring(NETPLAY.input_hold["L"])
++    lines[#lines + 1] = "hold.R=" .. tostring(NETPLAY.input_hold["R"])
++    lines[#lines + 1] = "rng=" .. tostring(NETPLAY.sim_rng.s)
++    table.sort(lines)
++    love.filesystem.write("state_" .. side .. ".txt",table.concat(lines,"\n"))
++    print(string.format("[net] state dump frame=%d side=%s lines=%d",frame,side,#lines))
++end
++-- 调试: 把某一帧的快照内容写成文本(不受回滚时机影响, 双方可比)
++-- 快照 -> 排序后的文本行(和 dump 同一套规则)
++function netplay_snapshot_lines(world)
++    local lines = {}
++    for i,name in ipairs(NETPLAY.root_obj_names) do
++        netplay_dump_value(lines,name,world.objs[i] or {},0)
++    end
++    for name,value in pairs(world.scalars) do
++        lines[#lines + 1] = name .. "=" .. tostring(value)
++    end
++    for i,item in ipairs(world.proj.L or {}) do
++        netplay_dump_value(lines,"proj.L." .. i,item,0)
++    end
++    for i,item in ipairs(world.proj.R or {}) do
++        netplay_dump_value(lines,"proj.R." .. i,item,0)
++    end
++    lines[#lines + 1] = "rng.sim=" .. tostring(world.rng.sim)
++    lines[#lines + 1] = "rng.fx=" .. tostring(world.rng.fx)
++    lines[#lines + 1] = "side_rng.L=" .. tostring(world.side_rng.L and world.side_rng.L.s)
++    lines[#lines + 1] = "side_rng.R=" .. tostring(world.side_rng.R and world.side_rng.R.s)
++    table.sort(lines)
++    return lines
++end
++function netplay_snapshot_text_hash(world)
++    local lines = netplay_snapshot_lines(world)
++    local h = 2166136261
++    for i = 1,#lines do
++        h = netplay_hash_string(h,lines[i])
++        h = netplay_hash_mix(h,i)
++    end
++    return h
++end
++function netplay_dump_snapshot(frame,side)
++    local world = NETPLAY.snapshot[frame]
++    if world == nil then
++        return false
++    end
++    local lines = {}
++    for i,name in ipairs(NETPLAY.root_obj_names) do
++        netplay_dump_value(lines,name,world.objs[i] or {},0)
++    end
++    for name,value in pairs(world.scalars) do
++        lines[#lines + 1] = name .. "=" .. tostring(value)
++    end
++    for i,item in ipairs(world.proj.L or {}) do
++        netplay_dump_value(lines,"proj.L." .. i,item,0)
++    end
++    for i,item in ipairs(world.proj.R or {}) do
++        netplay_dump_value(lines,"proj.R." .. i,item,0)
++    end
++    lines[#lines + 1] = "rng.sim=" .. tostring(world.rng.sim)
++    lines[#lines + 1] = "rng.fx=" .. tostring(world.rng.fx)
++    lines[#lines + 1] = "side_rng.L=" .. tostring(world.side_rng.L and world.side_rng.L.s)
++    lines[#lines + 1] = "side_rng.R=" .. tostring(world.side_rng.R and world.side_rng.R.s)
++    table.sort(lines)
++    love.filesystem.write("snap_" .. side .. ".txt",table.concat(lines,"\n"))
++    print(string.format("[net] snapshot dump frame=%d side=%s lines=%d",frame,side,#lines))
++    return true
+ end
+\ No newline at end of file
+diff --git a/scenes/game_scene/netplay/state.lua b/scenes/game_scene/netplay/state.lua
+index eb2ece0a..cf4921c5 100644
+--- a/scenes/game_scene/netplay/state.lua
++++ b/scenes/game_scene/netplay/state.lua
+@@ -8,6 +8,44 @@
+ --   应用队列(装闭包)                 -> 浅拷贝数组(元素按引用)
+ local state_bit = require("bit")
+ 
++-- 设计约束: 角色/舞台字段不允许直接引用 *_data_* 全局表(box 类字段在赋值端已经复制)
++-- 这里只在开发期断言一次; 运行期恢复一律原地写, 不再逐表检查
++function netplay_assert_no_shared_data()
++    local data = setmetatable({},{__mode = "k"})
++    local function rec(t,depth)
++        if type(t) ~= "table" or depth > 6 or data[t] then
++            return
++        end
++        data[t] = true
++        for _,v in pairs(t) do
++            if type(v) == "table" then
++                rec(v,depth + 1)
++            end
++        end
++    end
++    for name,value in pairs(_G) do
++        if type(name) == "string" and type(value) == "table"
++        and name:find("_data_",1,true) then
++            rec(value,0)
++        end
++    end
++    local bad = 0
++    for i = 1,#NETPLAY.root_obj_names do
++        local root = NETPLAY.root_obj_names[i]
++        local obj = _G[root]
++        if obj ~= nil then
++            for k,v in pairs(obj) do
++                if type(v) == "table" and data[v]
++                and not netplay_key_is_behavior(k)
++                and not netplay_key_is_container(k) then
++                    bad = bad + 1
++                    print(string.format("[netplay] shared data alias: %s.%s", root, tostring(k)))
++                end
++            end
++        end
++    end
++    return bad
++end
+ NETPLAY_CONTAINER_KEYS = {
+     projectile_front_table = true,
+     projectile_back_table = true,
+@@ -21,12 +59,8 @@ NETPLAY_CONTAINER_KEYS = {
+     VFX_hit_back_table = true,
+     VFX_black_overlay_table = true
+ }
+-NETPLAY_REF_LIST_KEYS = {
+-    camera_active_application_table = true,
+-    wallstick_char_obj_active_application_table = true,
+-    wallstick_stage_obj_active_application_table = true,
+-    wallbreak_active_application_table = true
+-}
++-- 应用队列现在是纯数据命令(见 netplay/commands.lua), 不再按引用数组处理
++NETPLAY_REF_LIST_KEYS = {}
+ function netplay_key_is_container(k)
+     return type(k) == "string" and NETPLAY_CONTAINER_KEYS[k] == true
+ end
+@@ -75,6 +109,23 @@ function netplay_table_is_pure(v,depth)
+     end
+     return true
+ end
++-- box 类字段(hurtbox/pushbox/anchor)必须每次赋值都是新表, 不能和 _data_ 共享
++function netplay_copy_box(v)
++    if type(v) ~= "table" then
++        return v
++    end
++    local res = {}
++    for k,x in pairs(v) do
++        if type(x) == "table" then
++            res[k] = netplay_copy_box(x)
++        else
++            res[k] = x
++        end
++    end
++    return res
++end
++-- 可读源里用这个名字(游戏侧命名习惯)
++common_game_scene_copy_box = netplay_copy_box
+ function netplay_deepcopy(v)
+     if type(v) ~= "table" then
+         return v
+@@ -92,6 +143,10 @@ function netplay_snapshot_obj(obj)
+         local t = type(v)
+         if t == "number" or t == "string" or t == "boolean" then
+             snap[k] = v
++        elseif t == "function" then
++            -- 招式会往角色身上挂函数(命中特效插入函数等), 回滚必须能把它们也恢复,
++            -- 否则会残留上一招的特效/动作
++            snap[k] = v
+         elseif t == "table" then
+             if netplay_key_is_container(k) then
+                 -- 容器单独处理
+@@ -135,6 +190,28 @@ function netplay_restore_pure_table(dst,src)
+         end
+     end
+ end
++-- 纯表原地恢复: 保留子表身份, 不破坏多引用(动画表被多处引用)
++function netplay_restore_pure_in_place(dst,src)
++    for k,v in pairs(src) do
++        if type(v) == "table" then
++            local dv = dst[k]
++            if type(dv) == "table"
++            and getmetatable(dv) == nil
++            then
++                netplay_restore_pure_in_place(dv,v)
++            else
++                dst[k] = netplay_deepcopy(v)
++            end
++        else
++            dst[k] = v
++        end
++    end
++    for k in pairs(dst) do
++        if src[k] == nil then
++            dst[k] = nil
++        end
++    end
++end
+ -- 快照 -> 原地恢复(保持对象身份, 闭包捕获的 self 不会失效)
+ function netplay_restore_obj(obj,snap)
+     for k,v in pairs(snap) do
+@@ -143,9 +220,13 @@ function netplay_restore_obj(obj,snap)
+             and not netplay_key_is_behavior(k)
+             and not netplay_key_is_ref_list(k)
+         if restore_in_place then
+-            -- 必须给一份新的纯表: 角色表里的 hurtbox_table/pushbox 等是直接引用
+-            -- 全局 config 表的, 原地写会改坏全局数据
+-            obj[k] = netplay_deepcopy(v)
++            local dst = obj[k]
++            if type(dst) == "table" and getmetatable(dst) == nil then
++                -- 原地恢复: 动画表/子对象被多处引用时, 身份必须保持不变
++                netplay_restore_pure_in_place(dst,v)
++            else
++                obj[k] = netplay_deepcopy(v)
++            end
+         elseif type(v) == "table" and netplay_key_is_ref_list(k) then
+             local list = {}
+             for i = 1,#v do
+diff --git a/scenes/game_scene/netplay/transport.lua b/scenes/game_scene/netplay/transport.lua
+new file mode 100644
+index 00000000..ab120121
+--- /dev/null
++++ b/scenes/game_scene/netplay/transport.lua
+@@ -0,0 +1,178 @@
++-- UDP 传输层(Windows / LuaJIT FFI, 无第三方依赖)
++-- 用法:
++--   local transport = require("scenes.game_scene.netplay.transport")
++--   local s = transport.new()
++--   s:open("0.0.0.0", 28961)
++--   s:send_to("100.107.251.49", 28960, data)
++--   local list = s:poll()
++local ffi = require("ffi")
++
++pcall(ffi.cdef, [[
++typedef unsigned short u_short;
++typedef unsigned int u_int;
++typedef unsigned int u_long;
++typedef struct in_addr { u_long s_addr; } in_addr;
++typedef struct sockaddr_in {
++    short sin_family;
++    u_short sin_port;
++    in_addr sin_addr;
++    char sin_zero[8];
++} sockaddr_in;
++typedef struct sockaddr { u_short sa_family; char sa_data[14]; } sockaddr;
++typedef struct fd_set { u_int fd_count; uint64_t fd_array[64]; } fd_set;
++typedef struct timeval { long tv_sec; long tv_usec; } timeval;
++typedef struct WSAData {
++    u_short wVersion;
++    u_short wHighVersion;
++    char szDescription[257];
++    char szSystemStatus[129];
++    u_short iMaxSockets;
++    u_short iMaxUdpDg;
++    char* lpVendorInfo;
++} WSAData;
++
++unsigned long __stdcall WSAStartup(unsigned short wVersionRequested, WSAData* lpWSAData);
++int __stdcall WSAGetLastError(void);
++u_long __stdcall inet_addr(const char* cp);
++char* __stdcall inet_ntoa(struct in_addr in);
++u_short __stdcall htons(u_short hostshort);
++u_short __stdcall ntohs(u_short netshort);
++uint64_t __stdcall socket(int af, int type, int protocol);
++int __stdcall bind(uint64_t s, const struct sockaddr* name, int namelen);
++int __stdcall sendto(uint64_t s, const char* buf, int len, int flags, const struct sockaddr* to, int tolen);
++int __stdcall recvfrom(uint64_t s, char* buf, int len, int flags, struct sockaddr* from, int* fromlen);
++int __stdcall select(int nfds, fd_set* readfds, fd_set* writefds, fd_set* exceptfds, const struct timeval* timeout);
++int __stdcall ioctlsocket(uint64_t s, long cmd, u_long* argp);
++int __stdcall closesocket(uint64_t s);
++]])
++
++local ws2 = ffi.load("ws2_32")
++local started = false
++local WSAEWOULDBLOCK = 10035
++local FIONBIO = 0x8004667E
++
++local M = {}
++local Socket = {}
++Socket.__index = Socket
++
++local function ensure_started()
++    if started then
++        return true
++    end
++    local wsa = ffi.new("WSAData")
++    local r = ws2.WSAStartup(0x0202, wsa)
++    if r ~= 0 then
++        return false, "WSAStartup " .. tostring(r)
++    end
++    started = true
++    return true
++end
++
++local function make_addr(ip, port)
++    local addr = ffi.new("sockaddr_in")
++    addr.sin_family = 2
++    addr.sin_port = ws2.htons(port)
++    addr.sin_addr.s_addr = ws2.inet_addr(ip)
++    if addr.sin_addr.s_addr == 0xFFFFFFFF then
++        return nil, "bad ip " .. tostring(ip)
++    end
++    return addr
++end
++
++function M.available()
++    return ensure_started()
++end
++function M.new()
++    local ok, err = ensure_started()
++    if not ok then
++        return nil, err
++    end
++    local self = setmetatable({}, Socket)
++    self.buf = ffi.new("char[2048]")
++    self.from = ffi.new("sockaddr_in")
++    self.from_len = ffi.new("int[1]")
++    self.set = ffi.new("fd_set")
++    self.tv = ffi.new("timeval", 0, 0)
++    self.recv_error = nil
++    return self
++end
++function Socket:open(bind_ip, bind_port)
++    local addr, err = make_addr(bind_ip, bind_port)
++    if not addr then
++        return false, err
++    end
++    self:close()
++    local s = ws2.socket(2, 2, 0)
++    if s == 0 or s == 0xFFFFFFFFFFFFFFFFULL then
++        return false, "socket " .. tostring(ws2.WSAGetLastError())
++    end
++    local br = ws2.bind(s, ffi.cast("struct sockaddr*", addr), ffi.sizeof("sockaddr_in"))
++    if br ~= 0 then
++        local e = ws2.WSAGetLastError()
++        ws2.closesocket(s)
++        return false, "bind " .. tostring(e)
++    end
++    self.sock = s
++    self.addr = addr
++    self.port = bind_port
++    return true
++end
++function Socket:send_to(ip, port, data)
++    if self.sock == nil then
++        return false, "not open"
++    end
++    local addr, err = make_addr(ip, port)
++    if not addr then
++        return false, err
++    end
++    local n = ws2.sendto(self.sock, data, #data, 0,
++        ffi.cast("struct sockaddr*", addr), ffi.sizeof("sockaddr_in"))
++    if n < 0 then
++        return false, "sendto " .. tostring(ws2.WSAGetLastError())
++    end
++    return true
++end
++function Socket:_readable()
++    self.set.fd_count = 1
++    self.set.fd_array[0] = self.sock
++    return ws2.select(0, self.set, nil, nil, self.tv) > 0
++end
++function Socket:poll(max_packets)
++    local out = {}
++    if self.sock == nil then
++        return out
++    end
++    max_packets = max_packets or 128
++    for _ = 1,max_packets do
++        if not self:_readable() then
++            break
++        end
++        self.from_len[0] = ffi.sizeof("sockaddr_in")
++        local n = ws2.recvfrom(self.sock, self.buf, 2048, 0,
++            ffi.cast("struct sockaddr*", self.from), self.from_len)
++        if n <= 0 then
++            local e = ws2.WSAGetLastError()
++            if e ~= WSAEWOULDBLOCK then
++                self.recv_error = e
++            end
++            break
++        end
++        out[#out + 1] = {
++            data = ffi.string(self.buf, n),
++            ip = ffi.string(ws2.inet_ntoa(self.from.sin_addr)),
++            port = tonumber(ws2.ntohs(self.from.sin_port))
++        }
++    end
++    return out
++end
++function Socket:close()
++    if self.sock ~= nil then
++        ws2.closesocket(self.sock)
++        self.sock = nil
++        self.addr = nil
++    end
++end
++function Socket:is_open()
++    return self.sock ~= nil
++end
++return M
+\ No newline at end of file
+diff --git a/scenes/game_scene/netplay/udptest.lua b/scenes/game_scene/netplay/udptest.lua
+new file mode 100644
+index 00000000..dd438e9b
+--- /dev/null
++++ b/scenes/game_scene/netplay/udptest.lua
+@@ -0,0 +1,250 @@
++-- UDP 回环自检: 同一进程开两个 socket, 走完整握手 + 输入冗余 + 丢包恢复
++-- 触发: NETPLAY_UDP_TEST=1
++io.stdout:setvbuf("no")
++local transport = require("scenes.game_scene.netplay.transport")
++local protocol = require("scenes.game_scene.netplay.protocol")
++
++local function log(fmt, ...)
++    print(string.format("[udp test] " .. fmt, ...))
++end
++
++function netplay_udptest_run()
++    print("[udp test] start")
++    local port_a, port_b = 28961, 28960
++    local a = transport.new()
++    local b = transport.new()
++    if not a or not b then
++        log("transport unavailable")
++        return false
++    end
++    local ok, err = a:open("127.0.0.1", port_a)
++    if not ok then log("open A failed: %s", tostring(err)) return false end
++    ok, err = b:open("127.0.0.1", port_b)
++    if not ok then log("open B failed: %s", tostring(err)) return false end
++    log("sockets: A=%d B=%d", port_a, port_b)
++
++    local pass, fail = 0, 0
++    local function check(name, cond, detail)
++        if cond then
++            pass = pass + 1
++            log("PASS %s %s", name, detail or "")
++        else
++            fail = fail + 1
++            log("FAIL %s %s", name, detail or "")
++        end
++    end
++
++    -- 1) 握手: A -> HELLO, B -> HELLO_ACK, A 收到
++    local session = 0xC0FFEE
++    local hello = protocol.pkt_hello(protocol.TYPE.HELLO, 1, session, 4, 4, "LP")
++    a:send_to("127.0.0.1", port_b, hello)
++    local got = nil
++    for _ = 1, 200 do
++        for _, p in ipairs(b:poll()) do
++            local pkt = protocol.decode(p.data)
++            if pkt and pkt.type == protocol.TYPE.HELLO then
++                got = protocol.read_hello(pkt)
++            end
++        end
++        if got then break end
++        love.timer.sleep(0.002)
++    end
++    check("hello", got ~= nil and got.session == session,
++        got and string.format("session=%X charL=%d", got.session, got.char_l) or "timeout")
++    local ack = protocol.pkt_hello(protocol.TYPE.HELLO_ACK, 2, session, 4, 4, "RP")
++    b:send_to("127.0.0.1", port_a, ack)
++    local ack_got = nil
++    for _ = 1, 200 do
++        for _, p in ipairs(a:poll()) do
++            local pkt = protocol.decode(p.data)
++            if pkt and pkt.type == protocol.TYPE.HELLO_ACK then
++                ack_got = protocol.read_hello(pkt)
++            end
++        end
++        if ack_got then break end
++        love.timer.sleep(0.002)
++    end
++    check("hello_ack", ack_got ~= nil and ack_got.session == session, "ack")
++
++    -- 2) 输入冗余: A 每帧发最近 3 帧, 人为丢 20% 的包, B 应该能补到全部帧
++    local sent = 0
++    local dropped = 0
++    -- 确定性丢包: 每 11 个包里丢 1 个, 单帧有 3 份冗余, 应能全部补回
++    local function should_drop(frame, back)
++        return ((frame * 3 + back) % 11) == 0
++    end
++    local received = {}
++    local frames = 120
++    local last_masks = {}
++    for frame = 1, frames do
++        last_masks[frame] = frame * 3
++        for back = 0, 2 do
++            local f = frame - back
++            if f >= 1 then
++                local pkt = protocol.pkt_input(frame * 10 + back, f, last_masks[f])
++                if should_drop(frame, back) then
++                    dropped = dropped + 1
++                else
++                    a:send_to("127.0.0.1", port_b, pkt)
++                    sent = sent + 1
++                end
++            end
++        end
++        for _, p in ipairs(b:poll()) do
++            local pkt = protocol.decode(p.data)
++            if pkt and pkt.type == protocol.TYPE.INPUT then
++                local inp = protocol.read_input(pkt)
++                if inp then
++                    received[inp.frame] = inp.mask
++                end
++            end
++        end
++    end
++    -- 收尾再抽一次(网络里可能还有)
++    for _ = 1, 50 do
++        local any = false
++        for _, p in ipairs(b:poll()) do
++            any = true
++            local pkt = protocol.decode(p.data)
++            if pkt and pkt.type == protocol.TYPE.INPUT then
++                local inp = protocol.read_input(pkt)
++                if inp then received[inp.frame] = inp.mask end
++            end
++        end
++        if not any then break end
++        love.timer.sleep(0.002)
++    end
++    local missing = 0
++    for frame = 1, frames do
++        if received[frame] ~= last_masks[frame] then
++            missing = missing + 1
++        end
++    end
++    check("input redundancy", missing == 0,
++        string.format("frames=%d sent=%d dropped=%d missing=%d", frames, sent, dropped, missing))
++
++    -- 3) ping/pong 往返
++    local t0 = 1234
++    a:send_to("127.0.0.1", port_b, protocol.pkt_ping(protocol.TYPE.PING, 900, t0))
++    local pong = nil
++    for _ = 1, 200 do
++        for _, p in ipairs(b:poll()) do
++            local pkt = protocol.decode(p.data)
++            if pkt and pkt.type == protocol.TYPE.PING then
++                b:send_to("127.0.0.1", port_a, protocol.pkt_ping(protocol.TYPE.PONG, 901, protocol.read_t(pkt)))
++            end
++        end
++        for _, p in ipairs(a:poll()) do
++            local pkt = protocol.decode(p.data)
++            if pkt and pkt.type == protocol.TYPE.PONG then
++                pong = protocol.read_t(pkt)
++            end
++        end
++        if pong then break end
++        love.timer.sleep(0.002)
++    end
++    check("ping/pong", pong == t0, tostring(pong))
++
++    -- 4) 坏包/短包不应崩溃
++    a:send_to("127.0.0.1", port_b, "XX")
++    a:send_to("127.0.0.1", port_b, "NP\1\3\0\0")
++    local bad_ok = true
++    for _, p in ipairs(b:poll()) do
++        local pkt, e = protocol.decode(p.data)
++        if pkt == nil and e == nil then bad_ok = false end
++    end
++    check("bad packet", bad_ok, "no crash")
++
++    a:close()
++    b:close()
++    log("RESULT pass=%d fail=%d", pass, fail)
++    return fail == 0
++end
++-- 会话层测试: 握手 + 输入交换 + 迟到输入触发回滚
++function netplay_udptest_session()
++    local NS = require("scenes.game_scene.netplay.net_session")
++    local a = transport.new()
++    local b = transport.new()
++    local port_a, port_b = 28971, 28970
++    if not a:open("127.0.0.1", port_a) or not b:open("127.0.0.1", port_b) then
++        log("session sockets failed")
++        return false
++    end
++    local A = NS.new(a, {remote_ip = "127.0.0.1", remote_port = port_b,
++        local_side = "L", session = 0x1111, input_delay = 2, name = "L"})
++    local B = NS.new(b, {remote_ip = "127.0.0.1", remote_port = port_a,
++        local_side = "R", session = 0x2222, input_delay = 2, name = "R"})
++    local now = 0
++    local function pump()
++        now = now + 0.002
++        A:update(now)
++        B:update(now)
++    end
++    A:start_handshake()
++    local hs = false
++    for _ = 1, 500 do
++        pump()
++        if A:ready() and B:ready() then hs = true break end
++        love.timer.sleep(0.002)
++    end
++    log("%s session handshake %s", hs and "PASS" or "FAIL",
++        string.format("A=%s B=%s", A.state, B.state))
++    if not hs then
++        a:close() b:close()
++        return false
++    end
++
++    local ok = true
++    local function check(name, cond, detail)
++        log("%s %s %s", cond and "PASS" or "FAIL", name, detail or "")
++        if not cond then ok = false end
++    end
++
++    -- 正常帧: 双方都准时发, A 应能拿到 B 的真实输入
++    local delay_frames = {}
++    for f = 10, 14 do delay_frames[f] = true end
++    local held = {}
++    local used_match = 0
++    for frame = 1, 60 do
++        A.frame = frame
++        B.frame = frame
++        local mask_a = frame * 7
++        local mask_b = frame * 11
++        A:send_input(frame, mask_a)
++        if delay_frames[frame] then
++            held[#held + 1] = frame
++        else
++            B:send_input(frame, mask_b)
++        end
++        pump()
++        if frame == 15 then
++            for _, f in ipairs(held) do
++                B:send_input(f, f * 11)
++            end
++            pump()
++        end
++        local bits = A:remote_bits(frame)
++        if bits == nil then
++            bits = A:remote_bits(frame - 1) or 0
++        end
++        A:note_used("R", frame, bits)
++        if A:remote_bits(frame) == frame * 11 then
++            used_match = used_match + 1
++        end
++    end
++    local rb = A:take_rollback()
++    check("late input rollback", rb == 10, "rollback_frame=" .. tostring(rb))
++    check("inputs delivered", used_match >= 55, "matched=" .. used_match .. "/60")
++    -- 握手后 B 也应收到 A 的输入
++    local b_has = 0
++    for f = 1, 60 do
++        if B:remote_bits(f) ~= nil then b_has = b_has + 1 end
++    end
++    check("bidirectional", b_has >= 55, "B got " .. b_has .. "/60")
++    log("session stats A: sent=%d recv=%d bad=%d predicted=%d rollbacks=%d",
++        A.stats.sent, A.stats.recv, A.stats.bad, A.stats.predicted, A.stats.rollbacks)
++    a:close()
++    b:close()
++    return ok
++end
++return { run = netplay_udptest_run, session = netplay_udptest_session }
+\ No newline at end of file
+diff --git a/scenes/game_scene/netplay/vfxtest.lua b/scenes/game_scene/netplay/vfxtest.lua
+new file mode 100644
+index 00000000..6a320653
+--- /dev/null
++++ b/scenes/game_scene/netplay/vfxtest.lua
+@@ -0,0 +1,157 @@
++-- 视觉测试: 自动打几下 + 截图, 用来确认 VFX 出现位置和是否残留
++-- 触发: NETPLAY_VFX_TEST=1, 进训练场景主循环后接管 update
++NETPLAY_VFX_TEST = NETPLAY_VFX_TEST or {}
++function netplay_vfxtest_boot()
++    NETPLAY_VFX_TEST.active = false
++    NETPLAY_VFX_TEST.frame = 0
++    NETPLAY_VFX_TEST.shots = 0
++    NETPLAY_VFX_TEST.dir = love.filesystem.getSaveDirectory()
++    print("[vfx test] save dir: " .. tostring(NETPLAY_VFX_TEST.dir))
++    DEBUG_TRAINNING_TOGGLE = false
++    NETPLAY.input_frozen = true
++    NETPLAY.local_side = "L"
++    NETPLAY.online = false
++    if not NETPLAY.enabled then
++        netplay_enable(false)
++    end
++    for frame = 0,600 do
++        netplay_input_set("L",frame,0)
++        netplay_input_set("R",frame,0)
++    end
++end
++function netplay_vfxtest_should_takeover()
++    if not NETPLAY_VFX_TEST or not NETPLAY_VFX_TEST.dir then
++        return false
++    end
++    if current_update_block ~= update_game_scene_training_main then
++        return false
++    end
++    return SCENE_TIMER >= 20
++end
++function netplay_vfxtest_dump(tag)
++    for _,side in ipairs({"L","R"}) do
++        local counts = {}
++        for _,tn in ipairs(NETPLAY_VFX_TABLES) do
++            counts[#counts + 1] = tn .. "=" .. #netplay_side_char(side)[tn]
++        end
++        print("[vfx count] " .. tag .. " " .. side .. " " .. table.concat(counts, " "))
++        local ch = netplay_side_char(side)
++        print(string.format("[hp] %s %s hp=%.2f/%0.2f state=%s hitfn=%s",
++            tag, side, ch["health_gauge"][1], ch["health_gauge"][2], tostring(ch["state"]),
++            tostring(ch["hit_VFX_insert_function"] ~= nil)))
++        local char = netplay_side_char(side)
++        for _,tn in ipairs(NETPLAY_VFX_TABLES) do
++            for i = 1,#char[tn] do
++                local o = char[tn][i]
++                print(string.format("[vfx dump] %s %s %s i=%d life=%s f8=%s x=%.1f y=%.1f a=%.2f",
++                    tag,side,tn,i,tostring(o["life"]),tostring(o[8]),
++                    tonumber(o[1]) or 0,tonumber(o[2]) or 0,tonumber(o[4]) or 0))
++            end
++        end
++    end
++    for name,obj in pairs(obj_stage_game_scene_main or {}) do
++        if type(name) == "string" and name:find("VFX",1,true) then
++            print("[vfx dump] stage " .. name)
++        end
++    end
++end
++function netplay_vfxtest_shot(name,frame)
++    netplay_vfxtest_dump(name)
++    local file = "vfx_" .. name .. ".png"
++    love.graphics.captureScreenshot(file)
++    NETPLAY_VFX_TEST.shots = NETPLAY_VFX_TEST.shots + 1
++    print(string.format("[vfx test] frame=%d shot=%s vfx=%d",
++        frame,file,netplay_count_vfx()))
++end
++function netplay_vfxtest_mem_test()
++    local char = obj_char_game_scene_char_LP
++    collectgarbage("collect")
++    local h0 = collectgarbage("count")
++    local t0 = love.timer.getTime()
++    for _ = 1,100 do
++        load_game_scene_anim_char_TRM_5P(char)
++    end
++    local t1 = love.timer.getTime()
++    local h1 = collectgarbage("count")
++    print(string.format("[mem] anim 5P x100: alloc=%.1fKB total (%.2fKB/call) time=%.3fms/call",
++        h1 - h0, (h1 - h0) / 100, (t1 - t0) * 10))
++    collectgarbage("collect")
++    local h2 = collectgarbage("count")
++    local t2 = love.timer.getTime()
++    for _ = 1,100 do
++        insert_VFX_game_scene_char_burst_front(char)
++    end
++    local t3 = love.timer.getTime()
++    local h3 = collectgarbage("count")
++    print(string.format("[mem] VFX burst x100: alloc=%.1fKB total (%.2fKB/call) time=%.3fms/call",
++        h3 - h2, (h3 - h2) / 100, (t3 - t2) * 10))
++    char["VFX_common_front_table"] = {}
++    collectgarbage("collect")
++    print(string.format("[mem] heap after tests=%.1fMB", collectgarbage("count") / 1024))
++end
++function netplay_vfxtest_update()
++    local st = NETPLAY_VFX_TEST
++    st.frame = st.frame + 1
++    local f = st.frame
++    -- 先站稳
++    if f == 1 and os.getenv("NETPLAY_MEM_TEST") == "1" then
++        netplay_vfxtest_mem_test()
++    end
++    if f == 1 then
++        obj_char_game_scene_char_LP["x"] = 60
++        obj_char_game_scene_char_RP["x"] = 220
++    end
++    if f == 30 then
++        netplay_vfxtest_shot("idle",f)
++    end
++    -- 5P: 两边同时出招(测互相命中)
++    if f >= 40 and f <= 44 then
++        netplay_input_set("L",NETPLAY.frame + 1,16)
++        netplay_input_set("R",NETPLAY.frame + 1,16)
++    end
++    -- 5S / 5H
++    if f >= 70 and f <= 74 then
++        netplay_input_set("L",NETPLAY.frame + 1,32)
++    end
++    if f >= 100 and f <= 104 then
++        netplay_input_set("L",NETPLAY.frame + 1,128)
++    end
++    local prof_enabled = os.getenv("NETPLAY_PROFILE") == "1"
++    local t0 = prof_enabled and love.timer.getTime() or 0
++    local kb0 = prof_enabled and collectgarbage("count") or 0
++    netplay_advance()
++    if prof_enabled then
++        local dt = (love.timer.getTime() - t0) * 1000
++        local dkb = collectgarbage("count") - kb0
++        NETPLAY.prof_t = (NETPLAY.prof_t or 0) + dt
++        NETPLAY.prof_kb = (NETPLAY.prof_kb or 0) + dkb
++        if f % 60 == 0 then
++            print(string.format("[prof] f=%d adv=%.2fms pres=%.2fms alloc=%.1fKB/frame heap=%.1fMB",
++                f, NETPLAY.prof_t / 60, (NETPLAY.prof_p or 0) / 60, NETPLAY.prof_kb / 60,
++                collectgarbage("count") / 1024))
++            NETPLAY.prof_p = 0
++            NETPLAY.prof_t = 0
++            NETPLAY.prof_kb = 0
++        end
++    end
++    local tp0 = prof_enabled and love.timer.getTime() or 0
++    if update_game_scene_presentation ~= nil then
++        update_game_scene_presentation()
++    end
++    if prof_enabled then
++        NETPLAY.prof_p = (NETPLAY.prof_p or 0) + (love.timer.getTime() - tp0) * 1000
++    end
++    if f == 46 then
++        netplay_vfxtest_shot("hit",f)
++    end
++    if f == 120 then
++        netplay_vfxtest_shot("after_hit",f)
++    end
++    if f == 200 then
++        netplay_vfxtest_shot("after_all",f)
++    end
++    if f >= (tonumber(os.getenv("NETPLAY_VFX_FRAMES") or "") or 200) then
++        print("[vfx test] done, shots=" .. tostring(st.shots))
++        love.event.quit(0)
++    end
++end
+\ No newline at end of file
