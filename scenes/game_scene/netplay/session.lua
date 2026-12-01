@@ -284,6 +284,33 @@ function netplay_restore_world(world)
     netplay_restore_side_rng("R",world.side_rng.R)
     NETPLAY.frame = world.frame
 end
+-- 只对快照内容做 hash(不读活对象), 相同内容必然相同 hash
+function netplay_hash_snapshot(world)
+    local h = 2166136261
+    for i = 1,#NETPLAY.root_obj_names do
+        local snap = world.objs[i]
+        if snap ~= nil then
+            h = session_bit.tobit(h + netplay_hash_obj(snap) + i)
+        end
+    end
+    for name,value in pairs(world.scalars) do
+        if type(value) == "number" then
+            h = netplay_hash_number(h,value)
+        end
+    end
+    for _,side in ipairs({"L","R"}) do
+        local list = world.proj[side]
+        if list ~= nil then
+            for j = 1,#list do
+                h = session_bit.tobit(h + netplay_hash_projectile(list[j]) + j*131)
+            end
+        end
+    end
+    if world.rng ~= nil and world.rng.sim ~= nil then
+        h = netplay_hash_mix(h,world.rng.sim)
+    end
+    return h
+end
 function netplay_hash_world()
     local h = 2166136261
     for i = 1,#NETPLAY.root_obj_names do
@@ -500,7 +527,9 @@ function netplay_advance()
         end
     end
     NETPLAY.snapshot[frame] = netplay_snapshot_world(frame)
-    NETPLAY.snap_hash[frame] = NETPLAY.hash[frame]
+    if frame % 60 == 0 then
+        NETPLAY.snap_hash[frame] = netplay_hash_snapshot(NETPLAY.snapshot[frame])
+    end
     -- 本端确认帧(纯本地回滚时等于当前帧; 联网时由传输层推进)
     if NETPLAY.net ~= nil then
         local confirmed = NETPLAY.net:confirmed_frame()
@@ -528,15 +557,30 @@ function netplay_advance()
                     if local_hash ~= nil then
                         local_hash = math.floor(local_hash) % 4294967296
                         if local_hash ~= remote then
-                            NETPLAY.desync_count = (NETPLAY.desync_count or 0) + 1
-                            if NETPLAY.desync_count <= 8
-                            and os.getenv("NETPLAY_UDP_HASHCHECK") == "1" then
-                                print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
-                                    f, local_hash, remote))
-                            end
+                            -- 这一帧之后还可能被回滚重算, 先记下来, 过一段时间再复核
+                            NETPLAY.desync_pending = NETPLAY.desync_pending or {}
+                            NETPLAY.desync_pending[f] = remote
                         end
                     end
                     NETPLAY.net.pending_hash[f] = nil
+                end
+            end
+        end
+        -- 复核: 等 600 帧之后再看最终 snap_hash, 仍然不同才算真的 desync
+        if NETPLAY.desync_pending ~= nil then
+            for f, remote in pairs(NETPLAY.desync_pending) do
+                if frame >= f + 600 then
+                    local final_hash = NETPLAY.snap_hash[f]
+                    if final_hash ~= nil
+                    and math.floor(final_hash) % 4294967296 ~= remote then
+                        NETPLAY.desync_count = (NETPLAY.desync_count or 0) + 1
+                        if NETPLAY.desync_count <= 8
+                        and os.getenv("NETPLAY_UDP_HASHCHECK") == "1" then
+                            print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
+                                f, math.floor(final_hash) % 4294967296, remote))
+                        end
+                    end
+                    NETPLAY.desync_pending[f] = nil
                 end
             end
         end
@@ -583,7 +627,7 @@ function netplay_snapshot_gc()
         if f < oldest and f < (NETPLAY.confirmed_frame or 0) - 2 then
             NETPLAY.snapshot[f] = nil
             NETPLAY.hash[f] = nil
-            if f < NETPLAY.frame - 1200 then
+            if f < NETPLAY.frame - 2000 then
                 NETPLAY.snap_hash[f] = nil
             end
         end

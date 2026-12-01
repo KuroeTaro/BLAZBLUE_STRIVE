@@ -30,6 +30,15 @@ function netplay_vfxtest_should_takeover()
 end
 function netplay_vfxtest_dump(tag)
     for _,side in ipairs({"L","R"}) do
+        local counts = {}
+        for _,tn in ipairs(NETPLAY_VFX_TABLES) do
+            counts[#counts + 1] = tn .. "=" .. #netplay_side_char(side)[tn]
+        end
+        print("[vfx count] " .. tag .. " " .. side .. " " .. table.concat(counts, " "))
+        local ch = netplay_side_char(side)
+        print(string.format("[hp] %s %s hp=%.2f/%0.2f state=%s hitfn=%s",
+            tag, side, ch["health_gauge"][1], ch["health_gauge"][2], tostring(ch["state"]),
+            tostring(ch["hit_VFX_insert_function"] ~= nil)))
         local char = netplay_side_char(side)
         for _,tn in ipairs(NETPLAY_VFX_TABLES) do
             for i = 1,#char[tn] do
@@ -66,9 +75,10 @@ function netplay_vfxtest_update()
     if f == 30 then
         netplay_vfxtest_shot("idle",f)
     end
-    -- 5P
+    -- 5P: 两边同时出招(测互相命中)
     if f >= 40 and f <= 44 then
         netplay_input_set("L",NETPLAY.frame + 1,16)
+        netplay_input_set("R",NETPLAY.frame + 1,16)
     end
     -- 5S / 5H
     if f >= 70 and f <= 74 then

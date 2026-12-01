@@ -1,6 +1,6 @@
 -- [[自动生成, 请勿手改]]
 -- 人类可读源: scenes/game_scene/_source/_common/_VFX.lua
--- 源指纹: 259e68e54410
+-- 源指纹: c7105115d198
 -- 重新生成: node tools/netplay/build_game_scene_ops.js
 -- burst
 function insert_VFX_game_scene_char_burst_front(obj_char)
@@ -382,8 +382,6 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver0(active_op_side_obj_
     active_op_center_y = active_op_center_y + center_dy
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 11
     obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
     obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
@@ -441,8 +439,6 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
     active_op_center_y = active_op_center_y + center_dy
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 21
     obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
     obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
@@ -560,8 +556,6 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver0(active_op_s
     active_op_center_y = active_op_center_y + center_dy
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 13
     obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
     obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
@@ -628,8 +622,6 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     active_op_center_y = active_op_center_y + center_dy
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 21
     obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
     obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
@@ -823,8 +815,6 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver0(active_op_sid
     active_op_center_y = active_op_center_y + center_dy
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 11
     obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
     obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
@@ -883,8 +873,6 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
     active_op_center_y = active_op_center_y + center_dy
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 21
     obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
     obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
@@ -992,8 +980,6 @@ function insert_VFX_game_scene_char_blast_dynamic_ver0(active_op_side_obj_char,p
     active_op_center_y = active_op_center_y - 255*active_op_sy*active_op_side_obj_char[6]
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 11
     obj_VFX[1] = active_op_center_x
     obj_VFX[2] = active_op_center_y
@@ -1042,8 +1028,6 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
     active_op_center_y = active_op_center_y - 340*active_op_sy*active_op_side_obj_char[6]
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 21
     obj_VFX[1] = active_op_center_x
     obj_VFX[2] = active_op_center_y
@@ -1143,8 +1127,6 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver0(active_op_side_ob
     active_op_center_y = active_op_center_y - 470*active_op_sy*active_op_side_obj_char[6]
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 13
     obj_VFX[1] = active_op_center_x
     obj_VFX[2] = active_op_center_y
@@ -1201,8 +1183,6 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     active_op_center_y = active_op_center_y - 470*active_op_sy*active_op_side_obj_char[6]
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 21
     obj_VFX[1] = active_op_center_x
     obj_VFX[2] = active_op_center_y
@@ -1361,8 +1341,6 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver0(active_op_side_obj_
     active_op_center_y = active_op_center_y - 255*active_op_sy*active_op_side_obj_char[6]
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 11
     obj_VFX[1] = active_op_center_x
     obj_VFX[2] = active_op_center_y
@@ -1412,8 +1390,6 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
     active_op_center_y = active_op_center_y - 340*active_op_sy*active_op_side_obj_char[6]
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 21
     obj_VFX[1] = active_op_center_x
     obj_VFX[2] = active_op_center_y
@@ -1549,8 +1525,6 @@ function insert_VFX_game_scene_char_blast_special(active_op_side_obj_char,passiv
     }
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 26
     -- x_y_z_opacity_sx_sy_r_f
     obj_VFX["sub_obj"] = {
@@ -1639,8 +1613,6 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
     }
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 26
     -- x_y_z_opacity_sx_sy_r_f
     obj_VFX["sub_obj"] = {
@@ -1757,8 +1729,6 @@ function insert_VFX_game_scene_char_blast_special_projectile(active_op_side_obj_
     }
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 37
     -- x_y_z_opacity_sx_sy_r_f
     obj_VFX["sub_obj"] = {
@@ -1847,8 +1817,6 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
     }
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 37
     -- x_y_z_opacity_sx_sy_r_f
     obj_VFX["sub_obj"] = {
@@ -2180,8 +2148,6 @@ function insert_VFX_game_scene_char_throw_tech(active_op_side_obj_char,passive_o
     local obj_camera = obj_stage_game_scene_camera
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
-    passive_op_side_obj_char["VFX_hit_front_table"] = {}
-    passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 20
     obj_VFX[1] = (active_op_side_obj_char["x"] + passive_op_side_obj_char["x"])/2 + active_op_side_obj_char[5]*(x)
     obj_VFX[2] = (active_op_side_obj_char["y"] + passive_op_side_obj_char["y"])/2 + active_op_side_obj_char[6]*(y)
