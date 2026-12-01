@@ -904,6 +904,14 @@ function netplay_net_start_from_env()
     NETPLAY.net = net
     NETPLAY.online = true
     NETPLAY.local_side = side
+    -- 关键: 游戏自己的控制器分配用的是 NETWORK_MATCH_SIDE(默认写死 "L"),
+    -- 非 L 侧会把键盘分配给对面, 本地这边拿到的是 {"network"} 控制器,
+    -- 采样出来就是 0/残值, 表现为 hold 指令一帧按下一帧松开
+    NETWORK_MATCH_SIDE = side
+    NETWORK_OTHER_SIDE = (side == "L") and "R" or "L"
+    if INPUT_SYS_CURRENT_CONTROLLER[side] == nil then
+        INPUT_SYS_CURRENT_CONTROLLER[side] = {"keyboard"}
+    end
     net:start_handshake()
     print(string.format("[netplay] udp bind=%s:%s peer=%s:%s side=%s session=%08X",
         bind_ip, bind_port, peer_ip, peer_port, side, session_id))
