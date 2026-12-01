@@ -662,6 +662,32 @@ function netplay_snapshot_gc()
     for f in pairs(NETPLAY.snapshot) do
         if f < oldest and f < (NETPLAY.confirmed_frame or 0) - 2 then
             if f % 60 == 0 then
+                if os.getenv("NETPLAY_ROOTDUMP") == "1" and NETPLAY.snapshot[f] ~= nil then
+                    local world = NETPLAY.snapshot[f]
+                    local out = {}
+                    for i,name in ipairs(NETPLAY.root_obj_names) do
+                        out[#out + 1] = string.format("%s=%08X", name,
+                            netplay_hash_obj(world.objs[i] or {}) % 4294967296)
+                    end
+                    for i,item in ipairs(world.proj.L or {}) do
+                        out[#out + 1] = string.format("proj.L.%d=%08X", i,
+                            netplay_hash_projectile(item) % 4294967296)
+                    end
+                    for i,item in ipairs(world.proj.R or {}) do
+                        out[#out + 1] = string.format("proj.R.%d=%08X", i,
+                            netplay_hash_projectile(item) % 4294967296)
+                    end
+                    for name,value in pairs(world.scalars) do
+                        if type(value) == "number" then
+                            out[#out + 1] = string.format("%s=%.0f", name, value)
+                        end
+                    end
+                    out[#out + 1] = "rng.sim=" .. tostring(world.rng.sim)
+                    table.sort(out)
+                    love.filesystem.write("roots_" .. f .. "_" ..
+                        (os.getenv("NETPLAY_UDP_SIDE") or "?") .. ".txt",
+                        table.concat(out,"\n"))
+                end
                 if os.getenv("NETPLAY_SNAP_AUTODUMP") == "1" and NETPLAY.snapshot[f] ~= nil then
                     local lines = netplay_snapshot_lines(NETPLAY.snapshot[f])
                     love.filesystem.write("snapf_" .. f .. "_" ..
