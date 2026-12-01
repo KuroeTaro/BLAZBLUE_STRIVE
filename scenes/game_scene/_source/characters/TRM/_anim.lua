@@ -5331,19 +5331,6 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
         elseif test_input_sys_press_or_hold(hit_side_input["right"]) then
             hit_side_dx = 200
         end
-        if os.getenv("NETPLAY_THROWLOG") == "1" then
-            local vfx = hit_side_obj_char["hit_VFX_insert_function"]
-            local info = vfx and debug.getinfo(vfx) or nil
-            local arg = hit_side_obj_char["hit_VFX_insert_function_argument"]
-            print(string.format("[throw] side=%s left=%s right=%s dx=%s f=%s vfx=%s arg1=%s cacheL=%s",
-                tostring(hit_side), tostring(hit_side_input["left"]),
-                tostring(hit_side_input["right"]), tostring(hit_side_dx),
-                tostring(NETPLAY and NETPLAY.frame),
-                tostring(info and (info.name or info.linedefined)),
-                tostring(arg and arg[1]),
-                tostring(hit_side_obj_char["input_sys_cache"]
-                    and hit_side_obj_char["input_sys_cache"]["left"])))
-        end
         hurt_side_obj_char["x"] = hit_side_obj_char["x"] + hit_side_dx
         collision_pushbox_stage_relocate_x(hurt_side_obj_char)
         hit_side_obj_char["x"] = hurt_side_obj_char["x"] - hit_side_dx
@@ -5410,6 +5397,19 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
         hit_side_obj_char["hit_counter_VFX_insert_function"] = nil
         hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {}
         hit_side_obj_char["hurt_block_VFX_insert_function"] = nil
+        if os.getenv("NETPLAY_THROWLOG") == "1" then
+            local vfx = hit_side_obj_char["hit_VFX_insert_function"]
+            local info = vfx and debug.getinfo(vfx) or nil
+            local arg = hit_side_obj_char["hit_VFX_insert_function_argument"]
+            print(string.format("[throw] side=%s left=%s right=%s dx=%s f=%s vfx=%s arg1=%s cacheL=%s",
+                tostring(hit_side), tostring(hit_side_input["left"]),
+                tostring(hit_side_input["right"]), tostring(hit_side_dx),
+                tostring(NETPLAY and NETPLAY.frame),
+                tostring(info and (info.name or info.linedefined)),
+                tostring(arg and arg[1]),
+                tostring(hit_side_obj_char["input_sys_cache"]
+                    and hit_side_obj_char["input_sys_cache"]["left"])))
+        end
         -- shot_sys_oroboros
         hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
         -- draw_correction
