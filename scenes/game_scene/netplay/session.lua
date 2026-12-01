@@ -463,6 +463,10 @@ function netplay_advance()
             rb_target = 0
         end
         if rb_target ~= nil and rb_target <= NETPLAY.frame then
+            local dist = NETPLAY.frame - rb_target
+            if dist > (NETPLAY.max_rb_dist or 0) then
+                NETPLAY.max_rb_dist = dist
+            end
             if not netplay_rollback_to(rb_target) then
                 NETPLAY.rollback_fail = (NETPLAY.rollback_fail or 0) + 1
                 if NETPLAY.rollback_fail <= 5 then
@@ -611,9 +615,10 @@ function netplay_advance()
         and stable_frame >= 0 and stable_frame % 60 == 0
         and NETPLAY.last_stable_log ~= stable_frame then
             NETPLAY.last_stable_log = stable_frame
-            print(string.format("[net] conf=%d rb=%d fail=%d desync=%d",
+            print(string.format("[net] conf=%d rb=%d fail=%d desync=%d maxdist=%d",
                 confirmed, NETPLAY.rollback_count,
-                NETPLAY.rollback_fail or 0, NETPLAY.desync_count or 0))
+                NETPLAY.rollback_fail or 0, NETPLAY.desync_count or 0,
+                NETPLAY.max_rb_dist or 0))
         end
     elseif not NETPLAY.online then
         NETPLAY.confirmed_frame = frame
@@ -629,8 +634,8 @@ function netplay_snapshot_gc()
     end
     for f in pairs(NETPLAY.snapshot) do
         if f < oldest and f < (NETPLAY.confirmed_frame or 0) - 2 then
-            if f % 60 == 0 and NETPLAY.snap_hash[f] == nil then
-                if os.getenv("NETPLAY_SNAP_AUTODUMP") == "1" then
+            if f % 60 == 0 then
+                if os.getenv("NETPLAY_SNAP_AUTODUMP") == "1" and NETPLAY.snapshot[f] ~= nil then
                     local lines = netplay_snapshot_lines(NETPLAY.snapshot[f])
                     love.filesystem.write("snapf_" .. f .. "_" ..
                         (os.getenv("NETPLAY_UDP_SIDE") or "?") .. ".txt",
