@@ -576,17 +576,21 @@ function netplay_advance_step()
             local c = netplay_side_char(side)
             if c ~= nil then
                 local state = tostring(c["state"])
+                local anim0 = c["character_animation"]
+                -- 只统计真正用帧动画的状态(有 anim[1]), 点线性动画/滑步不算
+                local is_frame_anim = anim0 ~= nil and anim0[1] ~= nil
                 local is_move = (state:find("walk") ~= nil) or (state:find("dash") ~= nil)
-                if is_move and c[8] == 0 then
+                if is_move and is_frame_anim and c[8] == 0 then
                     NETPLAY.anim_stuck[side] = (NETPLAY.anim_stuck[side] or 0) + 1
                     if NETPLAY.anim_stuck[side] == 3 then
                         local anim = c["character_animation"]
                         print(string.format(
-                            "[animdbg] side=%s state=%s f=%d stuck=%d [8]=%s FCT8=%s len=%s anim=%s resim=%s",
+                            "[animdbg] side=%s state=%s f=%d stuck=%d [8]=%s FCT8=%s len=%s anim=%s resim=%s LCT1=%s",
                             side, state, frame, NETPLAY.anim_stuck[side], tostring(c[8]),
                             tostring(c["FCT"] and c["FCT"][8]),
                             tostring(anim and anim["anim_length"]),
-                            tostring(anim), tostring(NETPLAY.resimulating)))
+                            tostring(anim), tostring(NETPLAY.resimulating),
+                            tostring(type(c["LCT"]) == "table" and c["LCT"][1])))
                     end
                 else
                     NETPLAY.anim_stuck[side] = 0
