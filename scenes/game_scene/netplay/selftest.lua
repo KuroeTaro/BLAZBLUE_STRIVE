@@ -213,6 +213,29 @@ function netplay_selftest_run()
     check("vfx count after rollback",netplay_count_vfx() == vfx2[last2],string.format(
         "now=%d want=%d",netplay_count_vfx(),vfx2[last2]
     ))
+    -- 5b) overdrive 亮度 VFX: 进 OD 变亮, 退出后恢复且 VFX 自己删除
+    for _ = 1,10 do
+        netplay_advance()
+    end
+    local od_char = obj_char_game_scene_char_LP
+    local od_const = od_char["brightness_const"]
+    local od_vfx_base = netplay_count_vfx()
+    insert_VFX_game_scene_char_overdrive_brightness(od_char)
+    for _ = 1,60 do
+        od_char["overdrive_gauge"][3] = "on"
+        od_char["overdrive_timer"] = {0,9,5,9}
+        netplay_advance()
+    end
+    local od_on = od_char["brightness"]
+    check("overdrive brightness up", od_on ~= od_const,
+        string.format("const=%.3f on=%.3f", od_const, od_on))
+    for _ = 1,240 do
+        od_char["overdrive_gauge"][3] = "off"
+        netplay_advance()
+    end
+    local od_off = od_char["brightness"]
+    check("overdrive brightness restored", math.abs(od_off - od_const) < 1e-6,
+        string.format("const=%.3f off=%.3f", od_const, od_off))
     -- 6) 招式冒烟: 逐个按键轮换 120 帧, 再回滚 60 帧重算
     for _ = 1,10 do
         netplay_advance()

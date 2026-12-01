@@ -1021,10 +1021,10 @@ function update_game_scene_HUD()
     -- overdrive
     update_game_scene_HUD_overdrive_text(obj_char_game_scene_char_LP,obj_HUD_game_scene_overdrive_text_LP)
     update_game_scene_HUD_overdrive_text(obj_char_game_scene_char_RP,obj_HUD_game_scene_overdrive_text_RP)
+    -- 亮度由 overdrive_brightness VFX 在仿真里更新(不再在这里写角色字段)
     update_game_scene_HUD_overdrive_timer(obj_char_game_scene_char_LP,obj_HUD_game_scene_overdrive_timer_LP)
     update_game_scene_HUD_overdrive_timer(obj_char_game_scene_char_RP,obj_HUD_game_scene_overdrive_timer_RP)
-    update_game_scene_HUD_overdrive_brightness(obj_char_game_scene_char_LP)
-    update_game_scene_HUD_overdrive_brightness(obj_char_game_scene_char_RP)
+
 end
 function update_game_scene_HUD_timer(timer_obj)
     local switch = {
@@ -1199,53 +1199,5 @@ function update_game_scene_HUD_overdrive_timer(obj_char,timer_obj)
         end
     }
     local this_function = switch[timer_obj["state"]]
-    if this_function then this_function() end
-end
-function update_game_scene_HUD_overdrive_brightness(obj_char)
-    local overdrive_on = obj_char["overdrive_gauge"][3] == "on"
-    local anim_ease_in = anim_char_point_linear_game_scene_overdrive_brightness_ease_in
-    local anim_ease_out = anim_char_point_linear_game_scene_overdrive_brightness_ease_out
-    if obj_char["overdrive_brightness_state"] == nil then
-        obj_char["overdrive_brightness_state"] = "default"
-    end
-    local switch = {
-        ["default"] = function()
-            if overdrive_on then
-                obj_char["overdrive_brightness_state"] = "ease_in"
-                obj_char["brightness"] = obj_char["brightness_const"]
-                init_point_linear_anim_with(obj_char,anim_ease_in)
-            end
-        end,
-        ["ease_in"] = function()
-            point_linear_animator(obj_char,anim_ease_in)
-            if get_point_linear_anim_end_state(obj_char,anim_ease_in) then
-                obj_char["overdrive_brightness_state"] = "active"
-                obj_char["brightness"] = obj_char["brightness_overdrive_const"]
-            elseif not overdrive_on then
-                obj_char["overdrive_brightness_state"] = "ease_out"
-                obj_char["brightness"] = obj_char["brightness_overdrive_const"]
-                init_point_linear_anim_with(obj_char,anim_ease_out)
-            end
-        end,
-        ["active"] = function()
-            if not overdrive_on then
-                obj_char["overdrive_brightness_state"] = "ease_out"
-                obj_char["brightness"] = obj_char["brightness_overdrive_const"]
-                init_point_linear_anim_with(obj_char,anim_ease_out)
-            end
-        end,
-        ["ease_out"] = function()
-            point_linear_animator(obj_char,anim_ease_out)
-            if get_point_linear_anim_end_state(obj_char,anim_ease_out) then
-                obj_char["overdrive_brightness_state"] = "default"
-                obj_char["brightness"] = obj_char["brightness_const"]
-            elseif overdrive_on then
-                obj_char["overdrive_brightness_state"] = "ease_in"
-                obj_char["brightness"] = obj_char["brightness_const"]
-                init_point_linear_anim_with(obj_char,anim_ease_in)
-            end
-        end
-    }
-    local this_function = switch[obj_char["overdrive_brightness_state"]]
     if this_function then this_function() end
 end

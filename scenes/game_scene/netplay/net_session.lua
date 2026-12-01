@@ -29,6 +29,7 @@ function S.new(sock, opts)
     self.remote_inputs = {}      -- frame -> bits
     self.used = {}               -- frame -> 远端输入实际用过的 bits
     self.rollback_frame = nil
+    self.pending_hash = {}
     self.rtt = nil
     self.ping_sent = nil
     self.stats = {sent = 0, recv = 0, bad = 0, rollbacks = 0, predicted = 0}
@@ -136,8 +137,8 @@ function S:handle(pkt)
         end
     elseif pkt.type == T.HASH then
         local info = protocol.read_hash(pkt)
-        if info and self.on_hash then
-            self.on_hash(info.frame, info.hash)
+        if info then
+            self.pending_hash[info.frame] = info.hash
         end
     elseif pkt.type == T.PING then
         local t = protocol.read_t(pkt)

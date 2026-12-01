@@ -469,6 +469,10 @@ function netplay_advance()
     end
     NETPLAY.last_event_count = netplay_events_count(frame)
     NETPLAY.hash[frame] = netplay_hash_world()
+    local root_frame = tonumber(os.getenv("NETPLAY_UDP_ROOTFRAME") or "")
+    if root_frame ~= nil and frame == root_frame then
+        NETPLAY.root_at = netplay_hash_roots()
+    end
     NETPLAY.snapshot[frame] = netplay_snapshot_world(frame)
     -- 本端确认帧(纯本地回滚时等于当前帧; 联网时由传输层推进)
     if NETPLAY.net ~= nil then
@@ -479,12 +483,6 @@ function netplay_advance()
         NETPLAY.confirmed_frame = confirmed
         netplay_events_confirm(confirmed)
         netplay_events_drop_until(confirmed)
-        if os.getenv("NETPLAY_UDP_ROOTHASH") == "1" and frame == 60 then
-            local roots = netplay_hash_roots()
-            for name, h in pairs(roots) do
-                print(string.format("[root] %s %08X", name, h % 4294967296))
-            end
-        end
         -- 只校验"已经稳定"的帧: 回滚窗口内(比如 10 帧)的 hash 还可能被重算
         -- 比 max_snapshot 还老的帧已经无法回滚了, hash 不会再变
         local stable = NETPLAY.frame - (NETPLAY.max_snapshot or 120) - 1
@@ -493,15 +491,44 @@ function netplay_advance()
             NETPLAY.last_hash_sent = stable
             NETPLAY.net:send_hash(stable, math.floor(NETPLAY.hash[stable] or 0) % 4294967296)
         end
+        -- hash 校验: 等这一帧出了快照窗口再比, 避免拿还会被重算的 hash 误判
+        do
+            local window = (NETPLAY.max_snapshot or 120) + 1
+            local checked = 0
+            for f, remote in pairs(NETPLAY.net.pending_hash) do
+                if f + window <= frame then
+                    local local_hash = NETPLAY.hash[f]
+                    if local_hash ~= nil then
+                        local_hash = math.floor(local_hash) % 4294967296
+                        if local_hash ~= remote then
+                            NETPLAY.desync_count = (NETPLAY.desync_count or 0) + 1
+                            if NETPLAY.desync_count <= 8 then
+                                print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
+                                    f, local_hash, remote))
+                            end
+                        end
+                    end
+                    NETPLAY.net.pending_hash[f] = nil
+                    checked = checked + 1
+                end
+            end
+        end
+        if NETPLAY.root_at ~= nil and NETPLAY.root_at_printed ~= true
+        and frame >= (tonumber(os.getenv("NETPLAY_UDP_ROOTFRAME") or "0") + (NETPLAY.max_snapshot or 120) + 1) then
+            NETPLAY.root_at_printed = true
+            for name, h in pairs(NETPLAY.root_at) do
+                print(string.format("[root] %s %08X", name, h % 4294967296))
+            end
+        end
+        -- 只打印已经出了快照窗口的帧, 这种 hash 才是最终值
+        local stable_frame = frame - (NETPLAY.max_snapshot or 120) - 120
         if os.getenv("NETPLAY_UDP_LOG") == "1"
-        and confirmed > 0 and confirmed % 60 == 0
-        and NETPLAY.last_conf_log ~= confirmed then
-            NETPLAY.last_conf_log = confirmed
-            -- 只比较"已确认"的帧: 这一帧之后的输入都到齐了, hash 不会再被回滚改写
-            print(string.format("[net] conf=%d cur=%d rb=%d fail=%d hash=%08X",
-                confirmed, frame, NETPLAY.rollback_count,
-                NETPLAY.rollback_fail or 0,
-                (NETPLAY.hash[confirmed] or 0) % 4294967296))
+        and stable_frame >= 0 and stable_frame % 60 == 0
+        and NETPLAY.last_stable_log ~= stable_frame then
+            NETPLAY.last_stable_log = stable_frame
+            print(string.format("[net] conf=%d rb=%d fail=%d desync=%d",
+                confirmed, NETPLAY.rollback_count,
+                NETPLAY.rollback_fail or 0, NETPLAY.desync_count or 0))
         end
     elseif not NETPLAY.online then
         NETPLAY.confirmed_frame = frame

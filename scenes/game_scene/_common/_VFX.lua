@@ -1,6 +1,6 @@
 -- [[自动生成, 请勿手改]]
 -- 人类可读源: scenes/game_scene/_source/_common/_VFX.lua
--- 源指纹: e2cf73830e64
+-- 源指纹: 259e68e54410
 -- 重新生成: node tools/netplay/build_game_scene_ops.js
 -- burst
 function insert_VFX_game_scene_char_burst_front(obj_char)
@@ -2591,4 +2591,15 @@ function insert_VFX_HUD_game_scene_punish(obj_char)
     obj_VFX["draw"] = netplay_behavior_fn({{"call",{"g","draw_2d_image"},{{"self"},{"idx",{"self"},{"s","image"}}}}},obj_VFX)
     obj_char["VFX_HUD_table"] = {}
     table.insert(obj_char["VFX_HUD_table"],obj_VFX)
+end
+-- overdrive 亮度: 不绘制, 只跟着角色更新 brightness
+-- 由动画帧里 overdrive_gauge[3] = "on" 时插入; ease_out 走完自己 life=0 删除
+function insert_VFX_game_scene_char_overdrive_brightness(obj_char)
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    obj_VFX["life"] = 100000
+    obj_VFX["state"] = "default"
+    obj_VFX["draw"] = netplay_behavior_fn({},obj_VFX)
+    obj_VFX["draw_sync"] = netplay_behavior_fn({},obj_VFX)
+    obj_VFX["update"] = netplay_behavior_fn({{"local","overdrive_on",{"bin","==",{"idx",{"idx",{"v",obj_char},{"s","overdrive_gauge"}},{"n",3}},{"s","on"}}},{"local","ease_in",{"g","anim_char_point_linear_game_scene_overdrive_brightness_ease_in"}},{"local","ease_out",{"g","anim_char_point_linear_game_scene_overdrive_brightness_ease_out"}},{"local","state",{"idx",{"self"},{"s","state"}}},{"if",{"bin","==",{"lv","state"},{"s","default"}},{{"set",{"v",obj_char},{"s","brightness"},{"idx",{"v",obj_char},{"s","brightness_const"}}},{"if",{"lv","overdrive_on"},{{"set",{"self"},{"s","state"},{"s","ease_in"}},{"call",{"g","init_point_linear_anim_with"},{{"v",obj_char},{"lv","ease_in"}}}},nil}},{"if",{"bin","==",{"lv","state"},{"s","ease_in"}},{{"call",{"g","point_linear_animator"},{{"v",obj_char},{"lv","ease_in"}}},{"if",{"call",{"g","get_point_linear_anim_end_state"},{{"v",obj_char},{"lv","ease_in"}}},{{"set",{"self"},{"s","state"},{"s","active"}},{"set",{"v",obj_char},{"s","brightness"},{"idx",{"v",obj_char},{"s","brightness_overdrive_const"}}}},{"if",{"un","not",{"lv","overdrive_on"}},{{"set",{"self"},{"s","state"},{"s","ease_out"}},{"call",{"g","init_point_linear_anim_with"},{{"v",obj_char},{"lv","ease_out"}}}},nil}}},{"if",{"bin","==",{"lv","state"},{"s","active"}},{{"set",{"v",obj_char},{"s","brightness"},{"idx",{"v",obj_char},{"s","brightness_overdrive_const"}}},{"if",{"un","not",{"lv","overdrive_on"}},{{"set",{"self"},{"s","state"},{"s","ease_out"}},{"call",{"g","init_point_linear_anim_with"},{{"v",obj_char},{"lv","ease_out"}}}},nil}},{"if",{"bin","==",{"lv","state"},{"s","ease_out"}},{{"call",{"g","point_linear_animator"},{{"v",obj_char},{"lv","ease_out"}}},{"if",{"call",{"g","get_point_linear_anim_end_state"},{{"v",obj_char},{"lv","ease_out"}}},{{"set",{"v",obj_char},{"s","brightness"},{"idx",{"v",obj_char},{"s","brightness_const"}}},{"set",{"self"},{"s","life"},{"n",0}}},{"if",{"lv","overdrive_on"},{{"set",{"self"},{"s","state"},{"s","ease_in"}},{"call",{"g","init_point_linear_anim_with"},{{"v",obj_char},{"lv","ease_in"}}}},nil}}},nil}}}}},obj_VFX)
+    table.insert(obj_char["VFX_status_back_table"],obj_VFX)
 end

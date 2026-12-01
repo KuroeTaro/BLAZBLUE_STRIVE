@@ -4353,3 +4353,50 @@ function insert_VFX_HUD_game_scene_punish(obj_char)
     obj_char["VFX_HUD_table"] = {}
     table.insert(obj_char["VFX_HUD_table"],obj_VFX)
 end
+-- overdrive 亮度: 不绘制, 只跟着角色更新 brightness
+-- 由动画帧里 overdrive_gauge[3] = "on" 时插入; ease_out 走完自己 life=0 删除
+function insert_VFX_game_scene_char_overdrive_brightness(obj_char)
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    obj_VFX["life"] = 100000
+    obj_VFX["state"] = "default"
+    obj_VFX["draw"] = function() end
+    obj_VFX["draw_sync"] = function() end
+    obj_VFX["update"] = function()
+        local overdrive_on = obj_char["overdrive_gauge"][3] == "on"
+        local ease_in = anim_char_point_linear_game_scene_overdrive_brightness_ease_in
+        local ease_out = anim_char_point_linear_game_scene_overdrive_brightness_ease_out
+        local state = obj_VFX["state"]
+        if state == "default" then
+            obj_char["brightness"] = obj_char["brightness_const"]
+            if overdrive_on then
+                obj_VFX["state"] = "ease_in"
+                init_point_linear_anim_with(obj_char,ease_in)
+            end
+        elseif state == "ease_in" then
+            point_linear_animator(obj_char,ease_in)
+            if get_point_linear_anim_end_state(obj_char,ease_in) then
+                obj_VFX["state"] = "active"
+                obj_char["brightness"] = obj_char["brightness_overdrive_const"]
+            elseif not overdrive_on then
+                obj_VFX["state"] = "ease_out"
+                init_point_linear_anim_with(obj_char,ease_out)
+            end
+        elseif state == "active" then
+            obj_char["brightness"] = obj_char["brightness_overdrive_const"]
+            if not overdrive_on then
+                obj_VFX["state"] = "ease_out"
+                init_point_linear_anim_with(obj_char,ease_out)
+            end
+        elseif state == "ease_out" then
+            point_linear_animator(obj_char,ease_out)
+            if get_point_linear_anim_end_state(obj_char,ease_out) then
+                obj_char["brightness"] = obj_char["brightness_const"]
+                obj_VFX["life"] = 0
+            elseif overdrive_on then
+                obj_VFX["state"] = "ease_in"
+                init_point_linear_anim_with(obj_char,ease_in)
+            end
+        end
+    end
+    table.insert(obj_char["VFX_status_back_table"],obj_VFX)
+end

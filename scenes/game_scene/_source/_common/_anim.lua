@@ -5167,6 +5167,7 @@ function load_game_scene_anim_char_common_burst_overdrive(
         self_side_obj_char["friction"] = 1
         self_side_obj_char["gravity"] = 2.5
         self_side_obj_char["overdrive_gauge"][3] = "on"
+        insert_VFX_game_scene_char_overdrive_brightness(self_side_obj_char)
         -- enemy_friend_interaction
         self_side_obj_char["strike_inv"] = true
         self_side_obj_char["strike_inv_countdown"] = 70
@@ -5316,6 +5317,7 @@ function load_game_scene_anim_char_common_burst_overdrive(
             end
         end
         self_side_obj_char["overdrive_gauge"][3] = "on"
+        insert_VFX_game_scene_char_overdrive_brightness(self_side_obj_char)
         -- draw_correction
         self_side_obj_char[8] = 7
         -- update
