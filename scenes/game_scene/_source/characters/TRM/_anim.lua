@@ -5331,6 +5331,12 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
         elseif test_input_sys_press_or_hold(hit_side_input["right"]) then
             hit_side_dx = 200
         end
+        if os.getenv("NETPLAY_THROWLOG") == "1" then
+            print(string.format("[throw] side=%s left=%s right=%s dx=%s f=%s",
+                tostring(hit_side), tostring(hit_side_input["left"]),
+                tostring(hit_side_input["right"]), tostring(hit_side_dx),
+                tostring(NETPLAY and NETPLAY.frame)))
+        end
         hurt_side_obj_char["x"] = hit_side_obj_char["x"] + hit_side_dx
         collision_pushbox_stage_relocate_x(hurt_side_obj_char)
         hit_side_obj_char["x"] = hurt_side_obj_char["x"] - hit_side_dx
