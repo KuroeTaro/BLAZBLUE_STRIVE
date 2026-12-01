@@ -413,6 +413,7 @@ function netplay_enable(online)
     NETPLAY.events_confirmed = 0
     NETPLAY.snapshot = {}
     NETPLAY.hash = {}
+    NETPLAY.snap_hash = {}
     netplay_input_clear()
     netplay_events_reset()
     NETPLAY.sim_rng = netplay_rng_new(0x13572468)
@@ -470,10 +471,36 @@ function netplay_advance()
     NETPLAY.last_event_count = netplay_events_count(frame)
     NETPLAY.hash[frame] = netplay_hash_world()
     local root_frame = tonumber(os.getenv("NETPLAY_UDP_ROOTFRAME") or "")
+    local snap_frame = tonumber(os.getenv("NETPLAY_UDP_SNAPDUMP") or "")
+    if snap_frame ~= nil and frame >= snap_frame + 30
+    and NETPLAY.snap_dumped ~= true then
+        NETPLAY.snap_dumped = netplay_dump_snapshot(snap_frame,os.getenv("NETPLAY_UDP_SIDE") or "?")
+    end
+    local dump_frame = tonumber(os.getenv("NETPLAY_UDP_STATEDUMP") or "")
+    if dump_frame ~= nil and frame == dump_frame
+    and (NETPLAY.net == nil or (NETPLAY.net.confirmed or 0) >= frame) then
+        netplay_state_dump(frame,os.getenv("NETPLAY_UDP_SIDE") or "?")
+    end
     if root_frame ~= nil and frame == root_frame then
         NETPLAY.root_at = netplay_hash_roots()
+        NETPLAY.dbg_at = {rng = tonumber(NETPLAY.sim_rng.s), proj = {}, scalar = {}}
+        for _,side in ipairs({"L","R"}) do
+            local char = netplay_side_char(side)
+            for _,tn in ipairs(NETPLAY_PROJECTILE_TABLES) do
+                for pi = 1,#char[tn] do
+                    NETPLAY.dbg_at.proj[#NETPLAY.dbg_at.proj + 1] =
+                        string.format("%s.%s.%d=%08X", side, tn, pi,
+                            netplay_hash_projectile(char[tn][pi]) % 4294967296)
+                end
+            end
+        end
+        for si = 1,#NETPLAY.root_scalar_names do
+            local nm = NETPLAY.root_scalar_names[si]
+            NETPLAY.dbg_at.scalar[nm] = _G[nm]
+        end
     end
     NETPLAY.snapshot[frame] = netplay_snapshot_world(frame)
+    NETPLAY.snap_hash[frame] = NETPLAY.hash[frame]
     -- 本端确认帧(纯本地回滚时等于当前帧; 联网时由传输层推进)
     if NETPLAY.net ~= nil then
         local confirmed = NETPLAY.net:confirmed_frame()
@@ -484,32 +511,32 @@ function netplay_advance()
         netplay_events_confirm(confirmed)
         netplay_events_drop_until(confirmed)
         -- 只校验"已经稳定"的帧: 回滚窗口内(比如 10 帧)的 hash 还可能被重算
-        -- 比 max_snapshot 还老的帧已经无法回滚了, hash 不会再变
-        local stable = NETPLAY.frame - (NETPLAY.max_snapshot or 120) - 1
+        -- 只校验"早就出了回滚窗口"的帧, 用不受 GC 影响的 snap_hash
+        local stable = confirmed - 240
         if stable >= 60 and stable % 60 == 0
+        and NETPLAY.snap_hash[stable] ~= nil
         and NETPLAY.last_hash_sent ~= stable then
             NETPLAY.last_hash_sent = stable
-            NETPLAY.net:send_hash(stable, math.floor(NETPLAY.hash[stable] or 0) % 4294967296)
+            NETPLAY.net:send_hash(stable, math.floor(NETPLAY.snap_hash[stable]) % 4294967296)
         end
         -- hash 校验: 等这一帧出了快照窗口再比, 避免拿还会被重算的 hash 误判
         do
-            local window = (NETPLAY.max_snapshot or 120) + 1
-            local checked = 0
+            local confirmed_now = NETPLAY.net.confirmed or 0
             for f, remote in pairs(NETPLAY.net.pending_hash) do
-                if f + window <= frame then
-                    local local_hash = NETPLAY.hash[f]
+                if f <= confirmed_now - 240 then
+                    local local_hash = NETPLAY.snap_hash[f]
                     if local_hash ~= nil then
                         local_hash = math.floor(local_hash) % 4294967296
                         if local_hash ~= remote then
                             NETPLAY.desync_count = (NETPLAY.desync_count or 0) + 1
-                            if NETPLAY.desync_count <= 8 then
+                            if NETPLAY.desync_count <= 8
+                            and os.getenv("NETPLAY_UDP_HASHCHECK") == "1" then
                                 print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                     f, local_hash, remote))
                             end
                         end
                     end
                     NETPLAY.net.pending_hash[f] = nil
-                    checked = checked + 1
                 end
             end
         end
@@ -518,6 +545,16 @@ function netplay_advance()
             NETPLAY.root_at_printed = true
             for name, h in pairs(NETPLAY.root_at) do
                 print(string.format("[root] %s %08X", name, h % 4294967296))
+            end
+            local dbg = NETPLAY.dbg_at
+            if dbg ~= nil then
+                print(string.format("[dbg] rng=%s", tostring(dbg.rng)))
+                for _,line in ipairs(dbg.proj) do
+                    print("[dbg] proj " .. line)
+                end
+                for nm,val in pairs(dbg.scalar) do
+                    print("[dbg] scalar " .. nm .. " " .. tostring(val))
+                end
             end
         end
         -- 只打印已经出了快照窗口的帧, 这种 hash 才是最终值
@@ -546,6 +583,9 @@ function netplay_snapshot_gc()
         if f < oldest and f < (NETPLAY.confirmed_frame or 0) - 2 then
             NETPLAY.snapshot[f] = nil
             NETPLAY.hash[f] = nil
+            if f < NETPLAY.frame - 1200 then
+                NETPLAY.snap_hash[f] = nil
+            end
         end
     end
 end
@@ -751,5 +791,80 @@ function netplay_net_start_from_env()
     net:start_handshake()
     print(string.format("[netplay] udp bind=%s:%s peer=%s:%s side=%s session=%08X",
         bind_ip, bind_port, peer_ip, peer_port, side, session_id))
+    return true
+end
+-- 调试: 把某个帧的完整仿真状态写成文本, 两边 diff 用
+local function netplay_dump_value(lines,prefix,v,depth)
+    local t = type(v)
+    if t == "number" or t == "string" or t == "boolean" then
+        lines[#lines + 1] = prefix .. "=" .. tostring(v)
+    elseif t == "table" and depth <= 4 and netplay_table_is_pure(v) then
+        for k,x in pairs(v) do
+            netplay_dump_value(lines,prefix .. "." .. tostring(k),x,depth + 1)
+        end
+    end
+end
+function netplay_state_dump(frame,side)
+    local lines = {}
+    for i = 1,#NETPLAY.root_obj_names do
+        local name = NETPLAY.root_obj_names[i]
+        local obj = _G[name]
+        if obj ~= nil then
+            netplay_dump_value(lines,name,obj,0)
+        end
+    end
+    for i = 1,#NETPLAY.root_scalar_names do
+        local nm = NETPLAY.root_scalar_names[i]
+        lines[#lines + 1] = nm .. "=" .. tostring(_G[nm])
+    end
+    for _,sd in ipairs({"L","R"}) do
+        local char = netplay_side_char(sd)
+        for _,tn in ipairs(NETPLAY_PROJECTILE_TABLES) do
+            for pi = 1,#char[tn] do
+                netplay_dump_value(lines,sd .. "." .. tn .. "." .. pi,char[tn][pi],0)
+            end
+        end
+    end
+    for f = frame - 6,frame + 6 do
+        lines[#lines + 1] = string.format("input.L.%d=%s",f,tostring(NETPLAY.input["L"][f]))
+        lines[#lines + 1] = string.format("input.R.%d=%s",f,tostring(NETPLAY.input["R"][f]))
+        if NETPLAY.net ~= nil then
+            lines[#lines + 1] = string.format("used.%d=%s",f,tostring(NETPLAY.net.used[f]))
+            lines[#lines + 1] = string.format("remote.%d=%s",f,tostring(NETPLAY.net.remote_inputs[f]))
+        end
+    end
+    lines[#lines + 1] = "hold.L=" .. tostring(NETPLAY.input_hold["L"])
+    lines[#lines + 1] = "hold.R=" .. tostring(NETPLAY.input_hold["R"])
+    lines[#lines + 1] = "rng=" .. tostring(NETPLAY.sim_rng.s)
+    table.sort(lines)
+    love.filesystem.write("state_" .. side .. ".txt",table.concat(lines,"\n"))
+    print(string.format("[net] state dump frame=%d side=%s lines=%d",frame,side,#lines))
+end
+-- 调试: 把某一帧的快照内容写成文本(不受回滚时机影响, 双方可比)
+function netplay_dump_snapshot(frame,side)
+    local world = NETPLAY.snapshot[frame]
+    if world == nil then
+        return false
+    end
+    local lines = {}
+    for i,name in ipairs(NETPLAY.root_obj_names) do
+        netplay_dump_value(lines,name,world.objs[i] or {},0)
+    end
+    for name,value in pairs(world.scalars) do
+        lines[#lines + 1] = name .. "=" .. tostring(value)
+    end
+    for i,item in ipairs(world.proj.L or {}) do
+        netplay_dump_value(lines,"proj.L." .. i,item,0)
+    end
+    for i,item in ipairs(world.proj.R or {}) do
+        netplay_dump_value(lines,"proj.R." .. i,item,0)
+    end
+    lines[#lines + 1] = "rng.sim=" .. tostring(world.rng.sim)
+    lines[#lines + 1] = "rng.fx=" .. tostring(world.rng.fx)
+    lines[#lines + 1] = "side_rng.L=" .. tostring(world.side_rng.L and world.side_rng.L.s)
+    lines[#lines + 1] = "side_rng.R=" .. tostring(world.side_rng.R and world.side_rng.R.s)
+    table.sort(lines)
+    love.filesystem.write("snap_" .. side .. ".txt",table.concat(lines,"\n"))
+    print(string.format("[net] snapshot dump frame=%d side=%s lines=%d",frame,side,#lines))
     return true
 end
