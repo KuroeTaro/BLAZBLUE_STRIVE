@@ -497,9 +497,17 @@ function netplay_advance_step()
     local frame = NETPLAY.frame + 1
     NETPLAY.frame = frame
     if not NETPLAY.input_frozen then
-        local bits = netplay_input_sample_local(NETPLAY.local_side or "L",frame)
-        if NETPLAY.net ~= nil then
-            NETPLAY.net:send_input(frame,bits)
+        local side = NETPLAY.local_side or "L"
+        local stored = NETPLAY.input[side] and NETPLAY.input[side][frame]
+        if stored ~= nil then
+            -- 回滚重算: 必须沿用当时记录的输入, 不能重新采样现在的键盘,
+            -- 否则历史输入会被改写, 表现为按住方向键时动作/动画反复切换
+            NETPLAY.input_hold[side] = stored
+        else
+            local bits = netplay_input_sample_local(side,frame)
+            if NETPLAY.net ~= nil then
+                NETPLAY.net:send_input(frame,bits)
+            end
         end
     end
     netplay_fx_rng_reseed(frame,0)
