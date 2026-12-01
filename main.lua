@@ -164,6 +164,11 @@ function love.load()
 	end
 end
 function love.update()
+	-- 小键盘 0: 手动关闭游戏(区分人为关闭和异常退出)
+	if love.keyboard.isDown("kp0") then
+		love.event.quit()
+		return
+	end
 	-- http://127.0.0.1:8000
 	require("lovebird").update()
 	-- gc(计时给 love.run 里的帧耗时打印用)
