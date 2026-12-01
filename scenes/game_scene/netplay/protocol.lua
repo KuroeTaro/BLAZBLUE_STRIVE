@@ -2,6 +2,8 @@
 -- 头: "NP" | ver(1) | type(1) | seq(u32 LE)   共 8 字节
 local M = {}
 M.VERSION = 1
+-- 构建号: 只要改动了会影响仿真的东西就 +1, 握手时对不上会直接报错
+M.BUILD = 4
 M.MAGIC_1 = 78 -- N
 M.MAGIC_2 = 80 -- P
 M.TYPE = {
@@ -78,10 +80,11 @@ function M.read_t(pkt)
 end
 -- ACK: ack(u32)  -- 我已经连续收到的对方帧号
 function M.pkt_ack(seq, ack)
-    return M.encode(M.TYPE.ACK, seq, u32(ack))
+    return M.encode(M.TYPE.ACK, seq, u32(ack) .. u32(M.BUILD))
 end
+-- 返回 ack, build
 function M.read_ack(pkt)
-    return r32(pkt.payload, 1)
+    return r32(pkt.payload, 1), r32(pkt.payload, 5)
 end
 -- HASH: frame(u32) hash(u32)
 function M.pkt_hash(seq, frame, hash)
