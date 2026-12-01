@@ -9,7 +9,7 @@ function netplay_new()
         online = false,
         frame = 0,
         confirmed_frame = 0,
-        max_snapshot = 120,
+        max_snapshot = tonumber(os.getenv("NETPLAY_SNAP_WINDOW") or "") or 120,
         max_rollback = 30,
         snapshot = {},
         hash = {},
@@ -472,6 +472,10 @@ function netplay_advance()
         end
     end
     if NETPLAY.frame == 0 and NETPLAY.snapshot[0] == nil then
+        -- 开局重置判定随机流: 握手/过场期间任何消耗都不影响第 1 帧
+        if NETPLAY.net ~= nil then
+            NETPLAY.sim_rng = netplay_rng_new(0x13572468)
+        end
         NETPLAY.snapshot[0] = netplay_snapshot_world(0)
     end
     local frame = NETPLAY.frame + 1
@@ -541,7 +545,7 @@ function netplay_advance()
         netplay_events_drop_until(confirmed)
         -- 只校验"已经稳定"的帧: 回滚窗口内(比如 10 帧)的 hash 还可能被重算
         -- 只校验"早就出了回滚窗口"的帧, 用不受 GC 影响的 snap_hash
-        local stable = confirmed - 240
+        local stable = confirmed - (NETPLAY.max_snapshot or 120) - 60
         if stable >= 60 and stable % 60 == 0
         and NETPLAY.snap_hash[stable] ~= nil
         and NETPLAY.last_hash_sent ~= stable then
@@ -552,7 +556,7 @@ function netplay_advance()
         do
             local confirmed_now = NETPLAY.net.confirmed or 0
             for f, remote in pairs(NETPLAY.net.pending_hash) do
-                if f <= confirmed_now - 240 then
+                if f <= confirmed_now - (NETPLAY.max_snapshot or 120) - 60 then
                     local local_hash = NETPLAY.snap_hash[f]
                     if local_hash ~= nil then
                         local_hash = math.floor(local_hash) % 4294967296
@@ -626,6 +630,12 @@ function netplay_snapshot_gc()
     for f in pairs(NETPLAY.snapshot) do
         if f < oldest and f < (NETPLAY.confirmed_frame or 0) - 2 then
             if f % 60 == 0 and NETPLAY.snap_hash[f] == nil then
+                if os.getenv("NETPLAY_SNAP_AUTODUMP") == "1" then
+                    local lines = netplay_snapshot_lines(NETPLAY.snapshot[f])
+                    love.filesystem.write("snapf_" .. f .. "_" ..
+                        (os.getenv("NETPLAY_UDP_SIDE") or "?") .. ".txt",
+                        table.concat(lines,"\n"))
+                end
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
                 NETPLAY.snap_hash[f] = netplay_snapshot_text_hash(NETPLAY.snapshot[f])
             end

@@ -489,7 +489,15 @@ end
 -- 唯一入口: 联机/回滚走 session, 单机直接推进(两者共用同一个 sim_core)
 -- 表现层: HUD / 播报 / UI 这类纯输出, 不进快照也不参与回滚
 function update_game_scene_presentation()
+    -- 表现层不允许消耗判定随机流
+    local prev_mode = NETPLAY and NETPLAY.rng_mode or nil
+    if NETPLAY ~= nil then
+        NETPLAY.rng_mode = "fx"
+    end
     update_game_scene_HUD()
+    if NETPLAY ~= nil then
+        NETPLAY.rng_mode = prev_mode
+    end
 end
 function update_game_scene_training_main()
     if netplay_is_sim_active() then
