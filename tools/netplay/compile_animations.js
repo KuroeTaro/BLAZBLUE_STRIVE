@@ -112,9 +112,6 @@ function makeEdits(src, fn){
         let value = s.init && s.init[0] ? ex(s.init[0], sc) : '{"nil"}';
         if (s.variables.length === 1) {
           const v = s.variables[0];
-          if (boxKeyOf(v) !== null && value.indexOf('{"tbl"') !== 0) {
-            value = '{"call",{"g","netplay_copy_box"},{' + value + '}}';
-          }
           if (v.type === 'IndexExpression') return '{"set",' + ex(v.base, sc) + ',' + ex(v.index, sc) + ',' + value + '}';
           if (v.type === 'MemberExpression') return '{"set",' + ex(v.base, sc) + ',' + q(v.identifier.name) + ',' + value + '}';
           if (v.type === 'Identifier') {

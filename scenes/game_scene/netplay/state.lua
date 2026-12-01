@@ -124,6 +124,8 @@ function netplay_copy_box(v)
     end
     return res
 end
+-- 可读源里用这个名字(游戏侧命名习惯)
+common_game_scene_copy_box = netplay_copy_box
 function netplay_deepcopy(v)
     if type(v) ~= "table" then
         return v
