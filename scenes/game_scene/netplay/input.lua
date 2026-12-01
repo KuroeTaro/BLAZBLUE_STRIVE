@@ -107,11 +107,15 @@ end
 -- 输入轨迹环形缓冲(最近 300 帧), 用 kp0 落盘排查 hold 抖动
 local TRACE_MAX = 300
 function netplay_input_trace_push(frame,bits_l,bits_r)
+    if NETPLAY.resimulating then
+        return
+    end
     NETPLAY.input_trace = NETPLAY.input_trace or {}
     local t = NETPLAY.input_trace
     local st = INPUT_SYS_CURRENT_COMMAND_STATE
-    t[#t + 1] = string.format("%d %s %s L_right=%s L_left=%s R_right=%s R_left=%s R_fwd_dash=%s",
-        frame, tostring(bits_l), tostring(bits_r),
+    t[#t + 1] = string.format("f=%d side=%s local=%s %s %s L_right=%s L_left=%s R_right=%s R_left=%s prevR=%s",
+        frame, tostring(os.getenv("NETPLAY_UDP_SIDE") or "?"),
+        tostring(NETPLAY.local_side), tostring(bits_l), tostring(bits_r),
         tostring(st["L"]["right"]), tostring(st["L"]["left"]),
         tostring(st["R"]["right"]), tostring(st["R"]["left"]),
         tostring(NETPLAY.input["R"][frame - 1]))
