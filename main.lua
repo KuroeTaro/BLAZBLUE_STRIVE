@@ -166,6 +166,9 @@ end
 function love.update()
 	-- 小键盘 0: 手动关闭游戏(区分人为关闭和异常退出)
 	if love.keyboard.isDown("kp0") then
+		if type(netplay_dump_input_trace) == "function" then
+			netplay_dump_input_trace()
+		end
 		love.event.quit()
 		return
 	end

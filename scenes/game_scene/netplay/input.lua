@@ -80,6 +80,31 @@ function netplay_input_sample_local(side,frame)
 end
 -- 把某一帧的输入写进全局 0/1 表, 并推进输入边沿状态机
 -- 回滚重算时这一步必须重放, 所以 STATE 也在快照根集里
+-- 输入轨迹环形缓冲(最近 300 帧), 用 kp0 落盘排查 hold 抖动
+local TRACE_MAX = 300
+function netplay_input_trace_push(frame,bits_l,bits_r)
+    NETPLAY.input_trace = NETPLAY.input_trace or {}
+    local t = NETPLAY.input_trace
+    local st = INPUT_SYS_CURRENT_COMMAND_STATE
+    t[#t + 1] = string.format("%d %s %s L_right=%s L_left=%s R_right=%s R_left=%s R_fwd_dash=%s",
+        frame, tostring(bits_l), tostring(bits_r),
+        tostring(st["L"]["right"]), tostring(st["L"]["left"]),
+        tostring(st["R"]["right"]), tostring(st["R"]["left"]),
+        tostring(NETPLAY.input["R"][frame - 1]))
+    while #t > TRACE_MAX do
+        table.remove(t,1)
+    end
+end
+function netplay_dump_input_trace()
+    if NETPLAY == nil or NETPLAY.input_trace == nil then
+        return false
+    end
+    local text = table.concat(NETPLAY.input_trace,"\n")
+    love.filesystem.write("input_trace_" ..
+        tostring(os.getenv("NETPLAY_UDP_SIDE") or "?") .. ".txt",text)
+    print("[netplay] input trace written, lines=" .. tostring(#NETPLAY.input_trace))
+    return true
+end
 function netplay_input_apply(frame)
     -- 输入延迟: 第 frame 帧使用第 frame-delay 帧的输入(两端一致)
     local delay = NETPLAY.input_delay or 0
@@ -99,5 +124,7 @@ function netplay_input_apply(frame)
         local command = INPUT_SYS_CURRENT_COMMAND[side]
         netplay_input_bits_to_table(bits,command)
         state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE[side],command)
+        if side == "L" then trace_l = bits else trace_r = bits end
     end
+    netplay_input_trace_push(frame,trace_l or 0,trace_r or 0)
 end
