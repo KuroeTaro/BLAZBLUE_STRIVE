@@ -582,7 +582,8 @@ function netplay_advance_step()
                 local is_move = (state:find("walk") ~= nil) or (state:find("dash") ~= nil)
                 if is_move and is_frame_anim and c[8] == 0 then
                     NETPLAY.anim_stuck[side] = (NETPLAY.anim_stuck[side] or 0) + 1
-                    if NETPLAY.anim_stuck[side] == 3 then
+                    -- 走路动画本身很慢(帧时长数 tick), 阈值提高到 20 帧才算异常
+                    if NETPLAY.anim_stuck[side] == 20 then
                         local anim = c["character_animation"]
                         print(string.format(
                             "[animdbg] side=%s state=%s f=%d stuck=%d [8]=%s FCT8=%s len=%s anim=%s resim=%s LCT1=%s",
