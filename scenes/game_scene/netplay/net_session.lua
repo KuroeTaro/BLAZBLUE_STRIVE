@@ -207,7 +207,8 @@ function S:send_input(frame, bits)
         self.max_sent = frame
     end
     self.stats.sent = self.stats.sent + 1
-    for back = 0, self.input_delay do
+    -- 冗余: 每个包带最近 8 帧输入, 丢一两个包也能补齐(不依赖 ACK 往返)
+    for back = 0, 7 do
         local f = frame - back
         if f >= 1 and self.local_inputs[f] ~= nil then
             local pkt = protocol.pkt_input(self:next_seq(), f, self.local_inputs[f])
