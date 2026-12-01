@@ -569,6 +569,31 @@ function netplay_advance_step()
             tostring(netplay_input_state_pack(INPUT_SYS_CURRENT_COMMAND_STATE["L"])),
             tostring(netplay_input_state_pack(INPUT_SYS_CURRENT_COMMAND_STATE["R"]))))
     end
+    -- 诊断: 走/冲刺时动画帧号 [8] 卡在 0
+    if os.getenv("NETPLAY_ANIMDBG") == "1" then
+        NETPLAY.anim_stuck = NETPLAY.anim_stuck or {}
+        for _,side in ipairs({"L","R"}) do
+            local c = netplay_side_char(side)
+            if c ~= nil then
+                local state = tostring(c["state"])
+                local is_move = (state:find("walk") ~= nil) or (state:find("dash") ~= nil)
+                if is_move and c[8] == 0 then
+                    NETPLAY.anim_stuck[side] = (NETPLAY.anim_stuck[side] or 0) + 1
+                    if NETPLAY.anim_stuck[side] == 3 then
+                        local anim = c["character_animation"]
+                        print(string.format(
+                            "[animdbg] side=%s state=%s f=%d stuck=%d [8]=%s FCT8=%s len=%s anim=%s resim=%s",
+                            side, state, frame, NETPLAY.anim_stuck[side], tostring(c[8]),
+                            tostring(c["FCT"] and c["FCT"][8]),
+                            tostring(anim and anim["anim_length"]),
+                            tostring(anim), tostring(NETPLAY.resimulating)))
+                    end
+                else
+                    NETPLAY.anim_stuck[side] = 0
+                end
+            end
+        end
+    end
     NETPLAY.snapshot[frame] = netplay_snapshot_world(frame)
     if frame % 60 == 0 then
         NETPLAY.snap_hash[frame] = netplay_hash_snapshot(NETPLAY.snapshot[frame])
