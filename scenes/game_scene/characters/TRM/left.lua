@@ -871,8 +871,8 @@ end
 function load_game_scene_config_char_LP()
     config_game_scene_LP = {}
     -- 随机数发生器:只给视觉特效用,不动全局的 love.math.random;每次加载新建一次(L / R 种子不同)
-    config_game_scene_LP["6SP_P_arua_RNG"] = love.math.newRandomGenerator(os.time())
-    config_game_scene_LP["5UA_100_heat_follow_arua_RNG"] = love.math.newRandomGenerator(os.time() + 1)
+    config_game_scene_LP["6SP_P_arua_RNG"] = love.math.newRandomGenerator(0x6A09E667)
+    config_game_scene_LP["5UA_100_heat_follow_arua_RNG"] = love.math.newRandomGenerator(0xBB67AE85)
     -- 6SP_P 诅咒光环(_VFX.lua 的 insert_VFX_game_scene_char_TRM_6SP_P_arua / _character_function.lua 使用)
     -- 长度类参数以 shader.unit 世界单位为 1.0;shader 表里的每一项都会按同名 uniform 送进 shader
     config_game_scene_LP["6SP_P_arua"] = {
