@@ -807,7 +807,9 @@ function netplay_scene_preset()
     if NETPLAY_VFX_TEST_MODE then
         netplay_vfxtest_boot()
     end
-    if os.getenv("NETPLAY_UDP_PEER") ~= nil then
+    if NETPLAY_LOCAL_TEST_MODE then
+        -- 本地训练: 强制离线
+    elseif os.getenv("NETPLAY_UDP_PEER") ~= nil then
         netplay_enable(true)
         netplay_net_start_from_env()
     elseif GAME_MODE == 2 and NETPLAY_ONLINE_ENABLED then
