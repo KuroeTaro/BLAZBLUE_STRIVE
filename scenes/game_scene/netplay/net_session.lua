@@ -154,6 +154,10 @@ function S:handle(pkt)
         end
     elseif pkt.type == T.ACK then
         local ack, build = protocol.read_ack(pkt)
+        if #pkt.payload < 8 and self.build_warned ~= true then
+            self.build_warned = true
+            print("[net] BUILD MISMATCH: peer is running an older build (no build field)")
+        end
         if build ~= nil and build ~= protocol.BUILD and self.build_warned ~= true then
             self.build_warned = true
             print(string.format("[net] BUILD MISMATCH local=%d remote=%d",
