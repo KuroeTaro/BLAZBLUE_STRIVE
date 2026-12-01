@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('fs');
+const s=fs.readFileSync('scenes/game_scene/_source/characters/TRM/_anim.lua','utf8');
+const re=/^function (load_game_scene_anim_char_TRM_[A-Za-z0-9_]*[Tt]hrow[A-Za-z0-9_]*)/gm;
+let m,list=[];while((m=re.exec(s)))list.push(m[1]);
+console.log(list.join('\n'));
+console.log('--- common');
+const c=fs.readFileSync('scenes/game_scene/_source/_common/_anim.lua','utf8');
+const re2=/^function (load_game_scene_anim_[A-Za-z0-9_]*[Tt]hrow[A-Za-z0-9_]*)/gm;
+let n,l2=[];while((n=re2.exec(c)))l2.push(n[1]);
+console.log(l2.join('\n'));
