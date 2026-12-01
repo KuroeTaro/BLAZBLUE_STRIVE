@@ -94,6 +94,18 @@ function love.run()
 	end
 end
 function love.load()
+	if os.getenv("NETPLAY_FPTEST") == "1" then
+		print(string.format("FP1 %.17g %.17g %.17g %.17g %.17g",
+			math.sin(1.234), math.cos(2.345), math.atan2(0.7, 0.3),
+			math.exp(0.5), math.log(3.7)))
+		local x = 0.1
+		for i = 1,1000 do
+			x = x * 1.0000001 + 0.0000001
+		end
+		print(string.format("FP2 %.17g", x))
+		love.event.quit()
+		return
+	end
 	if os.getenv("NETPLAY_UDP_TEST") == "1" then
 		local udptest = require("scenes.game_scene.netplay.udptest")
 		local ok = udptest.run()
