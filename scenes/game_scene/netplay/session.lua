@@ -625,6 +625,10 @@ function netplay_snapshot_gc()
     end
     for f in pairs(NETPLAY.snapshot) do
         if f < oldest and f < (NETPLAY.confirmed_frame or 0) - 2 then
+            if f % 60 == 0 and NETPLAY.snap_hash[f] == nil then
+                -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
+                NETPLAY.snap_hash[f] = netplay_snapshot_text_hash(NETPLAY.snapshot[f])
+            end
             NETPLAY.snapshot[f] = nil
             NETPLAY.hash[f] = nil
             if f < NETPLAY.frame - 2000 then
@@ -885,6 +889,37 @@ function netplay_state_dump(frame,side)
     print(string.format("[net] state dump frame=%d side=%s lines=%d",frame,side,#lines))
 end
 -- 调试: 把某一帧的快照内容写成文本(不受回滚时机影响, 双方可比)
+-- 快照 -> 排序后的文本行(和 dump 同一套规则)
+function netplay_snapshot_lines(world)
+    local lines = {}
+    for i,name in ipairs(NETPLAY.root_obj_names) do
+        netplay_dump_value(lines,name,world.objs[i] or {},0)
+    end
+    for name,value in pairs(world.scalars) do
+        lines[#lines + 1] = name .. "=" .. tostring(value)
+    end
+    for i,item in ipairs(world.proj.L or {}) do
+        netplay_dump_value(lines,"proj.L." .. i,item,0)
+    end
+    for i,item in ipairs(world.proj.R or {}) do
+        netplay_dump_value(lines,"proj.R." .. i,item,0)
+    end
+    lines[#lines + 1] = "rng.sim=" .. tostring(world.rng.sim)
+    lines[#lines + 1] = "rng.fx=" .. tostring(world.rng.fx)
+    lines[#lines + 1] = "side_rng.L=" .. tostring(world.side_rng.L and world.side_rng.L.s)
+    lines[#lines + 1] = "side_rng.R=" .. tostring(world.side_rng.R and world.side_rng.R.s)
+    table.sort(lines)
+    return lines
+end
+function netplay_snapshot_text_hash(world)
+    local lines = netplay_snapshot_lines(world)
+    local h = 2166136261
+    for i = 1,#lines do
+        h = netplay_hash_string(h,lines[i])
+        h = netplay_hash_mix(h,i)
+    end
+    return h
+end
 function netplay_dump_snapshot(frame,side)
     local world = NETPLAY.snapshot[frame]
     if world == nil then
