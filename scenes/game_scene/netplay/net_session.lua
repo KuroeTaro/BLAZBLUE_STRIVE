@@ -153,11 +153,11 @@ function S:handle(pkt)
             end
         end
     elseif pkt.type == T.ACK then
-        local ack, ver = protocol.read_ack(pkt)
-        if ver ~= nil and ver ~= protocol.VERSION and self.version_warned ~= true then
-            self.version_warned = true
-            print(string.format("[net] PROTOCOL MISMATCH local=%d remote=%d",
-                protocol.VERSION, ver))
+        local ack, build = protocol.read_ack(pkt)
+        if build ~= nil and build ~= protocol.BUILD and self.build_warned ~= true then
+            self.build_warned = true
+            print(string.format("[net] BUILD MISMATCH local=%d remote=%d",
+                protocol.BUILD, build))
         end
         if ack ~= nil and ack > self.peer_ack then
             self.peer_ack = ack
