@@ -5343,6 +5343,8 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
         if not common_game_scene_get_character_facing_currect(hit_side_obj_char,hurt_side_obj_char) then
             hit_side_obj_char[5] = -hit_side_obj_char[5]
         end
+        -- 收击方朝向: 必须面向投技方(后投背身后尤其明显)
+        hurt_side_obj_char[5] = -hit_side_obj_char[5]
         hit_side_obj_char["default_throw_distance"] = 0
         hit_side_obj_char["sprite_sheet"] = "4_6Launcher_success"
         hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
@@ -7267,6 +7269,8 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success(
             hit_side_obj_char[5] = -hit_side_obj_char[5]
         end
         hit_side_obj_char["default_throw_distance"] = 0
+        -- 收击方朝向: 必须面向投技方(空投同样适用)
+        hurt_side_obj_char[5] = -hit_side_obj_char[5]
         hit_side_obj_char["sprite_sheet"] = "j4_6Launcher_success"
         hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
         hit_side_obj_char["hit_type"] = "throw" -- none_strike_throw_burst
