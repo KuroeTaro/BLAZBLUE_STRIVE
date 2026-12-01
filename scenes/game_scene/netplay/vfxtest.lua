@@ -63,11 +63,40 @@ function netplay_vfxtest_shot(name,frame)
     print(string.format("[vfx test] frame=%d shot=%s vfx=%d",
         frame,file,netplay_count_vfx()))
 end
+function netplay_vfxtest_mem_test()
+    local char = obj_char_game_scene_char_LP
+    collectgarbage("collect")
+    local h0 = collectgarbage("count")
+    local t0 = love.timer.getTime()
+    for _ = 1,100 do
+        load_game_scene_anim_char_TRM_5P(char)
+    end
+    local t1 = love.timer.getTime()
+    local h1 = collectgarbage("count")
+    print(string.format("[mem] anim 5P x100: alloc=%.1fKB total (%.2fKB/call) time=%.3fms/call",
+        h1 - h0, (h1 - h0) / 100, (t1 - t0) * 10))
+    collectgarbage("collect")
+    local h2 = collectgarbage("count")
+    local t2 = love.timer.getTime()
+    for _ = 1,100 do
+        insert_VFX_game_scene_char_burst_front(char)
+    end
+    local t3 = love.timer.getTime()
+    local h3 = collectgarbage("count")
+    print(string.format("[mem] VFX burst x100: alloc=%.1fKB total (%.2fKB/call) time=%.3fms/call",
+        h3 - h2, (h3 - h2) / 100, (t3 - t2) * 10))
+    char["VFX_common_front_table"] = {}
+    collectgarbage("collect")
+    print(string.format("[mem] heap after tests=%.1fMB", collectgarbage("count") / 1024))
+end
 function netplay_vfxtest_update()
     local st = NETPLAY_VFX_TEST
     st.frame = st.frame + 1
     local f = st.frame
     -- 先站稳
+    if f == 1 and os.getenv("NETPLAY_MEM_TEST") == "1" then
+        netplay_vfxtest_mem_test()
+    end
     if f == 1 then
         obj_char_game_scene_char_LP["x"] = 60
         obj_char_game_scene_char_RP["x"] = 220

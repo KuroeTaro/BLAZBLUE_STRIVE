@@ -30,6 +30,9 @@ function S.new(sock, opts)
     self.used = {}               -- frame -> 远端输入实际用过的 bits
     self.rollback_frame = nil
     self.pending_hash = {}
+    self.max_sent = 0
+    self.peer_ack = 0
+    self.last_ack_sent = -1
     self.rtt = nil
     self.ping_sent = nil
     self.stats = {sent = 0, recv = 0, bad = 0, rollbacks = 0, predicted = 0}
@@ -97,6 +100,16 @@ function S:update(time_now)
             self:handle(pkt)
         end
     end
+    if self.state == "ready" then
+        self:retransmit()
+        local ack = self:confirmed_frame()
+        self.ack_tick = (self.ack_tick or 0) + 1
+        if ack ~= self.last_ack_sent or self.ack_tick >= 10 then
+            self.last_ack_sent = ack
+            self.ack_tick = 0
+            self:send_raw(protocol.pkt_ack(self:next_seq(), ack))
+        end
+    end
     if self.state == "handshaking" and (time_now - self.last_hello) > 0.25 then
         self.last_hello = time_now
         self:send_hello(protocol.TYPE.HELLO)
@@ -134,6 +147,11 @@ function S:handle(pkt)
                     self.rollback_frame = inp.frame
                 end
             end
+        end
+    elseif pkt.type == T.ACK then
+        local ack = protocol.read_ack(pkt)
+        if ack ~= nil and ack > self.peer_ack then
+            self.peer_ack = ack
         end
     elseif pkt.type == T.HASH then
         local info = protocol.read_hash(pkt)
@@ -181,6 +199,9 @@ end
 -- 发送本地输入: 冗余最近 input_delay+1 帧
 function S:send_input(frame, bits)
     self.local_inputs[frame] = bits
+    if frame > self.max_sent then
+        self.max_sent = frame
+    end
     self.stats.sent = self.stats.sent + 1
     for back = 0, self.input_delay do
         local f = frame - back
@@ -200,6 +221,24 @@ function S:apply_to(input, side)
     for f, bits in pairs(self.remote_inputs) do
         if table_side[f] == nil then
             table_side[f] = bits
+        end
+    end
+end
+-- 重传对方还没确认的输入(补 UDP 丢包)
+function S:retransmit()
+    if self.max_sent <= self.peer_ack then
+        return
+    end
+    -- 对方落后太多说明是"我方领先", 不是丢包, 不要灌旧帧
+    if self.max_sent - self.peer_ack > 32 then
+        return
+    end
+    local from = self.peer_ack + 1
+    local to = math.min(self.max_sent, from + 7)
+    for f = from,to do
+        if self.local_inputs[f] ~= nil then
+            local pkt = protocol.pkt_input(self:next_seq(), f, self.local_inputs[f])
+            self:send_raw(pkt)
         end
     end
 end

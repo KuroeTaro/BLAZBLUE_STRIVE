@@ -11,7 +11,8 @@ M.TYPE = {
     PING = 4,
     PONG = 5,
     BYE = 6,
-    HASH = 7
+    HASH = 7,
+    ACK = 8
 }
 local function u8(n) return string.char(n % 256) end
 local function u32(n)
@@ -73,6 +74,13 @@ function M.pkt_ping(ptype, seq, t)
     return M.encode(ptype, seq, u32(t))
 end
 function M.read_t(pkt)
+    return r32(pkt.payload, 1)
+end
+-- ACK: ack(u32)  -- 我已经连续收到的对方帧号
+function M.pkt_ack(seq, ack)
+    return M.encode(M.TYPE.ACK, seq, u32(ack))
+end
+function M.read_ack(pkt)
     return r32(pkt.payload, 1)
 end
 -- HASH: frame(u32) hash(u32)
