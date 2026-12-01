@@ -2,6 +2,8 @@
 -- 触发: 环境变量 NETPLAY_SELFTEST=1, 进入 game_scene 训练模式后自动运行并退出
 function netplay_selftest_boot()
     netplay_enable(false)
+    -- 自检会做 60 帧深回滚, 用更大的窗口
+    NETPLAY.max_snapshot = 200
     NETPLAY.selftest = {started = false,done = false,report = {},fail_count = 0}
     NETPLAY.input_frozen = true
     NETPLAY.local_side = "L"

@@ -9,7 +9,8 @@ function netplay_new()
         online = false,
         frame = 0,
         confirmed_frame = 0,
-        max_snapshot = tonumber(os.getenv("NETPLAY_SNAP_WINDOW") or "") or 120,
+        -- 只留最近 10 帧快照(实测回滚距离 4~8 帧); 输入历史不受此限制, 用于回放
+    max_snapshot = tonumber(os.getenv("NETPLAY_SNAP_WINDOW") or "") or 10,
         max_rollback = 30,
         snapshot = {},
         hash = {},
@@ -466,6 +467,13 @@ function netplay_advance()
             local dist = NETPLAY.frame - rb_target
             if dist > (NETPLAY.max_rb_dist or 0) then
                 NETPLAY.max_rb_dist = dist
+            end
+            if rb_target < NETPLAY.frame - (NETPLAY.max_snapshot or 10) - 1 then
+                NETPLAY.rollback_too_far = (NETPLAY.rollback_too_far or 0) + 1
+                if NETPLAY.rollback_too_far <= 5 then
+                    print(string.format("[net] rollback beyond window target=%d cur=%d",
+                        rb_target, NETPLAY.frame))
+                end
             end
             if not netplay_rollback_to(rb_target) then
                 NETPLAY.rollback_fail = (NETPLAY.rollback_fail or 0) + 1
