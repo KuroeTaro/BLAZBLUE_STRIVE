@@ -69,6 +69,16 @@ function netplay_selftest_run()
             netplay_selftest_log("FAIL " .. name .. (detail and ("  " .. detail) or ""))
         end
     end
+    -- 0) input_sys_state 快照/恢复往返测试(验证回滚能恢复状态机)
+    do
+        local st = INPUT_SYS_CURRENT_COMMAND_STATE
+        local orig = st["L"]["left"]
+        local snap = netplay_snapshot_obj(st)
+        st["L"]["left"] = "Holding"
+        netplay_restore_obj(st,snap)
+        check("input_sys_state restore",st["L"]["left"] == orig,
+            "left=" .. tostring(st["L"]["left"]))
+    end
     -- 0) 让场面跑稳
     for _ = 1,40 do
         netplay_advance()
