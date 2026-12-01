@@ -742,6 +742,7 @@ function netplay_restore_frame(target)
 end
 -- 从当前帧往后重算到 to(含)
 function netplay_resim_frames(from,to)
+    NETPLAY.resimulating = true
     for frame = from + 1,to do
         NETPLAY.frame = frame
         netplay_fx_rng_reseed(frame,0)
@@ -756,6 +757,7 @@ function netplay_resim_frames(from,to)
         NETPLAY.snapshot[frame] = netplay_snapshot_world(frame)
         NETPLAY.resim_frame_count = NETPLAY.resim_frame_count + 1
     end
+    NETPLAY.resimulating = false
     netplay_events_drop_until(NETPLAY.events_confirmed or 0)
 end
 -- 回滚到 target 并重算回原来的当前帧
