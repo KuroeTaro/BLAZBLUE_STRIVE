@@ -590,7 +590,19 @@ function netplay_advance_step()
                             tostring(c["FCT"] and c["FCT"][8]),
                             tostring(anim and anim["anim_length"]),
                             tostring(anim), tostring(NETPLAY.resimulating),
-                            tostring(type(c["LCT"]) == "table" and c["LCT"][1])))
+                            tostring(type(c["LCT"]) == "table" and
+                                (c["LCT"][1] .. "," .. c["LCT"][2] .. "," .. c["LCT"][3] .. "," .. c["LCT"][4]))))
+                        print(string.format(
+                            "[animdbg2] side=%s LCD=%s,%s,%s,%s gs=%s sub=%s lock=%s stop=%s",
+                            side,
+                            tostring(type(c["LCD"]) == "table" and c["LCD"][1]),
+                            tostring(type(c["LCD"]) == "table" and c["LCD"][2]),
+                            tostring(type(c["LCD"]) == "table" and c["LCD"][3]),
+                            tostring(type(c["LCD"]) == "table" and c["LCD"][4]),
+                            tostring(c["game_speed"]),
+                            tostring(c["game_speed_subframe"]),
+                            tostring(c["physics_lock"]),
+                            tostring(c["hit_hurt_blockstop_countdown"])))
                     end
                 else
                     NETPLAY.anim_stuck[side] = 0
