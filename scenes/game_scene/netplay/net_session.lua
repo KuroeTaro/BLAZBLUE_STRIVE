@@ -31,6 +31,7 @@ function S.new(sock, opts)
     self.rollback_frame = nil
     self.pending_hash = {}
     self.max_sent = 0
+    self.remote_max = 0
     self.peer_ack = 0
     self.last_ack_sent = -1
     self.rtt = nil
@@ -140,6 +141,9 @@ function S:handle(pkt)
         if inp then
             local prev = self.remote_inputs[inp.frame]
             self.remote_inputs[inp.frame] = inp.mask
+            if inp.frame > (self.remote_max or 0) then
+                self.remote_max = inp.frame
+            end
             if prev ~= inp.mask and self.used[inp.frame] ~= nil
             and self.used[inp.frame] ~= inp.mask and inp.frame <= self.frame then
                 -- 这一帧已经用预测值算过了, 要回滚

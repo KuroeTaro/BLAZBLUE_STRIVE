@@ -436,6 +436,8 @@ function netplay_enable(online)
     netplay_init()
     NETPLAY.enabled = true
     NETPLAY.online = online and true or false
+    -- 输入延迟默认 0: 实测延迟+回滚索引换算会引入不一致, 先关掉
+    NETPLAY.input_delay = tonumber(os.getenv("NETPLAY_INPUT_DELAY") or "0")
     NETPLAY.frame = 0
     NETPLAY.confirmed_frame = 0
     NETPLAY.events_confirmed = 0
@@ -448,7 +450,7 @@ function netplay_enable(online)
     NETPLAY.fx_rng = netplay_rng_new(0x24681357)
 end
 -- 推进一帧(唯一入口)
-function netplay_advance()
+function netplay_advance_step()
     if NETPLAY.net ~= nil then
         local now = love.timer.getTime()
         NETPLAY.net:set_frame(NETPLAY.frame)
@@ -459,7 +461,9 @@ function netplay_advance()
         end
         local rb = NETPLAY.net:take_rollback()
         -- 输入 f 错了, 要恢复"f 之前"的状态再重算 f, 所以目标帧是 f-1
-        local rb_target = (rb ~= nil) and (rb - 1) or nil
+        -- rb 是"输入帧", 带延迟时对应仿真帧 rb+delay
+        local delay = NETPLAY.input_delay or 0
+        local rb_target = (rb ~= nil) and (rb + delay - 1) or nil
         if rb_target ~= nil and rb_target < 0 then
             rb_target = 0
         end
@@ -634,6 +638,18 @@ function netplay_advance()
         netplay_events_drop_until(frame)
     end
     netplay_snapshot_gc()
+end
+-- 对方输入领先太多时, 一帧内多跑几步追上去(最多 8 步)
+function netplay_advance()
+    netplay_advance_step()
+    if NETPLAY.net == nil or NETPLAY.net.state ~= "ready" then
+        return
+    end
+    local caught = 0
+    while caught < 8 and (NETPLAY.net.remote_max or 0) - NETPLAY.frame > 2 do
+        netplay_advance_step()
+        caught = caught + 1
+    end
 end
 function netplay_snapshot_gc()
     local oldest = NETPLAY.frame - NETPLAY.max_snapshot

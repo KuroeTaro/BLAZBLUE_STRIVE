@@ -4,6 +4,7 @@ function netplay_selftest_boot()
     netplay_enable(false)
     -- 自检会做 60 帧深回滚, 用更大的窗口
     NETPLAY.max_snapshot = 200
+    NETPLAY.input_delay = 0
     NETPLAY.selftest = {started = false,done = false,report = {},fail_count = 0}
     NETPLAY.input_frozen = true
     NETPLAY.local_side = "L"

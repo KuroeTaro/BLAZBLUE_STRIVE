@@ -81,13 +81,20 @@ end
 -- 把某一帧的输入写进全局 0/1 表, 并推进输入边沿状态机
 -- 回滚重算时这一步必须重放, 所以 STATE 也在快照根集里
 function netplay_input_apply(frame)
+    -- 输入延迟: 第 frame 帧使用第 frame-delay 帧的输入(两端一致)
+    local delay = NETPLAY.input_delay or 0
+    local read_frame = frame - delay
     for _,side in ipairs({"L","R"}) do
-        local bits = netplay_input_get(side,frame)
+        -- 延迟窗口之前统一按 0 处理, 两端必须一致(不能回退到本地 hold)
+        local bits = 0
+        if read_frame >= 0 then
+            bits = netplay_input_get(side,read_frame)
+        end
         if NETPLAY.input_frozen_side and NETPLAY.input_frozen_side[side] then
             bits = NETPLAY.input_frozen_side[side]
         end
         if NETPLAY.net ~= nil then
-            NETPLAY.net:note_used(side,frame,bits)
+            NETPLAY.net:note_used(side,read_frame,bits)
         end
         local command = INPUT_SYS_CURRENT_COMMAND[side]
         netplay_input_bits_to_table(bits,command)
