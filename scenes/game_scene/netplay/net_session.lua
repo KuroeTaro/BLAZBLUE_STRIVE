@@ -238,6 +238,11 @@ function S:send_hash(frame, hash)
     self:send_raw(pkt)
 end
 function S:apply_to(input, side)
+    -- 预测策略: 缺帧时沿用"最后一次确认的远端输入"(GGPO hold), 而不是默认松开
+    local cf = self:confirmed_frame()
+    if cf > 0 and self.remote_inputs[cf] ~= nil then
+        NETPLAY.input_hold[side] = self.remote_inputs[cf]
+    end
     local table_side = input[side]
     local table_state = NETPLAY.input_state and NETPLAY.input_state[side]
     -- 只同步有变化的帧(最新的包是权威值, 迟到的修正要覆盖旧预测)
