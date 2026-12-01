@@ -156,7 +156,8 @@ function love.update()
 	require("lovebird").update()
 	-- gc(计时给 love.run 里的帧耗时打印用)
 	local gc_time = love.timer.getTime()
-	set_nuGC(0.001,10,true)
+	-- 内存上限: 数据化后的 op 表常驻约 20MB, 原来 10MB 会导致每帧都全量 GC(~15ms)
+	set_nuGC(0.001,48,true)
 	DEBUG_GC_TIME = love.timer.getTime() - gc_time
 	-- trainning_mode_debug_low_ver
 	-- change_later

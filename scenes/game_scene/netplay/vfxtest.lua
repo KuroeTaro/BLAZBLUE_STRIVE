@@ -87,9 +87,30 @@ function netplay_vfxtest_update()
     if f >= 100 and f <= 104 then
         netplay_input_set("L",NETPLAY.frame + 1,128)
     end
+    local prof_enabled = os.getenv("NETPLAY_PROFILE") == "1"
+    local t0 = prof_enabled and love.timer.getTime() or 0
+    local kb0 = prof_enabled and collectgarbage("count") or 0
     netplay_advance()
+    if prof_enabled then
+        local dt = (love.timer.getTime() - t0) * 1000
+        local dkb = collectgarbage("count") - kb0
+        NETPLAY.prof_t = (NETPLAY.prof_t or 0) + dt
+        NETPLAY.prof_kb = (NETPLAY.prof_kb or 0) + dkb
+        if f % 60 == 0 then
+            print(string.format("[prof] f=%d adv=%.2fms pres=%.2fms alloc=%.1fKB/frame heap=%.1fMB",
+                f, NETPLAY.prof_t / 60, (NETPLAY.prof_p or 0) / 60, NETPLAY.prof_kb / 60,
+                collectgarbage("count") / 1024))
+            NETPLAY.prof_p = 0
+            NETPLAY.prof_t = 0
+            NETPLAY.prof_kb = 0
+        end
+    end
+    local tp0 = prof_enabled and love.timer.getTime() or 0
     if update_game_scene_presentation ~= nil then
         update_game_scene_presentation()
+    end
+    if prof_enabled then
+        NETPLAY.prof_p = (NETPLAY.prof_p or 0) + (love.timer.getTime() - tp0) * 1000
     end
     if f == 46 then
         netplay_vfxtest_shot("hit",f)
@@ -100,7 +121,7 @@ function netplay_vfxtest_update()
     if f == 200 then
         netplay_vfxtest_shot("after_all",f)
     end
-    if f >= 200 then
+    if f >= (tonumber(os.getenv("NETPLAY_VFX_FRAMES") or "") or 200) then
         print("[vfx test] done, shots=" .. tostring(st.shots))
         love.event.quit(0)
     end
