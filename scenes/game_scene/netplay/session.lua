@@ -546,6 +546,15 @@ function netplay_advance_step()
             NETPLAY.dbg_at.scalar[nm] = _G[nm]
         end
     end
+    if frame == 1 then
+        local function ctrl_name(side)
+            local c = INPUT_SYS_CURRENT_CONTROLLER[side]
+            return c and tostring(c[1]) or "nil"
+        end
+        print(string.format("[netplay] input match=%s local=%s controllerL=%s controllerR=%s",
+            tostring(NETWORK_MATCH_SIDE), tostring(NETPLAY.local_side),
+            ctrl_name("L"), ctrl_name("R")))
+    end
     NETPLAY.snapshot[frame] = netplay_snapshot_world(frame)
     if frame % 60 == 0 then
         NETPLAY.snap_hash[frame] = netplay_hash_snapshot(NETPLAY.snapshot[frame])
