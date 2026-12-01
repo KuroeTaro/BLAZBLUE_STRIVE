@@ -1,0 +1,18 @@
+ERR line 102 col 392 near: ",{"self"},{"s","y_offset"}},{"n",500}}}}},{"set",{"self"},{"n",3},{"idx",{"v",obj_char},{"n",3}}},{"set",{"self"},{"s","draw_sync"},{"fn",{}}}},obj_VFX)obj_VFX)
+
+H:\_love\BLAZBLUE_STRIVE\tools\netplay\compile_behaviors.js:154
+    throw err;
+    ^
+SyntaxError: [102:392] '=' expected near ')'
+    at raise (H:\_love\BLAZBLUE_STRIVE\tools\netplay\vendor\luaparse.js:612:26)
+    at expect (H:\_love\BLAZBLUE_STRIVE\tools\netplay\vendor\luaparse.js:1369:10)
+    at parseAssignmentOrCallStatement (H:\_love\BLAZBLUE_STRIVE\tools\netplay\vendor\luaparse.js:2190:5)
+    at parseStatement (H:\_love\BLAZBLUE_STRIVE\tools\netplay\vendor\luaparse.js:1834:12)
+    at parseBlock (H:\_love\BLAZBLUE_STRIVE\tools\netplay\vendor\luaparse.js:1771:19)
+    at parseFunctionDeclaration (H:\_love\BLAZBLUE_STRIVE\tools\netplay\vendor\luaparse.js:2257:16)
+    at parseStatement (H:\_love\BLAZBLUE_STRIVE\tools\netplay\vendor\luaparse.js:1812:18)
+    at parseBlock (H:\_love\BLAZBLUE_STRIVE\tools\netplay\vendor\luaparse.js:1771:19)
+    at parseChunk (H:\_love\BLAZBLUE_STRIVE\tools\netplay\vendor\luaparse.js:1746:16)
+    at end (H:\_love\BLAZBLUE_STRIVE\tools\netplay\vendor\luaparse.js:2731:17)
+
+Node.js v24.18.0
