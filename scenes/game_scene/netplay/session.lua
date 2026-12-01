@@ -645,6 +645,9 @@ function netplay_advance()
     if NETPLAY.net == nil or NETPLAY.net.state ~= "ready" then
         return
     end
+    if os.getenv("NETPLAY_NO_CATCHUP") == "1" then
+        return
+    end
     local caught = 0
     while caught < 8 and (NETPLAY.net.remote_max or 0) - NETPLAY.frame > 2 do
         netplay_advance_step()
