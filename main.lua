@@ -94,6 +94,14 @@ function love.run()
 	end
 end
 function love.load()
+	if os.getenv("NETPLAY_UDP_TEST") == "1" then
+		local udptest = require("scenes.game_scene.netplay.udptest")
+		local ok = udptest.run()
+		local ok2 = udptest.session()
+		print((ok and ok2) and "[udp test] ALL PASS" or "[udp test] FAILED")
+		love.event.quit((ok and ok2) and 0 or 1)
+		return
+	end
 	-- 启动时的暖机(见 update_general_use_functions/warm_up.lua)
 	init_warm_up()
 	-- 所有可调配置都在 scenes/_scene_config 下,启动时一次性全部加载
@@ -129,7 +137,12 @@ function love.load()
 	-- 回滚自检: 跳过片头/选人, 直接进 game_scene 训练模式
 	NETPLAY_SELFTEST_MODE = (os.getenv("NETPLAY_SELFTEST") == "1")
 	NETPLAY_VFX_TEST_MODE = (os.getenv("NETPLAY_VFX_TEST") == "1")
-	if NETPLAY_SELFTEST_MODE or NETPLAY_VFX_TEST_MODE then
+	NETPLAY_UDP_TEST_MODE = (os.getenv("NETPLAY_UDP_TEST") == "1")
+	NETPLAY_ONLINE_TEST_MODE = (os.getenv("NETPLAY_ONLINE_TEST") == "1")
+	if NETPLAY_ONLINE_TEST_MODE then
+		io.stdout:setvbuf("no")
+	end
+	if NETPLAY_SELFTEST_MODE or NETPLAY_VFX_TEST_MODE or NETPLAY_ONLINE_TEST_MODE then
 		GAME_MODE = 0
 		CHAR_SELECT_LR["L"] = 4
 		CHAR_SELECT_LR["R"] = 4

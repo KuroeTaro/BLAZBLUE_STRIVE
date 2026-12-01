@@ -142,6 +142,9 @@ function draw_3d_image_sprite_batch(
         return
     end
     local frame = image_sprite_sheet["frames"][quad_name]
+    if frame == nil then
+        return
+    end
     local quad = love.graphics.newQuad(frame[1],frame[2],frame[3],frame[4],frame[5],frame[6])
     image_sprite_sheet["sprite_batch"]:setColor(1,1,1,opacity)
     image_sprite_sheet["sprite_batch"]:add(quad,cood_res[1],cood_res[2],r,sx*scale,sy*scale)

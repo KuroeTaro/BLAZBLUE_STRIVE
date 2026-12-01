@@ -40,8 +40,31 @@ function netplay_input_hold_commit(side,bits)
     NETPLAY.input_hold[side] = bits
     NETPLAY.input[side][NETPLAY.frame] = bits
 end
+-- 测试用: 本地按帧生成确定性输入(不和键盘交互)
+function netplay_bot_bits(side,frame)
+    local period = 40
+    local phase = frame % period
+    local slot = math.floor(frame / period) % 6
+    local buttons = {16,32,64,128,256,16}
+    if phase < 4 then
+        return buttons[slot + 1]
+    end
+    if phase >= 10 and phase < 22 then
+        return (side == "L") and 8 or 4
+    end
+    if phase >= 26 and phase < 30 then
+        return 1
+    end
+    return 0
+end
 -- 采样本地真实输入(键盘/手柄) -> bit
 function netplay_input_sample_local(side,frame)
+    if NETPLAY.bot ~= nil then
+        local bits = netplay_bot_bits(side,frame)
+        NETPLAY.input[side][frame] = bits
+        NETPLAY.input_hold[side] = bits
+        return bits
+    end
     local command = {}
     for i = 1,20 do
         command[INPUT_SYS_COMMAND_TABLE[i]] = 0
@@ -62,6 +85,9 @@ function netplay_input_apply(frame)
         local bits = netplay_input_get(side,frame)
         if NETPLAY.input_frozen_side and NETPLAY.input_frozen_side[side] then
             bits = NETPLAY.input_frozen_side[side]
+        end
+        if NETPLAY.net ~= nil then
+            NETPLAY.net:note_used(side,frame,bits)
         end
         local command = INPUT_SYS_CURRENT_COMMAND[side]
         netplay_input_bits_to_table(bits,command)

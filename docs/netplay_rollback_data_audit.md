@@ -258,4 +258,41 @@ scenes/game_scene/_source/characters/TRM/_VFX.lua         -> scenes/game_scene/c
 | `scenes/game_scene/netplay/anim.lua` | 动画 op 解释器 |
 | `tools/netplay/compile_animations.js` | 闭包动画 → op 数据 |
 | `scenes/game_scene/netplay/selftest.lua` | 自检 |
-| `update_general_use_functions/animator.lua` | 函数/数据双分发 |
+| `update_general_use_functions/animator.lua` | 函数/数据双分发 |## 9. UDP 传输层(已可跑通)
+
+不依赖 LuaSocket: 用 LuaJIT FFI 直接调 `ws2_32`(Windows)。文件:
+
+| 文件 | 作用 |
+|---|---|
+| `netplay/transport.lua` | socket 实例: open/bind、非阻塞收包(select 检查可读)、sendto、close |
+| `netplay/protocol.lua` | 报文头 `"NP" + ver + type + seq`; HELLO / HELLO_ACK / INPUT / PING / PONG / HASH / BYE |
+| `netplay/net_session.lua` | 握手、每帧输入冗余(最近 `input_delay+1` 帧)、远端输入缓冲、迟到输入 → 回滚帧、确认帧、hash 校验 |
+| `netplay/udptest.lua` | 回环自检: 握手/冗余/坏包/ping + 会话级"迟到输入触发回滚" |
+
+### 环境变量(测试/联机用)
+
+```
+NETPLAY_ONLINE_TEST=1        # 跳过片头选人, 直接进训练场景跑联机
+NETPLAY_UDP_SIDE=L|R
+NETPLAY_UDP_BIND=0.0.0.0:28961
+NETPLAY_UDP_PEER=100.107.251.49:28960
+NETPLAY_UDP_LATENCY_MS=30    # 人为延迟(测试用)
+NETPLAY_UDP_BOT=1            # 本地输入用确定性 bot(测试用)
+NETPLAY_UDP_LOG=1            # 每 60 确认帧打印 hash
+```
+
+### 已经验证
+
+- `NETPLAY_UDP_TEST=1` → 5/5(握手、32 个丢包 100% 冗余恢复、ping/pong、坏包不崩)
+  + 会话测试(迟到 5 帧 → `rollback_frame=10`, 双向输入 60/60)
+- 本机双实例(`127.0.0.1:28961/28960`), bot 对战 + 30ms 延迟:
+  1800 帧、600+ 次回滚、`fail=0`、**双方 hash 每 60 帧完全一致(0 desync)**
+
+### 还没做
+
+1. 预测策略目前是"缺输入 = 0", 应改成沿用上一帧输入或输入延迟缓冲
+2. 联机场景(选人/同步画面)还没有接握手 UI, 现在靠环境变量直接进训练场景
+3. 音频确认/事件回滚只到"确认帧才播", 没做音画同步的输入延迟
+4. 没有 NAT 穿透/房间列表, 直连 IP
+5. 没有断线重连/超时退出
+

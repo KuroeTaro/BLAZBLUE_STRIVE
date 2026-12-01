@@ -355,10 +355,39 @@ function netplay_enable(online)
 end
 -- 推进一帧(唯一入口)
 function netplay_advance()
+    if NETPLAY.net ~= nil then
+        local now = love.timer.getTime()
+        NETPLAY.net:set_frame(NETPLAY.frame)
+        NETPLAY.net:update(now)
+        NETPLAY.net:apply_to(NETPLAY.input, NETPLAY.net.remote_side)
+        if not NETPLAY.net:started(now) then
+            return
+        end
+        local rb = NETPLAY.net:take_rollback()
+        -- 输入 f 错了, 要恢复"f 之前"的状态再重算 f, 所以目标帧是 f-1
+        local rb_target = (rb ~= nil) and (rb - 1) or nil
+        if rb_target ~= nil and rb_target < 0 then
+            rb_target = 0
+        end
+        if rb_target ~= nil and rb_target <= NETPLAY.frame then
+            if not netplay_rollback_to(rb_target) then
+                NETPLAY.rollback_fail = (NETPLAY.rollback_fail or 0) + 1
+                if NETPLAY.rollback_fail <= 5 then
+                    print(string.format("[net] rollback fail target=%d cur=%d", rb, NETPLAY.frame))
+                end
+            end
+        end
+    end
+    if NETPLAY.frame == 0 and NETPLAY.snapshot[0] == nil then
+        NETPLAY.snapshot[0] = netplay_snapshot_world(0)
+    end
     local frame = NETPLAY.frame + 1
     NETPLAY.frame = frame
     if not NETPLAY.input_frozen then
-        netplay_input_sample_local(NETPLAY.local_side or "L",frame)
+        local bits = netplay_input_sample_local(NETPLAY.local_side or "L",frame)
+        if NETPLAY.net ~= nil then
+            NETPLAY.net:send_input(frame,bits)
+        end
     end
     netplay_fx_rng_reseed(frame,0)
     netplay_input_apply(frame)
@@ -367,11 +396,49 @@ function netplay_advance()
     update_game_scene_sim_core()
     NETPLAY.capture_events = false
     netplay_stamp_vfx(frame)
+    if os.getenv("NETPLAY_UDP_INPUTLOG") == "1" and frame >= 55 and frame <= 65 then
+        print(string.format("[in] f=%d L=%s R=%s usedR=%s",
+            frame, tostring(NETPLAY.input["L"][frame]),
+            tostring(NETPLAY.input["R"][frame]),
+            tostring(NETPLAY.net and NETPLAY.net.used[frame])))
+    end
     NETPLAY.last_event_count = netplay_events_count(frame)
     NETPLAY.hash[frame] = netplay_hash_world()
     NETPLAY.snapshot[frame] = netplay_snapshot_world(frame)
     -- 本端确认帧(纯本地回滚时等于当前帧; 联网时由传输层推进)
-    if not NETPLAY.online then
+    if NETPLAY.net ~= nil then
+        local confirmed = NETPLAY.net:confirmed_frame()
+        if confirmed > frame then
+            confirmed = frame
+        end
+        NETPLAY.confirmed_frame = confirmed
+        netplay_events_confirm(confirmed)
+        netplay_events_drop_until(confirmed)
+        if os.getenv("NETPLAY_UDP_ROOTHASH") == "1" and frame == 60 then
+            local roots = netplay_hash_roots()
+            for name, h in pairs(roots) do
+                print(string.format("[root] %s %08X", name, h % 4294967296))
+            end
+        end
+        -- 只校验"已经稳定"的帧: 回滚窗口内(比如 10 帧)的 hash 还可能被重算
+        -- 比 max_snapshot 还老的帧已经无法回滚了, hash 不会再变
+        local stable = NETPLAY.frame - (NETPLAY.max_snapshot or 120) - 1
+        if stable >= 60 and stable % 60 == 0
+        and NETPLAY.last_hash_sent ~= stable then
+            NETPLAY.last_hash_sent = stable
+            NETPLAY.net:send_hash(stable, math.floor(NETPLAY.hash[stable] or 0) % 4294967296)
+        end
+        if os.getenv("NETPLAY_UDP_LOG") == "1"
+        and confirmed > 0 and confirmed % 60 == 0
+        and NETPLAY.last_conf_log ~= confirmed then
+            NETPLAY.last_conf_log = confirmed
+            -- 只比较"已确认"的帧: 这一帧之后的输入都到齐了, hash 不会再被回滚改写
+            print(string.format("[net] conf=%d cur=%d rb=%d fail=%d hash=%08X",
+                confirmed, frame, NETPLAY.rollback_count,
+                NETPLAY.rollback_fail or 0,
+                (NETPLAY.hash[confirmed] or 0) % 4294967296))
+        end
+    elseif not NETPLAY.online then
         NETPLAY.confirmed_frame = frame
         netplay_events_confirm(frame)
         netplay_events_drop_until(frame)
@@ -467,7 +534,10 @@ function netplay_scene_preset()
     if NETPLAY_VFX_TEST_MODE then
         netplay_vfxtest_boot()
     end
-    if GAME_MODE == 2 and NETPLAY_ONLINE_ENABLED then
+    if os.getenv("NETPLAY_UDP_PEER") ~= nil then
+        netplay_enable(true)
+        netplay_net_start_from_env()
+    elseif GAME_MODE == 2 and NETPLAY_ONLINE_ENABLED then
         netplay_enable(true)
     end
 end
@@ -519,4 +589,75 @@ function netplay_audit_world()
         end
     end
     return stats
+end
+-- 联机: 从环境变量读配置并开会话
+--   NETPLAY_UDP_PEER=ip:port   NETPLAY_UDP_BIND=ip:port   NETPLAY_UDP_SIDE=L|R   NETPLAY_UDP_DELAY=2
+function netplay_net_start_from_env()
+    local peer = os.getenv("NETPLAY_UDP_PEER")
+    if peer == nil then
+        return false
+    end
+    local peer_ip, peer_port = peer:match("^([^:]+):(%d+)$")
+    local bind = os.getenv("NETPLAY_UDP_BIND") or "0.0.0.0:28961"
+    local bind_ip, bind_port = bind:match("^([^:]+):(%d+)$")
+    local side = os.getenv("NETPLAY_UDP_SIDE") or "L"
+    local delay = tonumber(os.getenv("NETPLAY_UDP_DELAY") or "2")
+    if peer_ip == nil or bind_ip == nil then
+        print("[netplay] bad NETPLAY_UDP_PEER/BIND")
+        return false
+    end
+    local transport = require("scenes.game_scene.netplay.transport")
+    local net_session = require("scenes.game_scene.netplay.net_session")
+    local sock, err = transport.new()
+    if sock == nil then
+        print("[netplay] transport unavailable: " .. tostring(err))
+        return false
+    end
+    local ok, oerr = sock:open(bind_ip, tonumber(bind_port))
+    if not ok then
+        print("[netplay] bind failed: " .. tostring(oerr))
+        return false
+    end
+    local session_id = tonumber(os.getenv("NETPLAY_UDP_SESSION") or "0") or 0
+    if session_id == 0 then
+        session_id = 0x40000000 + (os.time() % 0x3FFFFFFF)
+    end
+    local net = net_session.new(sock, {
+        remote_ip = peer_ip,
+        remote_port = tonumber(peer_port),
+        local_side = side,
+        input_delay = delay,
+        session = session_id,
+        char_l = 4,
+        char_r = 4,
+        name = side
+    })
+    net.on_hash = function(frame, remote_hash)
+        local h = NETPLAY.hash[frame]
+        if h == nil then
+            return
+        end
+        if frame > NETPLAY.frame - (NETPLAY.max_snapshot or 120) - 1 then
+            return
+        end
+        local local_hash = math.floor(h) % 4294967296
+        if local_hash ~= remote_hash then
+            NETPLAY.desync_count = (NETPLAY.desync_count or 0) + 1
+            if NETPLAY.desync_count <= 8 then
+                print(string.format("[net] DESYNC frame=%d local=%08X remote=%08X",
+                    frame, local_hash, remote_hash))
+            end
+        end
+    end
+    net:set_latency(tonumber(os.getenv("NETPLAY_UDP_LATENCY_MS") or "0"))
+    if os.getenv("NETPLAY_UDP_BOT") == "1" then
+        NETPLAY.bot = true
+    end
+    NETPLAY.net = net
+    NETPLAY.online = true
+    NETPLAY.local_side = side
+    net:start_handshake()
+    print(string.format("[netplay] udp bind=%s:%s peer=%s:%s side=%s session=%08X",
+        bind_ip, bind_port, peer_ip, peer_port, side, session_id))
+    return true
 end
