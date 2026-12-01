@@ -9,6 +9,18 @@ const files = process.argv.slice(WRITE ? 3 : 2);
 const TARGET_METHODS = new Set(['update','update_sub_frame','enemy_interact_function','friendly_interact_function',
   'friction_update_function','gravity_update_function','projectile_clashed_function','projectile_counter_ver_function',
   'draw','draw_sync']);
+
+const BOX_KEYS = new Set(['hurtbox_table','pushbox','anchor_pos','hitbox_table']);
+function boxKeyOf(v){
+  if (v.type === 'MemberExpression' && v.identifier && BOX_KEYS.has(v.identifier.name)) {
+    return v.identifier.name;
+  }
+  if (v.type === 'IndexExpression' && v.index && v.index.type === 'StringLiteral' && v.index.raw) {
+    const k = JSON.parse(v.index.raw);
+    if (BOX_KEYS.has(k)) return k;
+  }
+  return null;
+}
 function q(s){
   return '"' + String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"')
     .replace(/\n/g,'\\n').replace(/\r/g,'\\r') + '"';

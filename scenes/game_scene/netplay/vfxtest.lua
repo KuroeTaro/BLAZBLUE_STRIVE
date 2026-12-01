@@ -78,6 +78,9 @@ function netplay_vfxtest_update()
         netplay_input_set("L",NETPLAY.frame + 1,128)
     end
     netplay_advance()
+    if update_game_scene_presentation ~= nil then
+        update_game_scene_presentation()
+    end
     if f == 46 then
         netplay_vfxtest_shot("hit",f)
     end

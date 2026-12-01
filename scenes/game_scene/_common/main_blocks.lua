@@ -479,8 +479,7 @@ function update_game_scene_sim_core()
     update_game_scene_application_table()
     -- 更新场景
     update_game_scene_stage()
-    -- 更新HUD
-    update_game_scene_HUD()
+    -- HUD 是表现层, 在 update_game_scene_presentation 里更新(不参与回滚)
     -- 更新角色DEBUG信息
     update_character_frame_adv_info_init(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     update_character_frame_adv_info_init(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
@@ -488,12 +487,18 @@ function update_game_scene_sim_core()
     update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
 end
 -- 唯一入口: 联机/回滚走 session, 单机直接推进(两者共用同一个 sim_core)
+-- 表现层: HUD / 播报 / UI 这类纯输出, 不进快照也不参与回滚
+function update_game_scene_presentation()
+    update_game_scene_HUD()
+end
 function update_game_scene_training_main()
     if netplay_is_sim_active() then
         netplay_advance()
+        update_game_scene_presentation()
         return
     end
     update_game_scene_sim_core()
+    update_game_scene_presentation()
 end
 -- wallbreak 相位: 只推进舞台/角色动画, 结束时回到 main
 -- 不再是独立的 update_block, 这样"预测出墙破 -> 回滚"可以整体撤销

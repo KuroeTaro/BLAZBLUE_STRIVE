@@ -295,4 +295,37 @@ NETPLAY_UDP_LOG=1            # 每 60 确认帧打印 hash
 3. 音频确认/事件回滚只到"确认帧才播", 没做音画同步的输入延迟
 4. 没有 NAT 穿透/房间列表, 直连 IP
 5. 没有断线重连/超时退出
+## 10. 状态边界(2026-12 改版)
 
+### box 字段在赋值端复制
+
+`hurtbox_table` / `pushbox` / `anchor_pos` / `hitbox_table` 在动画里赋值时会经过
+`netplay_copy_box`(编译器对可读源自动加), 所以角色字段永远不引用 `*_data_*` 全局表。
+运行期恢复**一律原地写**, 不再有 `NETPLAY_READONLY` 逐表检查。
+
+开发期断言:
+```
+NETPLAY_ASSERT_SHARED=1   # 启动时扫描角色/舞台字段, 发现引用 _data_ 表就报错
+```
+
+### 快照对象登记表
+
+`netplay_build_roots()` 按类别 + 固定顺序生成 `NETPLAY.root_obj_names` / `NETPLAY.object_ids`:
+
+```
+角色 2 (LP/RP)
+舞台 obj_stage_game_scene_* (12: camera/wallstick/wallbreak/ground/...)
+全局 ROUND_TIMER / WIN_MARK / MATCH_POINT
+输入 INPUT_SYS_CURRENT_COMMAND(_STATE)
+=> 18 个根
+```
+
+`NETPLAY_ASSERT_ROOTS=1` 会和"扫 _G"的集合对比, 漏登记/多登记都会打印。
+
+### HUD / 播报 / UI 移出仿真
+
+`update_game_scene_HUD()` 不再在 `sim_core` 里调用, 改由
+`update_game_scene_presentation()` 在每帧推进之后调用(回滚重算不会碰它)。
+这些对象不进快照、不进 hash(纯输出, 角色代码不读它们)。
+
+---

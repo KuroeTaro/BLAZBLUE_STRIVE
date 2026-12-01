@@ -29,32 +29,95 @@ function netplay_new()
     NETPLAY.fx_rng = netplay_rng_new(0x24681357)
 end
 -- 找出所有需要进快照的全局(只在场景初始化时做一次)
+-- 快照对象登记表: 按类别 + 固定顺序生成, 顺序在两端一致
+-- 以后要缩小边界(比如把 HUD/播报/UI 移出仿真)只需要删对应的 add_prefix
 function netplay_build_roots()
     local names = {}
-    for name,value in pairs(_G) do
-        if type(name) == "string"
-        and type(value) == "table"
-        and name:sub(1,4) == "obj_"
-        and name:find("game_scene",1,true)
-        and not name:find("_data_",1,true)
-        then
+    local function add(name)
+        if type(_G[name]) == "table" then
             names[#names + 1] = name
         end
     end
-    local extra = {
-        "ROUND_TIMER",
-        "WIN_MARK",
-        "MATCH_POINT",
-        "INPUT_SYS_CURRENT_COMMAND",
-        "INPUT_SYS_CURRENT_COMMAND_STATE"
-    }
-    for i = 1,#extra do
-        if type(_G[extra[i]]) == "table" then
-            names[#names + 1] = extra[i]
+    local function add_prefix(prefix)
+        local list = {}
+        for name,value in pairs(_G) do
+            if type(name) == "string"
+            and name:sub(1,#prefix) == prefix
+            and type(value) == "table" then
+                list[#list + 1] = name
+            end
+        end
+        table.sort(list)
+        for k = 1,#list do
+            names[#names + 1] = list[k]
         end
     end
-    table.sort(names)
+    add("obj_char_game_scene_char_LP")
+    add("obj_char_game_scene_char_RP")
+    add_prefix("obj_stage_game_scene_")
+    -- HUD / 播报 / UI 已经移出仿真: 不进快照, 也不进 hash
+    add("ROUND_TIMER")
+    add("WIN_MARK")
+    add("MATCH_POINT")
+    add("INPUT_SYS_CURRENT_COMMAND")
+    add("INPUT_SYS_CURRENT_COMMAND_STATE")
     NETPLAY.root_obj_names = names
+    NETPLAY.object_ids = {}
+    for k = 1,#names do
+        NETPLAY.object_ids[names[k]] = k
+    end
+    if os.getenv("NETPLAY_ASSERT_ROOTS") == "1" then
+        netplay_assert_roots_complete()
+    end
+end
+-- 开发期断言: 登记表要和"扫 _G"得到的集合一致, 防止漏登记
+-- 展示层对象: 不参与回滚/哈希(它们只读仿真状态, 不回写)
+NETPLAY_PRESENTATION_PREFIX = {
+    "obj_HUD_game_scene_",
+    "obj_annoucer_game_scene_",
+    "obj_UI_game_scene_"
+}
+local function netplay_is_presentation_name(name)
+    for i = 1,#NETPLAY_PRESENTATION_PREFIX do
+        local p = NETPLAY_PRESENTATION_PREFIX[i]
+        if name:sub(1,#p) == p then
+            return true
+        end
+    end
+    return false
+end
+function netplay_assert_roots_complete()
+    local registered = {}
+    for k = 1,#NETPLAY.root_obj_names do
+        registered[NETPLAY.root_obj_names[k]] = true
+    end
+    local scanned = {}
+    local scanned_count = 0
+    for name,value in pairs(_G) do
+        if type(name) == "string" and type(value) == "table"
+        and name:sub(1,4) == "obj_"
+        and name:find("game_scene",1,true)
+        and not name:find("_data_",1,true) then
+            scanned[name] = true
+            scanned_count = scanned_count + 1
+        end
+    end
+    local missing, extra = 0, 0
+    for name in pairs(scanned) do
+        if not registered[name] and not netplay_is_presentation_name(name) then
+            missing = missing + 1
+            print("[netplay] root missing: " .. name)
+        end
+    end
+    for name in pairs(registered) do
+        if not scanned[name] and name:sub(1,4) == "obj_" then
+            extra = extra + 1
+            print("[netplay] root extra: " .. name)
+        end
+    end
+    print(string.format("[netplay] roots=%d scanned=%d missing=%d extra=%d (presentation excluded)",
+        #NETPLAY.root_obj_names, scanned_count, missing, extra))
+    return missing + extra
 end
 function netplay_root_pairs()
     return NETPLAY.root_obj_names
@@ -334,7 +397,9 @@ function netplay_init()
         netplay_new()
     end
     netplay_build_roots()
-    netplay_mark_readonly_tables()
+    if os.getenv("NETPLAY_ASSERT_SHARED") == "1" then
+        print("[netplay] shared data aliases: " .. tostring(netplay_assert_no_shared_data()))
+    end
     netplay_install_random()
     netplay_wrap_fx_functions()
     NETPLAY.ready = true

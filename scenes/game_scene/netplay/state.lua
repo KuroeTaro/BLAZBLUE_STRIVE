@@ -8,28 +8,43 @@
 --   应用队列(装闭包)                 -> 浅拷贝数组(元素按引用)
 local state_bit = require("bit")
 
--- 全局只读配置表(hurtbox/pushbox/anchor/...): 绝不能被"原地恢复"写坏
-NETPLAY_READONLY = setmetatable({},{__mode = "k"})
-function netplay_mark_readonly(t,depth)
-    depth = depth or 0
-    if type(t) ~= "table" or depth > 5 or NETPLAY_READONLY[t] then
-        return
-    end
-    NETPLAY_READONLY[t] = true
-    for _,v in pairs(t) do
-        if type(v) == "table" then
-            netplay_mark_readonly(v,depth + 1)
+-- 设计约束: 角色/舞台字段不允许直接引用 *_data_* 全局表(box 类字段在赋值端已经复制)
+-- 这里只在开发期断言一次; 运行期恢复一律原地写, 不再逐表检查
+function netplay_assert_no_shared_data()
+    local data = setmetatable({},{__mode = "k"})
+    local function rec(t,depth)
+        if type(t) ~= "table" or depth > 6 or data[t] then
+            return
+        end
+        data[t] = true
+        for _,v in pairs(t) do
+            if type(v) == "table" then
+                rec(v,depth + 1)
+            end
         end
     end
-end
-function netplay_mark_readonly_tables()
     for name,value in pairs(_G) do
         if type(name) == "string" and type(value) == "table"
-        and name:find("_data_",1,true)
-        then
-            netplay_mark_readonly(value,0)
+        and name:find("_data_",1,true) then
+            rec(value,0)
         end
     end
+    local bad = 0
+    for i = 1,#NETPLAY.root_obj_names do
+        local root = NETPLAY.root_obj_names[i]
+        local obj = _G[root]
+        if obj ~= nil then
+            for k,v in pairs(obj) do
+                if type(v) == "table" and data[v]
+                and not netplay_key_is_behavior(k)
+                and not netplay_key_is_container(k) then
+                    bad = bad + 1
+                    print(string.format("[netplay] shared data alias: %s.%s", root, tostring(k)))
+                end
+            end
+        end
+    end
+    return bad
 end
 NETPLAY_CONTAINER_KEYS = {
     projectile_front_table = true,
@@ -93,6 +108,21 @@ function netplay_table_is_pure(v,depth)
         end
     end
     return true
+end
+-- box 类字段(hurtbox/pushbox/anchor)必须每次赋值都是新表, 不能和 _data_ 共享
+function netplay_copy_box(v)
+    if type(v) ~= "table" then
+        return v
+    end
+    local res = {}
+    for k,x in pairs(v) do
+        if type(x) == "table" then
+            res[k] = netplay_copy_box(x)
+        else
+            res[k] = x
+        end
+    end
+    return res
 end
 function netplay_deepcopy(v)
     if type(v) ~= "table" then
@@ -159,7 +189,7 @@ function netplay_restore_pure_in_place(dst,src)
     for k,v in pairs(src) do
         if type(v) == "table" then
             local dv = dst[k]
-            if type(dv) == "table" and not NETPLAY_READONLY[dv]
+            if type(dv) == "table"
             and getmetatable(dv) == nil
             then
                 netplay_restore_pure_in_place(dv,v)
@@ -185,13 +215,10 @@ function netplay_restore_obj(obj,snap)
             and not netplay_key_is_ref_list(k)
         if restore_in_place then
             local dst = obj[k]
-            if type(dst) == "table" and not NETPLAY_READONLY[dst]
-            and getmetatable(dst) == nil
-            then
+            if type(dst) == "table" and getmetatable(dst) == nil then
                 -- 原地恢复: 动画表/子对象被多处引用时, 身份必须保持不变
                 netplay_restore_pure_in_place(dst,v)
             else
-                -- 只读配置别名: 换成副本, 避免写坏全局数据
                 obj[k] = netplay_deepcopy(v)
             end
         elseif type(v) == "table" and netplay_key_is_ref_list(k) then

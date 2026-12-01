@@ -6,6 +6,18 @@ let luaparse;
 try { luaparse = require('./vendor/luaparse.js'); } catch (e) { luaparse = require('luaparse'); }
 const WRITE = process.argv[2] === '--write';
 const files = process.argv.slice(WRITE ? 3 : 2);
+
+const BOX_KEYS = new Set(['hurtbox_table','pushbox','anchor_pos','hitbox_table']);
+function boxKeyOf(v){
+  if (v.type === 'MemberExpression' && v.identifier && BOX_KEYS.has(v.identifier.name)) {
+    return v.identifier.name;
+  }
+  if (v.type === 'IndexExpression' && v.index && v.index.type === 'StringLiteral' && v.index.raw) {
+    const k = JSON.parse(v.index.raw);
+    if (BOX_KEYS.has(k)) return k;
+  }
+  return null;
+}
 function q(s){
   return '"' + String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"')
     .replace(/\n/g,'\\n').replace(/\r/g,'\\r') + '"';
@@ -97,9 +109,12 @@ function makeEdits(src, fn){
   function st(s, sc){
     switch (s.type) {
       case 'AssignmentStatement': {
-        const value = s.init && s.init[0] ? ex(s.init[0], sc) : '{"nil"}';
+        let value = s.init && s.init[0] ? ex(s.init[0], sc) : '{"nil"}';
         if (s.variables.length === 1) {
           const v = s.variables[0];
+          if (boxKeyOf(v) !== null && value.indexOf('{"tbl"') !== 0) {
+            value = '{"call",{"g","netplay_copy_box"},{' + value + '}}';
+          }
           if (v.type === 'IndexExpression') return '{"set",' + ex(v.base, sc) + ',' + ex(v.index, sc) + ',' + value + '}';
           if (v.type === 'MemberExpression') return '{"set",' + ex(v.base, sc) + ',' + q(v.identifier.name) + ',' + value + '}';
           if (v.type === 'Identifier') {
