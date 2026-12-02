@@ -352,38 +352,6 @@ function network_hash_world()
     h = network_hash_mix(h,NETWORK.sim_rng.s)
     return h
 end
--- 按 root 的 hash(排查 desync 用): 返回 {名称=hash}
-function network_hash_roots_live()
-    local res = {}
-    for i = 1,#NETWORK.root_object_names do
-        local name = NETWORK.root_object_names[i]
-        local obj = _G[name]
-        if obj ~= nil then
-            res[name] = network_hash_obj(obj)
-        end
-    end
-    for i = 1,#NETWORK.root_scalar_names do
-        local name = NETWORK.root_scalar_names[i]
-        local v = _G[name]
-        if type(v) == "number" then
-            res[name] = v
-        end
-    end
-    if NETWORK.sim_rng ~= nil then
-        res["sim_rng"] = NETWORK.sim_rng.s
-    end
-    for _,side in ipairs({"L","R"}) do
-        local char = network_side_char(side)
-        for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
-            local list = char[table_name] or {}
-            for j = 1,#list do
-                res[side .. "." .. table_name .. "[" .. j .. "]"] =
-                    network_hash_projectile(list[j])
-            end
-        end
-    end
-    return res
-end
 -- VFX: 记录生成帧, 回滚时删掉预测出来的对象
 NETWORK_VFX_TABLES = {
     "VFX_HUD_table",
@@ -525,10 +493,7 @@ function network_advance_step()
                         rb_target, NETWORK.frame))
                 end
             end
-            if GAME_SCENE_DEV_OPTIONS.rblog then
-                print(string.format("[rb] req cur=%d input=%s target=%s",
-                    NETWORK.frame, tostring(rb), tostring(rb_target)))
-            end
+            dev_diag.rb_req(NETWORK.frame, rb, rb_target)
             if not network_rollback_to(rb_target) then
                 NETWORK.rollback_fail = (NETWORK.rollback_fail or 0) + 1
                 if NETWORK.rollback_fail <= 5 then
@@ -572,37 +537,6 @@ function network_advance_step()
     end
     NETWORK.last_event_count = network_events_count(frame)
     NETWORK.hash[frame] = network_hash_world()
-    local root_frame = tonumber(GAME_SCENE_DEV_OPTIONS.rootframe or "")
-    local snap_frame = tonumber(GAME_SCENE_DEV_OPTIONS.snapdump_frame or "")
-    -- 在快照被 GC 前一帧导出(整帧定稿后再 dump)
-    if snap_frame ~= nil
-    and frame == snap_frame + (NETWORK.max_snapshot or 10) - 1
-    and NETWORK.snap_dumped ~= true then
-        NETWORK.snap_dumped = network_dump_snapshot(snap_frame,NETWORK_OPTIONS.side)
-    end
-    local dump_frame = tonumber(GAME_SCENE_DEV_OPTIONS.statedump_frame or "")
-    if dump_frame ~= nil and frame == dump_frame
-    and (NETWORK.net == nil or (NETWORK.net.confirmed or 0) >= frame) then
-        network_state_dump(frame,NETWORK_OPTIONS.side)
-    end
-    if root_frame ~= nil and frame == root_frame then
-        NETWORK.root_at = network_hash_roots()
-        NETWORK.dbg_at = {rng = tonumber(NETWORK.sim_rng.s), proj = {}, scalar = {}}
-        for _,side in ipairs({"L","R"}) do
-            local char = network_side_char(side)
-            for _,tn in ipairs(NETWORK_PROJECTILE_TABLES) do
-                for pi = 1,#char[tn] do
-                    NETWORK.dbg_at.proj[#NETWORK.dbg_at.proj + 1] =
-                        string.format("%s.%s.%d=%08X", side, tn, pi,
-                            network_hash_projectile(char[tn][pi]) % 4294967296)
-                end
-            end
-        end
-        for si = 1,#NETWORK.root_scalar_names do
-            local nm = NETWORK.root_scalar_names[si]
-            NETWORK.dbg_at.scalar[nm] = _G[nm]
-        end
-    end
     if frame == 1 then
         local function ctrl_name(side)
             local c = INPUT_SYS_CURRENT_CONTROLLER[side]
@@ -612,98 +546,15 @@ function network_advance_step()
             tostring(NETWORK_MATCH_SIDE), tostring(NETWORK.local_side),
             ctrl_name("L"), ctrl_name("R")))
     end
-    if GAME_SCENE_DEV_OPTIONS.stdbg
-    and (frame == 300 or frame == 600 or frame == 900) then
-        print(string.format("[stdbg] f=%d L=%s R=%s", frame,
-            tostring(network_input_state_pack(INPUT_SYS_CURRENT_COMMAND_STATE["L"])),
-            tostring(network_input_state_pack(INPUT_SYS_CURRENT_COMMAND_STATE["R"]))))
-    end
-    -- 诊断: 走/冲刺时动画帧号 [8] 卡在 0
-    if GAME_SCENE_DEV_OPTIONS.animdbg then
-        NETWORK.anim_stuck = NETWORK.anim_stuck or {}
-        for _,side in ipairs({"L","R"}) do
-            local c = network_side_char(side)
-            if c ~= nil then
-                local state = tostring(c["state"])
-                local anim0 = c["character_animation"]
-                -- 只统计真正用帧动画的状态(有 anim[1]), 点线性动画/滑步不算
-                local is_frame_anim = anim0 ~= nil and anim0[1] ~= nil
-                local is_move = (state:find("walk") ~= nil) or (state:find("dash") ~= nil)
-                if is_move and is_frame_anim and c[8] == 0 then
-                    NETWORK.anim_stuck[side] = (NETWORK.anim_stuck[side] or 0) + 1
-                    -- 走路动画本身很慢(帧时长数 tick), 阈值提高到 20 帧才算异常
-                    if NETWORK.anim_stuck[side] == 20 then
-                        local anim = c["character_animation"]
-                        print(string.format(
-                            "[animdbg] side=%s state=%s f=%d stuck=%d [8]=%s FCT8=%s len=%s anim=%s resim=%s LCT1=%s",
-                            side, state, frame, NETWORK.anim_stuck[side], tostring(c[8]),
-                            tostring(c["FCT"] and c["FCT"][8]),
-                            tostring(anim and anim["anim_length"]),
-                            tostring(anim), tostring(NETWORK.resimulating),
-                            tostring(type(c["LCT"]) == "table" and
-                                (c["LCT"][1] .. "," .. c["LCT"][2] .. "," .. c["LCT"][3] .. "," .. c["LCT"][4]))))
-                        print(string.format(
-                            "[animdbg2] side=%s LCD=%s,%s,%s,%s gs=%s sub=%s lock=%s stop=%s",
-                            side,
-                            tostring(type(c["LCD"]) == "table" and c["LCD"][1]),
-                            tostring(type(c["LCD"]) == "table" and c["LCD"][2]),
-                            tostring(type(c["LCD"]) == "table" and c["LCD"][3]),
-                            tostring(type(c["LCD"]) == "table" and c["LCD"][4]),
-                            tostring(c["game_speed"]),
-                            tostring(c["game_speed_subframe"]),
-                            tostring(c["physics_lock"]),
-                            tostring(c["hit_hurt_blockstop_countdown"])))
-                    end
-                else
-                    NETWORK.anim_stuck[side] = 0
-                end
-            end
-        end
-    end
-    -- 整角色字段快照(排查角色分叉用): NETPLAY_CHARDUMP=<frame>
-    -- 从快照里读(等这一帧彻底定稿后再写), 避免读到预测中的瞬时状态
-    local chardump_frame = tonumber(GAME_SCENE_DEV_OPTIONS.chardump_frame or "")
-    if chardump_frame ~= nil
-    and frame == chardump_frame + (NETWORK.max_snapshot or 10) then
-        local world = NETWORK.snapshot[chardump_frame]
-        if world ~= nil then
-            local out = {}
-            local index = {}
-            for i,name in ipairs(NETWORK.root_object_names) do
-                index[name] = i
-            end
-            for _,side in ipairs({"L","R"}) do
-                local root_name = (side == "L") and "obj_char_game_scene_char_LP"
-                    or "obj_char_game_scene_char_RP"
-                local snap = world.objs[index[root_name] or 0]
-                if snap ~= nil then
-                    for k,v in pairs(snap) do
-                        local t = type(v)
-                        if t == "number" or t == "string" or t == "boolean" then
-                            out[#out + 1] = string.format("%s.%s=%s",
-                                side, tostring(k), tostring(v))
-                        elseif t == "table" and network_table_is_pure(v) then
-                            -- 纯表也展开一层, 否则 velocity/LCT 这类分叉看不到
-                            for k2,v2 in pairs(v) do
-                                local t2 = type(v2)
-                                if t2 == "number" or t2 == "string" or t2 == "boolean" then
-                                    out[#out + 1] = string.format("%s.%s.%s=%s",
-                                        side, tostring(k), tostring(k2), tostring(v2))
-                                end
-                            end
-                        end
-                    end
-                end
-            end
-            table.sort(out)
-            love.filesystem.write("chardump_" .. chardump_frame .. "_" ..
-                (NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
-        end
+    if game_scene_dev_enabled() then
+        dev_diag.before_snapshot(frame)
     end
     NETWORK.snapshot[frame] = network_snapshot_world(frame)
     if frame % 60 == 0 then
         NETWORK.snap_hash[frame] = network_hash_snapshot(NETWORK.snapshot[frame])
-        NETWORK.root_hash[frame] = network_hash_roots_live()
+        if game_scene_dev_enabled() then
+            NETWORK.root_hash[frame] = dev_diag.hash_roots_live()
+        end
     end
     -- 本端确认帧(纯本地回滚时等于当前帧; 联网时由传输层推进)
     if NETWORK.net ~= nil then
@@ -769,35 +620,7 @@ function network_advance_step()
                             print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                 f, math.floor(final_hash) % 4294967296, remote))
                         end
-                        -- 该帧的输入信息落盘, 供两边 diff
-                        do
-                            local lines = {
-                                string.format("f=%d", f),
-                                "inpL=" .. tostring(NETWORK.input["L"][f]),
-                                "inpR=" .. tostring(NETWORK.input["R"][f]),
-                                "usedR=" .. tostring(NETWORK.net.used and NETWORK.net.used[f]),
-                                "remR=" .. tostring(NETWORK.net.remote_inputs and NETWORK.net.remote_inputs[f]),
-                                "remStateR=" .. tostring(NETWORK.net.remote_states and NETWORK.net.remote_states[f]),
-                                "confirmed=" .. tostring(NETWORK.confirmed_frame),
-                                "toofar=" .. tostring(NETWORK.rollback_too_far or 0),
-                                "rbfail=" .. tostring(NETWORK.rollback_fail or 0),
-                            }
-                            love.filesystem.write("desyncinput_" .. f .. "_" ..
-                                tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
-                                table.concat(lines,"\n"))
-                        end
-                        -- 按 root 落盘, 供两边 diff
-                        local rh = NETWORK.root_hash[f]
-                        if rh ~= nil then
-                            local lines = {}
-                            for k,v in pairs(rh) do
-                                lines[#lines + 1] = tostring(k) .. "=" .. tostring(v)
-                            end
-                            table.sort(lines)
-                            love.filesystem.write("roothash_" .. f .. "_" ..
-                                tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
-                                table.concat(lines,"\n"))
-                        end
+                        dev_diag.on_desync(f)
                     end
                     NETWORK.desync_pending[f] = nil
                 end
@@ -890,20 +713,13 @@ function network_restore_frame(target)
     network_restore_world(world)
     network_remove_vfx_after(target)
     NETWORK.frame = target
-    if GAME_SCENE_DEV_OPTIONS.rblog then
-        local lp = network_side_char("L")
-        local rp = network_side_char("R")
-        print(string.format("[rb] restore target=%d yL=%.2f yR=%.2f",
-            target, lp[2], rp[2]))
-    end
+    dev_diag.rb_restore(target)
     return true
 end
 -- 从当前帧往后重算到 to(含)
 function network_resim_frames(from,to)
     NETWORK.resimulating = true
-    if GAME_SCENE_DEV_OPTIONS.rblog then
-        print(string.format("[rb] resim from=%d to=%d", from, to))
-    end
+    dev_diag.rb_resim(from, to)
     for frame = from + 1,to do
         NETWORK.frame = frame
         network_fx_rng_reseed(frame,0)
@@ -920,15 +736,7 @@ function network_resim_frames(from,to)
         update_game_scene_simulation()
         NETWORK.capture_events = false
         if rblog then
-            local lp = network_side_char("L")
-            local rp = network_side_char("R")
-            print(string.format("[rb] step f=%d yL %.2f->%.2f yR %.2f->%.2f ystr=%.2f sf=%s/%s gs=%s/%s run=%s/%s",
-                frame, bl, lp[2], br, rp[2], lp["y"],
-                tostring(lp["game_speed_subframe"]), tostring(rp["game_speed_subframe"]),
-                tostring(common_game_scene_get_character_effective_game_speed(lp)),
-                tostring(common_game_scene_get_character_effective_game_speed(rp)),
-                tostring(common_game_scene_character_run_at_this_frame(lp)),
-                tostring(common_game_scene_character_run_at_this_frame(rp))))
+            dev_diag.rb_step(frame, bl, br)
         end
         network_stamp_vfx(frame)
         NETWORK.last_event_count = network_events_count(frame)
@@ -1136,129 +944,4 @@ function network_net_start_from_env()
         bind_ip, bind_port, peer_ip, peer_port, side, session_id))
     return true
 end
--- 调试: 把某个帧的完整仿真状态写成文本, 两边 diff 用
-local function network_dump_value(lines,prefix,v,depth)
-    local t = type(v)
-    if t == "number" then
-        -- %.17g: 暴露 double 的精确值, 避免 tostring 四舍五入掩盖低位差异
-        lines[#lines + 1] = prefix .. "=(n)" .. string.format("%.17g", v)
-    elseif t == "string" then
-        -- 带类型标记: 数字 5 和字符串 "5" 的 tostring 一样, 但 hash 不同
-        lines[#lines + 1] = prefix .. "=(s)" .. tostring(v)
-    elseif t == "boolean" then
-        lines[#lines + 1] = prefix .. "=(b)" .. tostring(v)
-    elseif t == "table" and depth <= 8 and network_table_is_pure(v) then
-        for k,x in pairs(v) do
-            -- key 也带类型标记: 数字键 1 和字符串键 "1" 的 hash 不同
-            local kt = (type(k) == "number") and "k" or "s"
-            network_dump_value(lines,prefix .. "." .. kt .. tostring(k),x,depth + 1)
-        end
-    end
-end
-function network_state_dump(frame,side)
-    local lines = {}
-    for i = 1,#NETWORK.root_object_names do
-        local name = NETWORK.root_object_names[i]
-        local obj = _G[name]
-        if obj ~= nil then
-            network_dump_value(lines,name,obj,0)
-        end
-    end
-    for i = 1,#NETWORK.root_scalar_names do
-        local nm = NETWORK.root_scalar_names[i]
-        lines[#lines + 1] = nm .. "=" .. tostring(_G[nm])
-    end
-    for _,sd in ipairs({"L","R"}) do
-        local char = network_side_char(sd)
-        for _,tn in ipairs(NETWORK_PROJECTILE_TABLES) do
-            for pi = 1,#char[tn] do
-                network_dump_value(lines,sd .. "." .. tn .. "." .. pi,char[tn][pi],0)
-            end
-        end
-    end
-    for f = frame - 6,frame + 6 do
-        lines[#lines + 1] = string.format("input.L.%d=%s",f,tostring(NETWORK.input["L"][f]))
-        lines[#lines + 1] = string.format("input.R.%d=%s",f,tostring(NETWORK.input["R"][f]))
-        if NETWORK.net ~= nil then
-            lines[#lines + 1] = string.format("used.%d=%s",f,tostring(NETWORK.net.used[f]))
-            lines[#lines + 1] = string.format("remote.%d=%s",f,tostring(NETWORK.net.remote_inputs[f]))
-        end
-    end
-    lines[#lines + 1] = "hold.L=" .. tostring(NETWORK.input_hold["L"])
-    lines[#lines + 1] = "hold.R=" .. tostring(NETWORK.input_hold["R"])
-    lines[#lines + 1] = "rng=" .. tostring(NETWORK.sim_rng.s)
-    table.sort(lines)
-    love.filesystem.write("state_" .. side .. ".txt",table.concat(lines,"\n"))
-    print(string.format("[net] state dump frame=%d side=%s lines=%d",frame,side,#lines))
-end
--- 调试: 把某一帧的快照内容写成文本(不受回滚时机影响, 双方可比)
--- 快照 -> 排序后的文本行(和 dump 同一套规则)
-function network_snapshot_lines(world)
-    local lines = {}
-    for i,name in ipairs(NETWORK.root_object_names) do
-        network_dump_value(lines,name,world.objs[i] or {},0)
-    end
-    for name,value in pairs(world.scalars) do
-        lines[#lines + 1] = name .. "=" .. tostring(value)
-    end
-    for i,item in ipairs(world.proj.L or {}) do
-        network_dump_value(lines,"proj.L." .. i,item,0)
-    end
-    for i,item in ipairs(world.proj.R or {}) do
-        network_dump_value(lines,"proj.R." .. i,item,0)
-    end
-    lines[#lines + 1] = "rng.sim=" .. tostring(world.rng.sim)
-    lines[#lines + 1] = "rng.fx=" .. tostring(world.rng.fx)
-    lines[#lines + 1] = "side_rng.L=" .. tostring(world.side_rng.L and world.side_rng.L.s)
-    lines[#lines + 1] = "side_rng.R=" .. tostring(world.side_rng.R and world.side_rng.R.s)
-    table.sort(lines)
-    return lines
-end
-function network_snapshot_text_hash(world)
-    local lines = network_snapshot_lines(world)
-    local h = 2166136261
-    for i = 1,#lines do
-        h = network_hash_string(h,lines[i])
-        h = network_hash_mix(h,i)
-    end
-    return h
-end
-function network_dump_snapshot(frame,side)
-    local world = NETWORK.snapshot[frame]
-    if world == nil then
-        return false
-    end
-    local lines = {}
-    for i,name in ipairs(NETWORK.root_object_names) do
-        network_dump_value(lines,name,world.objs[i] or {},0)
-        lines[#lines + 1] = string.format("HASHROOT.%s=%d", name,
-            network_hash_obj(world.objs[i] or {}))
-        if GAME_SCENE_DEV_OPTIONS.pairhash then
-            for k,v in pairs(world.objs[i] or {}) do
-                local ph = network_hash_pair(k,v)
-                if ph ~= nil then
-                    lines[#lines + 1] = string.format("PAIR.%s.%s=%d", name,
-                        tostring(k), ph)
-                end
-            end
-        end
-    end
-    lines[#lines + 1] = "HASHWORLD=" .. tostring(network_hash_snapshot(world))
-    for name,value in pairs(world.scalars) do
-        lines[#lines + 1] = name .. "=" .. tostring(value)
-    end
-    for i,item in ipairs(world.proj.L or {}) do
-        network_dump_value(lines,"proj.L." .. i,item,0)
-    end
-    for i,item in ipairs(world.proj.R or {}) do
-        network_dump_value(lines,"proj.R." .. i,item,0)
-    end
-    lines[#lines + 1] = "rng.sim=" .. tostring(world.rng.sim)
-    lines[#lines + 1] = "rng.fx=" .. tostring(world.rng.fx)
-    lines[#lines + 1] = "side_rng.L=" .. tostring(world.side_rng.L and world.side_rng.L.s)
-    lines[#lines + 1] = "side_rng.R=" .. tostring(world.side_rng.R and world.side_rng.R.s)
-    table.sort(lines)
-    love.filesystem.write("snap_" .. frame .. "_" .. side .. ".txt",table.concat(lines,"\n"))
-    print(string.format("[net] snapshot dump frame=%d side=%s lines=%d",frame,side,#lines))
-    return true
-end
+-- 调试: 把某个帧的完整仿真状态写成文本, 两边 diff 用
