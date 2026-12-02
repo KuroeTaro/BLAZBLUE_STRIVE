@@ -135,28 +135,24 @@ function network_dump_input_trace()
     return true
 end
 function network_input_apply(frame)
-    -- 输入延迟: 第 frame 帧使用第 frame-delay 帧的输入(两端一致)
-    local delay = NETWORK.input_delay or 0
-    local read_frame = frame - delay
     for _,side in ipairs({"L","R"}) do
-        -- 延迟窗口之前统一按 0 处理, 两端必须一致(不能回退到本地 hold)
+        -- 第 0 帧之前统一按 0 处理
         local bits = 0
-        if read_frame >= 0 then
-            bits = network_input_get(side,read_frame)
+        if frame >= 0 then
+            bits = network_input_get(side,frame)
         end
         if NETWORK.input_frozen_side and NETWORK.input_frozen_side[side] then
             bits = NETWORK.input_frozen_side[side]
         end
         if NETWORK.net ~= nil then
-            NETWORK.net:note_used(side,read_frame,bits)
+            NETWORK.net:note_used(side,frame,bits)
         end
-        local log_from = tonumber(os.getenv("NETPLAY_INPUTLOG_FROM") or "55")
-        local log_to = tonumber(os.getenv("NETPLAY_INPUTLOG_TO") or "65")
-        if os.getenv("NETPLAY_UDP_INPUTLOG") == "1"
-        and read_frame >= log_from and read_frame <= log_to then
+        if GAME_SCENE_DEV_OPTIONS.inputlog
+        and frame >= GAME_SCENE_DEV_OPTIONS.inputlog_from
+        and frame <= GAME_SCENE_DEV_OPTIONS.inputlog_to then
             print(string.format("[use] side=%s f=%d bits=%s stored=%s",
-                side, read_frame, tostring(bits),
-                tostring(NETWORK.input[side][read_frame])))
+                side, frame, tostring(bits),
+                tostring(NETWORK.input[side][frame])))
         end
         local command = INPUT_SYS_CURRENT_COMMAND[side]
         network_input_bits_to_table(bits,command)

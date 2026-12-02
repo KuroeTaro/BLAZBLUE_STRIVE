@@ -13,7 +13,7 @@ function S.new(sock, opts)
     self.remote_port = opts.remote_port
     self.local_side = opts.local_side or "L"
     self.remote_side = (self.local_side == "L") and "R" or "L"
-    self.input_delay = opts.input_delay or 2
+
     self.session = opts.session or 0x5EED0001
     self.char_l = opts.char_l or 4
     self.char_r = opts.char_r or 4
@@ -214,7 +214,7 @@ function S:confirmed_frame()
     self.confirmed = f
     return f
 end
--- 发送本地输入: 冗余最近 input_delay+1 帧
+-- 发送本地输入: 冗余最近 8 帧(丢包/迟到时靠重发补齐)
 function S:send_input(frame, bits, state)
     self.local_inputs[frame] = bits
     self.local_states[frame] = state or 0

@@ -4,8 +4,7 @@ function network_selftest_boot()
     network_enable(false)
     -- 自检会做 60 帧深回滚, 用更大的窗口
     NETWORK.max_snapshot = 200
-    NETWORK.input_delay = 0
-    NETWORK.selftest = {started = false,done = false,report = {},fail_count = 0}
+        NETWORK.selftest = {started = false,done = false,report = {},fail_count = 0}
     NETWORK.input_frozen = true
     NETWORK.local_side = "L"
     NETWORK.online = false

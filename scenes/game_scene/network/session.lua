@@ -17,11 +17,9 @@ NETWORK_OPTIONS = {
     latency_ms = tonumber(os.getenv("NETPLAY_UDP_LATENCY_MS") or "0") or 0,
     bot = os.getenv("NETPLAY_UDP_BOT") == "1",
     session_id = tonumber(os.getenv("NETPLAY_UDP_SESSION") or "0") or 0,
-    delay = tonumber(os.getenv("NETPLAY_UDP_DELAY") or "2") or 2,
     snap_window = tonumber(os.getenv("NETPLAY_SNAP_WINDOW") or "") or 10,
     hashcheck = os.getenv("NETPLAY_UDP_HASHCHECK") == "1",
     no_catchup = os.getenv("NETPLAY_NO_CATCHUP") == "1",
-    input_delay = tonumber(os.getenv("NETPLAY_INPUT_DELAY") or "0") or 0,
 }
 -- 约定:
 --   NETWORK.snapshot[f] 是"第 f 帧跑完"之后的纯状态
@@ -456,8 +454,6 @@ function network_enable(online)
     network_init()
     NETWORK.enabled = true
     NETWORK.online = online and true or false
-    -- 输入延迟默认 0: 实测延迟+回滚索引换算会引入不一致, 先关掉
-    NETWORK.input_delay = NETWORK_OPTIONS.input_delay
     NETWORK.frame = 0
     NETWORK.confirmed_frame = 0
     NETWORK.events_confirmed = 0
@@ -481,9 +477,7 @@ function network_advance_step()
         end
         local rb = NETWORK.net:take_rollback()
         -- 输入 f 错了, 要恢复"f 之前"的状态再重算 f, 所以目标帧是 f-1
-        -- rb 是"输入帧", 带延迟时对应仿真帧 rb+delay
-        local delay = NETWORK.input_delay or 0
-        local rb_target = (rb ~= nil) and (rb + delay - 1) or nil
+        local rb_target = (rb ~= nil) and (rb - 1) or nil
         if rb_target ~= nil and rb_target < 0 then
             rb_target = 0
         end
@@ -868,7 +862,6 @@ function network_net_start_from_env()
     local bind = NETWORK_OPTIONS.bind
     local bind_ip, bind_port = bind:match("^([^:]+):(%d+)$")
     local side = NETWORK_OPTIONS.side
-    local delay = NETWORK_OPTIONS.delay
     if peer_ip == nil or bind_ip == nil then
         print("[network] bad NETWORK_UDP_PEER/BIND")
         return false
@@ -893,7 +886,7 @@ function network_net_start_from_env()
         remote_ip = peer_ip,
         remote_port = tonumber(peer_port),
         local_side = side,
-        input_delay = delay,
+
         session = session_id,
         char_l = 4,
         char_r = 4,
