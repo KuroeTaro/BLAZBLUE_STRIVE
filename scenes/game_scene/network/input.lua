@@ -149,6 +149,14 @@ function network_input_apply(frame)
         if NETWORK.net ~= nil then
             NETWORK.net:note_used(side,read_frame,bits)
         end
+        local log_from = tonumber(os.getenv("NETPLAY_INPUTLOG_FROM") or "55")
+        local log_to = tonumber(os.getenv("NETPLAY_INPUTLOG_TO") or "65")
+        if os.getenv("NETPLAY_UDP_INPUTLOG") == "1"
+        and read_frame >= log_from and read_frame <= log_to then
+            print(string.format("[use] side=%s f=%d bits=%s stored=%s",
+                side, read_frame, tostring(bits),
+                tostring(NETWORK.input[side][read_frame])))
+        end
         local command = INPUT_SYS_CURRENT_COMMAND[side]
         network_input_bits_to_table(bits,command)
         state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE[side],command)

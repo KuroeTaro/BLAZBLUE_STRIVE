@@ -246,12 +246,20 @@ function S:apply_to(input, side)
     local table_side = input[side]
     local table_state = NETWORK.input_state and NETWORK.input_state[side]
     -- 只同步有变化的帧(最新的包是权威值, 迟到的修正要覆盖旧预测)
+    local log_from = tonumber(os.getenv("NETPLAY_INPUTLOG_FROM") or "55")
+    local log_to = tonumber(os.getenv("NETPLAY_INPUTLOG_TO") or "65")
     for f in pairs(self.dirty_inputs) do
         local bits = self.remote_inputs[f]
-        if bits ~= nil and table_side[f] == nil then
+        -- 迟到的权威输入必须覆盖旧预测(两边都以收到的包为准)
+        if bits ~= nil and table_side[f] ~= bits then
+            if os.getenv("NETPLAY_UDP_INPUTLOG") == "1"
+            and f >= log_from and f <= log_to then
+                print(string.format("[fix] side=%s f=%d old=%s new=%s",
+                    tostring(side), f, tostring(table_side[f]), tostring(bits)))
+            end
             table_side[f] = bits
         end
-        if table_state ~= nil and table_state[f] == nil then
+        if table_state ~= nil and table_state[f] ~= self.remote_states[f] then
             table_state[f] = self.remote_states[f] or 0
         end
     end
