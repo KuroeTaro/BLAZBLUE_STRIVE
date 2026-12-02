@@ -1,5 +1,20 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
+-- 联机运行参数: 启动时从环境变量读一次, 功能函数只读这张表
+NETWORK_OPTIONS = {
+    side = os.getenv("NETPLAY_UDP_SIDE") or "L",
+    bind = os.getenv("NETPLAY_UDP_BIND") or "0.0.0.0:28961",
+    peer = os.getenv("NETPLAY_UDP_PEER"),
+    log = os.getenv("NETPLAY_UDP_LOG") == "1",
+    latency_ms = tonumber(os.getenv("NETPLAY_UDP_LATENCY_MS") or "0") or 0,
+    bot = os.getenv("NETPLAY_UDP_BOT") == "1",
+    session_id = tonumber(os.getenv("NETPLAY_UDP_SESSION") or "0") or 0,
+    delay = tonumber(os.getenv("NETPLAY_UDP_DELAY") or "2") or 2,
+    snap_window = tonumber(os.getenv("NETPLAY_SNAP_WINDOW") or "") or 10,
+    hashcheck = os.getenv("NETPLAY_UDP_HASHCHECK") == "1",
+    no_catchup = os.getenv("NETPLAY_NO_CATCHUP") == "1",
+    input_delay = tonumber(os.getenv("NETPLAY_INPUT_DELAY") or "0") or 0,
+}
 -- 约定:
 --   NETWORK.snapshot[f] 是"第 f 帧跑完"之后的纯状态
 --   回滚到 f = 恢复 snapshot[f], 然后从 f+1 重算到当前帧
@@ -10,7 +25,7 @@ function network_new()
         frame = 0,
         confirmed_frame = 0,
         -- 只留最近 10 帧快照(实测回滚距离 4~8 帧); 输入历史不受此限制, 用于回放
-    max_snapshot = tonumber(os.getenv("NETPLAY_SNAP_WINDOW") or "") or 10,
+    max_snapshot = NETWORK_OPTIONS.snap_window,
         max_rollback = 30,
         snapshot = {},
         hash = {},
@@ -433,7 +448,7 @@ function network_enable(online)
     NETWORK.enabled = true
     NETWORK.online = online and true or false
     -- 输入延迟默认 0: 实测延迟+回滚索引换算会引入不一致, 先关掉
-    NETWORK.input_delay = tonumber(os.getenv("NETPLAY_INPUT_DELAY") or "0")
+    NETWORK.input_delay = NETWORK_OPTIONS.input_delay
     NETWORK.frame = 0
     NETWORK.confirmed_frame = 0
     NETWORK.events_confirmed = 0
@@ -525,12 +540,12 @@ function network_advance_step()
     local snap_frame = tonumber(os.getenv("NETPLAY_UDP_SNAPDUMP") or "")
     if snap_frame ~= nil and frame >= snap_frame + 30
     and NETWORK.snap_dumped ~= true then
-        NETWORK.snap_dumped = network_dump_snapshot(snap_frame,os.getenv("NETPLAY_UDP_SIDE") or "?")
+        NETWORK.snap_dumped = network_dump_snapshot(snap_frame,NETWORK_OPTIONS.side)
     end
     local dump_frame = tonumber(os.getenv("NETPLAY_UDP_STATEDUMP") or "")
     if dump_frame ~= nil and frame == dump_frame
     and (NETWORK.net == nil or (NETWORK.net.confirmed or 0) >= frame) then
-        network_state_dump(frame,os.getenv("NETPLAY_UDP_SIDE") or "?")
+        network_state_dump(frame,NETWORK_OPTIONS.side)
     end
     if root_frame ~= nil and frame == root_frame then
         NETWORK.root_at = network_hash_roots()
@@ -656,7 +671,7 @@ function network_advance_step()
                     and math.floor(final_hash) % 4294967296 ~= remote then
                         NETWORK.desync_count = (NETWORK.desync_count or 0) + 1
                         if NETWORK.desync_count <= 8
-                        and os.getenv("NETPLAY_UDP_HASHCHECK") == "1" then
+                        and NETWORK_OPTIONS.hashcheck then
                             print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                 f, math.floor(final_hash) % 4294967296, remote))
                         end
@@ -684,7 +699,7 @@ function network_advance_step()
         end
         -- 只打印已经出了快照窗口的帧, 这种 hash 才是最终值
         local stable_frame = frame - (NETWORK.max_snapshot or 120) - 120
-        if os.getenv("NETPLAY_UDP_LOG") == "1"
+        if NETWORK_OPTIONS.log
         and stable_frame >= 0 and stable_frame % 60 == 0
         and NETWORK.last_stable_log ~= stable_frame then
             NETWORK.last_stable_log = stable_frame
@@ -706,7 +721,7 @@ function network_advance()
     if NETWORK.net == nil or NETWORK.net.state ~= "ready" then
         return
     end
-    if os.getenv("NETPLAY_NO_CATCHUP") == "1" then
+    if NETWORK_OPTIONS.no_catchup then
         return
     end
     local caught = 0
@@ -746,13 +761,13 @@ function network_snapshot_gc()
                     out[#out + 1] = "rng.sim=" .. tostring(world.rng.sim)
                     table.sort(out)
                     love.filesystem.write("roots_" .. f .. "_" ..
-                        (os.getenv("NETPLAY_UDP_SIDE") or "?") .. ".txt",
+                        (NETWORK_OPTIONS.side) .. ".txt",
                         table.concat(out,"\n"))
                 end
                 if os.getenv("NETPLAY_SNAP_AUTODUMP") == "1" and NETWORK.snapshot[f] ~= nil then
                     local lines = network_snapshot_lines(NETWORK.snapshot[f])
                     love.filesystem.write("snapf_" .. f .. "_" ..
-                        (os.getenv("NETPLAY_UDP_SIDE") or "?") .. ".txt",
+                        (NETWORK_OPTIONS.side) .. ".txt",
                         table.concat(lines,"\n"))
                 end
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
@@ -856,7 +871,7 @@ function network_scene_preset()
     end
     if NETWORK_LOCAL_TEST_MODE then
         -- 本地训练: 强制离线
-    elseif os.getenv("NETPLAY_UDP_PEER") ~= nil then
+    elseif NETWORK_OPTIONS.peer ~= nil then
         network_enable(true)
         network_net_start_from_env()
     elseif game_mode_is_online() and NETWORK_ONLINE_ENABLED then
@@ -915,15 +930,15 @@ end
 -- 联机: 从环境变量读配置并开会话
 --   NETWORK_UDP_PEER=ip:port   NETWORK_UDP_BIND=ip:port   NETWORK_UDP_SIDE=L|R   NETWORK_UDP_DELAY=2
 function network_net_start_from_env()
-    local peer = os.getenv("NETPLAY_UDP_PEER")
+    local peer = NETWORK_OPTIONS.peer
     if peer == nil then
         return false
     end
     local peer_ip, peer_port = peer:match("^([^:]+):(%d+)$")
-    local bind = os.getenv("NETPLAY_UDP_BIND") or "0.0.0.0:28961"
+    local bind = NETWORK_OPTIONS.bind
     local bind_ip, bind_port = bind:match("^([^:]+):(%d+)$")
-    local side = os.getenv("NETPLAY_UDP_SIDE") or "L"
-    local delay = tonumber(os.getenv("NETPLAY_UDP_DELAY") or "2")
+    local side = NETWORK_OPTIONS.side
+    local delay = NETWORK_OPTIONS.delay
     if peer_ip == nil or bind_ip == nil then
         print("[network] bad NETWORK_UDP_PEER/BIND")
         return false
@@ -940,7 +955,7 @@ function network_net_start_from_env()
         print("[network] bind failed: " .. tostring(oerr))
         return false
     end
-    local session_id = tonumber(os.getenv("NETPLAY_UDP_SESSION") or "0") or 0
+    local session_id = NETWORK_OPTIONS.session_id
     if session_id == 0 then
         session_id = 0x40000000 + (os.time() % 0x3FFFFFFF)
     end
@@ -971,8 +986,8 @@ function network_net_start_from_env()
             end
         end
     end
-    net:set_latency(tonumber(os.getenv("NETPLAY_UDP_LATENCY_MS") or "0"))
-    if os.getenv("NETPLAY_UDP_BOT") == "1" then
+    net:set_latency(NETWORK_OPTIONS.latency_ms)
+    if NETWORK_OPTIONS.bot then
         NETWORK.bot = true
     end
     NETWORK.net = net

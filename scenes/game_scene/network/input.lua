@@ -114,7 +114,7 @@ function network_input_trace_push(frame,bits_l,bits_r)
     local t = NETWORK.input_trace
     local st = INPUT_SYS_CURRENT_COMMAND_STATE
     t[#t + 1] = string.format("f=%d side=%s local=%s %s %s L_right=%s L_left=%s R_right=%s R_left=%s prevR=%s",
-        frame, tostring(os.getenv("NETPLAY_UDP_SIDE") or "?"),
+        frame, tostring((NETWORK_OPTIONS and NETWORK_OPTIONS.side or "?")),
         tostring(NETWORK.local_side), tostring(bits_l), tostring(bits_r),
         tostring(st["L"]["right"]), tostring(st["L"]["left"]),
         tostring(st["R"]["right"]), tostring(st["R"]["left"]),
@@ -129,7 +129,7 @@ function network_dump_input_trace()
     end
     local text = table.concat(NETWORK.input_trace,"\n")
     love.filesystem.write("input_trace_" ..
-        tostring(os.getenv("NETPLAY_UDP_SIDE") or "?") .. ".txt",text)
+        tostring((NETWORK_OPTIONS and NETWORK_OPTIONS.side or "?")) .. ".txt",text)
     print("[network] input trace written, lines=" .. tostring(#NETWORK.input_trace))
     return true
 end
