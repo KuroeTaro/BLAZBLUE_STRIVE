@@ -621,11 +621,16 @@ function network_advance_step()
                 table.concat(NETWORK.ytrace, "\n"))
         end
     end
-    if os.getenv("NETPLAY_UDP_INPUTLOG") == "1" and frame >= 55 and frame <= 65 then
-        print(string.format("[in] f=%d L=%s R=%s usedR=%s",
+    local inputlog_from = tonumber(os.getenv("NETPLAY_INPUTLOG_FROM") or "55")
+    local inputlog_to = tonumber(os.getenv("NETPLAY_INPUTLOG_TO") or "65")
+    if os.getenv("NETPLAY_UDP_INPUTLOG") == "1"
+    and frame >= inputlog_from and frame <= inputlog_to then
+        print(string.format("[in] f=%d L=%s R=%s confirmed=%s cmdR_right=%s cmdR_left=%s",
             frame, tostring(NETWORK.input["L"][frame]),
             tostring(NETWORK.input["R"][frame]),
-            tostring(NETWORK.net and NETWORK.net.used[frame])))
+            tostring(NETWORK.net and NETWORK.net.confirmed),
+            tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"]),
+            tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"])))
     end
     NETWORK.last_event_count = network_events_count(frame)
     NETWORK.hash[frame] = network_hash_world()
@@ -926,7 +931,8 @@ function network_snapshot_gc()
                         table.concat(lines,"\n"))
                 end
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
-                NETWORK.snap_hash[f] = network_snapshot_text_hash(NETWORK.snapshot[f])
+                -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
+                NETWORK.snap_hash[f] = network_hash_snapshot(NETWORK.snapshot[f])
             end
             NETWORK.snapshot[f] = nil
             NETWORK.hash[f] = nil
@@ -990,6 +996,10 @@ function network_resim_frames(from,to)
         NETWORK.last_event_count = network_events_count(frame)
         NETWORK.hash[frame] = network_hash_world()
         NETWORK.snapshot[frame] = network_snapshot_world(frame)
+        if frame % 60 == 0 then
+            -- 重算后刷新校验用 hash(与创建时同函数)
+            NETWORK.snap_hash[frame] = network_hash_snapshot(NETWORK.snapshot[frame])
+        end
         NETWORK.resim_frame_count = NETWORK.resim_frame_count + 1
     end
     NETWORK.resimulating = false
