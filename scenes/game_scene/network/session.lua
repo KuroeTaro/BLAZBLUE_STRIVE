@@ -566,72 +566,8 @@ function network_advance_step()
     update_game_scene_simulation()
     NETWORK.capture_events = false
     network_stamp_vfx(frame)
-    if GAME_SCENE_DEV_OPTIONS.rblog then
-        local lp = network_side_char("L")
-        print(string.format("[rb] normal f=%d x=%.2f y=%.2f ystr=%.2f sf=%s gs=%s run=%s",
-            frame, lp[1], lp[2], lp["y"], tostring(lp["game_speed_subframe"]),
-            tostring(common_game_scene_get_character_effective_game_speed(lp)),
-            tostring(common_game_scene_character_run_at_this_frame(lp))))
-    end
-    -- y/落地追踪: NETPLAY_YTRACE=1, 写到 ytrace_<side>.txt
-    if GAME_SCENE_DEV_OPTIONS.ytrace and not NETWORK.resimulating
-    and frame >= 1 and frame <= 1400 then
-        NETWORK.ytrace = NETWORK.ytrace or {}
-        local lp = network_side_char("L")
-        local rp = network_side_char("R")
-        local function yline(c, side)
-            local prev = NETWORK.ytrace_prev_y and NETWORK.ytrace_prev_y[side]
-            local marker = ""
-            if c[2] == 0 and prev ~= nil and prev ~= 0 then
-                marker = "|LAND"
-            end
-            local anim = c["character_animation"]
-            local lct = c["LCT"]
-            local lcd = c["LCD"]
-            return string.format("%s|%s|%s|%s|%s|FCT=%s|LCT=%s,%s,%s,%s|LCD=%s,%s,%s,%s|len=%s|spr=%s%s",
-                tostring(c[2]), tostring(c["state"]), tostring(c[8]),
-                tostring(c["velocity"] and c["velocity"][2]),
-                tostring(c["collision_ground_height_offset"]),
-                tostring(c["FCT"] and c["FCT"][8]),
-                tostring(lct and lct[1]), tostring(lct and lct[2]),
-                tostring(lct and lct[3]), tostring(lct and lct[4]),
-                tostring(lcd and lcd[1]), tostring(lcd and lcd[2]),
-                tostring(lcd and lcd[3]), tostring(lcd and lcd[4]),
-                tostring(anim and anim["anim_length"]),
-                tostring(c["sprite_sheet"]),
-                marker)
-        end
-        NETWORK.ytrace_prev_y = NETWORK.ytrace_prev_y or {}
-        local line = string.format("%d L=%s R=%s",
-            frame, yline(lp, "L"), yline(rp, "R"))
-        -- 写入点检查点: A=角色更新后 G=重力后 E=帧末
-        local marks = GAME_SCENE_YTRACE_MARKS or {}
-        local function m(name)
-            local t = marks[name]
-            if t == nil then
-                return "-"
-            end
-            return string.format("%s,%s", tostring(t[1]), tostring(t[2]))
-        end
-        line = line .. string.format(" A=%s G=%s E=%s", m("char"), m("grav"), m("end"))
-        NETWORK.ytrace_prev_y["L"] = lp[2]
-        NETWORK.ytrace_prev_y["R"] = rp[2]
-        NETWORK.ytrace[#NETWORK.ytrace + 1] = line
-        if frame == 1400 then
-            love.filesystem.write("ytrace_" .. (NETWORK_OPTIONS.side or "?") .. ".txt",
-                table.concat(NETWORK.ytrace, "\n"))
-        end
-    end
-    local inputlog_from = tonumber(GAME_SCENE_DEV_OPTIONS.inputlog_from or "55")
-    local inputlog_to = tonumber(GAME_SCENE_DEV_OPTIONS.inputlog_to or "65")
-    if GAME_SCENE_DEV_OPTIONS.inputlog
-    and frame >= inputlog_from and frame <= inputlog_to then
-        print(string.format("[in] f=%d L=%s R=%s confirmed=%s cmdR_right=%s cmdR_left=%s",
-            frame, tostring(NETWORK.input["L"][frame]),
-            tostring(NETWORK.input["R"][frame]),
-            tostring(NETWORK.net and NETWORK.net.confirmed),
-            tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"]),
-            tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"])))
+    if game_scene_dev_enabled() then
+        require("scenes.game_scene.dev.diagnostics").dev_after_step(frame)
     end
     NETWORK.last_event_count = network_events_count(frame)
     NETWORK.hash[frame] = network_hash_world()
