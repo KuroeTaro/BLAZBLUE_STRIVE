@@ -26,7 +26,7 @@ function network_selftest_should_takeover()
     if not NETWORK.ready then
         return false
     end
-    if current_update_block ~= update_game_scene_training_main then
+    if current_update_block ~= update_game_scene_main then
         return false
     end
     if SCENE_TIMER < 20 then

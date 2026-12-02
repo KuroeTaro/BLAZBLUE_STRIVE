@@ -23,7 +23,7 @@ function network_vfxtest_should_takeover()
     if not NETWORK_VFX_TEST or not NETWORK_VFX_TEST.dir then
         return false
     end
-    if current_update_block ~= update_game_scene_training_main then
+    if current_update_block ~= update_game_scene_main then
         return false
     end
     return SCENE_TIMER >= 20

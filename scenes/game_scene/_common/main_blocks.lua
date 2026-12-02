@@ -1,5 +1,5 @@
 -- training
-function update_game_scene_training_before_ease_in()
+function update_game_scene_match_black_solid_pause()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     -- 状态出口
@@ -9,16 +9,16 @@ function update_game_scene_training_before_ease_in()
             obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
         )
         if not TRAINING_MODE_CONFIG["announcer"] then
-            current_update_block = update_game_scene_training_black_solid_ease_in
+            current_update_block = update_game_scene_round_black_solid_ease_in
             common_game_scene_HUD_toggle_dynamic(1)
         else
-            current_update_block = update_game_scene_training_annoucer_ease_in
+            current_update_block = update_game_scene_round_annoucer_ease_in
             common_game_scene_HUD_toggle_ease_in(1)
             play_obj_audio(audio_SFX_game_scene_common["annoucer_ease_in"])
         end
     end
 end
-function update_game_scene_training_black_solid_ease_in()
+function update_game_scene_round_black_solid_ease_in()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
@@ -32,12 +32,12 @@ function update_game_scene_training_black_solid_ease_in()
     )
     then
         SCENE_TIMER = 0
-        current_update_block = update_game_scene_training_main
+        current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
     end
 end
-function update_game_scene_training_annoucer_ease_in()
+function update_game_scene_round_annoucer_ease_in()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
@@ -112,14 +112,14 @@ function update_game_scene_training_annoucer_ease_in()
     elseif SCENE_TIMER == 180 then
         SCENE_TIMER = 0
         -- 改变char_LP RP的状态到可运行
-        current_update_block = update_game_scene_training_main
+        current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
         obj_char_game_scene_char_LP["input_sys_state"] = "load" -- none_save_load
         obj_char_game_scene_char_RP["input_sys_state"] = "load" -- none_save_load
         obj_char_game_scene_char_LP["input_sys_state_negative_edge"] = "load" -- none_save_load
         obj_char_game_scene_char_RP["input_sys_state_negative_edge"] = "load" -- none_save_load
-        update_game_scene_training_main()
+        update_game_scene_main()
         -- HUD
         common_game_scene_HUD_toggle_dynamic(1)
         common_game_scene_HUD_toggle_ease_in(0)
@@ -160,7 +160,7 @@ function update_game_scene_simulation()
     if DEBUG_TRAINNING_SPAWN_STATE == "Pressing" and DEBUG_TRAINNING_TOGGLE then
         SCENE_TIMER = 5
         common_game_scene_init_chars_trainning()
-        current_update_block = update_game_scene_training_before_ease_in
+        current_update_block = update_game_scene_match_black_solid_pause
         return
     end
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
@@ -499,7 +499,7 @@ function update_game_scene_presentation()
         NETWORK.rng_mode = prev_mode
     end
 end
-function update_game_scene_training_main()
+function update_game_scene_main()
     if network_is_sim_active() then
         network_advance()
         update_game_scene_presentation()
@@ -518,7 +518,7 @@ function update_game_scene_sim_wallbreak_core()
     then
         SCENE_TIMER = 5
         common_game_scene_init_chars_trainning()
-        current_update_block = update_game_scene_training_before_ease_in
+        current_update_block = update_game_scene_match_black_solid_pause
         return
     end
     update_game_scene_stage_wallbreak()
@@ -558,10 +558,10 @@ function update_game_scene_online_match_before_ease_in()
             obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
         )
         if not TRAINING_MODE_CONFIG["announcer"] then
-            current_update_block = update_game_scene_training_black_solid_ease_in
+            current_update_block = update_game_scene_round_black_solid_ease_in
             common_game_scene_HUD_toggle_dynamic(1)
         else
-            current_update_block = update_game_scene_training_annoucer_ease_in
+            current_update_block = update_game_scene_round_annoucer_ease_in
             common_game_scene_HUD_toggle_ease_in(1)
             play_obj_audio(audio_SFX_game_scene_common["annoucer_ease_in"])
         end
@@ -581,7 +581,7 @@ function update_game_scene_online_match_black_solid_ease_in()
     )
     then
         SCENE_TIMER = 0
-        current_update_block = update_game_scene_training_main
+        current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
     end
@@ -661,14 +661,14 @@ function update_game_scene_online_match_annoucer_ease_in()
     elseif SCENE_TIMER == 180 then
         SCENE_TIMER = 0
         -- 改变char_LP RP的状态到可运行
-        current_update_block = update_game_scene_training_main
+        current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
         obj_char_game_scene_char_LP["input_sys_state"] = "load" -- none_save_load
         obj_char_game_scene_char_RP["input_sys_state"] = "load" -- none_save_load
         obj_char_game_scene_char_LP["input_sys_state_negative_edge"] = "load" -- none_save_load
         obj_char_game_scene_char_RP["input_sys_state_negative_edge"] = "load" -- none_save_load
-        update_game_scene_training_main()
+        update_game_scene_main()
         -- HUD
         common_game_scene_HUD_toggle_dynamic(1)
         common_game_scene_HUD_toggle_ease_in(0)
@@ -678,7 +678,7 @@ function update_game_scene_online_match_annoucer_ease_in()
 end
 -- online 与 training 共用同一个 sim_core, 不再维护第二份
 function update_game_scene_online_match_main()
-    update_game_scene_training_main()
+    update_game_scene_main()
 end
 function update_game_scene_online_match_wallbreak()
     update_game_scene_sim_wallbreak_core()
@@ -1212,4 +1212,20 @@ function update_game_scene_HUD_overdrive_timer(obj_char,timer_obj)
     }
     local this_function = switch[timer_obj["state"]]
     if this_function then this_function() end
+end
+
+-- ============================================================
+-- 回合/整场的淡出与动画段(阶段3: 先留空, 后续实现)
+-- ============================================================
+-- 回合黑屏淡出
+function update_game_scene_round_black_solid_ease_out()
+end
+-- 回合播报淡出
+function update_game_scene_round_annoucer_ease_out()
+end
+-- 整场开始动画淡入
+function update_game_scene_match_animation_ease_in()
+end
+-- 整场结束动画淡出
+function update_game_scene_match_animation_ease_out()
 end

@@ -53,7 +53,7 @@ function load_game_scene_prep()
     LOADING_FUNCTION_AMOUNT = 20 -- 和线程数相同
     -- 训练模式
     if GAME_MODE == 0 then
-        NEXT_UPDATE_BLOCK = "update_game_scene_training_before_ease_in"
+        NEXT_UPDATE_BLOCK = "update_game_scene_match_black_solid_pause"
         NEXT_DRAW_BLOCK = "draw_game_scene_main"
         NEXT_PRESET = "preset_game_scene_training"
     -- 本地多人模式
