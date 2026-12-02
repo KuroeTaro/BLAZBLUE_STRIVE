@@ -35,7 +35,8 @@ local function dump_value(lines,prefix,v,depth)
         lines[#lines + 1] = prefix .. "=(s)" .. tostring(v)
     elseif t == "boolean" then
         lines[#lines + 1] = prefix .. "=(b)" .. tostring(v)
-    elseif t == "table" and depth <= 8 and network_table_is_pure(v) then
+    elseif t == "table" and depth <= 8
+    and (depth == 0 or network_table_is_pure(v)) then
         for k,x in pairs(v) do
             local kt = (type(k) == "number") and "k" or "s"
             dump_value(lines,prefix .. "." .. kt .. tostring(k),x,depth + 1)
@@ -367,6 +368,14 @@ function dev_gc(f)
     if O.snapdump_from ~= nil and O.snapdump_to ~= nil
     and f >= O.snapdump_from and f <= O.snapdump_to then
         dump_snapshot(f, NETWORK_OPTIONS.side)
+    end
+    if O.snapdump_ranges ~= nil then
+        for _,r in ipairs(O.snapdump_ranges) do
+            if f >= r[1] and f <= r[2] then
+                dump_snapshot(f, NETWORK_OPTIONS.side)
+                break
+            end
+        end
     end
     if O.inputdump then
         NETWORK.input_final = NETWORK.input_final or {}

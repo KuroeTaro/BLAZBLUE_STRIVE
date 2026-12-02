@@ -7,6 +7,18 @@ GAME_SCENE_DEV_OPTIONS = {
     snapdump_frame = tonumber(os.getenv("NETPLAY_UDP_SNAPDUMP") or ""),
     snapdump_from = tonumber(os.getenv("NETPLAY_SNAPDUMP_FROM") or ""),
     snapdump_to = tonumber(os.getenv("NETPLAY_SNAPDUMP_TO") or ""),
+    -- 多区间: "880:920,2080:2120"
+    snapdump_ranges = (function()
+        local raw = os.getenv("NETPLAY_SNAPDUMP_RANGES")
+        if raw == nil or raw == "" then
+            return nil
+        end
+        local res = {}
+        for a,b in raw:gmatch("(%d+):(%d+)") do
+            res[#res + 1] = {tonumber(a), tonumber(b)}
+        end
+        return res
+    end)(),
     statedump_frame = tonumber(os.getenv("NETPLAY_UDP_STATEDUMP") or ""),
     rootframe = tonumber(os.getenv("NETPLAY_UDP_ROOTFRAME") or ""),
     snap_autodump = os.getenv("NETPLAY_SNAP_AUTODUMP") == "1",
