@@ -271,9 +271,9 @@ function network_hash_string(h,text)
     return h
 end
 function network_hash_number(h,v)
-    local n = math.floor(v*4096 + 0.5)
-    n = n % 4294967296
-    return network_hash_mix(h,n)
+    -- 强制 32 位整数: 浮点累加会因 pairs 顺序产生不同结果
+    local n = math.floor(v*4096 + 0.5) % 4294967296
+    return network_hash_mix(h,state_bit.tobit(n))
 end
 function network_hash_value(h,value)
     local t = type(value)
@@ -311,7 +311,7 @@ function network_hash_table(hash,t,depth)
             pair_hash = network_hash_value(pair_hash,v)
         end
         if pair_hash ~= nil then
-            acc = (acc + pair_hash) % 4294967296
+            acc = state_bit.tobit(acc + pair_hash)
         end
     end
     return state_bit.tobit(hash + acc)
@@ -325,7 +325,37 @@ NETWORK_HASH_IGNORE = {
     shot_sys_oroboros_front = true,
     shot_sys_oroboros_mid = true,
     shot_sys_oroboros_back = true,
+    -- 动画引用表(名字不以 _animation 结尾, 之前没被 behavior 规则排除)
+    shot_sys_oroboros_animation_table = true,
 }
+-- 单个 key/value 的 pair hash(排查用: 定位到底是哪个字段导致 hash 不同)
+function network_hash_pair(k,v)
+    local include = true
+    if NETWORK_HASH_IGNORE[k] ~= nil then
+        include = false
+    end
+    if network_key_is_container(k) or network_key_is_behavior(k)
+    or network_key_is_ref_list(k) then
+        include = false
+    end
+    if type(k) == "number" and k ~= 5 and k ~= 6 then
+        include = false
+    end
+    if not include then
+        return nil
+    end
+    local h = HASH_SEED
+    h = network_hash_key(h,k)
+    if type(v) == "table" then
+        if not network_table_is_pure(v) then
+            return nil
+        end
+        h = network_hash_table(h,v,0)
+    else
+        h = network_hash_value(h,v)
+    end
+    return h
+end
 function network_hash_obj(obj)
     local acc = 0
     for k,v in pairs(obj) do
@@ -354,7 +384,7 @@ function network_hash_obj(obj)
                 pair_hash = network_hash_value(pair_hash,v)
             end
             if pair_hash ~= nil then
-                acc = (acc + pair_hash) % 4294967296
+                acc = state_bit.tobit(acc + pair_hash)
             end
         end
     end

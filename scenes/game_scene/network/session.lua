@@ -1270,7 +1270,9 @@ local function network_dump_value(lines,prefix,v,depth)
         lines[#lines + 1] = prefix .. "=(b)" .. tostring(v)
     elseif t == "table" and depth <= 8 and network_table_is_pure(v) then
         for k,x in pairs(v) do
-            network_dump_value(lines,prefix .. "." .. tostring(k),x,depth + 1)
+            -- key 也带类型标记: 数字键 1 和字符串键 "1" 的 hash 不同
+            local kt = (type(k) == "number") and "k" or "s"
+            network_dump_value(lines,prefix .. "." .. kt .. tostring(k),x,depth + 1)
         end
     end
 end
@@ -1352,6 +1354,15 @@ function network_dump_snapshot(frame,side)
         network_dump_value(lines,name,world.objs[i] or {},0)
         lines[#lines + 1] = string.format("HASHROOT.%s=%d", name,
             network_hash_obj(world.objs[i] or {}))
+        if os.getenv("NETPLAY_PAIRHASH") == "1" then
+            for k,v in pairs(world.objs[i] or {}) do
+                local ph = network_hash_pair(k,v)
+                if ph ~= nil then
+                    lines[#lines + 1] = string.format("PAIR.%s.%s=%d", name,
+                        tostring(k), ph)
+                end
+            end
+        end
     end
     lines[#lines + 1] = "HASHWORLD=" .. tostring(network_hash_snapshot(world))
     for name,value in pairs(world.scalars) do
