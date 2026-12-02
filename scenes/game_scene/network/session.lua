@@ -636,7 +636,9 @@ function network_advance_step()
     NETWORK.hash[frame] = network_hash_world()
     local root_frame = tonumber(os.getenv("NETPLAY_UDP_ROOTFRAME") or "")
     local snap_frame = tonumber(os.getenv("NETPLAY_UDP_SNAPDUMP") or "")
-    if snap_frame ~= nil and frame >= snap_frame + 30
+    -- 在快照被 GC 前一帧导出(整帧定稿后再 dump)
+    if snap_frame ~= nil
+    and frame == snap_frame + (NETWORK.max_snapshot or 10) - 1
     and NETWORK.snap_dumped ~= true then
         NETWORK.snap_dumped = network_dump_snapshot(snap_frame,NETWORK_OPTIONS.side)
     end
@@ -964,6 +966,16 @@ function network_snapshot_gc()
                     end
                 end
             end
+            if os.getenv("NETPLAY_FRAMEHASH") == "1" and NETWORK.snapshot[f] ~= nil then
+                NETWORK.framehash = NETWORK.framehash or {}
+                NETWORK.framehash[#NETWORK.framehash + 1] = string.format("%d %d", f,
+                    math.floor(network_hash_snapshot(NETWORK.snapshot[f])) % 4294967296)
+                if #NETWORK.framehash % 200 == 0 then
+                    love.filesystem.write("framehash_" ..
+                        tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
+                        table.concat(NETWORK.framehash,"\n"))
+                end
+            end
             NETWORK.snapshot[f] = nil
             NETWORK.hash[f] = nil
             if f < NETWORK.frame - 2000 then
@@ -1231,7 +1243,10 @@ end
 -- 调试: 把某个帧的完整仿真状态写成文本, 两边 diff 用
 local function network_dump_value(lines,prefix,v,depth)
     local t = type(v)
-    if t == "number" or t == "string" or t == "boolean" then
+    if t == "number" then
+        -- %.17g: 暴露 double 的精确值, 避免 tostring 四舍五入掩盖低位差异
+        lines[#lines + 1] = prefix .. "=" .. string.format("%.17g", v)
+    elseif t == "string" or t == "boolean" then
         lines[#lines + 1] = prefix .. "=" .. tostring(v)
     elseif t == "table" and depth <= 4 and network_table_is_pure(v) then
         for k,x in pairs(v) do
