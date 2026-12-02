@@ -316,10 +316,17 @@ function network_hash_table(hash,t,depth)
     end
     return state_bit.tobit(hash + acc)
 end
+-- 纯视觉字段: 只影响绘制, 不参与判定, 不进 hash(否则两边绘制参数不同会误报 desync)
+NETWORK_HASH_IGNORE = {
+    shot_sys_oroboros_aim_r = true,
+}
 function network_hash_obj(obj)
     local acc = 0
     for k,v in pairs(obj) do
         local include = true
+        if NETWORK_HASH_IGNORE[k] then
+            include = false
+        end
         if network_key_is_container(k) or network_key_is_behavior(k) or network_key_is_ref_list(k) then
             include = false
         end

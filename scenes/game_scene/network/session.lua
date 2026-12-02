@@ -622,6 +622,37 @@ function network_advance_step()
             end
         end
     end
+    -- 整角色字段快照(排查角色分叉用): NETPLAY_CHARDUMP=<frame>
+    -- 从快照里读(等这一帧彻底定稿后再写), 避免读到预测中的瞬时状态
+    local chardump_frame = tonumber(os.getenv("NETPLAY_CHARDUMP") or "")
+    if chardump_frame ~= nil
+    and frame == chardump_frame + (NETWORK.max_snapshot or 10) then
+        local world = NETWORK.snapshot[chardump_frame]
+        if world ~= nil then
+            local out = {}
+            local index = {}
+            for i,name in ipairs(NETWORK.root_object_names) do
+                index[name] = i
+            end
+            for _,side in ipairs({"L","R"}) do
+                local root_name = (side == "L") and "obj_char_game_scene_char_LP"
+                    or "obj_char_game_scene_char_RP"
+                local snap = world.objs[index[root_name] or 0]
+                if snap ~= nil then
+                    for k,v in pairs(snap) do
+                        local t = type(v)
+                        if t == "number" or t == "string" or t == "boolean" then
+                            out[#out + 1] = string.format("%s.%s=%s",
+                                side, tostring(k), tostring(v))
+                        end
+                    end
+                end
+            end
+            table.sort(out)
+            love.filesystem.write("chardump_" .. chardump_frame .. "_" ..
+                (NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
+        end
+    end
     NETWORK.snapshot[frame] = network_snapshot_world(frame)
     if frame % 60 == 0 then
         NETWORK.snap_hash[frame] = network_hash_snapshot(NETWORK.snapshot[frame])
