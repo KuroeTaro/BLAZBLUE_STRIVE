@@ -158,7 +158,14 @@ function love.load()
 	end
 	if NETWORK_SELFTEST_MODE or NETWORK_VFX_TEST_MODE or NETWORK_ONLINE_TEST_MODE
 	or NETWORK_LOCAL_TEST_MODE then
-		GAME_MODE = 0
+		-- 0 local_training 3 online_training 6 dev_case
+		if NETWORK_SELFTEST_MODE or NETWORK_VFX_TEST_MODE then
+			GAME_MODE = 6
+		elseif NETWORK_ONLINE_TEST_MODE then
+			GAME_MODE = 3
+		else
+			GAME_MODE = 0
+		end
 		CHAR_SELECT_LR["L"] = 4
 		CHAR_SELECT_LR["R"] = 4
 		DEBUG_TRAINNING_TOGGLE = false

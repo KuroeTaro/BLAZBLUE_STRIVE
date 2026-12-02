@@ -51,14 +51,10 @@ function load_game_scene_prep()
         false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
     } -- 如果有两个线程 = {false，false} 三个 = {false，false，false} 以此类推
     LOADING_FUNCTION_AMOUNT = 20 -- 和线程数相同
-    -- 所有模式都从同一个状态进入, 具体流程由 GAME_SCENE_MODE 在状态函数内部决定
+    -- 所有模式都从同一个状态进入, 具体流程由 GAME_MODE 在状态函数内部决定
     NEXT_UPDATE_BLOCK = "update_game_scene_match_black_solid_pause"
     NEXT_DRAW_BLOCK = "draw_game_scene_main"
-    if GAME_MODE == 0 then
-        NEXT_PRESET = "preset_game_scene_training"
-    else
-        NEXT_PRESET = "preset_game_scene_match"
-    end
+    NEXT_PRESET = "preset_game_scene"
 end
 function load_game_scene_require(LP_name,RP_name,stage_name)
     require_queue_push_folder("scenes/game_scene/_common")

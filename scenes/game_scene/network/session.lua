@@ -859,7 +859,7 @@ function network_scene_preset()
     elseif os.getenv("NETPLAY_UDP_PEER") ~= nil then
         network_enable(true)
         network_net_start_from_env()
-    elseif GAME_MODE == 2 and NETWORK_ONLINE_ENABLED then
+    elseif (GAME_MODE == 2 or GAME_MODE == 3) and NETWORK_ONLINE_ENABLED then
         network_enable(true)
     end
 end

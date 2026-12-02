@@ -274,8 +274,11 @@ function unload_game_scene_all()
     end
     unrequire_prefix("scenes.game_scene.")
 end
-function preset_game_scene_training()
-    set_game_scene_mode(game_scene_mode_resolve())
+-- game_scene 唯一的 preset: 模式由 GAME_MODE 决定
+-- 0 local_training 1 local_match 2 online_match 3 online_training
+-- 4 replay 5 dev_manual 6 dev_case
+function preset_game_scene()
+    print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
     obj_UI_game_scene_black_solid[4] = 1
@@ -287,20 +290,6 @@ function preset_game_scene_training()
     init_character_anim_with(
         char_RP,char_RP["character_animation"]
     )
-    network_scene_preset()
-end
-function preset_game_scene_match()
-    set_game_scene_mode(game_scene_mode_resolve())
-    local char_LP = obj_char_game_scene_char_LP
-    local char_RP = obj_char_game_scene_char_RP
-    obj_UI_game_scene_black_solid[4] = 1
-    char_LP["character_animation"] = char_LP["init_animation_load_function"](char_LP)
-    char_RP["character_animation"] = char_RP["init_animation_load_function"](char_RP)
-    init_character_anim_with(
-        char_LP,char_LP["character_animation"]
-    )
-    init_character_anim_with(
-        char_RP,char_RP["character_animation"]
-    )
+    -- 线上模式会在这里建立/重建网络会话(离线时内部跳过)
     network_scene_preset()
 end

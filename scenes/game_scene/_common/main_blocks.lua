@@ -1,3 +1,12 @@
+-- GAME_MODE 取值(与 main.lua / load_function.lua 保持一致)
+local MODE_LOCAL_TRAINING = 0
+local MODE_LOCAL_MATCH = 1
+local MODE_ONLINE_MATCH = 2
+local MODE_ONLINE_TRAINING = 3
+local MODE_REPLAY = 4
+local MODE_DEV_MANUAL = 5
+local MODE_DEV_CASE = 6
+
 -- 整场开始的黑屏暂停: 所有模式都从这里进入
 -- 内部按模式决定后续流程(是否跳过 match_animation_ease_in, 以及进哪个 round 段)
 local function update_game_scene_match_black_solid_pause_local()
@@ -45,10 +54,10 @@ local function update_game_scene_match_black_solid_pause_online()
 end
 function update_game_scene_match_black_solid_pause()
     local switch = {
-        [GAME_SCENE_MODE.ONLINE_TRAINING] = update_game_scene_match_black_solid_pause_online,
-        [GAME_SCENE_MODE.ONLINE_MATCH] = update_game_scene_match_black_solid_pause_online,
+        [MODE_ONLINE_TRAINING] = update_game_scene_match_black_solid_pause_online,
+        [MODE_ONLINE_MATCH] = update_game_scene_match_black_solid_pause_online,
     }
-    local fn = switch[GAME_SCENE_CURRENT_MODE]
+    local fn = switch[GAME_MODE]
     if fn == nil then
         fn = update_game_scene_match_black_solid_pause_local
     end
@@ -186,11 +195,11 @@ local function update_game_scene_main_replay()
 end
 function update_game_scene_main()
     local switch = {
-        [GAME_SCENE_MODE.ONLINE_TRAINING] = update_game_scene_main_online,
-        [GAME_SCENE_MODE.ONLINE_MATCH] = update_game_scene_main_online,
-        [GAME_SCENE_MODE.REPLAY] = update_game_scene_main_replay,
+        [MODE_ONLINE_TRAINING] = update_game_scene_main_online,
+        [MODE_ONLINE_MATCH] = update_game_scene_main_online,
+        [MODE_REPLAY] = update_game_scene_main_replay,
     }
-    local fn = switch[GAME_SCENE_CURRENT_MODE]
+    local fn = switch[GAME_MODE]
     if fn == nil then
         fn = update_game_scene_main_local
     end

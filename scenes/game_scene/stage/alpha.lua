@@ -597,7 +597,7 @@ function load_game_scene_stage_apply_wallbreak_end_init(
     end
     load_game_scene_wallbreak_end_init_LP()
     load_game_scene_wallbreak_end_init_RP()
-    if GAME_MODE ~= 0 then
+    if GAME_MODE ~= 0 and GAME_MODE ~= 3 then
         obj_HUD_game_scene_timer["state"] = "on"
     end
     common_game_scene_init_input_sys_state_for_wallbreak(hurt_side_obj_char)
