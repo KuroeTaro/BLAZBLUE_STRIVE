@@ -776,9 +776,16 @@ function network_advance_step()
         NETWORK.confirmed_frame = confirmed
         network_events_confirm(confirmed)
         network_events_drop_until(confirmed)
+        -- 校验边界要取两端的共同确认帧: 只有双方都确认过的帧才算定稿,
+        -- 否则一端已 GC 定稿、另一端还在窗口内被重算, 会拿不同版本比较
+        local peer_confirmed = NETWORK.net.peer_ack or 0
+        local settle = confirmed
+        if peer_confirmed > 0 and peer_confirmed < settle then
+            settle = peer_confirmed
+        end
         -- 只校验"已经稳定"的帧: 距离当前超过 窗口+60 帧, 且向下对齐到 60 的倍数
         local window = NETWORK.max_snapshot or 10
-        local send_until = confirmed - window - 60
+        local send_until = settle - window - 60
         local stable = send_until - (send_until % 60)
         if stable >= 60 and stable > (NETWORK.last_hash_sent or 0) then
             local h = NETWORK.snap_hash[stable]
@@ -794,7 +801,7 @@ function network_advance_step()
         -- hash 校验: 帧已经被窗口甩开之后再比(此时 snap_hash 是最终值)
         do
             local confirmed_now = NETWORK.net.confirmed or 0
-            local compare_until = confirmed_now - window - 60
+            local compare_until = math.min(confirmed_now, peer_confirmed) - window - 60
             for f, remote in pairs(NETWORK.net.pending_hash) do
                 if f <= compare_until then
                     local local_hash = NETWORK.snap_hash[f]
@@ -952,6 +959,11 @@ function network_snapshot_gc()
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
                 -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
                 NETWORK.snap_hash[f] = network_hash_snapshot(NETWORK.snapshot[f])
+                local sd_from = tonumber(os.getenv("NETPLAY_SNAPDUMP_FROM") or "")
+                local sd_to = tonumber(os.getenv("NETPLAY_SNAPDUMP_TO") or "")
+                if sd_from ~= nil and sd_to ~= nil and f >= sd_from and f <= sd_to then
+                    network_dump_snapshot(f, NETWORK_OPTIONS.side)
+                end
                 if os.getenv("NETPLAY_INPUTDUMP") == "1" then
                     -- 记录"最终结算"的输入(已经过纠正), 用于两边 diff
                     NETWORK.input_final = NETWORK.input_final or {}
@@ -975,6 +987,11 @@ function network_snapshot_gc()
                         tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
                         table.concat(NETWORK.framehash,"\n"))
                 end
+            end
+            local sd_from2 = tonumber(os.getenv("NETPLAY_SNAPDUMP_FROM") or "")
+            local sd_to2 = tonumber(os.getenv("NETPLAY_SNAPDUMP_TO") or "")
+            if sd_from2 ~= nil and sd_to2 ~= nil and f >= sd_from2 and f <= sd_to2 then
+                network_dump_snapshot(f, NETWORK_OPTIONS.side)
             end
             NETWORK.snapshot[f] = nil
             NETWORK.hash[f] = nil
@@ -1245,10 +1262,13 @@ local function network_dump_value(lines,prefix,v,depth)
     local t = type(v)
     if t == "number" then
         -- %.17g: 暴露 double 的精确值, 避免 tostring 四舍五入掩盖低位差异
-        lines[#lines + 1] = prefix .. "=" .. string.format("%.17g", v)
-    elseif t == "string" or t == "boolean" then
-        lines[#lines + 1] = prefix .. "=" .. tostring(v)
-    elseif t == "table" and depth <= 4 and network_table_is_pure(v) then
+        lines[#lines + 1] = prefix .. "=(n)" .. string.format("%.17g", v)
+    elseif t == "string" then
+        -- 带类型标记: 数字 5 和字符串 "5" 的 tostring 一样, 但 hash 不同
+        lines[#lines + 1] = prefix .. "=(s)" .. tostring(v)
+    elseif t == "boolean" then
+        lines[#lines + 1] = prefix .. "=(b)" .. tostring(v)
+    elseif t == "table" and depth <= 8 and network_table_is_pure(v) then
         for k,x in pairs(v) do
             network_dump_value(lines,prefix .. "." .. tostring(k),x,depth + 1)
         end
@@ -1330,7 +1350,10 @@ function network_dump_snapshot(frame,side)
     local lines = {}
     for i,name in ipairs(NETWORK.root_object_names) do
         network_dump_value(lines,name,world.objs[i] or {},0)
+        lines[#lines + 1] = string.format("HASHROOT.%s=%d", name,
+            network_hash_obj(world.objs[i] or {}))
     end
+    lines[#lines + 1] = "HASHWORLD=" .. tostring(network_hash_snapshot(world))
     for name,value in pairs(world.scalars) do
         lines[#lines + 1] = name .. "=" .. tostring(value)
     end
@@ -1345,7 +1368,7 @@ function network_dump_snapshot(frame,side)
     lines[#lines + 1] = "side_rng.L=" .. tostring(world.side_rng.L and world.side_rng.L.s)
     lines[#lines + 1] = "side_rng.R=" .. tostring(world.side_rng.R and world.side_rng.R.s)
     table.sort(lines)
-    love.filesystem.write("snap_" .. side .. ".txt",table.concat(lines,"\n"))
+    love.filesystem.write("snap_" .. frame .. "_" .. side .. ".txt",table.concat(lines,"\n"))
     print(string.format("[net] snapshot dump frame=%d side=%s lines=%d",frame,side,#lines))
     return true
 end
