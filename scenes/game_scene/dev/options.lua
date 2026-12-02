@@ -30,6 +30,9 @@ GAME_SCENE_DEV_OPTIONS = {
     inputdump = os.getenv("NETPLAY_INPUTDUMP") == "1",
     framehash = os.getenv("NETPLAY_FRAMEHASH") == "1",
     rootline = os.getenv("NETPLAY_ROOTHLINE") == "1",
+    -- 快照自洽自检: restore snapshot[f-1] 重算 f, 和 snapshot[f] 比 hash
+    snapcheck_from = tonumber(os.getenv("NETPLAY_SNAPCHECK_FROM") or ""),
+    snapcheck_to = tonumber(os.getenv("NETPLAY_SNAPCHECK_TO") or ""),
     pairhash = os.getenv("NETPLAY_PAIRHASH") == "1",
     chardump_frame = tonumber(os.getenv("NETPLAY_CHARDUMP") or ""),
     ytrace = os.getenv("NETPLAY_YTRACE") == "1",

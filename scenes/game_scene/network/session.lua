@@ -550,6 +550,30 @@ function network_advance_step()
         dev_diag.before_snapshot(frame)
     end
     NETWORK.snapshot[frame] = network_snapshot_world(frame)
+    -- 快照自洽自检(dev): 从 f-1 重算 f, 看能否复现刚写的 snapshot[f]
+    if GAME_SCENE_DEV_OPTIONS.snapcheck_from ~= nil
+    and frame >= GAME_SCENE_DEV_OPTIONS.snapcheck_from
+    and frame <= GAME_SCENE_DEV_OPTIONS.snapcheck_to
+    and NETWORK.snapshot[frame - 1] ~= nil then
+        local saved_hash = network_hash_snapshot(NETWORK.snapshot[frame])
+        network_restore_frame(frame - 1)
+        NETWORK.frame = frame
+        network_input_apply(frame)
+        network_events_begin(frame)
+        NETWORK.capture_events = true
+        update_game_scene_simulation()
+        NETWORK.capture_events = false
+        local redo_hash = network_hash_snapshot(network_snapshot_world(frame))
+        if redo_hash ~= saved_hash then
+            NETWORK.snapcheck_fail = (NETWORK.snapcheck_fail or 0) + 1
+            if NETWORK.snapcheck_fail <= 20 then
+                print(string.format("[snapcheck] f=%d saved=%d redo=%d MISMATCH",
+                    frame, saved_hash, redo_hash))
+            end
+        end
+        network_restore_frame(frame)
+        NETWORK.frame = frame
+    end
     if frame % 60 == 0 then
         NETWORK.snap_hash[frame] = network_hash_snapshot(NETWORK.snapshot[frame])
         if game_scene_dev_enabled() then
