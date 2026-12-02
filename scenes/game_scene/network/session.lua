@@ -540,12 +540,20 @@ function network_advance_step()
             if c[2] == 0 and prev ~= nil and prev ~= 0 then
                 marker = "|LAND"
             end
-            return string.format("%s|%s|%s|%s|%s|FCT=%s|LCT=%s%s",
+            local anim = c["character_animation"]
+            local lct = c["LCT"]
+            local lcd = c["LCD"]
+            return string.format("%s|%s|%s|%s|%s|FCT=%s|LCT=%s,%s,%s,%s|LCD=%s,%s,%s,%s|len=%s|spr=%s%s",
                 tostring(c[2]), tostring(c["state"]), tostring(c[8]),
                 tostring(c["velocity"] and c["velocity"][2]),
                 tostring(c["collision_ground_height_offset"]),
                 tostring(c["FCT"] and c["FCT"][8]),
-                tostring(c["LCT"] and c["LCT"][1]),
+                tostring(lct and lct[1]), tostring(lct and lct[2]),
+                tostring(lct and lct[3]), tostring(lct and lct[4]),
+                tostring(lcd and lcd[1]), tostring(lcd and lcd[2]),
+                tostring(lcd and lcd[3]), tostring(lcd and lcd[4]),
+                tostring(anim and anim["anim_length"]),
+                tostring(c["sprite_sheet"]),
                 marker)
         end
         NETWORK.ytrace_prev_y = NETWORK.ytrace_prev_y or {}

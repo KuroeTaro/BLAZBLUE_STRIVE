@@ -11,10 +11,15 @@ for(let i=0;i<Math.min(L.length,R.length);i++){
   if(!(f>=300)) continue;
   first=i;break;
 }
-console.log('first persistent-ish diff at idx',first);
+console.log('first diff at idx',first);
 if(first>=0){
-  for(let i=Math.max(0,first-3);i<Math.min(first+6,L.length);i++){
-    console.log('L'+i+': '+L[i]);
-    console.log('R'+i+': '+R[i]);
+  const a=L[first], b=R[first];
+  console.log('L:',a);
+  console.log('R:',b);
+  const pa=a.split(/\|/), pb=b.split(/\|/);
+  console.log('--- field diff');
+  const n=Math.max(pa.length,pb.length);
+  for(let i2=0;i2<n;i2++){
+    if(pa[i2]!==pb[i2]) console.log(i2+': L='+pa[i2]+'  R='+pb[i2]);
   }
 }
