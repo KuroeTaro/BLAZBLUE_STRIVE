@@ -697,28 +697,36 @@ function network_advance_step()
         NETWORK.confirmed_frame = confirmed
         network_events_confirm(confirmed)
         network_events_drop_until(confirmed)
-        -- 只校验"已经稳定"的帧: 回滚窗口内(比如 10 帧)的 hash 还可能被重算
-        -- 只校验"早就出了回滚窗口"的帧, 用不受 GC 影响的 snap_hash
-        local stable = confirmed - (NETWORK.max_snapshot or 120) - 60
-        if stable >= 60 and stable % 60 == 0
-        and NETWORK.snap_hash[stable] ~= nil
-        and NETWORK.last_hash_sent ~= stable then
-            NETWORK.last_hash_sent = stable
-            NETWORK.net:send_hash(stable, math.floor(NETWORK.snap_hash[stable]) % 4294967296)
+        -- 只校验"已经稳定"的帧: 距离当前超过 窗口+60 帧, 且向下对齐到 60 的倍数
+        local window = NETWORK.max_snapshot or 10
+        local send_until = confirmed - window - 60
+        local stable = send_until - (send_until % 60)
+        if stable >= 60 and stable > (NETWORK.last_hash_sent or 0) then
+            local h = NETWORK.snap_hash[stable]
+            if h ~= nil then
+                NETWORK.last_hash_sent = stable
+                NETWORK.net:send_hash(stable, math.floor(h) % 4294967296)
+            else
+                -- 不发就永远不校验, 必须计数暴露出来
+                NETWORK.hash_skipped = (NETWORK.hash_skipped or 0) + 1
+                NETWORK.last_hash_sent = stable
+            end
         end
-        -- hash 校验: 等这一帧出了快照窗口再比, 避免拿还会被重算的 hash 误判
+        -- hash 校验: 帧已经被窗口甩开之后再比(此时 snap_hash 是最终值)
         do
             local confirmed_now = NETWORK.net.confirmed or 0
+            local compare_until = confirmed_now - window - 60
             for f, remote in pairs(NETWORK.net.pending_hash) do
-                if f <= confirmed_now - (NETWORK.max_snapshot or 120) - 60 then
+                if f <= compare_until then
                     local local_hash = NETWORK.snap_hash[f]
                     if local_hash ~= nil then
                         local_hash = math.floor(local_hash) % 4294967296
                         if local_hash ~= remote then
-                            -- 这一帧之后还可能被回滚重算, 先记下来, 过一段时间再复核
                             NETWORK.desync_pending = NETWORK.desync_pending or {}
                             NETWORK.desync_pending[f] = remote
                         end
+                    else
+                        NETWORK.hash_compare_skipped = (NETWORK.hash_compare_skipped or 0) + 1
                     end
                     NETWORK.net.pending_hash[f] = nil
                 end
@@ -765,10 +773,11 @@ function network_advance_step()
         and stable_frame >= 0 and stable_frame % 60 == 0
         and NETWORK.last_stable_log ~= stable_frame then
             NETWORK.last_stable_log = stable_frame
-            print(string.format("[net] conf=%d rb=%d fail=%d desync=%d maxdist=%d",
+            print(string.format("[net] conf=%d rb=%d fail=%d desync=%d maxdist=%d hskip=%d cskip=%d",
                 confirmed, NETWORK.rollback_count,
                 NETWORK.rollback_fail or 0, NETWORK.desync_count or 0,
-                NETWORK.max_rb_dist or 0))
+                NETWORK.max_rb_dist or 0,
+                NETWORK.hash_skipped or 0, NETWORK.hash_compare_skipped or 0))
         end
     elseif not NETWORK.online then
         NETWORK.confirmed_frame = frame

@@ -318,7 +318,8 @@ function network_hash_table(hash,t,depth)
 end
 -- 纯视觉字段: 只影响绘制, 不参与判定, 不进 hash(否则两边绘制参数不同会误报 desync)
 NETWORK_HASH_IGNORE = {
-    shot_sys_oroboros_aim_r = true,
+    shot_sys_oroboros_aim_r = true, -- oroboros 旋转角度
+    shot_sys_reticle = true,        -- 准星随机初始位置
 }
 function network_hash_obj(obj)
     local acc = 0
