@@ -19,7 +19,7 @@ function netplay_new()
         sfx_play_count = 0,
         rollback_count = 0,
         resim_frame_count = 0,
-        root_obj_names = {},
+        root_object_names= {},
         root_scalar_names = {"SCENE_TIMER"},
         ready = false,
         local_side = "L"
@@ -62,11 +62,7 @@ function netplay_build_roots()
     add("MATCH_POINT")
     add("INPUT_SYS_CURRENT_COMMAND")
     add("INPUT_SYS_CURRENT_COMMAND_STATE")
-    NETPLAY.root_obj_names = names
-    NETPLAY.object_ids = {}
-    for k = 1,#names do
-        NETPLAY.object_ids[names[k]] = k
-    end
+    NETPLAY.root_object_names= names
     if os.getenv("NETPLAY_ASSERT_ROOTS") == "1" then
         netplay_assert_roots_complete()
     end
@@ -89,7 +85,7 @@ local function netplay_is_presentation_name(name)
 end
 function netplay_assert_roots_complete()
     local registered = {}
-    for k = 1,#NETPLAY.root_obj_names do
+    for k = 1,#NETPLAY.root_object_namesdo
         registered[NETPLAY.root_obj_names[k]] = true
     end
     local scanned = {}
@@ -219,7 +215,7 @@ function netplay_snapshot_world(frame)
         rng = netplay_snapshot_rng(),
         side_rng = {}
     }
-    for i = 1,#NETPLAY.root_obj_names do
+    for i = 1,#NETPLAY.root_object_namesdo
         local name = NETPLAY.root_obj_names[i]
         local obj = _G[name]
         if obj ~= nil then
@@ -267,7 +263,7 @@ function netplay_restore_side_rng(side,snap)
     end
 end
 function netplay_restore_world(world)
-    for i = 1,#NETPLAY.root_obj_names do
+    for i = 1,#NETPLAY.root_object_namesdo
         local name = NETPLAY.root_obj_names[i]
         local obj = _G[name]
         local snap = world.objs[i]
@@ -288,7 +284,7 @@ end
 -- 只对快照内容做 hash(不读活对象), 相同内容必然相同 hash
 function netplay_hash_snapshot(world)
     local h = 2166136261
-    for i = 1,#NETPLAY.root_obj_names do
+    for i = 1,#NETPLAY.root_object_namesdo
         local snap = world.objs[i]
         if snap ~= nil then
             h = session_bit.tobit(h + netplay_hash_obj(snap) + i)
@@ -314,7 +310,7 @@ function netplay_hash_snapshot(world)
 end
 function netplay_hash_world()
     local h = 2166136261
-    for i = 1,#NETPLAY.root_obj_names do
+    for i = 1,#NETPLAY.root_object_namesdo
         local obj = _G[NETPLAY.root_obj_names[i]]
         if obj ~= nil then
             h = session_bit.tobit(h + netplay_hash_obj(obj) + i)
@@ -815,7 +811,7 @@ end
 -- 每个根对象单独哈希(调试/定位 desync 用)
 function netplay_hash_roots()
     local res = {}
-    for i = 1,#NETPLAY.root_obj_names do
+    for i = 1,#NETPLAY.root_object_namesdo
         local name = NETPLAY.root_obj_names[i]
         local obj = _G[name]
         if obj ~= nil then
@@ -889,7 +885,7 @@ function netplay_audit_world()
             end
         end
     end
-    for i = 1,#NETPLAY.root_obj_names do
+    for i = 1,#NETPLAY.root_object_namesdo
         local obj = _G[NETPLAY.root_obj_names[i]]
         if obj ~= nil then
             stats.objects = stats.objects + 1
@@ -999,7 +995,7 @@ local function netplay_dump_value(lines,prefix,v,depth)
 end
 function netplay_state_dump(frame,side)
     local lines = {}
-    for i = 1,#NETPLAY.root_obj_names do
+    for i = 1,#NETPLAY.root_object_namesdo
         local name = NETPLAY.root_obj_names[i]
         local obj = _G[name]
         if obj ~= nil then

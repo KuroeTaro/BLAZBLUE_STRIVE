@@ -34,7 +34,30 @@ local switch to file top
 -- 开始界面重做
 -- 联机
 
--- 碎墙的positive_bonus在碎墙结束前1f添加
+-- game_scene的设计规划
+    分为本地训练模式 本地对战模式 线上训练模式 线上对战模式 开发者手动测试模式 开发者用例测试模式 这几个都用一个全局变量来决定模式 不用专门新开函数
+    目前commit的代码有很多测试代码是嵌入在功能性函数中的
+    我想把这个情况处理一下 根据这一个或者数个全局变量决定当前game_scene的模式
+    然后根据游戏模式决定当前循环函数中要不要运行模块
+    
+    然后把各个模式的独有代码用函数包装分类 专门放在game_scene下对应模式的文件夹中 不要全堆在netplay中了
+    general_use_update_function中的debug.lua也有几个函数是game_scene的训练模式中才会用得上的 也搬过来
+
+    哦有条件把netplay语句换成network语句吧 main_blocks中有关函数名层面的train online_match local_match之类的去掉了
+    只有before_ease_in ease_in main这个层面的区别了
+
+    当然这个层面也需要改名了 会变更添加如下七个
+    update_game_scene_match_black_solid_pause
+    update_game_scene_match_animation_ease_in/out
+    update_game_scene_round_black_solid_ease_in/out
+    update_game_scene_round_annoucer_ease_in/out
+
+    目前对应上已经写完的有
+    update_game_scene_training_before_ease_in -> update_game_scene_match_black_solid_pause
+    update_game_scene_training_black_solid_ease_in -> update_game_scene_round_black_solid_ease_in
+    update_game_scene_round_annoucer_ease_in -> update_game_scene_training_annoucer_ease_in
+
+    其他的先写个空函数放着
 
 -- fuck this world coordinate axis
     -- just consider we are in a halo ring

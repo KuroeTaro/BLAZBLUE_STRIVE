@@ -30,7 +30,7 @@ function netplay_assert_no_shared_data()
         end
     end
     local bad = 0
-    for i = 1,#NETPLAY.root_obj_names do
+    for i = 1,#NETPLAY.root_object_namesdo
         local root = NETPLAY.root_obj_names[i]
         local obj = _G[root]
         if obj ~= nil then

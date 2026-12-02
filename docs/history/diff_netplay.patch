@@ -1193,10 +1193,10 @@ index 9b444268..29320b45 100644
 +    add("MATCH_POINT")
 +    add("INPUT_SYS_CURRENT_COMMAND")
 +    add("INPUT_SYS_CURRENT_COMMAND_STATE")
-+    NETPLAY.root_obj_names = names
-+    NETPLAY.object_ids = {}
++    NETPLAY.root_object_names= names
++    NETPLAY.root_object_ids = {}
 +    for k = 1,#names do
-+        NETPLAY.object_ids[names[k]] = k
++        NETPLAY.root_object_ids[names[k]] = k
 +    end
 +    if os.getenv("NETPLAY_ASSERT_ROOTS") == "1" then
 +        netplay_assert_roots_complete()
@@ -1220,7 +1220,7 @@ index 9b444268..29320b45 100644
 +end
 +function netplay_assert_roots_complete()
 +    local registered = {}
-+    for k = 1,#NETPLAY.root_obj_names do
++    for k = 1,#NETPLAY.root_object_namesdo
 +        registered[NETPLAY.root_obj_names[k]] = true
 +    end
 +    local scanned = {}
@@ -1257,7 +1257,7 @@ index 9b444268..29320b45 100644
          end
      end
 -    table.sort(names)
--    NETPLAY.root_obj_names = names
+-    NETPLAY.root_object_names= names
 +    for name in pairs(registered) do
 +        if not scanned[name] and name:sub(1,4) == "obj_" then
 +            extra = extra + 1
@@ -1277,7 +1277,7 @@ index 9b444268..29320b45 100644
 +-- 只对快照内容做 hash(不读活对象), 相同内容必然相同 hash
 +function netplay_hash_snapshot(world)
 +    local h = 2166136261
-+    for i = 1,#NETPLAY.root_obj_names do
++    for i = 1,#NETPLAY.root_object_namesdo
 +        local snap = world.objs[i]
 +        if snap ~= nil then
 +            h = session_bit.tobit(h + netplay_hash_obj(snap) + i)
@@ -1303,7 +1303,7 @@ index 9b444268..29320b45 100644
 +end
  function netplay_hash_world()
      local h = 2166136261
-     for i = 1,#NETPLAY.root_obj_names do
+     for i = 1,#NETPLAY.root_object_namesdo
 @@ -334,6 +425,9 @@ function netplay_init()
          netplay_new()
      end
@@ -1718,7 +1718,7 @@ index 9b444268..29320b45 100644
 +            end
 +        end
 +    end
-+    for i = 1,#NETPLAY.root_obj_names do
++    for i = 1,#NETPLAY.root_object_namesdo
 +        local obj = _G[NETPLAY.root_obj_names[i]]
 +        if obj ~= nil then
 +            stats.objects = stats.objects + 1
@@ -1828,7 +1828,7 @@ index 9b444268..29320b45 100644
 +end
 +function netplay_state_dump(frame,side)
 +    local lines = {}
-+    for i = 1,#NETPLAY.root_obj_names do
++    for i = 1,#NETPLAY.root_object_namesdo
 +        local name = NETPLAY.root_obj_names[i]
 +        local obj = _G[name]
 +        if obj ~= nil then
@@ -1952,7 +1952,7 @@ index eb2ece0a..cf4921c5 100644
 +        end
 +    end
 +    local bad = 0
-+    for i = 1,#NETPLAY.root_obj_names do
++    for i = 1,#NETPLAY.root_object_namesdo
 +        local root = NETPLAY.root_obj_names[i]
 +        local obj = _G[root]
 +        if obj ~= nil then

@@ -683,6 +683,7 @@ end
 function update_game_scene_online_match_wallbreak()
     update_game_scene_sim_wallbreak_core()
 end
+-- sub_function
 function update_game_scene_char()
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP

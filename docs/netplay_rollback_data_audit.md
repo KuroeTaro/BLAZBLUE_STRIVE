@@ -310,7 +310,7 @@ NETPLAY_ASSERT_SHARED=1   # 启动时扫描角色/舞台字段, 发现引用 _da
 
 ### 快照对象登记表
 
-`netplay_build_roots()` 按类别 + 固定顺序生成 `NETPLAY.root_obj_names` / `NETPLAY.object_ids`:
+`netplay_build_roots()` 按类别 + 固定顺序生成 `NETPLAY.root_obj_names` / `NETPLAY.root_object_ids`:
 
 ```
 角色 2 (LP/RP)
