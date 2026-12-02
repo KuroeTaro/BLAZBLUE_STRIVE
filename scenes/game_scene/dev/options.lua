@@ -25,6 +25,10 @@ GAME_SCENE_DEV_OPTIONS = {
     -- 角色状态调试
     stdbg = os.getenv("NETPLAY_STDBG") == "1",
     animdbg = os.getenv("NETPLAY_ANIMDBG") == "1",
+
+    -- 开发期断言
+    assert_roots = os.getenv("NETPLAY_ASSERT_ROOTS") == "1",
+    assert_shared = os.getenv("NETPLAY_ASSERT_SHARED") == "1",
 }
 -- 是否需要走诊断路径(性能敏感代码用这个做一层总开关)
 function game_scene_dev_enabled()

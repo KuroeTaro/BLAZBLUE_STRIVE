@@ -434,6 +434,33 @@ function rb_step(frame, bl, br)
         tostring(common_game_scene_character_run_at_this_frame(rp))))
 end
 
+-- rootframe 对比结果打印(等快照 GC 后再打, 避免被重算影响)
+function after_rootframe(frame)
+    if NETWORK.root_at == nil or NETWORK.root_at_printed == true then
+        return
+    end
+    if O.rootframe == nil then
+        return
+    end
+    if frame < O.rootframe + (NETWORK.max_snapshot or 120) + 1 then
+        return
+    end
+    NETWORK.root_at_printed = true
+    for name, h in pairs(NETWORK.root_at) do
+        print(string.format("[root] %s %08X", name, h % 4294967296))
+    end
+    local dbg = NETWORK.dbg_at
+    if dbg ~= nil then
+        print(string.format("[dbg] rng=%s", tostring(dbg.rng)))
+        for _,line in ipairs(dbg.proj) do
+            print("[dbg] proj " .. line)
+        end
+        for nm,val in pairs(dbg.scalar) do
+            print("[dbg] scalar " .. nm .. " " .. tostring(val))
+        end
+    end
+end
+
 return {
     dev_after_step = dev_after_step,
     dev_gc_per60 = dev_gc_per60,
@@ -445,4 +472,5 @@ return {
     rb_restore = rb_restore,
     rb_resim = rb_resim,
     rb_step = rb_step,
+    after_rootframe = after_rootframe,
 }

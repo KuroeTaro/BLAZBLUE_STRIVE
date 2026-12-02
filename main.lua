@@ -4,6 +4,7 @@ require("jit.opt").start("hotloop=1","hotexit=120")
 require("advance_require_functions")
 require("draw_general_use_functions")
 require_all_in_folder("update_general_use_functions")
+require("scenes.game_scene.dev.debug_overlay")
 -- 加载计时(调试用,见 update_general_use_functions/thread_load.lua):
 -- 之后的 require 超过阈值就打印;单次 draw / rectangle 超过阈值也打印(慢绘制探针)
 if DEBUG_ORDER_LOAD_TIMING then
@@ -107,7 +108,7 @@ function love.load()
 		return
 	end
 	if os.getenv("NETPLAY_UDP_TEST") == "1" then
-		local udptest = require("scenes.game_scene.network.udptest")
+		local udptest = require("scenes.game_scene.dev.tests.udptest")
 		local ok = udptest.run()
 		local ok2 = udptest.session()
 		print((ok and ok2) and "[udp test] ALL PASS" or "[udp test] FAILED")

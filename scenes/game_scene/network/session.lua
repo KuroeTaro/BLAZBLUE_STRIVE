@@ -2,6 +2,12 @@
 local session_bit = require("bit")
 require("scenes.game_scene.dev.options")
 local dev_diag = require("scenes.game_scene.dev.diagnostics")
+if NETWORK_SELFTEST_MODE then
+    require("scenes.game_scene.dev.tests.selftest")
+end
+if NETWORK_VFX_TEST_MODE then
+    require("scenes.game_scene.dev.tests.vfxtest")
+end
 -- 联机运行参数: 启动时从环境变量读一次, 功能函数只读这张表
 NETWORK_OPTIONS = {
     side = os.getenv("NETPLAY_UDP_SIDE") or "L",
@@ -81,7 +87,7 @@ function network_build_roots()
     add("INPUT_SYS_CURRENT_COMMAND")
     add("INPUT_SYS_CURRENT_COMMAND_STATE")
     NETWORK.root_object_names = names
-    if os.getenv("NETPLAY_ASSERT_ROOTS") == "1" then
+    if GAME_SCENE_DEV_OPTIONS.assert_roots then
         network_assert_roots_complete()
     end
 end
@@ -439,7 +445,7 @@ function network_init()
         network_new()
     end
     network_build_roots()
-    if os.getenv("NETPLAY_ASSERT_SHARED") == "1" then
+    if GAME_SCENE_DEV_OPTIONS.assert_shared then
         print("[network] shared data aliases: " .. tostring(network_assert_no_shared_data()))
     end
     network_install_random()
@@ -626,22 +632,8 @@ function network_advance_step()
                 end
             end
         end
-        if NETWORK.root_at ~= nil and NETWORK.root_at_printed ~= true
-        and frame >= (tonumber(GAME_SCENE_DEV_OPTIONS.rootframe or "0") + (NETWORK.max_snapshot or 120) + 1) then
-            NETWORK.root_at_printed = true
-            for name, h in pairs(NETWORK.root_at) do
-                print(string.format("[root] %s %08X", name, h % 4294967296))
-            end
-            local dbg = NETWORK.dbg_at
-            if dbg ~= nil then
-                print(string.format("[dbg] rng=%s", tostring(dbg.rng)))
-                for _,line in ipairs(dbg.proj) do
-                    print("[dbg] proj " .. line)
-                end
-                for nm,val in pairs(dbg.scalar) do
-                    print("[dbg] scalar " .. nm .. " " .. tostring(val))
-                end
-            end
+        if game_scene_dev_enabled() then
+            dev_diag.after_rootframe(frame)
         end
         -- 只打印已经出了快照窗口的帧, 这种 hash 才是最终值
         local stable_frame = frame - (NETWORK.max_snapshot or 120) - 120
