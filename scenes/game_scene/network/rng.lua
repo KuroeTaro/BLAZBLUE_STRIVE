@@ -38,10 +38,13 @@ function network_rng_random(rng,a,b)
 end
 -- 当前生效的随机流: 判定流 / 表现流
 function network_random_active_rng()
-    if NETWORK and NETWORK.rng_mode == "fx" then
-        return NETWORK.fx_rng
+    -- 默认用表现流: 只有 update_game_scene_simulation 内部才是判定流.
+    -- 这样绘制/表现层即使调用 math.random 也不会推进判定流(否则两端绘制次数
+    -- 稍有差异就会让 sim_rng 漂移, 表现为"无回滚也分叉")
+    if NETWORK and NETWORK.rng_mode == "sim" then
+        return NETWORK.sim_rng
     end
-    return NETWORK.sim_rng
+    return NETWORK.fx_rng
 end
 function network_random(a,b)
     return network_rng_random(network_random_active_rng(),a,b)

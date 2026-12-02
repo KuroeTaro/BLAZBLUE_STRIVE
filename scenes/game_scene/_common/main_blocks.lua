@@ -224,7 +224,18 @@ function update_game_scene_main()
     end
     fn()
 end
+-- 仿真期间强制使用判定随机流; 其余时间(绘制/表现)走表现流, 不推进判定流
 function update_game_scene_simulation()
+    local prev_mode = NETWORK and NETWORK.rng_mode or nil
+    if NETWORK ~= nil then
+        NETWORK.rng_mode = "sim"
+    end
+    update_game_scene_simulation_body()
+    if NETWORK ~= nil then
+        NETWORK.rng_mode = prev_mode
+    end
+end
+function update_game_scene_simulation_body()
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
     -- 更新VFX
     -- loop * COLLIDE_TICK

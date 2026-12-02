@@ -461,6 +461,50 @@ function after_rootframe(frame)
     end
 end
 
+
+-- 逐帧 per-root hash 单行记录(定位偶发分叉用)
+function dev_rootline(f)
+    local world = NETWORK.snapshot[f]
+    if world == nil then
+        return
+    end
+    NETWORK.rootline = NETWORK.rootline or {}
+    if #NETWORK.rootline == 0 then
+        local head = {"frame"}
+        for i,name in ipairs(NETWORK.root_object_names) do
+            head[#head + 1] = name
+        end
+        for i,name in ipairs(NETWORK.root_scalar_names) do
+            head[#head + 1] = name
+        end
+        head[#head + 1] = "proj"
+        head[#head + 1] = "rng"
+        NETWORK.rootline[1] = table.concat(head, " ")
+    end
+    local vals = {tostring(f)}
+    for i,name in ipairs(NETWORK.root_object_names) do
+        vals[#vals + 1] = tostring(network_hash_obj(world.objs[i] or {}))
+    end
+    for i,name in ipairs(NETWORK.root_scalar_names) do
+        vals[#vals + 1] = tostring(world.scalars[name])
+    end
+    local ph = 0
+    for _,side in ipairs({"L","R"}) do
+        local list = world.proj[side] or {}
+        for j = 1,#list do
+            ph = (ph + network_hash_projectile(list[j])) % 4294967296
+        end
+    end
+    vals[#vals + 1] = tostring(ph)
+    vals[#vals + 1] = tostring(world.rng.sim)
+    NETWORK.rootline[#NETWORK.rootline + 1] = table.concat(vals, " ")
+    if #NETWORK.rootline % 200 == 0 then
+        love.filesystem.write("rootline_" ..
+            tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
+            table.concat(NETWORK.rootline, "\n"))
+    end
+end
+
 return {
     dev_after_step = dev_after_step,
     dev_gc_per60 = dev_gc_per60,
@@ -473,4 +517,5 @@ return {
     rb_resim = rb_resim,
     rb_step = rb_step,
     after_rootframe = after_rootframe,
+    rootline = dev_rootline,
 }

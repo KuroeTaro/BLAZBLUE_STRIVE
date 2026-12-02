@@ -17,6 +17,7 @@ GAME_SCENE_DEV_OPTIONS = {
     inputlog_to = tonumber(os.getenv("NETPLAY_INPUTLOG_TO") or "65"),
     inputdump = os.getenv("NETPLAY_INPUTDUMP") == "1",
     framehash = os.getenv("NETPLAY_FRAMEHASH") == "1",
+    rootline = os.getenv("NETPLAY_ROOTHLINE") == "1",
     pairhash = os.getenv("NETPLAY_PAIRHASH") == "1",
     chardump_frame = tonumber(os.getenv("NETPLAY_CHARDUMP") or ""),
     ytrace = os.getenv("NETPLAY_YTRACE") == "1",

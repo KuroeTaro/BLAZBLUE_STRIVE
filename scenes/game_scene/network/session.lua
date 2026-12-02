@@ -678,6 +678,9 @@ function network_snapshot_gc()
                 -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
                 NETWORK.snap_hash[f] = network_hash_snapshot(NETWORK.snapshot[f])
             end
+            if GAME_SCENE_DEV_OPTIONS.rootline then
+                dev_diag.rootline(f)
+            end
             if game_scene_dev_enabled() then
                 dev_diag.dev_gc(f)
             end
