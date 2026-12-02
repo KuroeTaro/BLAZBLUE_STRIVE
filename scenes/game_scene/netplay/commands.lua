@@ -84,7 +84,6 @@ function netplay_command_execute(cmd)
         local hit_side_obj_char = netplay_side_char(cmd.hit_side)
         local hurt_side_obj_char = netplay_side_char(cmd.hurt_side)
         common_game_scene_apply_wallbreak_damage(hurt_side_obj_char)
-        common_game_scene_apply_positive_bonus(hit_side_obj_char)
         load_game_scene_stage_apply_wallbreak_start_init(
             hit_side_obj_char,hurt_side_obj_char
         )

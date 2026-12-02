@@ -34,6 +34,8 @@ local switch to file top
 -- 开始界面重做
 -- 联机
 
+-- 碎墙的positive_bonus在碎墙结束前1f添加
+
 -- fuck this world coordinate axis
     -- just consider we are in a halo ring
     -- the ground of the ring at y = 0
