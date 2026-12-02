@@ -275,6 +275,7 @@ function unload_game_scene_all()
     unrequire_prefix("scenes.game_scene.")
 end
 function preset_game_scene_training()
+    set_game_scene_mode(game_scene_mode_resolve())
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
     obj_UI_game_scene_black_solid[4] = 1
@@ -289,6 +290,7 @@ function preset_game_scene_training()
     network_scene_preset()
 end
 function preset_game_scene_match()
+    set_game_scene_mode(game_scene_mode_resolve())
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
     obj_UI_game_scene_black_solid[4] = 1
