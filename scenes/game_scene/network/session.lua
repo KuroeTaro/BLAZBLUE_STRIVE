@@ -1,6 +1,7 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
 require("scenes.game_scene.dev.options")
+local dev_diag = require("scenes.game_scene.dev.diagnostics")
 -- 联机运行参数: 启动时从环境变量读一次, 功能函数只读这张表
 NETWORK_OPTIONS = {
     side = os.getenv("NETPLAY_UDP_SIDE") or "L",
@@ -567,7 +568,7 @@ function network_advance_step()
     NETWORK.capture_events = false
     network_stamp_vfx(frame)
     if game_scene_dev_enabled() then
-        require("scenes.game_scene.dev.diagnostics").dev_after_step(frame)
+        dev_diag.dev_after_step(frame)
     end
     NETWORK.last_event_count = network_events_count(frame)
     NETWORK.hash[frame] = network_hash_world()
@@ -861,74 +862,15 @@ function network_snapshot_gc()
     for f in pairs(NETWORK.snapshot) do
         if f < oldest and f < (NETWORK.confirmed_frame or 0) - 2 then
             if f % 60 == 0 then
-                if GAME_SCENE_DEV_OPTIONS.rootdump and NETWORK.snapshot[f] ~= nil then
-                    local world = NETWORK.snapshot[f]
-                    local out = {}
-                    for i,name in ipairs(NETWORK.root_object_names) do
-                        out[#out + 1] = string.format("%s=%08X", name,
-                            network_hash_obj(world.objs[i] or {}) % 4294967296)
-                    end
-                    for i,item in ipairs(world.proj.L or {}) do
-                        out[#out + 1] = string.format("proj.L.%d=%08X", i,
-                            network_hash_projectile(item) % 4294967296)
-                    end
-                    for i,item in ipairs(world.proj.R or {}) do
-                        out[#out + 1] = string.format("proj.R.%d=%08X", i,
-                            network_hash_projectile(item) % 4294967296)
-                    end
-                    for name,value in pairs(world.scalars) do
-                        if type(value) == "number" then
-                            out[#out + 1] = string.format("%s=%.0f", name, value)
-                        end
-                    end
-                    out[#out + 1] = "rng.sim=" .. tostring(world.rng.sim)
-                    table.sort(out)
-                    love.filesystem.write("roots_" .. f .. "_" ..
-                        (NETWORK_OPTIONS.side) .. ".txt",
-                        table.concat(out,"\n"))
-                end
-                if GAME_SCENE_DEV_OPTIONS.snap_autodump and NETWORK.snapshot[f] ~= nil then
-                    local lines = network_snapshot_lines(NETWORK.snapshot[f])
-                    love.filesystem.write("snapf_" .. f .. "_" ..
-                        (NETWORK_OPTIONS.side) .. ".txt",
-                        table.concat(lines,"\n"))
+                if game_scene_dev_enabled() then
+                    dev_diag.dev_gc_per60(f)
                 end
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
                 -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
                 NETWORK.snap_hash[f] = network_hash_snapshot(NETWORK.snapshot[f])
-                local sd_from = tonumber(GAME_SCENE_DEV_OPTIONS.snapdump_from or "")
-                local sd_to = tonumber(GAME_SCENE_DEV_OPTIONS.snapdump_to or "")
-                if sd_from ~= nil and sd_to ~= nil and f >= sd_from and f <= sd_to then
-                    network_dump_snapshot(f, NETWORK_OPTIONS.side)
-                end
-                if GAME_SCENE_DEV_OPTIONS.inputdump then
-                    -- 记录"最终结算"的输入(已经过纠正), 用于两边 diff
-                    NETWORK.input_final = NETWORK.input_final or {}
-                    NETWORK.input_final[#NETWORK.input_final + 1] = string.format(
-                        "%d %s %s", f,
-                        tostring(NETWORK.input["L"][f]),
-                        tostring(NETWORK.input["R"][f]))
-                    if true then
-                        love.filesystem.write("inputsf_" ..
-                            tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
-                            table.concat(NETWORK.input_final,"\n"))
-                    end
-                end
             end
-            if GAME_SCENE_DEV_OPTIONS.framehash and NETWORK.snapshot[f] ~= nil then
-                NETWORK.framehash = NETWORK.framehash or {}
-                NETWORK.framehash[#NETWORK.framehash + 1] = string.format("%d %d", f,
-                    math.floor(network_hash_snapshot(NETWORK.snapshot[f])) % 4294967296)
-                if #NETWORK.framehash % 200 == 0 then
-                    love.filesystem.write("framehash_" ..
-                        tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
-                        table.concat(NETWORK.framehash,"\n"))
-                end
-            end
-            local sd_from2 = tonumber(GAME_SCENE_DEV_OPTIONS.snapdump_from or "")
-            local sd_to2 = tonumber(GAME_SCENE_DEV_OPTIONS.snapdump_to or "")
-            if sd_from2 ~= nil and sd_to2 ~= nil and f >= sd_from2 and f <= sd_to2 then
-                network_dump_snapshot(f, NETWORK_OPTIONS.side)
+            if game_scene_dev_enabled() then
+                dev_diag.dev_gc(f)
             end
             NETWORK.snapshot[f] = nil
             NETWORK.hash[f] = nil
