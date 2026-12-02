@@ -49,6 +49,8 @@ GAME_SCENE_DEV_OPTIONS = {
     rblog = os.getenv("NETPLAY_RBLOG") == "1",
     -- 只记录回滚请求(轻量, 不逐帧打印)
     rbreq = os.getenv("NETPLAY_RBREQ") == "1",
+    -- 记录应用表命令执行(定位一次性位移)
+    cmdlog = os.getenv("NETPLAY_CMDLOG") == "1",
 
     -- 角色状态调试
     stdbg = os.getenv("NETPLAY_STDBG") == "1",
