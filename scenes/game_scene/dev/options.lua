@@ -33,6 +33,16 @@ GAME_SCENE_DEV_OPTIONS = {
     -- 快照自洽自检: restore snapshot[f-1] 重算 f, 和 snapshot[f] 比 hash
     snapcheck_from = tonumber(os.getenv("NETPLAY_SNAPCHECK_FROM") or ""),
     snapcheck_to = tonumber(os.getenv("NETPLAY_SNAPCHECK_TO") or ""),
+    -- A/B 重算对比: resim 路径 vs 正常路径, 同一恢复状态同一输入
+    abcheck_ranges = (function()
+        local raw = os.getenv("NETPLAY_ABCHECK_RANGES")
+        if raw == nil or raw == "" then return nil end
+        local res = {}
+        for a,b in raw:gmatch("(%d+):(%d+)") do
+            res[#res + 1] = {tonumber(a), tonumber(b)}
+        end
+        return res
+    end)(),
     pairhash = os.getenv("NETPLAY_PAIRHASH") == "1",
     chardump_frame = tonumber(os.getenv("NETPLAY_CHARDUMP") or ""),
     ytrace = os.getenv("NETPLAY_YTRACE") == "1",

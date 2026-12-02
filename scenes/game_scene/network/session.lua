@@ -551,6 +551,37 @@ function network_advance_step()
         dev_diag.before_snapshot(frame)
     end
     NETWORK.snapshot[frame] = network_snapshot_world(frame)
+    -- A/B 重算对比(dev): 同一快照+输入, resim 路径 vs 正常路径
+    if GAME_SCENE_DEV_OPTIONS.abcheck_ranges ~= nil
+    and NETWORK.snapshot[frame - 1] ~= nil then
+        local inrange = false
+        for _,r in ipairs(GAME_SCENE_DEV_OPTIONS.abcheck_ranges) do
+            if frame >= r[1] and frame <= r[2] then inrange = true break end
+        end
+        if inrange then
+            network_restore_frame(frame - 1)
+            NETWORK.frame = frame
+            network_input_apply(frame)
+            NETWORK.resimulating = true
+            update_game_scene_simulation()
+            NETWORK.resimulating = false
+            local hA = network_hash_snapshot(network_snapshot_world(frame))
+            network_restore_frame(frame - 1)
+            NETWORK.frame = frame
+            network_input_apply(frame)
+            update_game_scene_simulation()
+            local hB = network_hash_snapshot(network_snapshot_world(frame))
+            if hA ~= hB then
+                NETWORK.abcheck_fail = (NETWORK.abcheck_fail or 0) + 1
+                if NETWORK.abcheck_fail <= 20 then
+                    print(string.format("[abcheck] f=%d resim=%d normal=%d MISMATCH",
+                        frame, hA, hB))
+                end
+            end
+            network_restore_frame(frame)
+            NETWORK.frame = frame
+        end
+    end
     -- 快照自洽自检(dev): 从 f-1 重算 f, 看能否复现刚写的 snapshot[f]
     if GAME_SCENE_DEV_OPTIONS.snapcheck_from ~= nil
     and frame >= GAME_SCENE_DEV_OPTIONS.snapcheck_from

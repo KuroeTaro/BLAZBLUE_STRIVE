@@ -371,7 +371,8 @@ function network_hash_obj(obj)
         end
         -- 顶层数字键 [1..8] 是 x/y/z/opacity/sx/sy/r/f: 只有 5(朝向) 和 6(y 缩放)
         -- 参与碰撞, 其余都是画坐标, 不进判定 hash
-        if type(k) == "number" and k ~= 5 and k ~= 6 then
+        -- [5] 朝向 / [6] y 缩放 参与碰撞; [8] 是动画帧号, 会驱动状态, 也必须进 hash
+        if type(k) == "number" and k ~= 5 and k ~= 6 and k ~= 8 then
             include = false
         end
         if include then
