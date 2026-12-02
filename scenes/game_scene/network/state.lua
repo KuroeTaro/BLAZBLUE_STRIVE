@@ -328,6 +328,8 @@ NETWORK_HASH_IGNORE = {
     -- 动画引用表(名字不以 _animation 结尾, 之前没被 behavior 规则排除)
     shot_sys_oroboros_animation_table = true,
     shot_sys_reticle_animation_table = true,
+    -- VFX 生成位置(视觉), 由 VFX 随机/位置推导, 不参与判定
+    hit_VFX_dynamic_spawn_pos = true,
 }
 -- 单个 key/value 的 pair hash(排查用: 定位到底是哪个字段导致 hash 不同)
 function network_hash_pair(k,v)
