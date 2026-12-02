@@ -1,6 +1,7 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
 require("scenes.game_scene.dev.options")
+local O_RBLOG_CHECK = (GAME_SCENE_DEV_OPTIONS.rblog or GAME_SCENE_DEV_OPTIONS.rbreq)
 local dev_diag = require("scenes.game_scene.dev.diagnostics")
 if NETWORK_SELFTEST_MODE then
     require("scenes.game_scene.dev.tests.selftest")
@@ -727,6 +728,18 @@ function network_restore_frame(target)
     network_remove_vfx_after(target)
     NETWORK.frame = target
     dev_diag.rb_restore(target)
+    -- 恢复保真度自检(dev): 恢复后的活状态必须和快照内容一致
+    if O_RBLOG_CHECK and network_hash_snapshot ~= nil then
+        local live_hash = network_hash_snapshot(network_snapshot_world(target))
+        local snap_hash = network_hash_snapshot(world)
+        if live_hash ~= snap_hash then
+            NETWORK.restore_mismatch = (NETWORK.restore_mismatch or 0) + 1
+            if NETWORK.restore_mismatch <= 20 then
+                print(string.format("[rb] restore MISMATCH target=%d live=%d snap=%d",
+                    target, live_hash, snap_hash))
+            end
+        end
+    end
     return true
 end
 -- 从当前帧往后重算到 to(含)

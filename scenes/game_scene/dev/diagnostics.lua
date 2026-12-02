@@ -416,18 +416,26 @@ end
 
 -- 回滚日志
 function rb_req(frame, input, target)
-    if not O.rblog then return end
-    print(string.format("[rb] req cur=%d input=%s target=%s",
-        frame, tostring(input), tostring(target)))
+    if not (O.rblog or O.rbreq) then return end
+    local rb = input
+    local line = string.format("[rb] req cur=%d input=%s target=%s",
+        frame, tostring(input), tostring(target))
+    if rb ~= nil then
+        line = line .. string.format(" inpL=%s inpR=%s remR=%s",
+            tostring(NETWORK.input["L"][rb]),
+            tostring(NETWORK.input["R"][rb]),
+            tostring(NETWORK.net and NETWORK.net.remote_inputs[rb]))
+    end
+    print(line)
 end
 function rb_restore(target)
-    if not O.rblog then return end
+    if not (O.rblog or O.rbreq) then return end
     local lp = network_side_char("L")
     local rp = network_side_char("R")
     print(string.format("[rb] restore target=%d yL=%.2f yR=%.2f", target, lp[2], rp[2]))
 end
 function rb_resim(from,to)
-    if not O.rblog then return end
+    if not (O.rblog or O.rbreq) then return end
     print(string.format("[rb] resim from=%d to=%d", from, to))
 end
 function rb_step(frame, bx, bl, br)

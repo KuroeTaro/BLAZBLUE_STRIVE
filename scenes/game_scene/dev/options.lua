@@ -37,6 +37,8 @@ GAME_SCENE_DEV_OPTIONS = {
     chardump_frame = tonumber(os.getenv("NETPLAY_CHARDUMP") or ""),
     ytrace = os.getenv("NETPLAY_YTRACE") == "1",
     rblog = os.getenv("NETPLAY_RBLOG") == "1",
+    -- 只记录回滚请求(轻量, 不逐帧打印)
+    rbreq = os.getenv("NETPLAY_RBREQ") == "1",
 
     -- 角色状态调试
     stdbg = os.getenv("NETPLAY_STDBG") == "1",
