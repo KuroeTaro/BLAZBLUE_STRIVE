@@ -822,6 +822,23 @@ function network_advance_step()
                             print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                 f, math.floor(final_hash) % 4294967296, remote))
                         end
+                        -- 该帧的输入信息落盘, 供两边 diff
+                        do
+                            local lines = {
+                                string.format("f=%d", f),
+                                "inpL=" .. tostring(NETWORK.input["L"][f]),
+                                "inpR=" .. tostring(NETWORK.input["R"][f]),
+                                "usedR=" .. tostring(NETWORK.net.used and NETWORK.net.used[f]),
+                                "remR=" .. tostring(NETWORK.net.remote_inputs and NETWORK.net.remote_inputs[f]),
+                                "remStateR=" .. tostring(NETWORK.net.remote_states and NETWORK.net.remote_states[f]),
+                                "confirmed=" .. tostring(NETWORK.confirmed_frame),
+                                "toofar=" .. tostring(NETWORK.rollback_too_far or 0),
+                                "rbfail=" .. tostring(NETWORK.rollback_fail or 0),
+                            }
+                            love.filesystem.write("desyncinput_" .. f .. "_" ..
+                                tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
+                                table.concat(lines,"\n"))
+                        end
                         -- 按 root 落盘, 供两边 diff
                         local rh = NETWORK.root_hash[f]
                         if rh ~= nil then
@@ -933,6 +950,19 @@ function network_snapshot_gc()
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
                 -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
                 NETWORK.snap_hash[f] = network_hash_snapshot(NETWORK.snapshot[f])
+                if os.getenv("NETPLAY_INPUTDUMP") == "1" then
+                    -- 记录"最终结算"的输入(已经过纠正), 用于两边 diff
+                    NETWORK.input_final = NETWORK.input_final or {}
+                    NETWORK.input_final[#NETWORK.input_final + 1] = string.format(
+                        "%d %s %s", f,
+                        tostring(NETWORK.input["L"][f]),
+                        tostring(NETWORK.input["R"][f]))
+                    if true then
+                        love.filesystem.write("inputsf_" ..
+                            tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
+                            table.concat(NETWORK.input_final,"\n"))
+                    end
+                end
             end
             NETWORK.snapshot[f] = nil
             NETWORK.hash[f] = nil

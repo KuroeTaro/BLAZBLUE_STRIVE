@@ -163,4 +163,14 @@ function network_input_apply(frame)
         if side == "L" then trace_l = bits else trace_r = bits end
     end
     network_input_trace_push(frame,trace_l or 0,trace_r or 0)
+    if os.getenv("NETPLAY_INPUTDUMP") == "1" then
+        NETWORK.input_use = NETWORK.input_use or {}
+        NETWORK.input_use[#NETWORK.input_use + 1] =
+            string.format("%d %s %s", frame, tostring(trace_l or 0), tostring(trace_r or 0))
+        if frame % 600 == 0 then
+            love.filesystem.write("inputs_" ..
+                tostring(NETWORK_OPTIONS and NETWORK_OPTIONS.side or "?") .. ".txt",
+                table.concat(NETWORK.input_use,"\n"))
+        end
+    end
 end

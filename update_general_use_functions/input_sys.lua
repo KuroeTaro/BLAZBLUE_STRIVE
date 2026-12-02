@@ -63,15 +63,17 @@ end
 function update_input()
     --加载手柄
     update_controller()
-    --获得所有指令的现在布尔值和上一帧布尔值
-    --并且赋值到INPUT_SYS_CURRENT_COMMAND和perCommand
-    get_input_sys_current_command(INPUT_SYS_CURRENT_COMMAND["L"],INPUT_SYS_CURRENT_CONTROLLER["L"])
-    get_input_sys_current_command(INPUT_SYS_CURRENT_COMMAND["R"],INPUT_SYS_CURRENT_CONTROLLER["R"])
-    --输入状态机
     --联机时输入完全由 network 按帧驱动(network_input_apply 里每帧调状态机),
     --这里不能再用本地键盘跑一遍, 否则本地玩家的"按下"会在仿真前就被推进成 Holding,
     --表现为: 本地出不了招, 对面却能看到(对面收到的是 bits, 状态机是 Released->Pressing)
     local np_owns_input = (NETWORK ~= nil and NETWORK.online == true)
+    --获得所有指令的现在布尔值和上一帧布尔值
+    --并且赋值到INPUT_SYS_CURRENT_COMMAND和perCommand
+    if not np_owns_input then
+        get_input_sys_current_command(INPUT_SYS_CURRENT_COMMAND["L"],INPUT_SYS_CURRENT_CONTROLLER["L"])
+        get_input_sys_current_command(INPUT_SYS_CURRENT_COMMAND["R"],INPUT_SYS_CURRENT_CONTROLLER["R"])
+    end
+    --输入状态机
     if not np_owns_input then
         state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE["L"],INPUT_SYS_CURRENT_COMMAND["L"])
         state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE["R"],INPUT_SYS_CURRENT_COMMAND["R"])
