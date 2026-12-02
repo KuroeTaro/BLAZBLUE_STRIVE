@@ -29,6 +29,7 @@ function network_new()
         max_rollback = 30,
         snapshot = {},
         hash = {},
+        root_hash = {},
         input = {L = {},R = {}},
         input_hold = {L = 0,R = 0},
         sfx_play_count = 0,
@@ -348,6 +349,38 @@ function network_hash_world()
     end
     h = network_hash_mix(h,NETWORK.sim_rng.s)
     return h
+end
+-- 按 root 的 hash(排查 desync 用): 返回 {名称=hash}
+function network_hash_roots_live()
+    local res = {}
+    for i = 1,#NETWORK.root_object_names do
+        local name = NETWORK.root_object_names[i]
+        local obj = _G[name]
+        if obj ~= nil then
+            res[name] = network_hash_obj(obj)
+        end
+    end
+    for i = 1,#NETWORK.root_scalar_names do
+        local name = NETWORK.root_scalar_names[i]
+        local v = _G[name]
+        if type(v) == "number" then
+            res[name] = v
+        end
+    end
+    if NETWORK.sim_rng ~= nil then
+        res["sim_rng"] = NETWORK.sim_rng.s
+    end
+    for _,side in ipairs({"L","R"}) do
+        local char = network_side_char(side)
+        for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
+            local list = char[table_name] or {}
+            for j = 1,#list do
+                res[side .. "." .. table_name .. "[" .. j .. "]"] =
+                    network_hash_projectile(list[j])
+            end
+        end
+    end
+    return res
 end
 -- VFX: 记录生成帧, 回滚时删掉预测出来的对象
 NETWORK_VFX_TABLES = {
@@ -725,6 +758,7 @@ function network_advance_step()
     NETWORK.snapshot[frame] = network_snapshot_world(frame)
     if frame % 60 == 0 then
         NETWORK.snap_hash[frame] = network_hash_snapshot(NETWORK.snapshot[frame])
+        NETWORK.root_hash[frame] = network_hash_roots_live()
     end
     -- 本端确认帧(纯本地回滚时等于当前帧; 联网时由传输层推进)
     if NETWORK.net ~= nil then
@@ -782,6 +816,18 @@ function network_advance_step()
                         and NETWORK_OPTIONS.hashcheck then
                             print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                 f, math.floor(final_hash) % 4294967296, remote))
+                        end
+                        -- 按 root 落盘, 供两边 diff
+                        local rh = NETWORK.root_hash[f]
+                        if rh ~= nil then
+                            local lines = {}
+                            for k,v in pairs(rh) do
+                                lines[#lines + 1] = tostring(k) .. "=" .. tostring(v)
+                            end
+                            table.sort(lines)
+                            love.filesystem.write("roothash_" .. f .. "_" ..
+                                tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
+                                table.concat(lines,"\n"))
                         end
                     end
                     NETWORK.desync_pending[f] = nil
