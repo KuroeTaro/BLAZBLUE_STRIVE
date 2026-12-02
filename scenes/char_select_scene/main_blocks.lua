@@ -215,7 +215,7 @@ function update_char_select_scene_ease_in_40f_130f()
             obj_UI_char_select_scene_char_select_text_left,
             anim_UI_point_linear_char_select_scene_char_select_text_ease_in_x
         )
-        if GAME_MODE ~= 0 then
+        if game_mode_is_match() then
             obj_UI_char_select_scene_char_select_right[4] = 0
             obj_UI_char_select_scene_char_select_char_right[1] = RIGHT_CHAR_SELECT_CHAR_POSITION[CHAR_SELECT_LR["R"]][1]
             obj_UI_char_select_scene_char_select_char_right[2] = RIGHT_CHAR_SELECT_CHAR_POSITION[CHAR_SELECT_LR["R"]][2]
@@ -273,7 +273,7 @@ function update_char_select_scene_ease_in_40f_130f()
             obj_UI_char_select_scene_char_select_right,
             anim_UI_point_linear_char_select_scene_char_select_ease_in_opacity_0_1
         )
-        if GAME_MODE ~= 0 then
+        if game_mode_is_match() then
             point_linear_animator(
                 obj_UI_char_select_scene_char_select_char_right,
                 anim_UI_point_linear_char_select_scene_char_select_char_ease_in_x
@@ -312,7 +312,7 @@ function update_char_select_scene_ease_in_40f_130f()
             obj_UI_char_select_scene_char_select_right,
             anim_UI_point_linear_char_select_scene_char_select_ease_in_opacity_0_1
         )
-        if GAME_MODE ~= 0 then
+        if game_mode_is_match() then
             point_linear_animator(
                 obj_UI_char_select_scene_char_select_char_right,
                 anim_UI_point_linear_char_select_scene_char_select_char_ease_in_x
@@ -343,7 +343,7 @@ function update_char_select_scene_ease_in_40f_130f()
             obj_UI_char_select_scene_char_select_text_left,
             anim_UI_point_linear_char_select_scene_char_select_text_ease_in_x
         )
-        if GAME_MODE ~= 0 then
+        if game_mode_is_match() then
             point_linear_animator(
                 obj_UI_char_select_scene_char_select_char_right,
                 anim_UI_point_linear_char_select_scene_char_select_char_ease_in_x
@@ -374,7 +374,7 @@ function update_char_select_scene_ease_in_40f_130f()
             obj_UI_char_select_scene_char_select_text_left,
             anim_UI_point_linear_char_select_scene_char_select_text_ease_in_x
         )
-        if GAME_MODE ~= 0 then
+        if game_mode_is_match() then
             point_linear_animator(
                 obj_UI_char_select_scene_char_select_char_right,
                 anim_UI_point_linear_char_select_scene_char_select_char_ease_in_x
@@ -402,14 +402,14 @@ function update_char_select_scene_ease_in_40f_130f()
             obj_UI_char_select_scene_glow["alpha_points"],anim_UI_point_linear_char_select_scene_glow_alpha_pt5_x
         )
         state_machine_UI_char_select_scene_char_select("L")
-        if GAME_MODE ~= 0 then
+        if game_mode_is_match() then
             state_machine_UI_char_select_scene_char_select("R")
         end
     end
     -- 场景出口
     if SCENE_TIMER >= 130 then
         state_machine_UI_char_select_scene_char_select("L")
-        if GAME_MODE ~= 0 then
+        if game_mode_is_match() then
             state_machine_UI_char_select_scene_char_select("R")
         end
         -- 初始化此出口所需属性
@@ -426,10 +426,10 @@ function update_char_select_scene_main()
     state_machine_UI_char_select_scene_timer(obj_UI_char_select_scene_timer)
     state_machine_UI_char_select_scene_ring_blink(obj_UI_char_select_scene_ring)
     state_machine_UI_char_select_scene_char_select("L")
-    if GAME_MODE ~= 0 then
+    if game_mode_is_match() then
         state_machine_UI_char_select_scene_char_select("R")
     end
-    if GAME_MODE == 0
+    if game_mode_is_training()
     and obj_UI_char_select_scene_char_select_left["select_state"] == "locking"
     then
         -- 初始化此出口所需属性
@@ -455,7 +455,7 @@ function update_char_select_scene_main()
         )
         -- 更新 current_update_block
         current_update_block = update_char_select_scene_train_dummy_select
-    elseif GAME_MODE ~= 0
+    elseif game_mode_is_match()
     and obj_UI_char_select_scene_char_select_left["select_state"] == "locked"
     and obj_UI_char_select_scene_char_select_right["select_state"] == "locked"
     then
