@@ -1,0 +1,81 @@
+-- 仿真 -> 表现的事件队列
+-- 规则:
+--   音频: 只在本端"确认帧"播放一次, 回滚丢弃未确认帧的事件 -> 不会重复播放
+--   VFX : 在仿真帧当场生成(位置正确), 回滚时按 "__frame" 删掉预测出来的对象
+NETWORK_EVENT_LIST = NETWORK_EVENT_LIST or {}
+function network_events_reset()
+    NETWORK_EVENT_LIST = {}
+end
+function network_events_begin(frame)
+    NETWORK_EVENT_LIST[frame] = {}
+end
+function network_events_emit(event)
+    if not NETWORK.capture_events then
+        return
+    end
+    local list = NETWORK_EVENT_LIST[NETWORK.frame]
+    if not list then
+        list = {}
+        NETWORK_EVENT_LIST[NETWORK.frame] = list
+    end
+    list[#list + 1] = event
+end
+function network_emit_sfx(sfx_obj)
+    network_events_emit({kind = "sfx",obj = sfx_obj})
+end
+function network_emit_vfx(name)
+    network_events_emit({kind = "vfx",name = name})
+end
+function network_events_play_sfx(sfx_obj)
+    if not sfx_obj or not sfx_obj["audio"] then
+        return
+    end
+    NETWORK.sfx_play_count = (NETWORK.sfx_play_count or 0) + 1
+    love.audio.stop(sfx_obj["audio"])
+    love.audio.play(sfx_obj["audio"])
+end
+-- 确认到 frame: 播放 <= frame 的事件, 然后释放
+function network_events_confirm(frame)
+    if not frame or frame <= (NETWORK.events_confirmed or 0) then
+        return
+    end
+    for f = (NETWORK.events_confirmed or 0) + 1,frame do
+        local list = NETWORK_EVENT_LIST[f]
+        if list then
+            for i = 1,#list do
+                local event = list[i]
+                if event.kind == "sfx" then
+                    network_events_play_sfx(event.obj)
+                elseif event.kind == "sfx_stop" then
+                    if event.obj and event.obj["audio"] then
+                        love.audio.stop(event.obj["audio"])
+                    end
+                end
+            end
+            NETWORK_EVENT_LIST[f] = nil
+        end
+    end
+    NETWORK.events_confirmed = frame
+end
+function network_events_discard_after(frame)
+    for f in pairs(NETWORK_EVENT_LIST) do
+        if f > frame then
+            NETWORK_EVENT_LIST[f] = nil
+        end
+    end
+    -- 注意: 不回收 events_confirmed —— 已经播出去的音效不能因为回滚再播一次
+end
+function network_events_drop_until(frame)
+    for f in pairs(NETWORK_EVENT_LIST) do
+        if type(f) == "number" and f <= frame then
+            NETWORK_EVENT_LIST[f] = nil
+        end
+    end
+end
+function network_events_count(frame)
+    local list = NETWORK_EVENT_LIST[frame]
+    if not list then
+        return 0
+    end
+    return #list
+end

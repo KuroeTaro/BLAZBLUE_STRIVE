@@ -184,9 +184,9 @@ function character_animator(
             key_frame_event()
         else
             -- 编译后的帧事件是纯数据 op 列表
-            local prev = netplay_anim_locals_begin()
-            netplay_anim_run(key_frame_event)
-            netplay_anim_locals_end(prev)
+            local prev = network_anim_locals_begin()
+            network_anim_run(key_frame_event)
+            network_anim_locals_end(prev)
         end
     end
 end
@@ -218,9 +218,9 @@ function stage_animator(
         if type(key_frame_event) == "function" then
             key_frame_event()
         else
-            local prev = netplay_anim_locals_begin()
-            netplay_anim_run(key_frame_event)
-            netplay_anim_locals_end(prev)
+            local prev = network_anim_locals_begin()
+            network_anim_run(key_frame_event)
+            network_anim_locals_end(prev)
         end
     end
 end

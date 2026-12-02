@@ -10,7 +10,7 @@ local state_bit = require("bit")
 
 -- 设计约束: 角色/舞台字段不允许直接引用 *_data_* 全局表(box 类字段在赋值端已经复制)
 -- 这里只在开发期断言一次; 运行期恢复一律原地写, 不再逐表检查
-function netplay_assert_no_shared_data()
+function network_assert_no_shared_data()
     local data = setmetatable({},{__mode = "k"})
     local function rec(t,depth)
         if type(t) ~= "table" or depth > 6 or data[t] then
@@ -30,23 +30,23 @@ function netplay_assert_no_shared_data()
         end
     end
     local bad = 0
-    for i = 1,#NETPLAY.root_object_namesdo
-        local root = NETPLAY.root_obj_names[i]
+    for i = 1,#NETWORK.root_object_names do
+        local root = NETWORK.root_object_names[i]
         local obj = _G[root]
         if obj ~= nil then
             for k,v in pairs(obj) do
                 if type(v) == "table" and data[v]
-                and not netplay_key_is_behavior(k)
-                and not netplay_key_is_container(k) then
+                and not network_key_is_behavior(k)
+                and not network_key_is_container(k) then
                     bad = bad + 1
-                    print(string.format("[netplay] shared data alias: %s.%s", root, tostring(k)))
+                    print(string.format("[network] shared data alias: %s.%s", root, tostring(k)))
                 end
             end
         end
     end
     return bad
 end
-NETPLAY_CONTAINER_KEYS = {
+NETWORK_CONTAINER_KEYS = {
     projectile_front_table = true,
     projectile_back_table = true,
     projectile_burst_RC_table = true,
@@ -59,15 +59,15 @@ NETPLAY_CONTAINER_KEYS = {
     VFX_hit_back_table = true,
     VFX_black_overlay_table = true
 }
--- 应用队列现在是纯数据命令(见 netplay/commands.lua), 不再按引用数组处理
-NETPLAY_REF_LIST_KEYS = {}
-function netplay_key_is_container(k)
-    return type(k) == "string" and NETPLAY_CONTAINER_KEYS[k] == true
+-- 应用队列现在是纯数据命令(见 network/commands.lua), 不再按引用数组处理
+NETWORK_REF_LIST_KEYS = {}
+function network_key_is_container(k)
+    return type(k) == "string" and NETWORK_CONTAINER_KEYS[k] == true
 end
-function netplay_key_is_ref_list(k)
-    return type(k) == "string" and NETPLAY_REF_LIST_KEYS[k] == true
+function network_key_is_ref_list(k)
+    return type(k) == "string" and NETWORK_REF_LIST_KEYS[k] == true
 end
-function netplay_key_is_behavior(k)
+function network_key_is_behavior(k)
     if type(k) ~= "string" then
         return false
     end
@@ -79,7 +79,7 @@ function netplay_key_is_behavior(k)
     end
     return false
 end
-function netplay_table_is_pure(v,depth)
+function network_table_is_pure(v,depth)
     depth = depth or 0
     if depth > 6 then
         return false
@@ -100,7 +100,7 @@ function netplay_table_is_pure(v,depth)
         local tx = type(x)
         if tx == "number" or tx == "string" or tx == "boolean" then
         elseif tx == "table" then
-            if not netplay_table_is_pure(x,depth + 1) then
+            if not network_table_is_pure(x,depth + 1) then
                 return false
             end
         else
@@ -110,14 +110,14 @@ function netplay_table_is_pure(v,depth)
     return true
 end
 -- box 类字段(hurtbox/pushbox/anchor)必须每次赋值都是新表, 不能和 _data_ 共享
-function netplay_copy_box(v)
+function network_copy_box(v)
     if type(v) ~= "table" then
         return v
     end
     local res = {}
     for k,x in pairs(v) do
         if type(x) == "table" then
-            res[k] = netplay_copy_box(x)
+            res[k] = network_copy_box(x)
         else
             res[k] = x
         end
@@ -125,19 +125,19 @@ function netplay_copy_box(v)
     return res
 end
 -- 可读源里用这个名字(游戏侧命名习惯)
-common_game_scene_copy_box = netplay_copy_box
-function netplay_deepcopy(v)
+common_game_scene_copy_box = network_copy_box
+function network_deepcopy(v)
     if type(v) ~= "table" then
         return v
     end
     local res = {}
     for k,x in pairs(v) do
-        res[k] = netplay_deepcopy(x)
+        res[k] = network_deepcopy(x)
     end
     return res
 end
 -- 单个对象 -> 快照表
-function netplay_snapshot_obj(obj)
+function network_snapshot_obj(obj)
     local snap = {}
     for k,v in pairs(obj) do
         local t = type(v)
@@ -148,18 +148,18 @@ function netplay_snapshot_obj(obj)
             -- 否则会残留上一招的特效/动作
             snap[k] = v
         elseif t == "table" then
-            if netplay_key_is_container(k) then
+            if network_key_is_container(k) then
                 -- 容器单独处理
-            elseif netplay_key_is_ref_list(k) then
+            elseif network_key_is_ref_list(k) then
                 local list = {}
                 for i = 1,#v do
                     list[i] = v[i]
                 end
                 snap[k] = list
-            elseif netplay_key_is_behavior(k) then
+            elseif network_key_is_behavior(k) then
                 snap[k] = v
-            elseif netplay_table_is_pure(v) then
-                snap[k] = netplay_deepcopy(v)
+            elseif network_table_is_pure(v) then
+                snap[k] = network_deepcopy(v)
             else
                 snap[k] = v
             end
@@ -169,16 +169,16 @@ function netplay_snapshot_obj(obj)
 end
 -- 纯表原地恢复: 保留子表身份, 不把快照里的表直接挂到活对象上
 -- (否则下一帧仿真会写坏快照)
-function netplay_restore_pure_table(dst,src)
+function network_restore_pure_table(dst,src)
     for k,v in pairs(src) do
         if type(v) == "table" then
             if type(dst[k]) == "table"
             and getmetatable(dst[k]) == nil
-            and netplay_table_is_pure(v)
+            and network_table_is_pure(v)
             then
-                netplay_restore_pure_table(dst[k],v)
+                network_restore_pure_table(dst[k],v)
             else
-                dst[k] = netplay_deepcopy(v)
+                dst[k] = network_deepcopy(v)
             end
         else
             dst[k] = v
@@ -191,16 +191,16 @@ function netplay_restore_pure_table(dst,src)
     end
 end
 -- 纯表原地恢复: 保留子表身份, 不破坏多引用(动画表被多处引用)
-function netplay_restore_pure_in_place(dst,src)
+function network_restore_pure_in_place(dst,src)
     for k,v in pairs(src) do
         if type(v) == "table" then
             local dv = dst[k]
             if type(dv) == "table"
             and getmetatable(dv) == nil
             then
-                netplay_restore_pure_in_place(dv,v)
+                network_restore_pure_in_place(dv,v)
             else
-                dst[k] = netplay_deepcopy(v)
+                dst[k] = network_deepcopy(v)
             end
         else
             dst[k] = v
@@ -213,21 +213,21 @@ function netplay_restore_pure_in_place(dst,src)
     end
 end
 -- 快照 -> 原地恢复(保持对象身份, 闭包捕获的 self 不会失效)
-function netplay_restore_obj(obj,snap)
+function network_restore_obj(obj,snap)
     for k,v in pairs(snap) do
         local restore_in_place = type(v) == "table"
-            and netplay_table_is_pure(v)
-            and not netplay_key_is_behavior(k)
-            and not netplay_key_is_ref_list(k)
+            and network_table_is_pure(v)
+            and not network_key_is_behavior(k)
+            and not network_key_is_ref_list(k)
         if restore_in_place then
             local dst = obj[k]
             if type(dst) == "table" and getmetatable(dst) == nil then
                 -- 原地恢复: 动画表/子对象被多处引用时, 身份必须保持不变
-                netplay_restore_pure_in_place(dst,v)
+                network_restore_pure_in_place(dst,v)
             else
-                obj[k] = netplay_deepcopy(v)
+                obj[k] = network_deepcopy(v)
             end
-        elseif type(v) == "table" and netplay_key_is_ref_list(k) then
+        elseif type(v) == "table" and network_key_is_ref_list(k) then
             local list = {}
             for i = 1,#v do
                 list[i] = v[i]
@@ -238,14 +238,14 @@ function netplay_restore_obj(obj,snap)
         end
     end
     for k,v in pairs(obj) do
-        if snap[k] == nil and not netplay_key_is_container(k) then
+        if snap[k] == nil and not network_key_is_container(k) then
             local t = type(v)
             if t == "number" or t == "string" or t == "boolean" then
                 obj[k] = nil
             elseif t == "table" then
-                if netplay_key_is_ref_list(k) or netplay_key_is_behavior(k) then
+                if network_key_is_ref_list(k) or network_key_is_behavior(k) then
                     obj[k] = nil
-                elseif netplay_table_is_pure(v) then
+                elseif network_table_is_pure(v) then
                     obj[k] = nil
                 else
                     -- 残留的对象引用(例如回滚前是 wallbreak, 现在不是)
@@ -258,41 +258,41 @@ end
 -- hash: 与 pairs 遍历顺序无关(对每一对 key/value 单独算, 再累加)
 -- 否则深拷贝出来的表内部 hash 顺序变了, 同样的内容会算出不同的值
 local HASH_SEED = 2166136261
-function netplay_hash_mix(h,v)
+function network_hash_mix(h,v)
     v = state_bit.tobit(v)
     h = state_bit.bxor(h,v)
     h = state_bit.tobit(state_bit.lshift(h,5) + state_bit.rshift(h,2) + h)
     return h
 end
-function netplay_hash_string(h,text)
+function network_hash_string(h,text)
     for i = 1,#text do
-        h = netplay_hash_mix(h,text:byte(i))
+        h = network_hash_mix(h,text:byte(i))
     end
     return h
 end
-function netplay_hash_number(h,v)
+function network_hash_number(h,v)
     local n = math.floor(v*4096 + 0.5)
     n = n % 4294967296
-    return netplay_hash_mix(h,n)
+    return network_hash_mix(h,n)
 end
-function netplay_hash_value(h,value)
+function network_hash_value(h,value)
     local t = type(value)
     if t == "number" then
-        return netplay_hash_number(h,value)
+        return network_hash_number(h,value)
     elseif t == "string" then
-        return netplay_hash_string(h,value)
+        return network_hash_string(h,value)
     elseif t == "boolean" then
-        return netplay_hash_mix(h,value and 1 or 2)
+        return network_hash_mix(h,value and 1 or 2)
     end
-    return netplay_hash_mix(h,3)
+    return network_hash_mix(h,3)
 end
-function netplay_hash_key(h,k)
+function network_hash_key(h,k)
     if type(k) == "number" then
-        return netplay_hash_number(h,k)
+        return network_hash_number(h,k)
     end
-    return netplay_hash_string(h,tostring(k))
+    return network_hash_string(h,tostring(k))
 end
-function netplay_hash_table(hash,t,depth)
+function network_hash_table(hash,t,depth)
     depth = depth or 0
     if depth > 6 then
         return hash
@@ -300,15 +300,15 @@ function netplay_hash_table(hash,t,depth)
     local acc = 0
     for k,v in pairs(t) do
         local pair_hash = HASH_SEED
-        pair_hash = netplay_hash_key(pair_hash,k)
+        pair_hash = network_hash_key(pair_hash,k)
         if type(v) == "table" then
-            if netplay_table_is_pure(v) then
-                pair_hash = netplay_hash_table(pair_hash,v,depth + 1)
+            if network_table_is_pure(v) then
+                pair_hash = network_hash_table(pair_hash,v,depth + 1)
             else
                 pair_hash = nil -- 对象引用不进 hash
             end
         else
-            pair_hash = netplay_hash_value(pair_hash,v)
+            pair_hash = network_hash_value(pair_hash,v)
         end
         if pair_hash ~= nil then
             acc = (acc + pair_hash) % 4294967296
@@ -316,11 +316,11 @@ function netplay_hash_table(hash,t,depth)
     end
     return state_bit.tobit(hash + acc)
 end
-function netplay_hash_obj(obj)
+function network_hash_obj(obj)
     local acc = 0
     for k,v in pairs(obj) do
         local include = true
-        if netplay_key_is_container(k) or netplay_key_is_behavior(k) or netplay_key_is_ref_list(k) then
+        if network_key_is_container(k) or network_key_is_behavior(k) or network_key_is_ref_list(k) then
             include = false
         end
         -- 顶层数字键 [1..8] 是 x/y/z/opacity/sx/sy/r/f: 只有 5(朝向) 和 6(y 缩放)
@@ -330,15 +330,15 @@ function netplay_hash_obj(obj)
         end
         if include then
             local pair_hash = HASH_SEED
-            pair_hash = netplay_hash_key(pair_hash,k)
+            pair_hash = network_hash_key(pair_hash,k)
             if type(v) == "table" then
-                if netplay_table_is_pure(v) then
-                    pair_hash = netplay_hash_table(pair_hash,v,0)
+                if network_table_is_pure(v) then
+                    pair_hash = network_hash_table(pair_hash,v,0)
                 else
                     pair_hash = nil -- 对象引用不进 hash
                 end
             else
-                pair_hash = netplay_hash_value(pair_hash,v)
+                pair_hash = network_hash_value(pair_hash,v)
             end
             if pair_hash ~= nil then
                 acc = (acc + pair_hash) % 4294967296
@@ -347,6 +347,6 @@ function netplay_hash_obj(obj)
     end
     return state_bit.tobit(acc)
 end
-function netplay_hash_projectile(obj)
-    return netplay_hash_obj(obj)
+function network_hash_projectile(obj)
+    return network_hash_obj(obj)
 end

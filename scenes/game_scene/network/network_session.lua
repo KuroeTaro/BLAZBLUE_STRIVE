@@ -1,6 +1,6 @@
 -- 联机会话逻辑(与游戏解耦, 只用 transport + protocol)
 -- 负责: 握手 / 每帧输入冗余发送 / 远端输入缓冲 / 迟到的远端输入 -> 回滚点
-local protocol = require("scenes.game_scene.netplay.protocol")
+local protocol = require("scenes.game_scene.network.protocol")
 
 local S = {}
 S.__index = S
@@ -241,10 +241,10 @@ function S:apply_to(input, side)
     -- 预测策略: 缺帧时沿用"最后一次确认的远端输入"(GGPO hold), 而不是默认松开
     local cf = self:confirmed_frame()
     if cf > 0 and self.remote_inputs[cf] ~= nil then
-        NETPLAY.input_hold[side] = self.remote_inputs[cf]
+        NETWORK.input_hold[side] = self.remote_inputs[cf]
     end
     local table_side = input[side]
-    local table_state = NETPLAY.input_state and NETPLAY.input_state[side]
+    local table_state = NETWORK.input_state and NETWORK.input_state[side]
     -- 只同步有变化的帧(最新的包是权威值, 迟到的修正要覆盖旧预测)
     for f in pairs(self.dirty_inputs) do
         local bits = self.remote_inputs[f]

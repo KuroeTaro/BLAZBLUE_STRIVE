@@ -1,5 +1,5 @@
 -- [[人类可读源]] 正常 Lua 闭包写法, 运行时**不加载**这个文件.
--- 改完跑: node tools/netplay/build_game_scene_ops.js
+-- 改完跑: node tools/network/build_game_scene_ops.js
 -- 生成物: scenes/game_scene 下同相对路径的文件(本文件在 _source 下, 不会被加载)
 
 function insert_VFX_game_scene_char_TRM_2P_move(obj_char)

@@ -35,29 +35,46 @@ local switch to file top
 -- 联机
 
 -- game_scene的设计规划
-    分为本地训练模式 本地对战模式 线上训练模式 线上对战模式 开发者手动测试模式 开发者用例测试模式 这几个都用一个全局变量来决定模式 不用专门新开函数
+    1.update_game_scene_sim_core 改名成 update_game_scene_simulation
+    netplay的说法换成network
+
+    2.分为本地训练模式 本地对战模式 线上训练模式 线上对战模式 回放模式 开发者手动测试模式 开发者用例测试模式 这几个都用一个全局变量来决定模式 不用专门新开函数
     目前commit的代码有很多测试代码是嵌入在功能性函数中的
     我想把这个情况处理一下 根据这一个或者数个全局变量决定当前game_scene的模式
     然后根据游戏模式决定当前循环函数中要不要运行模块
+
+    能放在update_game_scene_simulation外的就放在外面 必须放在内部的也用对应已经打包好的函数调用
     
-    然后把各个模式的独有代码用函数包装分类 专门放在game_scene下对应模式的文件夹中 不要全堆在netplay中了
+    3.把各个模式的独有代码用函数包装分类 专门放在game_scene下对应模式的文件夹中 不要全堆在netplay中了
     general_use_update_function中的debug.lua也有几个函数是game_scene的训练模式中才会用得上的 也搬过来
 
-    哦有条件把netplay语句换成network语句吧 main_blocks中有关函数名层面的train online_match local_match之类的去掉了
-    只有before_ease_in ease_in main这个层面的区别了
-
-    当然这个层面也需要改名了 会变更添加如下七个
+    4.main_blocks中有关函数名层面的train online_match local_match之类的去掉
+    变更后的函数如下
     update_game_scene_match_black_solid_pause
     update_game_scene_match_animation_ease_in/out
+    update_game_scene_main
     update_game_scene_round_black_solid_ease_in/out
     update_game_scene_round_annoucer_ease_in/out
 
     目前对应上已经写完的有
+    update_game_scene_training_main -> update_game_scene_main
     update_game_scene_training_before_ease_in -> update_game_scene_match_black_solid_pause
     update_game_scene_training_black_solid_ease_in -> update_game_scene_round_black_solid_ease_in
     update_game_scene_round_annoucer_ease_in -> update_game_scene_training_annoucer_ease_in
 
     其他的先写个空函数放着
+
+-- deepseek提出的进一步编写建议
+    输入延迟（实现过，默认关）：不使用 并且剔除相关代码 因为确定游戏使用基于回滚的联机算法
+    表现 hash（[8]/LCT/LCD 单独比对，只打日志）：不使用 我记得以前为了查4投和dash抖动的bug写过相关代码 结果发现问题并不是这里 如果写过需要对这部分进行回调
+    掉线超时/重连：需要编写 这个在update_game_scene_main中调用 这个属于专门给 线上训练模式和线上对战模式的函数
+        我应该会需要在发现回滚预测超出限制而暂停一段时间后插入一个窗口用来提示玩家正在尝试重连 
+        如果超出时限没连上也关掉但是要再插入一个窗口用来提示已经断连 然后会在这个提示出现一段时间后自动切换场景回到一个特定scene
+
+        这个特定scene在以后的设计是我们的start_scene 但是那是一个可以通过子界面来接入他人对局和对局房间的新版本 目前咱们还没有做 你可以写一个占位符场景用来替代
+    回放入口：上面提到了game_scene中应该有回放模式
+    op 表内存压缩：不进行压缩了 13mb和精灵图相比太小了没什么压缩价值
+
 
 -- fuck this world coordinate axis
     -- just consider we are in a halo ring

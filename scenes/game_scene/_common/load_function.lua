@@ -81,7 +81,7 @@ function load_game_scene_require(LP_name,RP_name,stage_name)
     require_queue_push_module("scenes.game_scene.characters." .. LP_name .. "._VFX")
     require_queue_push_module("scenes.game_scene.characters." .. RP_name .. "._VFX")
     require_queue_push_module("scenes.game_scene.stage." .. stage_name)
-    require_queue_push_folder("scenes/game_scene/netplay")
+    require_queue_push_folder("scenes/game_scene/network")
 end
 function load_game_scene_thread_table(LP_name,RP_name,stage_name)
     -- false = 没有线程(只在主线程加载,例如纯计算的数据),run_table_order_load 会直接当作数据已就绪

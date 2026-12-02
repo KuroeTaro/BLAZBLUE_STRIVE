@@ -11,18 +11,18 @@ local anim_current_locals = nil
 local anim_self = nil
 local anim_boxes = nil
 
-function netplay_anim_locals_begin()
+function network_anim_locals_begin()
     local prev = anim_current_locals
     anim_current_locals = {}
     return prev
 end
-function netplay_anim_locals_end(prev)
+function network_anim_locals_end(prev)
     anim_current_locals = prev
 end
 -- 内联函数参数(function() ... end)会被编译成 op 列表 + 这个 thunk
 -- 行为外置: 绑定对象后的 op 执行器(VFX/projectile 的 update 等)
 -- 共享 upvalue 盒: 同一个 creator 里创建的方法共用一张表
-function netplay_boxes_of(obj,defaults)
+function network_boxes_of(obj,defaults)
     local boxes = obj["__boxes"]
     if boxes == nil then
         boxes = {}
@@ -33,7 +33,7 @@ function netplay_boxes_of(obj,defaults)
     end
     return boxes
 end
-function netplay_behavior_fn(ops,self_obj,boxes)
+function network_behavior_fn(ops,self_obj,boxes)
     return function()
         local prev_self = anim_self
         local prev_locals = anim_current_locals
@@ -41,17 +41,17 @@ function netplay_behavior_fn(ops,self_obj,boxes)
         anim_self = self_obj
         anim_boxes = boxes
         anim_current_locals = {}
-        netplay_anim_run(ops)
+        network_anim_run(ops)
         anim_current_locals = prev_locals
         anim_self = prev_self
         anim_boxes = prev_boxes
     end
 end
-function netplay_anim_fn(ops)
+function network_anim_fn(ops)
     local fn = function()
         local prev = anim_current_locals
         anim_current_locals = {}
-        netplay_anim_run(ops)
+        network_anim_run(ops)
         anim_current_locals = prev
     end
     return fn
@@ -86,7 +86,7 @@ local function anim_eval(e)
     elseif tag == "fn" then
         -- 内联函数参数: 每次求值建一个 thunk, 不写回 op 表
         -- (写回去会让动画表混进函数, 破坏纯数据/快照)
-        return netplay_anim_fn(e[2])
+        return network_anim_fn(e[2])
     elseif tag == "mcall" then
         local base = anim_eval(e[2])
         local fn = base[e[3]]
@@ -178,7 +178,7 @@ local function anim_eval(e)
         end
         return res
     end
-    error("netplay_anim: bad op tag " .. tostring(tag))
+    error("network_anim: bad op tag " .. tostring(tag))
 end
 local anim_eval_ref = anim_eval
 local function anim_assign(lhs,value)
@@ -199,7 +199,7 @@ local function anim_assign(lhs,value)
         anim_current_locals[lhs[2]] = value
     end
 end
-local function netplay_anim_run_ops(ops)
+local function network_anim_run_ops(ops)
     if anim_current_locals == nil then
         anim_current_locals = {}
     end
@@ -228,7 +228,7 @@ local function netplay_anim_run_ops(ops)
             end
         elseif tag == "if" then
             if anim_eval_ref(op[2]) then
-                if netplay_anim_run(op[3]) then
+                if network_anim_run(op[3]) then
                     return true
                 end
             elseif op[4] ~= nil then
@@ -237,7 +237,7 @@ local function netplay_anim_run_ops(ops)
                     -- elseif: 分支本身还是一个 if op
                     else_branch = { else_branch }
                 end
-                if netplay_anim_run(else_branch) then
+                if network_anim_run(else_branch) then
                     return true
                 end
             end
@@ -263,22 +263,22 @@ local function netplay_anim_run_ops(ops)
                 anim_assign(lhss[j],values[j])
             end
         else
-            error("netplay_anim_run: unknown op tag " .. tostring(tag))
+            error("network_anim_run: unknown op tag " .. tostring(tag))
         end
     end
     return false
 end
-function netplay_anim_run(ops)
+function network_anim_run(ops)
     if ops == nil then
         return false
     end
     local own_boxes = ops["__boxes"]
     if own_boxes == nil then
-        return netplay_anim_run_ops(ops)
+        return network_anim_run_ops(ops)
     end
     local prev_boxes = anim_boxes
     anim_boxes = own_boxes
-    local result = netplay_anim_run_ops(ops)
+    local result = network_anim_run_ops(ops)
     anim_boxes = prev_boxes
     return result
 end

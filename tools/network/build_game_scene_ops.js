@@ -6,8 +6,8 @@
 // 角色目录自动发现: _source/characters/<CHAR>/_anim.lua -> characters/<CHAR>/_anim.lua,
 // 以后加新角色只要放同结构的源, 不用改这个脚本.
 //
-//   node tools/netplay/build_game_scene_ops.js          # 生成/更新
-//   node tools/netplay/build_game_scene_ops.js --check  # 只检查是否过期(过期 exit 1)
+//   node tools/network/build_game_scene_ops.js          # 生成/更新
+//   node tools/network/build_game_scene_ops.js --check  # 只检查是否过期(过期 exit 1)
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -33,7 +33,7 @@ function walkLua(dir, out) {
   return out;
 }
 function run(scriptPath, args) {
-  execFileSync(process.execPath, [path.join(ROOT, 'tools', 'netplay', scriptPath), ...args], {
+  execFileSync(process.execPath, [path.join(ROOT, 'tools', 'network', scriptPath), ...args], {
     cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit']
   });
 }
@@ -43,7 +43,7 @@ function header(sourceRel, sourceText) {
     '-- [[自动生成, 请勿手改]]',
     '-- 人类可读源: ' + sourceRel,
     '-- 源指纹: ' + sha,
-    '-- 重新生成: node tools/netplay/build_game_scene_ops.js',
+    '-- 重新生成: node tools/network/build_game_scene_ops.js',
     ''
   ].join('\n');
 }
@@ -87,6 +87,6 @@ for (const sourcePath of sources) {
 console.log('\n' + (CHECK ? ('检查 ' + sources.length + ' 个源, 过期 ' + failed) :
   ('源 ' + sources.length + ' 个, 写入 ' + built + ', 未变 ' + same)));
 if (CHECK && failed > 0) {
-  console.error('跑 node tools/netplay/build_game_scene_ops.js 重新生成');
+  console.error('跑 node tools/network/build_game_scene_ops.js 重新生成');
   process.exit(1);
 }

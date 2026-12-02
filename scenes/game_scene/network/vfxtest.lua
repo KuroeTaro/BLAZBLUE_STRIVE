@@ -1,26 +1,26 @@
 -- 视觉测试: 自动打几下 + 截图, 用来确认 VFX 出现位置和是否残留
--- 触发: NETPLAY_VFX_TEST=1, 进训练场景主循环后接管 update
-NETPLAY_VFX_TEST = NETPLAY_VFX_TEST or {}
-function netplay_vfxtest_boot()
-    NETPLAY_VFX_TEST.active = false
-    NETPLAY_VFX_TEST.frame = 0
-    NETPLAY_VFX_TEST.shots = 0
-    NETPLAY_VFX_TEST.dir = love.filesystem.getSaveDirectory()
-    print("[vfx test] save dir: " .. tostring(NETPLAY_VFX_TEST.dir))
+-- 触发: NETWORK_VFX_TEST=1, 进训练场景主循环后接管 update
+NETWORK_VFX_TEST = NETWORK_VFX_TEST or {}
+function network_vfxtest_boot()
+    NETWORK_VFX_TEST.active = false
+    NETWORK_VFX_TEST.frame = 0
+    NETWORK_VFX_TEST.shots = 0
+    NETWORK_VFX_TEST.dir = love.filesystem.getSaveDirectory()
+    print("[vfx test] save dir: " .. tostring(NETWORK_VFX_TEST.dir))
     DEBUG_TRAINNING_TOGGLE = false
-    NETPLAY.input_frozen = true
-    NETPLAY.local_side = "L"
-    NETPLAY.online = false
-    if not NETPLAY.enabled then
-        netplay_enable(false)
+    NETWORK.input_frozen = true
+    NETWORK.local_side = "L"
+    NETWORK.online = false
+    if not NETWORK.enabled then
+        network_enable(false)
     end
     for frame = 0,600 do
-        netplay_input_set("L",frame,0)
-        netplay_input_set("R",frame,0)
+        network_input_set("L",frame,0)
+        network_input_set("R",frame,0)
     end
 end
-function netplay_vfxtest_should_takeover()
-    if not NETPLAY_VFX_TEST or not NETPLAY_VFX_TEST.dir then
+function network_vfxtest_should_takeover()
+    if not NETWORK_VFX_TEST or not NETWORK_VFX_TEST.dir then
         return false
     end
     if current_update_block ~= update_game_scene_training_main then
@@ -28,19 +28,19 @@ function netplay_vfxtest_should_takeover()
     end
     return SCENE_TIMER >= 20
 end
-function netplay_vfxtest_dump(tag)
+function network_vfxtest_dump(tag)
     for _,side in ipairs({"L","R"}) do
         local counts = {}
-        for _,tn in ipairs(NETPLAY_VFX_TABLES) do
-            counts[#counts + 1] = tn .. "=" .. #netplay_side_char(side)[tn]
+        for _,tn in ipairs(NETWORK_VFX_TABLES) do
+            counts[#counts + 1] = tn .. "=" .. #network_side_char(side)[tn]
         end
         print("[vfx count] " .. tag .. " " .. side .. " " .. table.concat(counts, " "))
-        local ch = netplay_side_char(side)
+        local ch = network_side_char(side)
         print(string.format("[hp] %s %s hp=%.2f/%0.2f state=%s hitfn=%s",
             tag, side, ch["health_gauge"][1], ch["health_gauge"][2], tostring(ch["state"]),
             tostring(ch["hit_VFX_insert_function"] ~= nil)))
-        local char = netplay_side_char(side)
-        for _,tn in ipairs(NETPLAY_VFX_TABLES) do
+        local char = network_side_char(side)
+        for _,tn in ipairs(NETWORK_VFX_TABLES) do
             for i = 1,#char[tn] do
                 local o = char[tn][i]
                 print(string.format("[vfx dump] %s %s %s i=%d life=%s f8=%s x=%.1f y=%.1f a=%.2f",
@@ -55,15 +55,15 @@ function netplay_vfxtest_dump(tag)
         end
     end
 end
-function netplay_vfxtest_shot(name,frame)
-    netplay_vfxtest_dump(name)
+function network_vfxtest_shot(name,frame)
+    network_vfxtest_dump(name)
     local file = "vfx_" .. name .. ".png"
     love.graphics.captureScreenshot(file)
-    NETPLAY_VFX_TEST.shots = NETPLAY_VFX_TEST.shots + 1
+    NETWORK_VFX_TEST.shots = NETWORK_VFX_TEST.shots + 1
     print(string.format("[vfx test] frame=%d shot=%s vfx=%d",
-        frame,file,netplay_count_vfx()))
+        frame,file,network_count_vfx()))
 end
-function netplay_vfxtest_mem_test()
+function network_vfxtest_mem_test()
     local char = obj_char_game_scene_char_LP
     collectgarbage("collect")
     local h0 = collectgarbage("count")
@@ -89,49 +89,49 @@ function netplay_vfxtest_mem_test()
     collectgarbage("collect")
     print(string.format("[mem] heap after tests=%.1fMB", collectgarbage("count") / 1024))
 end
-function netplay_vfxtest_update()
-    local st = NETPLAY_VFX_TEST
+function network_vfxtest_update()
+    local st = NETWORK_VFX_TEST
     st.frame = st.frame + 1
     local f = st.frame
     -- 先站稳
     if f == 1 and os.getenv("NETPLAY_MEM_TEST") == "1" then
-        netplay_vfxtest_mem_test()
+        network_vfxtest_mem_test()
     end
     if f == 1 then
         obj_char_game_scene_char_LP["x"] = 60
         obj_char_game_scene_char_RP["x"] = 220
     end
     if f == 30 then
-        netplay_vfxtest_shot("idle",f)
+        network_vfxtest_shot("idle",f)
     end
     -- 5P: 两边同时出招(测互相命中)
     if f >= 40 and f <= 44 then
-        netplay_input_set("L",NETPLAY.frame + 1,16)
-        netplay_input_set("R",NETPLAY.frame + 1,16)
+        network_input_set("L",NETWORK.frame + 1,16)
+        network_input_set("R",NETWORK.frame + 1,16)
     end
     -- 5S / 5H
     if f >= 70 and f <= 74 then
-        netplay_input_set("L",NETPLAY.frame + 1,32)
+        network_input_set("L",NETWORK.frame + 1,32)
     end
     if f >= 100 and f <= 104 then
-        netplay_input_set("L",NETPLAY.frame + 1,128)
+        network_input_set("L",NETWORK.frame + 1,128)
     end
     local prof_enabled = os.getenv("NETPLAY_PROFILE") == "1"
     local t0 = prof_enabled and love.timer.getTime() or 0
     local kb0 = prof_enabled and collectgarbage("count") or 0
-    netplay_advance()
+    network_advance()
     if prof_enabled then
         local dt = (love.timer.getTime() - t0) * 1000
         local dkb = collectgarbage("count") - kb0
-        NETPLAY.prof_t = (NETPLAY.prof_t or 0) + dt
-        NETPLAY.prof_kb = (NETPLAY.prof_kb or 0) + dkb
+        NETWORK.prof_t = (NETWORK.prof_t or 0) + dt
+        NETWORK.prof_kb = (NETWORK.prof_kb or 0) + dkb
         if f % 60 == 0 then
             print(string.format("[prof] f=%d adv=%.2fms pres=%.2fms alloc=%.1fKB/frame heap=%.1fMB",
-                f, NETPLAY.prof_t / 60, (NETPLAY.prof_p or 0) / 60, NETPLAY.prof_kb / 60,
+                f, NETWORK.prof_t / 60, (NETWORK.prof_p or 0) / 60, NETWORK.prof_kb / 60,
                 collectgarbage("count") / 1024))
-            NETPLAY.prof_p = 0
-            NETPLAY.prof_t = 0
-            NETPLAY.prof_kb = 0
+            NETWORK.prof_p = 0
+            NETWORK.prof_t = 0
+            NETWORK.prof_kb = 0
         end
     end
     local tp0 = prof_enabled and love.timer.getTime() or 0
@@ -139,16 +139,16 @@ function netplay_vfxtest_update()
         update_game_scene_presentation()
     end
     if prof_enabled then
-        NETPLAY.prof_p = (NETPLAY.prof_p or 0) + (love.timer.getTime() - tp0) * 1000
+        NETWORK.prof_p = (NETWORK.prof_p or 0) + (love.timer.getTime() - tp0) * 1000
     end
     if f == 46 then
-        netplay_vfxtest_shot("hit",f)
+        network_vfxtest_shot("hit",f)
     end
     if f == 120 then
-        netplay_vfxtest_shot("after_hit",f)
+        network_vfxtest_shot("after_hit",f)
     end
     if f == 200 then
-        netplay_vfxtest_shot("after_all",f)
+        network_vfxtest_shot("after_all",f)
     end
     if f >= (tonumber(os.getenv("NETPLAY_VFX_FRAMES") or "") or 200) then
         print("[vfx test] done, shots=" .. tostring(st.shots))

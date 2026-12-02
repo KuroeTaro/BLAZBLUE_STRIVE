@@ -1,6 +1,6 @@
 'use strict';
 // 把已编译成 op 的动画帧里残留的 table.insert(camera_queue, {"fn",...})
-// 改成 netplay_cmd_camera(source, with_enclose)
+// 改成 network_cmd_camera(source, with_enclose)
 const fs = require('fs');
 let luaparse;
 try { luaparse = require('./vendor/luaparse.js'); } catch (e) { luaparse = require('luaparse'); }
@@ -40,7 +40,7 @@ function convert(file){
       continue;
     }
     const withEnclose = slice.indexOf('camera_enclosing_anim') >= 0;
-    const replacement = '{"call",{"g","netplay_cmd_camera"},{{"v",'+m[1]+'},{"b",'+(withEnclose?'true':'false')+'}}}';
+    const replacement = '{"call",{"g","network_cmd_camera"},{{"v",'+m[1]+'},{"b",'+(withEnclose?'true':'false')+'}}}';
     src = src.slice(0,callStart) + replacement + src.slice(callEnd+1);
     n++;
   }

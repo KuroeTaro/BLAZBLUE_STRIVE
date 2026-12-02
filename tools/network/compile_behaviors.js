@@ -177,10 +177,10 @@ function convertFile(file){
               let args = ops + ',' + self;
               if(methodBoxed.size > 0){
                 const fields = Array.from(methodBoxed).map(nm=> nm + '=' + nm).join(',');
-                args += ',netplay_boxes_of(' + self + ',{' + fields + '})';
+                args += ',network_boxes_of(' + self + ',{' + fields + '})';
               }
               edits.push({start:init.range[0],end:init.range[1],
-                text:'netplay_behavior_fn('+args+')'});
+                text:'network_behavior_fn('+args+')'});
               ok++;
               return;
             }catch(err){

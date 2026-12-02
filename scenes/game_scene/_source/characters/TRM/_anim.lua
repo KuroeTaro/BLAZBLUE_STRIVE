@@ -1,5 +1,5 @@
 -- [[人类可读源]] 正常 Lua 闭包写法, 运行时**不加载**这个文件.
--- 改完跑: node tools/netplay/build_game_scene_ops.js
+-- 改完跑: node tools/network/build_game_scene_ops.js
 -- 生成物: scenes/game_scene 下同相对路径的文件(本文件在 _source 下, 不会被加载)
 
 -- character_animation
@@ -5413,7 +5413,7 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
             print(string.format("[throw] side=%s left=%s right=%s dx=%s f=%s vfx=%s arg1=%s cacheL=%s",
                 tostring(hit_side), tostring(hit_side_input["left"]),
                 tostring(hit_side_input["right"]), tostring(hit_side_dx),
-                tostring(NETPLAY and NETPLAY.frame),
+                tostring(NETWORK and NETWORK.frame),
                 tostring(info and (info.name or info.linedefined)),
                 tostring(arg and arg[1]),
                 tostring(hit_side_obj_char["input_sys_cache"]

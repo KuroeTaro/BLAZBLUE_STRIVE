@@ -127,7 +127,7 @@ function update_game_scene_training_annoucer_ease_in()
         obj_HUD_game_scene_timer["state"] = "off"
     end
 end
-function update_game_scene_sim_core()
+function update_game_scene_simulation()
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
     -- 更新VFX
     -- loop * COLLIDE_TICK
@@ -172,7 +172,7 @@ function update_game_scene_sim_core()
     common_game_scene_update_input_sys_direction(char_LP,char_RP)
     common_game_scene_update_input_sys_direction(char_RP,char_LP)
     -- debug_delete_after
-    if DEBUG_TRAINNING_TOGGLE and not netplay_is_sim_active() then
+    if DEBUG_TRAINNING_TOGGLE and not network_is_sim_active() then
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["up"] = "Released"
@@ -197,7 +197,7 @@ function update_game_scene_sim_core()
     -- -> uncommon_countdown -> uncommon_state_application(current_frame_by_character_update) -> actual_use(apply_on_objects_intercation)
     update_game_scene_char()
     -- debug_delete_after
-    if DEBUG_TRAINNING_TOGGLE and not netplay_is_sim_active() then
+    if DEBUG_TRAINNING_TOGGLE and not network_is_sim_active() then
         if DEBUG_TRAINNING_BLOCK ~= 0 and obj_char_game_scene_char_RP["hurt_state_target"] == "idle" then
             if DEBUG_TRAINNING_HEIGHT == 2 then
                 obj_char_game_scene_char_RP["direction_input"] = 1
@@ -490,22 +490,22 @@ end
 -- 表现层: HUD / 播报 / UI 这类纯输出, 不进快照也不参与回滚
 function update_game_scene_presentation()
     -- 表现层不允许消耗判定随机流
-    local prev_mode = NETPLAY and NETPLAY.rng_mode or nil
-    if NETPLAY ~= nil then
-        NETPLAY.rng_mode = "fx"
+    local prev_mode = NETWORK and NETWORK.rng_mode or nil
+    if NETWORK ~= nil then
+        NETWORK.rng_mode = "fx"
     end
     update_game_scene_HUD()
-    if NETPLAY ~= nil then
-        NETPLAY.rng_mode = prev_mode
+    if NETWORK ~= nil then
+        NETWORK.rng_mode = prev_mode
     end
 end
 function update_game_scene_training_main()
-    if netplay_is_sim_active() then
-        netplay_advance()
+    if network_is_sim_active() then
+        network_advance()
         update_game_scene_presentation()
         return
     end
-    update_game_scene_sim_core()
+    update_game_scene_simulation()
     update_game_scene_presentation()
 end
 -- wallbreak 相位: 只推进舞台/角色动画, 结束时回到 main
@@ -514,7 +514,7 @@ function update_game_scene_sim_wallbreak_core()
     local obj_stage_main = obj_stage_game_scene_main
     if DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
     and DEBUG_TRAINNING_TOGGLE
-    and not netplay_is_sim_active()
+    and not network_is_sim_active()
     then
         SCENE_TIMER = 5
         common_game_scene_init_chars_trainning()
@@ -876,7 +876,7 @@ function update_game_scene_wallbreak_application_table()
         return
     end
     if #obj_stage_main["wallbreak_active_application_table"] == 1 then
-        netplay_command_execute(obj_stage_main["wallbreak_active_application_table"][1])
+        network_command_execute(obj_stage_main["wallbreak_active_application_table"][1])
         obj_stage_main["wallbreak_active_application_table"] = {}
     elseif #obj_stage_main["wallbreak_active_application_table"] > 1 then
         obj_stage_main["wallbreak_active_application_table"] = {}
@@ -895,7 +895,7 @@ function update_game_scene_wallstick_stage_obj_application_table()
             print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000002")
             return
         end
-        netplay_command_execute(obj_stage_main["wallstick_stage_obj_active_application_table"][1])
+        network_command_execute(obj_stage_main["wallstick_stage_obj_active_application_table"][1])
         obj_stage_main["wallstick_stage_obj_active_application_table"] = {}
     elseif #obj_stage_main["wallstick_stage_obj_active_application_table"] > 1 then
         obj_stage_main["wallstick_stage_obj_active_application_table"] = {}
@@ -918,7 +918,7 @@ function update_game_scene_wallstick_char_obj_application_table()
         end
         char_LP["collision_move_available_cache"] = char_LP["collision_move_available"]
         char_RP["collision_move_available_cache"] = char_RP["collision_move_available"]
-        netplay_command_execute(obj_stage_main["wallstick_char_obj_active_application_table"][1])
+        network_command_execute(obj_stage_main["wallstick_char_obj_active_application_table"][1])
         obj_stage_main["wallstick_char_obj_active_application_table"] = {}
     elseif #obj_stage_main["wallstick_char_obj_active_application_table"] > 1 then
         obj_stage_main["wallstick_char_obj_active_application_table"] = {}
@@ -932,7 +932,7 @@ function update_game_scene_camera_application_table()
         return
     end
     if #obj_stage_main["camera_active_application_table"] == 1 then
-        netplay_command_execute(obj_stage_main["camera_active_application_table"][1])
+        network_command_execute(obj_stage_main["camera_active_application_table"][1])
         obj_stage_main["camera_active_application_table"] = {}
     elseif #obj_stage_main["camera_active_application_table"] > 1 then
         -- 更新状态
@@ -985,19 +985,19 @@ function update_game_scene_test_and_apply_wallstick_sub(obj_char_a,obj_char_b)
         then
             -- camera_shake
             obj_stage_main["camera_active_application_table"] = {}
-            netplay_cmd_wallstick_camera(0.9)
+            network_cmd_wallstick_camera(0.9)
             -- onwall_hit_effect_stage_obj (确认进入wallstick状态)
-            netplay_cmd_wallstick_visual(1,60)
+            network_cmd_wallstick_visual(1,60)
         -- not_engage_wallstick_but_shows_onwall_hit_effect_stage_obj
         else
-            netplay_cmd_wallstick_visual(0,0)
+            network_cmd_wallstick_visual(0,0)
         end
     end
     -- wallstick_state_change
     if obj_char_a["wallhurt_wallstickable"] and collision_side ~= 0
     and obj_char_a["wallstick_gauge"][1] >= obj_char_a["wallstick_gauge"][2]
     then
-        netplay_cmd_wallstick_enter(obj_char_a["player_side"],collision_side)
+        network_cmd_wallstick_enter(obj_char_a["player_side"],collision_side)
     end
 end
 function update_game_scene_game_speed_sub_frame()

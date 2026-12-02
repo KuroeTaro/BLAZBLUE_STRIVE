@@ -107,7 +107,7 @@ function love.load()
 		return
 	end
 	if os.getenv("NETPLAY_UDP_TEST") == "1" then
-		local udptest = require("scenes.game_scene.netplay.udptest")
+		local udptest = require("scenes.game_scene.network.udptest")
 		local ok = udptest.run()
 		local ok2 = udptest.session()
 		print((ok and ok2) and "[udp test] ALL PASS" or "[udp test] FAILED")
@@ -147,17 +147,17 @@ function love.load()
 	current_update_block = update_load_scene_load_pre_timer
 	current_draw_block = function() end
 	-- 回滚自检: 跳过片头/选人, 直接进 game_scene 训练模式
-	NETPLAY_SELFTEST_MODE = (os.getenv("NETPLAY_SELFTEST") == "1")
-	NETPLAY_VFX_TEST_MODE = (os.getenv("NETPLAY_VFX_TEST") == "1")
-	NETPLAY_UDP_TEST_MODE = (os.getenv("NETPLAY_UDP_TEST") == "1")
-	NETPLAY_ONLINE_TEST_MODE = (os.getenv("NETPLAY_ONLINE_TEST") == "1")
+	NETWORK_SELFTEST_MODE = (os.getenv("NETPLAY_SELFTEST") == "1")
+	NETWORK_VFX_TEST_MODE = (os.getenv("NETPLAY_VFX_TEST") == "1")
+	NETWORK_UDP_TEST_MODE = (os.getenv("NETPLAY_UDP_TEST") == "1")
+	NETWORK_ONLINE_TEST_MODE = (os.getenv("NETPLAY_ONLINE_TEST") == "1")
 	-- 本地训练(离线)快捷启动: 和联机一样跳过片头/选人, 但不启用联机
-	NETPLAY_LOCAL_TEST_MODE = (os.getenv("NETPLAY_LOCAL_TEST") == "1")
-	if NETPLAY_ONLINE_TEST_MODE then
+	NETWORK_LOCAL_TEST_MODE = (os.getenv("NETPLAY_LOCAL_TEST") == "1")
+	if NETWORK_ONLINE_TEST_MODE then
 		io.stdout:setvbuf("no")
 	end
-	if NETPLAY_SELFTEST_MODE or NETPLAY_VFX_TEST_MODE or NETPLAY_ONLINE_TEST_MODE
-	or NETPLAY_LOCAL_TEST_MODE then
+	if NETWORK_SELFTEST_MODE or NETWORK_VFX_TEST_MODE or NETWORK_ONLINE_TEST_MODE
+	or NETWORK_LOCAL_TEST_MODE then
 		GAME_MODE = 0
 		CHAR_SELECT_LR["L"] = 4
 		CHAR_SELECT_LR["R"] = 4
@@ -169,8 +169,8 @@ end
 function love.update()
 	-- 小键盘 0: 手动关闭游戏(区分人为关闭和异常退出)
 	if love.keyboard.isDown("kp0") then
-		if type(netplay_dump_input_trace) == "function" then
-			netplay_dump_input_trace()
+		if type(network_dump_input_trace) == "function" then
+			network_dump_input_trace()
 		end
 		love.event.quit()
 		return
@@ -197,12 +197,12 @@ function love.update()
 	set_throw_clash()
 	set_spawn_pos()
 	-- 回滚自检接管: 进入 game_scene 主循环后由 selftest 自己推进仿真
-	local selftest_takeover = NETPLAY_SELFTEST_MODE
-		and rawget(_G,"netplay_selftest_should_takeover") ~= nil
-		and netplay_selftest_should_takeover()
-	local vfxtest_takeover = NETPLAY_VFX_TEST_MODE
-		and rawget(_G,"netplay_vfxtest_should_takeover") ~= nil
-		and netplay_vfxtest_should_takeover()
+	local selftest_takeover = NETWORK_SELFTEST_MODE
+		and rawget(_G,"network_selftest_should_takeover") ~= nil
+		and network_selftest_should_takeover()
+	local vfxtest_takeover = NETWORK_VFX_TEST_MODE
+		and rawget(_G,"network_vfxtest_should_takeover") ~= nil
+		and network_vfxtest_should_takeover()
 	-- input
 	if not selftest_takeover and not vfxtest_takeover then
 		update_input()
@@ -210,9 +210,9 @@ function love.update()
 	if not DEBUG_PAUSE then
 		update_record_game_duration()
 		if selftest_takeover then
-			netplay_selftest_update()
+			network_selftest_update()
 		elseif vfxtest_takeover then
-			netplay_vfxtest_update()
+			network_vfxtest_update()
 		else
 			current_update_block()
 		end

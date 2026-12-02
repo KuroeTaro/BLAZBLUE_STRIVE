@@ -1,14 +1,14 @@
 -- UDP 回环自检: 同一进程开两个 socket, 走完整握手 + 输入冗余 + 丢包恢复
--- 触发: NETPLAY_UDP_TEST=1
+-- 触发: NETWORK_UDP_TEST=1
 io.stdout:setvbuf("no")
-local transport = require("scenes.game_scene.netplay.transport")
-local protocol = require("scenes.game_scene.netplay.protocol")
+local transport = require("scenes.game_scene.network.transport")
+local protocol = require("scenes.game_scene.network.protocol")
 
 local function log(fmt, ...)
     print(string.format("[udp test] " .. fmt, ...))
 end
 
-function netplay_udptest_run()
+function network_udptest_run()
     print("[udp test] start")
     local port_a, port_b = 28961, 28960
     local a = transport.new()
@@ -161,8 +161,8 @@ function netplay_udptest_run()
     return fail == 0
 end
 -- 会话层测试: 握手 + 输入交换 + 迟到输入触发回滚
-function netplay_udptest_session()
-    local NS = require("scenes.game_scene.netplay.net_session")
+function network_udptest_session()
+    local NS = require("scenes.game_scene.network.network_session")
     local a = transport.new()
     local b = transport.new()
     local port_a, port_b = 28971, 28970
@@ -247,4 +247,4 @@ function netplay_udptest_session()
     b:close()
     return ok
 end
-return { run = netplay_udptest_run, session = netplay_udptest_session }
+return { run = network_udptest_run, session = network_udptest_session }
