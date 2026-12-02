@@ -55,11 +55,20 @@ function network_input_set(side,frame,bits)
 end
 function network_input_get(side,frame)
     local bits = NETWORK.input[side][frame]
-    if bits == nil then
-        -- 没有这一帧的输入: 沿用上一帧(预测)
-        bits = NETWORK.input_hold[side] or 0
+    if bits ~= nil then
+        return bits
     end
-    return bits
+    -- 预测必须稳定: 用"f 之前最近一个已确认输入", 而不是随时间变化的全局 hold.
+    -- 否则回滚重算旧帧时会用现在的 hold, 和当初跑该帧时的预测不同, 直接分叉.
+    local lo = frame - 64
+    if lo < 0 then lo = 0 end
+    for g = frame - 1,lo,-1 do
+        local b = NETWORK.input[side][g]
+        if b ~= nil then
+            return b
+        end
+    end
+    return NETWORK.input_hold[side] or 0
 end
 function network_input_hold_commit(side,bits)
     NETWORK.input_hold[side] = bits
@@ -146,6 +155,16 @@ function network_input_apply(frame)
         end
         if NETWORK.net ~= nil then
             NETWORK.net:note_used(side,frame,bits)
+        end
+        if os.getenv("NETPLAY_USEDLOG") == "1" then
+            NETWORK.used_log = NETWORK.used_log or {}
+            local key = side .. ":" .. frame
+            local rec = NETWORK.used_log[key]
+            if rec == nil then
+                NETWORK.used_log[key] = {f = frame, side = side, first = bits, last = bits}
+            else
+                rec.last = bits
+            end
         end
         if GAME_SCENE_DEV_OPTIONS.inputlog
         and frame >= GAME_SCENE_DEV_OPTIONS.inputlog_from

@@ -377,6 +377,16 @@ function dev_gc(f)
             end
         end
     end
+    if os.getenv("NETPLAY_USEDLOG") == "1" and NETWORK.used_log ~= nil then
+        local lines = {}
+        for _,rec in pairs(NETWORK.used_log) do
+            lines[#lines + 1] = string.format("%s:%d %s %s",
+                rec.side, rec.f, tostring(rec.first), tostring(rec.last))
+        end
+        table.sort(lines)
+        love.filesystem.write("used_" ..
+            tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(lines,"\n"))
+    end
     if O.inputdump then
         NETWORK.input_final = NETWORK.input_final or {}
         NETWORK.input_final[#NETWORK.input_final + 1] = string.format("%d %s %s", f,
