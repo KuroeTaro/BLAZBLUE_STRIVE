@@ -723,7 +723,7 @@ function network_advance_step()
         end
         -- 只校验"已经稳定"的帧: 距离当前超过 窗口+60 帧, 且向下对齐到 60 的倍数
         local window = NETWORK.max_snapshot or 10
-        local send_until = settle - window - 60
+        local send_until = settle - window - 120
         local stable = send_until - (send_until % 60)
         if stable >= 60 and stable > (NETWORK.last_hash_sent or 0) then
             local h = NETWORK.snap_hash[stable]
@@ -739,7 +739,7 @@ function network_advance_step()
         -- hash 校验: 帧已经被窗口甩开之后再比(此时 snap_hash 是最终值)
         do
             local confirmed_now = NETWORK.net.confirmed or 0
-            local compare_until = math.min(confirmed_now, peer_confirmed) - window - 60
+            local compare_until = math.min(confirmed_now, peer_confirmed) - window - 120
             for f, remote in pairs(NETWORK.net.pending_hash) do
                 if f <= compare_until then
                     local local_hash = NETWORK.snap_hash[f]
