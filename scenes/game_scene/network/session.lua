@@ -716,16 +716,16 @@ function network_resim_frames(from,to)
         network_events_begin(frame)
         NETWORK.capture_events = true
         local rblog = GAME_SCENE_DEV_OPTIONS.rblog
-        local bl, br, blx
+        local bx, bl, br
         if rblog then
             local lp = network_side_char("L")
             local rp = network_side_char("R")
-            bl, br, blx = lp[2], rp[2], lp[1]
+            bx, bl, br = lp["x"], lp[2], rp[2]
         end
         update_game_scene_simulation()
         NETWORK.capture_events = false
         if rblog then
-            dev_diag.rb_step(frame, bl, br)
+            dev_diag.rb_step(frame, bx, bl, br)
         end
         network_stamp_vfx(frame)
         NETWORK.last_event_count = network_events_count(frame)

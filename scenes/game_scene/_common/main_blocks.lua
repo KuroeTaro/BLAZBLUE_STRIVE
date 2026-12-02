@@ -328,6 +328,16 @@ function update_game_scene_simulation_body()
     local char_RP_velocity = char_RP["velocity"]
     local char_LP_final_game_speed = common_game_scene_get_character_effective_game_speed(char_LP)
     local char_RP_final_game_speed = common_game_scene_get_character_effective_game_speed(char_RP)
+    if NETWORK ~= nil and NETWORK.resimulating
+    and GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.rblog
+    and NETWORK.frame <= 120 then
+        print(string.format("[rb] sim f=%d x=%s vx=%s cd=%s/%s lock=%s/%s spd=%s/%s",
+            NETWORK.frame, tostring(char_LP["x"]), tostring(char_LP["velocity"][1]),
+            tostring(char_LP["game_speed_force_0_countdown"]),
+            tostring(char_RP["game_speed_force_0_countdown"]),
+            tostring(char_LP["physics_lock"]), tostring(char_RP["physics_lock"]),
+            tostring(char_LP_final_game_speed), tostring(char_RP_final_game_speed)))
+    end
     -- 进行push box hit box hurt box的检测
     for i = 1,COLLIDE_TICK do
         -- 更新角色和飞行道具位置

@@ -430,12 +430,12 @@ function rb_resim(from,to)
     if not O.rblog then return end
     print(string.format("[rb] resim from=%d to=%d", from, to))
 end
-function rb_step(frame, bl, br)
+function rb_step(frame, bx, bl, br)
     if not O.rblog then return end
     local lp = network_side_char("L")
     local rp = network_side_char("R")
-    print(string.format("[rb] step f=%d yL %.2f->%.2f yR %.2f->%.2f ystr=%.2f sf=%s/%s gs=%s/%s run=%s/%s",
-        frame, bl, lp[2], br, rp[2], lp["y"],
+    print(string.format("[rb] step f=%d xL %.2f->%.2f yL %.2f->%.2f yR %.2f->%.2f ystr=%.2f sf=%s/%s gs=%s/%s run=%s/%s",
+        frame, bx, lp["x"], bl, lp[2], br, rp[2], lp["y"],
         tostring(lp["game_speed_subframe"]), tostring(rp["game_speed_subframe"]),
         tostring(common_game_scene_get_character_effective_game_speed(lp)),
         tostring(common_game_scene_get_character_effective_game_speed(rp)),
