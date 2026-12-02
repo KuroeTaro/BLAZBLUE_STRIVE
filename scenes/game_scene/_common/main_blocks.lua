@@ -7,8 +7,25 @@ local MODE_REPLAY = 4
 local MODE_DEV_MANUAL = 5
 local MODE_DEV_CASE = 6
 
--- 整场开始的黑屏暂停: 所有模式都从这里进入
--- 内部按模式决定后续流程(是否跳过 match_animation_ease_in, 以及进哪个 round 段)
+-- y 写入点追踪: NETPLAY_YTRACE=1 时记录 char/重力/帧末 三个检查点的 y
+local function ytrace_mark(name)
+    if os.getenv("NETPLAY_YTRACE") ~= "1" then
+        return
+    end
+    local lp = obj_char_game_scene_char_LP
+    local rp = obj_char_game_scene_char_RP
+    if lp == nil or rp == nil then
+        return
+    end
+    GAME_SCENE_YTRACE_MARKS = GAME_SCENE_YTRACE_MARKS or {}
+    GAME_SCENE_YTRACE_MARKS[name] = {
+        lp[2], rp[2],
+        lp["velocity"] and lp["velocity"][2],
+        rp["velocity"] and rp["velocity"][2],
+    }
+end
+
+-- side_update
 local function update_game_scene_match_black_solid_pause_local()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
@@ -180,6 +197,7 @@ function update_game_scene_round_annoucer_ease_in()
 end
 function update_game_scene_round_annoucer_ease_out()
 end
+-- main_update
 local function update_game_scene_main_local()
     update_game_scene_simulation()
     update_game_scene_presentation()
@@ -274,6 +292,7 @@ function update_game_scene_simulation()
     -- 更新角色
     -- -> uncommon_countdown -> uncommon_state_application(current_frame_by_character_update) -> actual_use(apply_on_objects_intercation)
     update_game_scene_char()
+    ytrace_mark("char")
     -- debug_delete_after
     if DEBUG_TRAINNING_TOGGLE and not network_is_sim_active() then
         if DEBUG_TRAINNING_BLOCK ~= 0 and obj_char_game_scene_char_RP["hurt_state_target"] == "idle" then
@@ -549,6 +568,7 @@ function update_game_scene_simulation()
     update_game_scene_friction()
     -- 更新角色重力方向速度
     update_game_scene_gravity()
+    ytrace_mark("grav")
     -- 更新sub_frame
     update_game_scene_game_speed_sub_frame()
     -- 更新上墙
@@ -563,6 +583,7 @@ function update_game_scene_simulation()
     update_character_frame_adv_info_init(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
     update_character_frame_info(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
+    ytrace_mark("end")
 end
 function update_game_scene_wallbreak()
     local obj_stage_main = obj_stage_game_scene_main

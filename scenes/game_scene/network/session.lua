@@ -551,6 +551,16 @@ function network_advance_step()
         NETWORK.ytrace_prev_y = NETWORK.ytrace_prev_y or {}
         local line = string.format("%d L=%s R=%s",
             frame, yline(lp, "L"), yline(rp, "R"))
+        -- 写入点检查点: A=角色更新后 G=重力后 E=帧末
+        local marks = GAME_SCENE_YTRACE_MARKS or {}
+        local function m(name)
+            local t = marks[name]
+            if t == nil then
+                return "-"
+            end
+            return string.format("%s,%s", tostring(t[1]), tostring(t[2]))
+        end
+        line = line .. string.format(" A=%s G=%s E=%s", m("char"), m("grav"), m("end"))
         NETWORK.ytrace_prev_y["L"] = lp[2]
         NETWORK.ytrace_prev_y["R"] = rp[2]
         NETWORK.ytrace[#NETWORK.ytrace + 1] = line
