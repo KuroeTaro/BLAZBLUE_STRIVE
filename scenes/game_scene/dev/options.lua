@@ -1,0 +1,37 @@
+-- game_scene 诊断/测试开关集中表
+-- 功能代码不再直接读 os.getenv; 只有这里读一次
+-- 这些开关只在 dev_case / dev_manual 或排障时使用, 不影响正常对局
+GAME_SCENE_DEV_OPTIONS = {
+    -- 快照/状态转储
+    rootdump = os.getenv("NETPLAY_ROOTDUMP") == "1",
+    snapdump_frame = tonumber(os.getenv("NETPLAY_UDP_SNAPDUMP") or ""),
+    snapdump_from = tonumber(os.getenv("NETPLAY_SNAPDUMP_FROM") or ""),
+    snapdump_to = tonumber(os.getenv("NETPLAY_SNAPDUMP_TO") or ""),
+    statedump_frame = tonumber(os.getenv("NETPLAY_UDP_STATEDUMP") or ""),
+    rootframe = tonumber(os.getenv("NETPLAY_UDP_ROOTFRAME") or ""),
+    snap_autodump = os.getenv("NETPLAY_SNAP_AUTODUMP") == "1",
+
+    -- 输入/帧/hash 追踪
+    inputlog = os.getenv("NETPLAY_UDP_INPUTLOG") == "1",
+    inputlog_from = tonumber(os.getenv("NETPLAY_INPUTLOG_FROM") or "55"),
+    inputlog_to = tonumber(os.getenv("NETPLAY_INPUTLOG_TO") or "65"),
+    inputdump = os.getenv("NETPLAY_INPUTDUMP") == "1",
+    framehash = os.getenv("NETPLAY_FRAMEHASH") == "1",
+    pairhash = os.getenv("NETPLAY_PAIRHASH") == "1",
+    chardump_frame = tonumber(os.getenv("NETPLAY_CHARDUMP") or ""),
+    ytrace = os.getenv("NETPLAY_YTRACE") == "1",
+    rblog = os.getenv("NETPLAY_RBLOG") == "1",
+
+    -- 角色状态调试
+    stdbg = os.getenv("NETPLAY_STDBG") == "1",
+    animdbg = os.getenv("NETPLAY_ANIMDBG") == "1",
+}
+-- 是否需要走诊断路径(性能敏感代码用这个做一层总开关)
+function game_scene_dev_enabled()
+    local o = GAME_SCENE_DEV_OPTIONS
+    return o.rootdump or o.inputdump or o.framehash or o.pairhash
+        or o.ytrace or o.rblog or o.stdbg or o.animdbg
+        or o.snapdump_frame ~= nil or o.statedump_frame ~= nil
+        or o.rootframe ~= nil or o.snapdump_from ~= nil
+        or o.chardump_frame ~= nil
+end

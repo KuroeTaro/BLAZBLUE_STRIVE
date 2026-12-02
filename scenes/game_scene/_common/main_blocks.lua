@@ -1,3 +1,4 @@
+require("scenes.game_scene.dev.options")
 -- GAME_MODE 取值(与 main.lua / load_function.lua 保持一致)
 local MODE_LOCAL_TRAINING = 0
 local MODE_LOCAL_MATCH = 1
@@ -9,7 +10,7 @@ local MODE_DEV_CASE = 6
 
 -- y 写入点追踪: NETPLAY_YTRACE=1 时记录 char/重力/帧末 三个检查点的 y
 local function ytrace_mark(name)
-    if os.getenv("NETPLAY_YTRACE") ~= "1" then
+    if GAME_SCENE_DEV_OPTIONS == nil or not GAME_SCENE_DEV_OPTIONS.ytrace then
         return
     end
     local lp = obj_char_game_scene_char_LP

@@ -1,6 +1,7 @@
 -- 按帧号索引的输入缓冲: 20 条指令压成 20 bit
 -- 输入只允许从 NETWORK.input[side][frame] 读, 仿真内部不再读键盘
 local input_bit = require("bit")
+require("scenes.game_scene.dev.options")
 
 function network_input_clear()
     NETWORK.input = {L = {}, R = {}}
@@ -163,7 +164,7 @@ function network_input_apply(frame)
         if side == "L" then trace_l = bits else trace_r = bits end
     end
     network_input_trace_push(frame,trace_l or 0,trace_r or 0)
-    if os.getenv("NETPLAY_INPUTDUMP") == "1" then
+    if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.inputdump then
         NETWORK.input_use = NETWORK.input_use or {}
         NETWORK.input_use[#NETWORK.input_use + 1] =
             string.format("%d %s %s", frame, tostring(trace_l or 0), tostring(trace_r or 0))

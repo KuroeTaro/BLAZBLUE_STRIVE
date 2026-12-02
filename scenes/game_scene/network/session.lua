@@ -1,5 +1,6 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
+require("scenes.game_scene.dev.options")
 -- 联机运行参数: 启动时从环境变量读一次, 功能函数只读这张表
 NETWORK_OPTIONS = {
     side = os.getenv("NETPLAY_UDP_SIDE") or "L",
@@ -523,7 +524,7 @@ function network_advance_step()
                         rb_target, NETWORK.frame))
                 end
             end
-            if os.getenv("NETPLAY_RBLOG") == "1" then
+            if GAME_SCENE_DEV_OPTIONS.rblog then
                 print(string.format("[rb] req cur=%d input=%s target=%s",
                     NETWORK.frame, tostring(rb), tostring(rb_target)))
             end
@@ -565,7 +566,7 @@ function network_advance_step()
     update_game_scene_simulation()
     NETWORK.capture_events = false
     network_stamp_vfx(frame)
-    if os.getenv("NETPLAY_RBLOG") == "1" then
+    if GAME_SCENE_DEV_OPTIONS.rblog then
         local lp = network_side_char("L")
         print(string.format("[rb] normal f=%d x=%.2f y=%.2f ystr=%.2f sf=%s gs=%s run=%s",
             frame, lp[1], lp[2], lp["y"], tostring(lp["game_speed_subframe"]),
@@ -573,7 +574,7 @@ function network_advance_step()
             tostring(common_game_scene_character_run_at_this_frame(lp))))
     end
     -- y/落地追踪: NETPLAY_YTRACE=1, 写到 ytrace_<side>.txt
-    if os.getenv("NETPLAY_YTRACE") == "1" and not NETWORK.resimulating
+    if GAME_SCENE_DEV_OPTIONS.ytrace and not NETWORK.resimulating
     and frame >= 1 and frame <= 1400 then
         NETWORK.ytrace = NETWORK.ytrace or {}
         local lp = network_side_char("L")
@@ -621,9 +622,9 @@ function network_advance_step()
                 table.concat(NETWORK.ytrace, "\n"))
         end
     end
-    local inputlog_from = tonumber(os.getenv("NETPLAY_INPUTLOG_FROM") or "55")
-    local inputlog_to = tonumber(os.getenv("NETPLAY_INPUTLOG_TO") or "65")
-    if os.getenv("NETPLAY_UDP_INPUTLOG") == "1"
+    local inputlog_from = tonumber(GAME_SCENE_DEV_OPTIONS.inputlog_from or "55")
+    local inputlog_to = tonumber(GAME_SCENE_DEV_OPTIONS.inputlog_to or "65")
+    if GAME_SCENE_DEV_OPTIONS.inputlog
     and frame >= inputlog_from and frame <= inputlog_to then
         print(string.format("[in] f=%d L=%s R=%s confirmed=%s cmdR_right=%s cmdR_left=%s",
             frame, tostring(NETWORK.input["L"][frame]),
@@ -634,15 +635,15 @@ function network_advance_step()
     end
     NETWORK.last_event_count = network_events_count(frame)
     NETWORK.hash[frame] = network_hash_world()
-    local root_frame = tonumber(os.getenv("NETPLAY_UDP_ROOTFRAME") or "")
-    local snap_frame = tonumber(os.getenv("NETPLAY_UDP_SNAPDUMP") or "")
+    local root_frame = tonumber(GAME_SCENE_DEV_OPTIONS.rootframe or "")
+    local snap_frame = tonumber(GAME_SCENE_DEV_OPTIONS.snapdump_frame or "")
     -- 在快照被 GC 前一帧导出(整帧定稿后再 dump)
     if snap_frame ~= nil
     and frame == snap_frame + (NETWORK.max_snapshot or 10) - 1
     and NETWORK.snap_dumped ~= true then
         NETWORK.snap_dumped = network_dump_snapshot(snap_frame,NETWORK_OPTIONS.side)
     end
-    local dump_frame = tonumber(os.getenv("NETPLAY_UDP_STATEDUMP") or "")
+    local dump_frame = tonumber(GAME_SCENE_DEV_OPTIONS.statedump_frame or "")
     if dump_frame ~= nil and frame == dump_frame
     and (NETWORK.net == nil or (NETWORK.net.confirmed or 0) >= frame) then
         network_state_dump(frame,NETWORK_OPTIONS.side)
@@ -674,14 +675,14 @@ function network_advance_step()
             tostring(NETWORK_MATCH_SIDE), tostring(NETWORK.local_side),
             ctrl_name("L"), ctrl_name("R")))
     end
-    if os.getenv("NETPLAY_STDBG") == "1"
+    if GAME_SCENE_DEV_OPTIONS.stdbg
     and (frame == 300 or frame == 600 or frame == 900) then
         print(string.format("[stdbg] f=%d L=%s R=%s", frame,
             tostring(network_input_state_pack(INPUT_SYS_CURRENT_COMMAND_STATE["L"])),
             tostring(network_input_state_pack(INPUT_SYS_CURRENT_COMMAND_STATE["R"]))))
     end
     -- 诊断: 走/冲刺时动画帧号 [8] 卡在 0
-    if os.getenv("NETPLAY_ANIMDBG") == "1" then
+    if GAME_SCENE_DEV_OPTIONS.animdbg then
         NETWORK.anim_stuck = NETWORK.anim_stuck or {}
         for _,side in ipairs({"L","R"}) do
             local c = network_side_char(side)
@@ -724,7 +725,7 @@ function network_advance_step()
     end
     -- 整角色字段快照(排查角色分叉用): NETPLAY_CHARDUMP=<frame>
     -- 从快照里读(等这一帧彻底定稿后再写), 避免读到预测中的瞬时状态
-    local chardump_frame = tonumber(os.getenv("NETPLAY_CHARDUMP") or "")
+    local chardump_frame = tonumber(GAME_SCENE_DEV_OPTIONS.chardump_frame or "")
     if chardump_frame ~= nil
     and frame == chardump_frame + (NETWORK.max_snapshot or 10) then
         local world = NETWORK.snapshot[chardump_frame]
@@ -866,7 +867,7 @@ function network_advance_step()
             end
         end
         if NETWORK.root_at ~= nil and NETWORK.root_at_printed ~= true
-        and frame >= (tonumber(os.getenv("NETPLAY_UDP_ROOTFRAME") or "0") + (NETWORK.max_snapshot or 120) + 1) then
+        and frame >= (tonumber(GAME_SCENE_DEV_OPTIONS.rootframe or "0") + (NETWORK.max_snapshot or 120) + 1) then
             NETWORK.root_at_printed = true
             for name, h in pairs(NETWORK.root_at) do
                 print(string.format("[root] %s %08X", name, h % 4294967296))
@@ -924,7 +925,7 @@ function network_snapshot_gc()
     for f in pairs(NETWORK.snapshot) do
         if f < oldest and f < (NETWORK.confirmed_frame or 0) - 2 then
             if f % 60 == 0 then
-                if os.getenv("NETPLAY_ROOTDUMP") == "1" and NETWORK.snapshot[f] ~= nil then
+                if GAME_SCENE_DEV_OPTIONS.rootdump and NETWORK.snapshot[f] ~= nil then
                     local world = NETWORK.snapshot[f]
                     local out = {}
                     for i,name in ipairs(NETWORK.root_object_names) do
@@ -950,7 +951,7 @@ function network_snapshot_gc()
                         (NETWORK_OPTIONS.side) .. ".txt",
                         table.concat(out,"\n"))
                 end
-                if os.getenv("NETPLAY_SNAP_AUTODUMP") == "1" and NETWORK.snapshot[f] ~= nil then
+                if GAME_SCENE_DEV_OPTIONS.snap_autodump and NETWORK.snapshot[f] ~= nil then
                     local lines = network_snapshot_lines(NETWORK.snapshot[f])
                     love.filesystem.write("snapf_" .. f .. "_" ..
                         (NETWORK_OPTIONS.side) .. ".txt",
@@ -959,12 +960,12 @@ function network_snapshot_gc()
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
                 -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
                 NETWORK.snap_hash[f] = network_hash_snapshot(NETWORK.snapshot[f])
-                local sd_from = tonumber(os.getenv("NETPLAY_SNAPDUMP_FROM") or "")
-                local sd_to = tonumber(os.getenv("NETPLAY_SNAPDUMP_TO") or "")
+                local sd_from = tonumber(GAME_SCENE_DEV_OPTIONS.snapdump_from or "")
+                local sd_to = tonumber(GAME_SCENE_DEV_OPTIONS.snapdump_to or "")
                 if sd_from ~= nil and sd_to ~= nil and f >= sd_from and f <= sd_to then
                     network_dump_snapshot(f, NETWORK_OPTIONS.side)
                 end
-                if os.getenv("NETPLAY_INPUTDUMP") == "1" then
+                if GAME_SCENE_DEV_OPTIONS.inputdump then
                     -- 记录"最终结算"的输入(已经过纠正), 用于两边 diff
                     NETWORK.input_final = NETWORK.input_final or {}
                     NETWORK.input_final[#NETWORK.input_final + 1] = string.format(
@@ -978,7 +979,7 @@ function network_snapshot_gc()
                     end
                 end
             end
-            if os.getenv("NETPLAY_FRAMEHASH") == "1" and NETWORK.snapshot[f] ~= nil then
+            if GAME_SCENE_DEV_OPTIONS.framehash and NETWORK.snapshot[f] ~= nil then
                 NETWORK.framehash = NETWORK.framehash or {}
                 NETWORK.framehash[#NETWORK.framehash + 1] = string.format("%d %d", f,
                     math.floor(network_hash_snapshot(NETWORK.snapshot[f])) % 4294967296)
@@ -988,8 +989,8 @@ function network_snapshot_gc()
                         table.concat(NETWORK.framehash,"\n"))
                 end
             end
-            local sd_from2 = tonumber(os.getenv("NETPLAY_SNAPDUMP_FROM") or "")
-            local sd_to2 = tonumber(os.getenv("NETPLAY_SNAPDUMP_TO") or "")
+            local sd_from2 = tonumber(GAME_SCENE_DEV_OPTIONS.snapdump_from or "")
+            local sd_to2 = tonumber(GAME_SCENE_DEV_OPTIONS.snapdump_to or "")
             if sd_from2 ~= nil and sd_to2 ~= nil and f >= sd_from2 and f <= sd_to2 then
                 network_dump_snapshot(f, NETWORK_OPTIONS.side)
             end
@@ -1011,7 +1012,7 @@ function network_restore_frame(target)
     network_restore_world(world)
     network_remove_vfx_after(target)
     NETWORK.frame = target
-    if os.getenv("NETPLAY_RBLOG") == "1" then
+    if GAME_SCENE_DEV_OPTIONS.rblog then
         local lp = network_side_char("L")
         local rp = network_side_char("R")
         print(string.format("[rb] restore target=%d yL=%.2f yR=%.2f",
@@ -1022,7 +1023,7 @@ end
 -- 从当前帧往后重算到 to(含)
 function network_resim_frames(from,to)
     NETWORK.resimulating = true
-    if os.getenv("NETPLAY_RBLOG") == "1" then
+    if GAME_SCENE_DEV_OPTIONS.rblog then
         print(string.format("[rb] resim from=%d to=%d", from, to))
     end
     for frame = from + 1,to do
@@ -1031,7 +1032,7 @@ function network_resim_frames(from,to)
         network_input_apply(frame)
         network_events_begin(frame)
         NETWORK.capture_events = true
-        local rblog = os.getenv("NETPLAY_RBLOG") == "1"
+        local rblog = GAME_SCENE_DEV_OPTIONS.rblog
         local bl, br, blx
         if rblog then
             local lp = network_side_char("L")
@@ -1354,7 +1355,7 @@ function network_dump_snapshot(frame,side)
         network_dump_value(lines,name,world.objs[i] or {},0)
         lines[#lines + 1] = string.format("HASHROOT.%s=%d", name,
             network_hash_obj(world.objs[i] or {}))
-        if os.getenv("NETPLAY_PAIRHASH") == "1" then
+        if GAME_SCENE_DEV_OPTIONS.pairhash then
             for k,v in pairs(world.objs[i] or {}) do
                 local ph = network_hash_pair(k,v)
                 if ph ~= nil then
