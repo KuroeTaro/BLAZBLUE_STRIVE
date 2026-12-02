@@ -835,6 +835,15 @@ end
 function network_is_sim_active()
     return NETWORK ~= nil and NETWORK.enabled == true
 end
+-- 只收包/推进握手, 不推进仿真(黑屏/暂停阶段用)
+function network_poll()
+    if NETWORK == nil or NETWORK.net == nil then
+        return
+    end
+    local now = love.timer.getTime()
+    NETWORK.net:update(now)
+    NETWORK.net:apply_to(NETWORK.input, NETWORK.net.remote_side)
+end
 -- 场景 preset 时调用: 重建根集/随机流
 function network_scene_preset()
     network_new()

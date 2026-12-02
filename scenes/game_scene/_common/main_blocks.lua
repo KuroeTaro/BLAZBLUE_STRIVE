@@ -1,5 +1,6 @@
--- training
-function update_game_scene_match_black_solid_pause()
+-- 整场开始的黑屏暂停: 所有模式都从这里进入
+-- 内部按模式决定后续流程(是否跳过 match_animation_ease_in, 以及进哪个 round 段)
+local function update_game_scene_match_black_solid_pause_local()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     -- 状态出口
@@ -17,6 +18,45 @@ function update_game_scene_match_black_solid_pause()
             play_obj_audio(audio_SFX_game_scene_common["annoucer_ease_in"])
         end
     end
+end
+local function update_game_scene_match_black_solid_pause_online()
+    SCENE_TIMER = SCENE_TIMER + 1
+    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
+    -- 黑屏期间只收包/推进握手, 不推进仿真
+    network_poll()
+    if NETWORK == nil or NETWORK.net == nil
+    or not NETWORK.net:started(love.timer.getTime()) then
+        return
+    end
+    if SCENE_TIMER >= 5 then
+        SCENE_TIMER = 0
+        init_point_linear_anim_with(
+            obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
+        )
+        if not TRAINING_MODE_CONFIG["announcer"] then
+            current_update_block = update_game_scene_round_black_solid_ease_in
+            common_game_scene_HUD_toggle_dynamic(1)
+        else
+            current_update_block = update_game_scene_round_annoucer_ease_in
+            common_game_scene_HUD_toggle_ease_in(1)
+            play_obj_audio(audio_SFX_game_scene_common["annoucer_ease_in"])
+        end
+    end
+end
+function update_game_scene_match_black_solid_pause()
+    local switch = {
+        [GAME_SCENE_MODE.ONLINE_TRAINING] = update_game_scene_match_black_solid_pause_online,
+        [GAME_SCENE_MODE.ONLINE_MATCH] = update_game_scene_match_black_solid_pause_online,
+    }
+    local fn = switch[GAME_SCENE_CURRENT_MODE]
+    if fn == nil then
+        fn = update_game_scene_match_black_solid_pause_local
+    end
+    fn()
+end
+function update_game_scene_match_animation_ease_in()
+end
+function update_game_scene_match_animation_ease_out()
 end
 function update_game_scene_round_black_solid_ease_in()
     SCENE_TIMER = SCENE_TIMER + 1
@@ -36,6 +76,8 @@ function update_game_scene_round_black_solid_ease_in()
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
     end
+end
+function update_game_scene_round_black_solid_ease_out()
 end
 function update_game_scene_round_annoucer_ease_in()
     SCENE_TIMER = SCENE_TIMER + 1
@@ -127,6 +169,33 @@ function update_game_scene_round_annoucer_ease_in()
         obj_HUD_game_scene_timer["state"] = "off"
     end
 end
+function update_game_scene_round_annoucer_ease_out()
+end
+local function update_game_scene_main_local()
+    update_game_scene_simulation()
+    update_game_scene_presentation()
+end
+local function update_game_scene_main_online()
+    network_advance()
+    update_game_scene_presentation()
+end
+local function update_game_scene_main_replay()
+    -- 回放: 按帧喂入录制的输入后推进仿真(阶段9实现)
+    update_game_scene_simulation()
+    update_game_scene_presentation()
+end
+function update_game_scene_main()
+    local switch = {
+        [GAME_SCENE_MODE.ONLINE_TRAINING] = update_game_scene_main_online,
+        [GAME_SCENE_MODE.ONLINE_MATCH] = update_game_scene_main_online,
+        [GAME_SCENE_MODE.REPLAY] = update_game_scene_main_replay,
+    }
+    local fn = switch[GAME_SCENE_CURRENT_MODE]
+    if fn == nil then
+        fn = update_game_scene_main_local
+    end
+    fn()
+end
 function update_game_scene_simulation()
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
     -- 更新VFX
@@ -151,7 +220,7 @@ function update_game_scene_simulation()
 
     -- wallbreak 是仿真的一个相位, 不再切换 update_block(否则回滚无法撤销)
     if obj_stage_game_scene_main["state"] == "wallbreak" then
-        update_game_scene_sim_wallbreak_core()
+        update_game_scene_wallbreak()
         return
     end
     local char_LP = obj_char_game_scene_char_LP
@@ -486,31 +555,7 @@ function update_game_scene_simulation()
     update_character_frame_info(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
 end
--- 唯一入口: 联机/回滚走 session, 单机直接推进(两者共用同一个 sim_core)
--- 表现层: HUD / 播报 / UI 这类纯输出, 不进快照也不参与回滚
-function update_game_scene_presentation()
-    -- 表现层不允许消耗判定随机流
-    local prev_mode = NETWORK and NETWORK.rng_mode or nil
-    if NETWORK ~= nil then
-        NETWORK.rng_mode = "fx"
-    end
-    update_game_scene_HUD()
-    if NETWORK ~= nil then
-        NETWORK.rng_mode = prev_mode
-    end
-end
-function update_game_scene_main()
-    if network_is_sim_active() then
-        network_advance()
-        update_game_scene_presentation()
-        return
-    end
-    update_game_scene_simulation()
-    update_game_scene_presentation()
-end
--- wallbreak 相位: 只推进舞台/角色动画, 结束时回到 main
--- 不再是独立的 update_block, 这样"预测出墙破 -> 回滚"可以整体撤销
-function update_game_scene_sim_wallbreak_core()
+function update_game_scene_wallbreak()
     local obj_stage_main = obj_stage_game_scene_main
     if DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
     and DEBUG_TRAINNING_TOGGLE
@@ -534,154 +579,16 @@ function update_game_scene_sim_wallbreak_core()
         )
     end
 end
--- 兼容旧名字(不在任何地方切换 update_block)
-function update_game_scene_training_wallbreak()
-    update_game_scene_sim_wallbreak_core()
-end
--- local_match
-function update_game_scene_local_match_before_ease_in()
-    update_game_scene_char_LP()
-    update_game_scene_char_RP()
-end
--- online_match
-function update_game_scene_online_match_synchronizing()
-    update_game_scene_char_LP()
-    update_game_scene_char_RP()
-end
-function update_game_scene_online_match_before_ease_in()
-    SCENE_TIMER = SCENE_TIMER + 1
-    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
-    -- 状态出口
-    if SCENE_TIMER >= 5 then
-        SCENE_TIMER = 0
-        init_point_linear_anim_with(
-            obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
-        )
-        if not TRAINING_MODE_CONFIG["announcer"] then
-            current_update_block = update_game_scene_round_black_solid_ease_in
-            common_game_scene_HUD_toggle_dynamic(1)
-        else
-            current_update_block = update_game_scene_round_annoucer_ease_in
-            common_game_scene_HUD_toggle_ease_in(1)
-            play_obj_audio(audio_SFX_game_scene_common["annoucer_ease_in"])
-        end
+function update_game_scene_presentation()
+    -- 表现层不允许消耗判定随机流
+    local prev_mode = NETWORK and NETWORK.rng_mode or nil
+    if NETWORK ~= nil then
+        NETWORK.rng_mode = "fx"
     end
-end
-function update_game_scene_online_match_black_solid_ease_in()
-    SCENE_TIMER = SCENE_TIMER + 1
-    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
-    update_game_scene_char()
-    point_linear_animator(
-        obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
-    )
-    -- 状态出口
-    if SCENE_TIMER >= 5
-    and get_point_linear_anim_end_state(
-        obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
-    )
-    then
-        SCENE_TIMER = 0
-        current_update_block = update_game_scene_main
-        obj_char_game_scene_char_LP["state"] = "5_stand_idle"
-        obj_char_game_scene_char_RP["state"] = "5_stand_idle"
+    update_game_scene_HUD()
+    if NETWORK ~= nil then
+        NETWORK.rng_mode = prev_mode
     end
-end
-function update_game_scene_online_match_annoucer_ease_in()
-    SCENE_TIMER = SCENE_TIMER + 1
-    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
-    update_game_scene_char()
-    if SCENE_TIMER <= 5 then
-        point_linear_animator(
-            obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
-        )
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_act_common,105)
-    elseif SCENE_TIMER <= 30 then
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_act_common,105)
-    elseif SCENE_TIMER < 105 then
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_act_common,105)
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_act_num,75)
-    elseif SCENE_TIMER == 105 then
-        obj_annoucer_game_scene_act_common[4] = 0
-        obj_annoucer_game_scene_act_num[4] = 0
-        obj_HUD_game_scene_timer[4] = 0
-        init_point_linear_anim_with(
-            obj_HUD_game_scene_timer,anim_UI_point_linear_game_scene_timer_ease_in_opacity_0_1
-        )
-    elseif SCENE_TIMER <= 115 then
-        -- do_nothing
-    elseif SCENE_TIMER < 135 then
-        state_machine_UI_game_scene_HUD_ACT_common(obj_HUD_game_scene_ease_in,50)
-        point_linear_animator(
-            obj_HUD_game_scene_timer,anim_UI_point_linear_game_scene_timer_ease_in_opacity_0_1
-        )
-    elseif SCENE_TIMER == 160 then
-        -- input_sys_save
-        obj_char_game_scene_char_LP["input_sys_state"] = "save" -- none_save_load
-        init_input_sys_cache_LP(obj_char_game_scene_char_LP)
-        obj_char_game_scene_char_RP["input_sys_state"] = "save" -- none_save_load
-        init_input_sys_cache_RP(obj_char_game_scene_char_RP)
-        obj_char_game_scene_char_LP["input_sys_state_negative_edge"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_negative_edge_init("L")(obj_char_game_scene_char_LP)
-        obj_char_game_scene_char_RP["input_sys_state_negative_edge"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_negative_edge_init("R")(obj_char_game_scene_char_RP)
-        state_machine_char_game_scene_char_LP_input_sys_cache()
-        state_machine_char_game_scene_char_RP_input_sys_cache()
-        state_machine_char_game_scene_char_LP_input_sys_cache_negative_edge()
-        state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
-    elseif SCENE_TIMER < 165 then
-        state_machine_UI_game_scene_HUD_ACT_common(obj_HUD_game_scene_ease_in,50)
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_lets_dance,40)
-        state_machine_char_game_scene_char_LP_input_sys_cache()
-        state_machine_char_game_scene_char_RP_input_sys_cache()
-        state_machine_char_game_scene_char_LP_input_sys_cache_negative_edge()
-        state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
-    elseif SCENE_TIMER == 165 then
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_lets_dance,40)
-        state_machine_char_game_scene_char_LP_input_sys_cache()
-        state_machine_char_game_scene_char_RP_input_sys_cache()
-        state_machine_char_game_scene_char_LP_input_sys_cache_negative_edge()
-        state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
-    elseif SCENE_TIMER < 175 then
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_lets_dance,40)
-        state_machine_char_game_scene_char_LP_input_sys_cache()
-        state_machine_char_game_scene_char_RP_input_sys_cache()
-        state_machine_char_game_scene_char_LP_input_sys_cache_negative_edge()
-        state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
-    elseif SCENE_TIMER == 175 then
-        obj_annoucer_game_scene_lets_dance[4] = 0
-        state_machine_char_game_scene_char_LP_input_sys_cache()
-        state_machine_char_game_scene_char_RP_input_sys_cache()
-        state_machine_char_game_scene_char_LP_input_sys_cache_negative_edge()
-        state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
-    elseif SCENE_TIMER < 180 then
-        state_machine_char_game_scene_char_LP_input_sys_cache()
-        state_machine_char_game_scene_char_RP_input_sys_cache()
-        state_machine_char_game_scene_char_LP_input_sys_cache_negative_edge()
-        state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
-    elseif SCENE_TIMER == 180 then
-        SCENE_TIMER = 0
-        -- 改变char_LP RP的状态到可运行
-        current_update_block = update_game_scene_main
-        obj_char_game_scene_char_LP["state"] = "5_stand_idle"
-        obj_char_game_scene_char_RP["state"] = "5_stand_idle"
-        obj_char_game_scene_char_LP["input_sys_state"] = "load" -- none_save_load
-        obj_char_game_scene_char_RP["input_sys_state"] = "load" -- none_save_load
-        obj_char_game_scene_char_LP["input_sys_state_negative_edge"] = "load" -- none_save_load
-        obj_char_game_scene_char_RP["input_sys_state_negative_edge"] = "load" -- none_save_load
-        update_game_scene_main()
-        -- HUD
-        common_game_scene_HUD_toggle_dynamic(1)
-        common_game_scene_HUD_toggle_ease_in(0)
-        common_game_scene_HUD_timer_reset()
-        obj_HUD_game_scene_timer["state"] = "off"
-    end
-end
--- online 与 training 共用同一个 sim_core, 不再维护第二份
-function update_game_scene_online_match_main()
-    update_game_scene_main()
-end
-function update_game_scene_online_match_wallbreak()
-    update_game_scene_sim_wallbreak_core()
 end
 -- sub_function
 function update_game_scene_char()
@@ -1212,20 +1119,4 @@ function update_game_scene_HUD_overdrive_timer(obj_char,timer_obj)
     }
     local this_function = switch[timer_obj["state"]]
     if this_function then this_function() end
-end
-
--- ============================================================
--- 回合/整场的淡出与动画段(阶段3: 先留空, 后续实现)
--- ============================================================
--- 回合黑屏淡出
-function update_game_scene_round_black_solid_ease_out()
-end
--- 回合播报淡出
-function update_game_scene_round_annoucer_ease_out()
-end
--- 整场开始动画淡入
-function update_game_scene_match_animation_ease_in()
-end
--- 整场结束动画淡出
-function update_game_scene_match_animation_ease_out()
 end
