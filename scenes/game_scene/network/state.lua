@@ -320,6 +320,7 @@ end
 NETWORK_HASH_IGNORE = {
     shot_sys_oroboros_aim_r = true, -- oroboros 旋转角度
     shot_sys_reticle = true,        -- 准星随机初始位置
+    basic_prop_cache = true,        -- 绘制用的插值坐标缓存(非判定状态)
 }
 function network_hash_obj(obj)
     local acc = 0

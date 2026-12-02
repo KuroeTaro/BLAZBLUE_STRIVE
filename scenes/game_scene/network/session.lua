@@ -490,6 +490,10 @@ function network_advance_step()
                         rb_target, NETWORK.frame))
                 end
             end
+            if os.getenv("NETPLAY_RBLOG") == "1" then
+                print(string.format("[rb] req cur=%d input=%s target=%s",
+                    NETWORK.frame, tostring(rb), tostring(rb_target)))
+            end
             if not network_rollback_to(rb_target) then
                 NETWORK.rollback_fail = (NETWORK.rollback_fail or 0) + 1
                 if NETWORK.rollback_fail <= 5 then
@@ -528,6 +532,13 @@ function network_advance_step()
     update_game_scene_simulation()
     NETWORK.capture_events = false
     network_stamp_vfx(frame)
+    if os.getenv("NETPLAY_RBLOG") == "1" then
+        local lp = network_side_char("L")
+        print(string.format("[rb] normal f=%d x=%.2f y=%.2f ystr=%.2f sf=%s gs=%s run=%s",
+            frame, lp[1], lp[2], lp["y"], tostring(lp["game_speed_subframe"]),
+            tostring(common_game_scene_get_character_effective_game_speed(lp)),
+            tostring(common_game_scene_character_run_at_this_frame(lp))))
+    end
     -- y/落地追踪: NETPLAY_YTRACE=1, 写到 ytrace_<side>.txt
     if os.getenv("NETPLAY_YTRACE") == "1" and not NETWORK.resimulating
     and frame >= 1 and frame <= 1400 then
@@ -693,6 +704,15 @@ function network_advance_step()
                         if t == "number" or t == "string" or t == "boolean" then
                             out[#out + 1] = string.format("%s.%s=%s",
                                 side, tostring(k), tostring(v))
+                        elseif t == "table" and network_table_is_pure(v) then
+                            -- 纯表也展开一层, 否则 velocity/LCT 这类分叉看不到
+                            for k2,v2 in pairs(v) do
+                                local t2 = type(v2)
+                                if t2 == "number" or t2 == "string" or t2 == "boolean" then
+                                    out[#out + 1] = string.format("%s.%s.%s=%s",
+                                        side, tostring(k), tostring(k2), tostring(v2))
+                                end
+                            end
                         end
                     end
                 end
@@ -880,19 +900,46 @@ function network_restore_frame(target)
     network_restore_world(world)
     network_remove_vfx_after(target)
     NETWORK.frame = target
+    if os.getenv("NETPLAY_RBLOG") == "1" then
+        local lp = network_side_char("L")
+        local rp = network_side_char("R")
+        print(string.format("[rb] restore target=%d yL=%.2f yR=%.2f",
+            target, lp[2], rp[2]))
+    end
     return true
 end
 -- 从当前帧往后重算到 to(含)
 function network_resim_frames(from,to)
     NETWORK.resimulating = true
+    if os.getenv("NETPLAY_RBLOG") == "1" then
+        print(string.format("[rb] resim from=%d to=%d", from, to))
+    end
     for frame = from + 1,to do
         NETWORK.frame = frame
         network_fx_rng_reseed(frame,0)
         network_input_apply(frame)
         network_events_begin(frame)
         NETWORK.capture_events = true
+        local rblog = os.getenv("NETPLAY_RBLOG") == "1"
+        local bl, br, blx
+        if rblog then
+            local lp = network_side_char("L")
+            local rp = network_side_char("R")
+            bl, br, blx = lp[2], rp[2], lp[1]
+        end
         update_game_scene_simulation()
         NETWORK.capture_events = false
+        if rblog then
+            local lp = network_side_char("L")
+            local rp = network_side_char("R")
+            print(string.format("[rb] step f=%d yL %.2f->%.2f yR %.2f->%.2f ystr=%.2f sf=%s/%s gs=%s/%s run=%s/%s",
+                frame, bl, lp[2], br, rp[2], lp["y"],
+                tostring(lp["game_speed_subframe"]), tostring(rp["game_speed_subframe"]),
+                tostring(common_game_scene_get_character_effective_game_speed(lp)),
+                tostring(common_game_scene_get_character_effective_game_speed(rp)),
+                tostring(common_game_scene_character_run_at_this_frame(lp)),
+                tostring(common_game_scene_character_run_at_this_frame(rp))))
+        end
         network_stamp_vfx(frame)
         NETWORK.last_event_count = network_events_count(frame)
         NETWORK.hash[frame] = network_hash_world()
