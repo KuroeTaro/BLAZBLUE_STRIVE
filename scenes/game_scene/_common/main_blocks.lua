@@ -184,6 +184,11 @@ local function update_game_scene_main_local()
 end
 local function update_game_scene_main_online()
     network_update()
+    -- 断线超时: 开发者模式进占位场景(正式版保持冻结画面, 等重连)
+    if DEV_MODE and NETWORK_LINK ~= nil and NETWORK_LINK.state == "timeout" then
+        DEV_placeholder_scene_enter()
+        return
+    end
     update_game_scene_presentation()
 end
 local function update_game_scene_main_replay()
