@@ -28,7 +28,7 @@ game_scene 已经完成"仿真数据化 + 快照/回滚 + UDP 联机 + 断线重
 | 5 | 诊断开关/代码收敛到 `dev/` | ✅ 完成 | `5db873db` … `5e10da5c` |
 | 6 | debug 代码迁出通用目录 | ✅ 完成 | `5e10da5c` |
 | 7 | 删除输入延迟 + 表现层诊断残留 | ✅ 完成 | `c1ed3616` |
-| 8 | 掉线/重连：状态机、HUD、帧对齐、全量重同步、占位场景、超时自动回场景 | ✅ 完成（7s 重连 / 7s 断连提示） | `0d12f100`、`b48153b7`、`38f8b47e` |
+| 8 | 掉线/重连：状态机、HUD、帧对齐、全量重同步、超时提示 | ✅ 完成（7s 重连 / 7s 断连提示；DEV 下超时进占位场景，正式版等 start_scene） | `0d12f100`、`b48153b7`、`38f8b47e` |
 | 9 | 回放：录制 ✅ / 播放 ❌ | 🔴 播放未做 | 录制：`38f8b47e` |
 | 10 | 文档 + 回归固化 | 🟡 部分 | — |
 
@@ -111,9 +111,9 @@ connected --(1s 无包)--> reconnecting --(再 7s)--> timeout --(提示 7s)--> p
 - 增量对齐：`RESYNC_REQ/RESYNC_INPUT/RESYNC_ACK`，用 `used_bits` 补发对方缺失的输入
 - 增量失败：`RESYNC_RESET` 全量重同步——领先方冻结并发送 1..当前帧的输入日志，
   落后方回到第 0 帧快照重算追平
-- `timeout`：HUD_network 显示 1（超时断连），提示停留 7s 后由
-  `update_game_scene_main_online` 调 `network_enter_placeholder_scene()` 自动离开场景
-  （正式版与开发者模式行为一致；新的 start_scene 做好后把目标换成它即可）
+- `timeout`：HUD_network 显示 1（超时断连），提示停留 7s 后：
+  - `DEV_MODE`：`update_game_scene_main_online` 调 `DEV_enter_placeholder_scene()` 进占位场景
+  - 正式版：停在"已断连"提示（等新的 start_scene 接正式流程；占位场景正常玩家不进）
 
 ### 3.4 NETWORK 不变量
 
@@ -122,6 +122,35 @@ connected --(1s 无包)--> reconnecting --(再 7s)--> timeout --(提示 7s)--> p
 - 进入 game_scene 之后的仿真/表现路径不再判空 `NETWORK`
 - 仍在判空的地方：全局 `update_input()`、自检的 `should_takeover`（preset 前会调用）、
   `network_poll()` 的 `NETWORK.net`（离线时 net 为 nil）
+
+### 3.5 占位场景（update_block 沙盒）
+
+`scenes/placeholder_scene/` 不是联机组件，而是**开发期占位场景**：用来单独开发
+"可以挂在 `current_update_block` 上的独立流程"（回合结束动画、对局结算动画、其它过场）。
+正常玩家不会进入，场景里所有逻辑仅在 `DEV_MODE` 生效。
+
+一个 block = `scenes/placeholder_scene/blocks/<名字>.lua` 返回的 table：
+
+```lua
+return {
+    name = "round_end",
+    preset = function() end,   -- 进入 block 时调用
+    update = function() end,   -- 每帧
+    draw   = function() end,   -- 每帧绘制
+}
+```
+
+开发流程：
+
+1. 拷 `blocks/empty.lua` 改成 `blocks/<名字>.lua`，实现 `preset/update/draw`
+2. 把名字加进 `block.lua` 的 `BLOCKS` 表
+3. 占位场景里：
+   - `kp+` / `kp*`：下一个 / 上一个 block
+   - `kp0..kp5`：以对应 `GAME_MODE` 进 game_scene
+   - `kp-`：退出
+4. block 做完后，把文件移成正式场景/game_scene 的 `update_block`，占位实现删掉
+
+现有示例：`empty`、`round_end`、`match_result`。
 
 ---
 
@@ -180,6 +209,9 @@ DEV_MODE=1 NETWORK_ONLINE_TEST=1 + NETWORK_UDP_*   双实例联机
 
 ## 7. 未完成清单
 
+### 阶段 8 剩余（依赖新 start_scene）
+- [ ] 正式版断线超时后回 start_scene（新的 start_scene 做好之前停在"已断连"提示）
+
 ### 阶段 9 回放播放
 - [ ] 回放文件选择/加载（`replay/*.txt`）
 - [ ] 冻结本地输入，逐帧喂入 `bitsL/bitsR`
@@ -203,4 +235,4 @@ DEV_MODE=1 NETWORK_ONLINE_TEST=1 + NETWORK_UDP_*   双实例联机
 | `scenes/game_scene/network/state.lua` | 根对象登记、快照/恢复、hash |
 | `scenes/game_scene/network/protocol.lua` | 报文编解码（含 RESYNC_*） |
 | `scenes/game_scene/network/replay.lua` | 回放录制 |
-| `scenes/placeholder_scene/` | 占位场景（开发者用） |
+| `scenes/placeholder_scene/` | 开发期占位场景：`blocks/` 下是 round_end / match_result 等 update_block 的沙盒 |
