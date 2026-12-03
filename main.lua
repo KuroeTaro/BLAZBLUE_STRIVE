@@ -2,8 +2,8 @@
 require("jit.opt").start("hotloop=1","hotexit=120")
 require("advance_require_functions")
 require("draw_general_use_functions")
-require_all_in_folder("scenes/_scene_config")
 require_all_in_folder("update_general_use_functions")
+require_all_in_folder("scenes/_scene_config")
 require_all_in_folder("scenes/load_scene")
 require_all_init_load_function()
 if DEV_MODE then
@@ -127,12 +127,15 @@ function love.load()
 ---------------------------------------------------
 	current_update_block = update_load_scene_load_pre_timer
 	current_draw_block = function() end
+	-- 用例测试: NETWORK_UDP_TEST=1 时跑 UDP 传输/会话自检并退出
+	if DEV_MODE and DEV_game_scene_case_test_run_udp ~= nil
+	and DEV_game_scene_case_test_run_udp() then
+		return
+	end
 	-- 模式启动流程: 测试环境变量 -> GAME_MODE(见 scenes/game_scene/dev/mode.lua)
 	if DEV_MODE and DEV_game_scene_mode_boot_select()then
 		load_game_scene_prep()
 		load_scene_prep_routine()
-	else
-		GAME_MODE = -1
 	end
 end
 function love.update()

@@ -2246,7 +2246,7 @@ function state_machine_char_game_scene_char_LP()
         end,
         ["blockstop"] = function()
             if run_at_current_frame then
-                common_update_game_scene_char_blockstop_hurtstop_countdown(self_side_obj_char)
+                common_game_scene_update_char_blockstop_hurtstop_countdown(self_side_obj_char)
             end
             state_gate_game_scene_char_LP_from_blockstop(
                 self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
@@ -2254,7 +2254,7 @@ function state_machine_char_game_scene_char_LP()
         end,
         ["hitstop"] = function()
             if run_at_current_frame then
-                common_update_game_scene_char_hitstop_countdown(self_side_obj_char)
+                common_game_scene_update_char_hitstop_countdown(self_side_obj_char)
             end
             state_gate_game_scene_char_LP_from_hitstop(
                 self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
@@ -2262,7 +2262,7 @@ function state_machine_char_game_scene_char_LP()
         end,
         ["hurtstop"] = function()
             if run_at_current_frame then
-                common_update_game_scene_char_blockstop_hurtstop_countdown(self_side_obj_char)
+                common_game_scene_update_char_blockstop_hurtstop_countdown(self_side_obj_char)
             end
             state_gate_game_scene_char_LP_from_hurtstop(
                 self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char

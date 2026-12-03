@@ -6,8 +6,8 @@
 
 -- 启动时: 测试类环境变量 -> GAME_MODE(一次性决定, 之后只读)
 local TEST_ENV = {
-    { env = "NETWORK_SELFTEST",    mode = 6, flag = "NETWORK_SELF_TEST_MODE" },
-    { env = "NETWORK_VFX_TEST",    mode = 6, flag = "NETWORK_VFX_TEST_MODE" },
+    { env = "NETWORK_SELFTEST",    mode = 5, flag = "NETWORK_SELF_TEST_MODE" },
+    { env = "NETWORK_VFX_TEST",    mode = 5, flag = "NETWORK_VFX_TEST_MODE" },
     { env = "NETWORK_ONLINE_TEST", mode = 3, flag = "NETWORK_ONLINE_TEST_MODE" },
     { env = "NETWORK_LOCAL_TEST",  mode = 0, flag = "NETWORK_LOCAL_TEST_MODE" },
 }
@@ -35,9 +35,8 @@ function DEV_game_scene_mode_boot_select()
 end
 -- 每帧: 按 GAME_MODE 跑对应模式的开发者逻辑
 local MODE_UPDATE = {
-    -- 开发者手动测试: 训练模式 + manual_test 里的全套调试功能
-    -- (manual_test 只允许在 GAME_MODE_DEV_MANUAL 下使用)
-    [GAME_MODE_DEV_MANUAL] = function()
+    -- 本地训练 + DEV_MODE = 开发者手动测试: 挂 manual_test 的全套调试功能
+    [GAME_MODE_LOCAL_TRAINING] = function()
         DEV_debug_game_scene_set_update()
     end,
     -- 开发者用例测试: 小键盘 - 手动退出(区分人为关闭/异常退出)
@@ -50,15 +49,25 @@ local MODE_UPDATE = {
         end
     end,
 }
--- 断线超时后进入占位场景(只在开发者模式): 占位场景里可用 kp0..kp6 重新进 game_scene
-function DEV_placeholder_scene_enter()
-    if not DEV_MODE then
-        return
+-- 用例测试: NETWORK_UDP_TEST=1 时跑 UDP 传输/会话自检, 跑完直接退出
+function DEV_game_scene_case_test_run_udp()
+    if os.getenv("NETWORK_UDP_TEST") ~= "1" then
+        return false
     end
+    local udptest = require("scenes.game_scene.dev.case_test.udptest")
+    local ok = udptest.run()
+    local ok2 = udptest.session()
+    print((ok and ok2) and "[udp test] ALL PASS" or "[udp test] FAILED")
+    love.event.quit((ok and ok2) and 0 or 1)
+    return true
+end
+
+-- 断线超时后进入占位场景(只在开发者模式): 占位场景里可用 kp0..kp5 重新进 game_scene
+function DEV_placeholder_scene_enter()
     if load_placeholder_scene_prep == nil then
         require("scenes/placeholder_scene/load_function")
     end
-    print("[dev] 断线超时, 进入 placeholder_scene (kp0..6 重进 game_scene, kp- 退出)")
+    print("[dev] 断线超时, 进入 placeholder_scene (kp0..5 重进 game_scene, kp- 退出)")
     load_placeholder_scene_prep()
     load_scene_prep_routine()
 end

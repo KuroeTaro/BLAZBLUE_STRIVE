@@ -1319,7 +1319,7 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
                 end
             end,
             ["hurtstop"] = function()
-                common_update_game_scene_char_blockstop_hurtstop_countdown(obj_projectile)
+                common_game_scene_update_char_blockstop_hurtstop_countdown(obj_projectile)
                 if obj_projectile["hit_hurt_blockstop_countdown"] <= 0 then
                     obj_projectile["state"] = obj_projectile["state_cache"]
                 end

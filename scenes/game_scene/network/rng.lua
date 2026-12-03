@@ -37,7 +37,7 @@ function network_rng_random(rng,a,b)
     return math.floor(r*(hi - lo + 1)) + lo
 end
 -- 当前生效的随机流: 判定流 / 表现流
--- 场景初始化(建角色)发生在 network_new 之前, 那时也必须用确定性随机,
+-- 场景初始化(建角色)发生在 network_init 之前, 那时也必须用确定性随机,
 -- 否则两端初始状态就不同(整局从第 1 帧起全部分叉)
 local BOOT_RNG = network_rng_new(0x13572468)
 function network_random_active_rng()

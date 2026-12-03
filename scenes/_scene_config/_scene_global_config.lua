@@ -18,8 +18,8 @@ GAME_MODE = -1
 --   2 online_match     线上对战
 --   3 online_training  线上训练
 --   4 replay           回放
---   5 dev_manual       开发者手动测试(训练模式 + 大量调试功能)
---   6 dev_case         开发者用例测试(自检/VFX/UDP)
+--   5 dev_case         开发者用例测试(自检/VFX/UDP)
+-- 注: 开发者手动测试不单独占编号, 等于 DEV_MODE + GAME_MODE_LOCAL_TRAINING
 -- GAME_MODE 取值常量(代码里尽量用这些名字)
 GAME_MODE_NOT_GAME_SCENE = -1
 GAME_MODE_LOCAL_TRAINING = 0
@@ -27,11 +27,7 @@ GAME_MODE_LOCAL_MATCH = 1
 GAME_MODE_ONLINE_MATCH = 2
 GAME_MODE_ONLINE_TRAINING = 3
 GAME_MODE_REPLAY = 4
-GAME_MODE_DEV_MANUAL = 5
-GAME_MODE_DEV_CASE = 6
-if GAME_MODE == nil then
-    error("GAME_MODE 未定义: 入口必须先设置 GAME_MODE(GAME_MODE_NOT_GAME_SCENE / 0..6)")
-end
+GAME_MODE_DEV_CASE = 5
 CHAR_SELECT_LR = {}
 CHAR_SELECT_LR["L"] = 4
 CHAR_SELECT_LR["R"] = 5
@@ -49,10 +45,10 @@ function game_mode_is_online()
     return GAME_MODE == GAME_MODE_ONLINE_MATCH or GAME_MODE == GAME_MODE_ONLINE_TRAINING
 end
 function game_mode_is_dev()
-    return GAME_MODE == GAME_MODE_DEV_MANUAL or GAME_MODE == GAME_MODE_DEV_CASE
+    return GAME_MODE == GAME_MODE_DEV_CASE
 end
-function game_mode_is_dev_manual() return GAME_MODE == GAME_MODE_DEV_MANUAL end
--- 开发者训练用的假人/挂机控制是否生效: 只在开发者手动测试模式下有效
+-- 开发者训练用的假人/挂机控制是否生效:
+-- "开发者手动测试"不是独立模式, 而是 本地训练 + DEV_MODE
 function game_mode_dev_training_active()
-    return DEV_MODE and GAME_MODE == 5
+    return DEV_MODE and GAME_MODE == GAME_MODE_LOCAL_TRAINING
 end

@@ -287,7 +287,7 @@ function unload_game_scene_all()
 end
 -- game_scene 唯一的 preset: 模式由 GAME_MODE 决定
 -- 0 local_training 1 local_match 2 online_match 3 online_training
--- 4 replay 5 dev_manual 6 dev_case
+-- 4 replay 5 dev_case (开发者手动测试 = 本地训练 + DEV_MODE)
 function preset_game_scene()
     if DEV_MODE then
         print("[scene] GAME_MODE=" .. tostring(GAME_MODE))

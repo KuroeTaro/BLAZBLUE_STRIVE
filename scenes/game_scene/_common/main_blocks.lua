@@ -24,7 +24,7 @@ local function update_game_scene_match_black_solid_pause_online()
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     -- 黑屏期间只收包/推进握手, 不推进仿真
     network_poll()
-    if NETWORK == nil or NETWORK.net == nil
+    if NETWORK.net == nil
     or not NETWORK.net:started(love.timer.getTime()) then
         return
     end
@@ -50,7 +50,6 @@ function update_game_scene_match_black_solid_pause()
         [GAME_MODE_ONLINE_MATCH] = update_game_scene_match_black_solid_pause_online,
         [GAME_MODE_ONLINE_TRAINING] = update_game_scene_match_black_solid_pause_online,
         [GAME_MODE_REPLAY] = update_game_scene_match_black_solid_pause_local,
-        [GAME_MODE_DEV_MANUAL] = update_game_scene_match_black_solid_pause_local,
         [GAME_MODE_DEV_CASE] = update_game_scene_match_black_solid_pause_local,
     }
     local fn = switch[GAME_MODE]
@@ -203,7 +202,6 @@ function update_game_scene_main()
         [GAME_MODE_ONLINE_MATCH] = update_game_scene_main_online,
         [GAME_MODE_ONLINE_TRAINING] = update_game_scene_main_online,
         [GAME_MODE_REPLAY] = update_game_scene_main_replay,
-        [GAME_MODE_DEV_MANUAL] = update_game_scene_main_local,
         [GAME_MODE_DEV_CASE] = update_game_scene_main_local,
     }
     local fn = switch[GAME_MODE]
@@ -213,11 +211,9 @@ function update_game_scene_main()
     fn()
 end
 function update_game_scene_simulation()
-    local prev_mode = NETWORK and NETWORK.rng_mode or nil
+    local prev_mode = NETWORK.rng_mode
     -- 仿真期间强制使用判定随机流; 其余时间(绘制/表现)走表现流, 不推进判定流
-    if NETWORK ~= nil then
-        NETWORK.rng_mode = "sim"
-    end
+    NETWORK.rng_mode = "sim"
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
     -- 更新VFX
     -- loop * COLLIDE_TICK
@@ -238,7 +234,6 @@ function update_game_scene_simulation()
     -- 更新场景
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     SCENE_TIMER = SCENE_TIMER + 1
-
     -- wallbreak 是仿真的一个相位, 不再切换 update_block(否则回滚无法撤销)
     if obj_stage_game_scene_main["state"] == "wallbreak" then
         update_game_scene_wallbreak()
@@ -246,8 +241,8 @@ function update_game_scene_simulation()
     end
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
-    -- debug_delete_after
-    if game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
+    -- 训练模式功能 用来设置开局位置的快捷按钮
+    if game_mode_is_training() and DEV_DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
     and DEV_DEBUG_TRAINNING_TOGGLE then
         SCENE_TIMER = 5
         common_game_scene_init_chars_trainning()
@@ -262,9 +257,8 @@ function update_game_scene_simulation()
     state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
     common_game_scene_update_input_sys_direction(char_LP,char_RP)
     common_game_scene_update_input_sys_direction(char_RP,char_LP)
-    -- debug_delete_after
-    if game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_TOGGLE
-    and not network_is_sim_active() then
+    -- 开发者训练模式功能 设置防御和受身
+    if game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_TOGGLE then
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["up"] = "Released"
@@ -282,15 +276,14 @@ function update_game_scene_simulation()
     end
     -- game_speed_countdown
     -- countdown -> game_speed_application(last_frame) -> actual_use(apply_on_character_update_and_objects_intercation)
-    common_update_game_scene_char_game_speed_abnormal_realtime_countdown(char_LP)
-    common_update_game_scene_char_game_speed_abnormal_realtime_countdown(char_RP)
+    common_game_scene_update_char_game_speed_abnormal_realtime_countdown(char_LP)
+    common_game_scene_update_char_game_speed_abnormal_realtime_countdown(char_RP)
     common_game_scene_game_speed_apply_application()
     -- 更新角色
     -- -> uncommon_countdown -> uncommon_state_application(current_frame_by_character_update) -> actual_use(apply_on_objects_intercation)
     update_game_scene_char()
-    -- debug_delete_after
-    if game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_TOGGLE
-    and not network_is_sim_active() then
+    -- 开发者训练模式功能 设置防御
+    if game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_TOGGLE then
         if DEV_DEBUG_TRAINNING_BLOCK ~= 0 and obj_char_game_scene_char_RP["hurt_state_target"] == "idle" then
             if DEV_DEBUG_TRAINNING_HEIGHT == 2 then
                 obj_char_game_scene_char_RP["direction_input"] = 1
@@ -466,7 +459,7 @@ function update_game_scene_simulation()
         if LP_hurt_throw_accur and RP_hurt_throw_accur then
             common_update_game_scene_char_throw_clash()
         end
-        -- debug_delete_after
+        -- 开发者训练模式功能 拆投
         if (game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_THROW_CLASH
         and DEV_DEBUG_TRAINNING_TOGGLE) then
             if (char_LP["state"] == "throw_testing" and char_RP["state"] == "throw_tested") then
@@ -579,17 +572,13 @@ function update_game_scene_simulation()
         DEV_debug_game_scene_dev_frame_update(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     end
     -- 切回原来的随机流模式
-    if NETWORK ~= nil then
-        NETWORK.rng_mode = prev_mode
-    end
+    NETWORK.rng_mode = prev_mode
 end
 function update_game_scene_wallbreak()
     local obj_stage_main = obj_stage_game_scene_main
     if game_mode_dev_training_active()
     and DEV_DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
-    and DEV_DEBUG_TRAINNING_TOGGLE
-    and not network_is_sim_active()
-    then
+    and DEV_DEBUG_TRAINNING_TOGGLE then
         SCENE_TIMER = 5
         common_game_scene_init_chars_trainning()
         current_update_block = update_game_scene_match_black_solid_pause
@@ -610,14 +599,10 @@ function update_game_scene_wallbreak()
 end
 function update_game_scene_presentation()
     -- 表现层不允许消耗判定随机流
-    local prev_mode = NETWORK and NETWORK.rng_mode or nil
-    if NETWORK ~= nil then
-        NETWORK.rng_mode = "fx"
-    end
+    local prev_mode = NETWORK.rng_mode
+    NETWORK.rng_mode = "fx"
     update_game_scene_HUD()
-    if NETWORK ~= nil then
-        NETWORK.rng_mode = prev_mode
-    end
+    NETWORK.rng_mode = prev_mode
 end
 -- sub_function
 function update_game_scene_char()

@@ -33,40 +33,6 @@ NETWORK_OPTIONS = {
 -- 约定:
 --   NETWORK.snapshot[f] 是"第 f 帧跑完"之后的纯状态
 --   回滚到 f = 恢复 snapshot[f], 然后从 f+1 重算到当前帧
-function network_new()
-    NETWORK = {
-        enabled = false,
-        online = false,
-        frame = 0,
-        confirmed_frame = 0,
-        -- 只留最近 10 帧快照(实测回滚距离 4~8 帧); 输入历史不受此限制, 用于回放
-    max_snapshot = NETWORK_OPTIONS.snap_window,
-        max_rollback = 30,
-        snapshot = {},
-        hash = {},
-        root_hash = {},
-        input = {L = {},R = {}},
-        input_hold = {L = 0,R = 0},
-        -- 每帧实际参与仿真的输入(重同步/回放用; 包含预测值)
-        used_bits = {},
-        initial_snapshot = nil,
-        sfx_play_count = 0,
-        rollback_count = 0,
-        resim_frame_count = 0,
-        root_object_names = {},
-        -- 数字类型的仿真全局: 必须进快照/hash, 否则回滚后残留未来值
-        root_scalar_names = {
-            "SCENE_TIMER",
-            "obj_stage_game_scene_mid_collision_anchor",
-        },
-        ready = false,
-        local_side = "L"
-    }
-    network_input_clear()
-    network_events_reset()
-    NETWORK.sim_rng = network_rng_new(0x13572468)
-    NETWORK.fx_rng = network_rng_new(0x24681357)
-end
 -- 找出所有需要进快照的全局(只在场景初始化时做一次)
 -- 快照对象登记表: 按类别 + 固定顺序生成, 顺序在两端一致
 -- 以后要缩小边界(比如把 HUD/播报/UI 移出仿真)只需要删对应的 add_prefix
@@ -460,9 +426,38 @@ function network_wrap_fx_functions()
     end
 end
 function network_init()
-    if not NETWORK then
-        network_new()
-    end
+    NETWORK = {
+        enabled = false,
+        online = false,
+        frame = 0,
+        confirmed_frame = 0,
+        -- 只留最近 10 帧快照(实测回滚距离 4~8 帧); 输入历史不受此限制, 用于回放
+        max_snapshot = NETWORK_OPTIONS.snap_window,
+        max_rollback = 30,
+        snapshot = {},
+        hash = {},
+        root_hash = {},
+        input = {L = {},R = {}},
+        input_hold = {L = 0,R = 0},
+        -- 每帧实际参与仿真的输入(重同步/回放用; 包含预测值)
+        used_bits = {},
+        initial_snapshot = nil,
+        sfx_play_count = 0,
+        rollback_count = 0,
+        resim_frame_count = 0,
+        root_object_names = {},
+        -- 数字类型的仿真全局: 必须进快照/hash, 否则回滚后残留未来值
+        root_scalar_names = {
+            "SCENE_TIMER",
+            "obj_stage_game_scene_mid_collision_anchor",
+        },
+        ready = false,
+        local_side = "L"
+    }
+    network_input_clear()
+    network_events_reset()
+    NETWORK.sim_rng = network_rng_new(0x13572468)
+    NETWORK.fx_rng = network_rng_new(0x24681357)
     network_build_roots()
     if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_shared then
         print("[network] shared data aliases: " .. tostring(network_assert_no_shared_data()))
@@ -472,7 +467,7 @@ function network_init()
     NETWORK.ready = true
 end
 function network_enable(online)
-    network_init()
+    -- NETWORK 已在 network_scene_preset 的 network_init 里建好
     NETWORK.enabled = true
     NETWORK.online = online and true or false
     NETWORK.frame = 0
@@ -1129,12 +1124,9 @@ function network_rollback_and_repredict(target,count)
     return true
 end
 
-function network_is_sim_active()
-    return NETWORK ~= nil and NETWORK.enabled == true
-end
 -- 只收包/推进握手, 不推进仿真(黑屏/暂停阶段用)
 function network_poll()
-    if NETWORK == nil or NETWORK.net == nil then
+    if NETWORK.net == nil then
         return
     end
     local now = love.timer.getTime()
@@ -1148,7 +1140,6 @@ function network_replay_finish()
 end
 
 function network_scene_preset()
-    network_new()
     network_init()
     network_link_reset()
     if NETWORK_SELF_TEST_MODE then

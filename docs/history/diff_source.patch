@@ -26329,7 +26329,7 @@ index 00000000..9f0f6bb2
 +                end
 +            end,
 +            ["hurtstop"] = function()
-+                common_update_game_scene_char_blockstop_hurtstop_countdown(obj_projectile)
++                common_game_scene_update_char_blockstop_hurtstop_countdown(obj_projectile)
 +                if obj_projectile["hit_hurt_blockstop_countdown"] <= 0 then
 +                    obj_projectile["state"] = obj_projectile["state_cache"]
 +                end

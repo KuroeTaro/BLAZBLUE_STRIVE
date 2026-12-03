@@ -137,7 +137,7 @@ function network_input_trace_push(frame,bits_l,bits_r)
     end
 end
 function network_dump_input_trace()
-    if NETWORK == nil or NETWORK.input_trace == nil then
+    if NETWORK.input_trace == nil then
         return false
     end
     local text = table.concat(NETWORK.input_trace,"\n")

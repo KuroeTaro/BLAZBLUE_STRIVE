@@ -1,3 +1,4 @@
+-- HUD
 function common_game_scene_HUD_timer_reset()
     ROUND_TIMER[1] = 9
     ROUND_TIMER[2] = 9
@@ -1381,6 +1382,98 @@ function common_game_scene_char_apply_damage(
             )
     end
 end
+function common_game_scene_char_apply_hurt_velocity(
+    hit_side_obj_char,hurt_side_obj_char,FD_block,
+    hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
+    hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
+    fix_direction
+)
+    hurt_horizontal_velocity = fix_direction
+    and hit_side_obj_char[5]*hurt_horizontal_velocity*hurt_side_obj_char["horizontal_velocity_correction"]
+    or common_game_scene_get_character_hurt_direction(
+        hit_side_obj_char,hurt_side_obj_char,hurt_horizontal_velocity
+    )*hurt_side_obj_char["horizontal_velocity_correction"]
+    common_game_scene_char_apply_hurt_velocity_sub_hit_side(
+        hit_side_obj_char,hurt_side_obj_char,
+        hurt_horizontal_friction,hurt_horizontal_velocity,
+        FD_block
+    )
+    common_game_scene_char_apply_hurt_velocity_sub_hurt_side(
+        hit_side_obj_char,hurt_side_obj_char,
+        hurt_horizontal_velocity,hurt_horizontal_friction,
+        hurt_vertical_velocity,hurt_vertical_gravity,
+        FD_block
+    )
+    hurt_side_obj_char["horizontal_velocity_correction"] =
+    hurt_side_obj_char["horizontal_velocity_correction"]*hurt_horizontal_velocity_correction
+    hurt_side_obj_char["gravity_correction"] = hurt_side_obj_char["gravity_correction"]*hurt_vertical_gravity_correction
+end
+function common_game_scene_char_apply_knockdown_velocity(
+    hit_side_obj_char,hurt_side_obj_char,
+    hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
+    hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction
+)
+    hurt_horizontal_velocity =
+    hurt_side_obj_char[5]*hurt_horizontal_velocity*hurt_side_obj_char["horizontal_velocity_correction"]
+    hurt_side_obj_char["friction"] = hurt_horizontal_friction
+    hurt_side_obj_char["gravity"] = hurt_vertical_gravity*hurt_side_obj_char["gravity_correction"]
+    hurt_side_obj_char["velocity"] = {hurt_horizontal_velocity,hurt_vertical_velocity}
+    hurt_side_obj_char["gravity_correction"] = hurt_side_obj_char["gravity_correction"]*hurt_vertical_gravity_correction
+    hurt_side_obj_char["horizontal_velocity_correction"] =
+    hurt_side_obj_char["horizontal_velocity_correction"]*hurt_horizontal_velocity_correction
+end
+function common_game_scene_char_apply_hurt_velocity_sub_hit_side(
+    hit_side_obj_char,hurt_side_obj_char,
+    hurt_horizontal_friction,hurt_horizontal_velocity,
+    FD_block
+)
+    if (hurt_horizontal_velocity >= 0 and hurt_side_obj_char["collision_move_available"][2] == 0)
+    or (hurt_horizontal_velocity <= 0 and hurt_side_obj_char["collision_move_available"][1] == 0) then
+        if FD_block then
+            hurt_horizontal_velocity = hurt_horizontal_velocity*1.5
+        end
+        hit_side_obj_char["friction"] = hurt_horizontal_friction
+        -- hit_side_obj_char["gravity"] = hit_side_obj_char["gravity"]
+        hit_side_obj_char["velocity"] = {
+            - hurt_horizontal_velocity + math.max(hit_side_obj_char["velocity"][1],0)*0.15,
+            hit_side_obj_char["velocity"][2]
+        }
+        return
+    end
+    if (hurt_horizontal_velocity >= 0 and hit_side_obj_char["collision_move_available"][1] == 0)
+    or (hurt_horizontal_velocity <= 0 and hit_side_obj_char["collision_move_available"][2] == 0) then
+        return
+    end
+    if FD_block then
+        hit_side_obj_char["friction"] = hurt_horizontal_friction
+        -- hit_side_obj_char["gravity"] = hit_side_obj_char["gravity"]
+        hit_side_obj_char["velocity"] = {
+            - 0.5*hurt_horizontal_velocity + math.max(hit_side_obj_char["velocity"][1],0)*0.15,
+            hit_side_obj_char["velocity"][2]
+        }
+        return
+    end
+end
+function common_game_scene_char_apply_hurt_velocity_sub_hurt_side(
+    hit_side_obj_char,hurt_side_obj_char,
+    hurt_horizontal_velocity,hurt_horizontal_friction,
+    hurt_vertical_velocity,hurt_vertical_gravity,
+    FD_block
+)
+    if (hurt_horizontal_velocity >= 0 and hit_side_obj_char["collision_move_available"][1] == 0)
+    or (hurt_horizontal_velocity <= 0 and hit_side_obj_char["collision_move_available"][2] == 0) then
+        hurt_horizontal_velocity = FD_block and hurt_horizontal_velocity*1.5 or hurt_horizontal_velocity
+    end
+    hurt_side_obj_char["friction"] = hurt_horizontal_friction
+    hurt_side_obj_char["gravity"] = hurt_vertical_gravity*hurt_side_obj_char["gravity_correction"]
+    if (hurt_horizontal_velocity >= 0 and hurt_side_obj_char["collision_move_available"][2] == 0)
+    or (hurt_horizontal_velocity <= 0 and hurt_side_obj_char["collision_move_available"][1] == 0) then
+        hurt_side_obj_char["velocity"] = {0,hurt_vertical_velocity}
+    else
+        hurt_side_obj_char["velocity"] =
+        {hurt_horizontal_velocity + hurt_side_obj_char["velocity"][1]*0.15,hurt_vertical_velocity}
+    end
+end
 function common_game_scene_projectile_apply_damage(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,block_or_hurt,FD_block
 )
@@ -1488,46 +1581,6 @@ function common_game_scene_projectile_apply_damage(
             )
     end
 end
-function common_game_scene_char_apply_hurt_velocity(
-    hit_side_obj_char,hurt_side_obj_char,FD_block,
-    hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-    hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-    fix_direction
-)
-    hurt_horizontal_velocity = fix_direction
-    and hit_side_obj_char[5]*hurt_horizontal_velocity*hurt_side_obj_char["horizontal_velocity_correction"]
-    or common_game_scene_get_character_hurt_direction(
-        hit_side_obj_char,hurt_side_obj_char,hurt_horizontal_velocity
-    )*hurt_side_obj_char["horizontal_velocity_correction"]
-    common_game_scene_char_apply_hurt_velocity_sub_hit_side(
-        hit_side_obj_char,hurt_side_obj_char,
-        hurt_horizontal_friction,hurt_horizontal_velocity,
-        FD_block
-    )
-    common_game_scene_char_apply_hurt_velocity_sub_hurt_side(
-        hit_side_obj_char,hurt_side_obj_char,
-        hurt_horizontal_velocity,hurt_horizontal_friction,
-        hurt_vertical_velocity,hurt_vertical_gravity,
-        FD_block
-    )
-    hurt_side_obj_char["horizontal_velocity_correction"] =
-    hurt_side_obj_char["horizontal_velocity_correction"]*hurt_horizontal_velocity_correction
-    hurt_side_obj_char["gravity_correction"] = hurt_side_obj_char["gravity_correction"]*hurt_vertical_gravity_correction
-end
-function common_game_scene_char_apply_knockdown_velocity(
-    hit_side_obj_char,hurt_side_obj_char,
-    hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-    hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction
-)
-    hurt_horizontal_velocity =
-    hurt_side_obj_char[5]*hurt_horizontal_velocity*hurt_side_obj_char["horizontal_velocity_correction"]
-    hurt_side_obj_char["friction"] = hurt_horizontal_friction
-    hurt_side_obj_char["gravity"] = hurt_vertical_gravity*hurt_side_obj_char["gravity_correction"]
-    hurt_side_obj_char["velocity"] = {hurt_horizontal_velocity,hurt_vertical_velocity}
-    hurt_side_obj_char["gravity_correction"] = hurt_side_obj_char["gravity_correction"]*hurt_vertical_gravity_correction
-    hurt_side_obj_char["horizontal_velocity_correction"] =
-    hurt_side_obj_char["horizontal_velocity_correction"]*hurt_horizontal_velocity_correction
-end
 function common_game_scene_projectile_apply_hurt_velocity(
     hit_side_obj_char,hurt_side_obj_char,projectile,
     hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
@@ -1554,58 +1607,6 @@ function common_game_scene_projectile_apply_hurt_velocity(
     hurt_side_obj_char["gravity_correction"] = hurt_side_obj_char["gravity_correction"]*hurt_vertical_gravity_correction
     hurt_side_obj_char["horizontal_velocity_correction"] =
     hurt_side_obj_char["horizontal_velocity_correction"]*hurt_horizontal_velocity_correction
-end
-function common_game_scene_char_apply_hurt_velocity_sub_hit_side(
-    hit_side_obj_char,hurt_side_obj_char,
-    hurt_horizontal_friction,hurt_horizontal_velocity,
-    FD_block
-)
-    if (hurt_horizontal_velocity >= 0 and hurt_side_obj_char["collision_move_available"][2] == 0)
-    or (hurt_horizontal_velocity <= 0 and hurt_side_obj_char["collision_move_available"][1] == 0) then
-        if FD_block then
-            hurt_horizontal_velocity = hurt_horizontal_velocity*1.5
-        end
-        hit_side_obj_char["friction"] = hurt_horizontal_friction
-        -- hit_side_obj_char["gravity"] = hit_side_obj_char["gravity"]
-        hit_side_obj_char["velocity"] = {
-            - hurt_horizontal_velocity + math.max(hit_side_obj_char["velocity"][1],0)*0.15,
-            hit_side_obj_char["velocity"][2]
-        }
-        return
-    end
-    if (hurt_horizontal_velocity >= 0 and hit_side_obj_char["collision_move_available"][1] == 0)
-    or (hurt_horizontal_velocity <= 0 and hit_side_obj_char["collision_move_available"][2] == 0) then
-        return
-    end
-    if FD_block then
-        hit_side_obj_char["friction"] = hurt_horizontal_friction
-        -- hit_side_obj_char["gravity"] = hit_side_obj_char["gravity"]
-        hit_side_obj_char["velocity"] = {
-            - 0.5*hurt_horizontal_velocity + math.max(hit_side_obj_char["velocity"][1],0)*0.15,
-            hit_side_obj_char["velocity"][2]
-        }
-        return
-    end
-end
-function common_game_scene_char_apply_hurt_velocity_sub_hurt_side(
-    hit_side_obj_char,hurt_side_obj_char,
-    hurt_horizontal_velocity,hurt_horizontal_friction,
-    hurt_vertical_velocity,hurt_vertical_gravity,
-    FD_block
-)
-    if (hurt_horizontal_velocity >= 0 and hit_side_obj_char["collision_move_available"][1] == 0)
-    or (hurt_horizontal_velocity <= 0 and hit_side_obj_char["collision_move_available"][2] == 0) then
-        hurt_horizontal_velocity = FD_block and hurt_horizontal_velocity*1.5 or hurt_horizontal_velocity
-    end
-    hurt_side_obj_char["friction"] = hurt_horizontal_friction
-    hurt_side_obj_char["gravity"] = hurt_vertical_gravity*hurt_side_obj_char["gravity_correction"]
-    if (hurt_horizontal_velocity >= 0 and hurt_side_obj_char["collision_move_available"][2] == 0)
-    or (hurt_horizontal_velocity <= 0 and hurt_side_obj_char["collision_move_available"][1] == 0) then
-        hurt_side_obj_char["velocity"] = {0,hurt_vertical_velocity}
-    else
-        hurt_side_obj_char["velocity"] =
-        {hurt_horizontal_velocity + hurt_side_obj_char["velocity"][1]*0.15,hurt_vertical_velocity}
-    end
 end
 -- game_speed
 -- game_speed_application 槽位:
@@ -1901,8 +1902,14 @@ function common_game_scene_load_camera_enclose_anim_counter_ver3()
     anim["nil_mark"] = false
     return anim
 end
+-- friction
+function common_game_scene_reset_velocity_by_ground_friction(obj_char)
+    if obj_char["friction"] == 1 then
+        obj_char["velocity"][1] = 0
+    end
+end
 -- countdown
-function common_update_game_scene_char_hitstop_countdown(obj_char)
+function common_game_scene_update_char_hitstop_countdown(obj_char)
     if obj_char["hit_hurt_blockstop_countdown"] > 1 then
         obj_char["hit_hurt_blockstop_countdown"] = obj_char["hit_hurt_blockstop_countdown"] - 1
     else
@@ -1910,7 +1917,7 @@ function common_update_game_scene_char_hitstop_countdown(obj_char)
         obj_char["hit_hurt_block_slowdown_countdown"] = 0
     end
 end
-function common_update_game_scene_char_blockstop_hurtstop_countdown(obj_char)
+function common_game_scene_update_char_blockstop_hurtstop_countdown(obj_char)
     if obj_char["hit_hurt_blockstop_countdown"] > 1 then
         obj_char["hit_hurt_blockstop_countdown"] = obj_char["hit_hurt_blockstop_countdown"] - 1
         point_linear_animator(
@@ -1935,7 +1942,7 @@ function common_update_game_scene_char_blockstop_hurtstop_countdown(obj_char)
         obj_char["hurtstop_wiggle_current_y"] = 0
     end
 end
-function common_update_game_scene_char_game_speed_abnormal_realtime_countdown(obj_char)
+function common_game_scene_update_char_game_speed_abnormal_realtime_countdown(obj_char)
     if obj_char["game_speed_force_0_countdown"] >= 1 then
         obj_char["game_speed_force_0_countdown"] = obj_char["game_speed_force_0_countdown"] - 1
         return
@@ -1953,12 +1960,6 @@ function common_update_game_scene_char_game_speed_abnormal_realtime_countdown(ob
             obj_char["game_speed_subframe"] = 1
             obj_char["game_speed_abnormal_realtime_countdown"] = 0
         end
-    end
-end
--- friction
-function common_game_scene_reset_velocity_by_ground_friction(obj_char)
-    if obj_char["friction"] == 1 then
-        obj_char["velocity"][1] = 0
     end
 end
 -- scene_init
@@ -2019,5 +2020,5 @@ function common_game_scene_init_chars_trainning()
         obj_char_game_scene_char_RP["brightness_overdrive_const"] = -0.3
         obj_char_game_scene_char_RP["contrast"] = 1
     end
-    preset_game_scene_training()
+    preset_game_scene()
 end
