@@ -164,11 +164,13 @@ function love.update()
 	-- 内存上限: 数据化后的 op 表常驻约 20MB, 原来 10MB 会导致每帧都全量 GC(~15ms)
 	set_nuGC(0.001,48,true)
 	DEBUG_GC_TIME = love.timer.getTime() - gc_time
-	-- trainning_mode_debug_low_ver/change_later
+	-- 根据GAME_MODE分配的独特逻辑
 	if GAME_MODE == 0 then
-
-	end
-	if GAME_MODE == 5 then
+	elseif GAME_MODE == 1 then
+	elseif GAME_MODE == 2 then
+	elseif GAME_MODE == 3 then
+	elseif GAME_MODE == 4 then
+	elseif GAME_MODE == 5 then
 		manual_debug_set_pause()
 		manual_debug_set_show_info()
 		manual_debug_set_show_hitbox()
@@ -180,8 +182,7 @@ function love.update()
 		manual_debug_set_recovery()
 		manual_debug_set_throw_clash()
 		manual_debug_set_spawn_pos()
-	end
-	if GAME_MODE == 6 then
+	elseif GAME_MODE == 6 then
 		-- 小键盘 0: 手动关闭游戏(区分人为关闭和异常退出)
 		if love.keyboard.isDown("kp0") then
 			if type(network_dump_input_trace) == "function" then
