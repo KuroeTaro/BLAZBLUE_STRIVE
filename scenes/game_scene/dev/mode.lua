@@ -40,7 +40,7 @@ local MODE_UPDATE = {
     -- 开发者手动测试: 训练模式 + manual_test 里的全套调试功能
     -- (manual_test 只允许在 GAME_MODE_DEV_MANUAL 下使用)
     [GAME_MODE_DEV_MANUAL] = function()
-        DEV_debug_game_scene_dev_set_update()
+        DEV_debug_game_scene_set_update()
     end,
     -- 开发者用例测试: 小键盘 - 手动退出(区分人为关闭/异常退出)
     [GAME_MODE_DEV_CASE] = function()

@@ -1,25 +1,18 @@
 -- setup force hot compilation
 require("jit.opt").start("hotloop=1","hotexit=120")
--- ---- 模式变量: 启动时一次决定, 之后只读(配置加载前先定 DEV_MODE) ----
--- DEV_MODE 决定要不要加载 dev 模块; GAME_MODE 的具体取值在 love.load 里定
-DEV_MODE = (os.getenv("DEV_MODE") == "1")
--- GAME_MODE 的默认值: 不在任何 game_scene 模式; 进入场景前必须被 start_scene / 启动流程改写
-GAME_MODE = -1
----- include required modules
 require("advance_require_functions")
 require("draw_general_use_functions")
 require_all_in_folder("update_general_use_functions")
+require_all_in_folder("scenes/_scene_config")
+require_all_in_folder("scenes/load_scene")
+require_all_init_load_function()
 if DEV_MODE then
 	require("scenes.game_scene.dev.manual_test.debug")
 end
--- 加载计时(调试用,见 update_general_use_functions/thread_load.lua):
--- 之后的 require 超过阈值就打印;单次 draw / rectangle 超过阈值也打印(慢绘制探针)
 if DEV_MODE and DEBUG_ORDER_LOAD_TIMING then
 	debug_wrap_require()
 	debug_wrap_draw()
 end
-require_all_in_folder("scenes/load_scene")
-require_all_init_load_function()
 -- int main()/mandatory entry point
 function love.run()
 	if love.load then love.load(love.arg.parseGameArguments(arg),arg) end
@@ -105,8 +98,6 @@ end
 function love.load()
 	-- 启动时的暖机(见 update_general_use_functions/warm_up.lua)
 	init_warm_up()
-	-- 所有可调配置都在 scenes/_scene_config 下,启动时一次性全部加载
-	require_all_in_folder("scenes/_scene_config")
 	-- 模式分发模块依赖 _scene_config 里的 GAME_MODE_* 常量, 必须配置加载后再 require
 	if DEV_MODE then
 		require("scenes.game_scene.dev.mode")
@@ -168,11 +159,11 @@ function love.update()
 	end
 	-- 回滚自检接管: 进入 game_scene 主循环后由 selftest 自己推进仿真
 	local selftest_takeover = NETWORK_SELF_TEST_MODE
-		and rawget(_G,"dev_test_network_selftest_should_takeover") ~= nil
-		and dev_test_network_selftest_should_takeover()
+		and rawget(_G,"DEV_test_network_selftest_should_takeover") ~= nil
+		and DEV_test_network_selftest_should_takeover()
 	local vfxtest_takeover = NETWORK_VFX_TEST_MODE
-		and rawget(_G,"dev_test_network_vfxtes_should_takeover") ~= nil
-		and dev_test_network_vfxtes_should_takeover()
+		and rawget(_G,"DEV_test_network_vfxtes_should_takeover") ~= nil
+		and DEV_test_network_vfxtes_should_takeover()
 	-- input
 	if not selftest_takeover and not vfxtest_takeover then
 		update_input()
@@ -180,9 +171,9 @@ function love.update()
 	if (not DEV_MODE) or (not DEBUG_PAUSE) then
 		update_record_game_duration()
 		if selftest_takeover then
-			dev_test_network_selftest_update()
+			DEV_test_network_selftest_update()
 		elseif vfxtest_takeover then
-			dev_test_network_vfxtes_update()
+			DEV_test_network_vfxtes_update()
 		else
 			current_update_block()
 		end
@@ -198,11 +189,11 @@ function love.draw()
 	current_draw_block()
 	if DEV_MODE and DEBUG_INFO_SHOWS then
 		love.graphics.setColor(0,0,0,0.5)
-		debug_game_scene_dev_draw_debug_info_all(2,2)
-		debug_game_scene_dev_draw_debug_info_all(0,2)
-		debug_game_scene_dev_draw_debug_info_all(2,0)
-		debug_game_scene_dev_draw_debug_info_all(0,0)
+		DEV_debug_game_scene_dev_draw_debug_info_all(2,2)
+		DEV_debug_game_scene_dev_draw_debug_info_all(0,2)
+		DEV_debug_game_scene_dev_draw_debug_info_all(2,0)
+		DEV_debug_game_scene_dev_draw_debug_info_all(0,0)
 		love.graphics.setColor(1,1,1,1)
-		debug_game_scene_dev_draw_debug_info_all(1,1)
+		DEV_debug_game_scene_dev_draw_debug_info_all(1,1)
 	end
 end

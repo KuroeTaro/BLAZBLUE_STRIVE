@@ -582,7 +582,7 @@ function update_game_scene_simulation_body()
     -- HUD 是表现层, 在 update_game_scene_presentation 里更新(不参与回滚)
     -- 更新角色DEBUG信息(只在开发者模式; 两端构建相同 => 推进一致, 不影响回滚)
     if DEV_MODE then
-        debug_game_scene_dev_frame_update(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
+        DEV_debug_game_scene_dev_frame_update(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     end
 end
 function update_game_scene_wallbreak()

@@ -1,5 +1,7 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
+local protocol = require("scenes.game_scene.network.protocol")
+local replay = require("scenes.game_scene.network.replay")
 -- 开发者模块只在 DEV_MODE 加载; 发行模式完全不碰 dev 代码
 local dev_diag = nil
 if DEV_MODE then
@@ -12,7 +14,7 @@ if DEV_MODE then
         require("scenes.game_scene.dev.case_test.vfxtest")
     end
 end
-local function dev_enabled()
+local function DEV_enabled()
     return dev_diag ~= nil and game_scene_dev_enabled()
 end
 -- 联机运行参数: 启动时从环境变量读一次, 功能函数只读这张表
@@ -45,6 +47,9 @@ function network_new()
         root_hash = {},
         input = {L = {},R = {}},
         input_hold = {L = 0,R = 0},
+        -- 每帧实际参与仿真的输入(重同步/回放用; 包含预测值)
+        used_bits = {},
+        initial_snapshot = nil,
         sfx_play_count = 0,
         rollback_count = 0,
         resim_frame_count = 0,
@@ -482,7 +487,10 @@ function network_enable(online)
 end
 -- 推进一帧(唯一入口)
 function network_step()
-    if NETWORK.net ~= nil then
+    -- 全量重同步重算期间: 输入完全来自对方的日志, 不能再被网络层覆盖/触发回滚
+    local resync_replaying = NETWORK_LINK ~= nil
+        and NETWORK_LINK.state == "replaying_full"
+    if NETWORK.net ~= nil and not resync_replaying then
         local now = love.timer.getTime()
         NETWORK.net:set_frame(NETWORK.frame)
         NETWORK.net:update(now)
@@ -522,6 +530,8 @@ function network_step()
             NETWORK.sim_rng = network_rng_new(0x13572468)
         end
         NETWORK.snapshot[0] = network_snapshot_world(0)
+        -- 全量重同步需要回到第 0 帧, 这里单独留一份不被 GC 的初始快照
+        NETWORK.initial_snapshot = NETWORK.snapshot[0]
     end
     local frame = NETWORK.frame + 1
     NETWORK.frame = frame
@@ -541,12 +551,20 @@ function network_step()
     end
     network_fx_rng_reseed(frame,0)
     network_input_apply(frame)
+    -- 记录本帧实际参与仿真的输入(含预测值): 重连重同步和回放都用这一份
+    NETWORK.used_bits[frame] = {
+        network_input_get("L",frame),
+        network_input_get("R",frame),
+    }
+    if replay.is_active() then
+        replay.record(frame, NETWORK.used_bits[frame][1], NETWORK.used_bits[frame][2])
+    end
     network_events_begin(frame)
     NETWORK.capture_events = true
     update_game_scene_simulation()
     NETWORK.capture_events = false
     network_stamp_vfx(frame)
-    if dev_enabled() then
+    if DEV_enabled() then
         dev_diag.dev_after_step(frame)
     end
     NETWORK.last_event_count = network_events_count(frame)
@@ -560,13 +578,13 @@ function network_step()
             tostring(NETWORK_MATCH_SIDE), tostring(NETWORK.local_side),
             ctrl_name("L"), ctrl_name("R")))
     end
-    if dev_enabled() then
+    if DEV_enabled() then
         dev_diag.dev_before_snapshot(frame)
     end
     NETWORK.snapshot[frame] = network_snapshot_world(frame)
     if frame % 60 == 0 then
         NETWORK.snap_hash[frame] = network_hash_snapshot(NETWORK.snapshot[frame])
-        if dev_enabled() then
+        if DEV_enabled() then
             NETWORK.root_hash[frame] = dev_diag.hash_roots_live()
         end
     end
@@ -634,7 +652,7 @@ function network_step()
                             print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                 f, math.floor(final_hash) % 4294967296, remote))
                         end
-                        if dev_enabled() then
+                        if DEV_enabled() then
                             dev_diag.dev_on_desync(f)
                         end
                     end
@@ -695,6 +713,168 @@ function network_link_reset()
     network_link_hud_set("connected")
 end
 
+-- ===== 重连后的帧对齐/全量重同步 =====
+-- 协议:
+--   RESYNC_REQ(frame,hash): 我在 frame, 你这一帧的 hash 是多少
+--   收到后若 hash 一致: 帧号大的一方把 used_bits 补发过去(RESYNC_INPUT)
+--   落后一方拿到输入后从自己当前帧逐帧重算追平(network_step 复用已知输入)
+--   hash 不一致(或快照已滚出窗口): 无法增量对齐, 直接判超时
+local RESYNC_INPUT_BATCH = 48
+
+local function network_send_pkt(data)
+    if NETWORK.net ~= nil then
+        NETWORK.net:send_raw(data)
+    end
+end
+
+local function network_hash_u32(frame)
+    local snap = NETWORK.snapshot[frame]
+    if snap == nil then
+        return nil
+    end
+    return math.floor(network_hash_snapshot(snap)) % 4294967296
+end
+
+function network_resync_send_req()
+    local h = network_hash_u32(NETWORK.frame)
+    if h == nil then
+        return
+    end
+    network_send_pkt(protocol.pkt_resync_req(NETWORK.net:next_seq(), NETWORK.frame, h))
+end
+
+-- 对方在对齐帧 frame: 若我这一帧的 hash 一致, 负责把之后的输入补给它
+function network_resync_on_req(frame, hash)
+    local link = NETWORK_LINK
+    local mine = NETWORK.frame
+    local my_hash = network_hash_u32(frame)
+    if my_hash == nil or my_hash ~= hash then
+        print(string.format("[net] 增量对齐失败: 帧 %d 状态不一致 local=%s remote=%s, 转全量重同步",
+            frame, tostring(my_hash), tostring(hash)))
+        if mine > frame then
+            -- 我领先: 我是权威状态, 把我的输入日志全发给对方, 让对方重算
+            network_resync_on_reset_req()
+        else
+            -- 我落后: 向对方要全量输入日志
+            link.state = "requesting_full"
+            link.last_req = nil
+            network_resync_send_reset_req()
+        end
+        return
+    end
+    if mine == frame then
+        network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), frame))
+        link.state = "connected"
+        network_link_hud_set("connected")
+        return
+    end
+    if mine > frame then
+        link.serve = {from = frame, to = mine, next = frame + 1}
+        print(string.format("[net] resync: 对齐到帧 %d, 补发输入到 %d", frame, mine))
+        return
+    end
+    -- 我落后: 主动把自己的对齐请求发过去, 让对方断
+    if link.last_req == nil or love.timer.getTime() - link.last_req > 0.25 then
+        link.last_req = love.timer.getTime()
+        network_resync_send_req()
+    end
+end
+
+-- 收到补发的输入: 写入输入表, 由 network_update 逐帧重算追平
+function network_resync_on_input(from, hash, entries)
+    local link = NETWORK_LINK
+    if NETWORK_OPTIONS.log then
+        print(string.format("[net] resync: 收到输入 %d..%d", from + 1, from + #entries))
+    end
+    for i,bits in ipairs(entries) do
+        local f = from + i
+        NETWORK.input["L"][f] = bits[1]
+        NETWORK.input["R"][f] = bits[2]
+    end
+    link.state = "resyncing"
+    link.target = from + #entries
+    link.last_input_at = love.timer.getTime()
+end
+
+function network_resync_on_ack(frame)
+    local link = NETWORK_LINK
+    link.serve = nil
+    if link.state ~= "connected" then
+        link.state = "connected"
+        link.since = 0
+        network_link_hud_set("connected")
+    end
+end
+
+-- ===== 全量重同步: 从第 0 帧用对方的输入日志重算 =====
+local RESYNC_FULL_BATCH = 48
+
+function network_resync_send_reset_req()
+    network_send_pkt(protocol.pkt_resync_reset_req(NETWORK.net:next_seq()))
+end
+
+-- 对方要求全量: 冻结并把 1..当前帧 的输入按批发过去(定时重发直到 ACK)
+function network_resync_on_reset_req()
+    local link = NETWORK_LINK
+    link.state = "serving_full"
+    link.full_to = NETWORK.frame
+    link.last_full_send = nil
+    network_link_hud_set("reconnecting")
+    print(string.format("[net] 全量重同步: 发送 1..%d 的输入", link.full_to))
+end
+
+-- 收到全量输入: 回到第 0 帧开始重算, 追平后恢复
+function network_resync_on_reset(from, to, entries)
+    local link = NETWORK_LINK
+    link.full_log = link.full_log or {}
+    for i,bits in ipairs(entries) do
+        link.full_log[from + i] = bits
+    end
+    link.full_to = to
+    if link.replay_started ~= true then
+        link.replay_started = true
+        if NETWORK.initial_snapshot == nil then
+            print("[net] 全量重同步失败: 没有第 0 帧快照")
+            link.state = "timeout"
+            network_link_hud_set("timeout")
+            return
+        end
+        network_restore_world(NETWORK.initial_snapshot)
+        NETWORK.frame = 0
+        NETWORK.input["L"] = {}
+        NETWORK.input["R"] = {}
+        NETWORK.used_bits = {}
+        NETWORK.hash = {}
+        NETWORK.snap_hash = {}
+        NETWORK.snapshot = {[0] = network_snapshot_world(0)}
+        print(string.format("[net] 全量重同步: 从第 0 帧重算到 %d", to))
+    end
+    link.state = "replaying_full"
+end
+
+-- 把 serve 区间内的输入按批发出去(发两遍降低丢包影响)
+local function network_resync_pump_serve()
+    local link = NETWORK_LINK
+    local s = link.serve
+    if s == nil then
+        return
+    end
+    while s.next <= s.to do
+        local entries = {}
+        local last = math.min(s.to, s.next + RESYNC_INPUT_BATCH - 1)
+        for f = s.next,last do
+            local b = NETWORK.used_bits[f]
+            entries[#entries + 1] = b or {0,0}
+        end
+        local pkt = protocol.pkt_resync_input(NETWORK.net:next_seq(),
+            s.next - 1, network_hash_u32(s.from) or 0, entries)
+        network_send_pkt(pkt)
+        network_send_pkt(pkt)
+        s.next = last + 1
+    end
+    link.serve = nil
+end
+
 -- 冻结期间只收包/维持握手, 不推进仿真
 local function network_poll_only()
     if NETWORK.net == nil then
@@ -731,25 +911,115 @@ function network_update()
     end
     local now = love.timer.getTime()
     local link = NETWORK_LINK
+
+    -- 全量重同步: 不停地向对方要输入日志
+    if link.state == "requesting_full" then
+        network_poll_only()
+        if link.last_req == nil or (now - link.last_req) > 0.3 then
+            link.last_req = now
+            network_resync_send_reset_req()
+        end
+        return
+    end
+
+    -- 全量重同步: 我方作为发送方, 冻结并把输入日志发过去
+    if link.state == "serving_full" then
+        network_poll_only()
+        if link.last_full_send == nil or (now - link.last_full_send) > 0.4 then
+            link.last_full_send = now
+            local to = link.full_to or 0
+            local f = 1
+            while f <= to do
+                local last = math.min(to, f + RESYNC_FULL_BATCH - 1)
+                local entries = {}
+                for k = f,last do
+                    entries[#entries + 1] = NETWORK.used_bits[k] or {0,0}
+                end
+                local pkt = protocol.pkt_resync_reset(NETWORK.net:next_seq(), f - 1, to, entries)
+                network_send_pkt(pkt)
+                network_send_pkt(pkt)
+                f = last + 1
+            end
+        end
+        return
+    end
+
+    -- 全量重同步: 从第 0 帧用对方输入重算
+    if link.state == "replaying_full" then
+        network_poll_only()
+        local target = link.full_to or NETWORK.frame
+        local n = 0
+        while n < 16 and NETWORK.frame < target do
+            local nf = NETWORK.frame + 1
+            local b = link.full_log and link.full_log[nf]
+            if b == nil then
+                break
+            end
+            NETWORK.input["L"][nf] = b[1]
+            NETWORK.input["R"][nf] = b[2]
+            network_step()
+            n = n + 1
+        end
+        if NETWORK.frame >= target then
+            link.state = "connected"
+            link.since = 0
+            link.full_log = nil
+            link.replay_started = nil
+            network_link_hud_set("connected")
+            -- 对齐后清掉网络层遗留的帧号/回滚请求, 避免立刻又触发回滚
+            NETWORK.net:set_frame(NETWORK.frame)
+            NETWORK.net.remote_max = NETWORK.frame
+            NETWORK.net.rollback_frame = nil
+            network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), NETWORK.frame))
+            print(string.format("[net] 全量重同步完成: 帧 %d", NETWORK.frame))
+        end
+        return
+    end
+
+    -- 重同步中: 用收到的输入逐帧重算, 追平后恢复
+    if link.state == "resyncing" then
+        network_poll_only()
+        local target = link.target or NETWORK.frame
+        local n = 0
+        while n < 8 and NETWORK.frame < target do
+            network_step()
+            n = n + 1
+        end
+        if NETWORK.frame >= target then
+            link.state = "connected"
+            link.since = 0
+            link.serve = nil
+            network_link_hud_set("connected")
+            network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), NETWORK.frame))
+            print(string.format("[net] resync 完成: 追到帧 %d", NETWORK.frame))
+        end
+        return
+    end
+
     if link.state == "connected" then
         if NETWORK.net:silent_time(now) > NETWORK_LINK_RECONNECT_AFTER then
             link.state = "reconnecting"
             link.since = now
+            link.last_req = nil
             network_link_hud_set("reconnecting")
             return
         end
         network_step_with_catchup()
         return
     end
+
     -- 断线中: 冻结仿真, 只收包
     network_poll_only()
-    if NETWORK.net:silent_time(now) <= NETWORK_LINK_RECONNECT_AFTER then
-        link.state = "connected"
-        network_link_hud_set("connected")
+    if link.state == "timeout" then
         return
     end
-    if link.state == "reconnecting"
-    and (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
+    -- 对方回来了: 立刻发对齐请求(同帧会直接 ACK 回到 connected)
+    if link.last_req == nil or (now - link.last_req) > 0.25 then
+        link.last_req = now
+        network_resync_send_req()
+    end
+    network_resync_pump_serve()
+    if (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
         link.state = "timeout"
         network_link_hud_set("timeout")
         if NETWORK_OPTIONS.log then
@@ -765,14 +1035,14 @@ function network_snapshot_gc()
     for f in pairs(NETWORK.snapshot) do
         if f < oldest and f < (NETWORK.confirmed_frame or 0) - 2 then
             if f % 60 == 0 then
-                if dev_enabled() then
+                if DEV_enabled() then
                     dev_diag.dev_gc_per60(f)
                 end
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
                 -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
                 NETWORK.snap_hash[f] = network_hash_snapshot(NETWORK.snapshot[f])
             end
-            if dev_enabled() then
+            if DEV_enabled() then
                 dev_diag.dev_gc(f)
             end
             NETWORK.snapshot[f] = nil
@@ -802,6 +1072,11 @@ function network_resim_frames(from,to)
         NETWORK.frame = frame
         network_fx_rng_reseed(frame,0)
         network_input_apply(frame)
+        -- 重算也要刷新 used_bits: 全量重同步/回放依赖"最终状态用的那一组输入"
+        NETWORK.used_bits[frame] = {
+            network_input_get("L",frame),
+            network_input_get("R",frame),
+        }
         network_events_begin(frame)
         NETWORK.capture_events = true
         update_game_scene_simulation()
@@ -866,15 +1141,20 @@ function network_poll()
     NETWORK.net:apply_to(NETWORK.input, NETWORK.net.remote_side)
 end
 -- 场景 preset 时调用: 重建根集/随机流
+-- 回放入口(场景 unload 时调用)
+function network_replay_finish()
+    replay.finish()
+end
+
 function network_scene_preset()
     network_new()
     network_init()
     network_link_reset()
     if NETWORK_SELF_TEST_MODE then
-        dev_test_network_selftest_boot()
+        DEV_test_network_selftest_boot()
     end
     if NETWORK_VFX_TEST_MODE then
-        dev_test_network_vfxtes_boot()
+        DEV_test_network_vfxtes_boot()
     end
     if NETWORK_LOCAL_TEST_MODE then
         -- 本地训练: 强制离线
@@ -997,6 +1277,12 @@ function network_net_start_from_env()
         NETWORK.bot = true
     end
     NETWORK.net = net
+    -- 断线重连: 帧对齐/全量重同步回调
+    net.on_resync_req = network_resync_on_req
+    net.on_resync_input = network_resync_on_input
+    net.on_resync_ack = network_resync_on_ack
+    net.on_resync_reset_req = network_resync_on_reset_req
+    net.on_resync_reset = network_resync_on_reset
     NETWORK.online = true
     NETWORK.local_side = side
     -- 关键: 游戏自己的控制器分配用的是 NETWORK_MATCH_SIDE(默认写死 "L"),
@@ -1008,6 +1294,15 @@ function network_net_start_from_env()
         INPUT_SYS_CURRENT_CONTROLLER[side] = {"keyboard"}
     end
     net:start_handshake()
+    -- 回放: 联机开始就录制双方输入, 定期落盘
+    replay.start({
+        mode = GAME_MODE,
+        build = protocol.BUILD,
+        side = side,
+        char_l = CHAR_SELECT_LR["L"],
+        char_r = CHAR_SELECT_LR["R"],
+        stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
+    })
     print(string.format("[network] udp bind=%s:%s peer=%s:%s side=%s session=%08X",
         bind_ip, bind_port, peer_ip, peer_port, side, session_id))
     return true

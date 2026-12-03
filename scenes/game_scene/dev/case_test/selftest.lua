@@ -1,6 +1,6 @@
 -- 回滚自检: 同步跑一段仿真, 回滚后重算, 比较逐帧 hash / VFX 数 / 音效数
 -- 触发: 环境变量 NETWORK_SELFTEST=1, 进入 game_scene 训练模式后自动运行并退出
-function dev_test_network_selftest_boot()
+function DEV_test_network_selftest_boot()
     network_enable(false)
     -- 自检会做 60 帧深回滚, 用更大的窗口
     NETWORK.max_snapshot = 200
@@ -15,7 +15,7 @@ function dev_test_network_selftest_boot()
     end
     print("[network selftest] boot ok, roots=" .. tostring(#NETWORK.root_object_names))
 end
-function dev_test_network_selftest_should_takeover()
+function DEV_test_network_selftest_should_takeover()
     if not NETWORK or not NETWORK.selftest then
         return false
     end
@@ -33,39 +33,39 @@ function dev_test_network_selftest_should_takeover()
     end
     return true
 end
-function dev_test_network_selftest_log(line)
+function DEV_test_network_selftest_log(line)
     local st = NETWORK.selftest
     st.report[#st.report + 1] = line
     print("[network selftest] " .. line)
 end
-function dev_test_network_selftest_hash_text(h)
+function DEV_test_network_selftest_hash_text(h)
     return string.format("%08X",(h or 0) % 4294967296)
 end
-function dev_test_network_selftest_diff_roots(saved)
+function DEV_test_network_selftest_diff_roots(saved)
     local now = network_hash_roots()
     local count = 0
     for name,value in pairs(now) do
         if saved[name] ~= value then
             count = count + 1
             if count <= 8 then
-                dev_test_network_selftest_log("  diff root " .. name .. " " ..
-                    dev_test_network_selftest_hash_text(saved[name]) .. " -> " ..
-                    dev_test_network_selftest_hash_text(value))
+                DEV_test_network_selftest_log("  diff root " .. name .. " " ..
+                    DEV_test_network_selftest_hash_text(saved[name]) .. " -> " ..
+                    DEV_test_network_selftest_hash_text(value))
             end
         end
     end
-    dev_test_network_selftest_log("  diff root count=" .. count)
+    DEV_test_network_selftest_log("  diff root count=" .. count)
 end
-function dev_test_network_selftest_run()
+function DEV_test_network_selftest_run()
     local pass = 0
     local fail = 0
     local function check(name,ok,detail)
         if ok then
             pass = pass + 1
-            dev_test_network_selftest_log("PASS " .. name .. (detail and ("  " .. detail) or ""))
+            DEV_test_network_selftest_log("PASS " .. name .. (detail and ("  " .. detail) or ""))
         else
             fail = fail + 1
-            dev_test_network_selftest_log("FAIL " .. name .. (detail and ("  " .. detail) or ""))
+            DEV_test_network_selftest_log("FAIL " .. name .. (detail and ("  " .. detail) or ""))
         end
     end
     -- 0) input_sys_state 快照/恢复往返测试(验证回滚能恢复状态机)
@@ -88,7 +88,7 @@ function dev_test_network_selftest_run()
     check("settle",base > 30,string.format(
         "frame=%d state=%s hash=%s roots=%d",
         base,obj_stage_game_scene_main["state"],
-        dev_test_network_selftest_hash_text(base_hash),#NETWORK.root_object_names
+        DEV_test_network_selftest_hash_text(base_hash),#NETWORK.root_object_names
     ))
     -- 1) 20 帧, 第 4 帧把 wallbreak 命令压进队列(第 5 帧生效)
     local hashes = {}
@@ -117,7 +117,7 @@ function dev_test_network_selftest_run()
     local mid_hash = network_hash_world()
     check("restore fidelity @mid",mid_hash == hashes[mid],string.format(
         "frame=%d got %s want %s",mid,
-        dev_test_network_selftest_hash_text(mid_hash),dev_test_network_selftest_hash_text(hashes[mid])
+        DEV_test_network_selftest_hash_text(mid_hash),DEV_test_network_selftest_hash_text(hashes[mid])
     ))
     network_resim_frames(mid,last)
     local same_mid = true
@@ -127,8 +127,8 @@ function dev_test_network_selftest_run()
             same_mid = false
             if not mid_bad then
                 mid_bad = string.format("frame %d got %s want %s",frame,
-                    dev_test_network_selftest_hash_text(NETWORK.hash[frame]),
-                    dev_test_network_selftest_hash_text(hashes[frame]))
+                    DEV_test_network_selftest_hash_text(NETWORK.hash[frame]),
+                    DEV_test_network_selftest_hash_text(hashes[frame]))
             end
         end
     end
@@ -137,11 +137,11 @@ function dev_test_network_selftest_run()
     network_restore_frame(base)
     local restored = network_hash_world()
     check("restore fidelity @base",restored == base_hash,string.format(
-        "got %s want %s",dev_test_network_selftest_hash_text(restored),
-        dev_test_network_selftest_hash_text(base_hash)
+        "got %s want %s",DEV_test_network_selftest_hash_text(restored),
+        DEV_test_network_selftest_hash_text(base_hash)
     ))
     if restored ~= base_hash then
-        dev_test_network_selftest_diff_roots(base_roots)
+        DEV_test_network_selftest_diff_roots(base_roots)
     end
     check("wallbreak undone",obj_stage_game_scene_main["state"] == "main",
         string.format("state=%s",obj_stage_game_scene_main["state"]))
@@ -156,8 +156,8 @@ function dev_test_network_selftest_run()
             same_all = false
             if not all_bad then
                 all_bad = string.format("frame %d got %s want %s",frame,
-                    dev_test_network_selftest_hash_text(NETWORK.hash[frame]),
-                    dev_test_network_selftest_hash_text(hashes[frame]))
+                    DEV_test_network_selftest_hash_text(NETWORK.hash[frame]),
+                    DEV_test_network_selftest_hash_text(hashes[frame]))
             end
         end
         if (NETWORK.last_event_count or 0) ~= sfx_counts[frame]
@@ -205,8 +205,8 @@ function dev_test_network_selftest_run()
     network_restore_frame(roll2)
     check("combat restore fidelity",network_hash_world() == hashes2[roll2],string.format(
         "frame=%d got %s want %s",roll2,
-        dev_test_network_selftest_hash_text(network_hash_world()),
-        dev_test_network_selftest_hash_text(hashes2[roll2])
+        DEV_test_network_selftest_hash_text(network_hash_world()),
+        DEV_test_network_selftest_hash_text(hashes2[roll2])
     ))
     network_resim_frames(roll2,last2)
     local same2 = true
@@ -216,8 +216,8 @@ function dev_test_network_selftest_run()
             same2 = false
             if not bad2 then
                 bad2 = string.format("frame %d got %s want %s",frame,
-                    dev_test_network_selftest_hash_text(NETWORK.hash[frame]),
-                    dev_test_network_selftest_hash_text(hashes2[frame]))
+                    DEV_test_network_selftest_hash_text(NETWORK.hash[frame]),
+                    DEV_test_network_selftest_hash_text(hashes2[frame]))
             end
         end
     end
@@ -279,25 +279,25 @@ function dev_test_network_selftest_run()
             same3 = false
             if not bad3 then
                 bad3 = string.format("frame %d got %s want %s",frame,
-                    dev_test_network_selftest_hash_text(NETWORK.hash[frame]),
-                    dev_test_network_selftest_hash_text(hashes3[frame]))
+                    DEV_test_network_selftest_hash_text(NETWORK.hash[frame]),
+                    DEV_test_network_selftest_hash_text(hashes3[frame]))
             end
         end
     end
     check("moves smoke 120f",last3 - base3 == 120,string.format("%d frames",last3 - base3))
     check("moves rollback resim",same3,bad3 or string.format("%d frames",last3 - roll3))
     local audit = network_audit_world()
-    dev_test_network_selftest_log(string.format(
+    DEV_test_network_selftest_log(string.format(
         "audit: func_refs=%d userdata=%d object_refs=%d anim_refs=%d vfx=%d proj=%d",
         audit.function_refs,audit.userdata_refs,audit.object_refs,
         audit.animation_refs,audit.vfx_objects,audit.projectile_objects
     ))
-    dev_test_network_selftest_log(string.format(
+    DEV_test_network_selftest_log(string.format(
         "rollbacks=%d resim_frames=%d roots=%d vfx=%d sfx_played=%d",
         NETWORK.rollback_count,NETWORK.resim_frame_count,
         #NETWORK.root_object_names,network_count_vfx(),NETWORK.sfx_play_count
     ))
-    dev_test_network_selftest_log(string.format("RESULT pass=%d fail=%d",pass,fail))
+    DEV_test_network_selftest_log(string.format("RESULT pass=%d fail=%d",pass,fail))
     NETWORK.selftest.fail_count = fail
     if fail > 0 then
         print("[network selftest] FAILED")
@@ -305,14 +305,14 @@ function dev_test_network_selftest_run()
         print("[network selftest] ALL PASS")
     end
 end
-function dev_test_network_selftest_update()
+function DEV_test_network_selftest_update()
     local st = NETWORK.selftest
     if st.done then
         love.event.quit((st.fail_count and st.fail_count > 0) and 1 or 0)
         return
     end
     st.started = true
-    local ok,err = xpcall(dev_test_network_selftest_run,debug.traceback)
+    local ok,err = xpcall(DEV_test_network_selftest_run,debug.traceback)
     if not ok then
         print("[network selftest] ERROR " .. tostring(err))
         st.fail_count = 1

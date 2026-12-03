@@ -139,7 +139,7 @@ local function hash_roots_live()
 end
 
 -- 每帧仿真结束后: 输入日志(受 NETPLAY_UDP_INPUTLOG + 区间控制)
-function dev_after_step(frame)
+function DEV_after_step(frame)
     if O.inputlog and frame >= O.inputlog_from and frame <= O.inputlog_to then
         print(string.format("[in] f=%d L=%s R=%s confirmed=%s cmdR_right=%s cmdR_left=%s",
             frame, tostring(NETWORK.input["L"][frame]),
@@ -151,7 +151,7 @@ function dev_after_step(frame)
 end
 
 -- 快照生成前: 指定帧快照/状态转储 + 角色字段快照
-function dev_before_snapshot(frame)
+function DEV_before_snapshot(frame)
     if O.snapdump_frame ~= nil
     and frame == O.snapdump_frame + (NETWORK.max_snapshot or 10) - 1
     and NETWORK.snap_dumped ~= true then
@@ -200,7 +200,7 @@ function dev_before_snapshot(frame)
 end
 
 -- 每 60 帧: rootdump / snap_autodump
-function dev_gc_per60(f)
+function DEV_gc_per60(f)
     local world = NETWORK.snapshot[f]
     if world == nil then
         return
@@ -231,7 +231,7 @@ function dev_gc_per60(f)
 end
 
 -- 每帧 GC 前: 逐帧 hash / 指定区间快照 / 最终输入
-function dev_gc(f)
+function DEV_gc(f)
     if NETWORK.snapshot[f] == nil then
         return
     end
@@ -268,7 +268,7 @@ function dev_gc(f)
 end
 
 -- desync 确认时: 落盘该帧 root hash 与输入信息
-function dev_on_desync(f)
+function DEV_on_desync(f)
     local lines = {
         string.format("f=%d", f),
         "inpL=" .. tostring(NETWORK.input["L"][f]),
@@ -294,10 +294,10 @@ function dev_on_desync(f)
 end
 
 return {
-    dev_after_step = dev_after_step,
-    dev_before_snapshot = dev_before_snapshot,
-    dev_gc_per60 = dev_gc_per60,
-    dev_gc = dev_gc,
-    dev_on_desync = dev_on_desync,
+    dev_after_step = DEV_after_step,
+    dev_before_snapshot = DEV_before_snapshot,
+    dev_gc_per60 = DEV_gc_per60,
+    dev_gc = DEV_gc,
+    dev_on_desync = DEV_on_desync,
     hash_roots_live = hash_roots_live,
 }

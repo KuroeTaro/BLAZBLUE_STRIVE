@@ -40,6 +40,9 @@ function S.new(sock, opts)
     self.rtt = nil
     self.ping_sent = nil
     self.last_recv = -10        -- 最近一次收到有效包的时间(秒), 用于断线判定
+    -- 开发者断线注入: 联机 N 秒后丢掉 M 毫秒的收包(只影响本进程)
+    self.drop_after = tonumber(os.getenv("NETPLAY_UDP_DROP_AFTER") or "")
+    self.drop_ms = tonumber(os.getenv("NETPLAY_UDP_DROP_MS") or "")
     self.stats = {sent = 0, recv = 0, bad = 0, rollbacks = 0, predicted = 0}
     return self
 end
@@ -99,7 +102,17 @@ end
 function S:update(time_now)
     self.now = time_now
     self:flush_out()
-    local packets = self.sock:poll()
+    if self.drop_after ~= nil and self.started_at == nil and self.state == "ready" then
+        self.started_at = time_now
+    end
+    if self.started_at ~= nil and self.drop_after ~= nil and not self.drop_done
+    and time_now - self.started_at >= self.drop_after then
+        self.drop_done = true
+        self.drop_until = time_now + (self.drop_ms or 3000) / 1000
+        print(string.format("[net] 开发者断线注入: %.2fs", (self.drop_ms or 3000) / 1000))
+    end
+    local dropping = self.drop_until ~= nil and time_now < self.drop_until
+    local packets = dropping and {} or self.sock:poll()
     for _, p in ipairs(packets) do
         local pkt = protocol.decode(p.data)
         if pkt == nil then
@@ -162,6 +175,30 @@ function S:handle(pkt)
                     self.rollback_frame = inp.frame
                 end
             end
+        end
+    elseif pkt.type == T.RESYNC_REQ then
+        local req = protocol.read_resync_req(pkt)
+        if req ~= nil and self.on_resync_req ~= nil then
+            self.on_resync_req(req.frame, req.hash)
+        end
+    elseif pkt.type == T.RESYNC_INPUT then
+        local data = protocol.read_resync_input(pkt)
+        if data ~= nil and self.on_resync_input ~= nil then
+            self.on_resync_input(data.from, data.hash, data.entries)
+        end
+    elseif pkt.type == T.RESYNC_RESET_REQ then
+        if self.on_resync_reset_req ~= nil then
+            self.on_resync_reset_req()
+        end
+    elseif pkt.type == T.RESYNC_RESET then
+        local data = protocol.read_resync_reset(pkt)
+        if data ~= nil and self.on_resync_reset ~= nil then
+            self.on_resync_reset(data.from, data.to, data.entries)
+        end
+    elseif pkt.type == T.RESYNC_ACK then
+        local frame = protocol.read_resync_ack(pkt)
+        if frame ~= nil and self.on_resync_ack ~= nil then
+            self.on_resync_ack(frame)
         end
     elseif pkt.type == T.ACK then
         local ack, build = protocol.read_ack(pkt)

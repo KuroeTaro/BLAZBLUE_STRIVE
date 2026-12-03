@@ -1,3 +1,5 @@
+DEV_MODE = (os.getenv("DEV_MODE") == "1")
+GAME_MODE = -1
 -- global
 -- ===== 模式变量(启动时定好, 运行期只读) =====
 -- DEV_MODE
