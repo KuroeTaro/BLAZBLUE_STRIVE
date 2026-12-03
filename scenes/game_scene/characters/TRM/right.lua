@@ -5679,25 +5679,7 @@ function state_gate_game_scene_char_RP_from_throw_success(
         self_side_obj_char["camera_x_shake_anim"],self_side_obj_char["camera_y_shake_anim"] =
         common_game_scene_nil_load_camear_shake_anim()
         self_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
-        table.insert(
-            obj_stage_main["camera_active_application_table"],
-            function()
-                anim_stage_point_linear_game_scene_camera_enclosing = self_side_obj_char["camera_enclosing_anim"]
-                anim_stage_point_linear_game_scene_camera_shake_x = self_side_obj_char["camera_x_shake_anim"]
-                anim_stage_point_linear_game_scene_camera_shake_y = self_side_obj_char["camera_y_shake_anim"]
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_enclosing
-                )
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
-                )
-                init_point_linear_anim_without(
-                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
-                )
-                obj_camera["enclose_position_offset"] = self_side_obj_char["enclose_position_offset"]
-                obj_camera["state"] = "active"
-            end
-        )
+        network_cmd_camera(self_side_obj_char,true)
         opponent_side_obj_char["state"] = "hurt"
         opponent_side_obj_char["pushbox_opponent_collision_active"] = true
         opponent_side_obj_char["physics_lock"] = false
