@@ -66,7 +66,7 @@ local warm_up_mesh = common_particle_mesh_new(1)
 warm_up_sprite_batch:add(0,0)
 local function warm_up_record_texture(texture)
     warm_up_texture_list[#warm_up_texture_list + 1] = texture
-    if DEBUG_ORDER_LOAD_TIMING then
+    if DEV_MODE then
         DEBUG_RESOURCE_ORIGIN[texture] = warm_up_step_name
     end
 end
@@ -90,13 +90,13 @@ function warm_up_record_begin(step_name)
     warm_up_step_name = step_name
     warm_up_texture_list = {}
     warm_up_shader_list = {}
-    if DEBUG_ORDER_LOAD_TIMING then
+    if DEV_MODE then
         warm_up_texture_count_before = warm_up_get_texture_count()
     end
 end
 function warm_up_record_end()
     -- order_load 的一步结束:这一步登记的东西排进暖机队列(纹理一项,shader 各一项)
-    if DEBUG_ORDER_LOAD_TIMING then
+    if DEV_MODE then
         local unrecorded = warm_up_get_texture_count() - warm_up_texture_count_before - #warm_up_texture_list
         if unrecorded > 0 then
             print(string.format(
@@ -140,7 +140,7 @@ function warm_up_record_shader(path,blend_mode,drawable_kind,prepare,define_tabl
         end
     end
     local shader = love.graphics.newShader(source)
-    if DEBUG_ORDER_LOAD_TIMING then
+    if DEV_MODE then
         DEBUG_RESOURCE_ORIGIN[shader] = warm_up_step_name
     end
     warm_up_shader_list[#warm_up_shader_list + 1] = {

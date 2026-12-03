@@ -25,7 +25,7 @@ function run_table_order_load()
         local step_name = require_queue_step()
         DEBUG_REQUIRE_QUEUE_STEP = false
         step_time = love.timer.getTime() - step_time
-        if DEBUG_ORDER_LOAD_TIMING then
+        if DEV_MODE then
             DEBUG_ORDER_LOAD_LAST_STEP = string.format("require_queue %s %.2fms",step_name,step_time*1000)
             DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEBUG_UPDATE_COUNT
             if step_time > DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
@@ -67,7 +67,7 @@ function run_table_order_load()
                     end
                     ASSET_DATA[i]["__text"] = nil
                 end
-                if DEBUG_ORDER_LOAD_TIMING then
+                if DEV_MODE then
                     print(string.format("[thread] %2d %-56s %.2fs",i,THREAD_TABLE[i],now - THREAD_START_TIME[i]))
                 end
             end
@@ -97,7 +97,7 @@ function run_table_order_load()
         local step_time = love.timer.getTime()
         local step_name = warm_up_queue_step()
         step_time = love.timer.getTime() - step_time
-        if DEBUG_ORDER_LOAD_TIMING then
+        if DEV_MODE then
             DEBUG_ORDER_LOAD_LAST_STEP = string.format("warm_up %s %.2fms",step_name,step_time*1000)
             DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEBUG_UPDATE_COUNT
             if step_time > DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
@@ -121,7 +121,7 @@ function run_table_order_load()
             _G[ORDER_LOAD_TABLE[i]](load_order)
             warm_up_record_end()
             step_time = love.timer.getTime() - step_time
-            if DEBUG_ORDER_LOAD_TIMING then
+            if DEV_MODE then
                 debug_order_load_timing_record(i,load_order,step_time)
             end
             CURRENT_ORDER_TABLE[i] = CURRENT_ORDER_TABLE[i] + 1
@@ -129,7 +129,7 @@ function run_table_order_load()
                 CURRENT_ORDER_TABLE[i] = 0
                 LOAD_ONCE_TABLE[i] = true
                 LOADING_FUNCTION_AMOUNT = LOADING_FUNCTION_AMOUNT - 1
-                if DEBUG_ORDER_LOAD_TIMING and LOADING_FUNCTION_AMOUNT == 0 then
+                if DEV_MODE and LOADING_FUNCTION_AMOUNT == 0 then
                     debug_order_load_timing_summary()
                 end
             end
@@ -143,7 +143,7 @@ end
 function common_read_text(path)
     local text = FILE_TEXT_CACHE[path]
     if text == nil then
-        if DEBUG_ORDER_LOAD_TIMING then
+        if DEV_MODE then
             print("[text] 没有预读,主线程读盘: " .. path)
         end
         text = love.filesystem.read(path)
@@ -151,7 +151,7 @@ function common_read_text(path)
     return text
 end
 -- ---------------- 加载计时(调试用) ----------------
--- require 计时:main.lua 在 DEBUG_ORDER_LOAD_TIMING 打开时把全局 require 换成这个,超过阈值的模块打印出来:
+-- require 计时:main.lua 在 DEV_MODE 打开时把全局 require 换成这个,超过阈值的模块打印出来:
 --     [require] scenes.game_scene.characters.TRM.left            85.20ms
 -- 嵌套 require 时外层的时间包含里层;require 队列里的那一项由 run_table_order_load 打印,这里不重复打印
 function debug_wrap_require()
@@ -175,8 +175,6 @@ end
 -- 全部加载完再按总耗时从大到小打印每个 order_load 函数。
 -- 驱动可能把一部分工作(编译 / 链接 / 贴图上传)拖到 love.graphics.present 才做,这里量不到,
 -- 由 main.lua 的帧耗时打印来抓:加载中那里会带上最近执行的一步。
--- 加载/绘制计时属于开发者日志: 发行模式(DEV_MODE=false)整体关闭
-DEBUG_ORDER_LOAD_TIMING = DEV_MODE == true
 DEBUG_ORDER_LOAD_TIMING_THRESHOLD = 0.004 -- 秒,超过才打印
 DEBUG_ORDER_LOAD_LAST_STEP = ""           -- 最近执行的一步,例如 "order_load_game_scene_shader[11] 23.40ms"
 DEBUG_ORDER_LOAD_LAST_STEP_FRAME = -1     -- 执行那一步时的 DEBUG_UPDATE_COUNT
@@ -241,7 +239,7 @@ function debug_wrap_slow_call_functions()
         end
     end
 end
--- 慢绘制探针:main.lua 在 DEBUG_ORDER_LOAD_TIMING 打开时调用,把 love.graphics.draw / rectangle 包一层,
+-- 慢绘制探针:main.lua 在 DEV_MODE 打开时调用,把 love.graphics.draw / rectangle 包一层,
 -- 单次调用超过阈值就打印当时的绘制状态,用来找「第一次用某个招式卡一下」到底卡在哪个资源上:
 --     [draw] 35.20ms SpriteBatch 4096x2048 纹理:order_load_game_scene_char_LP_frames[37] shader:默认 blend:add 目标:屏幕
 -- 驱动的延迟工作(编译 shader 变体 / 让纹理常驻显存)一般在 draw call 提交时发生,会算进这一次调用;
