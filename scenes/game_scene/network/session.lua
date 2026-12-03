@@ -680,7 +680,7 @@ end
 -- 只要重新收到包/重同步完成就回到 connected
 NETWORK_LINK_RECONNECT_AFTER = 1.0   -- 秒: 超过这么久没收到包 -> 判定对方掉线
 NETWORK_LINK_TIMEOUT_AFTER = 7.0     -- 秒: 尝试重连 7s 仍没恢复 -> 判定超时断连
-NETWORK_LINK_TIMEOUT_HOLD = 7.0      -- 秒: 超时提示(已断连)显示 7s -> 自动离开场景
+NETWORK_LINK_TIMEOUT_HOLD = 2.0      -- 秒: 超时提示(已断连)显示 2s -> 自动离开场景
 NETWORK_LINK = {state = "connected", since = 0, timeout_at = nil}
 
 -- 更新断线提示 HUD(纯表现, 不参与仿真): 0=重连中, 1=超时断连
