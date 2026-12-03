@@ -384,14 +384,14 @@ function update_start_scene_ease_out()
             [0] = function()
                 load_char_select_scene_prep()
                 load_scene_prep_routine()
-                GAME_MODE = 0 -- local_training
+                GAME_MODE = GAME_MODE_LOCAL_TRAINING
                 -- 卸载所有资源 包括object anim image audio
                 unload_start_scene_all()
             end,
             [1] = function()
                 load_char_select_scene_prep()
                 load_scene_prep_routine()
-                GAME_MODE = 1 -- local_match
+                GAME_MODE = GAME_MODE_LOCAL_MATCH
                 -- 卸载所有资源 包括object anim image audio
                 unload_start_scene_all()
             end,

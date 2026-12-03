@@ -1966,18 +1966,21 @@ function common_game_scene_init_chars_trainning()
     load_game_scene_common_obj()
     load_game_scene_common_anim()
     local obj_camera = obj_stage_game_scene_camera
-    if test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["up"]) then
-        if DEBUG_TRAINNING_SPAWN_SIDE == 0 then
-            DEBUG_TRAINNING_SPAWN_SIDE = 1
-        else
-            DEBUG_TRAINNING_SPAWN_SIDE = 0
+    -- 出生点选择: 只有开发者手动测试模式才允许用方向键改(其余模式用默认中心点)
+    if game_mode_dev_training_active() then
+        if test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["up"]) then
+            if DEBUG_TRAINNING_SPAWN_SIDE == 0 then
+                DEBUG_TRAINNING_SPAWN_SIDE = 1
+            else
+                DEBUG_TRAINNING_SPAWN_SIDE = 0
+            end
+        elseif test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["down"]) then
+            DEBUG_TRAINNING_SPAWN_POS = 1
+        elseif test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["left"]) then
+            DEBUG_TRAINNING_SPAWN_POS = 0
+        elseif test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["right"]) then
+            DEBUG_TRAINNING_SPAWN_POS = 2
         end
-    elseif test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["down"]) then
-        DEBUG_TRAINNING_SPAWN_POS = 1
-    elseif test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["left"]) then
-        DEBUG_TRAINNING_SPAWN_POS = 0
-    elseif test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["right"]) then
-        DEBUG_TRAINNING_SPAWN_POS = 2
     end
     if DEBUG_TRAINNING_SPAWN_POS == 0 then
         obj_camera[1] = -1350

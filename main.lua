@@ -9,7 +9,6 @@ require("draw_general_use_functions")
 require_all_in_folder("update_general_use_functions")
 if DEV_MODE then
 	require("scenes.game_scene.dev.debug")
-	require("scenes.game_scene.dev.mode")
 end
 -- 加载计时(调试用,见 update_general_use_functions/thread_load.lua):
 -- 之后的 require 超过阈值就打印;单次 draw / rectangle 超过阈值也打印(慢绘制探针)
@@ -106,6 +105,10 @@ function love.load()
 	init_warm_up()
 	-- 所有可调配置都在 scenes/_scene_config 下,启动时一次性全部加载
 	require_all_in_folder("scenes/_scene_config")
+	-- 模式分发模块依赖 _scene_config 里的 GAME_MODE_* 常量, 必须配置加载后再 require
+	if DEV_MODE then
+		require("scenes.game_scene.dev.mode")
+	end
 	init_input()
 	-- read save data
 	read_volume_config()

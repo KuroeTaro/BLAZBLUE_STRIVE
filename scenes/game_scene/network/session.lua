@@ -635,8 +635,8 @@ function network_advance_step()
                                 f, math.floor(final_hash) % 4294967296, remote))
                         end
                         if dev_enabled() then
-            dev_diag.dev_on_desync(f)
-        end
+                            dev_diag.dev_on_desync(f)
+                        end
                     end
                     NETWORK.desync_pending[f] = nil
                 end

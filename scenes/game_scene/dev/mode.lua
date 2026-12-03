@@ -38,19 +38,19 @@ end
 -- 每帧: 按 GAME_MODE 跑对应模式的开发者逻辑
 local MODE_UPDATE = {
     -- 本地训练: 只需要调试面板的按键/开关
-    [0] = function()
+    [GAME_MODE_LOCAL_TRAINING] = function()
         DEV_debug_game_scene_dev_set_update()
     end,
     -- 本地对战: 同上
-    [1] = function()
+    [GAME_MODE_LOCAL_MATCH] = function()
         DEV_debug_game_scene_dev_set_update()
     end,
     -- 开发者手动测试: 训练模式 + 全套调试功能
-    [5] = function()
+    [GAME_MODE_DEV_MANUAL] = function()
         DEV_debug_game_scene_dev_set_update()
     end,
     -- 开发者用例测试: 小键盘 0 手动退出(区分人为关闭/异常退出)
-    [6] = function()
+    [GAME_MODE_DEV_CASE] = function()
         if love.keyboard.isDown("kp0") then
             if type(network_dump_input_trace) == "function" then
                 network_dump_input_trace()

@@ -17,8 +17,17 @@ end
 --   4 replay           回放
 --   5 dev_manual       开发者手动测试(训练模式 + 大量调试功能)
 --   6 dev_case         开发者用例测试(自检/VFX/UDP)
+-- GAME_MODE 取值常量(代码里尽量用这些名字)
+GAME_MODE_NOT_GAME_SCENE = -1
+GAME_MODE_LOCAL_TRAINING = 0
+GAME_MODE_LOCAL_MATCH = 1
+GAME_MODE_ONLINE_MATCH = 2
+GAME_MODE_ONLINE_TRAINING = 3
+GAME_MODE_REPLAY = 4
+GAME_MODE_DEV_MANUAL = 5
+GAME_MODE_DEV_CASE = 6
 if GAME_MODE == nil then
-    GAME_MODE = -1
+    GAME_MODE = GAME_MODE_NOT_GAME_SCENE
 end
 CHAR_SELECT_LR = {}
 CHAR_SELECT_LR["L"] = 4
@@ -27,11 +36,19 @@ CONTROL_METHOD = {}
 CONTROL_METHOD["L"] = 1
 CONTROL_METHOD["R"] = 1
 -- 模式判定: 代码里只认这几个, 不要再自己写 GAME_MODE == x
-function game_mode_is_training() return GAME_MODE == 0 or GAME_MODE == 3 end
-function game_mode_is_match() return GAME_MODE == 1 or GAME_MODE == 2 end
-function game_mode_is_online() return GAME_MODE == 2 or GAME_MODE == 3 end
-function game_mode_is_dev() return GAME_MODE == 5 or GAME_MODE == 6 end
-function game_mode_is_dev_manual() return GAME_MODE == 5 end
+function game_mode_is_training()
+    return GAME_MODE == GAME_MODE_LOCAL_TRAINING or GAME_MODE == GAME_MODE_ONLINE_TRAINING
+end
+function game_mode_is_match()
+    return GAME_MODE == GAME_MODE_LOCAL_MATCH or GAME_MODE == GAME_MODE_ONLINE_MATCH
+end
+function game_mode_is_online()
+    return GAME_MODE == GAME_MODE_ONLINE_MATCH or GAME_MODE == GAME_MODE_ONLINE_TRAINING
+end
+function game_mode_is_dev()
+    return GAME_MODE == GAME_MODE_DEV_MANUAL or GAME_MODE == GAME_MODE_DEV_CASE
+end
+function game_mode_is_dev_manual() return GAME_MODE == GAME_MODE_DEV_MANUAL end
 -- 开发者训练用的假人/挂机控制是否生效: 只在开发者手动测试模式下有效
 function game_mode_dev_training_active()
     return DEV_MODE and GAME_MODE == 5
