@@ -1,77 +1,4 @@
-function manual_debug_set_pause()
-    local switch =
-    {
-        ["Released"] = function()
-            if love.keyboard.isDown("f1") or test_input_sys_press(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["back"]) then
-                if not DEBUG_PAUSE then
-                    DEBUG_PAUSE = true
-                else
-                    DEBUG_PAUSE = false
-                end
-                DEBUG_PAUSE_STATE = "Pressing"
-            end
-        end,
-        ["Releasing"] = function()
-            if love.keyboard.isDown("f1") or test_input_sys_press(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["back"]) then
-                DEBUG_PAUSE_STATE = "Pressing"
-            else
-                DEBUG_PAUSE_STATE = "Released"
-            end
-        end,
-        ["Pressing"] = function()
-            if love.keyboard.isDown("f1") or test_input_sys_press(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["back"]) then
-                DEBUG_PAUSE_STATE = "Holding"
-            else
-                DEBUG_PAUSE_STATE = "Releasing"
-            end
-        end,
-        ["Holding"] = function()
-            if (not love.keyboard.isDown("f1")) or
-            (not test_input_sys_press(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["back"])) then
-                DEBUG_PAUSE_STATE = "Releasing"
-            end
-        end
-    }
-    local this_function = switch[DEBUG_PAUSE_STATE]
-    if this_function then this_function() end
-end
-function manual_debug_set_show_info()
-    local switch =
-    {
-        ["Released"] = function()
-            if love.keyboard.isDown("f2") then
-                DEBUG_INFO_SHOWS_STATE = "Pressing"
-                if not DEBUG_INFO_SHOWS then
-                    DEBUG_INFO_SHOWS = true
-                else
-                    DEBUG_INFO_SHOWS = false
-                end
-            end
-        end,
-        ["Releasing"] = function()
-            if love.keyboard.isDown("f2") then
-                DEBUG_INFO_SHOWS_STATE = "Pressing"
-            else
-                DEBUG_INFO_SHOWS_STATE = "Released"
-            end
-        end,
-        ["Pressing"] = function()
-            if love.keyboard.isDown("f2") then
-                DEBUG_INFO_SHOWS_STATE = "Holding"
-            else
-                DEBUG_INFO_SHOWS_STATE = "Releasing"
-            end
-        end,
-        ["Holding"] = function()
-            if not love.keyboard.isDown("f2") then
-                DEBUG_INFO_SHOWS_STATE = "Releasing"
-            end
-        end
-    }
-    local this_function = switch[DEBUG_INFO_SHOWS_STATE]
-    if this_function then this_function() end
-end
-function manual_debug_set_show_hitbox()
+function debug_game_scene_dev_set_show_hitbox()
     local switch =
     {
         ["Released"] = function()
@@ -107,12 +34,12 @@ function manual_debug_set_show_hitbox()
     local this_function = switch[DEBUG_HITBOX_SHOWS_STATE]
     if this_function then this_function() end
 end
-function manual_debug_set_hot_update()
+function debug_game_scene_dev_set_hot_update()
     if love.keyboard.isDown("f4") then
 		require("lurker").update()
     end
 end
-function manual_debug_set_toggle()
+function debug_game_scene_dev_set_toggle()
     local switch =
     {
         ["Released"] = function()
@@ -148,7 +75,7 @@ function manual_debug_set_toggle()
     local this_function = switch[DEBUG_TRAINNING_TOGGLE_STATE]
     if this_function then this_function() end
 end
-function manual_debug_set_counter()
+function debug_game_scene_dev_set_counter()
     local switch =
     {
         ["Released"] = function()
@@ -184,7 +111,7 @@ function manual_debug_set_counter()
     local this_function = switch[DEBUG_TRAINNING_COUNTER_STATE]
     if this_function then this_function() end
 end
-function manual_debug_set_height()
+function debug_game_scene_dev_set_counter()
     local switch =
     {
         ["Released"] = function()
@@ -222,7 +149,7 @@ function manual_debug_set_height()
     local this_function = switch[DEBUG_TRAINNING_HEIGHT_STATE]
     if this_function then this_function() end
 end
-function manual_debug_set_block()
+function debug_game_scene_dev_set_block()
     local switch =
     {
         ["Released"] = function()
@@ -260,7 +187,7 @@ function manual_debug_set_block()
     local this_function = switch[DEBUG_TRAINNING_BLOCK_STATE]
     if this_function then this_function() end
 end
-function manual_debug_set_recovery()
+function debug_game_scene_dev_set_recovery()
     local switch =
     {
         ["Released"] = function()
@@ -298,7 +225,7 @@ function manual_debug_set_recovery()
     local this_function = switch[DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE]
     if this_function then this_function() end
 end
-function manual_debug_set_throw_clash()
+function debug_game_scene_dev_set_throw_clash()
     local switch =
     {
         ["Released"] = function()
@@ -334,7 +261,7 @@ function manual_debug_set_throw_clash()
     local this_function = switch[DEBUG_TRAINNING_THROW_CLASH_STATE]
     if this_function then this_function() end
 end
-function manual_debug_set_spawn_pos()
+function debug_game_scene_dev_set_spawn_pos()
     local switch =
     {
         ["Released"] = function()
@@ -365,7 +292,7 @@ function manual_debug_set_spawn_pos()
     local this_function = switch[DEBUG_TRAINNING_SPAWN_STATE]
     if this_function then this_function() end
 end
-function manual_debug_update_character_frame_adv_info_init(self_side_obj_char,opponent_side_obj_char)
+function debug_game_scene_dev_update_character_frame_adv_info_init(self_side_obj_char,opponent_side_obj_char)
     -- none_startup_active_recovery
     if self_side_obj_char["last_move_state"] == "none" and self_side_obj_char["move_state"] ~= "none" then
         if opponent_side_obj_char["move_state"] == "none" then
@@ -375,7 +302,7 @@ function manual_debug_update_character_frame_adv_info_init(self_side_obj_char,op
     end
     self_side_obj_char["last_move_state"] = self_side_obj_char["move_state"]
 end
-function manual_debug_update_character_frame_info(self_side_obj_char,opponent_side_obj_char)
+function debug_game_scene_dev_update_character_frame_info(self_side_obj_char,opponent_side_obj_char)
     local run_at_current_frame = common_game_scene_character_run_at_this_frame(self_side_obj_char)
     if not run_at_current_frame then
         return
@@ -403,7 +330,7 @@ function manual_debug_update_character_frame_info(self_side_obj_char,opponent_si
         self_side_obj_char["last_hitstop_frame"] = self_side_obj_char["last_hitstop_frame"] + 1
     end
 end
-function manual_debug_draw_debug_info_all(x_offset,y_offset)
+function debug_game_scene_dev_draw_debug_info_all(x_offset,y_offset)
     draw_input_sys(x_offset,y_offset)
     love.graphics.print("FRAMES_DRAWN",0 + x_offset,315 + y_offset)
     love.graphics.print("GRAPHICIAL_FPS",0 + x_offset,315 + 15*1 + y_offset)

@@ -9,6 +9,7 @@
 --   5 dev_manual       开发者手动测试
 --   6 dev_case         开发者用例测试(自检/VFX/UDP)
 
+DEV_MODE = true
 GAME_MODE = -1
 CHAR_SELECT_LR = {}
 CHAR_SELECT_LR["L"] = 4

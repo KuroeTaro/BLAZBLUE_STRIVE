@@ -4,10 +4,9 @@ require("jit.opt").start("hotloop=1","hotexit=120")
 require("advance_require_functions")
 require("draw_general_use_functions")
 require_all_in_folder("update_general_use_functions")
-require("scenes.game_scene.dev.debug_overlay")
 -- 加载计时(调试用,见 update_general_use_functions/thread_load.lua):
 -- 之后的 require 超过阈值就打印;单次 draw / rectangle 超过阈值也打印(慢绘制探针)
-if DEBUG_ORDER_LOAD_TIMING then
+if DEV_MODE and DEBUG_ORDER_LOAD_TIMING then
 	debug_wrap_require()
 	debug_wrap_draw()
 end
@@ -128,6 +127,8 @@ function love.load()
 ---------------------------------------------------
 	current_update_block = update_load_scene_load_pre_timer
 	current_draw_block = function() end
+	-- 开发者模式
+	DEV_MODE = (os.getenv("DEV_MODE") == "1")
 	-- 回滚自检: 跳过片头/选人, 直接进 game_scene 训练模式
 	NETWORK_SELF_TEST_MODE = (os.getenv("NETPLAY_SELFTEST") == "1")
 	NETWORK_VFX_TEST_MODE = (os.getenv("NETPLAY_VFX_TEST") == "1")
@@ -137,7 +138,9 @@ function love.load()
 	if NETWORK_ONLINE_TEST_MODE then
 		io.stdout:setvbuf("no")
 	end
-	if NETWORK_SELF_TEST_MODE 
+	if not DEV_MODE then
+		GAME_MODE = -1
+	elseif NETWORK_SELF_TEST_MODE 
 	or NETWORK_VFX_TEST_MODE 
 	or NETWORK_ONLINE_TEST_MODE
 	or NETWORK_LOCAL_TEST_MODE then
@@ -146,8 +149,6 @@ function love.load()
 			GAME_MODE = 6
 		elseif NETWORK_ONLINE_TEST_MODE then
 			GAME_MODE = 3
-		else
-			GAME_MODE = -1
 		end
 		CHAR_SELECT_LR["L"] = 4
 		CHAR_SELECT_LR["R"] = 4
@@ -157,8 +158,10 @@ function love.load()
 	end
 end
 function love.update()
-	-- http://127.0.0.1:8000
-	require("lovebird").update()
+	if DEV_MODE then
+		-- http://127.0.0.1:8000
+		require("lovebird").update()
+	end
 	-- gc(计时给 love.run 里的帧耗时打印用)
 	local gc_time = love.timer.getTime()
 	-- 内存上限: 数据化后的 op 表常驻约 20MB, 原来 10MB 会导致每帧都全量 GC(~15ms)
@@ -172,25 +175,26 @@ function love.update()
 	--   2 online_match     线上对战
 	--   3 online_training  线上训练
 	--   4 replay           回放
-	--   5 dev_manual       开发者手动测试
+	--   5 dev_manual       开发者手动测试/基本就是训练模式但是带有大量的调试功能
 	--   6 dev_case         开发者用例测试(自检/VFX/UDP)
-	if GAME_MODE == 0 then
+	if GAME_MODE == -1 then
+	elseif GAME_MODE == 0 then
 	elseif GAME_MODE == 1 then
 	elseif GAME_MODE == 2 then
 	elseif GAME_MODE == 3 then
 	elseif GAME_MODE == 4 then
 	elseif GAME_MODE == 5 then
-		manual_debug_set_pause()
-		manual_debug_set_show_info()
-		manual_debug_set_show_hitbox()
-		manual_debug_set_hot_update()
-		manual_debug_set_toggle()
-		manual_debug_set_counter()
-		manual_debug_set_height()
-		manual_debug_set_block()
-		manual_debug_set_recovery()
-		manual_debug_set_throw_clash()
-		manual_debug_set_spawn_pos()
+		debug_set_pause()
+		debug_set_show_info()
+		debug_game_scene_dev_set_show_hitbox()
+		debug_game_scene_dev_set_hot_update()
+		debug_game_scene_dev_set_toggle()
+		debug_game_scene_dev_set_counter()
+		debug_game_scene_dev_set_counter()
+		debug_game_scene_dev_set_block()
+		debug_game_scene_dev_set_recovery()
+		debug_game_scene_dev_set_throw_clash()
+		debug_game_scene_dev_set_spawn_pos()
 	elseif GAME_MODE == 6 then
 		-- 小键盘 0: 手动关闭游戏(区分人为关闭和异常退出)
 		if love.keyboard.isDown("kp0") then
@@ -231,11 +235,11 @@ function love.draw()
 	current_draw_block()
 	if DEBUG_INFO_SHOWS then
 		love.graphics.setColor(0,0,0,0.5)
-		manual_debug_draw_debug_info_all(2,2)
-		manual_debug_draw_debug_info_all(0,2)
-		manual_debug_draw_debug_info_all(2,0)
-		manual_debug_draw_debug_info_all(0,0)
+		debug_game_scene_dev_draw_debug_info_all(2,2)
+		debug_game_scene_dev_draw_debug_info_all(0,2)
+		debug_game_scene_dev_draw_debug_info_all(2,0)
+		debug_game_scene_dev_draw_debug_info_all(0,0)
 		love.graphics.setColor(1,1,1,1)
-		manual_debug_draw_debug_info_all(1,1)
+		debug_game_scene_dev_draw_debug_info_all(1,1)
 	end
 end
