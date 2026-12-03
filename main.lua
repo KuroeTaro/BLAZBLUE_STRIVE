@@ -165,6 +165,15 @@ function love.update()
 	set_nuGC(0.001,48,true)
 	DEBUG_GC_TIME = love.timer.getTime() - gc_time
 	-- 根据GAME_MODE分配的独特逻辑
+	-- GAME_MODE: game_scene 的唯一模式变量
+	--  -1 not_game_scene   不处于GAME_SCENE
+	--   0 local_training   本地训练(单人/练习)
+	--   1 local_match      本地对战(同机双人)
+	--   2 online_match     线上对战
+	--   3 online_training  线上训练
+	--   4 replay           回放
+	--   5 dev_manual       开发者手动测试
+	--   6 dev_case         开发者用例测试(自检/VFX/UDP)
 	if GAME_MODE == 0 then
 	elseif GAME_MODE == 1 then
 	elseif GAME_MODE == 2 then
