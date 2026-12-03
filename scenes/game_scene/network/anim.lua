@@ -10,52 +10,6 @@
 local anim_current_locals = nil
 local anim_self = nil
 local anim_boxes = nil
-
-function network_anim_locals_begin()
-    local prev = anim_current_locals
-    anim_current_locals = {}
-    return prev
-end
-function network_anim_locals_end(prev)
-    anim_current_locals = prev
-end
--- 内联函数参数(function() ... end)会被编译成 op 列表 + 这个 thunk
--- 行为外置: 绑定对象后的 op 执行器(VFX/projectile 的 update 等)
--- 共享 upvalue 盒: 同一个 creator 里创建的方法共用一张表
-function network_boxes_of(obj,defaults)
-    local boxes = obj["__boxes"]
-    if boxes == nil then
-        boxes = {}
-        for name,value in pairs(defaults) do
-            boxes[name] = value
-        end
-        obj["__boxes"] = boxes
-    end
-    return boxes
-end
-function network_behavior_fn(ops,self_obj,boxes)
-    return function()
-        local prev_self = anim_self
-        local prev_locals = anim_current_locals
-        local prev_boxes = anim_boxes
-        anim_self = self_obj
-        anim_boxes = boxes
-        anim_current_locals = {}
-        network_anim_run(ops)
-        anim_current_locals = prev_locals
-        anim_self = prev_self
-        anim_boxes = prev_boxes
-    end
-end
-function network_anim_fn(ops)
-    local fn = function()
-        local prev = anim_current_locals
-        anim_current_locals = {}
-        network_anim_run(ops)
-        anim_current_locals = prev
-    end
-    return fn
-end
 local function anim_eval(e)
     local tag = e[1]
     if tag == "n" or tag == "s" or tag == "b" or tag == "v" then
@@ -180,14 +134,13 @@ local function anim_eval(e)
     end
     error("network_anim: bad op tag " .. tostring(tag))
 end
-local anim_eval_ref = anim_eval
 local function anim_assign(lhs,value)
     local tag = lhs[1]
     if tag == "idx" then
-        local base = anim_eval_ref(lhs[2])
-        base[anim_eval_ref(lhs[3])] = value
+        local base = anim_eval(lhs[2])
+        base[anim_eval(lhs[3])] = value
     elseif tag == "mem" then
-        local base = anim_eval_ref(lhs[2])
+        local base = anim_eval(lhs[2])
         base[lhs[3]] = value
     elseif tag == "bx" then
         if anim_boxes ~= nil then
@@ -207,27 +160,27 @@ local function network_anim_run_ops(ops)
         local op = ops[i]
         local tag = op[1]
         if tag == "set" then
-            local base = anim_eval_ref(op[2])
-            local key = anim_eval_ref(op[3])
-            base[key] = anim_eval_ref(op[4])
+            local base = anim_eval(op[2])
+            local key = anim_eval(op[3])
+            base[key] = anim_eval(op[4])
         elseif tag == "call" or tag == "mcall" then
-            anim_eval_ref(op)
+            anim_eval(op)
         elseif tag == "local" then
             if op[3] ~= nil then
-                anim_current_locals[op[2]] = anim_eval_ref(op[3])
+                anim_current_locals[op[2]] = anim_eval(op[3])
             else
                 anim_current_locals[op[2]] = nil
             end
         elseif tag == "setlv" then
-            anim_current_locals[op[2]] = anim_eval_ref(op[3])
+            anim_current_locals[op[2]] = anim_eval(op[3])
         elseif tag == "setid" then
-            _G[op[2]] = anim_eval_ref(op[3])
+            _G[op[2]] = anim_eval(op[3])
         elseif tag == "setbx" then
             if anim_boxes ~= nil then
-                anim_boxes[op[2]] = anim_eval_ref(op[3])
+                anim_boxes[op[2]] = anim_eval(op[3])
             end
         elseif tag == "if" then
-            if anim_eval_ref(op[2]) then
+            if anim_eval(op[2]) then
                 if network_anim_run(op[3]) then
                     return true
                 end
@@ -249,12 +202,12 @@ local function network_anim_run_ops(ops)
             local values = {}
             local count = #rhss
             if count == 1 then
-                values = { anim_eval_ref(rhss[1]) }
+                values = { anim_eval(rhss[1]) }
             elseif count > 1 then
                 for j = 1,count - 1 do
-                    values[j] = anim_eval_ref(rhss[j])
+                    values[j] = anim_eval(rhss[j])
                 end
-                local tail = { anim_eval_ref(rhss[count]) }
+                local tail = { anim_eval(rhss[count]) }
                 for j = 1,#tail do
                     values[count - 1 + j] = tail[j]
                 end
@@ -267,6 +220,52 @@ local function network_anim_run_ops(ops)
         end
     end
     return false
+end
+-- 动画机中的递进工具 开始和结束
+function network_anim_locals_begin()
+    local prev = anim_current_locals
+    anim_current_locals = {}
+    return prev
+end
+function network_anim_locals_end(prev)
+    anim_current_locals = prev
+end
+-- 内联函数参数(function() ... end)会被编译成 op 列表 + 这个 thunk
+-- 行为外置: 绑定对象后的 op 执行器(VFX/projectile 的 update 等)
+-- 共享 upvalue 盒: 同一个 creator 里创建的方法共用一张表
+function network_boxes_of(obj,defaults)
+    local boxes = obj["__boxes"]
+    if boxes == nil then
+        boxes = {}
+        for name,value in pairs(defaults) do
+            boxes[name] = value
+        end
+        obj["__boxes"] = boxes
+    end
+    return boxes
+end
+function network_behavior_fn(ops,self_obj,boxes)
+    return function()
+        local prev_self = anim_self
+        local prev_locals = anim_current_locals
+        local prev_boxes = anim_boxes
+        anim_self = self_obj
+        anim_boxes = boxes
+        anim_current_locals = {}
+        network_anim_run(ops)
+        anim_current_locals = prev_locals
+        anim_self = prev_self
+        anim_boxes = prev_boxes
+    end
+end
+function network_anim_fn(ops)
+    local fn = function()
+        local prev = anim_current_locals
+        anim_current_locals = {}
+        network_anim_run(ops)
+        anim_current_locals = prev
+    end
+    return fn
 end
 function network_anim_run(ops)
     if ops == nil then

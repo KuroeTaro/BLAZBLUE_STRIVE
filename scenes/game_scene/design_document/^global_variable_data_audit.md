@@ -31,7 +31,7 @@
 | 输入系统 | `INPUT_SYS_CURRENT_COMMAND_STATE` | `_common/main_blocks.lua` | 两侧按键状态，联机同步的关键数据，必须是纯数据 |
 | 场景/摄像机 | `obj_stage_game_scene_main`、`obj_stage_game_scene_camera`、`obj_stage_game_scene_wallstick`、`obj_stage_game_scene_wallbreak_after_debris/dynamic/glow/smoke`、`obj_stage_game_scene_mid_collision_anchor` | `stage/alpha.lua` | 墙壁破坏、摄像机位置等战斗相关数据 |
 | 投射物 | `obj_projectile`、`image_sprite_sheet_table_char_game_scene_{LP,RP}` 中引用到的运行期数据 | `_common/_projectile.lua`、`characters/TRM/_projectile.lua` | — |
-| HUD/UI 逻辑值(非纯表现) | `obj_HUD_game_scene_*`、`obj_annoucer_game_scene_*`、`obj_UI_game_scene_*`、训练模式 `DEBUG_TRAINNING_SPAWN_*` | `_common/init.lua`、`_common/common_functions.lua`、`stage/alpha.lua` | 部分只影响表现，但也有会被回读的状态(如 `CHARACTER_VISUAL_FRONT` 决定前后遮挡，由打击结果驱动) |
+| HUD/UI 逻辑值(非纯表现) | `obj_HUD_game_scene_*`、`obj_annoucer_game_scene_*`、`obj_UI_game_scene_*`、训练模式 `DEV_DEBUG_TRAINNING_SPAWN_*` | `_common/init.lua`、`_common/common_functions.lua`、`stage/alpha.lua` | 部分只影响表现，但也有会被回读的状态(如 `CHARACTER_VISUAL_FRONT` 决定前后遮挡，由打击结果驱动) |
 | 存档/顺序表 | `CURRENT_ORDER_TABLE`、`ORDER_LOAD_TABLE`、`ORDER_SIZE_TABLE`、`LOAD_ONCE_TABLE`、`THREAD_TABLE`/`THREAD_ONCE_TABLE` | `_common/load_function.lua` | 看似只在加载期用，但如果联机需要"重新加载/重连"，这些也要能被完整复位 |
 
 ---

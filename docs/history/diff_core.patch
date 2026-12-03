@@ -81,8 +81,8 @@ index 55f1b544..55f40cba 100644
 +	if not selftest_takeover and not vfxtest_takeover then
  		update_input()
  	end
- 	if not DEBUG_PAUSE then
- 		update_record_game_duration()
+ 	if not DEV_DEBUG_PAUSE then
+ 		update_game_record_duration()
  		if selftest_takeover then
  			netplay_selftest_update()
 +		elseif vfxtest_takeover then

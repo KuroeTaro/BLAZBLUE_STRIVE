@@ -11,7 +11,6 @@ local TEST_ENV = {
     { env = "NETWORK_ONLINE_TEST", mode = 3, flag = "NETWORK_ONLINE_TEST_MODE" },
     { env = "NETWORK_LOCAL_TEST",  mode = 0, flag = "NETWORK_LOCAL_TEST_MODE" },
 }
-
 -- 返回 true 表示这是"测试/自检"启动, 需要跳过片头直接进 game_scene
 function DEV_game_scene_mode_boot_select()
     local selected = nil
@@ -28,13 +27,12 @@ function DEV_game_scene_mode_boot_select()
     GAME_MODE = selected.mode
     CHAR_SELECT_LR["L"] = 4
     CHAR_SELECT_LR["R"] = 4
-    DEBUG_TRAINNING_TOGGLE = false
+    DEV_DEBUG_TRAINNING_TOGGLE = false
     if selected.flag == "NETWORK_ONLINE_TEST_MODE" then
         io.stdout:setvbuf("no")
     end
     return true
 end
-
 -- 每帧: 按 GAME_MODE 跑对应模式的开发者逻辑
 local MODE_UPDATE = {
     -- 开发者手动测试: 训练模式 + manual_test 里的全套调试功能
@@ -52,7 +50,6 @@ local MODE_UPDATE = {
         end
     end,
 }
-
 -- 断线超时后进入占位场景(只在开发者模式): 占位场景里可用 kp0..kp6 重新进 game_scene
 function DEV_placeholder_scene_enter()
     if not DEV_MODE then
@@ -65,7 +62,6 @@ function DEV_placeholder_scene_enter()
     load_placeholder_scene_prep()
     load_scene_prep_routine()
 end
-
 function DEV_game_scene_mode_update()
     local fn = MODE_UPDATE[GAME_MODE]
     if fn ~= nil then

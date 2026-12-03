@@ -1003,7 +1003,7 @@ index 34d1a4af..b864498c 100644
      NETPLAY.input_frozen = true
      NETPLAY.local_side = "L"
      NETPLAY.online = false
-     DEBUG_TRAINNING_TOGGLE = false
+     DEV_DEBUG_TRAINNING_TOGGLE = false
 -    for frame = 0,900 do
 +    for frame = 0,1200 do
          netplay_input_set("L",frame,0)
@@ -2524,7 +2524,7 @@ index 00000000..6a320653
 +    NETPLAY_VFX_TEST.shots = 0
 +    NETPLAY_VFX_TEST.dir = love.filesystem.getSaveDirectory()
 +    print("[vfx test] save dir: " .. tostring(NETPLAY_VFX_TEST.dir))
-+    DEBUG_TRAINNING_TOGGLE = false
++    DEV_DEBUG_TRAINNING_TOGGLE = false
 +    NETPLAY.input_frozen = true
 +    NETPLAY.local_side = "L"
 +    NETPLAY.online = false

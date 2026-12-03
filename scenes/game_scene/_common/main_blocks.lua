@@ -212,18 +212,12 @@ function update_game_scene_main()
     end
     fn()
 end
--- 仿真期间强制使用判定随机流; 其余时间(绘制/表现)走表现流, 不推进判定流
 function update_game_scene_simulation()
     local prev_mode = NETWORK and NETWORK.rng_mode or nil
+    -- 仿真期间强制使用判定随机流; 其余时间(绘制/表现)走表现流, 不推进判定流
     if NETWORK ~= nil then
         NETWORK.rng_mode = "sim"
     end
-    update_game_scene_simulation_body()
-    if NETWORK ~= nil then
-        NETWORK.rng_mode = prev_mode
-    end
-end
-function update_game_scene_simulation_body()
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
     -- 更新VFX
     -- loop * COLLIDE_TICK
@@ -253,8 +247,8 @@ function update_game_scene_simulation_body()
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
     -- debug_delete_after
-    if game_mode_dev_training_active() and DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
-    and DEBUG_TRAINNING_TOGGLE then
+    if game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
+    and DEV_DEBUG_TRAINNING_TOGGLE then
         SCENE_TIMER = 5
         common_game_scene_init_chars_trainning()
         current_update_block = update_game_scene_match_black_solid_pause
@@ -269,21 +263,21 @@ function update_game_scene_simulation_body()
     common_game_scene_update_input_sys_direction(char_LP,char_RP)
     common_game_scene_update_input_sys_direction(char_RP,char_LP)
     -- debug_delete_after
-    if game_mode_dev_training_active() and DEBUG_TRAINNING_TOGGLE
+    if game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_TOGGLE
     and not network_is_sim_active() then
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["up"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["down"] = "Released"
-        if DEBUG_TRAINNING_HEIGHT == 2 then
+        if DEV_DEBUG_TRAINNING_HEIGHT == 2 then
             INPUT_SYS_CURRENT_COMMAND_STATE["R"]["down"] = "Holding"
-        elseif DEBUG_TRAINNING_HEIGHT == 8 then
+        elseif DEV_DEBUG_TRAINNING_HEIGHT == 8 then
             INPUT_SYS_CURRENT_COMMAND_STATE["R"]["up"] = "Holding"
         end
-        obj_char_game_scene_char_RP["direction_input"] = DEBUG_TRAINNING_HEIGHT
+        obj_char_game_scene_char_RP["direction_input"] = DEV_DEBUG_TRAINNING_HEIGHT
         if obj_char_game_scene_char_RP["state"] == "wallstick" or
         obj_char_game_scene_char_RP["state"] == "knockdown" then
-            obj_char_game_scene_char_RP["direction_input"] = DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS
+            obj_char_game_scene_char_RP["direction_input"] = DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS
         end
     end
     -- game_speed_countdown
@@ -295,22 +289,22 @@ function update_game_scene_simulation_body()
     -- -> uncommon_countdown -> uncommon_state_application(current_frame_by_character_update) -> actual_use(apply_on_objects_intercation)
     update_game_scene_char()
     -- debug_delete_after
-    if game_mode_dev_training_active() and DEBUG_TRAINNING_TOGGLE
+    if game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_TOGGLE
     and not network_is_sim_active() then
-        if DEBUG_TRAINNING_BLOCK ~= 0 and obj_char_game_scene_char_RP["hurt_state_target"] == "idle" then
-            if DEBUG_TRAINNING_HEIGHT == 2 then
+        if DEV_DEBUG_TRAINNING_BLOCK ~= 0 and obj_char_game_scene_char_RP["hurt_state_target"] == "idle" then
+            if DEV_DEBUG_TRAINNING_HEIGHT == 2 then
                 obj_char_game_scene_char_RP["direction_input"] = 1
-            elseif DEBUG_TRAINNING_HEIGHT == 5 then
+            elseif DEV_DEBUG_TRAINNING_HEIGHT == 5 then
                 obj_char_game_scene_char_RP["direction_input"] = 4
-            elseif DEBUG_TRAINNING_HEIGHT == 8 then
+            elseif DEV_DEBUG_TRAINNING_HEIGHT == 8 then
                 obj_char_game_scene_char_RP["direction_input"] = 4
             end
-            if DEBUG_TRAINNING_BLOCK == 2 then
+            if DEV_DEBUG_TRAINNING_BLOCK == 2 then
                 INPUT_SYS_CURRENT_COMMAND_STATE["R"]["correction_left"] = "Holding"
                 INPUT_SYS_CURRENT_COMMAND_STATE["R"]["correction_right"] = "Holding"
             end
         end
-        if DEBUG_TRAINNING_COUNTER and obj_char_game_scene_char_RP["hurt_state_target"] ~= "unblock" then
+        if DEV_DEBUG_TRAINNING_COUNTER and obj_char_game_scene_char_RP["hurt_state_target"] ~= "unblock" then
             obj_char_game_scene_char_RP["hurt_state_target"] = "counter"
         end
     end
@@ -473,8 +467,8 @@ function update_game_scene_simulation_body()
             common_update_game_scene_char_throw_clash()
         end
         -- debug_delete_after
-        if (game_mode_dev_training_active() and DEBUG_TRAINNING_THROW_CLASH
-        and DEBUG_TRAINNING_TOGGLE) then
+        if (game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_THROW_CLASH
+        and DEV_DEBUG_TRAINNING_TOGGLE) then
             if (char_LP["state"] == "throw_testing" and char_RP["state"] == "throw_tested") then
                 char_LP["state"] = "throw_teched"
                 char_LP["physics_lock"] = false
@@ -584,12 +578,16 @@ function update_game_scene_simulation_body()
     if DEV_MODE then
         DEV_debug_game_scene_dev_frame_update(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     end
+    -- 切回原来的随机流模式
+    if NETWORK ~= nil then
+        NETWORK.rng_mode = prev_mode
+    end
 end
 function update_game_scene_wallbreak()
     local obj_stage_main = obj_stage_game_scene_main
     if game_mode_dev_training_active()
-    and DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
-    and DEBUG_TRAINNING_TOGGLE
+    and DEV_DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
+    and DEV_DEBUG_TRAINNING_TOGGLE
     and not network_is_sim_active()
     then
         SCENE_TIMER = 5

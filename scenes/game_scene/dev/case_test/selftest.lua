@@ -8,7 +8,7 @@ function DEV_test_network_selftest_boot()
     NETWORK.input_frozen = true
     NETWORK.local_side = "L"
     NETWORK.online = false
-    DEBUG_TRAINNING_TOGGLE = false
+    DEV_DEBUG_TRAINNING_TOGGLE = false
     for frame = 0,1200 do
         network_input_set("L",frame,0)
         network_input_set("R",frame,0)

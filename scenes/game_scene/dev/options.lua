@@ -30,7 +30,7 @@ GAME_SCENE_DEV_OPTIONS = {
     assert_roots = os.getenv("NETWORK_ASSERT_ROOTS") == "1",
     assert_shared = os.getenv("NETWORK_ASSERT_SHARED") == "1",
 }
-function game_scene_dev_enabled()
+function DEV_game_scene_enabled()
     local o = GAME_SCENE_DEV_OPTIONS
     return o.rootdump or o.inputdump or o.framehash or o.pairhash
         or o.snapdump_frame ~= nil or o.statedump_frame ~= nil

@@ -7,7 +7,7 @@ function DEV_test_network_vfxtes_boot()
     NETWORK_VFX_TEST.shots = 0
     NETWORK_VFX_TEST.dir = love.filesystem.getSaveDirectory()
     print("[vfx test] save dir: " .. tostring(NETWORK_VFX_TEST.dir))
-    DEBUG_TRAINNING_TOGGLE = false
+    DEV_DEBUG_TRAINNING_TOGGLE = false
     NETWORK.input_frozen = true
     NETWORK.local_side = "L"
     NETWORK.online = false

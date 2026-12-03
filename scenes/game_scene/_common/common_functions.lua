@@ -1969,40 +1969,40 @@ function common_game_scene_init_chars_trainning()
     -- 出生点选择: 只有开发者手动测试模式才允许用方向键改(其余模式用默认中心点)
     if game_mode_dev_training_active() then
         if test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["up"]) then
-            if DEBUG_TRAINNING_SPAWN_SIDE == 0 then
-                DEBUG_TRAINNING_SPAWN_SIDE = 1
+            if DEV_DEBUG_TRAINNING_SPAWN_SIDE == 0 then
+                DEV_DEBUG_TRAINNING_SPAWN_SIDE = 1
             else
-                DEBUG_TRAINNING_SPAWN_SIDE = 0
+                DEV_DEBUG_TRAINNING_SPAWN_SIDE = 0
             end
         elseif test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["down"]) then
-            DEBUG_TRAINNING_SPAWN_POS = 1
+            DEV_DEBUG_TRAINNING_SPAWN_POS = 1
         elseif test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["left"]) then
-            DEBUG_TRAINNING_SPAWN_POS = 0
+            DEV_DEBUG_TRAINNING_SPAWN_POS = 0
         elseif test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["right"]) then
-            DEBUG_TRAINNING_SPAWN_POS = 2
+            DEV_DEBUG_TRAINNING_SPAWN_POS = 2
         end
     end
-    if DEBUG_TRAINNING_SPAWN_POS == 0 then
+    if DEV_DEBUG_TRAINNING_SPAWN_POS == 0 then
         obj_camera[1] = -1350
         obj_camera["3d_pos_x"] = -1350
         obj_camera["3d_pos_x_target"] = -1350
-    elseif DEBUG_TRAINNING_SPAWN_POS == 1 then
+    elseif DEV_DEBUG_TRAINNING_SPAWN_POS == 1 then
         obj_camera[1] = 0
         obj_camera["3d_pos_x"] = 0
         obj_camera["3d_pos_x_target"] = 0
-    elseif DEBUG_TRAINNING_SPAWN_POS == 2 then
+    elseif DEV_DEBUG_TRAINNING_SPAWN_POS == 2 then
         obj_camera[1] = 1350
         obj_camera["3d_pos_x"] = 1350
         obj_camera["3d_pos_x_target"] = 1350
     end
     obj_char_game_scene_char_LP["x"] =
-    DEBUG_TRAINNING_SPAWN_ARRAY[DEBUG_TRAINNING_SPAWN_POS][DEBUG_TRAINNING_SPAWN_SIDE][1]
+    DEV_DEBUG_TRAINNING_SPAWN_ARRAY[DEV_DEBUG_TRAINNING_SPAWN_POS][DEV_DEBUG_TRAINNING_SPAWN_SIDE][1]
     obj_char_game_scene_char_RP["x"] =
-    DEBUG_TRAINNING_SPAWN_ARRAY[DEBUG_TRAINNING_SPAWN_POS][DEBUG_TRAINNING_SPAWN_SIDE][2]
+    DEV_DEBUG_TRAINNING_SPAWN_ARRAY[DEV_DEBUG_TRAINNING_SPAWN_POS][DEV_DEBUG_TRAINNING_SPAWN_SIDE][2]
     obj_char_game_scene_char_LP[5] =
-    DEBUG_TRAINNING_SPAWN_ARRAY[DEBUG_TRAINNING_SPAWN_POS][DEBUG_TRAINNING_SPAWN_SIDE][3]
+    DEV_DEBUG_TRAINNING_SPAWN_ARRAY[DEV_DEBUG_TRAINNING_SPAWN_POS][DEV_DEBUG_TRAINNING_SPAWN_SIDE][3]
     obj_char_game_scene_char_RP[5] =
-    DEBUG_TRAINNING_SPAWN_ARRAY[DEBUG_TRAINNING_SPAWN_POS][DEBUG_TRAINNING_SPAWN_SIDE][4]
+    DEV_DEBUG_TRAINNING_SPAWN_ARRAY[DEV_DEBUG_TRAINNING_SPAWN_POS][DEV_DEBUG_TRAINNING_SPAWN_SIDE][4]
     obj_char_game_scene_char_LP["brightness"] = -0.05
     obj_char_game_scene_char_LP["brightness_const"] = -0.05
     obj_char_game_scene_char_LP["brightness_overdrive_const"] = 0.15

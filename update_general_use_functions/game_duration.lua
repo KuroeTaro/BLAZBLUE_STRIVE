@@ -1,3 +1,11 @@
+local function write_game_duration_record()
+    local chunk = "GAME_DURATION = "..
+    "{" ..table.concat(GAME_DURATION,",").."}" ..
+    "\n"..
+    "CTO_COUNT = ".. CTO_COUNT.. "" ..
+    "\n".. ""
+    love.filesystem.write('game_duration_record.lua',chunk)
+end
 function read_game_duration()
     GAME_DURATION = nil
     local chunk = love.filesystem.load('game_duration_record.lua')
@@ -14,15 +22,13 @@ function read_game_duration()
         write_game_duration_record()
     end
 end
-function write_game_duration_record()
-    local chunk = "GAME_DURATION = "..
-    "{" ..table.concat(GAME_DURATION,",").."}" ..
-    "\n"..
-    "CTO_COUNT = ".. CTO_COUNT.. "" ..
-    "\n".. ""
-    love.filesystem.write('game_duration_record.lua',chunk)
+function modify_game_reocrd_at_quit()
+    function love.quit()
+        write_game_duration_record()
+        return false
+    end
 end
-function update_record_game_duration()
+function update_game_record_duration()
     if FRAMES_DRAWN >= 60 then
         FRAMES_DRAWN = 0
         GAME_DURATION[6] = GAME_DURATION[6] + 1 -- 秒
@@ -55,11 +61,5 @@ function update_record_game_duration()
         GAME_DURATION[5] = 0
         GAME_DURATION[6] = 0
         CTO_COUNT = CTO_COUNT + 1
-    end
-end
-function modify_quit_game_reocrd()
-    function love.quit()
-        write_game_duration_record()
-        return false
     end
 end

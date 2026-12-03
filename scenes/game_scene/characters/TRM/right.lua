@@ -10340,13 +10340,13 @@ function draw_game_scene_char_RP_attachment_back()
     -- nil
 end
 function draw_game_scene_char_RP_pushbox()
-    if not DEBUG_HITBOX_SHOWS then
+    if not DEV_DEBUG_HITBOX_SHOWS then
         return
     end
     local obj_char = obj_char_game_scene_char_RP
     local obj_camera = obj_stage_game_scene_camera
     -- push_box
-    local color = DEBUG_BOX_COLOR_YELLOW
+    local color = DEV_DEBUG_BOX_COLOR_YELLOW
     local draw_box = {
         obj_char["x"] + (obj_char["pushbox"][1] - obj_char["pushbox"][3]/2)*
         obj_char[5],
@@ -10386,13 +10386,13 @@ function draw_game_scene_char_RP_pushbox()
     end
 end
 function draw_game_scene_char_RP_hurtbox()
-    if not DEBUG_HITBOX_SHOWS then
+    if not DEV_DEBUG_HITBOX_SHOWS then
         return
     end
     local obj_char = obj_char_game_scene_char_RP
     local obj_camera = obj_stage_game_scene_camera
     -- hurt_box
-    local color = DEBUG_BOX_COLOR_BLUE
+    local color = DEV_DEBUG_BOX_COLOR_BLUE
     for i = 1,#obj_char["hurtbox_table"] do
         local current_hurtbox = obj_char["hurtbox_table"][i]
         local draw_box = {
@@ -10442,13 +10442,13 @@ function draw_game_scene_char_RP_hurtbox()
     end
 end
 function draw_game_scene_char_RP_hitbox()
-    if not DEBUG_HITBOX_SHOWS then
+    if not DEV_DEBUG_HITBOX_SHOWS then
         return
     end
     local obj_char = obj_char_game_scene_char_RP
     local obj_camera = obj_stage_game_scene_camera
     -- hit_box
-    local color = DEBUG_BOX_COLOR_RED
+    local color = DEV_DEBUG_BOX_COLOR_RED
     for i = 1,#obj_char["hitbox_table"] do
         local current_hitbox = obj_char["hitbox_table"][i]
         local draw_box = {

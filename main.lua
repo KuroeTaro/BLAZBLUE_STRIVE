@@ -1,17 +1,16 @@
 -- setup force hot compilation
 require("jit.opt").start("hotloop=1","hotexit=120")
 require("advance_require_functions")
--- 模式变量尽早就绪: DEV_MODE / GAME_MODE / GAME_MODE_* 常量都在 _scene_config 里
--- (必须在 update_general_use_functions 之前加载, order_load 会读 DEV_MODE)
-require_all_in_folder("scenes/_scene_config")
 require("draw_general_use_functions")
+require_all_in_folder("scenes/_scene_config")
 require_all_in_folder("update_general_use_functions")
 require_all_in_folder("scenes/load_scene")
 require_all_init_load_function()
 if DEV_MODE then
 	require("scenes.game_scene.dev.manual_test.debug")
+	require("scenes.game_scene.dev.mode")
 end
-if DEV_MODE and DEBUG_ORDER_LOAD_TIMING then
+if DEV_MODE then
 	debug_wrap_require()
 	debug_wrap_draw()
 end
@@ -100,16 +99,12 @@ end
 function love.load()
 	-- 启动时的暖机(见 update_general_use_functions/warm_up.lua)
 	init_warm_up()
-	-- 模式分发模块依赖 _scene_config 里的 GAME_MODE_* 常量, 必须配置加载后再 require
-	if DEV_MODE then
-		require("scenes.game_scene.dev.mode")
-	end
 	init_input()
 	-- read save data
 	read_volume_config()
 	read_game_duration()
 	get_current_resolution()
-	modify_quit_game_reocrd()
+	modify_game_reocrd_at_quit()
 	JSON = require("dkjson")
 	-- load_scene
 	THREAD_TABLE = {}
@@ -133,12 +128,9 @@ function love.load()
 	current_update_block = update_load_scene_load_pre_timer
 	current_draw_block = function() end
 	-- 模式启动流程: 测试环境变量 -> GAME_MODE(见 scenes/game_scene/dev/mode.lua)
-	if DEV_MODE then
-		if DEV_game_scene_mode_boot_select() then
-			-- 测试/自检启动: 跳过片头与选人, 直接进 game_scene
-			load_game_scene_prep()
-			load_scene_prep_routine()
-		end
+	if DEV_MODE and DEV_game_scene_mode_boot_select()then
+		load_game_scene_prep()
+		load_scene_prep_routine()
 	else
 		GAME_MODE = -1
 	end
@@ -170,8 +162,8 @@ function love.update()
 	if not selftest_takeover and not vfxtest_takeover then
 		update_input()
 	end
-	if (not DEV_MODE) or (not DEBUG_PAUSE) then
-		update_record_game_duration()
+	if (not DEV_MODE) or (not DEV_DEBUG_PAUSE) then
+		update_game_record_duration()
 		if selftest_takeover then
 			DEV_test_network_selftest_update()
 		elseif vfxtest_takeover then
@@ -189,7 +181,7 @@ end
 function love.draw()
 	love.graphics.clear(7/255,19/255,31/255,1)
 	current_draw_block()
-	if DEV_MODE and DEBUG_INFO_SHOWS then
+	if DEV_MODE and DEV_DEBUG_INFO_SHOWS then
 		love.graphics.setColor(0,0,0,0.5)
 		DEV_debug_game_scene_dev_draw_debug_info_all(2,2)
 		DEV_debug_game_scene_dev_draw_debug_info_all(0,2)

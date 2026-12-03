@@ -1,15 +1,16 @@
-DEV_MODE = (os.getenv("DEV_MODE") == "1")
-GAME_MODE = -1
 -- global
 -- ===== 模式变量(启动时定好, 运行期只读) =====
+DEV_MODE = (os.getenv("DEV_MODE") == "1")
+-- 开发者模式: stdout 不缓冲, 进程被终止/崩溃前的日志不会丢
+if DEV_MODE then
+    io.stdout:setvbuf("no")
+end
 -- DEV_MODE
 --   true  : 开发者模式. main.lua 会 require scenes/game_scene/dev 下的模块,
 --           并且只调用以 DEV_ 开头的入口函数(调用点全部在 DEV_MODE 判定内)
 --   false : 发行模式. dev 模块不会被 require, 所有开发者逻辑都不存在
 -- 由 main.lua 在加载本配置之前读环境变量 DEV_MODE 决定, 这里只是兜底默认值
-if DEV_MODE == nil then
-    error("DEV_MODE 未定义: 必须在加载 scenes/_scene_config 之前设置(main.lua 顶部)")
-end
+GAME_MODE = -1
 -- GAME_MODE: game_scene 的唯一模式变量(由 start_scene 或开发者启动流程设置)
 --  -1 not_game_scene   不处于GAME_SCENE
 --   0 local_training   本地训练(单人/练习)

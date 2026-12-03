@@ -3,35 +3,35 @@ local function debug_game_scene_set_show_hitbox()
     {
         ["Released"] = function()
             if love.keyboard.isDown("f3") then
-                DEBUG_HITBOX_SHOWS_STATE = "Pressing"
-                if not DEBUG_HITBOX_SHOWS then
-                    DEBUG_HITBOX_SHOWS = true
+                DEV_DEBUG_HITBOX_SHOWS_STATE = "Pressing"
+                if not DEV_DEBUG_HITBOX_SHOWS then
+                    DEV_DEBUG_HITBOX_SHOWS = true
                 else
-                    DEBUG_HITBOX_SHOWS = false
+                    DEV_DEBUG_HITBOX_SHOWS = false
                 end
             end
         end,
         ["Releasing"] = function()
             if love.keyboard.isDown("f3") then
-                DEBUG_HITBOX_SHOWS_STATE = "Pressing"
+                DEV_DEBUG_HITBOX_SHOWS_STATE = "Pressing"
             else
-                DEBUG_HITBOX_SHOWS_STATE = "Released"
+                DEV_DEBUG_HITBOX_SHOWS_STATE = "Released"
             end
         end,
         ["Pressing"] = function()
             if love.keyboard.isDown("f3") then
-                DEBUG_HITBOX_SHOWS_STATE = "Holding"
+                DEV_DEBUG_HITBOX_SHOWS_STATE = "Holding"
             else
-                DEBUG_HITBOX_SHOWS_STATE = "Releasing"
+                DEV_DEBUG_HITBOX_SHOWS_STATE = "Releasing"
             end
         end,
         ["Holding"] = function()
             if not love.keyboard.isDown("f3") then
-                DEBUG_HITBOX_SHOWS_STATE = "Releasing"
+                DEV_DEBUG_HITBOX_SHOWS_STATE = "Releasing"
             end
         end
     }
-    local this_function = switch[DEBUG_HITBOX_SHOWS_STATE]
+    local this_function = switch[DEV_DEBUG_HITBOX_SHOWS_STATE]
     if this_function then this_function() end
 end
 local function debug_game_scene_set_hot_update()
@@ -44,35 +44,35 @@ local function debug_game_scene_set_toggle()
     {
         ["Released"] = function()
             if love.keyboard.isDown("0") then
-                DEBUG_TRAINNING_TOGGLE_STATE = "Pressing"
-                if not DEBUG_TRAINNING_TOGGLE then
-                    DEBUG_TRAINNING_TOGGLE = true
+                DEV_DEBUG_TRAINNING_TOGGLE_STATE = "Pressing"
+                if not DEV_DEBUG_TRAINNING_TOGGLE then
+                    DEV_DEBUG_TRAINNING_TOGGLE = true
                 else
-                    DEBUG_TRAINNING_TOGGLE = false
+                    DEV_DEBUG_TRAINNING_TOGGLE = false
                 end
             end
         end,
         ["Releasing"] = function()
             if love.keyboard.isDown("0") then
-                DEBUG_TRAINNING_TOGGLE_STATE = "Pressing"
+                DEV_DEBUG_TRAINNING_TOGGLE_STATE = "Pressing"
             else
-                DEBUG_TRAINNING_TOGGLE_STATE = "Released"
+                DEV_DEBUG_TRAINNING_TOGGLE_STATE = "Released"
             end
         end,
         ["Pressing"] = function()
             if love.keyboard.isDown("0") then
-                DEBUG_TRAINNING_TOGGLE_STATE = "Holding"
+                DEV_DEBUG_TRAINNING_TOGGLE_STATE = "Holding"
             else
-                DEBUG_TRAINNING_TOGGLE_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_TOGGLE_STATE = "Releasing"
             end
         end,
         ["Holding"] = function()
             if not love.keyboard.isDown("0") then
-                DEBUG_TRAINNING_TOGGLE_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_TOGGLE_STATE = "Releasing"
             end
         end
     }
-    local this_function = switch[DEBUG_TRAINNING_TOGGLE_STATE]
+    local this_function = switch[DEV_DEBUG_TRAINNING_TOGGLE_STATE]
     if this_function then this_function() end
 end
 local function debug_game_scene_set_counter()
@@ -80,35 +80,35 @@ local function debug_game_scene_set_counter()
     {
         ["Released"] = function()
             if love.keyboard.isDown("1") then
-                DEBUG_TRAINNING_COUNTER_STATE = "Pressing"
-                if not DEBUG_TRAINNING_COUNTER then
-                    DEBUG_TRAINNING_COUNTER = true
+                DEV_DEBUG_TRAINNING_COUNTER_STATE = "Pressing"
+                if not DEV_DEBUG_TRAINNING_COUNTER then
+                    DEV_DEBUG_TRAINNING_COUNTER = true
                 else
-                    DEBUG_TRAINNING_COUNTER = false
+                    DEV_DEBUG_TRAINNING_COUNTER = false
                 end
             end
         end,
         ["Releasing"] = function()
             if love.keyboard.isDown("1") then
-                DEBUG_TRAINNING_COUNTER_STATE = "Pressing"
+                DEV_DEBUG_TRAINNING_COUNTER_STATE = "Pressing"
             else
-                DEBUG_TRAINNING_COUNTER_STATE = "Released"
+                DEV_DEBUG_TRAINNING_COUNTER_STATE = "Released"
             end
         end,
         ["Pressing"] = function()
             if love.keyboard.isDown("1") then
-                DEBUG_TRAINNING_COUNTER_STATE = "Holding"
+                DEV_DEBUG_TRAINNING_COUNTER_STATE = "Holding"
             else
-                DEBUG_TRAINNING_COUNTER_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_COUNTER_STATE = "Releasing"
             end
         end,
         ["Holding"] = function()
             if not love.keyboard.isDown("1") then
-                DEBUG_TRAINNING_COUNTER_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_COUNTER_STATE = "Releasing"
             end
         end
     }
-    local this_function = switch[DEBUG_TRAINNING_COUNTER_STATE]
+    local this_function = switch[DEV_DEBUG_TRAINNING_COUNTER_STATE]
     if this_function then this_function() end
 end
 local function debug_game_scene_set_counter()
@@ -116,37 +116,37 @@ local function debug_game_scene_set_counter()
     {
         ["Released"] = function()
             if love.keyboard.isDown("2") then
-                DEBUG_TRAINNING_HEIGHT_STATE = "Pressing"
-                if DEBUG_TRAINNING_HEIGHT == 5 then
-                    DEBUG_TRAINNING_HEIGHT = 8
-                elseif DEBUG_TRAINNING_HEIGHT == 8 then
-                    DEBUG_TRAINNING_HEIGHT = 2
+                DEV_DEBUG_TRAINNING_HEIGHT_STATE = "Pressing"
+                if DEV_DEBUG_TRAINNING_HEIGHT == 5 then
+                    DEV_DEBUG_TRAINNING_HEIGHT = 8
+                elseif DEV_DEBUG_TRAINNING_HEIGHT == 8 then
+                    DEV_DEBUG_TRAINNING_HEIGHT = 2
                 else
-                    DEBUG_TRAINNING_HEIGHT = 5
+                    DEV_DEBUG_TRAINNING_HEIGHT = 5
                 end
             end
         end,
         ["Releasing"] = function()
             if love.keyboard.isDown("2") then
-                DEBUG_TRAINNING_HEIGHT_STATE = "Pressing"
+                DEV_DEBUG_TRAINNING_HEIGHT_STATE = "Pressing"
             else
-                DEBUG_TRAINNING_HEIGHT_STATE = "Released"
+                DEV_DEBUG_TRAINNING_HEIGHT_STATE = "Released"
             end
         end,
         ["Pressing"] = function()
             if love.keyboard.isDown("2") then
-                DEBUG_TRAINNING_HEIGHT_STATE = "Holding"
+                DEV_DEBUG_TRAINNING_HEIGHT_STATE = "Holding"
             else
-                DEBUG_TRAINNING_HEIGHT_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_HEIGHT_STATE = "Releasing"
             end
         end,
         ["Holding"] = function()
             if not love.keyboard.isDown("2") then
-                DEBUG_TRAINNING_HEIGHT_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_HEIGHT_STATE = "Releasing"
             end
         end
     }
-    local this_function = switch[DEBUG_TRAINNING_HEIGHT_STATE]
+    local this_function = switch[DEV_DEBUG_TRAINNING_HEIGHT_STATE]
     if this_function then this_function() end
 end
 local function debug_game_scene_set_block()
@@ -154,37 +154,37 @@ local function debug_game_scene_set_block()
     {
         ["Released"] = function()
             if love.keyboard.isDown("3") then
-                DEBUG_TRAINNING_BLOCK_STATE = "Pressing"
-                if DEBUG_TRAINNING_BLOCK == 0 then
-                    DEBUG_TRAINNING_BLOCK = 1
-                elseif DEBUG_TRAINNING_BLOCK == 1 then
-                    DEBUG_TRAINNING_BLOCK = 2
+                DEV_DEBUG_TRAINNING_BLOCK_STATE = "Pressing"
+                if DEV_DEBUG_TRAINNING_BLOCK == 0 then
+                    DEV_DEBUG_TRAINNING_BLOCK = 1
+                elseif DEV_DEBUG_TRAINNING_BLOCK == 1 then
+                    DEV_DEBUG_TRAINNING_BLOCK = 2
                 else
-                    DEBUG_TRAINNING_BLOCK = 0
+                    DEV_DEBUG_TRAINNING_BLOCK = 0
                 end
             end
         end,
         ["Releasing"] = function()
             if love.keyboard.isDown("3") then
-                DEBUG_TRAINNING_BLOCK_STATE = "Pressing"
+                DEV_DEBUG_TRAINNING_BLOCK_STATE = "Pressing"
             else
-                DEBUG_TRAINNING_BLOCK_STATE = "Released"
+                DEV_DEBUG_TRAINNING_BLOCK_STATE = "Released"
             end
         end,
         ["Pressing"] = function()
             if love.keyboard.isDown("3") then
-                DEBUG_TRAINNING_BLOCK_STATE = "Holding"
+                DEV_DEBUG_TRAINNING_BLOCK_STATE = "Holding"
             else
-                DEBUG_TRAINNING_BLOCK_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_BLOCK_STATE = "Releasing"
             end
         end,
         ["Holding"] = function()
             if not love.keyboard.isDown("3") then
-                DEBUG_TRAINNING_BLOCK_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_BLOCK_STATE = "Releasing"
             end
         end
     }
-    local this_function = switch[DEBUG_TRAINNING_BLOCK_STATE]
+    local this_function = switch[DEV_DEBUG_TRAINNING_BLOCK_STATE]
     if this_function then this_function() end
 end
 local function debug_game_scene_set_recovery()
@@ -192,37 +192,37 @@ local function debug_game_scene_set_recovery()
     {
         ["Released"] = function()
             if love.keyboard.isDown("4") then
-                DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE = "Pressing"
-                if DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS == 5 then
-                    DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS = 8
-                elseif DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS == 8 then
-                    DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS = 6
+                DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE = "Pressing"
+                if DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS == 5 then
+                    DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS = 8
+                elseif DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS == 8 then
+                    DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS = 6
                 else
-                    DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS = 5
+                    DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS = 5
                 end
             end
         end,
         ["Releasing"] = function()
             if love.keyboard.isDown("4") then
-                DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE = "Pressing"
+                DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE = "Pressing"
             else
-                DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE = "Released"
+                DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE = "Released"
             end
         end,
         ["Pressing"] = function()
             if love.keyboard.isDown("4") then
-                DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE = "Holding"
+                DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE = "Holding"
             else
-                DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE = "Releasing"
             end
         end,
         ["Holding"] = function()
             if not love.keyboard.isDown("4") then
-                DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE = "Releasing"
             end
         end
     }
-    local this_function = switch[DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE]
+    local this_function = switch[DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS_STATE]
     if this_function then this_function() end
 end
 local function debug_game_scene_set_throw_clash()
@@ -230,35 +230,35 @@ local function debug_game_scene_set_throw_clash()
     {
         ["Released"] = function()
             if love.keyboard.isDown("5") then
-                DEBUG_TRAINNING_THROW_CLASH_STATE = "Pressing"
-                if not DEBUG_TRAINNING_THROW_CLASH then
-                    DEBUG_TRAINNING_THROW_CLASH = true
+                DEV_DEBUG_TRAINNING_THROW_CLASH_STATE = "Pressing"
+                if not DEV_DEBUG_TRAINNING_THROW_CLASH then
+                    DEV_DEBUG_TRAINNING_THROW_CLASH = true
                 else
-                    DEBUG_TRAINNING_THROW_CLASH = false
+                    DEV_DEBUG_TRAINNING_THROW_CLASH = false
                 end
             end
         end,
         ["Releasing"] = function()
             if love.keyboard.isDown("5") then
-                DEBUG_TRAINNING_THROW_CLASH_STATE = "Pressing"
+                DEV_DEBUG_TRAINNING_THROW_CLASH_STATE = "Pressing"
             else
-                DEBUG_TRAINNING_THROW_CLASH_STATE = "Released"
+                DEV_DEBUG_TRAINNING_THROW_CLASH_STATE = "Released"
             end
         end,
         ["Pressing"] = function()
             if love.keyboard.isDown("5") then
-                DEBUG_TRAINNING_THROW_CLASH_STATE = "Holding"
+                DEV_DEBUG_TRAINNING_THROW_CLASH_STATE = "Holding"
             else
-                DEBUG_TRAINNING_THROW_CLASH_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_THROW_CLASH_STATE = "Releasing"
             end
         end,
         ["Holding"] = function()
             if not love.keyboard.isDown("5") then
-                DEBUG_TRAINNING_THROW_CLASH_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_THROW_CLASH_STATE = "Releasing"
             end
         end
     }
-    local this_function = switch[DEBUG_TRAINNING_THROW_CLASH_STATE]
+    local this_function = switch[DEV_DEBUG_TRAINNING_THROW_CLASH_STATE]
     if this_function then this_function() end
 end
 local function debug_game_scene_set_spawn_pos()
@@ -266,30 +266,30 @@ local function debug_game_scene_set_spawn_pos()
     {
         ["Released"] = function()
             if test_input_sys_press(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["start"]) then
-                DEBUG_TRAINNING_SPAWN_STATE = "Pressing"
+                DEV_DEBUG_TRAINNING_SPAWN_STATE = "Pressing"
             end
         end,
         ["Releasing"] = function()
             if test_input_sys_press(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["start"]) then
-                DEBUG_TRAINNING_SPAWN_STATE = "Pressing"
+                DEV_DEBUG_TRAINNING_SPAWN_STATE = "Pressing"
             else
-                DEBUG_TRAINNING_SPAWN_STATE = "Released"
+                DEV_DEBUG_TRAINNING_SPAWN_STATE = "Released"
             end
         end,
         ["Pressing"] = function()
             if test_input_sys_press(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["start"]) then
-                DEBUG_TRAINNING_SPAWN_STATE = "Holding"
+                DEV_DEBUG_TRAINNING_SPAWN_STATE = "Holding"
             else
-                DEBUG_TRAINNING_SPAWN_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_SPAWN_STATE = "Releasing"
             end
         end,
         ["Holding"] = function()
             if not test_input_sys_press(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["start"]) then
-                DEBUG_TRAINNING_SPAWN_STATE = "Releasing"
+                DEV_DEBUG_TRAINNING_SPAWN_STATE = "Releasing"
             end
         end
     }
-    local this_function = switch[DEBUG_TRAINNING_SPAWN_STATE]
+    local this_function = switch[DEV_DEBUG_TRAINNING_SPAWN_STATE]
     if this_function then this_function() end
 end
 local function debug_game_scene_dev_update_character_frame_adv_info_init(self_side_obj_char,opponent_side_obj_char)
@@ -424,26 +424,26 @@ function DEV_debug_game_scene_dev_draw_debug_info_all(x_offset,y_offset)
             )
         end
         love.graphics.print(
-            "DEBUG_TRAINNING_COUNTER : " .. tostring(DEBUG_TRAINNING_COUNTER),250 + x_offset,170 + 15*0 + y_offset
+            "DEV_DEBUG_TRAINNING_COUNTER : " .. tostring(DEV_DEBUG_TRAINNING_COUNTER),250 + x_offset,170 + 15*0 + y_offset
         )
         love.graphics.print(
-            "DEBUG_TRAINNING_HEIGHT : " .. DEBUG_TRAINNING_HEIGHT,250 + x_offset,170 + 15*1 + y_offset
+            "DEV_DEBUG_TRAINNING_HEIGHT : " .. DEV_DEBUG_TRAINNING_HEIGHT,250 + x_offset,170 + 15*1 + y_offset
         )
         love.graphics.print(
-            "DEBUG_TRAINNING_BLOCK : " .. DEBUG_TRAINNING_BLOCK,250 + x_offset,170 + 15*2 + y_offset
+            "DEV_DEBUG_TRAINNING_BLOCK : " .. DEV_DEBUG_TRAINNING_BLOCK,250 + x_offset,170 + 15*2 + y_offset
         )
         love.graphics.print(
-            "DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS : " .. DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS,250 + x_offset,
+            "DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS : " .. DEV_DEBUG_TRAINNING_WALLSTICK_SOFT_RECOVER_POS,250 + x_offset,
             170 + 15*3 + y_offset
         )
         love.graphics.print(
-            "DEBUG_TRAINNING_THROW_CLASH : " .. tostring(DEBUG_TRAINNING_THROW_CLASH),250 + x_offset,170 + 15*4 + y_offset
+            "DEV_DEBUG_TRAINNING_THROW_CLASH : " .. tostring(DEV_DEBUG_TRAINNING_THROW_CLASH),250 + x_offset,170 + 15*4 + y_offset
         )
         love.graphics.print(
-            "DEBUG_TRAINNING_SPAWN_POS : " .. DEBUG_TRAINNING_SPAWN_POS,250 + x_offset,170 + 15*5 + y_offset
+            "DEV_DEBUG_TRAINNING_SPAWN_POS : " .. DEV_DEBUG_TRAINNING_SPAWN_POS,250 + x_offset,170 + 15*5 + y_offset
         )
         love.graphics.print(
-            "DEBUG_TRAINNING_SPAWN_SIDE : " .. DEBUG_TRAINNING_SPAWN_SIDE,250 + x_offset,170 + 15*6 + y_offset
+            "DEV_DEBUG_TRAINNING_SPAWN_SIDE : " .. DEV_DEBUG_TRAINNING_SPAWN_SIDE,250 + x_offset,170 + 15*6 + y_offset
         )
     end
 end
@@ -468,4 +468,3 @@ function DEV_debug_game_scene_dev_frame_update(char_LP,char_RP)
         debug_game_scene_dev_update_character_frame_info(char_RP,char_LP)
     end
 end
-
