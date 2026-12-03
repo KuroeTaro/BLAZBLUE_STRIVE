@@ -156,16 +156,6 @@ function network_input_apply(frame)
         if NETWORK.net ~= nil then
             NETWORK.net:note_used(side,frame,bits)
         end
-        if os.getenv("NETPLAY_USEDLOG") == "1" then
-            NETWORK.used_log = NETWORK.used_log or {}
-            local key = side .. ":" .. frame
-            local rec = NETWORK.used_log[key]
-            if rec == nil then
-                NETWORK.used_log[key] = {f = frame, side = side, first = bits, last = bits}
-            else
-                rec.last = bits
-            end
-        end
         if GAME_SCENE_DEV_OPTIONS.inputlog
         and frame >= GAME_SCENE_DEV_OPTIONS.inputlog_from
         and frame <= GAME_SCENE_DEV_OPTIONS.inputlog_to then

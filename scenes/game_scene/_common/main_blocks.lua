@@ -1,4 +1,3 @@
-require("scenes.game_scene.dev.options")
 -- GAME_MODE 取值(与 main.lua / load_function.lua 保持一致)
 local MODE_LOCAL_TRAINING = 0
 local MODE_LOCAL_MATCH = 1
@@ -7,24 +6,6 @@ local MODE_ONLINE_TRAINING = 3
 local MODE_REPLAY = 4
 local MODE_DEV_MANUAL = 5
 local MODE_DEV_CASE = 6
-
--- y 写入点追踪: NETPLAY_YTRACE=1 时记录 char/重力/帧末 三个检查点的 y
-local function ytrace_mark(name)
-    if GAME_SCENE_DEV_OPTIONS == nil or not GAME_SCENE_DEV_OPTIONS.ytrace then
-        return
-    end
-    local lp = obj_char_game_scene_char_LP
-    local rp = obj_char_game_scene_char_RP
-    if lp == nil or rp == nil then
-        return
-    end
-    GAME_SCENE_YTRACE_MARKS = GAME_SCENE_YTRACE_MARKS or {}
-    GAME_SCENE_YTRACE_MARKS[name] = {
-        lp[2], rp[2],
-        lp["velocity"] and lp["velocity"][2],
-        rp["velocity"] and rp["velocity"][2],
-    }
-end
 
 -- side_update
 local function update_game_scene_match_black_solid_pause_local()
@@ -304,7 +285,6 @@ function update_game_scene_simulation_body()
     -- 更新角色
     -- -> uncommon_countdown -> uncommon_state_application(current_frame_by_character_update) -> actual_use(apply_on_objects_intercation)
     update_game_scene_char()
-    ytrace_mark("char")
     -- debug_delete_after
     if DEBUG_TRAINNING_TOGGLE and not network_is_sim_active() then
         if DEBUG_TRAINNING_BLOCK ~= 0 and obj_char_game_scene_char_RP["hurt_state_target"] == "idle" then
@@ -328,15 +308,6 @@ function update_game_scene_simulation_body()
     local char_RP_velocity = char_RP["velocity"]
     local char_LP_final_game_speed = common_game_scene_get_character_effective_game_speed(char_LP)
     local char_RP_final_game_speed = common_game_scene_get_character_effective_game_speed(char_RP)
-    if NETWORK ~= nil and NETWORK.resimulating
-    and GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.rblog then
-        print(string.format("[rb] sim f=%d x=%s vx=%s cd=%s/%s lock=%s/%s spd=%s/%s",
-            NETWORK.frame, tostring(char_LP["x"]), tostring(char_LP["velocity"][1]),
-            tostring(char_LP["game_speed_force_0_countdown"]),
-            tostring(char_RP["game_speed_force_0_countdown"]),
-            tostring(char_LP["physics_lock"]), tostring(char_RP["physics_lock"]),
-            tostring(char_LP_final_game_speed), tostring(char_RP_final_game_speed)))
-    end
     -- 进行push box hit box hurt box的检测
     for i = 1,COLLIDE_TICK do
         -- 更新角色和飞行道具位置
@@ -589,7 +560,6 @@ function update_game_scene_simulation_body()
     update_game_scene_friction()
     -- 更新角色重力方向速度
     update_game_scene_gravity()
-    ytrace_mark("grav")
     -- 更新sub_frame
     update_game_scene_game_speed_sub_frame()
     -- 更新上墙
@@ -604,7 +574,6 @@ function update_game_scene_simulation_body()
     update_character_frame_adv_info_init(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
     update_character_frame_info(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
-    ytrace_mark("end")
 end
 function update_game_scene_wallbreak()
     local obj_stage_main = obj_stage_game_scene_main

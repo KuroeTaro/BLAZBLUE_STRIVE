@@ -1,7 +1,6 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
 require("scenes.game_scene.dev.options")
-local O_RBLOG_CHECK = (GAME_SCENE_DEV_OPTIONS.rblog or GAME_SCENE_DEV_OPTIONS.rbreq)
 local dev_diag = require("scenes.game_scene.dev.diagnostics")
 if NETWORK_SELFTEST_MODE then
     require("scenes.game_scene.dev.tests.selftest")
@@ -502,7 +501,6 @@ function network_advance_step()
                         rb_target, NETWORK.frame))
                 end
             end
-            dev_diag.rb_req(NETWORK.frame, rb, rb_target)
             if not network_rollback_to(rb_target) then
                 NETWORK.rollback_fail = (NETWORK.rollback_fail or 0) + 1
                 if NETWORK.rollback_fail <= 5 then
@@ -559,61 +557,6 @@ function network_advance_step()
         dev_diag.before_snapshot(frame)
     end
     NETWORK.snapshot[frame] = network_snapshot_world(frame)
-    -- A/B 重算对比(dev): 同一快照+输入, resim 路径 vs 正常路径
-    if GAME_SCENE_DEV_OPTIONS.abcheck_ranges ~= nil
-    and NETWORK.snapshot[frame - 1] ~= nil then
-        local inrange = false
-        for _,r in ipairs(GAME_SCENE_DEV_OPTIONS.abcheck_ranges) do
-            if frame >= r[1] and frame <= r[2] then inrange = true break end
-        end
-        if inrange then
-            network_restore_frame(frame - 1)
-            NETWORK.frame = frame
-            network_input_apply(frame)
-            NETWORK.resimulating = true
-            update_game_scene_simulation()
-            NETWORK.resimulating = false
-            local hA = network_hash_snapshot(network_snapshot_world(frame))
-            network_restore_frame(frame - 1)
-            NETWORK.frame = frame
-            network_input_apply(frame)
-            update_game_scene_simulation()
-            local hB = network_hash_snapshot(network_snapshot_world(frame))
-            if hA ~= hB then
-                NETWORK.abcheck_fail = (NETWORK.abcheck_fail or 0) + 1
-                if NETWORK.abcheck_fail <= 20 then
-                    print(string.format("[abcheck] f=%d resim=%d normal=%d MISMATCH",
-                        frame, hA, hB))
-                end
-            end
-            network_restore_frame(frame)
-            NETWORK.frame = frame
-        end
-    end
-    -- 快照自洽自检(dev): 从 f-1 重算 f, 看能否复现刚写的 snapshot[f]
-    if GAME_SCENE_DEV_OPTIONS.snapcheck_from ~= nil
-    and frame >= GAME_SCENE_DEV_OPTIONS.snapcheck_from
-    and frame <= GAME_SCENE_DEV_OPTIONS.snapcheck_to
-    and NETWORK.snapshot[frame - 1] ~= nil then
-        local saved_hash = network_hash_snapshot(NETWORK.snapshot[frame])
-        network_restore_frame(frame - 1)
-        NETWORK.frame = frame
-        network_input_apply(frame)
-        network_events_begin(frame)
-        NETWORK.capture_events = true
-        update_game_scene_simulation()
-        NETWORK.capture_events = false
-        local redo_hash = network_hash_snapshot(network_snapshot_world(frame))
-        if redo_hash ~= saved_hash then
-            NETWORK.snapcheck_fail = (NETWORK.snapcheck_fail or 0) + 1
-            if NETWORK.snapcheck_fail <= 20 then
-                print(string.format("[snapcheck] f=%d saved=%d redo=%d MISMATCH",
-                    frame, saved_hash, redo_hash))
-            end
-        end
-        network_restore_frame(frame)
-        NETWORK.frame = frame
-    end
     if frame % 60 == 0 then
         NETWORK.snap_hash[frame] = network_hash_snapshot(NETWORK.snapshot[frame])
         if game_scene_dev_enabled() then
@@ -690,9 +633,6 @@ function network_advance_step()
                 end
             end
         end
-        if game_scene_dev_enabled() then
-            dev_diag.after_rootframe(frame)
-        end
         -- 只打印已经出了快照窗口的帧, 这种 hash 才是最终值
         local stable_frame = frame - (NETWORK.max_snapshot or 120) - 120
         if NETWORK_OPTIONS.log
@@ -742,9 +682,6 @@ function network_snapshot_gc()
                 -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
                 NETWORK.snap_hash[f] = network_hash_snapshot(NETWORK.snapshot[f])
             end
-            if GAME_SCENE_DEV_OPTIONS.rootline then
-                dev_diag.rootline(f)
-            end
             if game_scene_dev_enabled() then
                 dev_diag.dev_gc(f)
             end
@@ -766,43 +703,19 @@ function network_restore_frame(target)
     network_restore_world(world)
     network_remove_vfx_after(target)
     NETWORK.frame = target
-    dev_diag.rb_restore(target)
-    -- 恢复保真度自检(dev): 恢复后的活状态必须和快照内容一致
-    if O_RBLOG_CHECK and network_hash_snapshot ~= nil then
-        local live_hash = network_hash_snapshot(network_snapshot_world(target))
-        local snap_hash = network_hash_snapshot(world)
-        if live_hash ~= snap_hash then
-            NETWORK.restore_mismatch = (NETWORK.restore_mismatch or 0) + 1
-            if NETWORK.restore_mismatch <= 20 then
-                print(string.format("[rb] restore MISMATCH target=%d live=%d snap=%d",
-                    target, live_hash, snap_hash))
-            end
-        end
-    end
     return true
 end
 -- 从当前帧往后重算到 to(含)
 function network_resim_frames(from,to)
     NETWORK.resimulating = true
-    dev_diag.rb_resim(from, to)
     for frame = from + 1,to do
         NETWORK.frame = frame
         network_fx_rng_reseed(frame,0)
         network_input_apply(frame)
         network_events_begin(frame)
         NETWORK.capture_events = true
-        local rblog = GAME_SCENE_DEV_OPTIONS.rblog
-        local bx, bl, br
-        if rblog then
-            local lp = network_side_char("L")
-            local rp = network_side_char("R")
-            bx, bl, br = lp["x"], lp[2], rp[2]
-        end
         update_game_scene_simulation()
         NETWORK.capture_events = false
-        if rblog then
-            dev_diag.rb_step(frame, bx, bl, br)
-        end
         network_stamp_vfx(frame)
         NETWORK.last_event_count = network_events_count(frame)
         NETWORK.hash[frame] = network_hash_world()

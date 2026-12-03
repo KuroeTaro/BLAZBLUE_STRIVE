@@ -1,15 +1,6 @@
 -- 应用队列命令(替代闭包队列, 让队列本身是可快照的纯数据)
 -- 队列里的每一项是 {kind = "...", ...}; 执行入口 network_command_execute
-require("scenes.game_scene.dev.options")
 function network_command_execute(cmd)
-    if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.cmdlog then
-        local k = (type(cmd) == "table" and tostring(cmd.kind)) or type(cmd)
-        print(string.format("[cmd] f=%s kind=%s xL=%.3f xR=%.3f",
-            tostring(NETWORK and NETWORK.frame),
-            k,
-            (obj_char_game_scene_char_LP and obj_char_game_scene_char_LP["x"]) or 0,
-            (obj_char_game_scene_char_RP and obj_char_game_scene_char_RP["x"]) or 0))
-    end
     if type(cmd) == "function" then
         cmd()
         return
