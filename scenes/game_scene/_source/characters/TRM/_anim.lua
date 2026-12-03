@@ -5195,7 +5195,7 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success_hurt(
         hurt_side_obj_char["y"] = -160
         hurt_side_obj_char["sprite_sheet"] = "0_general_hurt_launched_high"
         hurt_side_obj_char["height"] = "air"
-        if os.getenv("NETPLAY_THROWLOG") == "1" then
+        if os.getenv("NETWORK_THROWLOG") == "1" then
             print(string.format("[throw27] hit5=%s hurt5=%s hitx=%.1f hurtx=%.1f",
                 tostring(hit_side_obj_char[5]), tostring(hurt_side_obj_char[5]),
                 hit_side_obj_char["x"], hurt_side_obj_char["x"]))
@@ -5403,7 +5403,7 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
         hit_side_obj_char["hit_counter_VFX_insert_function"] = nil
         hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {}
         hit_side_obj_char["hurt_block_VFX_insert_function"] = nil
-        if os.getenv("NETPLAY_THROWLOG") == "1" then
+        if os.getenv("NETWORK_THROWLOG") == "1" then
             print(string.format("[throw0] hit5=%s hurt5=%s hitx=%.1f hurtx=%.1f dx=%s",
                 tostring(hit_side_obj_char[5]), tostring(hurt_side_obj_char[5]),
                 hit_side_obj_char["x"], hurt_side_obj_char["x"], tostring(hit_side_dx)))

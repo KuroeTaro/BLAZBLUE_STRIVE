@@ -41,8 +41,8 @@ function S.new(sock, opts)
     self.ping_sent = nil
     self.last_recv = -10        -- 最近一次收到有效包的时间(秒), 用于断线判定
     -- 开发者断线注入: 联机 N 秒后丢掉 M 毫秒的收包(只影响本进程)
-    self.drop_after = tonumber(os.getenv("NETPLAY_UDP_DROP_AFTER") or "")
-    self.drop_ms = tonumber(os.getenv("NETPLAY_UDP_DROP_MS") or "")
+    self.drop_after = tonumber(os.getenv("NETWORK_UDP_DROP_AFTER") or "")
+    self.drop_ms = tonumber(os.getenv("NETWORK_UDP_DROP_MS") or "")
     self.stats = {sent = 0, recv = 0, bad = 0, rollbacks = 0, predicted = 0}
     return self
 end
@@ -289,13 +289,13 @@ function S:apply_to(input, side)
     local table_side = input[side]
     local table_state = NETWORK.input_state and NETWORK.input_state[side]
     -- 只同步有变化的帧(最新的包是权威值, 迟到的修正要覆盖旧预测)
-    local log_from = tonumber(os.getenv("NETPLAY_INPUTLOG_FROM") or "55")
-    local log_to = tonumber(os.getenv("NETPLAY_INPUTLOG_TO") or "65")
+    local log_from = tonumber(os.getenv("NETWORK_INPUTLOG_FROM") or "55")
+    local log_to = tonumber(os.getenv("NETWORK_INPUTLOG_TO") or "65")
     for f in pairs(self.dirty_inputs) do
         local bits = self.remote_inputs[f]
         -- 迟到的权威输入必须覆盖旧预测(两边都以收到的包为准)
         if bits ~= nil and table_side[f] ~= bits then
-            if os.getenv("NETPLAY_UDP_INPUTLOG") == "1"
+            if os.getenv("NETWORK_UDP_INPUTLOG") == "1"
             and f >= log_from and f <= log_to then
                 print(string.format("[fix] side=%s f=%d old=%s new=%s",
                     tostring(side), f, tostring(table_side[f]), tostring(bits)))

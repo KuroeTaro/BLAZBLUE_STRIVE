@@ -19,16 +19,16 @@ local function DEV_enabled()
 end
 -- 联机运行参数: 启动时从环境变量读一次, 功能函数只读这张表
 NETWORK_OPTIONS = {
-    side = os.getenv("NETPLAY_UDP_SIDE") or "L",
-    bind = os.getenv("NETPLAY_UDP_BIND") or "0.0.0.0:28961",
-    peer = os.getenv("NETPLAY_UDP_PEER"),
-    log = os.getenv("NETPLAY_UDP_LOG") == "1",
-    latency_ms = tonumber(os.getenv("NETPLAY_UDP_LATENCY_MS") or "0") or 0,
-    bot = os.getenv("NETPLAY_UDP_BOT") == "1",
-    session_id = tonumber(os.getenv("NETPLAY_UDP_SESSION") or "0") or 0,
-    snap_window = tonumber(os.getenv("NETPLAY_SNAP_WINDOW") or "") or 10,
-    hashcheck = os.getenv("NETPLAY_UDP_HASHCHECK") == "1",
-    no_catchup = os.getenv("NETPLAY_NO_CATCHUP") == "1",
+    side = os.getenv("NETWORK_UDP_SIDE") or "L",
+    bind = os.getenv("NETWORK_UDP_BIND") or "0.0.0.0:28961",
+    peer = os.getenv("NETWORK_UDP_PEER"),
+    log = os.getenv("NETWORK_UDP_LOG") == "1",
+    latency_ms = tonumber(os.getenv("NETWORK_UDP_LATENCY_MS") or "0") or 0,
+    bot = os.getenv("NETWORK_UDP_BOT") == "1",
+    session_id = tonumber(os.getenv("NETWORK_UDP_SESSION") or "0") or 0,
+    snap_window = tonumber(os.getenv("NETWORK_SNAP_WINDOW") or "") or 10,
+    hashcheck = os.getenv("NETWORK_UDP_HASHCHECK") == "1",
+    no_catchup = os.getenv("NETWORK_NO_CATCHUP") == "1",
 }
 -- 约定:
 --   NETWORK.snapshot[f] 是"第 f 帧跑完"之后的纯状态

@@ -41,9 +41,9 @@ GAME_SCENE_MODE = {
 | `GAME_MODE == 0` | `LOCAL_TRAINING` |
 | `GAME_MODE == 1` | `LOCAL_MATCH` |
 | `GAME_MODE == 2` | `ONLINE_MATCH` |
-| `NETPLAY_LOCAL_TEST=1` | `LOCAL_TRAINING`（跳过片头） |
-| `NETPLAY_ONLINE_TEST=1` | `ONLINE_TRAINING` 或 `ONLINE_MATCH`（看是否有 peer） |
-| `NETPLAY_SELFTEST=1` / `VFX_TEST` / `UDP_TEST` | `DEV_CASE` |
+| `NETWORK_LOCAL_TEST=1` | `LOCAL_TRAINING`（跳过片头） |
+| `NETWORK_ONLINE_TEST=1` | `ONLINE_TRAINING` 或 `ONLINE_MATCH`（看是否有 peer） |
+| `NETWORK_SELFTEST=1` / `VFX_TEST` / `UDP_TEST` | `DEV_CASE` |
 | 回放入口 | `REPLAY` |
 
 `GAME_MODE` 只保留给其它场景使用；game_scene 内部一律读 `GAME_SCENE_MODE`。
@@ -89,35 +89,35 @@ return {
 
 ## 4. 测试/诊断代码归属
 
-共 32 个 `NETPLAY_*` 开关，分三类：
+共 32 个 `NETWORK_*` 开关，分三类：
 
 ### 4.1 用例测试（进 `modes/dev_case/`）
 
 | 开关 | 现在位置 |
 |---|---|
-| `NETPLAY_SELFTEST` | main.lua 启动 + session.lua |
-| `NETPLAY_VFX_TEST` | main.lua + vfxtest.lua |
-| `NETPLAY_UDP_TEST` | main.lua + udptest.lua |
-| `NETPLAY_FPTEST` | main.lua |
-| `NETPLAY_MEM_TEST` / `NETPLAY_VFX_FRAMES` / `NETPLAY_PROFILE` | vfxtest.lua |
+| `NETWORK_SELFTEST` | main.lua 启动 + session.lua |
+| `NETWORK_VFX_TEST` | main.lua + vfxtest.lua |
+| `NETWORK_UDP_TEST` | main.lua + udptest.lua |
+| `NETWORK_FPTEST` | main.lua |
+| `NETWORK_MEM_TEST` / `NETWORK_VFX_FRAMES` / `NETWORK_PROFILE` | vfxtest.lua |
 
 ### 4.2 手动诊断（进 `scenes/game_scene/dev/`，仅 DEV_MANUAL）
 
 | 开关 | 现在位置 |
 |---|---|
-| `NETPLAY_ROOTDUMP` / `NETPLAY_SNAP_AUTODUMP` / `NETPLAY_UDP_STATEDUMP` / `NETPLAY_UDP_SNAPDUMP` / `NETPLAY_UDP_ROOTFRAME` | session.lua |
-| `NETPLAY_THROWLOG` | `_source/characters/TRM/_anim.lua`（会进生成物） |
-| `NETPLAY_ANIMDBG` / `NETPLAY_STDBG` / `NETPLAY_UDP_INPUTLOG` | session.lua |
-| `NETPLAY_ASSERT_ROOTS` / `NETPLAY_ASSERT_SHARED` | session.lua |
+| `NETWORK_ROOTDUMP` / `NETWORK_SNAP_AUTODUMP` / `NETWORK_UDP_STATEDUMP` / `NETWORK_UDP_SNAPDUMP` / `NETWORK_UDP_ROOTFRAME` | session.lua |
+| `NETWORK_THROWLOG` | `_source/characters/TRM/_anim.lua`（会进生成物） |
+| `NETWORK_ANIMDBG` / `NETWORK_STDBG` / `NETWORK_UDP_INPUTLOG` | session.lua |
+| `NETWORK_ASSERT_ROOTS` / `NETWORK_ASSERT_SHARED` | session.lua |
 
 ### 4.3 网络运行参数（收敛到 `GAME_SCENE_OPTIONS.network`）
 
 | 开关 |
 |---|
-| `NETPLAY_UDP_SIDE/BIND/PEER/LOG/SESSION/DELAY/LATENCY_MS/BOT/HASHCHECK` |
-| `NETPLAY_SNAP_WINDOW` / `NETPLAY_NO_CATCHUP` |
+| `NETWORK_UDP_SIDE/BIND/PEER/LOG/SESSION/DELAY/LATENCY_MS/BOT/HASHCHECK` |
+| `NETWORK_SNAP_WINDOW` / `NETWORK_NO_CATCHUP` |
 
-> `NETPLAY_INPUT_DELAY` 按计划删除。
+> `NETWORK_INPUT_DELAY` 按计划删除。
 
 ---
 

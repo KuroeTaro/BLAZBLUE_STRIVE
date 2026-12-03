@@ -138,7 +138,7 @@ local function hash_roots_live()
     return res
 end
 
--- 每帧仿真结束后: 输入日志(受 NETPLAY_UDP_INPUTLOG + 区间控制)
+-- 每帧仿真结束后: 输入日志(受 NETWORK_UDP_INPUTLOG + 区间控制)
 function DEV_after_step(frame)
     if O.inputlog and frame >= O.inputlog_from and frame <= O.inputlog_to then
         print(string.format("[in] f=%d L=%s R=%s confirmed=%s cmdR_right=%s cmdR_left=%s",

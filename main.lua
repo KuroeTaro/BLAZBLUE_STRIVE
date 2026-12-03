@@ -1,9 +1,11 @@
 -- setup force hot compilation
 require("jit.opt").start("hotloop=1","hotexit=120")
 require("advance_require_functions")
+-- 模式变量尽早就绪: DEV_MODE / GAME_MODE / GAME_MODE_* 常量都在 _scene_config 里
+-- (必须在 update_general_use_functions 之前加载, order_load 会读 DEV_MODE)
+require_all_in_folder("scenes/_scene_config")
 require("draw_general_use_functions")
 require_all_in_folder("update_general_use_functions")
-require_all_in_folder("scenes/_scene_config")
 require_all_in_folder("scenes/load_scene")
 require_all_init_load_function()
 if DEV_MODE then

@@ -94,7 +94,7 @@ function DEV_test_network_vfxtes_update()
     st.frame = st.frame + 1
     local f = st.frame
     -- 先站稳
-    if f == 1 and os.getenv("NETPLAY_MEM_TEST") == "1" then
+    if f == 1 and os.getenv("NETWORK_MEM_TEST") == "1" then
         DEV_test_network_vfxtes_mem_test()
     end
     if f == 1 then
@@ -116,7 +116,7 @@ function DEV_test_network_vfxtes_update()
     if f >= 100 and f <= 104 then
         network_input_set("L",NETWORK.frame + 1,128)
     end
-    local prof_enabled = os.getenv("NETPLAY_PROFILE") == "1"
+    local prof_enabled = os.getenv("NETWORK_PROFILE") == "1"
     local t0 = prof_enabled and love.timer.getTime() or 0
     local kb0 = prof_enabled and collectgarbage("count") or 0
     network_update()
@@ -150,7 +150,7 @@ function DEV_test_network_vfxtes_update()
     if f == 200 then
         DEV_test_network_vfxtes_shot("after_all",f)
     end
-    if f >= (tonumber(os.getenv("NETPLAY_VFX_FRAMES") or "") or 200) then
+    if f >= (tonumber(os.getenv("NETWORK_VFX_FRAMES") or "") or 200) then
         print("[vfx test] done, shots=" .. tostring(st.shots))
         love.event.quit(0)
     end
