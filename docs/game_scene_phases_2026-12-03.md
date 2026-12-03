@@ -13,7 +13,7 @@
 game_scene 已经完成"仿真数据化 + 快照/回滚 + UDP 联机 + 断线重连 + 回放录制"，
 模式由一个全局 `GAME_MODE` 决定，开发者代码由 `DEV_MODE` 统一收口。
 
-**剩余**：回放**播放**（阶段 9）、断连提示的自动回场景与时长规则（阶段 8 收尾）、文档/回归固化（阶段 10）。
+**剩余**：回放**播放**（阶段 9）、文档/回归固化（阶段 10）。
 
 ---
 
@@ -28,7 +28,7 @@ game_scene 已经完成"仿真数据化 + 快照/回滚 + UDP 联机 + 断线重
 | 5 | 诊断开关/代码收敛到 `dev/` | ✅ 完成 | `5db873db` … `5e10da5c` |
 | 6 | debug 代码迁出通用目录 | ✅ 完成 | `5e10da5c` |
 | 7 | 删除输入延迟 + 表现层诊断残留 | ✅ 完成 | `c1ed3616` |
-| 8 | 掉线/重连：状态机、HUD、帧对齐、全量重同步、占位场景 | 🟡 主体完成，收尾未做 | `0d12f100`、`b48153b7`、`38f8b47e` |
+| 8 | 掉线/重连：状态机、HUD、帧对齐、全量重同步、占位场景、超时自动回场景 | ✅ 完成（7s 重连 / 7s 断连提示） | `0d12f100`、`b48153b7`、`38f8b47e` |
 | 9 | 回放：录制 ✅ / 播放 ❌ | 🔴 播放未做 | 录制：`38f8b47e` |
 | 10 | 文档 + 回归固化 | 🟡 部分 | — |
 
@@ -99,16 +99,21 @@ scenes/game_scene/dev/
 状态机（`network_update` 内）：
 
 ```
-connected --(1s 无包)--> reconnecting --(再 8s)--> timeout
+connected --(1s 无包)--> reconnecting --(再 7s)--> timeout --(提示 7s)--> placeholder_scene
      ^                        |
      +---- 收到包/重同步完成 ---+
 ```
 
+- 时间参数（`session.lua`）：
+  `NETWORK_LINK_RECONNECT_AFTER = 1.0`、`NETWORK_LINK_TIMEOUT_AFTER = 7.0`、
+  `NETWORK_LINK_TIMEOUT_HOLD = 7.0`
 - `reconnecting`：冻结仿真，只收包，HUD_network 显示 0（正在尝试重连）
 - 增量对齐：`RESYNC_REQ/RESYNC_INPUT/RESYNC_ACK`，用 `used_bits` 补发对方缺失的输入
 - 增量失败：`RESYNC_RESET` 全量重同步——领先方冻结并发送 1..当前帧的输入日志，
   落后方回到第 0 帧快照重算追平
-- `timeout`：HUD_network 显示 1（超时断连）；`DEV_MODE` 下进入 `placeholder_scene`
+- `timeout`：HUD_network 显示 1（超时断连），提示停留 7s 后由
+  `update_game_scene_main_online` 调 `network_enter_placeholder_scene()` 自动离开场景
+  （正式版与开发者模式行为一致；新的 start_scene 做好后把目标换成它即可）
 
 ### 3.4 NETWORK 不变量
 
@@ -174,11 +179,6 @@ DEV_MODE=1 NETWORK_ONLINE_TEST=1 + NETWORK_UDP_*   双实例联机
 ---
 
 ## 7. 未完成清单
-
-### 阶段 8 收尾
-- [ ] 超时断连后的"自动回场景"在正式版也生效（当前只有 DEV_MODE 进 `placeholder_scene`）
-- [ ] "已断连"提示的停留时长规则，到点自动切场景
-- [ ] 清理 `session.lua` 里"占位实现, 阶段8完善"的旧注释
 
 ### 阶段 9 回放播放
 - [ ] 回放文件选择/加载（`replay/*.txt`）
