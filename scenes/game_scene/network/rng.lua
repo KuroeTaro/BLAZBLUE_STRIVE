@@ -37,11 +37,15 @@ function network_rng_random(rng,a,b)
     return math.floor(r*(hi - lo + 1)) + lo
 end
 -- 当前生效的随机流: 判定流 / 表现流
+-- 场景初始化(建角色)发生在 network_new 之前, 那时也必须用确定性随机,
+-- 否则两端初始状态就不同(整局从第 1 帧起全部分叉)
+local BOOT_RNG = network_rng_new(0x13572468)
 function network_random_active_rng()
+    if NETWORK == nil or NETWORK.sim_rng == nil or NETWORK.fx_rng == nil then
+        return BOOT_RNG
+    end
     -- 默认用表现流: 只有 update_game_scene_simulation 内部才是判定流.
-    -- 这样绘制/表现层即使调用 math.random 也不会推进判定流(否则两端绘制次数
-    -- 稍有差异就会让 sim_rng 漂移, 表现为"无回滚也分叉")
-    if NETWORK and NETWORK.rng_mode == "sim" then
+    if NETWORK.rng_mode == "sim" then
         return NETWORK.sim_rng
     end
     return NETWORK.fx_rng
@@ -55,7 +59,9 @@ function network_fx_rng_reseed(frame,index)
     NETWORK.fx_rng = network_rng_new(seed)
 end
 function network_install_random()
-    NETWORK.math_random_installed = true
+    if NETWORK ~= nil then
+        NETWORK.math_random_installed = true
+    end
     math.random = network_random
 end
 function network_snapshot_rng()
