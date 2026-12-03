@@ -1,12 +1,19 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
-require("scenes.game_scene.dev.options")
-local dev_diag = require("scenes.game_scene.dev.diagnostics")
-if NETWORK_SELF_TEST_MODE then
-    require("scenes.game_scene.dev.tests.selftest")
+-- 开发者模块只在 DEV_MODE 加载; 发行模式完全不碰 dev 代码
+local dev_diag = nil
+if DEV_MODE then
+    require("scenes.game_scene.dev.options")
+    dev_diag = require("scenes.game_scene.dev.diagnostics")
+    if NETWORK_SELF_TEST_MODE then
+        require("scenes.game_scene.dev.tests.selftest")
+    end
+    if NETWORK_VFX_TEST_MODE then
+        require("scenes.game_scene.dev.tests.vfxtest")
+    end
 end
-if NETWORK_VFX_TEST_MODE then
-    require("scenes.game_scene.dev.tests.vfxtest")
+local function dev_enabled()
+    return dev_diag ~= nil and game_scene_dev_enabled()
 end
 -- 联机运行参数: 启动时从环境变量读一次, 功能函数只读这张表
 NETWORK_OPTIONS = {
@@ -539,7 +546,7 @@ function network_advance_step()
     update_game_scene_simulation()
     NETWORK.capture_events = false
     network_stamp_vfx(frame)
-    if game_scene_dev_enabled() then
+    if dev_enabled() then
         dev_diag.dev_after_step(frame)
     end
     NETWORK.last_event_count = network_events_count(frame)
@@ -553,13 +560,13 @@ function network_advance_step()
             tostring(NETWORK_MATCH_SIDE), tostring(NETWORK.local_side),
             ctrl_name("L"), ctrl_name("R")))
     end
-    if game_scene_dev_enabled() then
+    if dev_enabled() then
         dev_diag.dev_before_snapshot(frame)
     end
     NETWORK.snapshot[frame] = network_snapshot_world(frame)
     if frame % 60 == 0 then
         NETWORK.snap_hash[frame] = network_hash_snapshot(NETWORK.snapshot[frame])
-        if game_scene_dev_enabled() then
+        if dev_enabled() then
             NETWORK.root_hash[frame] = dev_diag.hash_roots_live()
         end
     end
@@ -627,7 +634,9 @@ function network_advance_step()
                             print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                 f, math.floor(final_hash) % 4294967296, remote))
                         end
-                        dev_diag.dev_on_desync(f)
+                        if dev_enabled() then
+            dev_diag.dev_on_desync(f)
+        end
                     end
                     NETWORK.desync_pending[f] = nil
                 end
@@ -675,14 +684,14 @@ function network_snapshot_gc()
     for f in pairs(NETWORK.snapshot) do
         if f < oldest and f < (NETWORK.confirmed_frame or 0) - 2 then
             if f % 60 == 0 then
-                if game_scene_dev_enabled() then
+                if dev_enabled() then
                     dev_diag.dev_gc_per60(f)
                 end
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
                 -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
                 NETWORK.snap_hash[f] = network_hash_snapshot(NETWORK.snapshot[f])
             end
-            if game_scene_dev_enabled() then
+            if dev_enabled() then
                 dev_diag.dev_gc(f)
             end
             NETWORK.snapshot[f] = nil
@@ -790,7 +799,7 @@ function network_scene_preset()
     elseif NETWORK_OPTIONS.peer ~= nil then
         network_enable(true)
         network_net_start_from_env()
-    elseif test_game_scene_game_mode_is_online() and NETWORK_ONLINE_ENABLED then
+    elseif game_mode_is_online() and NETWORK_ONLINE_ENABLED then
         network_enable(true)
     end
 end

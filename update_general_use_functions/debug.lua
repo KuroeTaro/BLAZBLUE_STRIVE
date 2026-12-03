@@ -1,3 +1,8 @@
+-- 开发者模式每帧入口(只有 DEV_MODE 时被 main 调用)
+function DEV_debug_global_update()
+    debug_set_pause()
+    debug_set_show_info()
+end
 function debug_set_pause()
     local switch =
     {

@@ -278,7 +278,9 @@ end
 -- 0 local_training 1 local_match 2 online_match 3 online_training
 -- 4 replay 5 dev_manual 6 dev_case
 function preset_game_scene()
-    print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
+    if DEV_MODE then
+        print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
+    end
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
     obj_UI_game_scene_black_solid[4] = 1

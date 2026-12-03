@@ -162,7 +162,7 @@ end
 --加载手柄
 function update_controller()
     INPUT_SYS_CURRENT_JOYSTICK_TABLE = love.joystick.getJoysticks()
-    if test_game_scene_game_mode_is_online() then
+    if game_mode_is_online() then
         -- 如果掉线 尝试控制器重连
         update_try_joystick_reconnect_online()
         INPUT_SYS_CURRENT_CONTROLLER[NETWORK_OTHER_SIDE] = {"network",ROLLBACK_INPUT_TABLE}

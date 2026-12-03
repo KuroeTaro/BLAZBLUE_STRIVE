@@ -245,7 +245,8 @@ function update_game_scene_simulation_body()
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
     -- debug_delete_after
-    if DEBUG_TRAINNING_SPAWN_STATE == "Pressing" and DEBUG_TRAINNING_TOGGLE then
+    if game_mode_dev_training_active() and DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
+    and DEBUG_TRAINNING_TOGGLE then
         SCENE_TIMER = 5
         common_game_scene_init_chars_trainning()
         current_update_block = update_game_scene_match_black_solid_pause
@@ -260,7 +261,8 @@ function update_game_scene_simulation_body()
     common_game_scene_update_input_sys_direction(char_LP,char_RP)
     common_game_scene_update_input_sys_direction(char_RP,char_LP)
     -- debug_delete_after
-    if DEBUG_TRAINNING_TOGGLE and not network_is_sim_active() then
+    if game_mode_dev_training_active() and DEBUG_TRAINNING_TOGGLE
+    and not network_is_sim_active() then
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["up"] = "Released"
@@ -285,7 +287,8 @@ function update_game_scene_simulation_body()
     -- -> uncommon_countdown -> uncommon_state_application(current_frame_by_character_update) -> actual_use(apply_on_objects_intercation)
     update_game_scene_char()
     -- debug_delete_after
-    if DEBUG_TRAINNING_TOGGLE and not network_is_sim_active() then
+    if game_mode_dev_training_active() and DEBUG_TRAINNING_TOGGLE
+    and not network_is_sim_active() then
         if DEBUG_TRAINNING_BLOCK ~= 0 and obj_char_game_scene_char_RP["hurt_state_target"] == "idle" then
             if DEBUG_TRAINNING_HEIGHT == 2 then
                 obj_char_game_scene_char_RP["direction_input"] = 1
@@ -462,7 +465,8 @@ function update_game_scene_simulation_body()
             common_update_game_scene_char_throw_clash()
         end
         -- debug_delete_after
-        if (DEBUG_TRAINNING_THROW_CLASH and DEBUG_TRAINNING_TOGGLE) then
+        if (game_mode_dev_training_active() and DEBUG_TRAINNING_THROW_CLASH
+        and DEBUG_TRAINNING_TOGGLE) then
             if (char_LP["state"] == "throw_testing" and char_RP["state"] == "throw_tested") then
                 char_LP["state"] = "throw_teched"
                 char_LP["physics_lock"] = false
@@ -568,15 +572,15 @@ function update_game_scene_simulation_body()
     -- 更新场景
     update_game_scene_stage()
     -- HUD 是表现层, 在 update_game_scene_presentation 里更新(不参与回滚)
-    -- 更新角色DEBUG信息
-    debug_game_scene_dev_update_character_frame_adv_info_init(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
-    debug_game_scene_dev_update_character_frame_adv_info_init(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
-    debug_game_scene_dev_update_character_frame_info(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
-    debug_game_scene_dev_update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
+    -- 更新角色DEBUG信息(只在开发者模式; 两端构建相同 => 推进一致, 不影响回滚)
+    if DEV_MODE then
+        debug_game_scene_dev_frame_update(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
+    end
 end
 function update_game_scene_wallbreak()
     local obj_stage_main = obj_stage_game_scene_main
-    if DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
+    if game_mode_dev_training_active()
+    and DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
     and DEBUG_TRAINNING_TOGGLE
     and not network_is_sim_active()
     then

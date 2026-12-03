@@ -1,0 +1,68 @@
+-- 开发者模式: 所有"只有开发者模式才需要"的启动/每帧逻辑都集中在这里
+-- 约定:
+--   1. 本文件只在 DEV_MODE 为 true 时被 main.lua require
+--   2. 对外入口一律 DEV_ 前缀; main.lua 只在 DEV_MODE 判定内调用
+--   3. 具体某个模式要不要跑什么, 由 MODE_UPDATE / MODE 表决定, main 里不再写 if 链
+
+-- 启动时: 测试类环境变量 -> GAME_MODE(一次性决定, 之后只读)
+local TEST_ENV = {
+    { env = "NETPLAY_SELFTEST",    mode = 6, flag = "NETWORK_SELF_TEST_MODE" },
+    { env = "NETPLAY_VFX_TEST",    mode = 6, flag = "NETWORK_VFX_TEST_MODE" },
+    { env = "NETPLAY_ONLINE_TEST", mode = 3, flag = "NETWORK_ONLINE_TEST_MODE" },
+    { env = "NETPLAY_LOCAL_TEST",  mode = 0, flag = "NETWORK_LOCAL_TEST_MODE" },
+}
+
+-- 返回 true 表示这是"测试/自检"启动, 需要跳过片头直接进 game_scene
+function DEV_game_scene_mode_boot_select()
+    local selected = nil
+    for _,item in ipairs(TEST_ENV) do
+        local on = os.getenv(item.env) == "1"
+        _G[item.flag] = on
+        if on and selected == nil then
+            selected = item
+        end
+    end
+    if selected == nil then
+        return false
+    end
+    GAME_MODE = selected.mode
+    CHAR_SELECT_LR["L"] = 4
+    CHAR_SELECT_LR["R"] = 4
+    DEBUG_TRAINNING_TOGGLE = false
+    if selected.flag == "NETWORK_ONLINE_TEST_MODE" then
+        io.stdout:setvbuf("no")
+    end
+    return true
+end
+
+-- 每帧: 按 GAME_MODE 跑对应模式的开发者逻辑
+local MODE_UPDATE = {
+    -- 本地训练: 只需要调试面板的按键/开关
+    [0] = function()
+        DEV_debug_game_scene_dev_set_update()
+    end,
+    -- 本地对战: 同上
+    [1] = function()
+        DEV_debug_game_scene_dev_set_update()
+    end,
+    -- 开发者手动测试: 训练模式 + 全套调试功能
+    [5] = function()
+        DEV_debug_game_scene_dev_set_update()
+    end,
+    -- 开发者用例测试: 小键盘 0 手动退出(区分人为关闭/异常退出)
+    [6] = function()
+        if love.keyboard.isDown("kp0") then
+            if type(network_dump_input_trace) == "function" then
+                network_dump_input_trace()
+            end
+            love.event.quit()
+        end
+    end,
+}
+
+function DEV_game_scene_mode_update()
+    local fn = MODE_UPDATE[GAME_MODE]
+    if fn ~= nil then
+        fn()
+    end
+end

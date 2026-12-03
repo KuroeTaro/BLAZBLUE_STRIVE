@@ -1,9 +1,16 @@
 -- setup force hot compilation
 require("jit.opt").start("hotloop=1","hotexit=120")
+-- ---- 模式变量: 启动时一次决定, 之后只读(配置加载前先定 DEV_MODE) ----
+-- DEV_MODE 决定要不要加载 dev 模块; GAME_MODE 的具体取值在 love.load 里定
+DEV_MODE = (os.getenv("DEV_MODE") == "1")
 ---- include required modules
 require("advance_require_functions")
 require("draw_general_use_functions")
 require_all_in_folder("update_general_use_functions")
+if DEV_MODE then
+	require("scenes.game_scene.dev.debug")
+	require("scenes.game_scene.dev.mode")
+end
 -- 加载计时(调试用,见 update_general_use_functions/thread_load.lua):
 -- 之后的 require 超过阈值就打印;单次 draw / rectangle 超过阈值也打印(慢绘制探针)
 if DEV_MODE and DEBUG_ORDER_LOAD_TIMING then
@@ -78,7 +85,7 @@ function love.run()
 			GFRST = GFRST%(1/DRAW_RATE)
 		end
 		loop_time = love.timer.getTime() - loop_time
-		if loop_time > 0.016 then
+		if DEV_MODE and loop_time > 0.016 then
 			-- 加载中(最近 1 个逻辑帧执行过 order_load)把那一步也带上:
 			-- 驱动拖到 present 才做的编译 / 上传会算进这一帧的 present
 			local last_step = ""
@@ -127,83 +134,32 @@ function love.load()
 ---------------------------------------------------
 	current_update_block = update_load_scene_load_pre_timer
 	current_draw_block = function() end
-	-- 开发者模式
-	DEV_MODE = (os.getenv("DEV_MODE") == "1")
-	-- 回滚自检: 跳过片头/选人, 直接进 game_scene 训练模式
-	NETWORK_SELF_TEST_MODE = (os.getenv("NETPLAY_SELFTEST") == "1")
-	NETWORK_VFX_TEST_MODE = (os.getenv("NETPLAY_VFX_TEST") == "1")
-	NETWORK_ONLINE_TEST_MODE = (os.getenv("NETPLAY_ONLINE_TEST") == "1")
-	-- 本地训练(离线)快捷启动: 和联机一样跳过片头/选人, 但不启用联机
-	NETWORK_LOCAL_TEST_MODE = (os.getenv("NETPLAY_LOCAL_TEST") == "1")
-	if NETWORK_ONLINE_TEST_MODE then
-		io.stdout:setvbuf("no")
-	end
-	if not DEV_MODE then
-		GAME_MODE = -1
-	elseif NETWORK_SELF_TEST_MODE 
-	or NETWORK_VFX_TEST_MODE 
-	or NETWORK_ONLINE_TEST_MODE
-	or NETWORK_LOCAL_TEST_MODE then
-		-- 0 local_training 3 online_training 6 dev_case
-		if NETWORK_SELF_TEST_MODE or NETWORK_VFX_TEST_MODE then
-			GAME_MODE = 6
-		elseif NETWORK_ONLINE_TEST_MODE then
-			GAME_MODE = 3
+	-- 模式启动流程: 测试环境变量 -> GAME_MODE(见 scenes/game_scene/dev/mode.lua)
+	if DEV_MODE then
+		if DEV_game_scene_mode_boot_select() then
+			-- 测试/自检启动: 跳过片头与选人, 直接进 game_scene
+			load_game_scene_prep()
+			load_scene_prep_routine()
 		end
-		CHAR_SELECT_LR["L"] = 4
-		CHAR_SELECT_LR["R"] = 4
-		DEBUG_TRAINNING_TOGGLE = false
-		load_game_scene_prep()
-		load_scene_prep_routine()
+	else
+		GAME_MODE = -1
 	end
 end
 function love.update()
 	if DEV_MODE then
 		-- http://127.0.0.1:8000
 		require("lovebird").update()
+		DEV_debug_global_update()
 	end
 	-- gc(计时给 love.run 里的帧耗时打印用)
 	local gc_time = love.timer.getTime()
 	-- 内存上限: 数据化后的 op 表常驻约 20MB, 原来 10MB 会导致每帧都全量 GC(~15ms)
 	set_nuGC(0.001,48,true)
 	DEBUG_GC_TIME = love.timer.getTime() - gc_time
-	-- 根据GAME_MODE分配的独特逻辑
-	-- GAME_MODE: game_scene 的唯一模式变量
-	--  -1 not_game_scene   不处于GAME_SCENE
-	--   0 local_training   本地训练(单人/练习)
-	--   1 local_match      本地对战(同机双人)
-	--   2 online_match     线上对战
-	--   3 online_training  线上训练
-	--   4 replay           回放
-	--   5 dev_manual       开发者手动测试/基本就是训练模式但是带有大量的调试功能
-	--   6 dev_case         开发者用例测试(自检/VFX/UDP)
-	if GAME_MODE == -1 then
-	elseif GAME_MODE == 0 then
-	elseif GAME_MODE == 1 then
-	elseif GAME_MODE == 2 then
-	elseif GAME_MODE == 3 then
-	elseif GAME_MODE == 4 then
-	elseif GAME_MODE == 5 then
-		debug_set_pause()
-		debug_set_show_info()
-		debug_game_scene_dev_set_show_hitbox()
-		debug_game_scene_dev_set_hot_update()
-		debug_game_scene_dev_set_toggle()
-		debug_game_scene_dev_set_counter()
-		debug_game_scene_dev_set_counter()
-		debug_game_scene_dev_set_block()
-		debug_game_scene_dev_set_recovery()
-		debug_game_scene_dev_set_throw_clash()
-		debug_game_scene_dev_set_spawn_pos()
-	elseif GAME_MODE == 6 then
-		-- 小键盘 0: 手动关闭游戏(区分人为关闭和异常退出)
-		if love.keyboard.isDown("kp0") then
-			if type(network_dump_input_trace) == "function" then
-				network_dump_input_trace()
-			end
-			love.event.quit()
-			return
-		end
+	-- 各模式的开发者逻辑: 统一在 scenes/game_scene/dev/mode.lua 里按 GAME_MODE 分发
+	-- (返回 true 表示该模式请求退出本帧, 例如 dev_case 的小键盘 0)
+	if DEV_MODE and DEV_game_scene_mode_update() then
+		return
 	end
 	-- 回滚自检接管: 进入 game_scene 主循环后由 selftest 自己推进仿真
 	local selftest_takeover = NETWORK_SELF_TEST_MODE
@@ -216,7 +172,7 @@ function love.update()
 	if not selftest_takeover and not vfxtest_takeover then
 		update_input()
 	end
-	if not DEBUG_PAUSE then
+	if (not DEV_MODE) or (not DEBUG_PAUSE) then
 		update_record_game_duration()
 		if selftest_takeover then
 			dev_test_network_selftest_update()
@@ -228,12 +184,14 @@ function love.update()
 	end
 	FPS = love.timer.getFPS()
 	FRAMES_DRAWN = FRAMES_DRAWN + 1
-	DEBUG_UPDATE_COUNT = DEBUG_UPDATE_COUNT + 1
+	if DEV_MODE then
+		DEBUG_UPDATE_COUNT = DEBUG_UPDATE_COUNT + 1
+	end
 end
 function love.draw()
 	love.graphics.clear(7/255,19/255,31/255,1)
 	current_draw_block()
-	if DEBUG_INFO_SHOWS then
+	if DEV_MODE and DEBUG_INFO_SHOWS then
 		love.graphics.setColor(0,0,0,0.5)
 		debug_game_scene_dev_draw_debug_info_all(2,2)
 		debug_game_scene_dev_draw_debug_info_all(0,2)

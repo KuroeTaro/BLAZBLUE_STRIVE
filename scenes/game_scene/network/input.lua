@@ -1,7 +1,10 @@
 -- 按帧号索引的输入缓冲: 20 条指令压成 20 bit
 -- 输入只允许从 NETWORK.input[side][frame] 读, 仿真内部不再读键盘
 local input_bit = require("bit")
-require("scenes.game_scene.dev.options")
+-- 开发者选项: 只有 DEV_MODE 才加载(见 scenes/game_scene/dev/options.lua)
+if DEV_MODE then
+    require("scenes.game_scene.dev.options")
+end
 
 function network_input_clear()
     NETWORK.input = {L = {}, R = {}}
@@ -156,9 +159,10 @@ function network_input_apply(frame)
         if NETWORK.net ~= nil then
             NETWORK.net:note_used(side,frame,bits)
         end
-        if GAME_SCENE_DEV_OPTIONS.inputlog
-        and frame >= GAME_SCENE_DEV_OPTIONS.inputlog_from
-        and frame <= GAME_SCENE_DEV_OPTIONS.inputlog_to then
+        local dev_o = GAME_SCENE_DEV_OPTIONS
+        if dev_o ~= nil and dev_o.inputlog
+        and frame >= dev_o.inputlog_from
+        and frame <= dev_o.inputlog_to then
             print(string.format("[use] side=%s f=%d bits=%s stored=%s",
                 side, frame, tostring(bits),
                 tostring(NETWORK.input[side][frame])))

@@ -175,7 +175,8 @@ end
 -- 全部加载完再按总耗时从大到小打印每个 order_load 函数。
 -- 驱动可能把一部分工作(编译 / 链接 / 贴图上传)拖到 love.graphics.present 才做,这里量不到,
 -- 由 main.lua 的帧耗时打印来抓:加载中那里会带上最近执行的一步。
-DEBUG_ORDER_LOAD_TIMING = true
+-- 加载/绘制计时属于开发者日志: 发行模式(DEV_MODE=false)整体关闭
+DEBUG_ORDER_LOAD_TIMING = DEV_MODE == true
 DEBUG_ORDER_LOAD_TIMING_THRESHOLD = 0.004 -- 秒,超过才打印
 DEBUG_ORDER_LOAD_LAST_STEP = ""           -- 最近执行的一步,例如 "order_load_game_scene_shader[11] 23.40ms"
 DEBUG_ORDER_LOAD_LAST_STEP_FRAME = -1     -- 执行那一步时的 DEBUG_UPDATE_COUNT
