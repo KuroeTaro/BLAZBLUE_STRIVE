@@ -15,7 +15,7 @@ if DEV_MODE then
     end
 end
 local function DEV_enabled()
-    return dev_diag ~= nil and game_scene_dev_enabled()
+    return dev_diag ~= nil and DEV_game_scene_enabled()
 end
 -- 联机运行参数: 启动时从环境变量读一次, 功能函数只读这张表
 NETWORK_OPTIONS = {
@@ -101,7 +101,8 @@ function network_build_roots()
     add("INPUT_SYS_CURRENT_COMMAND")
     add("INPUT_SYS_CURRENT_COMMAND_STATE")
     NETWORK.root_object_names = names
-    if GAME_SCENE_DEV_OPTIONS.assert_roots then
+    -- dev/options 只在 DEV_MODE 加载; 发行模式下这里是 nil
+    if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_roots then
         network_assert_roots_complete()
     end
 end
@@ -463,7 +464,7 @@ function network_init()
         network_new()
     end
     network_build_roots()
-    if GAME_SCENE_DEV_OPTIONS.assert_shared then
+    if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_shared then
         print("[network] shared data aliases: " .. tostring(network_assert_no_shared_data()))
     end
     network_install_random()
