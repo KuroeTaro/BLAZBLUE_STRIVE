@@ -6,7 +6,6 @@ local MODE_ONLINE_TRAINING = 3
 local MODE_REPLAY = 4
 local MODE_DEV_MANUAL = 5
 local MODE_DEV_CASE = 6
-
 -- side_update
 local function update_game_scene_match_black_solid_pause_local()
     SCENE_TIMER = SCENE_TIMER + 1
@@ -570,10 +569,10 @@ function update_game_scene_simulation_body()
     update_game_scene_stage()
     -- HUD 是表现层, 在 update_game_scene_presentation 里更新(不参与回滚)
     -- 更新角色DEBUG信息
-    update_character_frame_adv_info_init(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
-    update_character_frame_adv_info_init(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
-    update_character_frame_info(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
-    update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
+    manual_debug_update_character_frame_adv_info_init(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
+    manual_debug_update_character_frame_adv_info_init(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
+    manual_debug_update_character_frame_info(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
+    manual_debug_update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
 end
 function update_game_scene_wallbreak()
     local obj_stage_main = obj_stage_game_scene_main

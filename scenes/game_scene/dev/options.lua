@@ -30,7 +30,6 @@ GAME_SCENE_DEV_OPTIONS = {
     assert_roots = os.getenv("NETPLAY_ASSERT_ROOTS") == "1",
     assert_shared = os.getenv("NETPLAY_ASSERT_SHARED") == "1",
 }
-
 function game_scene_dev_enabled()
     local o = GAME_SCENE_DEV_OPTIONS
     return o.rootdump or o.inputdump or o.framehash or o.pairhash

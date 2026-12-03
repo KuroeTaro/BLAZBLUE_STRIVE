@@ -2,7 +2,7 @@
 local session_bit = require("bit")
 require("scenes.game_scene.dev.options")
 local dev_diag = require("scenes.game_scene.dev.diagnostics")
-if NETWORK_SELFTEST_MODE then
+if NETWORK_SELF_TEST_MODE then
     require("scenes.game_scene.dev.tests.selftest")
 end
 if NETWORK_VFX_TEST_MODE then
@@ -554,7 +554,7 @@ function network_advance_step()
             ctrl_name("L"), ctrl_name("R")))
     end
     if game_scene_dev_enabled() then
-        dev_diag.before_snapshot(frame)
+        dev_diag.dev_before_snapshot(frame)
     end
     NETWORK.snapshot[frame] = network_snapshot_world(frame)
     if frame % 60 == 0 then
@@ -627,7 +627,7 @@ function network_advance_step()
                             print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                 f, math.floor(final_hash) % 4294967296, remote))
                         end
-                        dev_diag.on_desync(f)
+                        dev_diag.dev_on_desync(f)
                     end
                     NETWORK.desync_pending[f] = nil
                 end
@@ -779,18 +779,18 @@ end
 function network_scene_preset()
     network_new()
     network_init()
-    if NETWORK_SELFTEST_MODE then
-        network_selftest_boot()
+    if NETWORK_SELF_TEST_MODE then
+        dev_test_network_selftest_boot()
     end
     if NETWORK_VFX_TEST_MODE then
-        network_vfxtest_boot()
+        dev_test_network_vfxtes_boot()
     end
     if NETWORK_LOCAL_TEST_MODE then
         -- 本地训练: 强制离线
     elseif NETWORK_OPTIONS.peer ~= nil then
         network_enable(true)
         network_net_start_from_env()
-    elseif game_mode_is_online() and NETWORK_ONLINE_ENABLED then
+    elseif test_game_scene_game_mode_is_online() and NETWORK_ONLINE_ENABLED then
         network_enable(true)
     end
 end
@@ -921,4 +921,4 @@ function network_net_start_from_env()
         bind_ip, bind_port, peer_ip, peer_port, side, session_id))
     return true
 end
--- 调试: 把某个帧的完整仿真状态写成文本, 两边 diff 用
+-- 调试: 把某个帧的完整仿真状态写成文本, 两边 diff 用

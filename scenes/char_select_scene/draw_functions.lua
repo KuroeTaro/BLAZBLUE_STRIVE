@@ -38,7 +38,7 @@ function draw_char_select_scene_ease_in_40f_130f()
         obj_UI_char_select_scene_icon_select_left,
         image_table_UI_char_select_scene_char_icon_alpha[obj_UI_char_select_scene_icon_select_left[8]]
     )
-    if game_mode_is_match() then
+    if test_game_scene_game_mode_is_match() then
         draw_2d_image(
             obj_UI_char_select_scene_icon_select_right,
             image_table_UI_char_select_scene_char_icon_alpha[obj_UI_char_select_scene_icon_select_right[8]]
@@ -72,7 +72,7 @@ function draw_char_select_scene_main()
         obj_UI_char_select_scene_icon_select_left,
         image_table_UI_char_select_scene_char_icon_alpha[obj_UI_char_select_scene_icon_select_left[8]]
     )
-    if game_mode_is_match() then
+    if test_game_scene_game_mode_is_match() then
         draw_2d_image(
             obj_UI_char_select_scene_icon_select_right,
             image_table_UI_char_select_scene_char_icon_alpha[obj_UI_char_select_scene_icon_select_right[8]]

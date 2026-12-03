@@ -8,7 +8,7 @@ local function log(fmt, ...)
     print(string.format("[udp test] " .. fmt, ...))
 end
 
-function network_udptest_run()
+function dev_test_network_udptest_run()
     print("[udp test] start")
     local port_a, port_b = 28961, 28960
     local a = transport.new()
@@ -161,7 +161,7 @@ function network_udptest_run()
     return fail == 0
 end
 -- 会话层测试: 握手 + 输入交换 + 迟到输入触发回滚
-function network_udptest_session()
+function dev_test_network_udptest_session()
     local NS = require("scenes.game_scene.network.network_session")
     local a = transport.new()
     local b = transport.new()
@@ -247,4 +247,4 @@ function network_udptest_session()
     b:close()
     return ok
 end
-return { run = network_udptest_run, session = network_udptest_session }
+return { run = dev_test_network_udptest_run, session = dev_test_network_udptest_session }

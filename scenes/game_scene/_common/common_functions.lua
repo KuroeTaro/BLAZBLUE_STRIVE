@@ -3,7 +3,7 @@ function common_game_scene_HUD_timer_reset()
     ROUND_TIMER[2] = 9
     ROUND_TIMER[3] = 5
     ROUND_TIMER[4] = 9
-    if game_mode_is_training() then
+    if test_game_scene_game_mode_is_training() then
         obj_HUD_game_scene_timer["state"] = "off"
     else
         obj_HUD_game_scene_timer["state"] = "on"

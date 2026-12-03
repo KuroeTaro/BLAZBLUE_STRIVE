@@ -10,10 +10,10 @@ index 52d815ae..f3978bca 100644
 -    update_game_scene_HUD()
 +    -- HUD 是表现层, 在 update_game_scene_presentation 里更新(不参与回滚)
      -- 更新角色DEBUG信息
-     update_character_frame_adv_info_init(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
-     update_character_frame_adv_info_init(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
+     manual_debug_update_character_frame_adv_info_init(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
+     manual_debug_update_character_frame_adv_info_init(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
 @@ -488,12 +487,26 @@ function update_game_scene_sim_core()
-     update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
+     manual_debug_update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
  end
  -- 唯一入口: 联机/回滚走 session, 单机直接推进(两者共用同一个 sim_core)
 +-- 表现层: HUD / 播报 / UI 这类纯输出, 不进快照也不参与回滚
