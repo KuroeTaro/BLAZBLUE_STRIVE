@@ -675,12 +675,13 @@ function network_step()
     end
     network_snapshot_gc()
 end
--- ===== 断线/重连状态机(占位实现, 阶段8完善) =====
--- connected -> reconnecting(冻结仿真, 显示 0) -> timeout(显示 1)
--- 只要重新收到包就回到 connected
+-- ===== 断线/重连状态机 =====
+-- connected -> reconnecting(冻结仿真, 显示 0) -> timeout(显示 1, 停留后离开场景)
+-- 只要重新收到包/重同步完成就回到 connected
 NETWORK_LINK_RECONNECT_AFTER = 1.0   -- 秒: 超过这么久没收到包 -> 判定对方掉线
-NETWORK_LINK_TIMEOUT_AFTER = 8.0     -- 秒: 超过这么久 -> 判定超时断连
-NETWORK_LINK = {state = "connected", since = 0}
+NETWORK_LINK_TIMEOUT_AFTER = 7.0     -- 秒: 尝试重连 7s 仍没恢复 -> 判定超时断连
+NETWORK_LINK_TIMEOUT_HOLD = 7.0      -- 秒: 超时提示(已断连)显示 7s -> 自动离开场景
+NETWORK_LINK = {state = "connected", since = 0, timeout_at = nil}
 
 -- 更新断线提示 HUD(纯表现, 不参与仿真): 0=重连中, 1=超时断连
 local function network_link_hud_set(state)
@@ -706,6 +707,8 @@ end
 function network_link_reset()
     NETWORK_LINK.state = "connected"
     NETWORK_LINK.since = 0
+    NETWORK_LINK.timeout_at = nil
+    NETWORK_LINK.leaving = nil
     network_link_hud_set("connected")
 end
 
@@ -832,6 +835,7 @@ function network_resync_on_reset(from, to, entries)
         if NETWORK.initial_snapshot == nil then
             print("[net] 全量重同步失败: 没有第 0 帧快照")
             link.state = "timeout"
+            link.timeout_at = love.timer.getTime()
             network_link_hud_set("timeout")
             return
         end
@@ -1017,6 +1021,7 @@ function network_update()
     network_resync_pump_serve()
     if (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
         link.state = "timeout"
+        link.timeout_at = now
         network_link_hud_set("timeout")
         if NETWORK_OPTIONS.log then
             print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))

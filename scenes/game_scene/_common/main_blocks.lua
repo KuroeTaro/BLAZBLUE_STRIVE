@@ -181,14 +181,28 @@ local function update_game_scene_main_local()
     update_game_scene_simulation()
     update_game_scene_presentation()
 end
+-- 开发期: 断线超时后进占位场景(占位场景只有 DEV_MODE 能进, 正式版停在断连提示,
+-- 等新的 start_scene 做好后再接正式流程)
+function DEV_enter_placeholder_scene()
+    if load_placeholder_scene_prep == nil then
+        require("scenes/placeholder_scene/load_function")
+    end
+    print("[net] 断线超时, 进入 placeholder_scene")
+    load_placeholder_scene_prep()
+    load_scene_prep_routine()
+end
+
 local function update_game_scene_main_online()
     network_update()
-    -- 断线超时: 开发者模式进占位场景(正式版保持冻结画面, 等重连)
-    if DEV_MODE and NETWORK_LINK ~= nil and NETWORK_LINK.state == "timeout" then
-        DEV_placeholder_scene_enter()
-        return
-    end
     update_game_scene_presentation()
+    -- 超时断连: "已断连"提示显示满 NETWORK_LINK_TIMEOUT_HOLD 后, 开发者模式下自动离开场景
+    if DEV_MODE and NETWORK_LINK ~= nil and NETWORK_LINK.state == "timeout"
+    and NETWORK_LINK.timeout_at ~= nil
+    and not NETWORK_LINK.leaving
+    and (love.timer.getTime() - NETWORK_LINK.timeout_at) >= NETWORK_LINK_TIMEOUT_HOLD then
+        NETWORK_LINK.leaving = true
+        DEV_enter_placeholder_scene()
+    end
 end
 local function update_game_scene_main_replay()
     -- 回放: 按帧喂入录制的输入后推进仿真(阶段9实现)

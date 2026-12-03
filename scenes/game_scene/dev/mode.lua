@@ -62,15 +62,6 @@ function DEV_game_scene_case_test_run_udp()
     return true
 end
 
--- 断线超时后进入占位场景(只在开发者模式): 占位场景里可用 kp0..kp5 重新进 game_scene
-function DEV_placeholder_scene_enter()
-    if load_placeholder_scene_prep == nil then
-        require("scenes/placeholder_scene/load_function")
-    end
-    print("[dev] 断线超时, 进入 placeholder_scene (kp0..5 重进 game_scene, kp- 退出)")
-    load_placeholder_scene_prep()
-    load_scene_prep_routine()
-end
 function DEV_game_scene_mode_update()
     local fn = MODE_UPDATE[GAME_MODE]
     if fn ~= nil then
