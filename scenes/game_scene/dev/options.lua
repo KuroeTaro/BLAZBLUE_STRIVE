@@ -64,8 +64,10 @@ GAME_SCENE_DEV_OPTIONS = {
 function game_scene_dev_enabled()
     local o = GAME_SCENE_DEV_OPTIONS
     return o.rootdump or o.inputdump or o.framehash or o.pairhash
-        or o.ytrace or o.rblog or o.stdbg or o.animdbg
+        or o.ytrace or o.rblog or o.rbreq or o.stdbg or o.animdbg
+        or o.cmdlog
         or o.snapdump_frame ~= nil or o.statedump_frame ~= nil
         or o.rootframe ~= nil or o.snapdump_from ~= nil
-        or o.chardump_frame ~= nil
+        or o.snapdump_ranges ~= nil or o.chardump_frame ~= nil
+        or o.snapcheck_from ~= nil or o.abcheck_ranges ~= nil
 end

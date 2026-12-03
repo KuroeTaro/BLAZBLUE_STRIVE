@@ -43,7 +43,11 @@ function network_new()
         rollback_count = 0,
         resim_frame_count = 0,
         root_object_names = {},
-        root_scalar_names = {"SCENE_TIMER"},
+        -- 数字类型的仿真全局: 必须进快照/hash, 否则回滚后残留未来值
+        root_scalar_names = {
+            "SCENE_TIMER",
+            "obj_stage_game_scene_mid_collision_anchor",
+        },
         ready = false,
         local_side = "L"
     }
@@ -313,7 +317,11 @@ function network_hash_snapshot(world)
             h = session_bit.tobit(h + network_hash_obj(snap) + i)
         end
     end
-    for name,value in pairs(world.scalars) do
+    -- 必须按固定顺序混合: pairs 顺序在不同进程可能不同, 两个及以上标量时
+    -- 会产生"内容相同、hash 不同"的假分叉
+    for i = 1,#NETWORK.root_scalar_names do
+        local name = NETWORK.root_scalar_names[i]
+        local value = world.scalars[name]
         if type(value) == "number" then
             h = network_hash_number(h,value)
         end
