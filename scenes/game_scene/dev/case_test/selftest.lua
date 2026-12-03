@@ -80,7 +80,7 @@ function dev_test_network_selftest_run()
     end
     -- 0) 让场面跑稳
     for _ = 1,40 do
-        network_advance()
+        network_update()
     end
     local base = NETWORK.frame
     local base_hash = NETWORK.hash[base]
@@ -102,7 +102,7 @@ function dev_test_network_selftest_run()
                 obj_char_game_scene_char_LP,obj_char_game_scene_char_RP,1
             )
         end
-        network_advance()
+        network_update()
         hashes[frame] = NETWORK.hash[frame]
         sfx_counts[frame] = NETWORK.last_event_count or 0
         vfx_counts[frame] = network_count_vfx()
@@ -178,13 +178,13 @@ function dev_test_network_selftest_run()
         string.format("after rollback %d -> %d",sfx_after_A,NETWORK.sfx_play_count))
     -- 5) 战斗: 近身 5P 命中
     for _ = 1,10 do
-        network_advance()
+        network_update()
     end
     obj_char_game_scene_char_LP["x"] = 60
     obj_char_game_scene_char_RP["x"] = 220
     obj_char_game_scene_char_LP["velocity"] = {0,0}
     obj_char_game_scene_char_RP["velocity"] = {0,0}
-    network_advance()
+    network_update()
     local hashes2 = {}
     local vfx2 = {}
     local max_vfx = 0
@@ -192,7 +192,7 @@ function dev_test_network_selftest_run()
         local frame = NETWORK.frame + 1
         network_input_set("L",frame,16) -- P
         network_input_set("R",frame,0)
-        network_advance()
+        network_update()
         hashes2[frame] = NETWORK.hash[frame]
         vfx2[frame] = network_count_vfx()
         if vfx2[frame] > max_vfx then
@@ -227,7 +227,7 @@ function dev_test_network_selftest_run()
     ))
     -- 5b) overdrive 亮度 VFX: 进 OD 变亮, 退出后恢复且 VFX 自己删除
     for _ = 1,10 do
-        network_advance()
+        network_update()
     end
     local od_char = obj_char_game_scene_char_LP
     local od_const = od_char["brightness_const"]
@@ -236,21 +236,21 @@ function dev_test_network_selftest_run()
     for _ = 1,60 do
         od_char["overdrive_gauge"][3] = "on"
         od_char["overdrive_timer"] = {0,9,5,9}
-        network_advance()
+        network_update()
     end
     local od_on = od_char["brightness"]
     check("overdrive brightness up", od_on ~= od_const,
         string.format("const=%.3f on=%.3f", od_const, od_on))
     for _ = 1,240 do
         od_char["overdrive_gauge"][3] = "off"
-        network_advance()
+        network_update()
     end
     local od_off = od_char["brightness"]
     check("overdrive brightness restored", math.abs(od_off - od_const) < 1e-6,
         string.format("const=%.3f off=%.3f", od_const, od_off))
     -- 6) 招式冒烟: 逐个按键轮换 120 帧, 再回滚 60 帧重算
     for _ = 1,10 do
-        network_advance()
+        network_update()
     end
     local base3 = NETWORK.frame
     local script = {16,32,64,128,272,512,8192,4096,20,22,18,17}
@@ -265,7 +265,7 @@ function dev_test_network_selftest_run()
         end
         network_input_set("L",frame,bits)
         network_input_set("R",frame,0)
-        network_advance()
+        network_update()
         hashes3[frame] = NETWORK.hash[frame]
     end
     local last3 = NETWORK.frame

@@ -1,11 +1,4 @@
--- GAME_MODE 取值(与 main.lua / load_function.lua 保持一致)
-local MODE_LOCAL_TRAINING = 0
-local MODE_LOCAL_MATCH = 1
-local MODE_ONLINE_MATCH = 2
-local MODE_ONLINE_TRAINING = 3
-local MODE_REPLAY = 4
-local MODE_DEV_MANUAL = 5
-local MODE_DEV_CASE = 6
+-- GAME_MODE 只使用 _scene_config 里的全局常量 GAME_MODE_*, 这里不再定义同义局部变量
 -- side_update
 local function update_game_scene_match_black_solid_pause_local()
     SCENE_TIMER = SCENE_TIMER + 1
@@ -52,12 +45,18 @@ local function update_game_scene_match_black_solid_pause_online()
 end
 function update_game_scene_match_black_solid_pause()
     local switch = {
-        [MODE_ONLINE_TRAINING] = update_game_scene_match_black_solid_pause_online,
-        [MODE_ONLINE_MATCH] = update_game_scene_match_black_solid_pause_online,
+        [GAME_MODE_LOCAL_TRAINING] = update_game_scene_match_black_solid_pause_local,
+        [GAME_MODE_LOCAL_MATCH] = update_game_scene_match_black_solid_pause_local,
+        [GAME_MODE_ONLINE_MATCH] = update_game_scene_match_black_solid_pause_online,
+        [GAME_MODE_ONLINE_TRAINING] = update_game_scene_match_black_solid_pause_online,
+        [GAME_MODE_REPLAY] = update_game_scene_match_black_solid_pause_local,
+        [GAME_MODE_DEV_MANUAL] = update_game_scene_match_black_solid_pause_local,
+        [GAME_MODE_DEV_CASE] = update_game_scene_match_black_solid_pause_local,
     }
     local fn = switch[GAME_MODE]
     if fn == nil then
-        fn = update_game_scene_match_black_solid_pause_local
+        -- 缺省不兜底: 没定义的 GAME_MODE 直接报错, 暴露调用位置
+        error("update_game_scene_match_black_solid_pause: 未定义的 GAME_MODE=" .. tostring(GAME_MODE))
     end
     fn()
 end
@@ -184,7 +183,7 @@ local function update_game_scene_main_local()
     update_game_scene_presentation()
 end
 local function update_game_scene_main_online()
-    network_advance()
+    network_update()
     update_game_scene_presentation()
 end
 local function update_game_scene_main_replay()
@@ -194,13 +193,17 @@ local function update_game_scene_main_replay()
 end
 function update_game_scene_main()
     local switch = {
-        [MODE_ONLINE_TRAINING] = update_game_scene_main_online,
-        [MODE_ONLINE_MATCH] = update_game_scene_main_online,
-        [MODE_REPLAY] = update_game_scene_main_replay,
+        [GAME_MODE_LOCAL_TRAINING] = update_game_scene_main_local,
+        [GAME_MODE_LOCAL_MATCH] = update_game_scene_main_local,
+        [GAME_MODE_ONLINE_MATCH] = update_game_scene_main_online,
+        [GAME_MODE_ONLINE_TRAINING] = update_game_scene_main_online,
+        [GAME_MODE_REPLAY] = update_game_scene_main_replay,
+        [GAME_MODE_DEV_MANUAL] = update_game_scene_main_local,
+        [GAME_MODE_DEV_CASE] = update_game_scene_main_local,
     }
     local fn = switch[GAME_MODE]
     if fn == nil then
-        fn = update_game_scene_main_local
+        error("update_game_scene_main: 未定义的 GAME_MODE=" .. tostring(GAME_MODE))
     end
     fn()
 end

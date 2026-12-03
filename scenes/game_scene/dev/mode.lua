@@ -37,15 +37,8 @@ end
 
 -- 每帧: 按 GAME_MODE 跑对应模式的开发者逻辑
 local MODE_UPDATE = {
-    -- 本地训练: 只需要调试面板的按键/开关
-    [GAME_MODE_LOCAL_TRAINING] = function()
-        DEV_debug_game_scene_dev_set_update()
-    end,
-    -- 本地对战: 同上
-    [GAME_MODE_LOCAL_MATCH] = function()
-        DEV_debug_game_scene_dev_set_update()
-    end,
-    -- 开发者手动测试: 训练模式 + 全套调试功能
+    -- 开发者手动测试: 训练模式 + manual_test 里的全套调试功能
+    -- (manual_test 只允许在 GAME_MODE_DEV_MANUAL 下使用)
     [GAME_MODE_DEV_MANUAL] = function()
         DEV_debug_game_scene_dev_set_update()
     end,

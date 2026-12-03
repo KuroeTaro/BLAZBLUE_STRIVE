@@ -6,10 +6,10 @@ if DEV_MODE then
     require("scenes.game_scene.dev.options")
     dev_diag = require("scenes.game_scene.dev.diagnostics")
     if NETWORK_SELF_TEST_MODE then
-        require("scenes.game_scene.dev.tests.selftest")
+        require("scenes.game_scene.dev.case_test.selftest")
     end
     if NETWORK_VFX_TEST_MODE then
-        require("scenes.game_scene.dev.tests.vfxtest")
+        require("scenes.game_scene.dev.case_test.vfxtest")
     end
 end
 local function dev_enabled()
@@ -481,7 +481,7 @@ function network_enable(online)
     NETWORK.fx_rng = network_rng_new(0x24681357)
 end
 -- 推进一帧(唯一入口)
-function network_advance_step()
+function network_step()
     if NETWORK.net ~= nil then
         local now = love.timer.getTime()
         NETWORK.net:set_frame(NETWORK.frame)
@@ -661,19 +661,100 @@ function network_advance_step()
     end
     network_snapshot_gc()
 end
--- 对方输入领先太多时, 一帧内多跑几步追上去(最多 8 步)
-function network_advance()
-    network_advance_step()
-    if NETWORK.net == nil or NETWORK.net.state ~= "ready" then
+-- ===== 断线/重连状态机(占位实现, 阶段8完善) =====
+-- connected -> reconnecting(冻结仿真, 显示 0) -> timeout(显示 1)
+-- 只要重新收到包就回到 connected
+NETWORK_LINK_RECONNECT_AFTER = 1.0   -- 秒: 超过这么久没收到包 -> 判定对方掉线
+NETWORK_LINK_TIMEOUT_AFTER = 8.0     -- 秒: 超过这么久 -> 判定超时断连
+NETWORK_LINK = {state = "connected", since = 0}
+
+-- 更新断线提示 HUD(纯表现, 不参与仿真): 0=重连中, 1=超时断连
+local function network_link_hud_set(state)
+    local obj = obj_HUD_game_scene_network
+    if obj == nil then
         return
     end
+    if state == "connected" then
+        obj["state"] = "off"
+        obj[4] = 0
+        obj[8] = 0
+    elseif state == "reconnecting" then
+        obj["state"] = "reconnecting"
+        obj[4] = 1
+        obj[8] = 0
+    elseif state == "timeout" then
+        obj["state"] = "timeout"
+        obj[4] = 1
+        obj[8] = 1
+    end
+end
+
+function network_link_reset()
+    NETWORK_LINK.state = "connected"
+    NETWORK_LINK.since = 0
+    network_link_hud_set("connected")
+end
+
+-- 冻结期间只收包/维持握手, 不推进仿真
+local function network_poll_only()
+    if NETWORK.net == nil then
+        return
+    end
+    local now = love.timer.getTime()
+    NETWORK.net:set_frame(NETWORK.frame)
+    NETWORK.net:update(now)
+    NETWORK.net:apply_to(NETWORK.input, NETWORK.net.remote_side)
+end
+
+local function network_step_with_catchup()
+    network_step()
     if NETWORK_OPTIONS.no_catchup then
         return
     end
+    -- 对方输入领先太多时, 一帧内多跑几步追上去(最多 8 步)
     local caught = 0
     while caught < 8 and (NETWORK.net.remote_max or 0) - NETWORK.frame > 2 do
-        network_advance_step()
+        network_step()
         caught = caught + 1
+    end
+end
+
+function network_update()
+    if NETWORK.net == nil or NETWORK.net.state ~= "ready" then
+        network_step()
+        return
+    end
+    -- 断线状态机只对真实联机生效(自检/回放没有真实对端)
+    if not NETWORK.online then
+        network_step_with_catchup()
+        return
+    end
+    local now = love.timer.getTime()
+    local link = NETWORK_LINK
+    if link.state == "connected" then
+        if NETWORK.net:silent_time(now) > NETWORK_LINK_RECONNECT_AFTER then
+            link.state = "reconnecting"
+            link.since = now
+            network_link_hud_set("reconnecting")
+            return
+        end
+        network_step_with_catchup()
+        return
+    end
+    -- 断线中: 冻结仿真, 只收包
+    network_poll_only()
+    if NETWORK.net:silent_time(now) <= NETWORK_LINK_RECONNECT_AFTER then
+        link.state = "connected"
+        network_link_hud_set("connected")
+        return
+    end
+    if link.state == "reconnecting"
+    and (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
+        link.state = "timeout"
+        network_link_hud_set("timeout")
+        if NETWORK_OPTIONS.log then
+            print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))
+        end
     end
 end
 function network_snapshot_gc()
@@ -767,7 +848,7 @@ function network_rollback_and_repredict(target,count)
         return false
     end
     for _ = 1,count do
-        network_advance()
+        network_update()
     end
     return true
 end
@@ -788,6 +869,7 @@ end
 function network_scene_preset()
     network_new()
     network_init()
+    network_link_reset()
     if NETWORK_SELF_TEST_MODE then
         dev_test_network_selftest_boot()
     end

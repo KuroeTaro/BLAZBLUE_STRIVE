@@ -134,6 +134,13 @@ function load_game_scene_announcer_HUD_obj()
     obj_HUD_game_scene_ease_in["LCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_ease_in["LCD"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_ease_in["state"] = "default"
+    -- HUD_network: 断线重连提示(sprite_batch 0=重连中 1=超时断连)
+    obj_HUD_game_scene_network = {460,300,nil,0,1,1,0,0}
+    obj_HUD_game_scene_network["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_HUD_game_scene_network["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_HUD_game_scene_network["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_HUD_game_scene_network["state"] = "off"
+    obj_HUD_game_scene_network["sprite"] = 0
     -- HUD_timer
     obj_HUD_game_scene_timer = {780,85,nil,0,1,1,0,0}
     obj_HUD_game_scene_timer["FCT"] = {0,0,0,0,0,0,0,0}

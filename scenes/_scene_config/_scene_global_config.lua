@@ -6,7 +6,7 @@
 --   false : 发行模式. dev 模块不会被 require, 所有开发者逻辑都不存在
 -- 由 main.lua 在加载本配置之前读环境变量 DEV_MODE 决定, 这里只是兜底默认值
 if DEV_MODE == nil then
-    DEV_MODE = false
+    error("DEV_MODE 未定义: 必须在加载 scenes/_scene_config 之前设置(main.lua 顶部)")
 end
 -- GAME_MODE: game_scene 的唯一模式变量(由 start_scene 或开发者启动流程设置)
 --  -1 not_game_scene   不处于GAME_SCENE
@@ -27,7 +27,7 @@ GAME_MODE_REPLAY = 4
 GAME_MODE_DEV_MANUAL = 5
 GAME_MODE_DEV_CASE = 6
 if GAME_MODE == nil then
-    GAME_MODE = GAME_MODE_NOT_GAME_SCENE
+    error("GAME_MODE 未定义: 入口必须先设置 GAME_MODE(GAME_MODE_NOT_GAME_SCENE / 0..6)")
 end
 CHAR_SELECT_LR = {}
 CHAR_SELECT_LR["L"] = 4

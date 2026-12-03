@@ -3,12 +3,14 @@ require("jit.opt").start("hotloop=1","hotexit=120")
 -- ---- 模式变量: 启动时一次决定, 之后只读(配置加载前先定 DEV_MODE) ----
 -- DEV_MODE 决定要不要加载 dev 模块; GAME_MODE 的具体取值在 love.load 里定
 DEV_MODE = (os.getenv("DEV_MODE") == "1")
+-- GAME_MODE 的默认值: 不在任何 game_scene 模式; 进入场景前必须被 start_scene / 启动流程改写
+GAME_MODE = -1
 ---- include required modules
 require("advance_require_functions")
 require("draw_general_use_functions")
 require_all_in_folder("update_general_use_functions")
 if DEV_MODE then
-	require("scenes.game_scene.dev.debug")
+	require("scenes.game_scene.dev.manual_test.debug")
 end
 -- 加载计时(调试用,见 update_general_use_functions/thread_load.lua):
 -- 之后的 require 超过阈值就打印;单次 draw / rectangle 超过阈值也打印(慢绘制探针)

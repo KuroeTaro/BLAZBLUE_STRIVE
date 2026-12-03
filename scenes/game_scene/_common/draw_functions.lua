@@ -53,6 +53,16 @@ function draw_game_scene_main()
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         -- draw_2d_image_table(obj_HUD_game_scene_ease_in,image_table_announcer_game_scene_HUD_ease_in) -- 1 draw call 16
     end
+    -- 断线重连提示(联机模式, 由 network_update 的状态机控制)
+    local obj_network_hud = obj_HUD_game_scene_network
+    if obj_network_hud ~= nil and obj_network_hud[4] ~= 0 then
+        local sheet_network = image_sprite_sheet_game_scene_HUD_network
+        if sheet_network ~= nil then
+            sheet_network["sprite_batch"]:clear()
+            draw_2d_image_sprite_batch(obj_network_hud,sheet_network,obj_network_hud[8])
+            love.graphics.draw(sheet_network["sprite_batch"])
+        end
+    end
     -- 绘制动态HUD
     image_sprite_sheet = image_sprite_sheet_HUD_game_scene_common
     image_sprite_sheet["sprite_batch"]:clear()

@@ -39,6 +39,7 @@ function S.new(sock, opts)
     self.last_ack_sent = -1
     self.rtt = nil
     self.ping_sent = nil
+    self.last_recv = -10        -- 最近一次收到有效包的时间(秒), 用于断线判定
     self.stats = {sent = 0, recv = 0, bad = 0, rollbacks = 0, predicted = 0}
     return self
 end
@@ -91,6 +92,10 @@ function S:flush_out()
         end
     end
 end
+-- 距离最近一次收到对方包过了多久(秒)
+function S:silent_time(now)
+    return (now or self.now or 0) - (self.last_recv or -10)
+end
 function S:update(time_now)
     self.now = time_now
     self:flush_out()
@@ -101,6 +106,7 @@ function S:update(time_now)
             self.stats.bad = self.stats.bad + 1
         else
             self.stats.recv = self.stats.recv + 1
+            self.last_recv = time_now
             self:handle(pkt)
         end
     end

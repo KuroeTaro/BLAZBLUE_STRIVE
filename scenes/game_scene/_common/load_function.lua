@@ -207,6 +207,14 @@ function order_load_game_scene_UI_HUD(load_order)
                 "asset/game_scene/common/texture/HUD/HUD_ease_in.json",
                 warm_up_record_image(ASSET_DATA[4]["HUD_ease_in_sprite_batch"])
             )
+        end,
+        [4] = function()
+            -- 断线重连 HUD: sprite_batch 里 0=正在尝试重连, 1=超时断连
+            image_sprite_sheet_game_scene_HUD_network =
+            common_sprite_sheet_load(
+                "asset/game_scene/common/texture/HUD/HUD_network.json",
+                warm_up_record_image(ASSET_DATA[4]["HUD_network_sprite_batch"])
+            )
         end
     }
     local this_function = switch[load_order]
