@@ -993,7 +993,7 @@ function network_update()
         network_poll_only()
         local target = link.full_to or NETWORK.frame
         local n = 0
-        while n < 16 and NETWORK.frame < target do
+        while NETWORK.frame < target do
             local nf = NETWORK.frame + 1
             local b = link.full_log and link.full_log[nf]
             if b == nil then
@@ -1025,7 +1025,7 @@ function network_update()
         network_poll_only()
         local target = link.target or NETWORK.frame
         local n = 0
-        while n < 8 and NETWORK.frame < target do
+        while NETWORK.frame < target do
             network_step()
             n = n + 1
         end

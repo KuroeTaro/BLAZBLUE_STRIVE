@@ -21,8 +21,6 @@ function load_game_scene_common_texture()
     DRAW_CHARACTER_CANVAS = warm_up_record_canvas(width,height)
     DRAW_SHADOW_CANVAS = warm_up_record_canvas(width,height)
     DRAW_VFX_PARTICAL_3D_CANVAS = warm_up_record_canvas(width,height)
-    -- 断线重同步暂停画面: 先放一张空图, 截图后重新赋值
-    image_game_scene_pause_image = love.graphics.newImage(love.image.newImageData(1,1))
 end
 function load_game_scene_common_config()
     load_game_scene_config_char_LP()
