@@ -2,7 +2,7 @@
 -- side_update
 local function update_game_scene_match_black_solid_pause_local()
     SCENE_TIMER = SCENE_TIMER + 1
-    update_game_scene_HUD_log(obj_HUD_game_scene_log)
+    update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     -- 状态出口
     if SCENE_TIMER >= 5 then
@@ -24,7 +24,7 @@ local function update_game_scene_match_black_solid_pause_local()
 end
 local function update_game_scene_match_black_solid_pause_online()
     SCENE_TIMER = SCENE_TIMER + 1
-    update_game_scene_HUD_log(obj_HUD_game_scene_log)
+    update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     -- 黑屏期间只收包/推进握手, 不推进仿真
     network_poll()
@@ -70,7 +70,7 @@ function update_game_scene_match_animation_ease_out()
 end
 function update_game_scene_round_black_solid_ease_in()
     SCENE_TIMER = SCENE_TIMER + 1
-    update_game_scene_HUD_log(obj_HUD_game_scene_log)
+    update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
     point_linear_animator(
@@ -94,7 +94,7 @@ function update_game_scene_round_black_solid_ease_out()
 end
 function update_game_scene_round_annoucer_ease_in()
     SCENE_TIMER = SCENE_TIMER + 1
-    update_game_scene_HUD_log(obj_HUD_game_scene_log)
+    update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
     if SCENE_TIMER <= 5 then
@@ -986,7 +986,7 @@ function update_game_scene_HUD()
     update_game_scene_HUD_overdrive_timer(obj_char_game_scene_char_LP,obj_HUD_game_scene_overdrive_timer_LP)
     update_game_scene_HUD_overdrive_timer(obj_char_game_scene_char_RP,obj_HUD_game_scene_overdrive_timer_RP)
     -- 联机状态 HUD
-    update_game_scene_HUD_log(obj_HUD_game_scene_log)
+    update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
 end
 function update_game_scene_HUD_timer(timer_obj)
     local switch = {
@@ -1164,6 +1164,69 @@ function update_game_scene_HUD_overdrive_timer(obj_char,timer_obj)
     if this_function then this_function() end
 end
 function update_game_scene_HUD_log(obj)
+    -- NETWORK_LINK.state
+    if not game_mode_is_online() then
+        return
+    end
+    if GAME_SCENE_STATE ~= "main" and not LOG_NETWORK_ON_STATE[obj["state"]] then
+        init_point_linear_anim_with(
+            obj,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
+        )
+        obj["state"] = "ease_out"
+        return
+    end
+    local switch = {
+        ["off"] = function()
+        end,
+        ["ease_in"] = function()
+        end,
+        ["ease_out"] = function()
+            point_linear_animator(
+                obj,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
+            )
+            if get_point_linear_anim_end_state(
+                obj,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
+            ) then
+                obj[4] = 0
+                obj["state"] = "off"
+            end
+        end,
+        ["connected"] = function()
+            if NETWORK_LINK.state ~= "connected" then
+                -- 设置ease in 动画
+                init_point_linear_anim_with(
+                    obj,anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1
+                )
+                obj["state"] = "ease_in"
+                obj[8] = 0
+            end
+        end,
+        ["connecting"] = function()
+            if NETWORK_LINK.state == "connected" then
+                -- 设置ease in 动画
+                init_point_linear_anim_with(
+                    obj,anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1
+                )
+                obj["state"] = "ease_out"
+            elseif NETWORK_LINK.state == "timeout" then
+                -- 设置ease in 动画
+                init_point_linear_anim_with(
+                    obj,anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1
+                )
+                obj["state"] = "ease_out"
+            end
+        end,
+        ["disconnected"] = function()
+            init_point_linear_anim_with(
+                obj,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
+            )
+            obj["state"] = "ease_out"
+        end
+    }
+    local this_function = switch[obj["state"]]
+    if this_function then this_function() end
+end
+function update_game_scene_HUD_log_network(obj)
     if not game_mode_is_online() then
         return
     end
@@ -1251,7 +1314,7 @@ end
 -- 重同步期间: 只更新状态 HUD, 跳过世界表现(避免看到快速重播)
 function game_scene_network_pause_frame()
     if network_link_is_resyncing() then
-        update_game_scene_HUD_log(obj_HUD_game_scene_log)
+        update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
         return true
     end
     return false
