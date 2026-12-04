@@ -5,7 +5,6 @@ local input_bit = require("bit")
 if DEV_MODE then
     require("scenes.game_scene.dev.options")
 end
-
 function network_input_clear()
     NETWORK.input = {L = {}, R = {}}
     NETWORK.input_hold = {L = 0, R = 0}
@@ -48,10 +47,6 @@ function network_input_get(side,frame)
         end
     end
     return NETWORK.input_hold[side] or 0
-end
-function network_input_hold_commit(side,bits)
-    NETWORK.input_hold[side] = bits
-    NETWORK.input[side][NETWORK.frame] = bits
 end
 -- 测试用: 本地按帧生成确定性输入(不和键盘交互)
 function network_bot_bits(side,frame)
