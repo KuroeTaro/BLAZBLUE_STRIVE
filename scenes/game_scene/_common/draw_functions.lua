@@ -11,13 +11,7 @@ function draw_game_scene_HUD_log()
     draw_2d_image_sprite_batch(obj,sheet,obj[8])
     love.graphics.draw(sheet["sprite_batch"])
 end
-function draw_game_scene_main()
-    -- 重同步期间: 显示暂停画面(黑底 + 状态 HUD), 不画快速重播的世界
-    if NETWORK_LINK ~= nil and network_link_is_resyncing() then
-        love.graphics.clear(0,0,0,1)
-        draw_game_scene_HUD_log()
-        return
-    end
+function draw_game_scene_world()
     -- 绘制场景固定物
     draw_game_scene_stage_static() -- alpha 2 draw calls
     -- 更新角色的图像位置
@@ -218,8 +212,6 @@ function draw_game_scene_main()
     love.graphics.setBlendMode("add")
     love.graphics.draw(image_sprite_sheet["sprite_batch"])
     love.graphics.setBlendMode("alpha")
-    -- network_HUD(联机状态提示)
-    draw_game_scene_HUD_log()
     -- DEBUG
     draw_game_scene_char_LP_hurtbox()
     draw_game_scene_char_RP_hurtbox()
@@ -229,6 +221,37 @@ function draw_game_scene_main()
     draw_game_scene_char_RP_hitbox()
     -- 绘制ease in black solid
     draw_solid(obj_UI_game_scene_black_solid)
+end
+-- 断线冻结/重同步期间: 画面定格在暂停前最后一帧, 只让状态 HUD 动
+local function draw_game_scene_pause_frame_active()
+    local link = NETWORK_LINK
+    if link == nil then
+        return false
+    end
+    if network_link_is_resyncing() then
+        return true
+    end
+    -- 已冻结(等重连)时也可以用定格画面
+    return link.state == "reconnecting" and not link.pending_freeze
+end
+function draw_game_scene_main()
+    if CANVAS_game_scene_pause ~= nil and draw_game_scene_pause_frame_active() then
+        if PAUSE_CANVAS_ACTIVE ~= true then
+            love.graphics.setCanvas(CANVAS_game_scene_pause)
+            love.graphics.clear(0,0,0,1)
+            draw_game_scene_world()
+            love.graphics.setCanvas()
+            PAUSE_CANVAS_ACTIVE = true
+        end
+        love.graphics.setColor(1,1,1,1)
+        love.graphics.setBlendMode("alpha")
+        love.graphics.draw(CANVAS_game_scene_pause)
+        draw_game_scene_HUD_log()
+        return
+    end
+    PAUSE_CANVAS_ACTIVE = false
+    draw_game_scene_world()
+    draw_game_scene_HUD_log()
 end
 -- x_y_z_opacity_sx_sy_r_f
 function draw_game_scene_add_to_sprite_batch_round_timer(
