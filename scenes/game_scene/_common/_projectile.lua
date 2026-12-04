@@ -1,6 +1,6 @@
 -- [[自动生成, 请勿手改]]
 -- 人类可读源: scenes/game_scene/_source/_common/_projectile.lua
--- 源指纹: d56fe4ce6904
+-- 源指纹: d5bc68a6048d
 -- 重新生成: node tools/network/build_game_scene_ops.js
 -- global_projectile_prop_table
 -- 1-8 type life x y velocity projectile_clash_type f
