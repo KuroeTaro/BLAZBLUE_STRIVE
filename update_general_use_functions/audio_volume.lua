@@ -49,7 +49,8 @@ function play_obj_audio_online(obj)
         network_emit_sfx(obj)
         return
     end
-    play_obj_audio_offline(obj)
+    love.audio.stop(obj["audio"])
+    love.audio.play(obj["audio"])
 end
 function stop_obj_audio(obj)
     if game_mode_is_online() then
@@ -66,5 +67,5 @@ function stop_obj_audio_online(obj)
         network_events_emit({kind = "sfx_stop",obj = obj})
         return
     end
-    stop_obj_audio_offline(obj)
+    love.audio.stop(obj["audio"])
 end
