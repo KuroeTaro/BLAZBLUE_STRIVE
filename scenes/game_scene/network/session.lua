@@ -945,6 +945,17 @@ function network_update()
         return
     end
 
+    -- 重同步期间对方彻底没声了就不能一直黑屏等: 按超时断连处理
+    if network_link_is_resyncing()
+    and NETWORK.net:silent_time(now) > NETWORK_LINK_TIMEOUT_AFTER then
+        link.state = "timeout"
+        link.timeout_at = nil
+        if NETWORK_OPTIONS.log then
+            print("[net] 重同步超时: 对方无响应")
+        end
+        return
+    end
+
     -- 全量重同步: 不停地向对方要输入日志
     if link.state == "requesting_full" then
         network_poll_only()
