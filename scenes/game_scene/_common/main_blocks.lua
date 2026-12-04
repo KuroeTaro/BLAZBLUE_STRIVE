@@ -205,9 +205,6 @@ end
 
 local function update_game_scene_main_online()
     network_update()
-    if game_scene_network_pause_frame() then
-        return
-    end
     update_game_scene_presentation()
     -- 超时断连: "已断连"提示显示满 NETWORK_LINK_TIMEOUT_HOLD 后, 开发者模式下自动离开场景
     if DEV_MODE and NETWORK_LINK ~= nil and NETWORK_LINK.state == "timeout"
@@ -1310,12 +1307,4 @@ function reset_game_scene_HUD_log_connected()
     obj["animating"] = false
     obj["LCT"][4] = -1
     obj["LCD"][4] = 0
-end
--- 重同步期间: 只更新状态 HUD, 跳过世界表现(避免看到快速重播)
-function game_scene_network_pause_frame()
-    if network_link_is_resyncing() then
-        update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
-        return true
-    end
-    return false
 end

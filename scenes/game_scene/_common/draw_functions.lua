@@ -12,19 +12,7 @@ function draw_game_scene_HUD_log()
     draw_2d_image_sprite_batch(obj,sheet,obj[8])
     love.graphics.draw(sheet["sprite_batch"])
 end
--- 全量重同步: 后台计算, 画面只显示黑底 + 状态 HUD
-function draw_game_scene_resync_wait()
-    if not network_link_is_resyncing() then
-        return false
-    end
-    love.graphics.clear(0,0,0,1)
-    draw_game_scene_HUD_log()
-    return true
-end
 function draw_game_scene_main()
-    if draw_game_scene_resync_wait() then
-        return
-    end
     -- 绘制场景固定物
     draw_game_scene_stage_static() -- alpha 2 draw calls
     -- 更新角色的图像位置
