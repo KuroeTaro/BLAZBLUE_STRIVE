@@ -111,7 +111,7 @@ local function debug_game_scene_set_counter()
     local this_function = switch[DEV_DEBUG_TRAINNING_COUNTER_STATE]
     if this_function then this_function() end
 end
-local function debug_game_scene_set_counter()
+local function debug_game_scene_set_height()
     local switch =
     {
         ["Released"] = function()
@@ -451,7 +451,7 @@ function DEV_debug_game_scene_set_update()
     debug_game_scene_set_hot_update()
     debug_game_scene_set_toggle()
     debug_game_scene_set_counter()
-    debug_game_scene_set_counter()
+    debug_game_scene_set_height()
     debug_game_scene_set_block()
     debug_game_scene_set_recovery()
     debug_game_scene_set_throw_clash()

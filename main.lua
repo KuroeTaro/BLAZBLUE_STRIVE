@@ -84,8 +84,8 @@ function love.run()
 			-- 加载中(最近 1 个逻辑帧执行过 order_load)把那一步也带上:
 			-- 驱动拖到 present 才做的编译 / 上传会算进这一帧的 present
 			local last_step = ""
-			if DEBUG_UPDATE_COUNT - DEBUG_ORDER_LOAD_LAST_STEP_FRAME <= 1 then
-				last_step = " | 最近一步 " .. DEBUG_ORDER_LOAD_LAST_STEP
+			if DEV_DEBUG_UPDATE_COUNT - DEV_DEBUG_ORDER_LOAD_LAST_STEP_FRAME <= 1 then
+				last_step = " | 最近一步 " .. DEV_DEBUG_ORDER_LOAD_LAST_STEP
 			end
 			print(string.format(
 				"[frame] loop %.2fms update %.2fms(gc %.2fms) draw %.2fms present %.2fms%s",
@@ -178,7 +178,7 @@ function love.update()
 	FPS = love.timer.getFPS()
 	FRAMES_DRAWN = FRAMES_DRAWN + 1
 	if DEV_MODE then
-		DEBUG_UPDATE_COUNT = DEBUG_UPDATE_COUNT + 1
+		DEV_DEBUG_UPDATE_COUNT = DEV_DEBUG_UPDATE_COUNT + 1
 	end
 end
 function love.draw()

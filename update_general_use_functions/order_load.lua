@@ -21,14 +21,14 @@ function run_table_order_load()
     -- require_queue:每帧一项,做完之前不开线程、不执行 order_load
     if #REQUIRE_QUEUE > 0 then
         local step_time = love.timer.getTime()
-        DEBUG_REQUIRE_QUEUE_STEP = true
+        DEV_DEBUG_REQUIRE_QUEUE_STEP = true
         local step_name = require_queue_step()
-        DEBUG_REQUIRE_QUEUE_STEP = false
+        DEV_DEBUG_REQUIRE_QUEUE_STEP = false
         step_time = love.timer.getTime() - step_time
         if DEV_MODE then
-            DEBUG_ORDER_LOAD_LAST_STEP = string.format("require_queue %s %.2fms",step_name,step_time*1000)
-            DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEBUG_UPDATE_COUNT
-            if step_time > DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+            DEV_DEBUG_ORDER_LOAD_LAST_STEP = string.format("require_queue %s %.2fms",step_name,step_time*1000)
+            DEV_DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEV_DEBUG_UPDATE_COUNT
+            if DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
                 print("[require_queue] " .. string.format("%-62s %.2fms",step_name,step_time*1000))
             end
         end
@@ -98,9 +98,9 @@ function run_table_order_load()
         local step_name = warm_up_queue_step()
         step_time = love.timer.getTime() - step_time
         if DEV_MODE then
-            DEBUG_ORDER_LOAD_LAST_STEP = string.format("warm_up %s %.2fms",step_name,step_time*1000)
-            DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEBUG_UPDATE_COUNT
-            if step_time > DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+            DEV_DEBUG_ORDER_LOAD_LAST_STEP = string.format("warm_up %s %.2fms",step_name,step_time*1000)
+            DEV_DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEV_DEBUG_UPDATE_COUNT
+            if DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
                 print("[warm_up] " .. string.format("%-62s %.2fms",step_name,step_time*1000))
             end
         end
@@ -164,59 +164,18 @@ function debug_wrap_require()
         local start_time = love.timer.getTime()
         module = original_require(name)
         local spend_time = love.timer.getTime() - start_time
-        if spend_time > DEBUG_ORDER_LOAD_TIMING_THRESHOLD and not DEBUG_REQUIRE_QUEUE_STEP then
+        if DEV_MODE and spend_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD and not DEV_DEBUG_REQUIRE_QUEUE_STEP then
             print(string.format("[require] %-56s %.2fms",name,spend_time*1000))
         end
         return module
     end
 end
--- 每一步 order_load 的 CPU 耗时超过 DEBUG_ORDER_LOAD_TIMING_THRESHOLD 就打印一行:
---     [order_load] order_load_game_scene_shader[11] 23.40ms
--- 全部加载完再按总耗时从大到小打印每个 order_load 函数。
--- 驱动可能把一部分工作(编译 / 链接 / 贴图上传)拖到 love.graphics.present 才做,这里量不到,
--- 由 main.lua 的帧耗时打印来抓:加载中那里会带上最近执行的一步。
-DEBUG_ORDER_LOAD_TIMING_THRESHOLD = 0.004 -- 秒,超过才打印
-DEBUG_ORDER_LOAD_LAST_STEP = ""           -- 最近执行的一步,例如 "order_load_game_scene_shader[11] 23.40ms"
-DEBUG_ORDER_LOAD_LAST_STEP_FRAME = -1     -- 执行那一步时的 DEBUG_UPDATE_COUNT
--- love.update 的次数(main.lua 里加);不用 FRAMES_DRAWN,它会被 game_duration.lua 定期清零
-DEBUG_UPDATE_COUNT = 0
-DEBUG_ORDER_LOAD_TOTAL = {}               -- 每个 order_load 函数的累计耗时(下标和 ORDER_LOAD_TABLE 一致)
-DEBUG_REQUIRE_QUEUE_STEP = false          -- 正在做 require 队列的一项(debug_wrap_require 不重复打印)
--- 纹理 / shader -> 建它的那一步 order_load(例如 "order_load_game_scene_char_LP_frames[37]"),给慢绘制打印用
-DEBUG_RESOURCE_ORIGIN = setmetatable({},{__mode = "k"})
--- 慢调用探针:把 DEBUG_SLOW_CALL_FUNCTION_TABLE 里的全局函数包一层计时(require 队列每 require 完一个模块补包一次),
--- 单次调用超过阈值就打印,带调用深度:
---     [call] 深度 2   23.10ms  character_function_game_scene_TRM_shot_sys_at_the_ready_aim_r_calculation
--- 内层先打印、外层后打印,外层的时间包含内层
-DEBUG_SLOW_CALL_THRESHOLD = 0.002 -- 秒
-DEBUG_SLOW_CALL_FUNCTION_TABLE = {
-    -- 5H / 4SP_S_H 第一次用时卡顿的那条路径
-    "character_function_game_scene_TRM_shot_sys_at_the_ready_shot_init",
-    "character_function_game_scene_TRM_shot_sys_at_the_steady_shot_init",
-    "load_game_scene_anim_char_TRM_5H",
-    "load_game_scene_anim_char_TRM_4SP_S_H",
-    "load_game_scene_anim_char_TRM_5H_shot_sys_at_the_ready_shot",
-    "load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_shot",
-    "load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_shot",
-    "character_function_game_scene_TRM_shot_sys_at_the_ready_aim_r_calculation",
-    "character_function_game_scene_TRM_shot_sys_at_the_ready_oroboros_pos_update",
-    "insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot",
-    "insert_VFX_game_scene_char_TRM_oroboros_blast",
-    "insert_VFX_game_scene_char_TRM_4SP_S_H_at_the_steady_projectile_hit_blast",
-    "init_character_anim_with",
-    "init_character_anim_without",
-    "play_obj_audio",
-    -- 6SP_P 诅咒光环:释放时在 update 里建 VFX 并给 shader 送 uniform(Shader:send),之后每帧发射粒子
-    "insert_VFX_game_scene_char_TRM_6SP_P_arua",
-    "character_function_game_scene_TRM_6SP_P_arua_reset_particles",
-    "character_function_game_scene_TRM_6SP_P_arua_update_particles",
-    "character_function_game_scene_TRM_6SP_P_arua_draw"
-}
+
 local debug_slow_call_wrapped = setmetatable({},{__mode = "k"})
 local debug_slow_call_depth = 0
 function debug_wrap_slow_call_functions()
-    for i = 1,#DEBUG_SLOW_CALL_FUNCTION_TABLE do
-        local name = DEBUG_SLOW_CALL_FUNCTION_TABLE[i]
+    for i = 1,#DEV_DEBUG_SLOW_CALL_FUNCTION_TABLE do
+        local name = DEV_DEBUG_SLOW_CALL_FUNCTION_TABLE[i]
         local original = _G[name]
         if type(original) == "function" and not debug_slow_call_wrapped[original] then
             local wrapper = function(...)
@@ -226,7 +185,7 @@ function debug_wrap_slow_call_functions()
                 local result_1,result_2,result_3,result_4 = original(...)
                 local spend_time = love.timer.getTime() - start_time
                 debug_slow_call_depth = depth - 1
-                if spend_time > DEBUG_SLOW_CALL_THRESHOLD then
+                if DEV_MODE and spend_time > DEV_DEBUG_SLOW_CALL_THRESHOLD then
                     print(string.format(
                         "[call] 深度 %d %8.2fms  %s",
                         depth,spend_time*1000,name
@@ -254,12 +213,12 @@ function debug_wrap_draw()
         if texture ~= nil then
             local width,height = texture:getDimensions()
             texture_text = string.format(
-                "%dx%d 纹理:%s",width,height,DEBUG_RESOURCE_ORIGIN[texture] or "加载流程外建的"
+                "%dx%d 纹理:%s",width,height,DEV_DEBUG_RESOURCE_ORIGIN[texture] or "加载流程外建的"
             )
         end
         local shader_text = "默认"
         if shader ~= nil then
-            shader_text = DEBUG_RESOURCE_ORIGIN[shader] or "加载流程外建的"
+            shader_text = DEV_DEBUG_RESOURCE_ORIGIN[shader] or "加载流程外建的"
         end
         print(string.format(
             "[draw] %.2fms %s %s shader:%s blend:%s 目标:%s",
@@ -271,7 +230,7 @@ function debug_wrap_draw()
         local start_time = love.timer.getTime()
         original_draw(drawable,...)
         local spend_time = love.timer.getTime() - start_time
-        if spend_time > DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+        if DEV_MODE and spend_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
             local texture = drawable
             if drawable:typeOf("SpriteBatch") or drawable:typeOf("Mesh") or drawable:typeOf("ParticleSystem") then
                 texture = drawable:getTexture()
@@ -283,41 +242,41 @@ function debug_wrap_draw()
         local start_time = love.timer.getTime()
         original_rectangle(...)
         local spend_time = love.timer.getTime() - start_time
-        if spend_time > DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+        if DEV_MODE and spend_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
             describe(nil,spend_time,"rectangle")
         end
     end
 end
 function debug_order_load_timing_record(i,load_order,step_time)
     local name = ORDER_LOAD_TABLE[i]
-    DEBUG_ORDER_LOAD_LAST_STEP = string.format("%s[%d] %.2fms",name,load_order,step_time*1000)
-    DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEBUG_UPDATE_COUNT
-    DEBUG_ORDER_LOAD_TOTAL[i] = (DEBUG_ORDER_LOAD_TOTAL[i] or 0) + step_time
-    if step_time > DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
-        print("[order_load] " .. DEBUG_ORDER_LOAD_LAST_STEP)
+    DEV_DEBUG_ORDER_LOAD_LAST_STEP = string.format("%s[%d] %.2fms",name,load_order,step_time*1000)
+    DEV_DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEV_DEBUG_UPDATE_COUNT
+    DEV_DEBUG_ORDER_LOAD_TOTAL[i] = (DEV_DEBUG_ORDER_LOAD_TOTAL[i] or 0) + step_time
+    if DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+        print("[order_load] " .. DEV_DEBUG_ORDER_LOAD_LAST_STEP)
     end
 end
 function debug_order_load_timing_summary()
     local index_table = {}
     local all_time = 0
     for i = 1,THREAD_AMOUNT do
-        if DEBUG_ORDER_LOAD_TOTAL[i] then
+        if DEV_DEBUG_ORDER_LOAD_TOTAL[i] then
             index_table[#index_table + 1] = i
-            all_time = all_time + DEBUG_ORDER_LOAD_TOTAL[i]
+            all_time = all_time + DEV_DEBUG_ORDER_LOAD_TOTAL[i]
         end
     end
     table.sort(index_table,function(a,b)
-        return DEBUG_ORDER_LOAD_TOTAL[a] > DEBUG_ORDER_LOAD_TOTAL[b]
+        return DEV_DEBUG_ORDER_LOAD_TOTAL[a] > DEV_DEBUG_ORDER_LOAD_TOTAL[b]
     end)
     print(string.format("[order_load] 全部加载完成,order_load 合计 %.2fms",all_time*1000))
     for k = 1,#index_table do
         local i = index_table[k]
         print(string.format(
             "[order_load]   %-48s %8.2fms  %d 步",
-            ORDER_LOAD_TABLE[i],DEBUG_ORDER_LOAD_TOTAL[i]*1000,ORDER_SIZE_TABLE[i]
+            ORDER_LOAD_TABLE[i],DEV_DEBUG_ORDER_LOAD_TOTAL[i]*1000,ORDER_SIZE_TABLE[i]
         ))
     end
-    DEBUG_ORDER_LOAD_TOTAL = {}
+    DEV_DEBUG_ORDER_LOAD_TOTAL = {}
 end
 function init_order_load_table()
     THREAD_TABLE = {}

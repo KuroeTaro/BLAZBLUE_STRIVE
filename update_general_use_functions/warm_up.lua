@@ -67,7 +67,7 @@ warm_up_sprite_batch:add(0,0)
 local function warm_up_record_texture(texture)
     warm_up_texture_list[#warm_up_texture_list + 1] = texture
     if DEV_MODE then
-        DEBUG_RESOURCE_ORIGIN[texture] = warm_up_step_name
+        DEV_DEBUG_RESOURCE_ORIGIN[texture] = warm_up_step_name
     end
 end
 local function warm_up_get_texture_count()
@@ -141,7 +141,7 @@ function warm_up_record_shader(path,blend_mode,drawable_kind,prepare,define_tabl
     end
     local shader = love.graphics.newShader(source)
     if DEV_MODE then
-        DEBUG_RESOURCE_ORIGIN[shader] = warm_up_step_name
+        DEV_DEBUG_RESOURCE_ORIGIN[shader] = warm_up_step_name
     end
     warm_up_shader_list[#warm_up_shader_list + 1] = {
         "shader",warm_up_step_name,shader,blend_mode,drawable_kind,prepare
