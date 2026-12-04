@@ -1051,6 +1051,10 @@ function network_update()
             end
             return
         end
+        -- 预测超过 9 帧就停住等真实包(收到后走回滚), 不再继续预测
+        if NETWORK.frame - (NETWORK.net.remote_max or 0) > 9 then
+            return
+        end
         network_step_with_catchup()
         return
     end
