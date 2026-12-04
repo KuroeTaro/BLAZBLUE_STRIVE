@@ -50,11 +50,8 @@ local ws2 = ffi.load("ws2_32")
 local started = false
 local WSAEWOULDBLOCK = 10035
 local FIONBIO = 0x8004667E
-
 local M = {}
 local Socket = {}
-Socket.__index = Socket
-
 local function ensure_started()
     if started then
         return true
@@ -67,7 +64,6 @@ local function ensure_started()
     started = true
     return true
 end
-
 local function make_addr(ip, port)
     local addr = ffi.new("sockaddr_in")
     addr.sin_family = 2
@@ -78,6 +74,8 @@ local function make_addr(ip, port)
     end
     return addr
 end
+
+Socket.__index = Socket
 
 function M.available()
     return ensure_started()

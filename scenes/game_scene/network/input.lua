@@ -1,13 +1,10 @@
--- 按帧号索引的输入缓冲: 20 条指令压成 20 bit
--- 输入只允许从 NETWORK.input[side][frame] 读, 仿真内部不再读键盘
-local input_bit = require("bit")
 -- 开发者选项: 只有 DEV_MODE 才加载(见 scenes/game_scene/dev/options.lua)
 if DEV_MODE then
     require("scenes.game_scene.dev.options")
 end
-function network_input_clear()
-    NETWORK.input = {L = {}, R = {}}
-end
+-- 按帧号索引的输入缓冲: 20 条指令压成 20 bit
+-- 输入只允许从 NETWORK.input[side][frame] 读, 仿真内部不再读键盘
+local input_bit = require("bit")
 local function network_input_table_to_bits(command)
     local bits = 0
     for i = 1,20 do
@@ -26,6 +23,9 @@ local function network_input_bits_to_table(bits,command)
             command[INPUT_SYS_COMMAND_TABLE[i]] = 0
         end
     end
+end
+function network_input_clear()
+    NETWORK.input = {L = {}, R = {}}
 end
 function network_input_set(side,frame,bits)
     NETWORK.input[side][frame] = input_bit.tobit(bits)

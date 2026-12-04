@@ -1089,8 +1089,6 @@ function network_hash_roots()
     end
     return res
 end
--- 回滚后本端重新预测: 从 target 往后跑到 target+count
-
 -- 只收包/推进握手, 不推进仿真(黑屏/暂停阶段用)
 function network_poll()
     if NETWORK.net == nil then

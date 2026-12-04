@@ -1,18 +1,9 @@
 -- 确定性随机数(整数状态, 可快照)
 -- 用 LuaJIT 的 bit 库做 32 位运算, 结果与平台无关
-local rng_bit = require("bit")
-
 NETWORK_RNG_DEFAULT_SEED = 0x1F2E3D4C
-
-function network_rng_new(seed)
-    local s = rng_bit.tobit(seed or NETWORK_RNG_DEFAULT_SEED)
-    if s == 0 then
-        s = rng_bit.tobit(NETWORK_RNG_DEFAULT_SEED)
-    end
-    return {s = s}
-end
--- xorshift32, 返回 [0,1)
+local rng_bit = require("bit")
 local function network_rng_next(rng)
+    -- xorshift32, 返回 [0,1)
     local x = rng.s
     x = rng_bit.bxor(x,rng_bit.lshift(x,13))
     x = rng_bit.bxor(x,rng_bit.rshift(x,17))
@@ -20,8 +11,8 @@ local function network_rng_next(rng)
     rng.s = x
     return (x % 4294967296)/4294967296
 end
--- 与 math.random 参数兼容: () / (n) / (a,b)
 local function network_rng_random(rng,a,b)
+    -- 与 math.random 参数兼容: () / (n) / (a,b)
     local r = network_rng_next(rng)
     if a == nil then
         return r
@@ -35,6 +26,13 @@ local function network_rng_random(rng,a,b)
     local hi = math.floor(b)
     if hi < lo then lo,hi = hi,lo end
     return math.floor(r*(hi - lo + 1)) + lo
+end
+function network_rng_new(seed)
+    local s = rng_bit.tobit(seed or NETWORK_RNG_DEFAULT_SEED)
+    if s == 0 then
+        s = rng_bit.tobit(NETWORK_RNG_DEFAULT_SEED)
+    end
+    return {s = s}
 end
 -- 当前生效的随机流: 判定流 / 表现流
 -- 场景初始化(建角色)发生在 network_init 之前, 那时也必须用确定性随机,
