@@ -8,7 +8,7 @@ end
 function network_input_clear()
     NETWORK.input = {L = {}, R = {}}
 end
-function network_input_table_to_bits(command)
+local function network_input_table_to_bits(command)
     local bits = 0
     for i = 1,20 do
         if command[INPUT_SYS_COMMAND_TABLE[i]] == 1 then
@@ -17,7 +17,7 @@ function network_input_table_to_bits(command)
     end
     return input_bit.tobit(bits)
 end
-function network_input_bits_to_table(bits,command)
+local function network_input_bits_to_table(bits,command)
     for i = 1,20 do
         local mask = input_bit.lshift(1,i - 1)
         if input_bit.band(bits,mask) ~= 0 then
@@ -49,7 +49,7 @@ function network_input_get(side,frame)
     return 0
 end
 -- 测试用: 本地按帧生成确定性输入(不和键盘交互)
-function network_bot_bits(side,frame)
+local function network_bot_bits(side,frame)
     local period = 40
     local phase = frame % period
     local slot = math.floor(frame / period) % 6
@@ -88,7 +88,7 @@ end
 -- 回滚重算时这一步必须重放, 所以 STATE 也在快照根集里
 -- 输入轨迹环形缓冲(最近 300 帧), 用 kp0 落盘排查 hold 抖动
 local TRACE_MAX = 300
-function network_input_trace_push(frame,bits_l,bits_r)
+local function network_input_trace_push(frame,bits_l,bits_r)
     if NETWORK.resimulating then
         return
     end

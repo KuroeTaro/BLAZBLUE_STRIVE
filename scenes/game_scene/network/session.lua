@@ -14,6 +14,13 @@ if DEV_MODE then
         require("scenes.game_scene.dev.case_test.vfxtest")
     end
 end
+local network_assert_roots_complete
+local network_snapshot_side_rng
+local network_resync_send_reset_req
+local network_resync_on_reset_req
+local network_snapshot_gc
+local network_rollback_to
+local network_net_start_from_env
 local function DEV_enabled()
     return dev_diag ~= nil and DEV_game_scene_enabled()
 end
@@ -36,7 +43,7 @@ NETWORK_OPTIONS = {
 -- 找出所有需要进快照的全局(只在场景初始化时做一次)
 -- 快照对象登记表: 按类别 + 固定顺序生成, 顺序在两端一致
 -- 以后要缩小边界(比如把 HUD/播报/UI 移出仿真)只需要删对应的 add_prefix
-function network_build_roots()
+local function network_build_roots()
     local names = {}
     local function add(name)
         if type(_G[name]) == "table" then
@@ -121,9 +128,6 @@ function network_assert_roots_complete()
         #NETWORK.root_object_names, scanned_count, missing, extra))
     return missing + extra
 end
-function network_root_pairs()
-    return NETWORK.root_object_names
-end
 -- 投物: 3 张表 x 2 侧, 每个对象存"引用 + 字段快照"
 NETWORK_PROJECTILE_TABLES = {
     "projectile_front_table",
@@ -136,7 +140,7 @@ function network_side_char(side)
     end
     return obj_char_game_scene_char_RP
 end
-function network_snapshot_projectiles()
+local function network_snapshot_projectiles()
     local res = {}
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
@@ -154,7 +158,7 @@ function network_snapshot_projectiles()
     end
     return res
 end
-function network_restore_projectiles(snap)
+local function network_restore_projectiles(snap)
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
         for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
@@ -172,7 +176,7 @@ function network_restore_projectiles(snap)
     end
 end
 -- VFX: 和投物一样按"引用 + 字段快照"存, 回滚动时连生命周期一起恢复
-function network_snapshot_vfx()
+local function network_snapshot_vfx()
     local res = {}
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
@@ -190,7 +194,7 @@ function network_snapshot_vfx()
     end
     return res
 end
-function network_restore_vfx(snap)
+local function network_restore_vfx(snap)
     if not snap then
         return
     end
@@ -210,7 +214,7 @@ function network_restore_vfx(snap)
         end
     end
 end
-function network_snapshot_world(frame)
+local function network_snapshot_world(frame)
     local world = {
         frame = frame,
         objs = {},
@@ -252,7 +256,7 @@ function network_snapshot_side_rng(side)
     end
     return res
 end
-function network_restore_side_rng(side,snap)
+local function network_restore_side_rng(side,snap)
     local config = config_game_scene_LP
     if side == "R" then
         config = config_game_scene_RP
@@ -267,7 +271,7 @@ function network_restore_side_rng(side,snap)
         end
     end
 end
-function network_restore_world(world)
+local function network_restore_world(world)
     for i = 1,#NETWORK.root_object_names do
         local name = NETWORK.root_object_names[i]
         local obj = _G[name]
@@ -354,7 +358,7 @@ NETWORK_VFX_TABLES = {
     "VFX_common_back_table",
     "VFX_black_overlay_table"
 }
-function network_stamp_vfx(frame)
+local function network_stamp_vfx(frame)
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
         for _,table_name in ipairs(NETWORK_VFX_TABLES) do
@@ -368,7 +372,7 @@ function network_stamp_vfx(frame)
         end
     end
 end
-function network_remove_vfx_after(frame)
+local function network_remove_vfx_after(frame)
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
         for _,table_name in ipairs(NETWORK_VFX_TABLES) do
@@ -395,7 +399,7 @@ end
 -- 初始化(场景 preset 时调用)
 -- 表现层随机流: insert_VFX_* / VFX update 里的 math.random 不消耗判定流
 -- (否则 VFX 数量一有差异, 判定随机数序列就会错位)
-function network_wrap_fx_functions()
+local function network_wrap_fx_functions()
     if NETWORK_FX_WRAPPED then
         return
     end
@@ -425,7 +429,7 @@ function network_wrap_fx_functions()
         end
     end
 end
-function network_init()
+local function network_init()
     NETWORK = {
         enabled = false,
         online = false,
@@ -481,7 +485,7 @@ function network_enable(online)
     NETWORK.fx_rng = network_rng_new(0x24681357)
 end
 -- 推进一帧(唯一入口)
-function network_step()
+local function network_step()
     -- 全量重同步重算期间: 输入完全来自对方的日志, 不能再被网络层覆盖/触发回滚
     local resync_replaying = NETWORK_LINK ~= nil
         and NETWORK_LINK.state == "replaying_full"
@@ -681,7 +685,7 @@ NETWORK_LINK_TIMEOUT_AFTER = 7.0     -- 秒: 尝试重连 7s 仍没恢复 -> 判
 NETWORK_LINK_TIMEOUT_HOLD = 2.0      -- 秒: 超时提示(已断连)显示 2s -> 自动离开场景
 NETWORK_LINK = {state = "connected", since = 0, timeout_at = nil}
 
-function network_link_reset()
+local function network_link_reset()
     NETWORK_LINK.state = "connected"
     NETWORK_LINK.since = 0
     NETWORK_LINK.timeout_at = nil
@@ -710,7 +714,7 @@ local function network_hash_u32(frame)
     return math.floor(network_hash_snapshot(snap)) % 4294967296
 end
 
-function network_resync_send_req()
+local function network_resync_send_req()
     local h = network_hash_u32(NETWORK.frame)
     if h == nil then
         return
@@ -719,7 +723,7 @@ function network_resync_send_req()
 end
 
 -- 对方在对齐帧 frame: 若我这一帧的 hash 一致, 负责把之后的输入补给它
-function network_resync_on_req(frame, hash)
+local function network_resync_on_req(frame, hash)
     local link = NETWORK_LINK
     local mine = NETWORK.frame
     local my_hash = network_hash_u32(frame)
@@ -755,7 +759,7 @@ function network_resync_on_req(frame, hash)
 end
 
 -- 收到补发的输入: 写入输入表, 由 network_update 逐帧重算追平
-function network_resync_on_input(from, hash, entries)
+local function network_resync_on_input(from, hash, entries)
     local link = NETWORK_LINK
     if NETWORK_OPTIONS.log then
         print(string.format("[net] resync: 收到输入 %d..%d", from + 1, from + #entries))
@@ -770,7 +774,7 @@ function network_resync_on_input(from, hash, entries)
     link.last_input_at = love.timer.getTime()
 end
 
-function network_resync_on_ack(frame)
+local function network_resync_on_ack(frame)
     local link = NETWORK_LINK
     link.serve = nil
     if link.state ~= "connected" then
@@ -796,7 +800,7 @@ function network_resync_on_reset_req()
 end
 
 -- 收到全量输入: 回到第 0 帧开始重算, 追平后恢复
-function network_resync_on_reset(from, to, entries)
+local function network_resync_on_reset(from, to, entries)
     local link = NETWORK_LINK
     link.full_log = link.full_log or {}
     for i,bits in ipairs(entries) do
@@ -1086,16 +1090,6 @@ function network_hash_roots()
     return res
 end
 -- 回滚后本端重新预测: 从 target 往后跑到 target+count
-function network_rollback_and_repredict(target,count)
-    local ok = network_rollback_to(target)
-    if not ok then
-        return false
-    end
-    for _ = 1,count do
-        network_update()
-    end
-    return true
-end
 
 -- 只收包/推进握手, 不推进仿真(黑屏/暂停阶段用)
 function network_poll()

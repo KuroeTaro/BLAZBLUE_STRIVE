@@ -10,6 +10,7 @@
 local anim_current_locals = nil
 local anim_self = nil
 local anim_boxes = nil
+local network_anim_fn
 local function anim_eval(e)
     local tag = e[1]
     if tag == "n" or tag == "s" or tag == "b" or tag == "v" then

@@ -23,10 +23,7 @@ end
 function network_emit_sfx(sfx_obj)
     network_events_emit({kind = "sfx",obj = sfx_obj})
 end
-function network_emit_vfx(name)
-    network_events_emit({kind = "vfx",name = name})
-end
-function network_events_play_sfx(sfx_obj)
+local function network_events_play_sfx(sfx_obj)
     if not sfx_obj or not sfx_obj["audio"] then
         return
     end

@@ -10,6 +10,7 @@ local state_bit = require("bit")
 
 -- 设计约束: 角色/舞台字段不允许直接引用 *_data_* 全局表(box 类字段在赋值端已经复制)
 -- 这里只在开发期断言一次; 运行期恢复一律原地写, 不再逐表检查
+local network_key_is_behavior
 function network_assert_no_shared_data()
     local data = setmetatable({},{__mode = "k"})
     local function rec(t,depth)
@@ -64,7 +65,7 @@ NETWORK_REF_LIST_KEYS = {}
 function network_key_is_container(k)
     return type(k) == "string" and NETWORK_CONTAINER_KEYS[k] == true
 end
-function network_key_is_ref_list(k)
+local function network_key_is_ref_list(k)
     return type(k) == "string" and NETWORK_REF_LIST_KEYS[k] == true
 end
 function network_key_is_behavior(k)
@@ -142,7 +143,7 @@ function network_snapshot_obj(obj)
 end
 -- 纯表原地恢复: 保留子表身份, 不把快照里的表直接挂到活对象上
 -- (否则下一帧仿真会写坏快照)
-function network_restore_pure_table(dst,src)
+local function network_restore_pure_table(dst,src)
     for k,v in pairs(src) do
         if type(v) == "table" then
             if type(dst[k]) == "table"
@@ -164,7 +165,7 @@ function network_restore_pure_table(dst,src)
     end
 end
 -- 纯表原地恢复: 保留子表身份, 不破坏多引用(动画表被多处引用)
-function network_restore_pure_in_place(dst,src)
+local function network_restore_pure_in_place(dst,src)
     for k,v in pairs(src) do
         if type(v) == "table" then
             local dv = dst[k]
@@ -237,7 +238,7 @@ function network_hash_mix(h,v)
     h = state_bit.tobit(state_bit.lshift(h,5) + state_bit.rshift(h,2) + h)
     return h
 end
-function network_hash_string(h,text)
+local function network_hash_string(h,text)
     for i = 1,#text do
         h = network_hash_mix(h,text:byte(i))
     end
@@ -248,7 +249,7 @@ function network_hash_number(h,v)
     local n = math.floor(v*4096 + 0.5) % 4294967296
     return network_hash_mix(h,state_bit.tobit(n))
 end
-function network_hash_value(h,value)
+local function network_hash_value(h,value)
     local t = type(value)
     if t == "number" then
         return network_hash_number(h,value)
@@ -259,13 +260,13 @@ function network_hash_value(h,value)
     end
     return network_hash_mix(h,3)
 end
-function network_hash_key(h,k)
+local function network_hash_key(h,k)
     if type(k) == "number" then
         return network_hash_number(h,k)
     end
     return network_hash_string(h,tostring(k))
 end
-function network_hash_table(hash,t,depth)
+local function network_hash_table(hash,t,depth)
     depth = depth or 0
     if depth > 6 then
         return hash

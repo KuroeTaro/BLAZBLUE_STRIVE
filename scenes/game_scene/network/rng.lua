@@ -12,7 +12,7 @@ function network_rng_new(seed)
     return {s = s}
 end
 -- xorshift32, 返回 [0,1)
-function network_rng_next(rng)
+local function network_rng_next(rng)
     local x = rng.s
     x = rng_bit.bxor(x,rng_bit.lshift(x,13))
     x = rng_bit.bxor(x,rng_bit.rshift(x,17))
@@ -21,7 +21,7 @@ function network_rng_next(rng)
     return (x % 4294967296)/4294967296
 end
 -- 与 math.random 参数兼容: () / (n) / (a,b)
-function network_rng_random(rng,a,b)
+local function network_rng_random(rng,a,b)
     local r = network_rng_next(rng)
     if a == nil then
         return r
@@ -40,7 +40,7 @@ end
 -- 场景初始化(建角色)发生在 network_init 之前, 那时也必须用确定性随机,
 -- 否则两端初始状态就不同(整局从第 1 帧起全部分叉)
 local BOOT_RNG = network_rng_new(0x13572468)
-function network_random_active_rng()
+local function network_random_active_rng()
     if NETWORK == nil or NETWORK.sim_rng == nil or NETWORK.fx_rng == nil then
         return BOOT_RNG
     end
@@ -50,7 +50,7 @@ function network_random_active_rng()
     end
     return NETWORK.fx_rng
 end
-function network_random(a,b)
+local function network_random(a,b)
     return network_rng_random(network_random_active_rng(),a,b)
 end
 -- 表现流用帧号派生, 不推进判定流
