@@ -617,6 +617,20 @@ function update_game_scene_wallbreak()
     end
 end
 function update_game_scene_presentation()
+    if game_mode_is_online() then
+        update_game_scene_presentation_online()
+    else
+        update_game_scene_presentation_offline()
+    end
+end
+function update_game_scene_presentation_offline()
+    -- 表现层不允许消耗判定随机流
+    local prev_mode = NETWORK.rng_mode
+    NETWORK.rng_mode = "fx"
+    update_game_scene_HUD()
+    NETWORK.rng_mode = prev_mode
+end
+function update_game_scene_presentation_online()
     -- 表现层不允许消耗判定随机流
     local prev_mode = NETWORK.rng_mode
     NETWORK.rng_mode = "fx"
