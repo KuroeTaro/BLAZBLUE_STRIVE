@@ -1,6 +1,16 @@
 -- GAME_MODE 只使用 _scene_config 里的全局常量 GAME_MODE_*, 这里不再定义同义局部变量
+-- 开发期: 断线超时后进占位场景(占位场景只有 DEV_MODE 能进, 正式版停在断连提示,
+-- 等新的 start_scene 做好后再接正式流程)
+function DEV_enter_placeholder_scene()
+    if load_placeholder_scene_prep == nil then
+        require("scenes/placeholder_scene/load_function")
+    end
+    print("[net] 断线超时, 进入 placeholder_scene")
+    load_placeholder_scene_prep()
+    load_scene_prep_routine()
+end
 -- side_update
-local function update_game_scene_match_black_solid_pause_local()
+local function update_game_scene_match_black_solid_pause_offline()
     SCENE_TIMER = SCENE_TIMER + 1
     update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
@@ -50,12 +60,12 @@ local function update_game_scene_match_black_solid_pause_online()
 end
 function update_game_scene_match_black_solid_pause()
     local switch = {
-        [GAME_MODE_LOCAL_TRAINING] = update_game_scene_match_black_solid_pause_local,
-        [GAME_MODE_LOCAL_MATCH] = update_game_scene_match_black_solid_pause_local,
+        [GAME_MODE_LOCAL_TRAINING] = update_game_scene_match_black_solid_pause_offline,
+        [GAME_MODE_LOCAL_MATCH] = update_game_scene_match_black_solid_pause_offline,
         [GAME_MODE_ONLINE_MATCH] = update_game_scene_match_black_solid_pause_online,
         [GAME_MODE_ONLINE_TRAINING] = update_game_scene_match_black_solid_pause_online,
-        [GAME_MODE_REPLAY] = update_game_scene_match_black_solid_pause_local,
-        [GAME_MODE_DEV_CASE] = update_game_scene_match_black_solid_pause_local,
+        [GAME_MODE_REPLAY] = update_game_scene_match_black_solid_pause_offline,
+        [GAME_MODE_DEV_CASE] = update_game_scene_match_black_solid_pause_offline,
     }
     local fn = switch[GAME_MODE]
     if fn == nil then
@@ -188,21 +198,10 @@ end
 function update_game_scene_round_annoucer_ease_out()
 end
 -- main_update
-local function update_game_scene_main_local()
-    update_game_scene_simulation()
+local function update_game_scene_main_offline()
+    update_game_scene_core()
     update_game_scene_presentation()
 end
--- 开发期: 断线超时后进占位场景(占位场景只有 DEV_MODE 能进, 正式版停在断连提示,
--- 等新的 start_scene 做好后再接正式流程)
-function DEV_enter_placeholder_scene()
-    if load_placeholder_scene_prep == nil then
-        require("scenes/placeholder_scene/load_function")
-    end
-    print("[net] 断线超时, 进入 placeholder_scene")
-    load_placeholder_scene_prep()
-    load_scene_prep_routine()
-end
-
 local function update_game_scene_main_online()
     network_update()
     update_game_scene_presentation()
@@ -217,17 +216,17 @@ local function update_game_scene_main_online()
 end
 local function update_game_scene_main_replay()
     -- 回放: 按帧喂入录制的输入后推进仿真(阶段9实现)
-    update_game_scene_simulation()
+    update_game_scene_core()
     update_game_scene_presentation()
 end
 function update_game_scene_main()
     local switch = {
-        [GAME_MODE_LOCAL_TRAINING] = update_game_scene_main_local,
-        [GAME_MODE_LOCAL_MATCH] = update_game_scene_main_local,
+        [GAME_MODE_LOCAL_TRAINING] = update_game_scene_main_offline,
+        [GAME_MODE_LOCAL_MATCH] = update_game_scene_main_offline,
         [GAME_MODE_ONLINE_MATCH] = update_game_scene_main_online,
         [GAME_MODE_ONLINE_TRAINING] = update_game_scene_main_online,
         [GAME_MODE_REPLAY] = update_game_scene_main_replay,
-        [GAME_MODE_DEV_CASE] = update_game_scene_main_local,
+        [GAME_MODE_DEV_CASE] = update_game_scene_main_offline,
     }
     local fn = switch[GAME_MODE]
     if fn == nil then
@@ -235,10 +234,7 @@ function update_game_scene_main()
     end
     fn()
 end
-function update_game_scene_simulation()
-    local prev_mode = NETWORK.rng_mode
-    -- 仿真期间强制使用判定随机流; 其余时间(绘制/表现)走表现流, 不推进判定流
-    NETWORK.rng_mode = "sim"
+function update_game_scene_core()
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
     -- 更新VFX
     -- loop * COLLIDE_TICK
@@ -596,8 +592,6 @@ function update_game_scene_simulation()
     if DEV_MODE then
         DEV_debug_game_scene_dev_frame_update(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     end
-    -- 切回原来的随机流模式
-    NETWORK.rng_mode = prev_mode
 end
 function update_game_scene_wallbreak()
     local obj_stage_main = obj_stage_game_scene_main
