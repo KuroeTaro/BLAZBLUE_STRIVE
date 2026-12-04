@@ -3,7 +3,7 @@
 local M = {}
 M.VERSION = 1
 -- 构建号: 只要改动了会影响仿真的东西就 +1, 握手时对不上会直接报错
-M.BUILD = 16
+M.BUILD = 17
 M.MAGIC_1 = 78 -- N
 M.MAGIC_2 = 80 -- P
 M.TYPE = {
@@ -77,25 +77,16 @@ function M.read_hello(pkt)
     if session == nil or cl == nil then return nil end
     return {session = session, char_l = cl, char_r = cr, name = p:sub(8, 7 + (nl or 0))}
 end
--- INPUT: frame(u32) mask(u32)
--- INPUT: frame(u32) bits(u32) state_lo(u32) state_hi(u8)
-function M.pkt_input(seq, frame, mask, state)
-    state = state or 0
-    return M.encode(M.TYPE.INPUT, seq, u32(frame) .. u32(mask) ..
-        u32(state % 4294967296) .. u8(math.floor(state / 4294967296) % 256))
+-- INPUT: frame(u32) bits(u32)
+function M.pkt_input(seq, frame, mask)
+    return M.encode(M.TYPE.INPUT, seq, u32(frame) .. u32(mask))
 end
 function M.read_input(pkt)
     local payload = pkt.payload
     local frame = r32(payload, 1)
     local mask = r32(payload, 5)
     if frame == nil or mask == nil then return nil end
-    local lo = r32(payload, 9)
-    local hi = payload:byte(13)
-    local state = 0
-    if lo ~= nil and hi ~= nil then
-        state = lo + hi * 4294967296
-    end
-    return {frame = frame, mask = mask, state = state}
+    return {frame = frame, mask = mask}
 end
 -- PING/PONG: t(u32)
 function M.pkt_ping(ptype, seq, t)

@@ -30,8 +30,6 @@ function S.new(sock, opts)
     self.used = {}               -- frame -> 远端输入实际用过的 bits
     self.rollback_frame = nil
     self.pending_hash = {}
-    self.local_states = {}
-    self.remote_states = {}
     self.dirty_inputs = {}
     self.max_sent = 0
     self.remote_max = 0
@@ -163,7 +161,6 @@ function S:handle(pkt)
         if inp then
             local prev = self.remote_inputs[inp.frame]
             self.remote_inputs[inp.frame] = inp.mask
-            self.remote_states[inp.frame] = inp.state or 0
             self.dirty_inputs[inp.frame] = true
             if inp.frame > (self.remote_max or 0) then
                 self.remote_max = inp.frame
@@ -258,9 +255,8 @@ function S:confirmed_frame()
     return f
 end
 -- 发送本地输入: 冗余最近 8 帧(丢包/迟到时靠重发补齐)
-function S:send_input(frame, bits, state)
+function S:send_input(frame, bits)
     self.local_inputs[frame] = bits
-    self.local_states[frame] = state or 0
     if frame > self.max_sent then
         self.max_sent = frame
     end
@@ -269,8 +265,7 @@ function S:send_input(frame, bits, state)
     for back = 0, 7 do
         local f = frame - back
         if f >= 1 and self.local_inputs[f] ~= nil then
-            local pkt = protocol.pkt_input(self:next_seq(), f, self.local_inputs[f],
-                self.local_states[f])
+            local pkt = protocol.pkt_input(self:next_seq(), f, self.local_inputs[f])
             self:send_raw(pkt)
         end
     end
@@ -287,7 +282,6 @@ function S:apply_to(input, side)
         NETWORK.input_hold[side] = self.remote_inputs[cf]
     end
     local table_side = input[side]
-    local table_state = NETWORK.input_state and NETWORK.input_state[side]
     -- 只同步有变化的帧(最新的包是权威值, 迟到的修正要覆盖旧预测)
     local log_from = tonumber(os.getenv("NETWORK_INPUTLOG_FROM") or "55")
     local log_to = tonumber(os.getenv("NETWORK_INPUTLOG_TO") or "65")
@@ -301,9 +295,6 @@ function S:apply_to(input, side)
                     tostring(side), f, tostring(table_side[f]), tostring(bits)))
             end
             table_side[f] = bits
-        end
-        if table_state ~= nil and table_state[f] ~= self.remote_states[f] then
-            table_state[f] = self.remote_states[f] or 0
         end
     end
     self.dirty_inputs = {}
