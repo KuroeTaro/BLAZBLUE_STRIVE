@@ -21,8 +21,6 @@ function load_game_scene_common_texture()
     DRAW_CHARACTER_CANVAS = warm_up_record_canvas(width,height)
     DRAW_SHADOW_CANVAS = warm_up_record_canvas(width,height)
     DRAW_VFX_PARTICAL_3D_CANVAS = warm_up_record_canvas(width,height)
-    -- 断线重同步时冻结最后一帧(暂停画面)用
-    CANVAS_game_scene_pause = warm_up_record_canvas(width,height)
 end
 function load_game_scene_common_config()
     load_game_scene_config_char_LP()
@@ -138,7 +136,7 @@ function load_game_scene_announcer_HUD_obj()
     obj_HUD_game_scene_ease_in["state"] = "default"
     -- HUD_log: 联机状态提示(RECONNECTING / TIME OUT DISCONNECTED)
     -- obj[4] 透明度, obj[8] 图号(0=RECONNECTING, 1=TIME OUT DISCONNECTED)
-    obj_HUD_game_scene_log = {550,330,nil,0,1,1,0,0}
+    obj_HUD_game_scene_log = {460,300,nil,0,1,1,0,0}
     obj_HUD_game_scene_log["FCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_log["LCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_log["LCD"] = {0,0,0,0,0,0,0,0}
