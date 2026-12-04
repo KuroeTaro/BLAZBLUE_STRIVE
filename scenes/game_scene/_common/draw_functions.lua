@@ -11,7 +11,50 @@ function draw_game_scene_HUD_log()
     draw_2d_image_sprite_batch(obj,sheet,obj[8])
     love.graphics.draw(sheet["sprite_batch"])
 end
-function draw_game_scene_world()
+-- 断线冻结/重同步: 用 captureScreenshot 定格上一帧, 不重画重算中的世界
+local PAUSE_IMAGE = nil
+local PAUSE_IMAGE_PENDING = false
+local function pause_capture_done(image_data)
+    PAUSE_IMAGE_PENDING = false
+    if image_data ~= nil then
+        PAUSE_IMAGE = love.graphics.newImage(image_data)
+    end
+end
+local function draw_game_scene_pause_frame_active()
+    local link = NETWORK_LINK
+    if link == nil then
+        return false
+    end
+    if network_link_is_resyncing() then
+        return true
+    end
+    -- 已经冻结(等重连)时也用定格画面
+    return link.state == "reconnecting" and not link.pending_freeze
+end
+function draw_game_scene_main()
+    -- 断线冻结/重同步: 显示冻结的上一帧, 不画重算中的世界
+    if draw_game_scene_pause_frame_active() then
+        if PAUSE_IMAGE ~= nil then
+            love.graphics.setColor(1,1,1,1)
+            love.graphics.setBlendMode("alpha")
+            love.graphics.draw(PAUSE_IMAGE)
+            return
+        end
+        if network_link_is_resyncing() then
+            -- 截图还没回来: 先黑屏挡住重算画面
+            love.graphics.clear(0,0,0,1)
+            draw_game_scene_HUD_log()
+            return
+        end
+        if not PAUSE_IMAGE_PENDING then
+            PAUSE_IMAGE_PENDING = true
+            love.graphics.captureScreenshot(pause_capture_done)
+        end
+        -- 本帧继续正常绘制(包含 HUD), 供截图使用
+    else
+        PAUSE_IMAGE_PENDING = false
+        PAUSE_IMAGE = nil
+    end
     -- 绘制场景固定物
     draw_game_scene_stage_static() -- alpha 2 draw calls
     -- 更新角色的图像位置
@@ -212,6 +255,8 @@ function draw_game_scene_world()
     love.graphics.setBlendMode("add")
     love.graphics.draw(image_sprite_sheet["sprite_batch"])
     love.graphics.setBlendMode("alpha")
+    -- network_HUD(联机状态提示)
+    draw_game_scene_HUD_log()
     -- DEBUG
     draw_game_scene_char_LP_hurtbox()
     draw_game_scene_char_RP_hurtbox()
@@ -221,65 +266,6 @@ function draw_game_scene_world()
     draw_game_scene_char_RP_hitbox()
     -- 绘制ease in black solid
     draw_solid(obj_UI_game_scene_black_solid)
-end
--- 断线冻结/重同步期间: 用 captureScreenshot 冻结"正常世界"的最后一帧,
--- 之后的暂停画面只画这张图和状态 HUD, 不再重画快进中的世界
-local PAUSE_IMAGE = nil
-local PAUSE_IMAGE_PENDING = false
-local function pause_capture_done(image_data)
-    PAUSE_IMAGE_PENDING = false
-    if image_data ~= nil then
-        PAUSE_IMAGE = love.graphics.newImage(image_data)
-        if NETWORK_OPTIONS ~= nil and NETWORK_OPTIONS.log then
-            print("[hud] 暂停截图就绪")
-        end
-    end
-end
-local function draw_game_scene_pause_frame_active()
-    local link = NETWORK_LINK
-    if link == nil then
-        return false
-    end
-    if network_link_is_resyncing() then
-        return true
-    end
-    -- 已经冻结(等重连)时也显示定格画面
-    return link.state == "reconnecting" and not link.pending_freeze
-end
-function draw_game_scene_main()
-    if draw_game_scene_pause_frame_active() then
-        if PAUSE_IMAGE ~= nil then
-            if PAUSE_IMAGE_SHOWN ~= true then
-                PAUSE_IMAGE_SHOWN = true
-                if NETWORK_OPTIONS ~= nil and NETWORK_OPTIONS.log then
-                    print("[hud] 使用冻结画面")
-                end
-            end
-            love.graphics.setColor(1,1,1,1)
-            love.graphics.setBlendMode("alpha")
-            love.graphics.draw(PAUSE_IMAGE)
-            draw_game_scene_HUD_log()
-            return
-        end
-        if network_link_is_resyncing() then
-            -- 截图还没回来: 先黑屏挡住重算画面
-            love.graphics.clear(0,0,0,1)
-            draw_game_scene_HUD_log()
-            return
-        end
-        if not PAUSE_IMAGE_PENDING then
-            PAUSE_IMAGE_PENDING = true
-            love.graphics.captureScreenshot(pause_capture_done)
-        end
-        -- 冻结但还没开始重算: 正常画世界, 让本帧截图拿到完整画面(不含 HUD)
-        draw_game_scene_world()
-        return
-    end
-    PAUSE_IMAGE_PENDING = false
-    PAUSE_IMAGE = nil
-    PAUSE_IMAGE_SHOWN = false
-    draw_game_scene_world()
-    draw_game_scene_HUD_log()
 end
 -- x_y_z_opacity_sx_sy_r_f
 function draw_game_scene_add_to_sprite_batch_round_timer(
