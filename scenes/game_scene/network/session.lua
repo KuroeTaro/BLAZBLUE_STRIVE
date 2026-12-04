@@ -690,6 +690,8 @@ local function network_link_reset()
     NETWORK_LINK.since = 0
     NETWORK_LINK.timeout_at = nil
     NETWORK_LINK.leaving = nil
+    NETWORK_LINK.pending_freeze = nil
+    NETWORK_LINK.pending_resume = nil
 end
 
 -- ===== 重连后的帧对齐/全量重同步 =====
@@ -744,6 +746,8 @@ local function network_resync_on_req(frame, hash)
     if mine == frame then
         network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), frame))
         link.state = "connected"
+        link.since = 0
+        link.pending_resume = true
         return
     end
     if mine > frame then
@@ -780,6 +784,7 @@ local function network_resync_on_ack(frame)
     if link.state ~= "connected" then
         link.state = "connected"
         link.since = 0
+        link.pending_resume = true
     end
 end
 
@@ -812,7 +817,7 @@ local function network_resync_on_reset(from, to, entries)
         if NETWORK.initial_snapshot == nil then
             print("[net] 全量重同步失败: 没有第 0 帧快照")
             link.state = "timeout"
-            link.timeout_at = love.timer.getTime()
+            link.timeout_at = nil
             return
         end
         network_restore_world(NETWORK.initial_snapshot)
@@ -862,6 +867,12 @@ local function network_poll_only()
     NETWORK.net:apply_to(NETWORK.input, NETWORK.net.remote_side)
 end
 
+-- 断线提示 HUD 的动画是否还在播放(update_game_scene_HUD_log 维护)
+-- 暂停/恢复仿真要等 ease_in / ease_out 播完
+local function network_hud_log_is_animating()
+    local obj = obj_HUD_game_scene_log
+    return obj ~= nil and obj["animating"] == true
+end
 local function network_step_with_catchup()
     network_step()
     if NETWORK_OPTIONS.no_catchup then
@@ -887,6 +898,42 @@ function network_update()
     end
     local now = love.timer.getTime()
     local link = NETWORK_LINK
+
+    -- HUD ease_in 播完再冻结仿真; ease_out 播完再恢复推进
+    if link.pending_freeze then
+        if NETWORK.net:silent_time(now) <= NETWORK_LINK_RECONNECT_AFTER then
+            -- 动画还没播完对方就回来了: 取消冻结, 走恢复流程
+            link.pending_freeze = false
+            link.state = "connected"
+            link.since = 0
+            link.pending_resume = true
+            return
+        end
+        if (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
+            link.pending_freeze = false
+            link.state = "timeout"
+            link.timeout_at = nil
+            return
+        end
+        network_step_with_catchup()
+        if not network_hud_log_is_animating() then
+            link.pending_freeze = false
+            if NETWORK_OPTIONS.log then
+                print("[net] HUD ease_in 完成, 冻结仿真")
+            end
+        end
+        return
+    end
+    if link.pending_resume then
+        network_poll_only()
+        if not network_hud_log_is_animating() then
+            link.pending_resume = false
+            if NETWORK_OPTIONS.log then
+                print("[net] HUD ease_out 完成, 恢复仿真")
+            end
+        end
+        return
+    end
 
     -- 全量重同步: 不停地向对方要输入日志
     if link.state == "requesting_full" then
@@ -939,6 +986,7 @@ function network_update()
         if NETWORK.frame >= target then
             link.state = "connected"
             link.since = 0
+            link.pending_resume = true
             link.full_log = nil
             link.replay_started = nil
             -- 对齐后清掉网络层遗留的帧号/回滚请求, 避免立刻又触发回滚
@@ -963,6 +1011,7 @@ function network_update()
         if NETWORK.frame >= target then
             link.state = "connected"
             link.since = 0
+            link.pending_resume = true
             link.serve = nil
             network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), NETWORK.frame))
             print(string.format("[net] resync 完成: 追到帧 %d", NETWORK.frame))
@@ -975,6 +1024,10 @@ function network_update()
             link.state = "reconnecting"
             link.since = now
             link.last_req = nil
+            link.pending_freeze = true
+            if NETWORK_OPTIONS.log then
+                print("[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结")
+            end
             return
         end
         network_step_with_catchup()
@@ -984,6 +1037,10 @@ function network_update()
     -- 断线中: 冻结仿真, 只收包
     network_poll_only()
     if link.state == "timeout" then
+        -- 断连提示显示完再开始计时(之后由 main_online 决定何时离开场景)
+        if link.timeout_at == nil and not network_hud_log_is_animating() then
+            link.timeout_at = now
+        end
         return
     end
     -- 对方回来了: 立刻发对齐请求(同帧会直接 ACK 回到 connected)
@@ -994,7 +1051,7 @@ function network_update()
     network_resync_pump_serve()
     if (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
         link.state = "timeout"
-        link.timeout_at = now
+        link.timeout_at = nil
         if NETWORK_OPTIONS.log then
             print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))
         end

@@ -3,6 +3,7 @@
 local function update_game_scene_match_black_solid_pause_local()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
+    update_game_scene_HUD_log(obj_HUD_game_scene_log)
     -- 状态出口
     if SCENE_TIMER >= 5 then
         SCENE_TIMER = 0
@@ -24,6 +25,7 @@ end
 local function update_game_scene_match_black_solid_pause_online()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
+    update_game_scene_HUD_log(obj_HUD_game_scene_log)
     -- 黑屏期间只收包/推进握手, 不推进仿真
     network_poll()
     if not NETWORK.net:started(love.timer.getTime()) then
@@ -69,6 +71,7 @@ end
 function update_game_scene_round_black_solid_ease_in()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
+    update_game_scene_HUD_log(obj_HUD_game_scene_log)
     update_game_scene_char()
     point_linear_animator(
         obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
@@ -81,6 +84,7 @@ function update_game_scene_round_black_solid_ease_in()
     then
         SCENE_TIMER = 0
         GAME_SCENE_STATE = "main"
+        reset_game_scene_HUD_log_connected()
         current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
@@ -91,6 +95,7 @@ end
 function update_game_scene_round_annoucer_ease_in()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
+    update_game_scene_HUD_log(obj_HUD_game_scene_log)
     update_game_scene_char()
     if SCENE_TIMER <= 5 then
         point_linear_animator(
@@ -164,6 +169,7 @@ function update_game_scene_round_annoucer_ease_in()
         SCENE_TIMER = 0
         GAME_SCENE_STATE = "main"
         -- 改变char_LP RP的状态到可运行
+        reset_game_scene_HUD_log_connected()
         current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
@@ -976,6 +982,8 @@ function update_game_scene_HUD()
     -- 亮度由 overdrive_brightness VFX 在仿真里更新(不再在这里写角色字段)
     update_game_scene_HUD_overdrive_timer(obj_char_game_scene_char_LP,obj_HUD_game_scene_overdrive_timer_LP)
     update_game_scene_HUD_overdrive_timer(obj_char_game_scene_char_RP,obj_HUD_game_scene_overdrive_timer_RP)
+    -- 联机状态 HUD
+    update_game_scene_HUD_log(obj_HUD_game_scene_log)
 end
 function update_game_scene_HUD_timer(timer_obj)
     local switch = {
@@ -1152,66 +1160,97 @@ function update_game_scene_HUD_overdrive_timer(obj_char,timer_obj)
     local this_function = switch[timer_obj["state"]]
     if this_function then this_function() end
 end
+-- 联机状态 HUD 控制:
+--   connected 隐藏, reconnecting 显示 RECONNECTING, timeout 显示 TIME OUT DISCONNECTED
+-- 所有切换都走 5 帧透明度 ease_in / ease_out; 不在 main 时淡出关闭
+local HUD_LOG_SPRITE = {connecting = 0,disconnected = 1}
+
+local function HUD_log_want_state()
+    if current_update_block ~= update_game_scene_main then
+        return "connected"
+    end
+    local link = NETWORK_LINK
+    if link == nil then
+        return "connected"
+    end
+    if link.state == "reconnecting" then
+        return "connecting"
+    end
+    if link.state == "timeout" then
+        return "disconnected"
+    end
+    return "connected"
+end
+
+-- 每次 round 切进 main 之前调用: 强制隐藏(connected)
+function reset_game_scene_HUD_log_connected()
+    local obj = obj_HUD_game_scene_log
+    if obj == nil then
+        return
+    end
+    obj[4] = 0
+    obj[8] = 0
+    obj["phase"] = "off"
+    obj["target"] = "connected"
+    obj["shown"] = nil
+    obj["animating"] = false
+    obj["LCT"][4] = -1
+    obj["LCD"][4] = 0
+end
+
 function update_game_scene_HUD_log(obj)
-    -- NETWORK_LINK.state
-    if not game_mode_is_online() then
-        return
+    local anim_in = anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1
+    local anim_out = anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
+    local target = HUD_log_want_state()
+    obj["target"] = target
+    local phase = obj["phase"]
+    local function start_ease_in()
+        obj[8] = HUD_LOG_SPRITE[target] or 0
+        obj["shown"] = target
+        init_point_linear_anim_with(obj,anim_in)
+        obj["phase"] = "ease_in"
+        obj["animating"] = true
     end
-    if GAME_SCENE_STATE ~= "main" and not LOG_NETWORK_ON_STATE[obj["state"]] then
-        init_point_linear_anim_with(
-            obj,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
-        )
-        obj["state"] = "ease_out"
-        return
+    local function start_ease_out()
+        init_point_linear_anim_with(obj,anim_out)
+        obj["phase"] = "ease_out"
+        obj["animating"] = true
     end
-    local switch = {
-        ["off"] = function()
-        end,
-        ["ease_in"] = function()
-        end,
-        ["ease_out"] = function()
-            point_linear_animator(
-                obj,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
-            )
-            if get_point_linear_anim_end_state(
-                obj,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
-            ) then
-                obj[4] = 0
-                obj["state"] = "off"
-            end
-        end,
-        ["connected"] = function()
-            if NETWORK_LINK.state ~= "connected" then
-                -- 设置ease in 动画
-                init_point_linear_anim_with(
-                    obj,anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1
-                )
-                obj["state"] = "ease_in"
-                obj[8] = 0
-            end
-        end,
-        ["connecting"] = function()
-            if NETWORK_LINK.state == "connected" then
-                -- 设置ease in 动画
-                init_point_linear_anim_with(
-                    obj,anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1
-                )
-                obj["state"] = "ease_out"
-            elseif NETWORK_LINK.state == "timeout" then
-                -- 设置ease in 动画
-                init_point_linear_anim_with(
-                    obj,anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1
-                )
-                obj["state"] = "ease_out"
-            end
-        end,
-        ["disconnected"] = function()
-            init_point_linear_anim_with(
-                obj,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
-            )
-            obj["state"] = "ease_out"
+    if phase == "off" then
+        if target ~= "connected" then
+            start_ease_in()
         end
-    }
-    local this_function = switch[obj["state"]]
-    if this_function then this_function() end
+        return
+    end
+    if phase == "ease_in" then
+        point_linear_animator(obj,anim_in)
+        if get_point_linear_anim_end_state(obj,anim_in) then
+            obj[4] = 1
+            obj["animating"] = false
+            if target == "connected" or target ~= obj["shown"] then
+                start_ease_out()
+            else
+                obj["phase"] = "on"
+            end
+        end
+        return
+    end
+    if phase == "on" then
+        if target == "connected" or target ~= obj["shown"] then
+            start_ease_out()
+        end
+        return
+    end
+    if phase == "ease_out" then
+        point_linear_animator(obj,anim_out)
+        if get_point_linear_anim_end_state(obj,anim_out) then
+            obj[4] = 0
+            obj["animating"] = false
+            obj["shown"] = nil
+            obj["phase"] = "off"
+            if target ~= "connected" then
+                start_ease_in()
+            end
+        end
+    end
 end

@@ -199,13 +199,13 @@ function draw_game_scene_main()
     love.graphics.setBlendMode("add")
     love.graphics.draw(image_sprite_sheet["sprite_batch"])
     love.graphics.setBlendMode("alpha")
-    -- network_HUD
+    -- network_HUD(联机状态提示)
     obj = obj_HUD_game_scene_log
-    image_sprite_sheet = image_sprite_sheet_announcer_game_scene_HUD_ease_in
     if obj[4] ~= 0 then
-        sheet_network["sprite_batch"]:clear()
+        image_sprite_sheet = image_sprite_sheet_game_scene_HUD_network
+        image_sprite_sheet["sprite_batch"]:clear()
         draw_2d_image_sprite_batch(obj,image_sprite_sheet,obj[8])
-        love.graphics.draw(sheet_network["sprite_batch"])
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
     end
     -- DEBUG
     draw_game_scene_char_LP_hurtbox()
