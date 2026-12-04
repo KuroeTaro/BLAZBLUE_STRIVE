@@ -66,7 +66,7 @@ function update_input()
     --联机时输入完全由 network 按帧驱动(network_input_apply 里每帧调状态机),
     --这里不能再用本地键盘跑一遍, 否则本地玩家的"按下"会在仿真前就被推进成 Holding,
     --表现为: 本地出不了招, 对面却能看到(对面收到的是 bits, 状态机是 Released->Pressing)
-    local np_owns_input = (NETWORK ~= nil and NETWORK.online == true)
+    local np_owns_input = (game_mode_is_online() and NETWORK.online == true)
     --获得所有指令的现在布尔值和上一帧布尔值
     --并且赋值到INPUT_SYS_CURRENT_COMMAND和perCommand
     if not np_owns_input then

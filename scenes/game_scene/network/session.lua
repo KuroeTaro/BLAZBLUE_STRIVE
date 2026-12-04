@@ -683,33 +683,11 @@ NETWORK_LINK_TIMEOUT_AFTER = 7.0     -- 秒: 尝试重连 7s 仍没恢复 -> 判
 NETWORK_LINK_TIMEOUT_HOLD = 2.0      -- 秒: 超时提示(已断连)显示 2s -> 自动离开场景
 NETWORK_LINK = {state = "connected", since = 0, timeout_at = nil}
 
--- 更新断线提示 HUD(纯表现, 不参与仿真): 0=重连中, 1=超时断连
-local function network_link_hud_set(state)
-    local obj = obj_HUD_game_scene_network
-    if obj == nil then
-        return
-    end
-    if state == "connected" then
-        obj["state"] = "off"
-        obj[4] = 0
-        obj[8] = 0
-    elseif state == "reconnecting" then
-        obj["state"] = "reconnecting"
-        obj[4] = 1
-        obj[8] = 0
-    elseif state == "timeout" then
-        obj["state"] = "timeout"
-        obj[4] = 1
-        obj[8] = 1
-    end
-end
-
 function network_link_reset()
     NETWORK_LINK.state = "connected"
     NETWORK_LINK.since = 0
     NETWORK_LINK.timeout_at = nil
     NETWORK_LINK.leaving = nil
-    network_link_hud_set("connected")
 end
 
 -- ===== 重连后的帧对齐/全量重同步 =====
@@ -764,7 +742,6 @@ function network_resync_on_req(frame, hash)
     if mine == frame then
         network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), frame))
         link.state = "connected"
-        network_link_hud_set("connected")
         return
     end
     if mine > frame then
@@ -801,7 +778,6 @@ function network_resync_on_ack(frame)
     if link.state ~= "connected" then
         link.state = "connected"
         link.since = 0
-        network_link_hud_set("connected")
     end
 end
 
@@ -818,7 +794,6 @@ function network_resync_on_reset_req()
     link.state = "serving_full"
     link.full_to = NETWORK.frame
     link.last_full_send = nil
-    network_link_hud_set("reconnecting")
     print(string.format("[net] 全量重同步: 发送 1..%d 的输入", link.full_to))
 end
 
@@ -836,7 +811,6 @@ function network_resync_on_reset(from, to, entries)
             print("[net] 全量重同步失败: 没有第 0 帧快照")
             link.state = "timeout"
             link.timeout_at = love.timer.getTime()
-            network_link_hud_set("timeout")
             return
         end
         network_restore_world(NETWORK.initial_snapshot)
@@ -965,7 +939,6 @@ function network_update()
             link.since = 0
             link.full_log = nil
             link.replay_started = nil
-            network_link_hud_set("connected")
             -- 对齐后清掉网络层遗留的帧号/回滚请求, 避免立刻又触发回滚
             NETWORK.net:set_frame(NETWORK.frame)
             NETWORK.net.remote_max = NETWORK.frame
@@ -989,7 +962,6 @@ function network_update()
             link.state = "connected"
             link.since = 0
             link.serve = nil
-            network_link_hud_set("connected")
             network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), NETWORK.frame))
             print(string.format("[net] resync 完成: 追到帧 %d", NETWORK.frame))
         end
@@ -1001,7 +973,6 @@ function network_update()
             link.state = "reconnecting"
             link.since = now
             link.last_req = nil
-            network_link_hud_set("reconnecting")
             return
         end
         network_step_with_catchup()
@@ -1022,7 +993,6 @@ function network_update()
     if (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
         link.state = "timeout"
         link.timeout_at = now
-        network_link_hud_set("timeout")
         if NETWORK_OPTIONS.log then
             print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))
         end
@@ -1158,7 +1128,7 @@ function network_scene_preset()
     elseif NETWORK_OPTIONS.peer ~= nil then
         network_enable(true)
         network_net_start_from_env()
-    elseif game_mode_is_online() and NETWORK_ONLINE_ENABLED then
+    elseif NETWORK_ONLINE_ENABLED then
         network_enable(true)
     end
 end

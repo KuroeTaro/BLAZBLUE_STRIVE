@@ -4466,14 +4466,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
@@ -4481,8 +4481,8 @@ index 00000000..54daee5a
 +        -- state
 +        hurt_side_obj_char["height"] = "crouch" -- stand_crouch_air_OTG_wallstick
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][1])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +    end
@@ -4534,8 +4534,8 @@ index 00000000..54daee5a
 +        -- state
 +        hurt_side_obj_char["height"] = "OTG" -- stand_crouch_air_OTG_wallstick
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][10])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][10])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][10])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][10])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 10
 +    end
@@ -4629,14 +4629,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,
@@ -4649,7 +4649,7 @@ index 00000000..54daee5a
 +    end
 +    res[1] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +    end
@@ -4660,13 +4660,13 @@ index 00000000..54daee5a
 +    end
 +    res[9] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +    end
 +    res[11] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
 +    end
@@ -4728,14 +4728,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,
@@ -4748,7 +4748,7 @@ index 00000000..54daee5a
 +    end
 +    res[1] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +    end
@@ -4759,13 +4759,13 @@ index 00000000..54daee5a
 +    end
 +    res[11] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +    end
 +    res[13] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
 +    end
@@ -4827,14 +4827,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,
@@ -4847,7 +4847,7 @@ index 00000000..54daee5a
 +    end
 +    res[1] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +    end
@@ -4858,13 +4858,13 @@ index 00000000..54daee5a
 +    end
 +    res[13] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +    end
 +    res[15] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
 +    end
@@ -4926,14 +4926,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,
@@ -4946,7 +4946,7 @@ index 00000000..54daee5a
 +    end
 +    res[1] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +    end
@@ -4957,13 +4957,13 @@ index 00000000..54daee5a
 +    end
 +    res[16] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +    end
 +    res[18] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
 +    end
@@ -5025,14 +5025,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,
@@ -5045,7 +5045,7 @@ index 00000000..54daee5a
 +    end
 +    res[1] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +    end
@@ -5056,13 +5056,13 @@ index 00000000..54daee5a
 +    end
 +    res[18] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +    end
 +    res[20] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
 +    end
@@ -5161,14 +5161,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,
@@ -5259,14 +5259,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,
@@ -5361,14 +5361,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,
@@ -5461,14 +5461,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,
@@ -5565,14 +5565,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,
@@ -5665,8 +5665,8 @@ index 00000000..54daee5a
 +            hurt_side_obj_char["throw_inv"] = true
 +            hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5 - 13
 +            -- collide
-+            hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][6])
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++            hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][6])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +            hurt_side_obj_char["collision_ground_height_offset"] = 0
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 6
@@ -5728,14 +5728,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
@@ -5770,15 +5770,15 @@ index 00000000..54daee5a
 +    end
 +    res[16] = function()
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][6])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +    end
 +    res[22] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
 +    end
@@ -5789,7 +5789,7 @@ index 00000000..54daee5a
 +    end
 +    res[28] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +    end
@@ -5828,12 +5828,12 @@ index 00000000..54daee5a
 +            hurt_side_obj_char["throw_inv"] = true
 +            hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] - 24
 +            -- collide
-+            hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["1_4_7_air_block"][6])
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["1_4_7_air_block"][6])
++            hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["1_4_7_air_block"][6])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["1_4_7_air_block"][6])
 +            hurt_side_obj_char["collision_ground_height_offset"] = 0
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 6
-+            hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data["1_4_7_air_block"])
++            hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["1_4_7_air_block"])
 +            -- insert_VFX
 +            insert_VFX_game_scene_stage_smoke_land_blow(
 +                hurt_side_obj_char,
@@ -5892,14 +5892,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["1_4_7_air_block_guard_crash"][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["1_4_7_air_block_guard_crash"][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["1_4_7_air_block_guard_crash"][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["1_4_7_air_block_guard_crash"][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data["1_4_7_air_block_guard_crash"])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["1_4_7_air_block_guard_crash"])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
@@ -5936,15 +5936,15 @@ index 00000000..54daee5a
 +        -- state
 +        hurt_side_obj_char["sprite_sheet"] = "1_4_7_air_block"
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["1_4_7_air_block"][6])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["1_4_7_air_block"][6])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["1_4_7_air_block"][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["1_4_7_air_block"][6])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +    end
 +    res[33] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["1_4_7_air_block"][7])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["1_4_7_air_block"][7])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
 +    end
@@ -5955,7 +5955,7 @@ index 00000000..54daee5a
 +    end
 +    res[39] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["1_4_7_air_block"][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["1_4_7_air_block"][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +    end
@@ -6043,14 +6043,14 @@ index 00000000..54daee5a
 +        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
 +        -- collide
-+        hit_side_obj_char["pushbox"] = common_game_scene_copy_box(pushbox)
++        hit_side_obj_char["pushbox"] = common_table_deepcopy(pushbox)
 +        hit_side_obj_char["pushbox_opponent_collision_active"] = false
 +        hit_side_obj_char["hitbox_table"] = {}
 +        hit_side_obj_char["hurtbox_table"] = {}
 +        hit_side_obj_char["collision_ground_height_offset"] = collision_ground_height_offset
 +        -- draw_correction
 +        hit_side_obj_char[8] = 0
-+        hit_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hit_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        if hit_side_obj_char["height"] ~= "air" then
 +            insert_VFX_game_scene_stage_smoke_horizontal_shot(
@@ -6172,14 +6172,14 @@ index 00000000..54daee5a
 +        obj_char["active_frame"] = 0
 +        obj_char["recovery_frame"] = 0
 +        -- collide
-+        obj_char["pushbox"] = common_game_scene_copy_box(pushbox_data[sprite_sheet][0])
++        obj_char["pushbox"] = common_table_deepcopy(pushbox_data[sprite_sheet][0])
 +        obj_char["pushbox_opponent_collision_active"] = true
 +        obj_char["hitbox_table"] = {}
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][0])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][0])
 +        obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        obj_char[8] = 0
-+        obj_char["anchor_pos"] = common_game_scene_copy_box(anchor_data[sprite_sheet])
++        obj_char["anchor_pos"] = common_table_deepcopy(anchor_data[sprite_sheet])
 +        -- play_SFX
 +        play_obj_audio(stage_interactive_SFX_table["wall_wallstick"])
 +    end
@@ -6276,14 +6276,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["active_frame"] = 0
 +        hurt_side_obj_char["recovery_frame"] = 0
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_land_blow(
 +            hurt_side_obj_char,
@@ -6310,8 +6310,8 @@ index 00000000..54daee5a
 +        -- state_number
 +        hurt_side_obj_char["velocity"][2] = -5.0
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][2])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +    end
@@ -6329,7 +6329,7 @@ index 00000000..54daee5a
 +    end
 +    res[18] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +    end
@@ -6389,14 +6389,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["active_frame"] = 0
 +        hurt_side_obj_char["recovery_frame"] = 0
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_land_blow(
 +            hurt_side_obj_char,
@@ -6423,8 +6423,8 @@ index 00000000..54daee5a
 +        -- state_number
 +        hurt_side_obj_char["velocity"][2] = -5.0
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][2])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +    end
@@ -6442,7 +6442,7 @@ index 00000000..54daee5a
 +    end
 +    res[18] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +    end
@@ -6502,14 +6502,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["active_frame"] = 0
 +        hurt_side_obj_char["recovery_frame"] = 0
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_land_blow(
 +            hurt_side_obj_char,
@@ -6536,8 +6536,8 @@ index 00000000..54daee5a
 +        -- state_number
 +        hurt_side_obj_char["velocity"][2] = -5.0
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][2])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +    end
@@ -6555,7 +6555,7 @@ index 00000000..54daee5a
 +    end
 +    res[18] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +    end
@@ -6612,14 +6612,14 @@ index 00000000..54daee5a
 +        obj_char["active_frame"] = 0
 +        obj_char["recovery_frame"] = 0
 +        -- collide
-+        obj_char["pushbox"] = common_game_scene_copy_box(pushbox_data[sprite_sheet][0])
++        obj_char["pushbox"] = common_table_deepcopy(pushbox_data[sprite_sheet][0])
 +        obj_char["pushbox_opponent_collision_active"] = true
 +        obj_char["hitbox_table"] = {}
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][0])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][0])
 +        obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        obj_char[8] = 0
-+        obj_char["anchor_pos"] = common_game_scene_copy_box(anchor_data[sprite_sheet])
++        obj_char["anchor_pos"] = common_table_deepcopy(anchor_data[sprite_sheet])
 +        -- play_SFX
 +        play_obj_audio(stage_interactive_SFX_table["wall_wallstick"])
 +    end
@@ -6641,8 +6641,8 @@ index 00000000..54daee5a
 +        -- state
 +        obj_char["y"] = 0
 +        -- collide
-+        obj_char["pushbox"] = common_game_scene_copy_box(pushbox_data[sprite_sheet][3])
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][3])
++        obj_char["pushbox"] = common_table_deepcopy(pushbox_data[sprite_sheet][3])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][3])
 +        obj_char[8] = 3
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_land_blow(
@@ -6656,8 +6656,8 @@ index 00000000..54daee5a
 +    end
 +    res[72] = function()
 +        -- collide
-+        obj_char["pushbox"] = common_game_scene_copy_box(pushbox_data[sprite_sheet][4])
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][4])
++        obj_char["pushbox"] = common_table_deepcopy(pushbox_data[sprite_sheet][4])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][4])
 +        obj_char[8] = 4
 +    end
 +    res[75] = function()
@@ -6709,14 +6709,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["active_frame"] = 0
 +        hurt_side_obj_char["recovery_frame"] = 0
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][2])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][2])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
 +        hurt_side_obj_char["hurtbox_table"] = {}
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +    end
 +    res[1] = function()
 +        -- state
@@ -6801,14 +6801,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["gravity_correction"] = 1
 +        hurt_side_obj_char["damage_correction"] = 1
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
@@ -6832,7 +6832,7 @@ index 00000000..54daee5a
 +        -- state
 +        hurt_side_obj_char["height"] = "crouch" -- stand_crouch_air_OTG_wallstick
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][4])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][4])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 4
 +    end
@@ -6848,7 +6848,7 @@ index 00000000..54daee5a
 +        -- state
 +        hurt_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][7])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][7])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
 +    end
@@ -6910,14 +6910,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["gravity_correction"] = 1
 +        hurt_side_obj_char["damage_correction"] = 1
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
@@ -6941,7 +6941,7 @@ index 00000000..54daee5a
 +        -- state
 +        hurt_side_obj_char["height"] = "crouch" -- stand_crouch_air_OTG_wallstick
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][4])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][4])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 4
 +    end
@@ -6957,7 +6957,7 @@ index 00000000..54daee5a
 +        -- state
 +        hurt_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][7])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][7])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
 +    end
@@ -7015,14 +7015,14 @@ index 00000000..54daee5a
 +        obj_char["gravity_correction"] = 1
 +        obj_char["damage_correction"] = 1
 +        -- collide
-+        obj_char["pushbox"] = common_game_scene_copy_box(pushbox_data[sprite_sheet][0])
++        obj_char["pushbox"] = common_table_deepcopy(pushbox_data[sprite_sheet][0])
 +        obj_char["pushbox_opponent_collision_active"] = true
 +        obj_char["hitbox_table"] = {}
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][0])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][0])
 +        obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        obj_char[8] = 0
-+        obj_char["anchor_pos"] = common_game_scene_copy_box(anchor_data[sprite_sheet])
++        obj_char["anchor_pos"] = common_table_deepcopy(anchor_data[sprite_sheet])
 +    end
 +    res[1] = function()
 +        -- state
@@ -7032,7 +7032,7 @@ index 00000000..54daee5a
 +        -- state
 +        obj_char["height"] = "crouch" -- stand_crouch_air_OTG_wallstick
 +        -- collide
-+        obj_char["pushbox"] = common_game_scene_copy_box(pushbox_data[sprite_sheet][1])
++        obj_char["pushbox"] = common_table_deepcopy(pushbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        obj_char[8] = 1
 +    end
@@ -7040,7 +7040,7 @@ index 00000000..54daee5a
 +        -- state
 +        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
 +        -- collide
-+        obj_char["pushbox"] = common_game_scene_copy_box(pushbox_data[sprite_sheet][2])
++        obj_char["pushbox"] = common_table_deepcopy(pushbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        obj_char[8] = 2
 +    end
@@ -7117,14 +7117,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["gravity_correction"] = 1
 +        hurt_side_obj_char["damage_correction"] = 1
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,
@@ -7236,14 +7236,14 @@ index 00000000..54daee5a
 +        obj_char["gravity_correction"] = 1
 +        obj_char["damage_correction"] = 1
 +        -- collide
-+        obj_char["pushbox"] = common_game_scene_copy_box(pushbox_data[sprite_sheet][0])
++        obj_char["pushbox"] = common_table_deepcopy(pushbox_data[sprite_sheet][0])
 +        obj_char["pushbox_opponent_collision_active"] = false
 +        obj_char["hitbox_table"] = {}
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][0])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][0])
 +        obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        obj_char[8] = 2
-+        obj_char["anchor_pos"] = common_game_scene_copy_box(anchor_data[sprite_sheet])
++        obj_char["anchor_pos"] = common_table_deepcopy(anchor_data[sprite_sheet])
 +        -- play_SFX
 +        play_obj_audio(stage_interactive_SFX_table["air_jump"])
 +    end
@@ -7322,8 +7322,8 @@ index 00000000..54daee5a
 +        -- state
 +        hurt_side_obj_char["f"] = i
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][i])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][i])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][i])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][i])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = i
 +    end
@@ -7335,7 +7335,7 @@ index 00000000..54daee5a
 +                -- state
 +                hurt_side_obj_char["f"] = 1
 +                -- collide
-+                hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++                hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +                -- draw_correction
 +                hurt_side_obj_char[8] = 1
 +            end
@@ -7347,7 +7347,7 @@ index 00000000..54daee5a
 +                -- state
 +                hurt_side_obj_char["f"] = 8
 +                -- collide
-+                hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][3])
++                hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][3])
 +                -- draw_correction
 +                hurt_side_obj_char[8] = 3
 +            end
@@ -7359,7 +7359,7 @@ index 00000000..54daee5a
 +                -- state
 +                hurt_side_obj_char["f"] = 15
 +                -- collide
-+                hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][5])
++                hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][5])
 +                -- draw_correction
 +                hurt_side_obj_char[8] = 5
 +            end
@@ -7371,7 +7371,7 @@ index 00000000..54daee5a
 +                -- state
 +                hurt_side_obj_char["f"] = 22
 +                -- collide
-+                hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++                hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +                -- draw_correction
 +                hurt_side_obj_char[8] = 7
 +            end
@@ -7383,7 +7383,7 @@ index 00000000..54daee5a
 +                -- state
 +                hurt_side_obj_char["f"] = 29
 +                -- collide
-+                hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++                hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +                -- draw_correction
 +                hurt_side_obj_char[8] = 9
 +            end
@@ -7395,7 +7395,7 @@ index 00000000..54daee5a
 +                -- state
 +                hurt_side_obj_char["f"] = 36
 +                -- collide
-+                hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][11])
++                hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][11])
 +                -- draw_correction
 +                hurt_side_obj_char[8] = 11
 +            end
@@ -7407,7 +7407,7 @@ index 00000000..54daee5a
 +                -- state
 +                hurt_side_obj_char["f"] = 36
 +                -- collide
-+                hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][11])
++                hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][11])
 +                -- draw_correction
 +                hurt_side_obj_char[8] = 11
 +            end
@@ -7484,14 +7484,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_last_loop()
 +        -- character_uncommon_init
@@ -7505,7 +7505,7 @@ index 00000000..54daee5a
 +    end
 +    res[3] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +        -- update
@@ -7527,7 +7527,7 @@ index 00000000..54daee5a
 +    end
 +    res[10] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][3])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][3])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 3
 +        -- update
@@ -7549,7 +7549,7 @@ index 00000000..54daee5a
 +    end
 +    res[17] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][5])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][5])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
 +        -- update
@@ -7571,7 +7571,7 @@ index 00000000..54daee5a
 +    end
 +    res[24] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
 +        -- update
@@ -7593,7 +7593,7 @@ index 00000000..54daee5a
 +    end
 +    res[31] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -7615,7 +7615,7 @@ index 00000000..54daee5a
 +    end
 +    res[38] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][11])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][11])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 11
 +        -- update
@@ -7705,14 +7705,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_land()
 +        -- character_uncommon_init
@@ -7726,7 +7726,7 @@ index 00000000..54daee5a
 +    end
 +    res[3] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +        -- update
@@ -7734,7 +7734,7 @@ index 00000000..54daee5a
 +    end
 +    res[9] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][3])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][3])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 3
 +        -- update
@@ -7748,7 +7748,7 @@ index 00000000..54daee5a
 +    end
 +    res[15] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][5])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][5])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
 +        -- update
@@ -7764,7 +7764,7 @@ index 00000000..54daee5a
 +        -- state
 +        if hurt_side_obj_char["velocity"][2] <= math.abs(hurt_side_obj_char["velocity"][1])*2 then
 +            -- collide
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 7
 +        else
@@ -7778,7 +7778,7 @@ index 00000000..54daee5a
 +    end
 +    res[24] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +        -- update
@@ -7786,7 +7786,7 @@ index 00000000..54daee5a
 +    end
 +    res[27] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -7802,7 +7802,7 @@ index 00000000..54daee5a
 +        -- state
 +        hurt_side_obj_char["f"] = 27
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -7878,14 +7878,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_land()
 +        -- character_uncommon_init
@@ -7899,7 +7899,7 @@ index 00000000..54daee5a
 +    end
 +    res[3] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +        -- update
@@ -7907,7 +7907,7 @@ index 00000000..54daee5a
 +    end
 +    res[6] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +        -- update
@@ -7997,14 +7997,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
@@ -8016,7 +8016,7 @@ index 00000000..54daee5a
 +    end
 +    res[3] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +        -- update
@@ -8061,7 +8061,7 @@ index 00000000..54daee5a
 +            -- state
 +            hurt_side_obj_char["f"] = 9
 +            -- collide
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][3])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][3])
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 3
 +        end
@@ -8123,14 +8123,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_falling()
 +        -- character_uncommon_init
@@ -8144,7 +8144,7 @@ index 00000000..54daee5a
 +    end
 +    res[3] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +        -- update
@@ -8166,7 +8166,7 @@ index 00000000..54daee5a
 +    end
 +    res[12] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][4])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][4])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 4
 +        -- update
@@ -8174,7 +8174,7 @@ index 00000000..54daee5a
 +    end
 +    res[15] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][5])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][5])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
 +        -- update
@@ -8182,7 +8182,7 @@ index 00000000..54daee5a
 +    end
 +    res[18] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +        -- update
@@ -8190,7 +8190,7 @@ index 00000000..54daee5a
 +    end
 +    res[21] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
 +        -- update
@@ -8199,7 +8199,7 @@ index 00000000..54daee5a
 +    res[24] = function()
 +        hurt_side_obj_char["f"] = 18
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +        -- update
@@ -8275,14 +8275,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_land()
 +        -- character_uncommon_init
@@ -8413,14 +8413,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_land()
 +        -- character_uncommon_init
@@ -8517,14 +8517,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_land()
 +        -- character_uncommon_init
@@ -8538,7 +8538,7 @@ index 00000000..54daee5a
 +    end
 +    res[3] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +        -- update
@@ -8546,7 +8546,7 @@ index 00000000..54daee5a
 +    end
 +    res[6] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +        -- update
@@ -8554,7 +8554,7 @@ index 00000000..54daee5a
 +    end
 +    res[9] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][3])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][3])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 3
 +        -- update
@@ -8600,7 +8600,7 @@ index 00000000..54daee5a
 +        update_before_land()
 +        if hurt_side_obj_char["velocity"][2] >= 0 then
 +            -- collide
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 2
 +        end
@@ -8654,14 +8654,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_falling()
 +        -- character_uncommon_init
@@ -8689,7 +8689,7 @@ index 00000000..54daee5a
 +    end
 +    res[9] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +        -- update
@@ -8697,7 +8697,7 @@ index 00000000..54daee5a
 +    end
 +    res[12] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][3])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][3])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 3
 +        -- update
@@ -8705,7 +8705,7 @@ index 00000000..54daee5a
 +    end
 +    res[15] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][4])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][4])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 4
 +        -- update
@@ -8795,14 +8795,14 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_land()
 +        -- character_uncommon_init
@@ -8816,7 +8816,7 @@ index 00000000..54daee5a
 +    end
 +    res[3] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +        -- update
@@ -8824,7 +8824,7 @@ index 00000000..54daee5a
 +    end
 +    res[9] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][3])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][3])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 3
 +        -- update
@@ -8838,7 +8838,7 @@ index 00000000..54daee5a
 +    end
 +    res[15] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][5])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][5])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
 +        -- update
@@ -8854,7 +8854,7 @@ index 00000000..54daee5a
 +        -- state
 +        if hurt_side_obj_char["velocity"][2] <= math.abs(hurt_side_obj_char["velocity"][1])*2 then
 +            -- collide
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 7
 +        else
@@ -8868,7 +8868,7 @@ index 00000000..54daee5a
 +    end
 +    res[24] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +        -- update
@@ -8876,7 +8876,7 @@ index 00000000..54daee5a
 +    end
 +    res[27] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -8892,7 +8892,7 @@ index 00000000..54daee5a
 +        -- state
 +        hurt_side_obj_char["f"] = 27
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -8957,20 +8957,20 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
 +    res[4] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +    end
@@ -8983,20 +8983,20 @@ index 00000000..54daee5a
 +        hurt_side_obj_char["y"] = 0
 +        hurt_side_obj_char["height"] = "stand"
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][3])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][3])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][3])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][3])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 3
 +    end
 +    res[14] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][4])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][4])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 4
 +    end
 +    res[18] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][5])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][5])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
 +    end
@@ -9006,7 +9006,7 @@ index 00000000..54daee5a
 +    end
 +    res[21] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +    end
@@ -9096,14 +9096,14 @@ index 00000000..54daee5a
 +        obj_char["active_frame"] = 0
 +        obj_char["recovery_frame"] = 0
 +        -- collide
-+        obj_char["pushbox"] = common_game_scene_copy_box(pushbox_data[sprite_sheet][0])
++        obj_char["pushbox"] = common_table_deepcopy(pushbox_data[sprite_sheet][0])
 +        obj_char["pushbox_opponent_collision_active"] = true
 +        obj_char["hitbox_table"] = {}
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][0])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][0])
 +        obj_char["collision_ground_height_offset"] = (height == "air") and 185 or 0
 +        -- draw_correction
 +        obj_char[8] = 0
-+        obj_char["anchor_pos"] = common_game_scene_copy_box(anchor_data[sprite_sheet])
++        obj_char["anchor_pos"] = common_table_deepcopy(anchor_data[sprite_sheet])
 +        -- update
 +        update_heat_gauge()
 +    end
@@ -9181,14 +9181,14 @@ index 00000000..54daee5a
 +        obj_char["active_frame"] = 0
 +        obj_char["recovery_frame"] = 0
 +        -- collide
-+        obj_char["pushbox"] = common_game_scene_copy_box(pushbox_data[sprite_sheet][0])
++        obj_char["pushbox"] = common_table_deepcopy(pushbox_data[sprite_sheet][0])
 +        obj_char["pushbox_opponent_collision_active"] = true
 +        obj_char["hitbox_table"] = {}
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][0])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][0])
 +        obj_char["collision_ground_height_offset"] = (height == "air") and 185 or 0
 +        -- draw_correction
 +        obj_char[8] = 2
-+        obj_char["anchor_pos"] = common_game_scene_copy_box(anchor_data[sprite_sheet])
++        obj_char["anchor_pos"] = common_table_deepcopy(anchor_data[sprite_sheet])
 +    end
 +    res[3] = function()
 +        -- draw_correction
@@ -9233,12 +9233,12 @@ index 00000000..54daee5a
 +            self_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +            common_game_scene_get_input_sys_cache_init(self_side)(self_side_obj_char)
 +            -- collide
-+            self_side_obj_char["pushbox"] = common_game_scene_copy_box(self_side_pushbox_data["burst_overdrive_RC"]["burst_to_stand_idle"])
-+            self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"]["burst_to_stand_idle"])
++            self_side_obj_char["pushbox"] = common_table_deepcopy(self_side_pushbox_data["burst_overdrive_RC"]["burst_to_stand_idle"])
++            self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"]["burst_to_stand_idle"])
 +            self_side_obj_char["collision_ground_height_offset"] = 0
 +            -- draw_correction
 +            self_side_obj_char[8] = 0
-+            self_side_obj_char["anchor_pos"] = common_game_scene_copy_box(self_side_anchor_data["burst_overdrive_RC"]["burst_to_stand_idle"])
++            self_side_obj_char["anchor_pos"] = common_table_deepcopy(self_side_anchor_data["burst_overdrive_RC"]["burst_to_stand_idle"])
 +            -- insert_VFX
 +            insert_VFX_game_scene_stage_smoke_land_blow(
 +                self_side_obj_char,
@@ -9289,14 +9289,14 @@ index 00000000..54daee5a
 +        self_side_obj_char["active_frame"] = 0
 +        self_side_obj_char["recovery_frame"] = 0
 +        -- collide
-+        self_side_obj_char["pushbox"] = common_game_scene_copy_box(self_side_pushbox_data["burst_overdrive_RC"]["air"])
++        self_side_obj_char["pushbox"] = common_table_deepcopy(self_side_pushbox_data["burst_overdrive_RC"]["air"])
 +        self_side_obj_char["pushbox_opponent_collision_active"] = false
 +        self_side_obj_char["hitbox_table"] = {} --{ 攻击类型 是投还是打， function值 内部为命中后的逻辑,具体的box形状}
 +        self_side_obj_char["hurtbox_table"] = {}
 +        self_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        self_side_obj_char[8] = 0
-+        self_side_obj_char["anchor_pos"] = common_game_scene_copy_box(self_side_anchor_data["burst_overdrive_RC"]["air"])
++        self_side_obj_char["anchor_pos"] = common_table_deepcopy(self_side_anchor_data["burst_overdrive_RC"]["air"])
 +        -- character_uncommon_init
 +        character_uncommon_init(self_side_obj_char)
 +    end
@@ -9401,7 +9401,7 @@ index 00000000..54daee5a
 +        self_side_obj_char["gravity"] = 2.5
 +        -- collide
 +        self_side_obj_char["pushbox_opponent_collision_active"] = true
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"]["air"])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"]["air"])
 +        self_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        self_side_obj_char[8] = 8
@@ -9418,11 +9418,11 @@ index 00000000..54daee5a
 +        -- state
 +        self_side_obj_char["sprite_sheet"] = "8_jump"
 +        -- collide
-+        self_side_obj_char["pushbox"] = common_game_scene_copy_box(self_side_pushbox_data["burst_overdrive_RC"]["burst_to_8_jump"])
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"]["burst_to_8_jump"])
++        self_side_obj_char["pushbox"] = common_table_deepcopy(self_side_pushbox_data["burst_overdrive_RC"]["burst_to_8_jump"])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"]["burst_to_8_jump"])
 +        -- draw_correction
 +        self_side_obj_char[8] = 6
-+        self_side_obj_char["anchor_pos"] = common_game_scene_copy_box(self_side_anchor_data["burst_overdrive_RC"]["burst_to_8_jump"])
++        self_side_obj_char["anchor_pos"] = common_table_deepcopy(self_side_anchor_data["burst_overdrive_RC"]["burst_to_8_jump"])
 +        -- update
 +        update_before_land()
 +    end
@@ -9833,15 +9833,15 @@ index 00000000..54daee5a
 +        if self_side_height ~= "air" and not collision_test_char_on_ground(self_side_obj_char) then
 +            self_side_obj_char["height"] = "air"
 +            self_side_obj_char["sprite_sheet"] = "burst_overdrive_RC_air"
-+            self_side_obj_char["pushbox"] = common_game_scene_copy_box(self_side_pushbox_data["burst_overdrive_RC"]["air"])
-+            self_side_obj_char["anchor_pos"] = common_game_scene_copy_box(self_side_anchor_data["burst_overdrive_RC"]["air"])
++            self_side_obj_char["pushbox"] = common_table_deepcopy(self_side_pushbox_data["burst_overdrive_RC"]["air"])
++            self_side_obj_char["anchor_pos"] = common_table_deepcopy(self_side_anchor_data["burst_overdrive_RC"]["air"])
 +            self_side_obj_char["collision_ground_height_offset"] = 185
 +        elseif self_side_height == "air" and collision_test_char_on_ground(self_side_obj_char) then
 +            self_side_obj_char["y"] = 0
 +            self_side_obj_char["height"] = "stand"
 +            self_side_obj_char["sprite_sheet"] = "burst_RC_ground"
-+            self_side_obj_char["pushbox"] = common_game_scene_copy_box(self_side_pushbox_data["burst_overdrive_RC"]["stand"])
-+            self_side_obj_char["anchor_pos"] = common_game_scene_copy_box(self_side_anchor_data["burst_overdrive_RC"]["stand"])
++            self_side_obj_char["pushbox"] = common_table_deepcopy(self_side_pushbox_data["burst_overdrive_RC"]["stand"])
++            self_side_obj_char["anchor_pos"] = common_table_deepcopy(self_side_anchor_data["burst_overdrive_RC"]["stand"])
 +            self_side_obj_char["collision_ground_height_offset"] = 0
 +        end
 +        character_uncommon_update(self_side_obj_char)
@@ -10052,15 +10052,15 @@ index 00000000..54daee5a
 +        if self_side_height ~= "air" and not collision_test_char_on_ground(self_side_obj_char) then
 +            self_side_obj_char["height"] = "air"
 +            self_side_obj_char["sprite_sheet"] = "burst_overdrive_RC_air"
-+            self_side_obj_char["pushbox"] = common_game_scene_copy_box(self_side_pushbox_data["burst_overdrive_RC"]["air"])
-+            self_side_obj_char["anchor_pos"] = common_game_scene_copy_box(self_side_anchor_data["burst_overdrive_RC"]["air"])
++            self_side_obj_char["pushbox"] = common_table_deepcopy(self_side_pushbox_data["burst_overdrive_RC"]["air"])
++            self_side_obj_char["anchor_pos"] = common_table_deepcopy(self_side_anchor_data["burst_overdrive_RC"]["air"])
 +            self_side_obj_char["collision_ground_height_offset"] = 185
 +        elseif self_side_height == "air" and collision_test_char_on_ground(self_side_obj_char) then
 +            self_side_obj_char["y"] = 0
 +            self_side_obj_char["height"] = "stand"
 +            self_side_obj_char["sprite_sheet"] = "burst_RC_ground"
-+            self_side_obj_char["pushbox"] = common_game_scene_copy_box(self_side_pushbox_data["burst_overdrive_RC"]["stand"])
-+            self_side_obj_char["anchor_pos"] = common_game_scene_copy_box(self_side_anchor_data["burst_overdrive_RC"]["stand"])
++            self_side_obj_char["pushbox"] = common_table_deepcopy(self_side_pushbox_data["burst_overdrive_RC"]["stand"])
++            self_side_obj_char["anchor_pos"] = common_table_deepcopy(self_side_anchor_data["burst_overdrive_RC"]["stand"])
 +            self_side_obj_char["collision_ground_height_offset"] = 0
 +        end
 +        character_uncommon_update(self_side_obj_char)
@@ -10090,7 +10090,7 @@ index 00000000..54daee5a
 +    for i = 0,4 do
 +        res[i] = function()
 +            -- collide
-+            self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++            self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +            -- update
 +            update_state()
 +            update_heat_gauge_0_9f()
@@ -10128,7 +10128,7 @@ index 00000000..54daee5a
 +        -- collide
 +        self_side_obj_char["pushbox_opponent_collision_active"] = true
 +        self_side_obj_char["hitbox_table"] = {} --{ 攻击类型 是投还是打， function值 内部为命中后的逻辑,具体的box形状}
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- draw_correction
 +        self_side_obj_char[8] = 0
 +        -- camera_animation_load
@@ -10170,7 +10170,7 @@ index 00000000..54daee5a
 +    end
 +    res[3] = function()
 +        -- collide
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- draw_correction
 +        self_side_obj_char[8] = 1
 +        -- update
@@ -10319,15 +10319,15 @@ index 00000000..54daee5a
 +        if self_side_height ~= "air" and not collision_test_char_on_ground(self_side_obj_char) then
 +            self_side_obj_char["height"] = "air"
 +            self_side_obj_char["sprite_sheet"] = "burst_overdrive_RC_air"
-+            self_side_obj_char["pushbox"] = common_game_scene_copy_box(self_side_pushbox_data["burst_overdrive_RC"]["air"])
-+            self_side_obj_char["anchor_pos"] = common_game_scene_copy_box(self_side_anchor_data["burst_overdrive_RC"]["air"])
++            self_side_obj_char["pushbox"] = common_table_deepcopy(self_side_pushbox_data["burst_overdrive_RC"]["air"])
++            self_side_obj_char["anchor_pos"] = common_table_deepcopy(self_side_anchor_data["burst_overdrive_RC"]["air"])
 +            self_side_obj_char["collision_ground_height_offset"] = 185
 +        elseif self_side_height == "air" and collision_test_char_on_ground(self_side_obj_char) then
 +            self_side_obj_char["y"] = 0
 +            self_side_obj_char["height"] = "stand"
 +            self_side_obj_char["sprite_sheet"] = "burst_RC_ground"
-+            self_side_obj_char["pushbox"] = common_game_scene_copy_box(self_side_pushbox_data["burst_overdrive_RC"]["stand"])
-+            self_side_obj_char["anchor_pos"] = common_game_scene_copy_box(self_side_anchor_data["burst_overdrive_RC"]["stand"])
++            self_side_obj_char["pushbox"] = common_table_deepcopy(self_side_pushbox_data["burst_overdrive_RC"]["stand"])
++            self_side_obj_char["anchor_pos"] = common_table_deepcopy(self_side_anchor_data["burst_overdrive_RC"]["stand"])
 +            self_side_obj_char["collision_ground_height_offset"] = 0
 +        end
 +        character_uncommon_update(self_side_obj_char)
@@ -10357,7 +10357,7 @@ index 00000000..54daee5a
 +    for i = 0,4 do
 +        res[i] = function()
 +            -- collide
-+            self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++            self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +            -- update
 +            update_state()
 +            update_heat_gauge_0_9f()
@@ -10427,7 +10427,7 @@ index 00000000..54daee5a
 +    end
 +    res[3] = function()
 +        -- collide
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- draw_correction
 +        self_side_obj_char[8] = 1
 +        -- update
@@ -10585,15 +10585,15 @@ index 00000000..54daee5a
 +        if self_side_height ~= "air" and not collision_test_char_on_ground(self_side_obj_char) then
 +            self_side_obj_char["height"] = "air"
 +            self_side_obj_char["sprite_sheet"] = "burst_overdrive_RC_air"
-+            self_side_obj_char["pushbox"] = common_game_scene_copy_box(self_side_pushbox_data["burst_overdrive_RC"]["air"])
-+            self_side_obj_char["anchor_pos"] = common_game_scene_copy_box(self_side_anchor_data["burst_overdrive_RC"]["air"])
++            self_side_obj_char["pushbox"] = common_table_deepcopy(self_side_pushbox_data["burst_overdrive_RC"]["air"])
++            self_side_obj_char["anchor_pos"] = common_table_deepcopy(self_side_anchor_data["burst_overdrive_RC"]["air"])
 +            self_side_obj_char["collision_ground_height_offset"] = 185
 +        elseif self_side_height == "air" and collision_test_char_on_ground(self_side_obj_char) then
 +            self_side_obj_char["y"] = 0
 +            self_side_obj_char["height"] = "stand"
 +            self_side_obj_char["sprite_sheet"] = "burst_RC_ground"
-+            self_side_obj_char["pushbox"] = common_game_scene_copy_box(self_side_pushbox_data["burst_overdrive_RC"]["stand"])
-+            self_side_obj_char["anchor_pos"] = common_game_scene_copy_box(self_side_anchor_data["burst_overdrive_RC"]["stand"])
++            self_side_obj_char["pushbox"] = common_table_deepcopy(self_side_pushbox_data["burst_overdrive_RC"]["stand"])
++            self_side_obj_char["anchor_pos"] = common_table_deepcopy(self_side_anchor_data["burst_overdrive_RC"]["stand"])
 +            self_side_obj_char["collision_ground_height_offset"] = 0
 +        end
 +        character_uncommon_update(self_side_obj_char)
@@ -10750,13 +10750,13 @@ index 00000000..54daee5a
 +        self_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
 +        self_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
 +        -- collide
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- update
 +        update_state()
 +    end
 +    res[43] = function()
 +        -- collide
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- draw_correction
 +        self_side_obj_char[8] = 6
 +        -- update
@@ -10764,7 +10764,7 @@ index 00000000..54daee5a
 +    end
 +    res[47] = function()
 +        -- collide
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- draw_correction
 +        self_side_obj_char[8] = 7
 +        -- update
@@ -10772,7 +10772,7 @@ index 00000000..54daee5a
 +    end
 +    res[51] = function()
 +        -- collide
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- draw_correction
 +        self_side_obj_char[8] = 5
 +        -- update
@@ -10780,7 +10780,7 @@ index 00000000..54daee5a
 +    end
 +    res[55] = function()
 +        -- collide
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- draw_correction
 +        self_side_obj_char[8] = 6
 +        -- update
@@ -10788,7 +10788,7 @@ index 00000000..54daee5a
 +    end
 +    res[59] = function()
 +        -- collide
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- draw_correction
 +        self_side_obj_char[8] = 7
 +        -- update
@@ -10796,7 +10796,7 @@ index 00000000..54daee5a
 +    end
 +    res[63] = function()
 +        -- collide
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- draw_correction
 +        self_side_obj_char[8] = 5
 +        -- update
@@ -10811,7 +10811,7 @@ index 00000000..54daee5a
 +    end
 +    res[67] = function()
 +        -- collide
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- draw_correction
 +        self_side_obj_char[8] = 6
 +        -- update
@@ -10819,7 +10819,7 @@ index 00000000..54daee5a
 +    end
 +    res[69] = function()
 +        -- collide
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- draw_correction
 +        self_side_obj_char[8] = 8
 +        -- update
@@ -10827,7 +10827,7 @@ index 00000000..54daee5a
 +    end
 +    res[72] = function()
 +        -- collide
-+        self_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
++        self_side_obj_char["hurtbox_table"] = common_table_deepcopy(self_side_hurtbox_data["burst_overdrive_RC"][self_side_obj_char["height"]])
 +        -- draw_correction
 +        self_side_obj_char[8] = 9
 +        -- update
@@ -11225,14 +11225,14 @@ index 00000000..2c0f4721
 +            hurt_side_obj_char,{1,2,1,39,45 - 27,0}
 +        )
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
@@ -11294,8 +11294,8 @@ index 00000000..2c0f4721
 +            hurt_side_obj_char["throw_inv"] = true
 +            hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5 - 13
 +            -- collide
-+            hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][6])
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++            hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][6])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +            hurt_side_obj_char["collision_ground_height_offset"] = 0
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 6
@@ -11354,14 +11354,14 @@ index 00000000..2c0f4721
 +            hurt_side_obj_char,{1,2,1,39,45 - 27,0}
 +        )
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
@@ -11396,15 +11396,15 @@ index 00000000..2c0f4721
 +    end
 +    res[16] = function()
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][6])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +    end
 +    res[22] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
 +    end
@@ -11415,7 +11415,7 @@ index 00000000..2c0f4721
 +    end
 +    res[28] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +    end
@@ -11494,14 +11494,14 @@ index 00000000..2c0f4721
 +            hurt_side_obj_char,{1,2,1,39,45 - 27,0}
 +        )
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_land()
 +        -- character_uncommon_init
@@ -11527,7 +11527,7 @@ index 00000000..2c0f4721
 +    end
 +    res[9] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][3])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][3])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 3
 +        -- update
@@ -11541,7 +11541,7 @@ index 00000000..2c0f4721
 +    end
 +    res[15] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][5])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][5])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
 +        -- update
@@ -11557,7 +11557,7 @@ index 00000000..2c0f4721
 +        -- state
 +        if hurt_side_obj_char["velocity"][2] <= math.abs(hurt_side_obj_char["velocity"][1])*2 then
 +            -- collide
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 7
 +        else
@@ -11571,7 +11571,7 @@ index 00000000..2c0f4721
 +    end
 +    res[24] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +        -- update
@@ -11579,7 +11579,7 @@ index 00000000..2c0f4721
 +    end
 +    res[27] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -11595,7 +11595,7 @@ index 00000000..2c0f4721
 +        -- state
 +        hurt_side_obj_char["f"] = 27
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -12068,14 +12068,14 @@ index 00000000..2c0f4721
 +            hurt_side_obj_char,{1,1,1,0,0,0}
 +        )
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
@@ -12143,8 +12143,8 @@ index 00000000..2c0f4721
 +            hurt_side_obj_char["throw_inv"] = true
 +            hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5 - 13
 +            -- collide
-+            hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][6])
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++            hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][6])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +            hurt_side_obj_char["collision_ground_height_offset"] = 0
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 6
@@ -12203,14 +12203,14 @@ index 00000000..2c0f4721
 +            hurt_side_obj_char,{1,1,1,0,0,0}
 +        )
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
@@ -12245,15 +12245,15 @@ index 00000000..2c0f4721
 +    end
 +    res[16] = function()
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][6])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +    end
 +    res[22] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
 +    end
@@ -12264,7 +12264,7 @@ index 00000000..2c0f4721
 +    end
 +    res[28] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +    end
@@ -12343,14 +12343,14 @@ index 00000000..2c0f4721
 +            hurt_side_obj_char,{1,1,1,0,0,0}
 +        )
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_land()
 +        -- character_uncommon_init
@@ -12376,7 +12376,7 @@ index 00000000..2c0f4721
 +    end
 +    res[9] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][3])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][3])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 3
 +        -- update
@@ -12390,7 +12390,7 @@ index 00000000..2c0f4721
 +    end
 +    res[15] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][5])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][5])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
 +        -- update
@@ -12406,7 +12406,7 @@ index 00000000..2c0f4721
 +        -- state
 +        if hurt_side_obj_char["velocity"][2] <= math.abs(hurt_side_obj_char["velocity"][1])*2 then
 +            -- collide
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 7
 +        else
@@ -12420,7 +12420,7 @@ index 00000000..2c0f4721
 +    end
 +    res[24] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +        -- update
@@ -12428,7 +12428,7 @@ index 00000000..2c0f4721
 +    end
 +    res[27] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -12444,7 +12444,7 @@ index 00000000..2c0f4721
 +        -- state
 +        hurt_side_obj_char["f"] = 27
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -12742,14 +12742,14 @@ index 00000000..2c0f4721
 +            hurt_side_obj_char,{1,1,1,0,0,0}
 +        )
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
@@ -12817,8 +12817,8 @@ index 00000000..2c0f4721
 +            hurt_side_obj_char["throw_inv"] = true
 +            hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5 - 13
 +            -- collide
-+            hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][6])
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++            hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][6])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +            hurt_side_obj_char["collision_ground_height_offset"] = 0
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 6
@@ -12877,14 +12877,14 @@ index 00000000..2c0f4721
 +            hurt_side_obj_char,{1,1,1,0,0,0}
 +        )
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
@@ -12919,15 +12919,15 @@ index 00000000..2c0f4721
 +    end
 +    res[16] = function()
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][6])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +    end
 +    res[22] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
 +    end
@@ -12938,7 +12938,7 @@ index 00000000..2c0f4721
 +    end
 +    res[28] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +    end
@@ -13017,14 +13017,14 @@ index 00000000..2c0f4721
 +            hurt_side_obj_char,{1,1,1,0,0,0}
 +        )
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_land()
 +        -- character_uncommon_init
@@ -13050,7 +13050,7 @@ index 00000000..2c0f4721
 +    end
 +    res[9] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][3])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][3])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 3
 +        -- update
@@ -13064,7 +13064,7 @@ index 00000000..2c0f4721
 +    end
 +    res[15] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][5])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][5])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
 +        -- update
@@ -13080,7 +13080,7 @@ index 00000000..2c0f4721
 +        -- state
 +        if hurt_side_obj_char["velocity"][2] <= math.abs(hurt_side_obj_char["velocity"][1])*2 then
 +            -- collide
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 7
 +        else
@@ -13094,7 +13094,7 @@ index 00000000..2c0f4721
 +    end
 +    res[24] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +        -- update
@@ -13102,7 +13102,7 @@ index 00000000..2c0f4721
 +    end
 +    res[27] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -13118,7 +13118,7 @@ index 00000000..2c0f4721
 +        -- state
 +        hurt_side_obj_char["f"] = 27
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -15359,7 +15359,7 @@ index 00000000..c17f3b03
 +        if obj_char["velocity"][2] >= - 16.0 and obj_char["f"] <= 8 then
 +            obj_char["f"] = 9
 +            update_maintain_horizontal_velocity()
-+            obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][2])
++            obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][2])
 +            obj_char[8] = 2
 +        end
 +    end
@@ -15400,13 +15400,13 @@ index 00000000..c17f3b03
 +        obj_char["pushbox"] = {0,-100,120,200}
 +        obj_char["pushbox_opponent_collision_active"] = true
 +        obj_char["hitbox_table"] = {}
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][0])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][0])
 +        obj_char["collision_ground_height_offset"] = 185
 +        -- shot_sys_oroboros
 +        obj_char["shot_sys_oroboros_anchor_pos"] = {-130,-320}
 +        -- draw_correction
 +        obj_char[8] = 0
-+        obj_char["anchor_pos"] = common_game_scene_copy_box(anchor_pos)
++        obj_char["anchor_pos"] = common_table_deepcopy(anchor_pos)
 +        -- play_SFX
 +        if SFX_name then
 +            play_obj_audio(stage_interactive_SFX_table[SFX_name])
@@ -15437,7 +15437,7 @@ index 00000000..c17f3b03
 +    res[9] = function()
 +        -- 上升到下降的转换阶段
 +        -- collide
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][2])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        obj_char[8] = 2
 +        -- update
@@ -15445,7 +15445,7 @@ index 00000000..c17f3b03
 +    end
 +    res[13] = function()
 +        -- collide
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][3])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][3])
 +        -- draw_correction
 +        obj_char[8] = 3
 +        -- update
@@ -15453,7 +15453,7 @@ index 00000000..c17f3b03
 +    end
 +    res[17] = function()
 +        -- collide
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][4])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][4])
 +        -- draw_correction
 +        obj_char[8] = 4
 +        -- update
@@ -15461,7 +15461,7 @@ index 00000000..c17f3b03
 +    end
 +    res[21] = function()
 +        -- collide
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][5])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][5])
 +        -- draw_correction
 +        obj_char[8] = 5
 +        -- update
@@ -15469,7 +15469,7 @@ index 00000000..c17f3b03
 +    end
 +    res[25] = function()
 +        -- collide
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][6])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][6])
 +        -- draw_correction
 +        obj_char[8] = 6
 +        -- update
@@ -15478,7 +15478,7 @@ index 00000000..c17f3b03
 +    res[26] = function()
 +        -- 下降阶段开始
 +        -- collide
-+        obj_char["hurtbox_table"] = common_game_scene_copy_box(hurtbox_data[sprite_sheet][7])
++        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][7])
 +        -- draw_correction
 +        obj_char[8] = 7
 +        -- update
@@ -19695,14 +19695,14 @@ index 00000000..c17f3b03
 +        hurt_side_obj_char["active_frame"] = 0
 +        hurt_side_obj_char["recovery_frame"] = 0
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["0_stand_hurt_high"][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_stand_hurt_high"][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = false
 +        hurt_side_obj_char["hitbox_table"] = {}
 +        hurt_side_obj_char["hurtbox_table"] = {}
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data["0_stand_hurt_high"])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["0_stand_hurt_high"])
 +    end
 +    res[1] = function()
 +        -- state
@@ -19722,12 +19722,12 @@ index 00000000..c17f3b03
 +                hit_side_obj_char["x"], hurt_side_obj_char["x"]))
 +        end
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["0_general_hurt_launched_high"][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_launched_high"][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["0_general_hurt_launched_high"][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_launched_high"][0])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data["0_general_hurt_launched_high"])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["0_general_hurt_launched_high"])
 +        -- character_shake
 +        hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
 +        common_game_scene_create_hurtstop_wiggle_animation(
@@ -19760,7 +19760,7 @@ index 00000000..c17f3b03
 +        )
 +        -- collide
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["0_general_hurt_launched_high"][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_launched_high"][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +        hurt_side_obj_char["hurtstop_wiggle_x"] = 0
@@ -19772,7 +19772,7 @@ index 00000000..c17f3b03
 +    end
 +    res[40] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["0_general_hurt_launched_high"][3])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_launched_high"][3])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 3
 +        -- update
@@ -19783,11 +19783,11 @@ index 00000000..c17f3b03
 +        hurt_side_obj_char["y"] = 0
 +        hurt_side_obj_char["sprite_sheet"] = "0_general_hurt_hard_knockdown_up"
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["0_general_hurt_hard_knockdown_up"][0])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_up"][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_hard_knockdown_up"][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_up"][0])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data["0_general_hurt_hard_knockdown_up"])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["0_general_hurt_hard_knockdown_up"])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_land_blow(
 +            hurt_side_obj_char,-355,-160,1,1,1,0
@@ -19799,8 +19799,8 @@ index 00000000..c17f3b03
 +    end
 +    res[49] = function()
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["0_general_hurt_hard_knockdown_up"][2])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_up"][2])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_hard_knockdown_up"][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_up"][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +        -- update
@@ -19822,7 +19822,7 @@ index 00000000..c17f3b03
 +        -- state
 +        hurt_side_obj_char["height"] = "OTG"
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_up"][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_up"][6])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +        -- update
@@ -21635,14 +21635,14 @@ index 00000000..c17f3b03
 +        hurt_side_obj_char["active_frame"] = 0
 +        hurt_side_obj_char["recovery_frame"] = 0
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["0_general_hurt_launched_high"][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_launched_high"][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = false
 +        hurt_side_obj_char["hitbox_table"] = {}
 +        hurt_side_obj_char["hurtbox_table"] = {}
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data["0_general_hurt_launched_high"])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["0_general_hurt_launched_high"])
 +    end
 +    res[1] = function()
 +        -- state
@@ -21655,12 +21655,12 @@ index 00000000..c17f3b03
 +        hit_side_obj_char["x"] = hurt_side_obj_char["x"] + hurt_side_obj_char[5]*265
 +        hurt_side_obj_char["sprite_sheet"] = "0_general_hurt_launched_low"
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["0_general_hurt_launched_low"][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_launched_low"][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["0_general_hurt_launched_low"][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_launched_low"][0])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data["0_general_hurt_launched_low"])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["0_general_hurt_launched_low"])
 +        -- character_shake
 +        hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
 +        common_game_scene_create_hurtstop_wiggle_animation(
@@ -21688,7 +21688,7 @@ index 00000000..c17f3b03
 +        hurt_side_obj_char["velocity"] = {hit_side_obj_char[5]*9.25,0}
 +        -- collide
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["0_general_hurt_launched_low"][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_launched_low"][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +        hurt_side_obj_char["hurtstop_wiggle_x"] = 0
@@ -21707,11 +21707,11 @@ index 00000000..c17f3b03
 +        -- state_number
 +        hurt_side_obj_char["gravity"] = 0
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["0_general_hurt_hard_knockdown_down"][0])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_down"][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_hard_knockdown_down"][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_down"][0])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data["0_general_hurt_hard_knockdown_down"])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["0_general_hurt_hard_knockdown_down"])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_land_blow(
 +            hurt_side_obj_char,-355,-160,1,1,1,0
@@ -21723,8 +21723,8 @@ index 00000000..c17f3b03
 +    end
 +    res[36] = function()
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["0_general_hurt_hard_knockdown_down"][2])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_down"][2])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_hard_knockdown_down"][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_down"][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +        -- update
@@ -21746,7 +21746,7 @@ index 00000000..c17f3b03
 +        -- state
 +        hurt_side_obj_char["height"] = "OTG"
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_down"][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_down"][6])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +        -- update
@@ -22358,7 +22358,7 @@ index 00000000..c17f3b03
 +        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
 +        -- draw_correction
 +        hit_side_obj_char[8] = 0
-+        hit_side_obj_char["anchor_pos"] = common_game_scene_copy_box(anchor_pos)
++        hit_side_obj_char["anchor_pos"] = common_table_deepcopy(anchor_pos)
 +        -- visual_front
 +        CHARACTER_VISUAL_FRONT = hit_side
 +    end
@@ -23030,7 +23030,7 @@ index 00000000..c17f3b03
 +        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
 +        -- draw_correction
 +        hit_side_obj_char[8] = 0
-+        hit_side_obj_char["anchor_pos"] = common_game_scene_copy_box(anchor_pos)
++        hit_side_obj_char["anchor_pos"] = common_table_deepcopy(anchor_pos)
 +        -- visual_front
 +        CHARACTER_VISUAL_FRONT = hit_side
 +    end
@@ -23509,7 +23509,7 @@ index 00000000..c17f3b03
 +        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
 +        -- draw_correction
 +        hit_side_obj_char[8] = 0
-+        hit_side_obj_char["anchor_pos"] = common_game_scene_copy_box(anchor_pos)
++        hit_side_obj_char["anchor_pos"] = common_table_deepcopy(anchor_pos)
 +        -- camera_animation_load
 +        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
 +        common_game_scene_hit_load_camera_shake_anim(0.35,10)
@@ -25337,14 +25337,14 @@ index 00000000..9f0f6bb2
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
@@ -25405,8 +25405,8 @@ index 00000000..9f0f6bb2
 +            hurt_side_obj_char["friction"] = 7
 +            hurt_side_obj_char["gravity"] = 2.5
 +            -- collide
-+            hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][6])
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++            hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][6])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +            hurt_side_obj_char["collision_ground_height_offset"] = 0
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 6
@@ -25461,14 +25461,14 @@ index 00000000..9f0f6bb2
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
@@ -25503,15 +25503,15 @@ index 00000000..9f0f6bb2
 +    end
 +    res[16] = function()
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][6])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +    end
 +    res[22] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
 +    end
@@ -25522,7 +25522,7 @@ index 00000000..9f0f6bb2
 +    end
 +    res[28] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +    end
@@ -25585,14 +25585,14 @@ index 00000000..9f0f6bb2
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
@@ -25603,7 +25603,7 @@ index 00000000..9f0f6bb2
 +    end
 +    res[1] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][2])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][2])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +    end
@@ -25614,13 +25614,13 @@ index 00000000..9f0f6bb2
 +    end
 +    res[11] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 1
 +    end
 +    res[13] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
 +    end
@@ -25696,14 +25696,14 @@ index 00000000..9f0f6bb2
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_land()
 +        -- character_uncommon_init
@@ -25717,7 +25717,7 @@ index 00000000..9f0f6bb2
 +    end
 +    res[3] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][1])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][1])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 2
 +        -- update
@@ -25725,7 +25725,7 @@ index 00000000..9f0f6bb2
 +    end
 +    res[9] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][3])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][3])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 3
 +        -- update
@@ -25739,7 +25739,7 @@ index 00000000..9f0f6bb2
 +    end
 +    res[15] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][5])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][5])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
 +        -- update
@@ -25755,7 +25755,7 @@ index 00000000..9f0f6bb2
 +        -- state
 +        if hurt_side_obj_char["velocity"][2] <= math.abs(hurt_side_obj_char["velocity"][1])*2 then
 +            -- collide
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 7
 +        else
@@ -25769,7 +25769,7 @@ index 00000000..9f0f6bb2
 +    end
 +    res[24] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +        -- update
@@ -25777,7 +25777,7 @@ index 00000000..9f0f6bb2
 +    end
 +    res[27] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -25793,7 +25793,7 @@ index 00000000..9f0f6bb2
 +        -- state
 +        hurt_side_obj_char["f"] = 27
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][9])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][9])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 9
 +        -- update
@@ -26940,14 +26940,14 @@ index 00000000..9f0f6bb2
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        common_game_scene_hurt_animation_oscillator_obj_8(hurt_side_obj_char,0,1)
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- update
 +        update_before_land()
 +        -- character_uncommon_init
@@ -27048,14 +27048,14 @@ index 00000000..9f0f6bb2
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
@@ -27124,8 +27124,8 @@ index 00000000..9f0f6bb2
 +            hurt_side_obj_char["throw_inv"] = true
 +            hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5 - 13
 +            -- collide
-+            hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][6])
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++            hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][6])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +            hurt_side_obj_char["collision_ground_height_offset"] = 0
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 6
@@ -27185,14 +27185,14 @@ index 00000000..9f0f6bb2
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 5
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
@@ -27227,15 +27227,15 @@ index 00000000..9f0f6bb2
 +    end
 +    res[16] = function()
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][6])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][6])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][6])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +    end
 +    res[22] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][7])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][7])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
 +    end
@@ -27246,7 +27246,7 @@ index 00000000..9f0f6bb2
 +    end
 +    res[28] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +    end
@@ -27314,14 +27314,14 @@ index 00000000..9f0f6bb2
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data[sprite_sheet][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data[sprite_sheet][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data[sprite_sheet][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data[sprite_sheet])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data[sprite_sheet])
 +        -- insert_VFX
 +        insert_VFX_game_scene_stage_smoke_horizontal_shot(
 +            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
@@ -27387,12 +27387,12 @@ index 00000000..9f0f6bb2
 +            hurt_side_obj_char["throw_inv"] = true
 +            hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] - 24
 +            -- collide
-+            hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["1_4_7_air_block"][6])
-+            hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["1_4_7_air_block"][6])
++            hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["1_4_7_air_block"][6])
++            hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["1_4_7_air_block"][6])
 +            hurt_side_obj_char["collision_ground_height_offset"] = 0
 +            -- draw_correction
 +            hurt_side_obj_char[8] = 6
-+            hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data["1_4_7_air_block"])
++            hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["1_4_7_air_block"])
 +            -- insert_VFX
 +            insert_VFX_game_scene_stage_smoke_land_blow(
 +                hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"]["1_4_7_air_block"][1],
@@ -27449,14 +27449,14 @@ index 00000000..9f0f6bb2
 +        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
 +        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["1_4_7_air_block_guard_crash"][0])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["1_4_7_air_block_guard_crash"][0])
 +        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
 +        hurt_side_obj_char["hitbox_table"] = {}
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["1_4_7_air_block_guard_crash"][0])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["1_4_7_air_block_guard_crash"][0])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 185
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 0
-+        hurt_side_obj_char["anchor_pos"] = common_game_scene_copy_box(hurt_side_anchor_data["1_4_7_air_block_guard_crash"])
++        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["1_4_7_air_block_guard_crash"])
 +        -- character_uncommon_init
 +        character_uncommon_init()
 +    end
@@ -27493,15 +27493,15 @@ index 00000000..9f0f6bb2
 +        -- state
 +        hurt_side_obj_char["sprite_sheet"] = "1_4_7_air_block"
 +        -- collide
-+        hurt_side_obj_char["pushbox"] = common_game_scene_copy_box(hurt_side_pushbox_data["1_4_7_air_block"][6])
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["1_4_7_air_block"][6])
++        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["1_4_7_air_block"][6])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["1_4_7_air_block"][6])
 +        hurt_side_obj_char["collision_ground_height_offset"] = 0
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 6
 +    end
 +    res[33] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["1_4_7_air_block"][7])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["1_4_7_air_block"][7])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 7
 +    end
@@ -27512,7 +27512,7 @@ index 00000000..9f0f6bb2
 +    end
 +    res[39] = function()
 +        -- collide
-+        hurt_side_obj_char["hurtbox_table"] = common_game_scene_copy_box(hurt_side_hurtbox_data["1_4_7_air_block"][8])
++        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["1_4_7_air_block"][8])
 +        -- draw_correction
 +        hurt_side_obj_char[8] = 8
 +    end

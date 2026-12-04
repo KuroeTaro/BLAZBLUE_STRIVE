@@ -134,13 +134,13 @@ function load_game_scene_announcer_HUD_obj()
     obj_HUD_game_scene_ease_in["LCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_ease_in["LCD"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_ease_in["state"] = "default"
-    -- HUD_network: 断线重连提示(sprite_batch 0=重连中 1=超时断连)
-    obj_HUD_game_scene_network = {460,300,nil,0,1,1,0,0}
-    obj_HUD_game_scene_network["FCT"] = {0,0,0,0,0,0,0,0}
-    obj_HUD_game_scene_network["LCT"] = {0,0,0,0,0,0,0,0}
-    obj_HUD_game_scene_network["LCD"] = {0,0,0,0,0,0,0,0}
-    obj_HUD_game_scene_network["state"] = "off"
-    obj_HUD_game_scene_network["sprite"] = 0
+    -- HUD_network
+    obj_HUD_game_scene_log = {460,300,nil,0,1,1,0,0}
+    obj_HUD_game_scene_log["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_HUD_game_scene_log["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_HUD_game_scene_log["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_HUD_game_scene_log["state"] = "off" -- NETWORK_LINK.state
+    obj_HUD_game_scene_log["sprite"] = 0
     -- HUD_timer
     obj_HUD_game_scene_timer = {780,85,nil,0,1,1,0,0}
     obj_HUD_game_scene_timer["FCT"] = {0,0,0,0,0,0,0,0}
@@ -224,21 +224,21 @@ function load_game_scene_announcer_HUD_obj()
 end
 function load_game_scene_announcer_HUD_anim()
     -- solid_ease_in
-    anim_UI_point_linear_game_scene_solid_ease_in_opacity_0_1 = {}
-    anim_UI_point_linear_game_scene_solid_ease_in_opacity_0_1[0] = {0,5}
-    anim_UI_point_linear_game_scene_solid_ease_in_opacity_0_1[5] = {1,5}
-    anim_UI_point_linear_game_scene_solid_ease_in_opacity_0_1["prop"] = 4
-    anim_UI_point_linear_game_scene_solid_ease_in_opacity_0_1["length"] = 5
-    anim_UI_point_linear_game_scene_solid_ease_in_opacity_0_1["loop"] = false
-    anim_UI_point_linear_game_scene_solid_ease_in_opacity_0_1["fix_type"] = true
+    anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1 = {}
+    anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1[0] = {0,5}
+    anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1[5] = {1,5}
+    anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1["prop"] = 4
+    anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1["length"] = 5
+    anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1["loop"] = false
+    anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1["fix_type"] = true
     -- solid_ease_out
-    anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0 = {}
-    anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0[0] = {1,5}
-    anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0[5] = {0,5}
-    anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0["prop"] = 4
-    anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0["length"] = 5
-    anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0["loop"] = false
-    anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0["fix_type"] = true
+    anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0 = {}
+    anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0[0] = {1,5}
+    anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0[5] = {0,5}
+    anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0["prop"] = 4
+    anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0["length"] = 5
+    anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0["loop"] = false
+    anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0["fix_type"] = true
     -- timer_ease_in
     anim_UI_point_linear_game_scene_timer_ease_in_opacity_0_1 = {}
     anim_UI_point_linear_game_scene_timer_ease_in_opacity_0_1[0] = {0,10}

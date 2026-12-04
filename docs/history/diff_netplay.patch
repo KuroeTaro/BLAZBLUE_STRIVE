@@ -2006,7 +2006,7 @@ index eb2ece0a..cf4921c5 100644
 +    return res
 +end
 +-- 可读源里用这个名字(游戏侧命名习惯)
-+common_game_scene_copy_box = netplay_copy_box
++common_table_deepcopy = netplay_copy_box
  function netplay_deepcopy(v)
      if type(v) ~= "table" then
          return v

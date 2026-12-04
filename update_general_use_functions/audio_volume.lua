@@ -34,7 +34,7 @@ function update_SFX_VOLUME(obj)
 end
 function play_obj_audio(obj)
     -- 联机/回滚: 仿真里只登记事件, 到"本端确认帧"再真正播放(不会重复)
-    if NETWORK ~= nil and NETWORK.capture_events then
+    if game_mode_is_online() and NETWORK.capture_events then
         network_emit_sfx(obj)
         return
     end
@@ -42,7 +42,7 @@ function play_obj_audio(obj)
     love.audio.play(obj["audio"])
 end
 function stop_obj_audio(obj)
-    if NETWORK ~= nil and NETWORK.capture_events then
+    if game_mode_is_online() and NETWORK.capture_events then
         network_events_emit({kind = "sfx_stop",obj = obj})
         return
     end

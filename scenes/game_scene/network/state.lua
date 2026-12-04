@@ -109,33 +109,6 @@ function network_table_is_pure(v,depth)
     end
     return true
 end
--- box 类字段(hurtbox/pushbox/anchor)必须每次赋值都是新表, 不能和 _data_ 共享
-function network_copy_box(v)
-    if type(v) ~= "table" then
-        return v
-    end
-    local res = {}
-    for k,x in pairs(v) do
-        if type(x) == "table" then
-            res[k] = network_copy_box(x)
-        else
-            res[k] = x
-        end
-    end
-    return res
-end
--- 可读源里用这个名字(游戏侧命名习惯)
-common_game_scene_copy_box = network_copy_box
-function network_deepcopy(v)
-    if type(v) ~= "table" then
-        return v
-    end
-    local res = {}
-    for k,x in pairs(v) do
-        res[k] = network_deepcopy(x)
-    end
-    return res
-end
 -- 单个对象 -> 快照表
 function network_snapshot_obj(obj)
     local snap = {}
@@ -159,7 +132,7 @@ function network_snapshot_obj(obj)
             elseif network_key_is_behavior(k) then
                 snap[k] = v
             elseif network_table_is_pure(v) then
-                snap[k] = network_deepcopy(v)
+                snap[k] = common_table_deepcopy(v)
             else
                 snap[k] = v
             end
@@ -178,7 +151,7 @@ function network_restore_pure_table(dst,src)
             then
                 network_restore_pure_table(dst[k],v)
             else
-                dst[k] = network_deepcopy(v)
+                dst[k] = common_table_deepcopy(v)
             end
         else
             dst[k] = v
@@ -200,7 +173,7 @@ function network_restore_pure_in_place(dst,src)
             then
                 network_restore_pure_in_place(dv,v)
             else
-                dst[k] = network_deepcopy(v)
+                dst[k] = common_table_deepcopy(v)
             end
         else
             dst[k] = v
@@ -225,7 +198,7 @@ function network_restore_obj(obj,snap)
                 -- 原地恢复: 动画表/子对象被多处引用时, 身份必须保持不变
                 network_restore_pure_in_place(dst,v)
             else
-                obj[k] = network_deepcopy(v)
+                obj[k] = common_table_deepcopy(v)
             end
         elseif type(v) == "table" and network_key_is_ref_list(k) then
             local list = {}

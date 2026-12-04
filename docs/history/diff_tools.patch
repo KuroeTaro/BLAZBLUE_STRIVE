@@ -1084,7 +1084,7 @@ index 00000000..52029d76
 +++ b/tools/netplay/inline_box_copy.js
 @@ -0,0 +1,44 @@
 +#!/usr/bin/env node
-+// 把 _source 里 box 字段的赋值显式包上 common_game_scene_copy_box(...)
++// 把 _source 里 box 字段的赋值显式包上 common_table_deepcopy(...)
 +// 这样可读源本身就表达了"应用端复制", 不依赖编译器规则
 +'use strict';
 +const fs = require('fs');
@@ -1112,9 +1112,9 @@ index 00000000..52029d76
 +      const init = n.init && n.init[0];
 +      if (init && keyOf(n.variables[0]) && init.type !== 'TableConstructorExpression') {
 +        const text = src.slice(init.range[0], init.range[1]);
-+        if (text.indexOf('common_game_scene_copy_box') < 0) {
++        if (text.indexOf('common_table_deepcopy') < 0) {
 +          edits.push({ start: init.range[0], end: init.range[1],
-+            text: 'common_game_scene_copy_box(' + text + ')' });
++            text: 'common_table_deepcopy(' + text + ')' });
 +        }
 +      }
 +    }

@@ -538,9 +538,9 @@ D1 明细：单行放得下却换了行（应合并）（1465 处）
   scenes/game_scene/_common/init.lua:233  参=2  自身=68  物理行=46  形态=OCG
       init_character_anim_with(char_RP,char_RP["character_animation"])
   scenes/game_scene/_common/main_blocks.lua:24  参=2  自身=115  物理行=96  形态=OCG
-      point_linear_animator(obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
+      point_linear_animator(obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
   scenes/game_scene/_common/main_blocks.lua:44  参=2  自身=119  物理行=100  形态=OCG
-      point_linear_animator(obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
+      point_linear_animator(obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
   scenes/game_scene/_common/main_blocks.lua:62  参=2  自身=113  物理行=94  形态=OCG
       point_linear_animator(obj_HUD_game_scene_timer,anim_UI_point_linear_game_scene_timer_ease_in_opacity_0_1)
   scenes/game_scene/_common/main_blocks.lua:363  参=2  自身=80  物理行=58  形态=OCG

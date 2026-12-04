@@ -7,6 +7,8 @@ GAME_SPEED_APPLY_FIELD_NAME_TABLE = {
 	"game_speed_abnormal_realtime_countdown",
 	"game_speed_force_0_countdown","game_speed_force_1_countdown"
 }
+-- scene_state
+GAME_SCENE_STATE = "main"
 -- train_mode
 TRAINING_MODE_CONFIG = {}
 TRAINING_MODE_CONFIG["announcer"] = false
@@ -15,8 +17,6 @@ NETWORK_ONLINE_ENABLED = false -- 传输层就绪后打开
 NETWORK_MATCH_SIDE = "L"
 NETWORK_OTHER_SIDE = "R"
 ROLLBACK_INPUT_TABLE = {}
-ROLLBACK_INPUT_STATE_TABLE = {}
-ROLLBACK_GAME_CACHE_TABLE = {}
 -- draw & HUD
 ROUND_COUNTER = 1
 ROUND_FT = 2
@@ -27,6 +27,11 @@ WIN_MARK["R"] = 0
 MATCH_POINT = {}
 MATCH_POINT["L"] = 0
 MATCH_POINT["R"] = 0
+LOG_NETWORK_ON_STATE = {
+    ease_in = true,
+    connecting = true,
+    disconnected = true
+}
 CHARACTER_VISUAL_FRONT = "L"
 -- collision
 COLLSION_CONER_IN_STATE = {

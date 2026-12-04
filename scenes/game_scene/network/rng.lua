@@ -59,7 +59,7 @@ function network_fx_rng_reseed(frame,index)
     NETWORK.fx_rng = network_rng_new(seed)
 end
 function network_install_random()
-    if NETWORK ~= nil then
+    if game_mode_is_online() then
         NETWORK.math_random_installed = true
     end
     math.random = network_random
