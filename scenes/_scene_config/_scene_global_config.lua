@@ -19,11 +19,11 @@ GAME_MODE = -1
 --   3 online_training  线上训练
 --   4 replay           回放
 --   5 dev_case         开发者用例测试(自检/VFX/UDP)
--- 注: 开发者手动测试不单独占编号, 等于 DEV_MODE + GAME_MODE_LOCAL_TRAINING
+-- 注: 开发者手动测试不单独占编号, 等于 DEV_MODE + GAME_MODE_OFFLINE_TRAINING
 -- GAME_MODE 取值常量(代码里尽量用这些名字)
 GAME_MODE_NOT_GAME_SCENE = -1
-GAME_MODE_LOCAL_TRAINING = 0
-GAME_MODE_LOCAL_MATCH = 1
+GAME_MODE_OFFLINE_TRAINING = 0
+GAME_MODE_OFFLINE_MATCH = 1
 GAME_MODE_ONLINE_MATCH = 2
 GAME_MODE_ONLINE_TRAINING = 3
 GAME_MODE_REPLAY = 4
@@ -36,10 +36,10 @@ CONTROL_METHOD["L"] = 1
 CONTROL_METHOD["R"] = 1
 -- 模式判定: 代码里只认这几个, 不要再自己写 GAME_MODE == x
 function game_mode_is_training()
-    return GAME_MODE == GAME_MODE_LOCAL_TRAINING or GAME_MODE == GAME_MODE_ONLINE_TRAINING
+    return GAME_MODE == GAME_MODE_OFFLINE_TRAINING or GAME_MODE == GAME_MODE_ONLINE_TRAINING
 end
 function game_mode_is_match()
-    return GAME_MODE == GAME_MODE_LOCAL_MATCH or GAME_MODE == GAME_MODE_ONLINE_MATCH
+    return GAME_MODE == GAME_MODE_OFFLINE_MATCH or GAME_MODE == GAME_MODE_ONLINE_MATCH
 end
 function game_mode_is_online()
     return GAME_MODE == GAME_MODE_ONLINE_MATCH or GAME_MODE == GAME_MODE_ONLINE_TRAINING
@@ -50,5 +50,5 @@ end
 -- 开发者训练用的假人/挂机控制是否生效:
 -- "开发者手动测试"不是独立模式, 而是 本地训练 + DEV_MODE
 function game_mode_dev_training_active()
-    return DEV_MODE and GAME_MODE == GAME_MODE_LOCAL_TRAINING
+    return DEV_MODE and GAME_MODE == GAME_MODE_OFFLINE_TRAINING
 end

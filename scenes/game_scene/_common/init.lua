@@ -135,7 +135,7 @@ function load_game_scene_announcer_HUD_obj()
     obj_HUD_game_scene_ease_in["LCD"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_ease_in["state"] = "default"
     -- HUD_network
-    obj_HUD_game_scene_log = {460,300,nil,0,1,1,0,0}
+    obj_HUD_game_scene_log = {550,330,nil,0,1,1,0,0}
     obj_HUD_game_scene_log["FCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_log["LCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_log["LCD"] = {0,0,0,0,0,0,0,0}

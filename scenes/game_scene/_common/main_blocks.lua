@@ -60,8 +60,8 @@ local function update_game_scene_match_black_solid_pause_online()
 end
 function update_game_scene_match_black_solid_pause()
     local switch = {
-        [GAME_MODE_LOCAL_TRAINING] = update_game_scene_match_black_solid_pause_offline,
-        [GAME_MODE_LOCAL_MATCH] = update_game_scene_match_black_solid_pause_offline,
+        [GAME_MODE_OFFLINE_TRAINING] = update_game_scene_match_black_solid_pause_offline,
+        [GAME_MODE_OFFLINE_MATCH] = update_game_scene_match_black_solid_pause_offline,
         [GAME_MODE_ONLINE_MATCH] = update_game_scene_match_black_solid_pause_online,
         [GAME_MODE_ONLINE_TRAINING] = update_game_scene_match_black_solid_pause_online,
         [GAME_MODE_REPLAY] = update_game_scene_match_black_solid_pause_offline,
@@ -221,8 +221,8 @@ local function update_game_scene_main_replay()
 end
 function update_game_scene_main()
     local switch = {
-        [GAME_MODE_LOCAL_TRAINING] = update_game_scene_main_offline,
-        [GAME_MODE_LOCAL_MATCH] = update_game_scene_main_offline,
+        [GAME_MODE_OFFLINE_TRAINING] = update_game_scene_main_offline,
+        [GAME_MODE_OFFLINE_MATCH] = update_game_scene_main_offline,
         [GAME_MODE_ONLINE_MATCH] = update_game_scene_main_online,
         [GAME_MODE_ONLINE_TRAINING] = update_game_scene_main_online,
         [GAME_MODE_REPLAY] = update_game_scene_main_replay,

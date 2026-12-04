@@ -9,7 +9,7 @@ local TEST_ENV = {
     { env = "NETWORK_SELFTEST",    mode = 5, flag = "NETWORK_SELF_TEST_MODE" },
     { env = "NETWORK_VFX_TEST",    mode = 5, flag = "NETWORK_VFX_TEST_MODE" },
     { env = "NETWORK_ONLINE_TEST", mode = 3, flag = "NETWORK_ONLINE_TEST_MODE" },
-    { env = "NETWORK_LOCAL_TEST",  mode = 0, flag = "NETWORK_LOCAL_TEST_MODE" },
+    { env = "NETWORK_OFFLINE_TEST",  mode = 0, flag = "NETWORK_LOCAL_TEST_MODE" },
 }
 -- 返回 true 表示这是"测试/自检"启动, 需要跳过片头直接进 game_scene
 function DEV_game_scene_mode_boot_select()
@@ -36,7 +36,7 @@ end
 -- 每帧: 按 GAME_MODE 跑对应模式的开发者逻辑
 local MODE_UPDATE = {
     -- 本地训练 + DEV_MODE = 开发者手动测试: 挂 manual_test 的全套调试功能
-    [GAME_MODE_LOCAL_TRAINING] = function()
+    [GAME_MODE_OFFLINE_TRAINING] = function()
         DEV_debug_game_scene_set_update()
     end,
     -- 开发者用例测试: 小键盘 - 手动退出(区分人为关闭/异常退出)

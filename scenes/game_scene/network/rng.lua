@@ -42,7 +42,7 @@ local function network_random_active_rng()
     if NETWORK == nil or NETWORK.sim_rng == nil or NETWORK.fx_rng == nil then
         return BOOT_RNG
     end
-    -- 默认用表现流: 只有 update_game_scene_simulation 内部才是判定流.
+    -- 默认用表现流: 只有 update_game_scene_core 内部才是判定流.
     if NETWORK.rng_mode == "sim" then
         return NETWORK.sim_rng
     end

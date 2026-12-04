@@ -559,7 +559,7 @@ local function network_step()
     end
     network_events_begin(frame)
     NETWORK.capture_events = true
-    update_game_scene_simulation()
+    update_game_scene_core()
     NETWORK.capture_events = false
     network_stamp_vfx(frame)
     if DEV_enabled() then
@@ -1134,7 +1134,7 @@ function network_resim_frames(from,to)
         }
         network_events_begin(frame)
         NETWORK.capture_events = true
-        update_game_scene_simulation()
+        update_game_scene_core()
         NETWORK.capture_events = false
         network_stamp_vfx(frame)
         NETWORK.last_event_count = network_events_count(frame)

@@ -35,7 +35,7 @@ local switch to file top
 -- 联机
 
 -- game_scene的设计规划
-    1.update_game_scene_sim_core 改名成 update_game_scene_simulation
+    1.update_game_scene_sim_core 改名成 update_game_scene_core
     netplay的说法换成network
 
     2.分为本地训练模式 本地对战模式 线上训练模式 线上对战模式 回放模式 开发者手动测试模式 开发者用例测试模式 这几个都用一个全局变量来决定模式 不用专门新开函数
@@ -43,7 +43,7 @@ local switch to file top
     我想把这个情况处理一下 根据这一个或者数个全局变量决定当前game_scene的模式
     然后根据游戏模式决定当前循环函数中要不要运行模块
 
-    能放在update_game_scene_simulation外的就放在外面 必须放在内部的也用对应已经打包好的函数调用
+    能放在update_game_scene_core外的就放在外面 必须放在内部的也用对应已经打包好的函数调用
     
     3.把各个模式的独有代码用函数包装分类 专门放在game_scene下对应模式的文件夹中 不要全堆在netplay中了
     general_use_update_function中的debug.lua也有几个函数是game_scene的训练模式中才会用得上的 也搬过来
