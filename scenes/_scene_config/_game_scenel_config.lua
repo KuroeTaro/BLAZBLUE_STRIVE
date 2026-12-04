@@ -1,4 +1,8 @@
 -- game_scene
+-- 断线提示 HUD / 重同步暂停画面
+game_scene_pause_capture_pending = false
+game_scene_pause_image_ready = false
+
 -- collision
 COLLIDE_TICK = 16
 -- game_speed

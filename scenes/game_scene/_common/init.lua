@@ -21,6 +21,8 @@ function load_game_scene_common_texture()
     DRAW_CHARACTER_CANVAS = warm_up_record_canvas(width,height)
     DRAW_SHADOW_CANVAS = warm_up_record_canvas(width,height)
     DRAW_VFX_PARTICAL_3D_CANVAS = warm_up_record_canvas(width,height)
+    -- 断线重同步暂停画面: 先放一张空图, 截图后重新赋值
+    image_game_scene_pause_image = love.graphics.newImage(love.image.newImageData(1,1))
 end
 function load_game_scene_common_config()
     load_game_scene_config_char_LP()
@@ -134,16 +136,13 @@ function load_game_scene_announcer_HUD_obj()
     obj_HUD_game_scene_ease_in["LCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_ease_in["LCD"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_ease_in["state"] = "default"
-    -- HUD_log: 联机状态提示(RECONNECTING / TIME OUT DISCONNECTED)
-    -- obj[4] 透明度, obj[8] 图号(0=RECONNECTING, 1=TIME OUT DISCONNECTED)
+    -- HUD_network
     obj_HUD_game_scene_log = {460,300,nil,0,1,1,0,0}
     obj_HUD_game_scene_log["FCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_log["LCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_log["LCD"] = {0,0,0,0,0,0,0,0}
-    obj_HUD_game_scene_log["phase"] = "off"        -- off / ease_in / on / ease_out
-    obj_HUD_game_scene_log["target"] = "connected" -- connected / connecting / disconnected
-    obj_HUD_game_scene_log["shown"] = nil          -- 当前显示的提示(connecting/disconnected)
-    obj_HUD_game_scene_log["animating"] = false
+    obj_HUD_game_scene_log["state"] = "off" -- NETWORK_LINK.state
+    obj_HUD_game_scene_log["sprite"] = 0
     -- HUD_timer
     obj_HUD_game_scene_timer = {780,85,nil,0,1,1,0,0}
     obj_HUD_game_scene_timer["FCT"] = {0,0,0,0,0,0,0,0}

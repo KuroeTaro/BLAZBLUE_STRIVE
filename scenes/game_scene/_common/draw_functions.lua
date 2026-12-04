@@ -1,3 +1,4 @@
+-- 画联机状态 HUD(RECONNECTING / TIME OUT DISCONNECTED)
 function draw_game_scene_HUD_log()
     local obj = obj_HUD_game_scene_log
     if obj == nil or obj[4] == 0 then
@@ -11,49 +12,49 @@ function draw_game_scene_HUD_log()
     draw_2d_image_sprite_batch(obj,sheet,obj[8])
     love.graphics.draw(sheet["sprite_batch"])
 end
--- 断线冻结/重同步: 用 captureScreenshot 定格上一帧, 不重画重算中的世界
-local PAUSE_IMAGE = nil
-local PAUSE_IMAGE_PENDING = false
-local function pause_capture_done(image_data)
-    PAUSE_IMAGE_PENDING = false
+-- 截图回调: 冻结帧就绪
+function game_scene_pause_capture_done(image_data)
+    game_scene_pause_capture_pending = false
     if image_data ~= nil then
-        PAUSE_IMAGE = love.graphics.newImage(image_data)
+        image_game_scene_pause_image = love.graphics.newImage(image_data)
+        game_scene_pause_image_ready = true
     end
 end
-local function draw_game_scene_pause_frame_active()
+-- 断线冻结/重同步: 画冻结的上一帧; 返回 true 表示本帧已经画完, 调用方直接 return
+function draw_game_scene_pause_image()
     local link = NETWORK_LINK
-    if link == nil then
+    local active = false
+    if link ~= nil then
+        active = network_link_is_resyncing()
+            or (link.state == "reconnecting" and not link.pending_freeze)
+    end
+    if not active then
+        game_scene_pause_capture_pending = false
+        game_scene_pause_image_ready = false
         return false
     end
-    if network_link_is_resyncing() then
+    if game_scene_pause_image_ready then
+        love.graphics.setColor(1,1,1,1)
+        love.graphics.setBlendMode("alpha")
+        love.graphics.draw(image_game_scene_pause_image)
         return true
     end
-    -- 已经冻结(等重连)时也用定格画面
-    return link.state == "reconnecting" and not link.pending_freeze
+    if network_link_is_resyncing() then
+        -- 截图还没回来: 先用黑屏挡住重算中的画面
+        love.graphics.clear(0,0,0,1)
+        draw_game_scene_HUD_log()
+        return true
+    end
+    if not game_scene_pause_capture_pending then
+        game_scene_pause_capture_pending = true
+        love.graphics.captureScreenshot(game_scene_pause_capture_done)
+    end
+    -- 本帧继续走原绘制流程(截图用), HUD 也会画进去
+    return false
 end
 function draw_game_scene_main()
-    -- 断线冻结/重同步: 显示冻结的上一帧, 不画重算中的世界
-    if draw_game_scene_pause_frame_active() then
-        if PAUSE_IMAGE ~= nil then
-            love.graphics.setColor(1,1,1,1)
-            love.graphics.setBlendMode("alpha")
-            love.graphics.draw(PAUSE_IMAGE)
-            return
-        end
-        if network_link_is_resyncing() then
-            -- 截图还没回来: 先黑屏挡住重算画面
-            love.graphics.clear(0,0,0,1)
-            draw_game_scene_HUD_log()
-            return
-        end
-        if not PAUSE_IMAGE_PENDING then
-            PAUSE_IMAGE_PENDING = true
-            love.graphics.captureScreenshot(pause_capture_done)
-        end
-        -- 本帧继续正常绘制(包含 HUD), 供截图使用
-    else
-        PAUSE_IMAGE_PENDING = false
-        PAUSE_IMAGE = nil
+    if draw_game_scene_pause_image() then
+        return
     end
     -- 绘制场景固定物
     draw_game_scene_stage_static() -- alpha 2 draw calls
@@ -255,7 +256,7 @@ function draw_game_scene_main()
     love.graphics.setBlendMode("add")
     love.graphics.draw(image_sprite_sheet["sprite_batch"])
     love.graphics.setBlendMode("alpha")
-    -- network_HUD(联机状态提示)
+    -- network_HUD
     draw_game_scene_HUD_log()
     -- DEBUG
     draw_game_scene_char_LP_hurtbox()

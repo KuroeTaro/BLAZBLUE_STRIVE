@@ -2,8 +2,8 @@
 -- side_update
 local function update_game_scene_match_black_solid_pause_local()
     SCENE_TIMER = SCENE_TIMER + 1
-    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_HUD_log(obj_HUD_game_scene_log)
+    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     -- 状态出口
     if SCENE_TIMER >= 5 then
         SCENE_TIMER = 0
@@ -24,8 +24,8 @@ local function update_game_scene_match_black_solid_pause_local()
 end
 local function update_game_scene_match_black_solid_pause_online()
     SCENE_TIMER = SCENE_TIMER + 1
-    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_HUD_log(obj_HUD_game_scene_log)
+    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     -- 黑屏期间只收包/推进握手, 不推进仿真
     network_poll()
     if not NETWORK.net:started(love.timer.getTime()) then
@@ -70,8 +70,8 @@ function update_game_scene_match_animation_ease_out()
 end
 function update_game_scene_round_black_solid_ease_in()
     SCENE_TIMER = SCENE_TIMER + 1
-    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_HUD_log(obj_HUD_game_scene_log)
+    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
     point_linear_animator(
         obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
@@ -94,8 +94,8 @@ function update_game_scene_round_black_solid_ease_out()
 end
 function update_game_scene_round_annoucer_ease_in()
     SCENE_TIMER = SCENE_TIMER + 1
-    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_HUD_log(obj_HUD_game_scene_log)
+    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
     if SCENE_TIMER <= 5 then
         point_linear_animator(
@@ -205,9 +205,7 @@ end
 
 local function update_game_scene_main_online()
     network_update()
-    -- 重同步期间: 只更新状态 HUD, 不推进世界表现(否则会看到快速重播)
-    if network_link_is_resyncing() then
-        update_game_scene_HUD_log(obj_HUD_game_scene_log)
+    if game_scene_network_pause_frame() then
         return
     end
     update_game_scene_presentation()
@@ -1165,30 +1163,79 @@ function update_game_scene_HUD_overdrive_timer(obj_char,timer_obj)
     local this_function = switch[timer_obj["state"]]
     if this_function then this_function() end
 end
--- 联机状态 HUD 控制:
---   connected 隐藏, reconnecting 显示 RECONNECTING, timeout 显示 TIME OUT DISCONNECTED
--- 所有切换都走 5 帧透明度 ease_in / ease_out; 不在 main 时淡出关闭
-local HUD_LOG_SPRITE = {connecting = 0,disconnected = 1}
-
-local function HUD_log_want_state()
-    if current_update_block ~= update_game_scene_main then
-        return "connected"
+function update_game_scene_HUD_log(obj)
+    if not game_mode_is_online() then
+        return
     end
+    -- 目标: 只在 main 显示; connected 隐藏, reconnecting/重同步显示 0, timeout 显示 1
+    local target = "connected"
     local link = NETWORK_LINK
-    if link == nil then
-        return "connected"
+    if current_update_block == update_game_scene_main and link ~= nil then
+        if link.state == "timeout" then
+            target = "disconnected"
+        elseif link.state ~= "connected" then
+            target = "connecting"
+        end
     end
-    if link.state == "timeout" then
-        return "disconnected"
+    local anim_in = anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1
+    local anim_out = anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
+    local want_sprite = 0
+    if target == "disconnected" then
+        want_sprite = 1
     end
-    if link.state ~= "connected" then
-        -- reconnecting + 各种重同步状态都显示 RECONNECTING
-        return "connecting"
+    local state = obj["state"]
+    if state == "off" then
+        obj["animating"] = false
+        if target ~= "connected" then
+            obj[8] = want_sprite
+            init_point_linear_anim_with(obj,anim_in)
+            obj["state"] = "ease_in"
+            obj["animating"] = true
+        end
+        return
     end
-    return "connected"
+    if state == "ease_in" then
+        point_linear_animator(obj,anim_in)
+        if get_point_linear_anim_end_state(obj,anim_in) then
+            obj[4] = 1
+            obj["animating"] = false
+            if target == "connected" or (target == "disconnected" and obj[8] ~= 1)
+            or (target == "connecting" and obj[8] ~= 0) then
+                init_point_linear_anim_with(obj,anim_out)
+                obj["state"] = "ease_out"
+                obj["animating"] = true
+            else
+                obj["state"] = "on"
+            end
+        end
+        return
+    end
+    if state == "on" then
+        obj["animating"] = false
+        if target == "connected" or (target == "disconnected" and obj[8] ~= 1)
+        or (target == "connecting" and obj[8] ~= 0) then
+            init_point_linear_anim_with(obj,anim_out)
+            obj["state"] = "ease_out"
+            obj["animating"] = true
+        end
+        return
+    end
+    if state == "ease_out" then
+        point_linear_animator(obj,anim_out)
+        if get_point_linear_anim_end_state(obj,anim_out) then
+            obj[4] = 0
+            obj["animating"] = false
+            obj["state"] = "off"
+            if target ~= "connected" then
+                obj[8] = want_sprite
+                init_point_linear_anim_with(obj,anim_in)
+                obj["state"] = "ease_in"
+                obj["animating"] = true
+            end
+        end
+    end
 end
-
--- 每次 round 切进 main 之前调用: 强制隐藏(connected)
+-- 每次 round 切入 main 之前调用: 强制回到 connected(隐藏)
 function reset_game_scene_HUD_log_connected()
     local obj = obj_HUD_game_scene_log
     if obj == nil then
@@ -1196,67 +1243,16 @@ function reset_game_scene_HUD_log_connected()
     end
     obj[4] = 0
     obj[8] = 0
-    obj["phase"] = "off"
-    obj["target"] = "connected"
-    obj["shown"] = nil
+    obj["state"] = "off"
     obj["animating"] = false
     obj["LCT"][4] = -1
     obj["LCD"][4] = 0
 end
-
-function update_game_scene_HUD_log(obj)
-    local anim_in = anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1
-    local anim_out = anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
-    local target = HUD_log_want_state()
-    obj["target"] = target
-    local phase = obj["phase"]
-    local function start_ease_in()
-        obj[8] = HUD_LOG_SPRITE[target] or 0
-        obj["shown"] = target
-        init_point_linear_anim_with(obj,anim_in)
-        obj["phase"] = "ease_in"
-        obj["animating"] = true
+-- 重同步期间: 只更新状态 HUD, 跳过世界表现(避免看到快速重播)
+function game_scene_network_pause_frame()
+    if network_link_is_resyncing() then
+        update_game_scene_HUD_log(obj_HUD_game_scene_log)
+        return true
     end
-    local function start_ease_out()
-        init_point_linear_anim_with(obj,anim_out)
-        obj["phase"] = "ease_out"
-        obj["animating"] = true
-    end
-    if phase == "off" then
-        if target ~= "connected" then
-            start_ease_in()
-        end
-        return
-    end
-    if phase == "ease_in" then
-        point_linear_animator(obj,anim_in)
-        if get_point_linear_anim_end_state(obj,anim_in) then
-            obj[4] = 1
-            obj["animating"] = false
-            if target == "connected" or target ~= obj["shown"] then
-                start_ease_out()
-            else
-                obj["phase"] = "on"
-            end
-        end
-        return
-    end
-    if phase == "on" then
-        if target == "connected" or target ~= obj["shown"] then
-            start_ease_out()
-        end
-        return
-    end
-    if phase == "ease_out" then
-        point_linear_animator(obj,anim_out)
-        if get_point_linear_anim_end_state(obj,anim_out) then
-            obj[4] = 0
-            obj["animating"] = false
-            obj["shown"] = nil
-            obj["phase"] = "off"
-            if target ~= "connected" then
-                start_ease_in()
-            end
-        end
-    end
+    return false
 end
