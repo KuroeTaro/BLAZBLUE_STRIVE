@@ -438,7 +438,6 @@ function network_init()
         hash = {},
         root_hash = {},
         input = {L = {},R = {}},
-        input_hold = {L = 0,R = 0},
         -- 每帧实际参与仿真的输入(重同步/回放用; 包含预测值)
         used_bits = {},
         initial_snapshot = nil,
@@ -537,7 +536,6 @@ function network_step()
         if stored ~= nil then
             -- 回滚重算: 必须沿用当时记录的输入, 不能重新采样现在的键盘,
             -- 否则历史输入会被改写, 表现为按住方向键时动作/动画反复切换
-            NETWORK.input_hold[side] = stored
         else
             local bits = network_input_sample_local(side,frame)
             if NETWORK.net ~= nil then

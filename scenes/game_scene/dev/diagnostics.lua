@@ -98,8 +98,6 @@ local function state_dump(frame,side)
             lines[#lines + 1] = string.format("remote.%d=%s",f,tostring(NETWORK.net.remote_inputs[f]))
         end
     end
-    lines[#lines + 1] = "hold.L=" .. tostring(NETWORK.input_hold["L"])
-    lines[#lines + 1] = "hold.R=" .. tostring(NETWORK.input_hold["R"])
     lines[#lines + 1] = "rng=" .. tostring(NETWORK.sim_rng.s)
     table.sort(lines)
     love.filesystem.write("state_" .. side .. ".txt",table.concat(lines,"\n"))

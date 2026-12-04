@@ -7,7 +7,6 @@ if DEV_MODE then
 end
 function network_input_clear()
     NETWORK.input = {L = {}, R = {}}
-    NETWORK.input_hold = {L = 0, R = 0}
 end
 function network_input_table_to_bits(command)
     local bits = 0
@@ -46,7 +45,8 @@ function network_input_get(side,frame)
             return b
         end
     end
-    return NETWORK.input_hold[side] or 0
+    -- 64 帧内都没有输入: 正常不会发生(断线 1s 就会冻结仿真), 按松开处理
+    return 0
 end
 -- 测试用: 本地按帧生成确定性输入(不和键盘交互)
 function network_bot_bits(side,frame)
@@ -70,7 +70,6 @@ function network_input_sample_local(side,frame)
     if NETWORK.bot ~= nil then
         local bits = network_bot_bits(side,frame)
         NETWORK.input[side][frame] = bits
-        NETWORK.input_hold[side] = bits
         return bits
     end
     local command = {}
@@ -83,7 +82,6 @@ function network_input_sample_local(side,frame)
     end
     local bits = network_input_table_to_bits(command)
     NETWORK.input[side][frame] = bits
-    NETWORK.input_hold[side] = bits
     return bits
 end
 -- 把某一帧的输入写进全局 0/1 表, 并推进输入边沿状态机
