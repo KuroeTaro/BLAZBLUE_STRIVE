@@ -1,4 +1,23 @@
+function draw_game_scene_HUD_log()
+    local obj = obj_HUD_game_scene_log
+    if obj == nil or obj[4] == 0 then
+        return
+    end
+    local sheet = image_sprite_sheet_game_scene_HUD_network
+    if sheet == nil then
+        return
+    end
+    sheet["sprite_batch"]:clear()
+    draw_2d_image_sprite_batch(obj,sheet,obj[8])
+    love.graphics.draw(sheet["sprite_batch"])
+end
 function draw_game_scene_main()
+    -- 重同步期间: 显示暂停画面(黑底 + 状态 HUD), 不画快速重播的世界
+    if NETWORK_LINK ~= nil and network_link_is_resyncing() then
+        love.graphics.clear(0,0,0,1)
+        draw_game_scene_HUD_log()
+        return
+    end
     -- 绘制场景固定物
     draw_game_scene_stage_static() -- alpha 2 draw calls
     -- 更新角色的图像位置
@@ -200,13 +219,7 @@ function draw_game_scene_main()
     love.graphics.draw(image_sprite_sheet["sprite_batch"])
     love.graphics.setBlendMode("alpha")
     -- network_HUD(联机状态提示)
-    obj = obj_HUD_game_scene_log
-    if obj[4] ~= 0 then
-        image_sprite_sheet = image_sprite_sheet_game_scene_HUD_network
-        image_sprite_sheet["sprite_batch"]:clear()
-        draw_2d_image_sprite_batch(obj,image_sprite_sheet,obj[8])
-        love.graphics.draw(image_sprite_sheet["sprite_batch"])
-    end
+    draw_game_scene_HUD_log()
     -- DEBUG
     draw_game_scene_char_LP_hurtbox()
     draw_game_scene_char_RP_hurtbox()

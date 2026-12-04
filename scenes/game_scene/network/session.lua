@@ -867,6 +867,16 @@ local function network_poll_only()
     NETWORK.net:apply_to(NETWORK.input, NETWORK.net.remote_side)
 end
 
+-- 是否处于断线后的重同步阶段(此时不能把快速重播画给玩家)
+function network_link_is_resyncing()
+    local link = NETWORK_LINK
+    if link == nil then
+        return false
+    end
+    local state = link.state
+    return state == "requesting_full" or state == "serving_full"
+        or state == "replaying_full" or state == "resyncing"
+end
 -- 断线提示 HUD 的动画是否还在播放(update_game_scene_HUD_log 维护)
 -- 暂停/恢复仿真要等 ease_in / ease_out 播完
 local function network_hud_log_is_animating()
