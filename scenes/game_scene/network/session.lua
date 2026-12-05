@@ -1,7 +1,6 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
 local protocol = require("scenes.game_scene.network.protocol")
-local replay = require("scenes.game_scene.replay.main")
 -- 开发者模块只在 DEV_MODE 加载; 发行模式完全不碰 dev 代码
 local dev_diag = nil
 if DEV_MODE then
@@ -528,8 +527,8 @@ local function network_step()
         simulation_game_scene_input_get("L",frame),
         simulation_game_scene_input_get("R",frame),
     }
-    if replay.is_active() then
-        replay.record(frame, NETWORK.used_bits[frame][1], NETWORK.used_bits[frame][2])
+    if GAME_SCENE_REPLAY.is_active() then
+        GAME_SCENE_REPLAY.record(frame, NETWORK.used_bits[frame][1], NETWORK.used_bits[frame][2])
     end
     simulation_game_scene_events_begin(frame)
     SIMULATION.capture_events = true
@@ -961,7 +960,7 @@ end
 -- 场景 preset 时调用: 重建根集/随机流
 -- 回放入口(场景 unload 时调用)
 function network_replay_finish()
-    replay.finish()
+    GAME_SCENE_REPLAY.finish()
 end
 
 function network_scene_preset()
@@ -1111,7 +1110,7 @@ function network_net_start_from_env()
     end
     net:start_handshake()
     -- 回放: 联机开始就录制双方输入, 定期落盘
-    replay.start({
+    GAME_SCENE_REPLAY.start({
         mode = GAME_MODE,
         build = protocol.BUILD,
         side = side,
