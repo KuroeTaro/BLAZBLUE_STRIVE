@@ -7,13 +7,35 @@ local M = {}
 
 local VERSION = 1
 
+local MAX_REPLAYS = 100
+
+-- 只保留最近 MAX_REPLAYS 场: 文件名按时间排序, 超出删最旧的
+local function prune_old_replays()
+    local names = {}
+    for _,name in ipairs(love.filesystem.getDirectoryItems("replay")) do
+        if name:match("^%d%d%d%d%d%d%d%d_%d%d%d%d%d%d%.txt$") then
+            names[#names + 1] = name
+        end
+    end
+    table.sort(names)
+    local overflow = #names - (MAX_REPLAYS - 1)
+    for i = 1,overflow do
+        love.filesystem.remove("replay/" .. names[i])
+    end
+end
+
 function M.start(meta)
-    M.active = true
+    M.active = false
+    -- 只在 match 模式录制(离线对战/联机对战), 训练/回放/开发者模式不录
+    if not game_mode_is_match() then
+        return
+    end
     M.meta = meta or {}
     M.lines = {}
     M.frame = -1
     M.path = string.format("replay/%s.txt", os.date("%Y%m%d_%H%M%S"))
     love.filesystem.createDirectory("replay")
+    prune_old_replays()
     M.active = true
 end
 
