@@ -2,6 +2,7 @@
 -- 仿真/联机状态容器: 这里只声明空表, 具体字段由 init_* 赋值
 SIMULATION = {}
 NETWORK = {}
+FUNDAMENTAL_MODULE = {}
 
 function init_simulation()
 	SIMULATION.frame = 0
@@ -20,12 +21,6 @@ function init_simulation()
 	SIMULATION.sim_rng = nil
 	SIMULATION.fx_rng = nil
 	SIMULATION.math_random_installed = false
-end
-function init_simulation_offline()
-	init_simulation()
-end
-function init_simulation_online()
-	init_simulation()
 end
 function init_network()
 	NETWORK.enabled = false

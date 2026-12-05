@@ -112,6 +112,6 @@ function update_game_scene_match_replay()
 end
 
 -- 组件注册: 其它模块通过这个全局使用 replay, 不再 require 本文件
-GAME_SCENE_REPLAY = M
+FUNDAMENTAL_MODULE.replay = M
 
 return M

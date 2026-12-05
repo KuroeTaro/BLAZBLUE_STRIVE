@@ -24,13 +24,13 @@ local function input_bits_to_table(bits,command)
         end
     end
 end
-function simulation_game_scene_input_clear()
+function SIMULATION.input_clear()
     SIMULATION.input = {L = {}, R = {}}
 end
-function simulation_game_scene_input_set(side,frame,bits)
+function SIMULATION.input_set(side,frame,bits)
     SIMULATION.input[side][frame] = input_bit.tobit(bits)
 end
-function simulation_game_scene_input_get(side,frame)
+function SIMULATION.input_get(side,frame)
     local bits = SIMULATION.input[side][frame]
     if bits ~= nil then
         return bits
@@ -67,10 +67,10 @@ local function input_bot_bits(side,frame)
 end
 -- 采样本地真实输入(键盘/手柄) -> bit
 -- 当前输入表 -> bits(离线录制用)
-function simulation_game_scene_input_current_bits(side)
+function SIMULATION.input_current_bits(side)
     return input_table_to_bits(INPUT_SYS_CURRENT_COMMAND[side])
 end
-function simulation_game_scene_input_sample_local(side,frame)
+function SIMULATION.input_sample_local(side,frame)
     if SIMULATION.bot ~= nil then
         local bits = input_bot_bits(side,frame)
         SIMULATION.input[side][frame] = bits
@@ -109,7 +109,7 @@ local function input_trace_push(frame,bits_l,bits_r)
         table.remove(t,1)
     end
 end
-function simulation_game_scene_dump_input_trace()
+function SIMULATION.dump_input_trace()
     if SIMULATION.input_trace == nil then
         return false
     end
@@ -124,7 +124,7 @@ local function simulation_game_scene_input_apply_offline(frame)
         -- 第 0 帧之前统一按 0 处理
         local bits = 0
         if frame >= 0 then
-            bits = simulation_game_scene_input_get(side,frame)
+            bits = SIMULATION.input_get(side,frame)
         end
         if SIMULATION.input_frozen_side and SIMULATION.input_frozen_side[side] then
             bits = SIMULATION.input_frozen_side[side]
@@ -163,7 +163,7 @@ local function simulation_game_scene_input_apply_online(frame)
         -- 第 0 帧之前统一按 0 处理
         local bits = 0
         if frame >= 0 then
-            bits = simulation_game_scene_input_get(side,frame)
+            bits = SIMULATION.input_get(side,frame)
         end
         if SIMULATION.input_frozen_side and SIMULATION.input_frozen_side[side] then
             bits = SIMULATION.input_frozen_side[side]
@@ -198,7 +198,7 @@ local function simulation_game_scene_input_apply_online(frame)
         end
     end
 end
-function simulation_game_scene_input_apply(frame)
+function SIMULATION.input_apply(frame)
     if not game_mode_is_online() then
         simulation_game_scene_input_apply_offline(frame)
     else

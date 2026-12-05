@@ -3,6 +3,7 @@ local session_bit = require("bit")
 local protocol = require("scenes.game_scene.network.protocol")
 
 -- 依赖注入: 由本文件底部装配, 或外部调用 build() 重新装配
+local SESSION = {}
 local S = nil
 local R = nil
 local STATE = nil
@@ -85,7 +86,7 @@ local function network_build_roots()
     NETWORK.root_object_names = names
     -- dev/options 只在 DEV_MODE 加载; 发行模式下这里是 nil
     if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_roots then
-        network_assert_roots_complete()
+        SESSION.assert_roots_complete()
     end
 end
 -- 开发期断言: 登记表要和"扫 _G"得到的集合一致, 防止漏登记
@@ -104,7 +105,7 @@ local function network_is_presentation_name(name)
     end
     return false
 end
-function network_assert_roots_complete()
+function SESSION.assert_roots_complete()
     local registered = {}
     for k = 1,#NETWORK.root_object_names do
         registered[NETWORK.root_object_names[k]] = true
@@ -143,7 +144,7 @@ NETWORK_PROJECTILE_TABLES = {
     "projectile_back_table",
     "projectile_burst_RC_table"
 }
-function network_side_char(side)
+function SESSION.side_char(side)
     if side == "L" then
         return obj_char_game_scene_char_LP
     end
@@ -152,7 +153,7 @@ end
 local function network_snapshot_projectiles()
     local res = {}
     for _,side in ipairs({"L","R"}) do
-        local char = network_side_char(side)
+        local char = SESSION.side_char(side)
         local side_snap = {}
         for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
             local list = char[table_name]
@@ -169,7 +170,7 @@ local function network_snapshot_projectiles()
 end
 local function network_restore_projectiles(snap)
     for _,side in ipairs({"L","R"}) do
-        local char = network_side_char(side)
+        local char = SESSION.side_char(side)
         for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
             local list = char[table_name]
             local list_snap = snap[side][table_name]
@@ -188,7 +189,7 @@ end
 local function network_snapshot_vfx()
     local res = {}
     for _,side in ipairs({"L","R"}) do
-        local char = network_side_char(side)
+        local char = SESSION.side_char(side)
         local side_snap = {}
         for _,table_name in ipairs(NETWORK_VFX_TABLES) do
             local list = char[table_name]
@@ -208,7 +209,7 @@ local function network_restore_vfx(snap)
         return
     end
     for _,side in ipairs({"L","R"}) do
-        local char = network_side_char(side)
+        local char = SESSION.side_char(side)
         for _,table_name in ipairs(NETWORK_VFX_TABLES) do
             local list = char[table_name]
             local list_snap = snap[side][table_name]
@@ -244,11 +245,11 @@ local function network_snapshot_world(frame)
         local name = NETWORK.root_scalar_names[i]
         world.scalars[name] = _G[name]
     end
-    world.side_rng.L = network_snapshot_side_rng("L")
-    world.side_rng.R = network_snapshot_side_rng("R")
+    world.side_rng.L = SESSION.snapshot_side_rng("L")
+    world.side_rng.R = SESSION.snapshot_side_rng("R")
     return world
 end
-function network_snapshot_side_rng(side)
+function SESSION.snapshot_side_rng(side)
     local config = config_game_scene_LP
     if side == "R" then
         config = config_game_scene_RP
@@ -300,7 +301,7 @@ local function network_restore_world(world)
     SIMULATION.frame = world.frame
 end
 -- 只对快照内容做 hash(不读活对象), 相同内容必然相同 hash
-function network_hash_snapshot(world)
+function SESSION.hash_snapshot(world)
     local h = 2166136261
     for i = 1,#NETWORK.root_object_names do
         local snap = world.objs[i]
@@ -330,7 +331,7 @@ function network_hash_snapshot(world)
     end
     return h
 end
-function network_hash_world()
+function SESSION.hash_world()
     local h = 2166136261
     for i = 1,#NETWORK.root_object_names do
         local obj = _G[NETWORK.root_object_names[i]]
@@ -345,7 +346,7 @@ function network_hash_world()
         end
     end
     for _,side in ipairs({"L","R"}) do
-        local char = network_side_char(side)
+        local char = SESSION.side_char(side)
         for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
             local list = char[table_name]
             for j = 1,#list do
@@ -369,7 +370,7 @@ NETWORK_VFX_TABLES = {
 }
 local function network_stamp_vfx(frame)
     for _,side in ipairs({"L","R"}) do
-        local char = network_side_char(side)
+        local char = SESSION.side_char(side)
         for _,table_name in ipairs(NETWORK_VFX_TABLES) do
             local list = char[table_name]
             for i = 1,#list do
@@ -383,7 +384,7 @@ local function network_stamp_vfx(frame)
 end
 local function network_remove_vfx_after(frame)
     for _,side in ipairs({"L","R"}) do
-        local char = network_side_char(side)
+        local char = SESSION.side_char(side)
         for _,table_name in ipairs(NETWORK_VFX_TABLES) do
             local list = char[table_name]
             for i = #list,1,-1 do
@@ -395,10 +396,10 @@ local function network_remove_vfx_after(frame)
         end
     end
 end
-function network_count_vfx()
+function SESSION.count_vfx()
     local n = 0
     for _,side in ipairs({"L","R"}) do
-        local char = network_side_char(side)
+        local char = SESSION.side_char(side)
         for _,table_name in ipairs(NETWORK_VFX_TABLES) do
             n = n + #char[table_name]
         end
@@ -452,7 +453,7 @@ local function network_init()
     network_wrap_fx_functions()
     NETWORK.ready = true
 end
-function network_enable(online)
+function SESSION.enable(online)
     -- NETWORK 已在 network_scene_preset 的 network_init 里建好
     NETWORK.enabled = true
     NETWORK.online = online and true or false
@@ -498,7 +499,7 @@ local function network_step()
                         rb_target, SIMULATION.frame))
                 end
             end
-            if not network_rollback_to(rb_target) then
+            if not SESSION.rollback_to(rb_target) then
                 NETWORK.rollback_fail = (NETWORK.rollback_fail or 0) + 1
                 if NETWORK.rollback_fail <= 5 then
                     print(string.format("[net] rollback fail target=%d cur=%d", rb, SIMULATION.frame))
@@ -549,7 +550,7 @@ local function network_step()
         dev_diag.dev_after_step(frame)
     end
     NETWORK.last_event_count = S.events_count(frame)
-    NETWORK.hash[frame] = network_hash_world()
+    NETWORK.hash[frame] = SESSION.hash_world()
     if frame == 1 then
         local function ctrl_name(side)
             local c = INPUT_SYS_CURRENT_CONTROLLER[side]
@@ -564,7 +565,7 @@ local function network_step()
     end
     NETWORK.snapshot[frame] = network_snapshot_world(frame)
     if frame % 60 == 0 then
-        NETWORK.snap_hash[frame] = network_hash_snapshot(NETWORK.snapshot[frame])
+        NETWORK.snap_hash[frame] = SESSION.hash_snapshot(NETWORK.snapshot[frame])
         if DEV_enabled() then
             NETWORK.root_hash[frame] = dev_diag.hash_roots_live()
         end
@@ -658,7 +659,7 @@ local function network_step()
         S.events_confirm(frame)
         S.events_drop_until(frame)
     end
-    network_snapshot_gc()
+    SESSION.snapshot_gc()
 end
 -- ===== 断线/重连状态机 =====
 -- connected -> reconnecting(冻结仿真, 显示 0) -> timeout(显示 1, 停留后离开场景)
@@ -696,7 +697,7 @@ local function network_hash_u32(frame)
     if snap == nil then
         return nil
     end
-    return math.floor(network_hash_snapshot(snap)) % 4294967296
+    return math.floor(SESSION.hash_snapshot(snap)) % 4294967296
 end
 
 local function network_resync_send_req()
@@ -717,12 +718,12 @@ local function network_resync_on_req(frame, hash)
             frame, tostring(my_hash), tostring(hash)))
         if mine > frame then
             -- 我领先: 我是权威状态, 把我的输入日志全发给对方, 让对方重算
-            network_resync_on_reset_req()
+            SESSION.resync_on_reset_req()
         else
             -- 我落后: 向对方要全量输入日志
             link.state = "requesting_full"
             link.last_req = nil
-            network_resync_send_reset_req()
+            SESSION.resync_send_reset_req()
         end
         return
     end
@@ -774,12 +775,12 @@ end
 -- ===== 全量重同步: 从第 0 帧用对方的输入日志重算 =====
 local RESYNC_FULL_BATCH = 48
 
-function network_resync_send_reset_req()
+function SESSION.resync_send_reset_req()
     network_send_pkt(protocol.pkt_resync_reset_req(NETWORK.net:next_seq()))
 end
 
 -- 对方要求全量: 冻结并把 1..当前帧 的输入按批发过去(定时重发直到 ACK)
-function network_resync_on_reset_req()
+function SESSION.resync_on_reset_req()
     local link = NETWORK_LINK
     link.state = "serving_full"
     link.full_to = SIMULATION.frame
@@ -851,7 +852,7 @@ local function network_poll_only()
 end
 
 -- 是否处于断线后的重同步阶段(此时不能把快速重播画给玩家)
-function network_link_is_resyncing()
+function SESSION.link_is_resyncing()
     local link = NETWORK_LINK
     if link == nil then
         return false
@@ -878,7 +879,7 @@ local function network_step_with_catchup()
         caught = caught + 1
     end
 end
-function network_snapshot_gc()
+function SESSION.snapshot_gc()
     local oldest = SIMULATION.frame - NETWORK.max_snapshot
     if oldest <= 0 then
         return
@@ -891,7 +892,7 @@ function network_snapshot_gc()
                 end
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
                 -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
-                NETWORK.snap_hash[f] = network_hash_snapshot(NETWORK.snapshot[f])
+                NETWORK.snap_hash[f] = SESSION.hash_snapshot(NETWORK.snapshot[f])
             end
             if DEV_enabled() then
                 dev_diag.dev_gc(f)
@@ -905,7 +906,7 @@ function network_snapshot_gc()
     end
 end
 -- 恢复单帧(不重算)
-function network_restore_frame(target)
+function SESSION.restore_frame(target)
     local world = NETWORK.snapshot[target]
     if not world then
         return false
@@ -917,7 +918,7 @@ function network_restore_frame(target)
     return true
 end
 -- 从当前帧往后重算到 to(含)
-function network_resim_frames(from,to)
+function SESSION.resim_frames(from,to)
     SIMULATION.resimulating = true
     for frame = from + 1,to do
         SIMULATION.frame = frame
@@ -934,11 +935,11 @@ function network_resim_frames(from,to)
         SIMULATION.capture_events = false
         network_stamp_vfx(frame)
         NETWORK.last_event_count = S.events_count(frame)
-        NETWORK.hash[frame] = network_hash_world()
+        NETWORK.hash[frame] = SESSION.hash_world()
         NETWORK.snapshot[frame] = network_snapshot_world(frame)
         if frame % 60 == 0 then
             -- 重算后刷新校验用 hash(与创建时同函数)
-            NETWORK.snap_hash[frame] = network_hash_snapshot(NETWORK.snapshot[frame])
+            NETWORK.snap_hash[frame] = SESSION.hash_snapshot(NETWORK.snapshot[frame])
         end
         NETWORK.resim_frame_count = NETWORK.resim_frame_count + 1
     end
@@ -946,17 +947,17 @@ function network_resim_frames(from,to)
     S.events_drop_until(SIMULATION.events_confirmed or 0)
 end
 -- 回滚到 target 并重算回原来的当前帧
-function network_rollback_to(target)
+function SESSION.rollback_to(target)
     local last = SIMULATION.frame
-    if not network_restore_frame(target) then
+    if not SESSION.restore_frame(target) then
         return false
     end
     NETWORK.rollback_count = NETWORK.rollback_count + 1
-    network_resim_frames(target,last)
+    SESSION.resim_frames(target,last)
     return true
 end
 -- 每个根对象单独哈希(调试/定位 desync 用)
-function network_hash_roots()
+function SESSION.hash_roots()
     local res = {}
     for i = 1,#NETWORK.root_object_names do
         local name = NETWORK.root_object_names[i]
@@ -969,11 +970,11 @@ function network_hash_roots()
 end
 -- 场景 preset 时调用: 重建根集/随机流
 -- 回放入口(场景 unload 时调用)
-function network_replay_finish()
+function SESSION.replay_finish()
     R.finish()
 end
 
-function network_scene_preset()
+function SESSION.scene_preset()
     network_init()
     network_link_reset()
     if DEV_MODE then
@@ -985,14 +986,14 @@ function network_scene_preset()
         end
     end   
     if NETWORK_OPTIONS.peer ~= nil then
-        network_enable(true)
-        network_net_start_from_env()
+        SESSION.enable(true)
+        SESSION.net_start_from_env()
     elseif NETWORK_ONLINE_ENABLED then
-        network_enable(true)
+        SESSION.enable(true)
     end
 end
 -- 统计当前世界快照里还剩多少"行为引用"(用于判断离可序列化还差多少)
-function network_audit_world()
+function SESSION.audit_world()
     local stats = {
         objects = 0,
         function_refs = 0,
@@ -1030,7 +1031,7 @@ function network_audit_world()
         end
     end
     for _,side in ipairs({"L","R"}) do
-        local char = network_side_char(side)
+        local char = SESSION.side_char(side)
         for _,tn in ipairs(NETWORK_VFX_TABLES) do
             stats.vfx_objects = stats.vfx_objects + #char[tn]
         end
@@ -1042,7 +1043,7 @@ function network_audit_world()
 end
 -- 联机: 从环境变量读配置并开会话
 --   NETWORK_UDP_PEER=ip:port   NETWORK_UDP_BIND=ip:port   NETWORK_UDP_SIDE=L|R   NETWORK_UDP_DELAY=2
-function network_net_start_from_env()
+function SESSION.net_start_from_env()
     local peer = NETWORK_OPTIONS.peer
     if peer == nil then
         return false
@@ -1183,7 +1184,7 @@ function update_game_scene_network()
     end
 
     -- 重同步期间对方彻底没声了就不能一直黑屏等: 按超时断连处理
-    if network_link_is_resyncing()
+    if SESSION.link_is_resyncing()
     and NETWORK.net:silent_time(now) > NETWORK_LINK_TIMEOUT_AFTER then
         link.state = "timeout"
         link.timeout_at = nil
@@ -1198,7 +1199,7 @@ function update_game_scene_network()
         network_poll_only()
         if link.last_req == nil or (now - link.last_req) > 0.3 then
             link.last_req = now
-            network_resync_send_reset_req()
+            SESSION.resync_send_reset_req()
         end
         return
     end
@@ -1336,20 +1337,6 @@ build({
     state = require("scenes.game_scene.state.main"),
 })
 
-GAME_SCENE_SESSION = {
-    scene_preset = network_scene_preset,
-    update = network_update,
-    poll = network_poll,
-    enable = network_enable,
-    replay_finish = network_replay_finish,
-    restore_frame = network_restore_frame,
-    resim_frames = network_resim_frames,
-    hash_world = network_hash_world,
-    hash_snapshot = network_hash_snapshot,
-    hash_roots = network_hash_roots,
-    count_vfx = network_count_vfx,
-    audit_world = network_audit_world,
-    side_char = network_side_char,
-}
+FUNDAMENTAL_MODULE.session = SESSION
 
 return GAME_SCENE_SESSION

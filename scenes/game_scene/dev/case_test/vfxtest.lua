@@ -12,11 +12,11 @@ function DEV_test_network_vfxtes_boot()
     SIMULATION.local_side = "L"
     NETWORK.online = false
     if not NETWORK.enabled then
-        GAME_SCENE_SESSION.enable(false)
+        FUNDAMENTAL_MODULE.session.enable(false)
     end
     for frame = 0,600 do
-        simulation_game_scene_input_set("L",frame,0)
-        simulation_game_scene_input_set("R",frame,0)
+        SIMULATION.input_set("L",frame,0)
+        SIMULATION.input_set("R",frame,0)
     end
 end
 function DEV_test_network_vfxtes_should_takeover()
@@ -32,14 +32,14 @@ function DEV_test_network_vfxtes_dump(tag)
     for _,side in ipairs({"L","R"}) do
         local counts = {}
         for _,tn in ipairs(NETWORK_VFX_TABLES) do
-            counts[#counts + 1] = tn .. "=" .. #GAME_SCENE_SESSION.side_char(side)[tn]
+            counts[#counts + 1] = tn .. "=" .. #FUNDAMENTAL_MODULE.session.side_char(side)[tn]
         end
         print("[vfx count] " .. tag .. " " .. side .. " " .. table.concat(counts, " "))
-        local ch = GAME_SCENE_SESSION.side_char(side)
+        local ch = FUNDAMENTAL_MODULE.session.side_char(side)
         print(string.format("[hp] %s %s hp=%.2f/%0.2f state=%s hitfn=%s",
             tag, side, ch["health_gauge"][1], ch["health_gauge"][2], tostring(ch["state"]),
             tostring(ch["hit_VFX_insert_function"] ~= nil)))
-        local char = GAME_SCENE_SESSION.side_char(side)
+        local char = FUNDAMENTAL_MODULE.session.side_char(side)
         for _,tn in ipairs(NETWORK_VFX_TABLES) do
             for i = 1,#char[tn] do
                 local o = char[tn][i]
@@ -61,7 +61,7 @@ function DEV_test_network_vfxtes_shot(name,frame)
     love.graphics.captureScreenshot(file)
     NETWORK_VFX_TEST.shots = NETWORK_VFX_TEST.shots + 1
     print(string.format("[vfx test] frame=%d shot=%s vfx=%d",
-        frame,file,GAME_SCENE_SESSION.count_vfx()))
+        frame,file,FUNDAMENTAL_MODULE.session.count_vfx()))
 end
 function DEV_test_network_vfxtes_mem_test()
     local char = obj_char_game_scene_char_LP
@@ -106,15 +106,15 @@ function DEV_test_network_vfxtes_update()
     end
     -- 5P: 两边同时出招(测互相命中)
     if f >= 40 and f <= 44 then
-        simulation_game_scene_input_set("L",SIMULATION.frame + 1,16)
-        simulation_game_scene_input_set("R",SIMULATION.frame + 1,16)
+        SIMULATION.input_set("L",SIMULATION.frame + 1,16)
+        SIMULATION.input_set("R",SIMULATION.frame + 1,16)
     end
     -- 5S / 5H
     if f >= 70 and f <= 74 then
-        simulation_game_scene_input_set("L",SIMULATION.frame + 1,32)
+        SIMULATION.input_set("L",SIMULATION.frame + 1,32)
     end
     if f >= 100 and f <= 104 then
-        simulation_game_scene_input_set("L",SIMULATION.frame + 1,128)
+        SIMULATION.input_set("L",SIMULATION.frame + 1,128)
     end
     local prof_enabled = os.getenv("NETWORK_PROFILE") == "1"
     local t0 = prof_enabled and love.timer.getTime() or 0

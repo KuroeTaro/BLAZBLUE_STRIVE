@@ -27,7 +27,7 @@ local function rng_random(rng,a,b)
     if hi < lo then lo,hi = hi,lo end
     return math.floor(r*(hi - lo + 1)) + lo
 end
-function simulation_game_scene_rng_new(seed)
+function SIMULATION.rng_new(seed)
     local s = rng_bit.tobit(seed or SIMULATION_GAME_SCENE_RNG_DEFAULT_SEED)
     if s == 0 then
         s = rng_bit.tobit(SIMULATION_GAME_SCENE_RNG_DEFAULT_SEED)
@@ -37,7 +37,7 @@ end
 -- 当前生效的随机流: 判定流 / 表现流
 -- 场景初始化(建角色)发生在 network_init 之前, 那时也必须用确定性随机,
 -- 否则两端初始状态就不同(整局从第 1 帧起全部分叉)
-local BOOT_RNG = simulation_game_scene_rng_new(0x13572468)
+local BOOT_RNG = SIMULATION.rng_new(0x13572468)
 local function random_active_rng()
     if NETWORK == nil or SIMULATION.sim_rng == nil or SIMULATION.fx_rng == nil then
         return BOOT_RNG
@@ -52,23 +52,23 @@ local function simulation_game_scene_random(a,b)
     return rng_random(random_active_rng(),a,b)
 end
 -- 表现流用帧号派生, 不推进判定流
-function simulation_game_scene_fx_rng_reseed(frame,index)
+function SIMULATION.fx_rng_reseed(frame,index)
     local seed = rng_bit.bxor(rng_bit.tobit(frame*2654435761 + (index or 0)),0x9E3779B9)
-    SIMULATION.fx_rng = simulation_game_scene_rng_new(seed)
+    SIMULATION.fx_rng = SIMULATION.rng_new(seed)
 end
-function simulation_game_scene_install_random()
+function SIMULATION.install_random()
     if game_mode_is_online() then
         SIMULATION.math_random_installed = true
     end
     math.random = simulation_game_scene_random
 end
-function simulation_game_scene_snapshot_rng()
+function SIMULATION.snapshot_rng()
     return {
         sim = SIMULATION.sim_rng.s,
         fx = SIMULATION.fx_rng.s
     }
 end
-function simulation_game_scene_restore_rng(snap)
+function SIMULATION.restore_rng(snap)
     if not snap then
         return
     end

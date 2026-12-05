@@ -46,7 +46,7 @@ end
 function play_obj_audio_online(obj)
     -- 回滚联机: 仿真里只登记事件, 到"本端确认帧"再真正播放(不会重复)
     if NETWORK ~= nil and SIMULATION.capture_events then
-        simulation_game_scene_emit_sfx(obj)
+        SIMULATION.emit_sfx(obj)
         return
     end
     love.audio.stop(obj["audio"])
@@ -64,7 +64,7 @@ function stop_obj_audio_offline(obj)
 end
 function stop_obj_audio_online(obj)
     if NETWORK ~= nil and SIMULATION.capture_events then
-        simulation_game_scene_events_emit({kind = "sfx_stop",obj = obj})
+        SIMULATION.events_emit({kind = "sfx_stop",obj = obj})
         return
     end
     love.audio.stop(obj["audio"])
