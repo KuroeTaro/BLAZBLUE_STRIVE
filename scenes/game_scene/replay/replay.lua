@@ -39,6 +39,39 @@ function M.start(meta)
     M.active = true
 end
 
+-- 离线/本地对战: 自主从当前输入表抓取本帧输入并记录
+function M.record_current()
+    if not M.active then
+        return
+    end
+    M.frame = M.frame + 1
+    local l = simulation_game_scene_input_bits_from_current_command("L")
+    local r = simulation_game_scene_input_bits_from_current_command("R")
+    M.lines[#M.lines + 1] = string.format("%d %d %d", M.frame, l or 0, r or 0)
+    if M.frame % 120 == 0 then
+        M.flush()
+    end
+end
+-- 本地对战主循环调用: match 模式才录, 首次自动开始
+function game_scene_replay_match_update()
+    if not game_mode_is_match() then
+        return
+    end
+    if not M.active then
+        M.start({
+            mode = GAME_MODE,
+            build = nil,
+            side = SIMULATION.local_side,
+            char_l = CHAR_SELECT_LR["L"],
+            char_r = CHAR_SELECT_LR["R"],
+            stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
+        })
+        if not M.active then
+            return
+        end
+    end
+    M.record_current()
+end
 function M.is_active()
     return M.active == true
 end

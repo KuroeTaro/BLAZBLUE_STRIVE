@@ -351,6 +351,7 @@ end
 -- main_update
 local function update_game_scene_main_offline()
     update_game_scene_core()
+    game_scene_replay_match_update()
     update_game_scene_presentation()
 end
 local function update_game_scene_main_online()
