@@ -4,7 +4,6 @@ require("__UNILIB.simulation.input")
 require("__UNILIB.simulation.events")
 require("__UNILIB.simulation.commands")
 require("__UNILIB.simulation.anim")
-
 local M = {
     -- input
     input_clear = UNI_LIB.simulation.input_clear,
@@ -35,7 +34,6 @@ local M = {
     anim_run = UNI_LIB.simulation.anim_run,
     command_execute = UNI_LIB.simulation.command_execute,
 }
-
 function UNI_LIB.simulation.init()
 	UNI_LIB.simulation.frame = 0
 	UNI_LIB.simulation.input = {L = {}, R = {}}

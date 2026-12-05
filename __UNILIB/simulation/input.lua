@@ -130,7 +130,7 @@ local function simulation_game_scene_input_apply_offline(frame)
             bits = UNI_LIB.simulation.input_frozen_side[side]
         end
         if DEV_MODE then
-            local dev_o = GAME_SCENE_DEV_OPTIONS
+            local dev_o = DEV_OPTIONS
             if dev_o ~= nil and dev_o.inputlog
             and frame >= dev_o.inputlog_from
             and frame <= dev_o.inputlog_to then
@@ -146,7 +146,7 @@ local function simulation_game_scene_input_apply_offline(frame)
     end
     input_trace_push(frame,trace_l or 0,trace_r or 0)
     if DEV_MODE then
-        if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.inputdump then
+        if DEV_OPTIONS ~= nil and DEV_OPTIONS.inputdump then
             UNI_LIB.simulation.input_use = UNI_LIB.simulation.input_use or {}
             UNI_LIB.simulation.input_use[#UNI_LIB.simulation.input_use + 1] =
                 string.format("%d %s %s", frame, tostring(trace_l or 0), tostring(trace_r or 0))
@@ -170,7 +170,7 @@ local function simulation_game_scene_input_apply_online(frame)
         end
         UNI_LIB.network.net:note_used(side,frame,bits)
         if DEV_MODE then
-            local dev_o = GAME_SCENE_DEV_OPTIONS
+            local dev_o = DEV_OPTIONS
             if dev_o ~= nil and dev_o.inputlog
             and frame >= dev_o.inputlog_from
             and frame <= dev_o.inputlog_to then
@@ -186,7 +186,7 @@ local function simulation_game_scene_input_apply_online(frame)
     end
     input_trace_push(frame,trace_l or 0,trace_r or 0)
     if DEV_MODE then
-        if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.inputdump then
+        if DEV_OPTIONS ~= nil and DEV_OPTIONS.inputdump then
             UNI_LIB.simulation.input_use = UNI_LIB.simulation.input_use or {}
             UNI_LIB.simulation.input_use[#UNI_LIB.simulation.input_use + 1] =
                 string.format("%d %s %s", frame, tostring(trace_l or 0), tostring(trace_r or 0))

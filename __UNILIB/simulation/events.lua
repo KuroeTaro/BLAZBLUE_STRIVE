@@ -1,7 +1,6 @@
 -- 仿真 -> 表现的事件队列
 -- 规则:
 --   音频: 只在本端"确认帧"播放一次, 回滚丢弃未确认帧的事件 -> 不会重复播放
---   VFX : 在仿真帧当场生成(位置正确), 回滚时按 "__frame" 删掉预测出来的对象
 SIMULATION_EVENT_LIST = SIMULATION_EVENT_LIST or {}
 function UNI_LIB.simulation.events_reset()
     SIMULATION_EVENT_LIST = {}
@@ -23,7 +22,7 @@ end
 function UNI_LIB.simulation.emit_sfx(sfx_obj)
     UNI_LIB.simulation.events_emit({kind = "sfx",obj = sfx_obj})
 end
-local function simulation_game_scene_events_play_sfx(sfx_obj)
+local function simulation_events_play_sfx(sfx_obj)
     if not sfx_obj or not sfx_obj["audio"] then
         return
     end
@@ -42,7 +41,7 @@ function UNI_LIB.simulation.events_confirm(frame)
             for i = 1,#list do
                 local event = list[i]
                 if event.kind == "sfx" then
-                    simulation_game_scene_events_play_sfx(event.obj)
+                    simulation_events_play_sfx(event.obj)
                 elseif event.kind == "sfx_stop" then
                     if event.obj and event.obj["audio"] then
                         love.audio.stop(event.obj["audio"])

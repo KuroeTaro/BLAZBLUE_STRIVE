@@ -9,11 +9,8 @@ end
 --   # mode=.. build=.. side=.. chars=L,R stage=..
 --   frame bitsL bitsR
 local M = {}
-
 local VERSION = 1
-
 local MAX_REPLAYS = 100
-
 -- 只保留最近 MAX_REPLAYS 场: 文件名按时间排序, 超出删最旧的
 local function prune_old_replays()
     local names = {}
@@ -28,7 +25,6 @@ local function prune_old_replays()
         love.filesystem.remove("replay/" .. names[i])
     end
 end
-
 function M.start(meta)
     M.active = false
     -- 只在 match 模式录制(离线对战/联机对战), 训练/回放/开发者模式不录
@@ -43,7 +39,6 @@ function M.start(meta)
     prune_old_replays()
     M.active = true
 end
-
 -- 记录一帧(由调用方提供最终输入; replay 不关心来源)
 function M.record_frame(bits_l, bits_r)
     if not M.active then
@@ -94,7 +89,6 @@ function M.finish()
     DEV_print(string.format("[replay] 已保存 %s (%d 帧)", M.path, (M.frame or 0) + 1))
     M.active = false
 end
-
 -- 组件注册: 其它模块通过这个全局使用 replay, 不再 require 本文件
 UNI_LIB.replay = M
 
