@@ -5679,7 +5679,7 @@ function state_gate_game_scene_char_RP_from_throw_success(
         self_side_obj_char["camera_x_shake_anim"],self_side_obj_char["camera_y_shake_anim"] =
         common_game_scene_nil_load_camear_shake_anim()
         self_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
-        game_scene_simulation_cmd_camera(self_side_obj_char,true)
+        simulation_game_scene_cmd_camera(self_side_obj_char,true)
         opponent_side_obj_char["state"] = "hurt"
         opponent_side_obj_char["pushbox_opponent_collision_active"] = true
         opponent_side_obj_char["physics_lock"] = false

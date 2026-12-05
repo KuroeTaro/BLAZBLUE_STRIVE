@@ -3,13 +3,13 @@
 --   音频: 只在本端"确认帧"播放一次, 回滚丢弃未确认帧的事件 -> 不会重复播放
 --   VFX : 在仿真帧当场生成(位置正确), 回滚时按 "__frame" 删掉预测出来的对象
 NETWORK_EVENT_LIST = NETWORK_EVENT_LIST or {}
-function game_scene_simulation_events_reset()
+function simulation_game_scene_events_reset()
     NETWORK_EVENT_LIST = {}
 end
-function game_scene_simulation_events_begin(frame)
+function simulation_game_scene_events_begin(frame)
     NETWORK_EVENT_LIST[frame] = {}
 end
-function game_scene_simulation_events_emit(event)
+function simulation_game_scene_events_emit(event)
     if not NETWORK.capture_events then
         return
     end
@@ -20,10 +20,10 @@ function game_scene_simulation_events_emit(event)
     end
     list[#list + 1] = event
 end
-function game_scene_simulation_emit_sfx(sfx_obj)
-    game_scene_simulation_events_emit({kind = "sfx",obj = sfx_obj})
+function simulation_game_scene_emit_sfx(sfx_obj)
+    simulation_game_scene_events_emit({kind = "sfx",obj = sfx_obj})
 end
-local function game_scene_simulation_events_play_sfx(sfx_obj)
+local function simulation_game_scene_events_play_sfx(sfx_obj)
     if not sfx_obj or not sfx_obj["audio"] then
         return
     end
@@ -32,7 +32,7 @@ local function game_scene_simulation_events_play_sfx(sfx_obj)
     love.audio.play(sfx_obj["audio"])
 end
 -- 确认到 frame: 播放 <= frame 的事件, 然后释放
-function game_scene_simulation_events_confirm(frame)
+function simulation_game_scene_events_confirm(frame)
     if not frame or frame <= (NETWORK.events_confirmed or 0) then
         return
     end
@@ -42,7 +42,7 @@ function game_scene_simulation_events_confirm(frame)
             for i = 1,#list do
                 local event = list[i]
                 if event.kind == "sfx" then
-                    game_scene_simulation_events_play_sfx(event.obj)
+                    simulation_game_scene_events_play_sfx(event.obj)
                 elseif event.kind == "sfx_stop" then
                     if event.obj and event.obj["audio"] then
                         love.audio.stop(event.obj["audio"])
@@ -54,7 +54,7 @@ function game_scene_simulation_events_confirm(frame)
     end
     NETWORK.events_confirmed = frame
 end
-function game_scene_simulation_events_discard_after(frame)
+function simulation_game_scene_events_discard_after(frame)
     for f in pairs(NETWORK_EVENT_LIST) do
         if f > frame then
             NETWORK_EVENT_LIST[f] = nil
@@ -62,14 +62,14 @@ function game_scene_simulation_events_discard_after(frame)
     end
     -- 注意: 不回收 events_confirmed —— 已经播出去的音效不能因为回滚再播一次
 end
-function game_scene_simulation_events_drop_until(frame)
+function simulation_game_scene_events_drop_until(frame)
     for f in pairs(NETWORK_EVENT_LIST) do
         if type(f) == "number" and f <= frame then
             NETWORK_EVENT_LIST[f] = nil
         end
     end
 end
-function game_scene_simulation_events_count(frame)
+function simulation_game_scene_events_count(frame)
     local list = NETWORK_EVENT_LIST[frame]
     if not list then
         return 0

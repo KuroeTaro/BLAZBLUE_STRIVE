@@ -5,7 +5,7 @@ end
 -- 按帧号索引的输入缓冲: 20 条指令压成 20 bit
 -- 输入只允许从 NETWORK.input[side][frame] 读, 仿真内部不再读键盘
 local input_bit = require("bit")
-local function game_scene_simulation_input_table_to_bits(command)
+local function simulation_game_scene_input_table_to_bits(command)
     local bits = 0
     for i = 1,20 do
         if command[INPUT_SYS_COMMAND_TABLE[i]] == 1 then
@@ -14,7 +14,7 @@ local function game_scene_simulation_input_table_to_bits(command)
     end
     return input_bit.tobit(bits)
 end
-local function game_scene_simulation_input_bits_to_table(bits,command)
+local function simulation_game_scene_input_bits_to_table(bits,command)
     for i = 1,20 do
         local mask = input_bit.lshift(1,i - 1)
         if input_bit.band(bits,mask) ~= 0 then
@@ -24,13 +24,13 @@ local function game_scene_simulation_input_bits_to_table(bits,command)
         end
     end
 end
-function game_scene_simulation_input_clear()
+function simulation_game_scene_input_clear()
     NETWORK.input = {L = {}, R = {}}
 end
-function game_scene_simulation_input_set(side,frame,bits)
+function simulation_game_scene_input_set(side,frame,bits)
     NETWORK.input[side][frame] = input_bit.tobit(bits)
 end
-function game_scene_simulation_input_get(side,frame)
+function simulation_game_scene_input_get(side,frame)
     local bits = NETWORK.input[side][frame]
     if bits ~= nil then
         return bits
@@ -66,7 +66,7 @@ local function network_bot_bits(side,frame)
     return 0
 end
 -- 采样本地真实输入(键盘/手柄) -> bit
-function game_scene_simulation_input_sample_local(side,frame)
+function simulation_game_scene_input_sample_local(side,frame)
     if NETWORK.bot ~= nil then
         local bits = network_bot_bits(side,frame)
         NETWORK.input[side][frame] = bits
@@ -80,7 +80,7 @@ function game_scene_simulation_input_sample_local(side,frame)
     if controller and controller[1] ~= "network" then
         get_input_sys_current_command(command,controller)
     end
-    local bits = game_scene_simulation_input_table_to_bits(command)
+    local bits = simulation_game_scene_input_table_to_bits(command)
     NETWORK.input[side][frame] = bits
     return bits
 end
@@ -88,7 +88,7 @@ end
 -- 回滚重算时这一步必须重放, 所以 STATE 也在快照根集里
 -- 输入轨迹环形缓冲(最近 300 帧), 用 kp0 落盘排查 hold 抖动
 local TRACE_MAX = 300
-local function game_scene_simulation_input_trace_push(frame,bits_l,bits_r)
+local function simulation_game_scene_input_trace_push(frame,bits_l,bits_r)
     if NETWORK.resimulating then
         return
     end
@@ -115,12 +115,12 @@ function network_dump_input_trace()
     print("[network] input trace written, lines=" .. tostring(#NETWORK.input_trace))
     return true
 end
-function game_scene_simulation_input_apply(frame)
+function simulation_game_scene_input_apply(frame)
     for _,side in ipairs({"L","R"}) do
         -- 第 0 帧之前统一按 0 处理
         local bits = 0
         if frame >= 0 then
-            bits = game_scene_simulation_input_get(side,frame)
+            bits = simulation_game_scene_input_get(side,frame)
         end
         if NETWORK.input_frozen_side and NETWORK.input_frozen_side[side] then
             bits = NETWORK.input_frozen_side[side]
@@ -137,11 +137,11 @@ function game_scene_simulation_input_apply(frame)
                 tostring(NETWORK.input[side][frame])))
         end
         local command = INPUT_SYS_CURRENT_COMMAND[side]
-        game_scene_simulation_input_bits_to_table(bits,command)
+        simulation_game_scene_input_bits_to_table(bits,command)
         state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE[side],command)
         if side == "L" then trace_l = bits else trace_r = bits end
     end
-    game_scene_simulation_input_trace_push(frame,trace_l or 0,trace_r or 0)
+    simulation_game_scene_input_trace_push(frame,trace_l or 0,trace_r or 0)
     if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.inputdump then
         NETWORK.input_use = NETWORK.input_use or {}
         NETWORK.input_use[#NETWORK.input_use + 1] =

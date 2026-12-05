@@ -15,8 +15,8 @@ function DEV_test_network_vfxtes_boot()
         network_enable(false)
     end
     for frame = 0,600 do
-        game_scene_simulation_input_set("L",frame,0)
-        game_scene_simulation_input_set("R",frame,0)
+        simulation_game_scene_input_set("L",frame,0)
+        simulation_game_scene_input_set("R",frame,0)
     end
 end
 function DEV_test_network_vfxtes_should_takeover()
@@ -106,15 +106,15 @@ function DEV_test_network_vfxtes_update()
     end
     -- 5P: 两边同时出招(测互相命中)
     if f >= 40 and f <= 44 then
-        game_scene_simulation_input_set("L",NETWORK.frame + 1,16)
-        game_scene_simulation_input_set("R",NETWORK.frame + 1,16)
+        simulation_game_scene_input_set("L",NETWORK.frame + 1,16)
+        simulation_game_scene_input_set("R",NETWORK.frame + 1,16)
     end
     -- 5S / 5H
     if f >= 70 and f <= 74 then
-        game_scene_simulation_input_set("L",NETWORK.frame + 1,32)
+        simulation_game_scene_input_set("L",NETWORK.frame + 1,32)
     end
     if f >= 100 and f <= 104 then
-        game_scene_simulation_input_set("L",NETWORK.frame + 1,128)
+        simulation_game_scene_input_set("L",NETWORK.frame + 1,128)
     end
     local prof_enabled = os.getenv("NETWORK_PROFILE") == "1"
     local t0 = prof_enabled and love.timer.getTime() or 0

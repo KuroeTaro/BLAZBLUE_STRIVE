@@ -184,9 +184,9 @@ function character_animator(
             key_frame_event()
         else
             -- 编译后的帧事件是纯数据 op 列表
-            local prev = game_scene_simulation_anim_locals_begin()
-            game_scene_simulation_anim_run(key_frame_event)
-            game_scene_simulation_anim_locals_end(prev)
+            local prev = simulation_game_scene_anim_locals_begin()
+            simulation_game_scene_anim_run(key_frame_event)
+            simulation_game_scene_anim_locals_end(prev)
         end
     end
 end
@@ -218,9 +218,9 @@ function stage_animator(
         if type(key_frame_event) == "function" then
             key_frame_event()
         else
-            local prev = game_scene_simulation_anim_locals_begin()
-            game_scene_simulation_anim_run(key_frame_event)
-            game_scene_simulation_anim_locals_end(prev)
+            local prev = simulation_game_scene_anim_locals_begin()
+            simulation_game_scene_anim_run(key_frame_event)
+            simulation_game_scene_anim_locals_end(prev)
         end
     end
 end
