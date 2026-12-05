@@ -1,7 +1,7 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
 local protocol = require("scenes.game_scene.network.protocol")
-local replay = require("scenes.game_scene.replay.replay")
+local replay = require("scenes.game_scene.replay.main")
 -- 开发者模块只在 DEV_MODE 加载; 发行模式完全不碰 dev 代码
 local dev_diag = nil
 if DEV_MODE then

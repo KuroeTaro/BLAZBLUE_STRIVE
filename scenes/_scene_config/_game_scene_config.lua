@@ -3,7 +3,7 @@
 SIMULATION = {}
 NETWORK = {}
 
-function init_simulation_offline()
+function init_simulation()
 	SIMULATION.frame = 0
 	SIMULATION.input = {L = {}, R = {}}
 	SIMULATION.input_trace = {}
@@ -21,23 +21,11 @@ function init_simulation_offline()
 	SIMULATION.fx_rng = nil
 	SIMULATION.math_random_installed = false
 end
+function init_simulation_offline()
+	init_simulation()
+end
 function init_simulation_online()
-	SIMULATION.frame = 0
-	SIMULATION.input = {L = {}, R = {}}
-	SIMULATION.input_trace = {}
-	SIMULATION.input_use = {}
-	SIMULATION.input_frozen_side = nil
-	SIMULATION.bot = nil
-	SIMULATION.resimulating = false
-	SIMULATION.capture_events = false
-	SIMULATION.sfx_play_count = 0
-	SIMULATION.events_confirmed = 0
-	SIMULATION.local_side = "L"
-	SIMULATION.remote_side = "R"
-	SIMULATION.rng_mode = "fx"
-	SIMULATION.sim_rng = nil
-	SIMULATION.fx_rng = nil
-	SIMULATION.math_random_installed = false
+	init_simulation()
 end
 function init_network()
 	NETWORK.enabled = false
@@ -56,6 +44,7 @@ function init_network()
 	NETWORK.root_scalar_names = {"SCENE_TIMER","obj_stage_game_scene_mid_collision_anchor"}
 	NETWORK.ready = false
 end
+
 -- collision
 COLLIDE_TICK = 16
 -- game_speed
