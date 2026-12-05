@@ -1,3 +1,8 @@
+local function DEV_print(...)
+    if DEV_MODE then
+        print(...)
+    end
+end
 function load_game_scene_common_obj()
     load_game_scene_announcer_HUD_obj()
     load_game_scene_obj_char_LP()
@@ -293,9 +298,7 @@ function preset_game_scene()
 end
 function preset_game_scene_offline()
     UNI_LIB.simulation.init()
-    if DEV_MODE then
-        print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
-    end
+    DEV_print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
     obj_UI_game_scene_black_solid[4] = 1
@@ -310,9 +313,7 @@ function preset_game_scene_offline()
 end
 function preset_game_scene_online()
     UNI_LIB.simulation.init()
-    if DEV_MODE then
-        print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
-    end
+    DEV_print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
     obj_UI_game_scene_black_solid[4] = 1

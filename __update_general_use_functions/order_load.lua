@@ -1,3 +1,8 @@
+local function DEV_print(...)
+    if DEV_MODE then
+        print(...)
+    end
+end
 -- 线程加载
 --   · 线程对象在第一次调用时一次建好:newThread 要读文件,放在任何线程开始读盘之前,
 --     否则后面每个 newThread 都要排在前面线程的大文件读取后面(旧版进 game_scene 时那一帧卡 5 秒)
@@ -67,9 +72,7 @@ function run_table_order_load()
                     end
                     ASSET_DATA[i]["__text"] = nil
                 end
-                if DEV_MODE then
-                    print(string.format("[thread] %2d %-56s %.2fs",i,THREAD_TABLE[i],now - THREAD_START_TIME[i]))
-                end
+                DEV_print(string.format("[thread] %2d %-56s %.2fs",i,THREAD_TABLE[i],now - THREAD_START_TIME[i]))
             end
         end
     end
@@ -143,9 +146,7 @@ end
 function common_read_text(path)
     local text = FILE_TEXT_CACHE[path]
     if text == nil then
-        if DEV_MODE then
-            print("[text] 没有预读,主线程读盘: " .. path)
-        end
+        DEV_print("[text] 没有预读,主线程读盘: " .. path)
         text = love.filesystem.read(path)
     end
     return text
