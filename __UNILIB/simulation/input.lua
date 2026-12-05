@@ -119,7 +119,7 @@ function UNI_LIB.simulation.dump_input_trace()
     print("[network] input trace written, lines=" .. tostring(#UNI_LIB.simulation.input_trace))
     return true
 end
-local function simulation_game_scene_input_apply_offline(frame)
+local function simulation_input_apply_offline(frame)
     for _,side in ipairs({"L","R"}) do
         -- 第 0 帧之前统一按 0 处理
         local bits = 0
@@ -158,7 +158,7 @@ local function simulation_game_scene_input_apply_offline(frame)
         end
     end
 end
-local function simulation_game_scene_input_apply_online(frame)
+local function simulation_input_apply_online(frame)
     for _,side in ipairs({"L","R"}) do
         -- 第 0 帧之前统一按 0 处理
         local bits = 0
@@ -200,8 +200,8 @@ local function simulation_game_scene_input_apply_online(frame)
 end
 function UNI_LIB.simulation.input_apply(frame)
     if not game_mode_is_online() then
-        simulation_game_scene_input_apply_offline(frame)
+        simulation_input_apply_offline(frame)
     else
-        simulation_game_scene_input_apply_online(frame)
+        simulation_input_apply_online(frame)
     end
 end

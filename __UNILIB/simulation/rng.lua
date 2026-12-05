@@ -1,6 +1,6 @@
 -- 确定性随机数(整数状态, 可快照)
 -- 用 LuaJIT 的 bit 库做 32 位运算, 结果与平台无关
-SIMULATION_GAME_SCENE_RNG_DEFAULT_SEED = 0x1F2E3D4C
+SIMULATION_RNG_DEFAULT_SEED = 0x1F2E3D4C
 local rng_bit = require("bit")
 local function rng_next(rng)
     -- xorshift32, 返回 [0,1)
@@ -28,9 +28,9 @@ local function rng_random(rng,a,b)
     return math.floor(r*(hi - lo + 1)) + lo
 end
 function UNI_LIB.simulation.rng_new(seed)
-    local s = rng_bit.tobit(seed or SIMULATION_GAME_SCENE_RNG_DEFAULT_SEED)
+    local s = rng_bit.tobit(seed or SIMULATION_RNG_DEFAULT_SEED)
     if s == 0 then
-        s = rng_bit.tobit(SIMULATION_GAME_SCENE_RNG_DEFAULT_SEED)
+        s = rng_bit.tobit(SIMULATION_RNG_DEFAULT_SEED)
     end
     return {s = s}
 end
@@ -48,7 +48,7 @@ local function random_active_rng()
     end
     return UNI_LIB.simulation.fx_rng
 end
-local function simulation_game_scene_random(a,b)
+local function simulation_random(a,b)
     return rng_random(random_active_rng(),a,b)
 end
 -- 表现流用帧号派生, 不推进判定流
@@ -60,7 +60,7 @@ function UNI_LIB.simulation.install_random()
     if game_mode_is_online() then
         UNI_LIB.simulation.math_random_installed = true
     end
-    math.random = simulation_game_scene_random
+    math.random = simulation_random
 end
 function UNI_LIB.simulation.snapshot_rng()
     return {
