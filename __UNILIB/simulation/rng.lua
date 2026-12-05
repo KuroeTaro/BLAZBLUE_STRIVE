@@ -1,7 +1,7 @@
 -- 确定性随机数(整数状态, 可快照)
 -- 用 LuaJIT 的 bit 库做 32 位运算, 结果与平台无关
-SIMULATION_RNG_DEFAULT_SEED = 0x1F2E3D4C
 local rng_bit = require("bit")
+local SIMULATION_RNG_DEFAULT_SEED = 0x1F2E3D4C
 local function rng_next(rng)
     -- xorshift32, 返回 [0,1)
     local x = rng.s

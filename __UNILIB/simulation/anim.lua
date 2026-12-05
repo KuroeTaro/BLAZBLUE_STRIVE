@@ -230,23 +230,6 @@ end
 function UNI_LIB.simulation.anim_locals_end(prev)
     anim_current_locals = prev
 end
--- 内联函数参数(function() ... end)会被编译成 op 列表 + 这个 thunk
--- 行为外置: 绑定对象后的 op 执行器(VFX/projectile 的 update 等)
--- 共享 upvalue 盒: 同一个 creator 里创建的方法共用一张表
-function UNI_LIB.simulation.behavior_fn(ops,self_obj,boxes)
-    return function()
-        local prev_self = anim_self
-        local prev_locals = anim_current_locals
-        local prev_boxes = anim_boxes
-        anim_self = self_obj
-        anim_boxes = boxes
-        anim_current_locals = {}
-        UNI_LIB.simulation.anim_run(ops)
-        anim_current_locals = prev_locals
-        anim_self = prev_self
-        anim_boxes = prev_boxes
-    end
-end
 function UNI_LIB.simulation.anim_fn(ops)
     local fn = function()
         local prev = anim_current_locals
@@ -269,4 +252,19 @@ function UNI_LIB.simulation.anim_run(ops)
     local result = anim_run_ops(ops)
     anim_boxes = prev_boxes
     return result
+end
+-- 函数机
+function UNI_LIB.simulation.behavior_fn(ops,self_obj,boxes)
+    return function()
+        local prev_self = anim_self
+        local prev_locals = anim_current_locals
+        local prev_boxes = anim_boxes
+        anim_self = self_obj
+        anim_boxes = boxes
+        anim_current_locals = {}
+        UNI_LIB.simulation.anim_run(ops)
+        anim_current_locals = prev_locals
+        anim_self = prev_self
+        anim_boxes = prev_boxes
+    end
 end
