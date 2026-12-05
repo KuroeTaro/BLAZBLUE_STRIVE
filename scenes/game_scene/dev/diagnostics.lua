@@ -12,7 +12,7 @@ local function dump_value(lines,prefix,v,depth)
     elseif t == "boolean" then
         lines[#lines + 1] = prefix .. "=(b)" .. tostring(v)
     elseif t == "table" and depth <= 8
-    and (depth == 0 or network_table_is_pure(v)) then
+    and (depth == 0 or GAME_SCENE_STATE.table_is_pure(v)) then
         for k,x in pairs(v) do
             local kt = (type(k) == "number") and "k" or "s"
             dump_value(lines,prefix .. "." .. kt .. tostring(k),x,depth + 1)
@@ -51,10 +51,10 @@ local function dump_snapshot(frame,side)
     local lines = snapshot_lines(world)
     for i,name in ipairs(NETWORK.root_object_names) do
         lines[#lines + 1] = string.format("HASHROOT.%s=%d", name,
-            network_hash_obj(world.objs[i] or {}))
+            GAME_SCENE_STATE.hash_obj(world.objs[i] or {}))
         if O.pairhash then
             for k,v in pairs(world.objs[i] or {}) do
-                local ph = network_hash_pair(k,v)
+                local ph = GAME_SCENE_STATE.hash_pair(k,v)
                 if ph ~= nil then
                     lines[#lines + 1] = string.format("PAIR.%s.%s=%d", name,
                         tostring(k), ph)
@@ -110,7 +110,7 @@ local function hash_roots_live()
         local name = NETWORK.root_object_names[i]
         local obj = _G[name]
         if obj ~= nil then
-            res[name] = network_hash_obj(obj)
+            res[name] = GAME_SCENE_STATE.hash_obj(obj)
         end
     end
     for i = 1,#NETWORK.root_scalar_names do
@@ -129,7 +129,7 @@ local function hash_roots_live()
             local list = char[table_name] or {}
             for j = 1,#list do
                 res[side .. "." .. table_name .. "[" .. j .. "]"] =
-                    network_hash_projectile(list[j])
+                    GAME_SCENE_STATE.hash_projectile(list[j])
             end
         end
     end
@@ -178,7 +178,7 @@ function DEV_before_snapshot(frame)
                         if t == "number" or t == "string" or t == "boolean" then
                             out[#out + 1] = string.format("%s.%s=%s", side,
                                 tostring(k), tostring(v))
-                        elseif t == "table" and network_table_is_pure(v) then
+                        elseif t == "table" and GAME_SCENE_STATE.table_is_pure(v) then
                             for k2,v2 in pairs(v) do
                                 local t2 = type(v2)
                                 if t2 == "number" or t2 == "string" or t2 == "boolean" then
@@ -207,13 +207,13 @@ function DEV_gc_per60(f)
         local out = {}
         for i,name in ipairs(NETWORK.root_object_names) do
             out[#out + 1] = string.format("%s=%08X", name,
-                network_hash_obj(world.objs[i] or {}) % 4294967296)
+                GAME_SCENE_STATE.hash_obj(world.objs[i] or {}) % 4294967296)
         end
         for _,side in ipairs({"L","R"}) do
             local list = world.proj[side] or {}
             for i,item in ipairs(list) do
                 out[#out + 1] = string.format("proj.%s.%d=%08X", side, i,
-                    network_hash_projectile(item) % 4294967296)
+                    GAME_SCENE_STATE.hash_projectile(item) % 4294967296)
             end
         end
         out[#out + 1] = "rng.sim=" .. tostring(world.rng.sim)

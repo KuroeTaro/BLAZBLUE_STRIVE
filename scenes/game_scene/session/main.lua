@@ -149,7 +149,7 @@ local function network_snapshot_projectiles()
             local list_snap = {}
             for i = 1,#list do
                 local obj = list[i]
-                list_snap[i] = {ref = obj,snap = network_snapshot_obj(obj)}
+                list_snap[i] = {ref = obj,snap = GAME_SCENE_STATE.snapshot_obj(obj)}
             end
             side_snap[table_name] = list_snap
         end
@@ -168,7 +168,7 @@ local function network_restore_projectiles(snap)
             end
             for i = 1,#list_snap do
                 local item = list_snap[i]
-                network_restore_obj(item.ref,item.snap)
+                GAME_SCENE_STATE.restore_obj(item.ref,item.snap)
                 list[i] = item.ref
             end
         end
@@ -185,7 +185,7 @@ local function network_snapshot_vfx()
             local list_snap = {}
             for i = 1,#list do
                 local obj = list[i]
-                list_snap[i] = {ref = obj,snap = network_snapshot_obj(obj)}
+                list_snap[i] = {ref = obj,snap = GAME_SCENE_STATE.snapshot_obj(obj)}
             end
             side_snap[table_name] = list_snap
         end
@@ -207,7 +207,7 @@ local function network_restore_vfx(snap)
             end
             for i = 1,#list_snap do
                 local item = list_snap[i]
-                network_restore_obj(item.ref,item.snap)
+                GAME_SCENE_STATE.restore_obj(item.ref,item.snap)
                 list[i] = item.ref
             end
         end
@@ -227,7 +227,7 @@ local function network_snapshot_world(frame)
         local name = NETWORK.root_object_names[i]
         local obj = _G[name]
         if obj ~= nil then
-            world.objs[i] = network_snapshot_obj(obj)
+            world.objs[i] = GAME_SCENE_STATE.snapshot_obj(obj)
         end
     end
     for i = 1,#NETWORK.root_scalar_names do
@@ -276,7 +276,7 @@ local function network_restore_world(world)
         local obj = _G[name]
         local snap = world.objs[i]
         if obj ~= nil and snap ~= nil then
-            network_restore_obj(obj,snap)
+            GAME_SCENE_STATE.restore_obj(obj,snap)
         end
     end
     for name,value in pairs(world.scalars) do
@@ -295,7 +295,7 @@ function network_hash_snapshot(world)
     for i = 1,#NETWORK.root_object_names do
         local snap = world.objs[i]
         if snap ~= nil then
-            h = session_bit.tobit(h + network_hash_obj(snap) + i)
+            h = session_bit.tobit(h + GAME_SCENE_STATE.hash_obj(snap) + i)
         end
     end
     -- 必须按固定顺序混合: pairs 顺序在不同进程可能不同, 两个及以上标量时
@@ -304,19 +304,19 @@ function network_hash_snapshot(world)
         local name = NETWORK.root_scalar_names[i]
         local value = world.scalars[name]
         if type(value) == "number" then
-            h = network_hash_number(h,value)
+            h = GAME_SCENE_STATE.hash_number(h,value)
         end
     end
     for _,side in ipairs({"L","R"}) do
         local list = world.proj[side]
         if list ~= nil then
             for j = 1,#list do
-                h = session_bit.tobit(h + network_hash_projectile(list[j]) + j*131)
+                h = session_bit.tobit(h + GAME_SCENE_STATE.hash_projectile(list[j]) + j*131)
             end
         end
     end
     if world.rng ~= nil and world.rng.sim ~= nil then
-        h = network_hash_mix(h,world.rng.sim)
+        h = GAME_SCENE_STATE.hash_mix(h,world.rng.sim)
     end
     return h
 end
@@ -325,13 +325,13 @@ function network_hash_world()
     for i = 1,#NETWORK.root_object_names do
         local obj = _G[NETWORK.root_object_names[i]]
         if obj ~= nil then
-            h = session_bit.tobit(h + network_hash_obj(obj) + i)
+            h = session_bit.tobit(h + GAME_SCENE_STATE.hash_obj(obj) + i)
         end
     end
     for i = 1,#NETWORK.root_scalar_names do
         local value = _G[NETWORK.root_scalar_names[i]]
         if type(value) == "number" then
-            h = network_hash_number(h,value)
+            h = GAME_SCENE_STATE.hash_number(h,value)
         end
     end
     for _,side in ipairs({"L","R"}) do
@@ -339,11 +339,11 @@ function network_hash_world()
         for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
             local list = char[table_name]
             for j = 1,#list do
-                h = session_bit.tobit(h + network_hash_projectile(list[j]) + j*131)
+                h = session_bit.tobit(h + GAME_SCENE_STATE.hash_projectile(list[j]) + j*131)
             end
         end
     end
-    h = network_hash_mix(h,SIMULATION.sim_rng.s)
+    h = GAME_SCENE_STATE.hash_mix(h,SIMULATION.sim_rng.s)
     return h
 end
 -- VFX: 记录生成帧, 回滚时删掉预测出来的对象
@@ -436,7 +436,7 @@ local function network_init()
     SIMULATION.fx_rng = simulation_game_scene_rng_new(0x24681357)
     network_build_roots()
     if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_shared then
-        print("[network] shared data aliases: " .. tostring(network_assert_no_shared_data()))
+        print("[network] shared data aliases: " .. tostring(GAME_SCENE_STATE.assert_no_shared_data()))
     end
     simulation_game_scene_install_random()
     network_wrap_fx_functions()
@@ -952,7 +952,7 @@ function network_hash_roots()
         local name = NETWORK.root_object_names[i]
         local obj = _G[name]
         if obj ~= nil then
-            res[name] = network_hash_obj(obj)
+            res[name] = GAME_SCENE_STATE.hash_obj(obj)
         end
     end
     return res
@@ -1000,13 +1000,13 @@ function network_audit_world()
             elseif t == "userdata" then
                 stats.userdata_refs = stats.userdata_refs + 1
             elseif t == "table" then
-                if network_key_is_container(k) then
+                if GAME_SCENE_STATE.key_is_container(k) then
                     for i = 1,#v do
                         visit_object(v[i])
                     end
                 elseif type(k) == "string" and k:find("animation",1,true) then
                     stats.animation_refs = stats.animation_refs + 1
-                elseif not network_table_is_pure(v) then
+                elseif not GAME_SCENE_STATE.table_is_pure(v) then
                     stats.object_refs = stats.object_refs + 1
                 end
             end

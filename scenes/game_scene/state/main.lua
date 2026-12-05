@@ -1,4 +1,5 @@
 -- 纯数据投影: 快照 / 恢复 / 哈希
+local M = {}
 -- 规则:
 --   number/string/boolean            -> 纯数据, 深拷贝
 --   纯表(无函数/无 userdata/无元表)  -> 深拷贝
@@ -10,8 +11,7 @@ local state_bit = require("bit")
 
 -- 设计约束: 角色/舞台字段不允许直接引用 *_data_* 全局表(box 类字段在赋值端已经复制)
 -- 这里只在开发期断言一次; 运行期恢复一律原地写, 不再逐表检查
-local network_key_is_behavior
-function network_assert_no_shared_data()
+function M.assert_no_shared_data()
     local data = setmetatable({},{__mode = "k"})
     local function rec(t,depth)
         if type(t) ~= "table" or depth > 6 or data[t] then
@@ -37,8 +37,8 @@ function network_assert_no_shared_data()
         if obj ~= nil then
             for k,v in pairs(obj) do
                 if type(v) == "table" and data[v]
-                and not network_key_is_behavior(k)
-                and not network_key_is_container(k) then
+                and not GAME_SCENE_STATE.key_is_behavior(k)
+                and not GAME_SCENE_STATE.key_is_container(k) then
                     bad = bad + 1
                     print(string.format("[network] shared data alias: %s.%s", root, tostring(k)))
                 end
@@ -62,13 +62,13 @@ NETWORK_CONTAINER_KEYS = {
 }
 -- 应用队列现在是纯数据命令(见 network/commands.lua), 不再按引用数组处理
 NETWORK_REF_LIST_KEYS = {}
-function network_key_is_container(k)
+function M.key_is_container(k)
     return type(k) == "string" and NETWORK_CONTAINER_KEYS[k] == true
 end
-local function network_key_is_ref_list(k)
+function M.key_is_ref_list(k)
     return type(k) == "string" and NETWORK_REF_LIST_KEYS[k] == true
 end
-function network_key_is_behavior(k)
+function M.key_is_behavior(k)
     if type(k) ~= "string" then
         return false
     end
@@ -80,7 +80,7 @@ function network_key_is_behavior(k)
     end
     return false
 end
-function network_table_is_pure(v,depth)
+function M.table_is_pure(v,depth)
     depth = depth or 0
     if depth > 6 then
         return false
@@ -101,7 +101,7 @@ function network_table_is_pure(v,depth)
         local tx = type(x)
         if tx == "number" or tx == "string" or tx == "boolean" then
         elseif tx == "table" then
-            if not network_table_is_pure(x,depth + 1) then
+            if not GAME_SCENE_STATE.table_is_pure(x,depth + 1) then
                 return false
             end
         else
@@ -111,7 +111,7 @@ function network_table_is_pure(v,depth)
     return true
 end
 -- 单个对象 -> 快照表
-function network_snapshot_obj(obj)
+function M.snapshot_obj(obj)
     local snap = {}
     for k,v in pairs(obj) do
         local t = type(v)
@@ -122,17 +122,17 @@ function network_snapshot_obj(obj)
             -- 否则会残留上一招的特效/动作
             snap[k] = v
         elseif t == "table" then
-            if network_key_is_container(k) then
+            if GAME_SCENE_STATE.key_is_container(k) then
                 -- 容器单独处理
-            elseif network_key_is_ref_list(k) then
+            elseif GAME_SCENE_STATE.key_is_ref_list(k) then
                 local list = {}
                 for i = 1,#v do
                     list[i] = v[i]
                 end
                 snap[k] = list
-            elseif network_key_is_behavior(k) then
+            elseif GAME_SCENE_STATE.key_is_behavior(k) then
                 snap[k] = v
-            elseif network_table_is_pure(v) then
+            elseif GAME_SCENE_STATE.table_is_pure(v) then
                 snap[k] = common_table_deepcopy(v)
             else
                 snap[k] = v
@@ -143,14 +143,14 @@ function network_snapshot_obj(obj)
 end
 -- 纯表原地恢复: 保留子表身份, 不把快照里的表直接挂到活对象上
 -- (否则下一帧仿真会写坏快照)
-local function network_restore_pure_table(dst,src)
+function M.restore_pure_table(dst,src)
     for k,v in pairs(src) do
         if type(v) == "table" then
             if type(dst[k]) == "table"
             and getmetatable(dst[k]) == nil
-            and network_table_is_pure(v)
+            and GAME_SCENE_STATE.table_is_pure(v)
             then
-                network_restore_pure_table(dst[k],v)
+                GAME_SCENE_STATE.restore_pure_table(dst[k],v)
             else
                 dst[k] = common_table_deepcopy(v)
             end
@@ -165,14 +165,14 @@ local function network_restore_pure_table(dst,src)
     end
 end
 -- 纯表原地恢复: 保留子表身份, 不破坏多引用(动画表被多处引用)
-local function network_restore_pure_in_place(dst,src)
+function M.restore_pure_in_place(dst,src)
     for k,v in pairs(src) do
         if type(v) == "table" then
             local dv = dst[k]
             if type(dv) == "table"
             and getmetatable(dv) == nil
             then
-                network_restore_pure_in_place(dv,v)
+                GAME_SCENE_STATE.restore_pure_in_place(dv,v)
             else
                 dst[k] = common_table_deepcopy(v)
             end
@@ -187,21 +187,21 @@ local function network_restore_pure_in_place(dst,src)
     end
 end
 -- 快照 -> 原地恢复(保持对象身份, 闭包捕获的 self 不会失效)
-function network_restore_obj(obj,snap)
+function M.restore_obj(obj,snap)
     for k,v in pairs(snap) do
         local restore_in_place = type(v) == "table"
-            and network_table_is_pure(v)
-            and not network_key_is_behavior(k)
-            and not network_key_is_ref_list(k)
+            and GAME_SCENE_STATE.table_is_pure(v)
+            and not GAME_SCENE_STATE.key_is_behavior(k)
+            and not GAME_SCENE_STATE.key_is_ref_list(k)
         if restore_in_place then
             local dst = obj[k]
             if type(dst) == "table" and getmetatable(dst) == nil then
                 -- 原地恢复: 动画表/子对象被多处引用时, 身份必须保持不变
-                network_restore_pure_in_place(dst,v)
+                GAME_SCENE_STATE.restore_pure_in_place(dst,v)
             else
                 obj[k] = common_table_deepcopy(v)
             end
-        elseif type(v) == "table" and network_key_is_ref_list(k) then
+        elseif type(v) == "table" and GAME_SCENE_STATE.key_is_ref_list(k) then
             local list = {}
             for i = 1,#v do
                 list[i] = v[i]
@@ -212,14 +212,14 @@ function network_restore_obj(obj,snap)
         end
     end
     for k,v in pairs(obj) do
-        if snap[k] == nil and not network_key_is_container(k) then
+        if snap[k] == nil and not GAME_SCENE_STATE.key_is_container(k) then
             local t = type(v)
             if t == "number" or t == "string" or t == "boolean" then
                 obj[k] = nil
             elseif t == "table" then
-                if network_key_is_ref_list(k) or network_key_is_behavior(k) then
+                if GAME_SCENE_STATE.key_is_ref_list(k) or GAME_SCENE_STATE.key_is_behavior(k) then
                     obj[k] = nil
-                elseif network_table_is_pure(v) then
+                elseif GAME_SCENE_STATE.table_is_pure(v) then
                     obj[k] = nil
                 else
                     -- 残留的对象引用(例如回滚前是 wallbreak, 现在不是)
@@ -232,41 +232,41 @@ end
 -- hash: 与 pairs 遍历顺序无关(对每一对 key/value 单独算, 再累加)
 -- 否则深拷贝出来的表内部 hash 顺序变了, 同样的内容会算出不同的值
 local HASH_SEED = 2166136261
-function network_hash_mix(h,v)
+function M.hash_mix(h,v)
     v = state_bit.tobit(v)
     h = state_bit.bxor(h,v)
     h = state_bit.tobit(state_bit.lshift(h,5) + state_bit.rshift(h,2) + h)
     return h
 end
-local function network_hash_string(h,text)
+function M.hash_string(h,text)
     for i = 1,#text do
-        h = network_hash_mix(h,text:byte(i))
+        h = GAME_SCENE_STATE.hash_mix(h,text:byte(i))
     end
     return h
 end
-function network_hash_number(h,v)
+function M.hash_number(h,v)
     -- 强制 32 位整数: 浮点累加会因 pairs 顺序产生不同结果
     local n = math.floor(v*4096 + 0.5) % 4294967296
-    return network_hash_mix(h,state_bit.tobit(n))
+    return GAME_SCENE_STATE.hash_mix(h,state_bit.tobit(n))
 end
-local function network_hash_value(h,value)
+function M.hash_value(h,value)
     local t = type(value)
     if t == "number" then
-        return network_hash_number(h,value)
+        return GAME_SCENE_STATE.hash_number(h,value)
     elseif t == "string" then
-        return network_hash_string(h,value)
+        return GAME_SCENE_STATE.hash_string(h,value)
     elseif t == "boolean" then
-        return network_hash_mix(h,value and 1 or 2)
+        return GAME_SCENE_STATE.hash_mix(h,value and 1 or 2)
     end
-    return network_hash_mix(h,3)
+    return GAME_SCENE_STATE.hash_mix(h,3)
 end
-local function network_hash_key(h,k)
+function M.hash_key(h,k)
     if type(k) == "number" then
-        return network_hash_number(h,k)
+        return GAME_SCENE_STATE.hash_number(h,k)
     end
-    return network_hash_string(h,tostring(k))
+    return GAME_SCENE_STATE.hash_string(h,tostring(k))
 end
-local function network_hash_table(hash,t,depth)
+function M.hash_table(hash,t,depth)
     depth = depth or 0
     if depth > 6 then
         return hash
@@ -274,15 +274,15 @@ local function network_hash_table(hash,t,depth)
     local acc = 0
     for k,v in pairs(t) do
         local pair_hash = HASH_SEED
-        pair_hash = network_hash_key(pair_hash,k)
+        pair_hash = GAME_SCENE_STATE.hash_key(pair_hash,k)
         if type(v) == "table" then
-            if network_table_is_pure(v) then
-                pair_hash = network_hash_table(pair_hash,v,depth + 1)
+            if GAME_SCENE_STATE.table_is_pure(v) then
+                pair_hash = GAME_SCENE_STATE.hash_table(pair_hash,v,depth + 1)
             else
                 pair_hash = nil -- 对象引用不进 hash
             end
         else
-            pair_hash = network_hash_value(pair_hash,v)
+            pair_hash = GAME_SCENE_STATE.hash_value(pair_hash,v)
         end
         if pair_hash ~= nil then
             acc = state_bit.tobit(acc + pair_hash)
@@ -306,13 +306,13 @@ NETWORK_HASH_IGNORE = {
     hit_VFX_dynamic_spawn_pos = true,
 }
 -- 单个 key/value 的 pair hash(排查用: 定位到底是哪个字段导致 hash 不同)
-function network_hash_pair(k,v)
+function M.hash_pair(k,v)
     local include = true
     if NETWORK_HASH_IGNORE[k] ~= nil then
         include = false
     end
-    if network_key_is_container(k) or network_key_is_behavior(k)
-    or network_key_is_ref_list(k) then
+    if GAME_SCENE_STATE.key_is_container(k) or GAME_SCENE_STATE.key_is_behavior(k)
+    or GAME_SCENE_STATE.key_is_ref_list(k) then
         include = false
     end
     if type(k) == "number" and k ~= 5 and k ~= 6 then
@@ -322,25 +322,25 @@ function network_hash_pair(k,v)
         return nil
     end
     local h = HASH_SEED
-    h = network_hash_key(h,k)
+    h = GAME_SCENE_STATE.hash_key(h,k)
     if type(v) == "table" then
-        if not network_table_is_pure(v) then
+        if not GAME_SCENE_STATE.table_is_pure(v) then
             return nil
         end
-        h = network_hash_table(h,v,0)
+        h = GAME_SCENE_STATE.hash_table(h,v,0)
     else
-        h = network_hash_value(h,v)
+        h = GAME_SCENE_STATE.hash_value(h,v)
     end
     return h
 end
-function network_hash_obj(obj)
+function M.hash_obj(obj)
     local acc = 0
     for k,v in pairs(obj) do
         local include = true
         if NETWORK_HASH_IGNORE[k] then
             include = false
         end
-        if network_key_is_container(k) or network_key_is_behavior(k) or network_key_is_ref_list(k) then
+        if GAME_SCENE_STATE.key_is_container(k) or GAME_SCENE_STATE.key_is_behavior(k) or GAME_SCENE_STATE.key_is_ref_list(k) then
             include = false
         end
         -- 顶层数字键 [1..8] 是 x/y/z/opacity/sx/sy/r/f: 只有 5(朝向) 和 6(y 缩放)
@@ -351,15 +351,15 @@ function network_hash_obj(obj)
         end
         if include then
             local pair_hash = HASH_SEED
-            pair_hash = network_hash_key(pair_hash,k)
+            pair_hash = GAME_SCENE_STATE.hash_key(pair_hash,k)
             if type(v) == "table" then
-                if network_table_is_pure(v) then
-                    pair_hash = network_hash_table(pair_hash,v,0)
+                if GAME_SCENE_STATE.table_is_pure(v) then
+                    pair_hash = GAME_SCENE_STATE.hash_table(pair_hash,v,0)
                 else
                     pair_hash = nil -- 对象引用不进 hash
                 end
             else
-                pair_hash = network_hash_value(pair_hash,v)
+                pair_hash = GAME_SCENE_STATE.hash_value(pair_hash,v)
             end
             if pair_hash ~= nil then
                 acc = state_bit.tobit(acc + pair_hash)
@@ -368,6 +368,11 @@ function network_hash_obj(obj)
     end
     return state_bit.tobit(acc)
 end
-function network_hash_projectile(obj)
-    return network_hash_obj(obj)
+function M.hash_projectile(obj)
+    return GAME_SCENE_STATE.hash_obj(obj)
 end
+
+-- 组件注册
+GAME_SCENE_STATE = M
+
+return M

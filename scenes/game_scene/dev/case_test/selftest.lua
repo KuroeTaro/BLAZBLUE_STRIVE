@@ -72,9 +72,9 @@ function DEV_test_network_selftest_run()
     do
         local st = INPUT_SYS_CURRENT_COMMAND_STATE
         local orig = st["L"]["left"]
-        local snap = network_snapshot_obj(st)
+        local snap = GAME_SCENE_STATE.snapshot_obj(st)
         st["L"]["left"] = "Holding"
-        network_restore_obj(st,snap)
+        GAME_SCENE_STATE.restore_obj(st,snap)
         check("input_sys_state restore",st["L"]["left"] == orig,
             "left=" .. tostring(st["L"]["left"]))
     end
