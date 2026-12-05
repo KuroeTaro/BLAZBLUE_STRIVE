@@ -2,7 +2,7 @@
 """
 检查 / 规范 Lua 注释中的空格：英文「标签型」注释内的空格统一替换为下划线。
 
-处理范围：scenes/ 与 update_general_use_functions/ 下所有 .lua 文件。
+处理范围：scenes/ 与 __update_general_use_functions/ 下所有 .lua 文件。
 
 规则：
 [1] 行注释 `--` 之后的内容（去掉首尾空白）若仅由 ASCII 字母/数字/下划线组成的单词构成、
@@ -36,7 +36,7 @@ import sys
 
 ROOT = r"H:\_love\BLAZBLUE_STRIVE"
 REPORT_PATH = os.path.join(ROOT, "tools", "comment_underscore_report.txt")
-TARGET_DIRS = ("scenes", "update_general_use_functions")
+TARGET_DIRS = ("scenes", "__update_general_use_functions")
 SKIP_DIRS = {".git", "build", "node_modules", "__pycache__"}
 
 # 单词 = ASCII 字母/数字/下划线

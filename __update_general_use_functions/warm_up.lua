@@ -2,7 +2,7 @@
 -- 很多东西「建好」之后,真正的工作要等到第一次用到才做,不提前做一次的话就卡在第一次用到的那一帧:
 --   · C 函数:代码页第一次执行时才从磁盘读进内存(冷文件缓存下要读盘)         -> init_warm_up
 --   · 纹理 / shader:上传 / 编译 / 链接被驱动拖到第一次绘制                   -> 加载流程里的暖机队列
--- 加载流程(update_general_use_functions/thread_load.lua 的 run_table_order_load)里:
+-- 加载流程(__update_general_use_functions/thread_load.lua 的 run_table_order_load)里:
 --   每一步 order_load 前后调 warm_up_record_begin / warm_up_record_end,
 --   暖机队列 WARM_UP_QUEUE 不空时每帧调一次 warm_up_queue_step,空了才执行下一步 order_load
 -- ---------------- 启动时的暖机 ----------------

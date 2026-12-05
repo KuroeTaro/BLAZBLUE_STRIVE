@@ -19,7 +19,7 @@ A. 代码内部的多余空格（必删，无歧义）  (9 处)
   scenes/load_scene/main_blocks.lua  (1 处)
         22:74   2 空格  |    audio_UI_SFX_load_scene_general_loading["audio"]:isPlaying() == false  and
 
-  update_general_use_functions/animator.lua  (2 处)
+  __update_general_use_functions/animator.lua  (2 处)
         45:48   2 空格  |    if anim_loop and current_time > anim_length  then
        122:7    2 空格  |    if  key_frame_bool ~= nil and anim["fix_type"] then
 

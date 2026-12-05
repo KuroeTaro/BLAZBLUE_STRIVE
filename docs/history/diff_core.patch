@@ -26,7 +26,7 @@ index 55f1b544..55f40cba 100644
 +		love.event.quit((ok and ok2) and 0 or 1)
 +		return
 +	end
- 	-- 启动时的暖机(见 update_general_use_functions/warm_up.lua)
+ 	-- 启动时的暖机(见 __update_general_use_functions/warm_up.lua)
  	init_warm_up()
  	-- 所有可调配置都在 scenes/_scene_config 下,启动时一次性全部加载
 @@ -128,7 +148,16 @@ function love.load()
@@ -90,10 +90,10 @@ index 55f1b544..55f40cba 100644
  		else
  			current_update_block()
  		end
-diff --git a/update_general_use_functions/animator.lua b/update_general_use_functions/animator.lua
+diff --git a/__update_general_use_functions/animator.lua b/__update_general_use_functions/animator.lua
 index f5105fe3..9432b568 100644
---- a/update_general_use_functions/animator.lua
-+++ b/update_general_use_functions/animator.lua
+--- a/__update_general_use_functions/animator.lua
++++ b/__update_general_use_functions/animator.lua
 @@ -178,9 +178,16 @@ function character_animator(
  )
      local f = obj_char[anim["prop_f"]]
@@ -133,10 +133,10 @@ index f5105fe3..9432b568 100644
      end
  end
  function get_stage_anim_end_state(
-diff --git a/update_general_use_functions/input_sys.lua b/update_general_use_functions/input_sys.lua
+diff --git a/__update_general_use_functions/input_sys.lua b/__update_general_use_functions/input_sys.lua
 index dad78abf..6301472d 100644
---- a/update_general_use_functions/input_sys.lua
-+++ b/update_general_use_functions/input_sys.lua
+--- a/__update_general_use_functions/input_sys.lua
++++ b/__update_general_use_functions/input_sys.lua
 @@ -68,8 +68,14 @@ function update_input()
      get_input_sys_current_command(INPUT_SYS_CURRENT_COMMAND["L"],INPUT_SYS_CURRENT_CONTROLLER["L"])
      get_input_sys_current_command(INPUT_SYS_CURRENT_COMMAND["R"],INPUT_SYS_CURRENT_CONTROLLER["R"])

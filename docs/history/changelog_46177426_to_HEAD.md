@@ -78,7 +78,7 @@
 - `tools/netplay/compile_animations.js` (+160/−0)
 - `scenes/game_scene/netplay/state.lua` (+55/−3)
 - `scenes/game_scene/netplay/selftest.lua` (+44/−6)
-- `update_general_use_functions/animator.lua` (+19/−6)
+- `__update_general_use_functions/animator.lua` (+19/−6)
 - `draw_general_use_functions.lua` (+4/−1)
 - ……另有 2 个文件
 
@@ -365,7 +365,7 @@
 
 日期 2026-12-02，1 个文件，+8 / −2
 
-- `update_general_use_functions/input_sys.lua` (+8/−2)
+- `__update_general_use_functions/input_sys.lua` (+8/−2)
 
 ### `da8350b7` game_scene: 角色特效 RNG 改成固定种子(跨机器一致, 可回放)
 

@@ -124,7 +124,7 @@ scenes/game_scene/stage/alpha.lua   (2 处)
   [L]   290:68               image_sprite_sheet_stage_game_scene_wallbreak_dynamic  = 
 
 ====================================================================================================
-update_general_use_functions/animator.lua   (1 处)
+__update_general_use_functions/animator.lua   (1 处)
 ====================================================================================================
 
   [R]   102:23           current_value =  current_value + current_delta

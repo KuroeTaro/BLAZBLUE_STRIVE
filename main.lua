@@ -2,7 +2,7 @@
 require("jit.opt").start("hotloop=1","hotexit=120")
 require("advance_require_functions")
 require("draw_general_use_functions")
-require_all_in_folder("update_general_use_functions")
+require_all_in_folder("__update_general_use_functions")
 require_all_in_folder("scenes/_scene_config")
 require_all_in_folder("scenes/load_scene")
 require_all_init_load_function()
@@ -97,7 +97,7 @@ function love.run()
 	end
 end
 function love.load()
-	-- 启动时的暖机(见 update_general_use_functions/warm_up.lua)
+	-- 启动时的暖机(见 __update_general_use_functions/warm_up.lua)
 	init_warm_up()
 	init_input()
 	-- read save data
