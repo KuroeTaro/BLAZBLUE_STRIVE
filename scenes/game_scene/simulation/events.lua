@@ -10,13 +10,13 @@ function simulation_game_scene_events_begin(frame)
     SIMULATION_EVENT_LIST[frame] = {}
 end
 function simulation_game_scene_events_emit(event)
-    if not NETWORK.capture_events then
+    if not SIMULATION.capture_events then
         return
     end
-    local list = SIMULATION_EVENT_LIST[NETWORK.frame]
+    local list = SIMULATION_EVENT_LIST[SIMULATION.frame]
     if not list then
         list = {}
-        SIMULATION_EVENT_LIST[NETWORK.frame] = list
+        SIMULATION_EVENT_LIST[SIMULATION.frame] = list
     end
     list[#list + 1] = event
 end
@@ -27,16 +27,16 @@ local function simulation_game_scene_events_play_sfx(sfx_obj)
     if not sfx_obj or not sfx_obj["audio"] then
         return
     end
-    NETWORK.sfx_play_count = (NETWORK.sfx_play_count or 0) + 1
+    SIMULATION.sfx_play_count = (SIMULATION.sfx_play_count or 0) + 1
     love.audio.stop(sfx_obj["audio"])
     love.audio.play(sfx_obj["audio"])
 end
 -- 确认到 frame: 播放 <= frame 的事件, 然后释放
 function simulation_game_scene_events_confirm(frame)
-    if not frame or frame <= (NETWORK.events_confirmed or 0) then
+    if not frame or frame <= (SIMULATION.events_confirmed or 0) then
         return
     end
-    for f = (NETWORK.events_confirmed or 0) + 1,frame do
+    for f = (SIMULATION.events_confirmed or 0) + 1,frame do
         local list = SIMULATION_EVENT_LIST[f]
         if list then
             for i = 1,#list do
@@ -52,7 +52,7 @@ function simulation_game_scene_events_confirm(frame)
             SIMULATION_EVENT_LIST[f] = nil
         end
     end
-    NETWORK.events_confirmed = frame
+    SIMULATION.events_confirmed = frame
 end
 function simulation_game_scene_events_discard_after(frame)
     for f in pairs(SIMULATION_EVENT_LIST) do

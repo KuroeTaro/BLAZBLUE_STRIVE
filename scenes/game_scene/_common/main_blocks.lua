@@ -20,11 +20,9 @@ local function update_game_scene_match_black_solid_pause_offline()
             obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
         )
         if not TRAINING_MODE_CONFIG["announcer"] then
-            GAME_SCENE_STATE = "black_solid_ease_in"
             current_update_block = update_game_scene_round_black_solid_ease_in
             common_game_scene_HUD_toggle_dynamic(1)
         else
-            GAME_SCENE_STATE = "annoucer_ease_in"
             current_update_block = update_game_scene_round_annoucer_ease_in
             common_game_scene_HUD_toggle_ease_in(1)
             play_obj_audio(audio_SFX_game_scene_common["annoucer_ease_in"])
@@ -46,11 +44,9 @@ local function update_game_scene_match_black_solid_pause_online()
             obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
         )
         if not TRAINING_MODE_CONFIG["announcer"] then
-            GAME_SCENE_STATE = "black_solid_ease_in"
             current_update_block = update_game_scene_round_black_solid_ease_in
             common_game_scene_HUD_toggle_dynamic(1)
         else
-            GAME_SCENE_STATE = "annoucer_ease_in"
             current_update_block = update_game_scene_round_annoucer_ease_in
             common_game_scene_HUD_toggle_ease_in(1)
             play_obj_audio(audio_SFX_game_scene_common["annoucer_ease_in"])
@@ -103,7 +99,6 @@ local function update_game_scene_round_black_solid_ease_in_offline()
     )
     then
         SCENE_TIMER = 0
-        GAME_SCENE_STATE = "main"
         reset_game_scene_HUD_log_connected()
         current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
@@ -125,7 +120,6 @@ local function update_game_scene_round_black_solid_ease_in_online()
     )
     then
         SCENE_TIMER = 0
-        GAME_SCENE_STATE = "main"
         reset_game_scene_HUD_log_connected()
         current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
@@ -226,7 +220,6 @@ local function update_game_scene_round_annoucer_ease_in_offline()
         state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
     elseif SCENE_TIMER == 180 then
         SCENE_TIMER = 0
-        GAME_SCENE_STATE = "main"
         -- 改变char_LP RP的状态到可运行
         reset_game_scene_HUD_log_connected()
         current_update_block = update_game_scene_main
@@ -319,7 +312,6 @@ local function update_game_scene_round_annoucer_ease_in_online()
         state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
     elseif SCENE_TIMER == 180 then
         SCENE_TIMER = 0
-        GAME_SCENE_STATE = "main"
         -- 改变char_LP RP的状态到可运行
         reset_game_scene_HUD_log_connected()
         current_update_block = update_game_scene_main
@@ -781,10 +773,10 @@ function update_game_scene_presentation_offline()
 end
 function update_game_scene_presentation_online()
     -- 表现层不允许消耗判定随机流
-    local prev_mode = NETWORK.rng_mode
-    NETWORK.rng_mode = "fx"
+    local prev_mode = SIMULATION.rng_mode
+    SIMULATION.rng_mode = "fx"
     update_game_scene_HUD()
-    NETWORK.rng_mode = prev_mode
+    SIMULATION.rng_mode = prev_mode
 end
 function update_game_scene_presentation()
     if game_mode_is_online() then

@@ -288,7 +288,7 @@ local function network_restore_world(world)
     simulation_game_scene_restore_rng(world.rng)
     network_restore_side_rng("L",world.side_rng.L)
     network_restore_side_rng("R",world.side_rng.R)
-    NETWORK.frame = world.frame
+    SIMULATION.frame = world.frame
 end
 -- 只对快照内容做 hash(不读活对象), 相同内容必然相同 hash
 function network_hash_snapshot(world)
@@ -409,10 +409,10 @@ local function network_wrap_fx_functions()
         and name:sub(1,10) == "insert_VFX"
         then
             _G[name] = function(...)
-                local prev = NETWORK.rng_mode
-                NETWORK.rng_mode = "fx"
+                local prev = SIMULATION.rng_mode
+                SIMULATION.rng_mode = "fx"
                 local a,b,c,d = fn(...)
-                NETWORK.rng_mode = prev
+                SIMULATION.rng_mode = prev
                 return a,b,c,d
             end
         end
@@ -421,10 +421,10 @@ local function network_wrap_fx_functions()
         local fn = _G[name]
         if type(fn) == "function" then
             _G[name] = function()
-                local prev = NETWORK.rng_mode
-                NETWORK.rng_mode = "fx"
+                local prev = SIMULATION.rng_mode
+                SIMULATION.rng_mode = "fx"
                 fn()
-                NETWORK.rng_mode = prev
+                SIMULATION.rng_mode = prev
             end
         end
     end
@@ -457,6 +457,17 @@ local function network_init()
         ready = false,
         local_side = "L"
     }
+    SIMULATION.frame = 0
+    SIMULATION.local_side = "L"
+    SIMULATION.bot = nil
+    SIMULATION.resimulating = false
+    SIMULATION.input_trace = {}
+    SIMULATION.input_use = {}
+    SIMULATION.input_frozen_side = nil
+    SIMULATION.capture_events = false
+    SIMULATION.sfx_play_count = 0
+    SIMULATION.events_confirmed = 0
+    SIMULATION.rng_mode = "fx"
     simulation_game_scene_input_clear()
     simulation_game_scene_events_reset()
     NETWORK.sim_rng = simulation_game_scene_rng_new(0x13572468)
@@ -473,9 +484,9 @@ function network_enable(online)
     -- NETWORK 已在 network_scene_preset 的 network_init 里建好
     NETWORK.enabled = true
     NETWORK.online = online and true or false
-    NETWORK.frame = 0
+    SIMULATION.frame = 0
     NETWORK.confirmed_frame = 0
-    NETWORK.events_confirmed = 0
+    SIMULATION.events_confirmed = 0
     NETWORK.snapshot = {}
     NETWORK.hash = {}
     NETWORK.snap_hash = {}
@@ -491,9 +502,9 @@ local function network_step()
         and NETWORK_LINK.state == "replaying_full"
     if NETWORK.net ~= nil and not resync_replaying then
         local now = love.timer.getTime()
-        NETWORK.net:set_frame(NETWORK.frame)
+        NETWORK.net:set_frame(SIMULATION.frame)
         NETWORK.net:update(now)
-        NETWORK.net:apply_to(NETWORK.input, NETWORK.net.remote_side)
+        NETWORK.net:apply_to(SIMULATION.input, NETWORK.net.remote_side)
         if not NETWORK.net:started(now) then
             return
         end
@@ -503,27 +514,27 @@ local function network_step()
         if rb_target ~= nil and rb_target < 0 then
             rb_target = 0
         end
-        if rb_target ~= nil and rb_target <= NETWORK.frame then
-            local dist = NETWORK.frame - rb_target
+        if rb_target ~= nil and rb_target <= SIMULATION.frame then
+            local dist = SIMULATION.frame - rb_target
             if dist > (NETWORK.max_rb_dist or 0) then
                 NETWORK.max_rb_dist = dist
             end
-            if rb_target < NETWORK.frame - (NETWORK.max_snapshot or 10) - 1 then
+            if rb_target < SIMULATION.frame - (NETWORK.max_snapshot or 10) - 1 then
                 NETWORK.rollback_too_far = (NETWORK.rollback_too_far or 0) + 1
                 if NETWORK.rollback_too_far <= 5 then
                     print(string.format("[net] rollback beyond window target=%d cur=%d",
-                        rb_target, NETWORK.frame))
+                        rb_target, SIMULATION.frame))
                 end
             end
             if not network_rollback_to(rb_target) then
                 NETWORK.rollback_fail = (NETWORK.rollback_fail or 0) + 1
                 if NETWORK.rollback_fail <= 5 then
-                    print(string.format("[net] rollback fail target=%d cur=%d", rb, NETWORK.frame))
+                    print(string.format("[net] rollback fail target=%d cur=%d", rb, SIMULATION.frame))
                 end
             end
         end
     end
-    if NETWORK.frame == 0 and NETWORK.snapshot[0] == nil then
+    if SIMULATION.frame == 0 and NETWORK.snapshot[0] == nil then
         -- 开局重置判定随机流: 握手/过场期间任何消耗都不影响第 1 帧
         if NETWORK.net ~= nil then
             NETWORK.sim_rng = simulation_game_scene_rng_new(0x13572468)
@@ -532,11 +543,11 @@ local function network_step()
         -- 全量重同步需要回到第 0 帧, 这里单独留一份不被 GC 的初始快照
         NETWORK.initial_snapshot = NETWORK.snapshot[0]
     end
-    local frame = NETWORK.frame + 1
-    NETWORK.frame = frame
+    local frame = SIMULATION.frame + 1
+    SIMULATION.frame = frame
     if not NETWORK.input_frozen then
-        local side = NETWORK.local_side or "L"
-        local stored = NETWORK.input[side] and NETWORK.input[side][frame]
+        local side = SIMULATION.local_side or "L"
+        local stored = SIMULATION.input[side] and SIMULATION.input[side][frame]
         if stored ~= nil then
             -- 回滚重算: 必须沿用当时记录的输入, 不能重新采样现在的键盘,
             -- 否则历史输入会被改写, 表现为按住方向键时动作/动画反复切换
@@ -558,9 +569,9 @@ local function network_step()
         replay.record(frame, NETWORK.used_bits[frame][1], NETWORK.used_bits[frame][2])
     end
     simulation_game_scene_events_begin(frame)
-    NETWORK.capture_events = true
+    SIMULATION.capture_events = true
     update_game_scene_core()
-    NETWORK.capture_events = false
+    SIMULATION.capture_events = false
     network_stamp_vfx(frame)
     if DEV_enabled() then
         dev_diag.dev_after_step(frame)
@@ -573,7 +584,7 @@ local function network_step()
             return c and tostring(c[1]) or "nil"
         end
         print(string.format("[network] input match=%s local=%s controllerL=%s controllerR=%s",
-            tostring(NETWORK_MATCH_SIDE), tostring(NETWORK.local_side),
+            tostring(NETWORK_MATCH_SIDE), tostring(SIMULATION.local_side),
             ctrl_name("L"), ctrl_name("R")))
     end
     if DEV_enabled() then
@@ -717,17 +728,17 @@ local function network_hash_u32(frame)
 end
 
 local function network_resync_send_req()
-    local h = network_hash_u32(NETWORK.frame)
+    local h = network_hash_u32(SIMULATION.frame)
     if h == nil then
         return
     end
-    network_send_pkt(protocol.pkt_resync_req(NETWORK.net:next_seq(), NETWORK.frame, h))
+    network_send_pkt(protocol.pkt_resync_req(NETWORK.net:next_seq(), SIMULATION.frame, h))
 end
 
 -- 对方在对齐帧 frame: 若我这一帧的 hash 一致, 负责把之后的输入补给它
 local function network_resync_on_req(frame, hash)
     local link = NETWORK_LINK
-    local mine = NETWORK.frame
+    local mine = SIMULATION.frame
     local my_hash = network_hash_u32(frame)
     if my_hash == nil or my_hash ~= hash then
         print(string.format("[net] 增量对齐失败: 帧 %d 状态不一致 local=%s remote=%s, 转全量重同步",
@@ -770,8 +781,8 @@ local function network_resync_on_input(from, hash, entries)
     end
     for i,bits in ipairs(entries) do
         local f = from + i
-        NETWORK.input["L"][f] = bits[1]
-        NETWORK.input["R"][f] = bits[2]
+        SIMULATION.input["L"][f] = bits[1]
+        SIMULATION.input["R"][f] = bits[2]
     end
     link.state = "resyncing"
     link.target = from + #entries
@@ -799,7 +810,7 @@ end
 function network_resync_on_reset_req()
     local link = NETWORK_LINK
     link.state = "serving_full"
-    link.full_to = NETWORK.frame
+    link.full_to = SIMULATION.frame
     link.last_full_send = nil
     print(string.format("[net] 全量重同步: 发送 1..%d 的输入", link.full_to))
 end
@@ -821,9 +832,9 @@ local function network_resync_on_reset(from, to, entries)
             return
         end
         network_restore_world(NETWORK.initial_snapshot)
-        NETWORK.frame = 0
-        NETWORK.input["L"] = {}
-        NETWORK.input["R"] = {}
+        SIMULATION.frame = 0
+        SIMULATION.input["L"] = {}
+        SIMULATION.input["R"] = {}
         NETWORK.used_bits = {}
         NETWORK.hash = {}
         NETWORK.snap_hash = {}
@@ -862,9 +873,9 @@ local function network_poll_only()
         return
     end
     local now = love.timer.getTime()
-    NETWORK.net:set_frame(NETWORK.frame)
+    NETWORK.net:set_frame(SIMULATION.frame)
     NETWORK.net:update(now)
-    NETWORK.net:apply_to(NETWORK.input, NETWORK.net.remote_side)
+    NETWORK.net:apply_to(SIMULATION.input, NETWORK.net.remote_side)
 end
 
 -- 是否处于断线后的重同步阶段(此时不能把快速重播画给玩家)
@@ -890,7 +901,7 @@ local function network_step_with_catchup()
     end
     -- 对方输入领先太多时, 一帧内多跑几步追上去(最多 8 步)
     local caught = 0
-    while caught < 8 and (NETWORK.net.remote_max or 0) - NETWORK.frame > 2 do
+    while caught < 8 and (NETWORK.net.remote_max or 0) - SIMULATION.frame > 2 do
         network_step()
         caught = caught + 1
     end
@@ -991,31 +1002,31 @@ function network_update()
     -- 全量重同步: 从第 0 帧用对方输入重算
     if link.state == "replaying_full" then
         network_poll_only()
-        local target = link.full_to or NETWORK.frame
+        local target = link.full_to or SIMULATION.frame
         local n = 0
-        while NETWORK.frame < target do
-            local nf = NETWORK.frame + 1
+        while SIMULATION.frame < target do
+            local nf = SIMULATION.frame + 1
             local b = link.full_log and link.full_log[nf]
             if b == nil then
                 break
             end
-            NETWORK.input["L"][nf] = b[1]
-            NETWORK.input["R"][nf] = b[2]
+            SIMULATION.input["L"][nf] = b[1]
+            SIMULATION.input["R"][nf] = b[2]
             network_step()
             n = n + 1
         end
-        if NETWORK.frame >= target then
+        if SIMULATION.frame >= target then
             link.state = "connected"
             link.since = 0
             link.pending_resume = true
             link.full_log = nil
             link.replay_started = nil
             -- 对齐后清掉网络层遗留的帧号/回滚请求, 避免立刻又触发回滚
-            NETWORK.net:set_frame(NETWORK.frame)
-            NETWORK.net.remote_max = NETWORK.frame
+            NETWORK.net:set_frame(SIMULATION.frame)
+            NETWORK.net.remote_max = SIMULATION.frame
             NETWORK.net.rollback_frame = nil
-            network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), NETWORK.frame))
-            print(string.format("[net] 全量重同步完成: 帧 %d", NETWORK.frame))
+            network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), SIMULATION.frame))
+            print(string.format("[net] 全量重同步完成: 帧 %d", SIMULATION.frame))
         end
         return
     end
@@ -1023,19 +1034,19 @@ function network_update()
     -- 重同步中: 用收到的输入逐帧重算, 追平后恢复
     if link.state == "resyncing" then
         network_poll_only()
-        local target = link.target or NETWORK.frame
+        local target = link.target or SIMULATION.frame
         local n = 0
-        while NETWORK.frame < target do
+        while SIMULATION.frame < target do
             network_step()
             n = n + 1
         end
-        if NETWORK.frame >= target then
+        if SIMULATION.frame >= target then
             link.state = "connected"
             link.since = 0
             link.pending_resume = true
             link.serve = nil
-            network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), NETWORK.frame))
-            print(string.format("[net] resync 完成: 追到帧 %d", NETWORK.frame))
+            network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), SIMULATION.frame))
+            print(string.format("[net] resync 完成: 追到帧 %d", SIMULATION.frame))
         end
         return
     end
@@ -1052,7 +1063,7 @@ function network_update()
             return
         end
         -- 预测超过 9 帧就停住等真实包(收到后走回滚), 不再继续预测
-        if NETWORK.frame - (NETWORK.net.remote_max or 0) > 9 then
+        if SIMULATION.frame - (NETWORK.net.remote_max or 0) > 9 then
             return
         end
         network_step_with_catchup()
@@ -1083,7 +1094,7 @@ function network_update()
     end
 end
 function network_snapshot_gc()
-    local oldest = NETWORK.frame - NETWORK.max_snapshot
+    local oldest = SIMULATION.frame - NETWORK.max_snapshot
     if oldest <= 0 then
         return
     end
@@ -1102,7 +1113,7 @@ function network_snapshot_gc()
             end
             NETWORK.snapshot[f] = nil
             NETWORK.hash[f] = nil
-            if f < NETWORK.frame - 2000 then
+            if f < SIMULATION.frame - 2000 then
                 NETWORK.snap_hash[f] = nil
             end
         end
@@ -1117,14 +1128,14 @@ function network_restore_frame(target)
     simulation_game_scene_events_discard_after(target)
     network_restore_world(world)
     network_remove_vfx_after(target)
-    NETWORK.frame = target
+    SIMULATION.frame = target
     return true
 end
 -- 从当前帧往后重算到 to(含)
 function network_resim_frames(from,to)
-    NETWORK.resimulating = true
+    SIMULATION.resimulating = true
     for frame = from + 1,to do
-        NETWORK.frame = frame
+        SIMULATION.frame = frame
         simulation_game_scene_fx_rng_reseed(frame,0)
         simulation_game_scene_input_apply(frame)
         -- 重算也要刷新 used_bits: 全量重同步/回放依赖"最终状态用的那一组输入"
@@ -1133,9 +1144,9 @@ function network_resim_frames(from,to)
             simulation_game_scene_input_get("R",frame),
         }
         simulation_game_scene_events_begin(frame)
-        NETWORK.capture_events = true
+        SIMULATION.capture_events = true
         update_game_scene_core()
-        NETWORK.capture_events = false
+        SIMULATION.capture_events = false
         network_stamp_vfx(frame)
         NETWORK.last_event_count = simulation_game_scene_events_count(frame)
         NETWORK.hash[frame] = network_hash_world()
@@ -1146,12 +1157,12 @@ function network_resim_frames(from,to)
         end
         NETWORK.resim_frame_count = NETWORK.resim_frame_count + 1
     end
-    NETWORK.resimulating = false
-    simulation_game_scene_events_drop_until(NETWORK.events_confirmed or 0)
+    SIMULATION.resimulating = false
+    simulation_game_scene_events_drop_until(SIMULATION.events_confirmed or 0)
 end
 -- 回滚到 target 并重算回原来的当前帧
 function network_rollback_to(target)
-    local last = NETWORK.frame
+    local last = SIMULATION.frame
     if not network_restore_frame(target) then
         return false
     end
@@ -1178,7 +1189,7 @@ function network_poll()
     end
     local now = love.timer.getTime()
     NETWORK.net:update(now)
-    NETWORK.net:apply_to(NETWORK.input, NETWORK.net.remote_side)
+    NETWORK.net:apply_to(SIMULATION.input, NETWORK.net.remote_side)
 end
 -- 场景 preset 时调用: 重建根集/随机流
 -- 回放入口(场景 unload 时调用)
@@ -1299,7 +1310,7 @@ function network_net_start_from_env()
         if h == nil then
             return
         end
-        if frame > NETWORK.frame - (NETWORK.max_snapshot or 120) - 1 then
+        if frame > SIMULATION.frame - (NETWORK.max_snapshot or 120) - 1 then
             return
         end
         local local_hash = math.floor(h) % 4294967296
@@ -1313,7 +1324,7 @@ function network_net_start_from_env()
     end
     net:set_latency(NETWORK_OPTIONS.latency_ms)
     if NETWORK_OPTIONS.bot then
-        NETWORK.bot = true
+        SIMULATION.bot = true
     end
     NETWORK.net = net
     -- 断线重连: 帧对齐/全量重同步回调
@@ -1323,7 +1334,7 @@ function network_net_start_from_env()
     net.on_resync_reset_req = network_resync_on_reset_req
     net.on_resync_reset = network_resync_on_reset
     NETWORK.online = true
-    NETWORK.local_side = side
+    SIMULATION.local_side = side
     -- 关键: 游戏自己的控制器分配用的是 NETWORK_MATCH_SIDE(默认写死 "L"),
     -- 非 L 侧会把键盘分配给对面, 本地这边拿到的是 {"network"} 控制器,
     -- 采样出来就是 0/残值, 表现为 hold 指令一帧按下一帧松开

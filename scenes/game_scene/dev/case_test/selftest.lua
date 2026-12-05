@@ -6,7 +6,7 @@ function DEV_test_network_selftest_boot()
     NETWORK.max_snapshot = 200
     NETWORK.selftest = {started = false,done = false,report = {},fail_count = 0}
     NETWORK.input_frozen = true
-    NETWORK.local_side = "L"
+    SIMULATION.local_side = "L"
     NETWORK.online = false
     DEV_DEBUG_TRAINNING_TOGGLE = false
     for frame = 0,1200 do
@@ -82,7 +82,7 @@ function DEV_test_network_selftest_run()
     for _ = 1,40 do
         network_update()
     end
-    local base = NETWORK.frame
+    local base = SIMULATION.frame
     local base_hash = NETWORK.hash[base]
     local base_roots = network_hash_roots()
     check("settle",base > 30,string.format(
@@ -96,7 +96,7 @@ function DEV_test_network_selftest_run()
     local vfx_counts = {}
     local trigger = base + 4
     for _ = 1,20 do
-        local frame = NETWORK.frame + 1
+        local frame = SIMULATION.frame + 1
         if frame == trigger then
             common_game_scene_apply_wallbreak(
                 obj_char_game_scene_char_LP,obj_char_game_scene_char_RP,1
@@ -107,8 +107,8 @@ function DEV_test_network_selftest_run()
         sfx_counts[frame] = NETWORK.last_event_count or 0
         vfx_counts[frame] = network_count_vfx()
     end
-    local last = NETWORK.frame
-    local sfx_after_A = NETWORK.sfx_play_count
+    local last = SIMULATION.frame
+    local sfx_after_A = SIMULATION.sfx_play_count
     check("wallbreak triggered",obj_stage_game_scene_main["state"] == "wallbreak",
         string.format("frame=%d state=%s",last,obj_stage_game_scene_main["state"]))
     -- 2) wallbreak 中途恢复 + 重算
@@ -174,8 +174,8 @@ function DEV_test_network_selftest_run()
         string.format("state=%s hash_changed=%s",obj_stage_game_scene_main["state"],tostring(diverged)))
     check("replay determinism",same_all,all_bad or string.format("%d frames",last - base))
     check("replay vfx/sfx count",same_count,"per-frame match")
-    check("no duplicate audio",NETWORK.sfx_play_count == sfx_after_A,
-        string.format("after rollback %d -> %d",sfx_after_A,NETWORK.sfx_play_count))
+    check("no duplicate audio",SIMULATION.sfx_play_count == sfx_after_A,
+        string.format("after rollback %d -> %d",sfx_after_A,SIMULATION.sfx_play_count))
     -- 5) 战斗: 近身 5P 命中
     for _ = 1,10 do
         network_update()
@@ -189,7 +189,7 @@ function DEV_test_network_selftest_run()
     local vfx2 = {}
     local max_vfx = 0
     for _ = 1,24 do
-        local frame = NETWORK.frame + 1
+        local frame = SIMULATION.frame + 1
         simulation_game_scene_input_set("L",frame,16) -- P
         simulation_game_scene_input_set("R",frame,0)
         network_update()
@@ -199,7 +199,7 @@ function DEV_test_network_selftest_run()
             max_vfx = vfx2[frame]
         end
     end
-    local last2 = NETWORK.frame
+    local last2 = SIMULATION.frame
     check("combat produced vfx",max_vfx > 0,string.format("max_vfx=%d",max_vfx))
     local roll2 = last2 - 10
     network_restore_frame(roll2)
@@ -252,11 +252,11 @@ function DEV_test_network_selftest_run()
     for _ = 1,10 do
         network_update()
     end
-    local base3 = NETWORK.frame
+    local base3 = SIMULATION.frame
     local script = {16,32,64,128,272,512,8192,4096,20,22,18,17}
     local hashes3 = {}
     for i = 1,120 do
-        local frame = NETWORK.frame + 1
+        local frame = SIMULATION.frame + 1
         local slot = (math.floor((i - 1)/6) % #script) + 1
         local phase_in_slot = (i - 1) % 6
         local bits = 0
@@ -268,7 +268,7 @@ function DEV_test_network_selftest_run()
         network_update()
         hashes3[frame] = NETWORK.hash[frame]
     end
-    local last3 = NETWORK.frame
+    local last3 = SIMULATION.frame
     local roll3 = base3 + 60
     network_restore_frame(roll3)
     network_resim_frames(roll3,last3)
@@ -295,7 +295,7 @@ function DEV_test_network_selftest_run()
     DEV_test_network_selftest_log(string.format(
         "rollbacks=%d resim_frames=%d roots=%d vfx=%d sfx_played=%d",
         NETWORK.rollback_count,NETWORK.resim_frame_count,
-        #NETWORK.root_object_names,network_count_vfx(),NETWORK.sfx_play_count
+        #NETWORK.root_object_names,network_count_vfx(),SIMULATION.sfx_play_count
     ))
     DEV_test_network_selftest_log(string.format("RESULT pass=%d fail=%d",pass,fail))
     NETWORK.selftest.fail_count = fail

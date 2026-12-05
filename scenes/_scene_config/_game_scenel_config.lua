@@ -1,4 +1,20 @@
 -- game_scene
+-- 仿真状态容器(离线/联机共用)
+SIMULATION = {
+	frame = 0,
+	input = {L = {}, R = {}},
+	input_trace = {},
+	input_use = {},
+	input_frozen_side = nil,
+	bot = nil,
+	resimulating = false,
+	capture_events = false,
+	sfx_play_count = 0,
+	events_confirmed = 0,
+	local_side = "L",
+	rng_mode = "fx"
+}
+
 
 -- collision
 COLLIDE_TICK = 16
@@ -8,8 +24,6 @@ GAME_SPEED_APPLY_FIELD_NAME_TABLE = {
 	"game_speed_abnormal_realtime_countdown",
 	"game_speed_force_0_countdown","game_speed_force_1_countdown"
 }
--- scene_state
-GAME_SCENE_STATE = "main"
 -- train_mode
 TRAINING_MODE_CONFIG = {}
 TRAINING_MODE_CONFIG["announcer"] = false
@@ -28,11 +42,6 @@ WIN_MARK["R"] = 0
 MATCH_POINT = {}
 MATCH_POINT["L"] = 0
 MATCH_POINT["R"] = 0
-LOG_NETWORK_ON_STATE = {
-    ease_in = true,
-    connecting = true,
-    disconnected = true
-}
 CHARACTER_VISUAL_FRONT = "L"
 -- collision
 COLLSION_CONER_IN_STATE = {

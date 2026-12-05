@@ -91,8 +91,8 @@ local function state_dump(frame,side)
         end
     end
     for f = frame - 6,frame + 6 do
-        lines[#lines + 1] = string.format("input.L.%d=%s",f,tostring(NETWORK.input["L"][f]))
-        lines[#lines + 1] = string.format("input.R.%d=%s",f,tostring(NETWORK.input["R"][f]))
+        lines[#lines + 1] = string.format("input.L.%d=%s",f,tostring(SIMULATION.input["L"][f]))
+        lines[#lines + 1] = string.format("input.R.%d=%s",f,tostring(SIMULATION.input["R"][f]))
         if NETWORK.net ~= nil then
             lines[#lines + 1] = string.format("used.%d=%s",f,tostring(NETWORK.net.used[f]))
             lines[#lines + 1] = string.format("remote.%d=%s",f,tostring(NETWORK.net.remote_inputs[f]))
@@ -140,8 +140,8 @@ end
 function DEV_after_step(frame)
     if O.inputlog and frame >= O.inputlog_from and frame <= O.inputlog_to then
         print(string.format("[in] f=%d L=%s R=%s confirmed=%s cmdR_right=%s cmdR_left=%s",
-            frame, tostring(NETWORK.input["L"][frame]),
-            tostring(NETWORK.input["R"][frame]),
+            frame, tostring(SIMULATION.input["L"][frame]),
+            tostring(SIMULATION.input["R"][frame]),
             tostring(NETWORK.net and NETWORK.net.confirmed),
             tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"]),
             tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"])))
@@ -258,7 +258,7 @@ function DEV_gc(f)
     if O.inputdump then
         NETWORK.input_final = NETWORK.input_final or {}
         NETWORK.input_final[#NETWORK.input_final + 1] = string.format("%d %s %s", f,
-            tostring(NETWORK.input["L"][f]), tostring(NETWORK.input["R"][f]))
+            tostring(SIMULATION.input["L"][f]), tostring(SIMULATION.input["R"][f]))
         love.filesystem.write("inputsf_" ..
             tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
             table.concat(NETWORK.input_final,"\n"))
@@ -269,8 +269,8 @@ end
 function DEV_on_desync(f)
     local lines = {
         string.format("f=%d", f),
-        "inpL=" .. tostring(NETWORK.input["L"][f]),
-        "inpR=" .. tostring(NETWORK.input["R"][f]),
+        "inpL=" .. tostring(SIMULATION.input["L"][f]),
+        "inpR=" .. tostring(SIMULATION.input["R"][f]),
         "usedR=" .. tostring(NETWORK.net.used and NETWORK.net.used[f]),
         "remR=" .. tostring(NETWORK.net.remote_inputs and NETWORK.net.remote_inputs[f]),
         "confirmed=" .. tostring(NETWORK.confirmed_frame),

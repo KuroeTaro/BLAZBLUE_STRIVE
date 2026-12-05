@@ -9,7 +9,7 @@ function DEV_test_network_vfxtes_boot()
     print("[vfx test] save dir: " .. tostring(NETWORK_VFX_TEST.dir))
     DEV_DEBUG_TRAINNING_TOGGLE = false
     NETWORK.input_frozen = true
-    NETWORK.local_side = "L"
+    SIMULATION.local_side = "L"
     NETWORK.online = false
     if not NETWORK.enabled then
         network_enable(false)
@@ -106,15 +106,15 @@ function DEV_test_network_vfxtes_update()
     end
     -- 5P: 两边同时出招(测互相命中)
     if f >= 40 and f <= 44 then
-        simulation_game_scene_input_set("L",NETWORK.frame + 1,16)
-        simulation_game_scene_input_set("R",NETWORK.frame + 1,16)
+        simulation_game_scene_input_set("L",SIMULATION.frame + 1,16)
+        simulation_game_scene_input_set("R",SIMULATION.frame + 1,16)
     end
     -- 5S / 5H
     if f >= 70 and f <= 74 then
-        simulation_game_scene_input_set("L",NETWORK.frame + 1,32)
+        simulation_game_scene_input_set("L",SIMULATION.frame + 1,32)
     end
     if f >= 100 and f <= 104 then
-        simulation_game_scene_input_set("L",NETWORK.frame + 1,128)
+        simulation_game_scene_input_set("L",SIMULATION.frame + 1,128)
     end
     local prof_enabled = os.getenv("NETWORK_PROFILE") == "1"
     local t0 = prof_enabled and love.timer.getTime() or 0
