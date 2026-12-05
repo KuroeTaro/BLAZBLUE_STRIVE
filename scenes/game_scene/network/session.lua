@@ -221,7 +221,7 @@ local function network_snapshot_world(frame)
         scalars = {},
         proj = network_snapshot_projectiles(),
         vfx = network_snapshot_vfx(),
-        rng = network_snapshot_rng(),
+        rng = game_scene_simulation_snapshot_rng(),
         side_rng = {}
     }
     for i = 1,#NETWORK.root_object_names do
@@ -285,7 +285,7 @@ local function network_restore_world(world)
     end
     network_restore_vfx(world.vfx)
     network_restore_projectiles(world.proj)
-    network_restore_rng(world.rng)
+    game_scene_simulation_restore_rng(world.rng)
     network_restore_side_rng("L",world.side_rng.L)
     network_restore_side_rng("R",world.side_rng.R)
     NETWORK.frame = world.frame
@@ -457,15 +457,15 @@ local function network_init()
         ready = false,
         local_side = "L"
     }
-    network_input_clear()
-    network_events_reset()
-    NETWORK.sim_rng = network_rng_new(0x13572468)
-    NETWORK.fx_rng = network_rng_new(0x24681357)
+    game_scene_simulation_input_clear()
+    game_scene_simulation_events_reset()
+    NETWORK.sim_rng = game_scene_simulation_rng_new(0x13572468)
+    NETWORK.fx_rng = game_scene_simulation_rng_new(0x24681357)
     network_build_roots()
     if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_shared then
         print("[network] shared data aliases: " .. tostring(network_assert_no_shared_data()))
     end
-    network_install_random()
+    game_scene_simulation_install_random()
     network_wrap_fx_functions()
     NETWORK.ready = true
 end
@@ -479,10 +479,10 @@ function network_enable(online)
     NETWORK.snapshot = {}
     NETWORK.hash = {}
     NETWORK.snap_hash = {}
-    network_input_clear()
-    network_events_reset()
-    NETWORK.sim_rng = network_rng_new(0x13572468)
-    NETWORK.fx_rng = network_rng_new(0x24681357)
+    game_scene_simulation_input_clear()
+    game_scene_simulation_events_reset()
+    NETWORK.sim_rng = game_scene_simulation_rng_new(0x13572468)
+    NETWORK.fx_rng = game_scene_simulation_rng_new(0x24681357)
 end
 -- 推进一帧(唯一入口)
 local function network_step()
@@ -526,7 +526,7 @@ local function network_step()
     if NETWORK.frame == 0 and NETWORK.snapshot[0] == nil then
         -- 开局重置判定随机流: 握手/过场期间任何消耗都不影响第 1 帧
         if NETWORK.net ~= nil then
-            NETWORK.sim_rng = network_rng_new(0x13572468)
+            NETWORK.sim_rng = game_scene_simulation_rng_new(0x13572468)
         end
         NETWORK.snapshot[0] = network_snapshot_world(0)
         -- 全量重同步需要回到第 0 帧, 这里单独留一份不被 GC 的初始快照
@@ -541,23 +541,23 @@ local function network_step()
             -- 回滚重算: 必须沿用当时记录的输入, 不能重新采样现在的键盘,
             -- 否则历史输入会被改写, 表现为按住方向键时动作/动画反复切换
         else
-            local bits = network_input_sample_local(side,frame)
+            local bits = game_scene_simulation_input_sample_local(side,frame)
             if NETWORK.net ~= nil then
                 NETWORK.net:send_input(frame,bits)
             end
         end
     end
-    network_fx_rng_reseed(frame,0)
-    network_input_apply(frame)
+    game_scene_simulation_fx_rng_reseed(frame,0)
+    game_scene_simulation_input_apply(frame)
     -- 记录本帧实际参与仿真的输入(含预测值): 重连重同步和回放都用这一份
     NETWORK.used_bits[frame] = {
-        network_input_get("L",frame),
-        network_input_get("R",frame),
+        game_scene_simulation_input_get("L",frame),
+        game_scene_simulation_input_get("R",frame),
     }
     if replay.is_active() then
         replay.record(frame, NETWORK.used_bits[frame][1], NETWORK.used_bits[frame][2])
     end
-    network_events_begin(frame)
+    game_scene_simulation_events_begin(frame)
     NETWORK.capture_events = true
     update_game_scene_core()
     NETWORK.capture_events = false
@@ -565,7 +565,7 @@ local function network_step()
     if DEV_enabled() then
         dev_diag.dev_after_step(frame)
     end
-    NETWORK.last_event_count = network_events_count(frame)
+    NETWORK.last_event_count = game_scene_simulation_events_count(frame)
     NETWORK.hash[frame] = network_hash_world()
     if frame == 1 then
         local function ctrl_name(side)
@@ -593,8 +593,8 @@ local function network_step()
             confirmed = frame
         end
         NETWORK.confirmed_frame = confirmed
-        network_events_confirm(confirmed)
-        network_events_drop_until(confirmed)
+        game_scene_simulation_events_confirm(confirmed)
+        game_scene_simulation_events_drop_until(confirmed)
         -- 校验边界要取两端的共同确认帧: 只有双方都确认过的帧才算定稿,
         -- 否则一端已 GC 定稿、另一端还在窗口内被重算, 会拿不同版本比较
         local peer_confirmed = NETWORK.net.peer_ack or 0
@@ -672,8 +672,8 @@ local function network_step()
         end
     elseif not NETWORK.online then
         NETWORK.confirmed_frame = frame
-        network_events_confirm(frame)
-        network_events_drop_until(frame)
+        game_scene_simulation_events_confirm(frame)
+        game_scene_simulation_events_drop_until(frame)
     end
     network_snapshot_gc()
 end
@@ -1114,7 +1114,7 @@ function network_restore_frame(target)
     if not world then
         return false
     end
-    network_events_discard_after(target)
+    game_scene_simulation_events_discard_after(target)
     network_restore_world(world)
     network_remove_vfx_after(target)
     NETWORK.frame = target
@@ -1125,19 +1125,19 @@ function network_resim_frames(from,to)
     NETWORK.resimulating = true
     for frame = from + 1,to do
         NETWORK.frame = frame
-        network_fx_rng_reseed(frame,0)
-        network_input_apply(frame)
+        game_scene_simulation_fx_rng_reseed(frame,0)
+        game_scene_simulation_input_apply(frame)
         -- 重算也要刷新 used_bits: 全量重同步/回放依赖"最终状态用的那一组输入"
         NETWORK.used_bits[frame] = {
-            network_input_get("L",frame),
-            network_input_get("R",frame),
+            game_scene_simulation_input_get("L",frame),
+            game_scene_simulation_input_get("R",frame),
         }
-        network_events_begin(frame)
+        game_scene_simulation_events_begin(frame)
         NETWORK.capture_events = true
         update_game_scene_core()
         NETWORK.capture_events = false
         network_stamp_vfx(frame)
-        NETWORK.last_event_count = network_events_count(frame)
+        NETWORK.last_event_count = game_scene_simulation_events_count(frame)
         NETWORK.hash[frame] = network_hash_world()
         NETWORK.snapshot[frame] = network_snapshot_world(frame)
         if frame % 60 == 0 then
@@ -1147,7 +1147,7 @@ function network_resim_frames(from,to)
         NETWORK.resim_frame_count = NETWORK.resim_frame_count + 1
     end
     NETWORK.resimulating = false
-    network_events_drop_until(NETWORK.events_confirmed or 0)
+    game_scene_simulation_events_drop_until(NETWORK.events_confirmed or 0)
 end
 -- 回滚到 target 并重算回原来的当前帧
 function network_rollback_to(target)
