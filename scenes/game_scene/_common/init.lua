@@ -285,6 +285,7 @@ function unload_game_scene_all()
         end
     end
     unrequire_prefix("scenes.game_scene.")
+    unrequire_prefix("scenes.__fundamental_module")
 end
 -- game_scene 唯一的 preset: 模式由 GAME_MODE 决定
 -- 0 local_training 1 local_match 2 online_match 3 online_training
