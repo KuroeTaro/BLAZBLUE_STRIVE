@@ -31,8 +31,8 @@ function M.assert_no_shared_data()
         end
     end
     local bad = 0
-    for i = 1,#NETWORK.root_object_names do
-        local root = NETWORK.root_object_names[i]
+    for i = 1,#UNI_LIB.network.root_object_names do
+        local root = UNI_LIB.network.root_object_names[i]
         local obj = _G[root]
         if obj ~= nil then
             for k,v in pairs(obj) do

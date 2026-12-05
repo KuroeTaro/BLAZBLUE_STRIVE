@@ -99,7 +99,7 @@ function update_game_scene_match_replay()
         M.start({
             mode = GAME_MODE,
             build = nil,
-            side = SIMULATION.local_side,
+            side = UNI_LIB.simulation.local_side,
             char_l = CHAR_SELECT_LR["L"],
             char_r = CHAR_SELECT_LR["R"],
             stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),

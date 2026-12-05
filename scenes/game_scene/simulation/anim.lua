@@ -40,7 +40,7 @@ local function anim_eval(e)
     elseif tag == "fn" then
         -- 内联函数参数: 每次求值建一个 thunk, 不写回 op 表
         -- (写回去会让动画表混进函数, 破坏纯数据/快照)
-        return SIMULATION.anim_fn(e[2])
+        return UNI_LIB.simulation.anim_fn(e[2])
     elseif tag == "mcall" then
         local base = anim_eval(e[2])
         local fn = base[e[3]]
@@ -181,7 +181,7 @@ local function anim_run_ops(ops)
             end
         elseif tag == "if" then
             if anim_eval(op[2]) then
-                if SIMULATION.anim_run(op[3]) then
+                if UNI_LIB.simulation.anim_run(op[3]) then
                     return true
                 end
             elseif op[4] ~= nil then
@@ -190,7 +190,7 @@ local function anim_run_ops(ops)
                     -- elseif: 分支本身还是一个 if op
                     else_branch = { else_branch }
                 end
-                if SIMULATION.anim_run(else_branch) then
+                if UNI_LIB.simulation.anim_run(else_branch) then
                     return true
                 end
             end
@@ -216,24 +216,24 @@ local function anim_run_ops(ops)
                 anim_assign(lhss[j],values[j])
             end
         else
-            error("SIMULATION.anim_run: unknown op tag " .. tostring(tag))
+            error("UNI_LIB.simulation.anim_run: unknown op tag " .. tostring(tag))
         end
     end
     return false
 end
 -- 动画机中的递进工具 开始和结束
-function SIMULATION.anim_locals_begin()
+function UNI_LIB.simulation.anim_locals_begin()
     local prev = anim_current_locals
     anim_current_locals = {}
     return prev
 end
-function SIMULATION.anim_locals_end(prev)
+function UNI_LIB.simulation.anim_locals_end(prev)
     anim_current_locals = prev
 end
 -- 内联函数参数(function() ... end)会被编译成 op 列表 + 这个 thunk
 -- 行为外置: 绑定对象后的 op 执行器(VFX/projectile 的 update 等)
 -- 共享 upvalue 盒: 同一个 creator 里创建的方法共用一张表
-function SIMULATION.boxes_of(obj,defaults)
+function UNI_LIB.simulation.boxes_of(obj,defaults)
     local boxes = obj["__boxes"]
     if boxes == nil then
         boxes = {}
@@ -244,7 +244,7 @@ function SIMULATION.boxes_of(obj,defaults)
     end
     return boxes
 end
-function SIMULATION.behavior_fn(ops,self_obj,boxes)
+function UNI_LIB.simulation.behavior_fn(ops,self_obj,boxes)
     return function()
         local prev_self = anim_self
         local prev_locals = anim_current_locals
@@ -252,22 +252,22 @@ function SIMULATION.behavior_fn(ops,self_obj,boxes)
         anim_self = self_obj
         anim_boxes = boxes
         anim_current_locals = {}
-        SIMULATION.anim_run(ops)
+        UNI_LIB.simulation.anim_run(ops)
         anim_current_locals = prev_locals
         anim_self = prev_self
         anim_boxes = prev_boxes
     end
 end
-function SIMULATION.anim_fn(ops)
+function UNI_LIB.simulation.anim_fn(ops)
     local fn = function()
         local prev = anim_current_locals
         anim_current_locals = {}
-        SIMULATION.anim_run(ops)
+        UNI_LIB.simulation.anim_run(ops)
         anim_current_locals = prev
     end
     return fn
 end
-function SIMULATION.anim_run(ops)
+function UNI_LIB.simulation.anim_run(ops)
     if ops == nil then
         return false
     end

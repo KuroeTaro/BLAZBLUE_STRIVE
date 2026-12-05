@@ -3,26 +3,26 @@
 function DEV_test_network_selftest_boot()
     UNI_LIB.session.enable(false)
     -- 自检会做 60 帧深回滚, 用更大的窗口
-    NETWORK.max_snapshot = 200
-    NETWORK.selftest = {started = false,done = false,report = {},fail_count = 0}
-    NETWORK.input_frozen = true
-    SIMULATION.local_side = "L"
-    NETWORK.online = false
+    UNI_LIB.network.max_snapshot = 200
+    UNI_LIB.network.selftest = {started = false,done = false,report = {},fail_count = 0}
+    UNI_LIB.network.input_frozen = true
+    UNI_LIB.simulation.local_side = "L"
+    UNI_LIB.network.online = false
     DEV_DEBUG_TRAINNING_TOGGLE = false
     for frame = 0,1200 do
-        SIMULATION.input_set("L",frame,0)
-        SIMULATION.input_set("R",frame,0)
+        UNI_LIB.simulation.input_set("L",frame,0)
+        UNI_LIB.simulation.input_set("R",frame,0)
     end
-    print("[network selftest] boot ok, roots=" .. tostring(#NETWORK.root_object_names))
+    print("[network selftest] boot ok, roots=" .. tostring(#UNI_LIB.network.root_object_names))
 end
 function DEV_test_network_selftest_should_takeover()
-    if not NETWORK or not NETWORK.selftest then
+    if not UNI_LIB.network or not UNI_LIB.network.selftest then
         return false
     end
-    if NETWORK.selftest.done then
+    if UNI_LIB.network.selftest.done then
         return true
     end
-    if not NETWORK.ready then
+    if not UNI_LIB.network.ready then
         return false
     end
     if current_update_block ~= update_game_scene_main then
@@ -34,7 +34,7 @@ function DEV_test_network_selftest_should_takeover()
     return true
 end
 function DEV_test_network_selftest_log(line)
-    local st = NETWORK.selftest
+    local st = UNI_LIB.network.selftest
     st.report[#st.report + 1] = line
     print("[network selftest] " .. line)
 end
@@ -82,13 +82,13 @@ function DEV_test_network_selftest_run()
     for _ = 1,40 do
         update_game_scene_network()
     end
-    local base = SIMULATION.frame
-    local base_hash = NETWORK.hash[base]
+    local base = UNI_LIB.simulation.frame
+    local base_hash = UNI_LIB.network.hash[base]
     local base_roots = UNI_LIB.session.hash_roots()
     check("settle",base > 30,string.format(
         "frame=%d state=%s hash=%s roots=%d",
         base,obj_stage_game_scene_main["state"],
-        DEV_test_network_selftest_hash_text(base_hash),#NETWORK.root_object_names
+        DEV_test_network_selftest_hash_text(base_hash),#UNI_LIB.network.root_object_names
     ))
     -- 1) 20 帧, 第 4 帧把 wallbreak 命令压进队列(第 5 帧生效)
     local hashes = {}
@@ -96,19 +96,19 @@ function DEV_test_network_selftest_run()
     local vfx_counts = {}
     local trigger = base + 4
     for _ = 1,20 do
-        local frame = SIMULATION.frame + 1
+        local frame = UNI_LIB.simulation.frame + 1
         if frame == trigger then
             common_game_scene_apply_wallbreak(
                 obj_char_game_scene_char_LP,obj_char_game_scene_char_RP,1
             )
         end
         update_game_scene_network()
-        hashes[frame] = NETWORK.hash[frame]
-        sfx_counts[frame] = NETWORK.last_event_count or 0
+        hashes[frame] = UNI_LIB.network.hash[frame]
+        sfx_counts[frame] = UNI_LIB.network.last_event_count or 0
         vfx_counts[frame] = UNI_LIB.session.count_vfx()
     end
-    local last = SIMULATION.frame
-    local sfx_after_A = SIMULATION.sfx_play_count
+    local last = UNI_LIB.simulation.frame
+    local sfx_after_A = UNI_LIB.simulation.sfx_play_count
     check("wallbreak triggered",obj_stage_game_scene_main["state"] == "wallbreak",
         string.format("frame=%d state=%s",last,obj_stage_game_scene_main["state"]))
     -- 2) wallbreak 中途恢复 + 重算
@@ -123,11 +123,11 @@ function DEV_test_network_selftest_run()
     local same_mid = true
     local mid_bad = nil
     for frame = mid + 1,last do
-        if NETWORK.hash[frame] ~= hashes[frame] then
+        if UNI_LIB.network.hash[frame] ~= hashes[frame] then
             same_mid = false
             if not mid_bad then
                 mid_bad = string.format("frame %d got %s want %s",frame,
-                    DEV_test_network_selftest_hash_text(NETWORK.hash[frame]),
+                    DEV_test_network_selftest_hash_text(UNI_LIB.network.hash[frame]),
                     DEV_test_network_selftest_hash_text(hashes[frame]))
             end
         end
@@ -152,15 +152,15 @@ function DEV_test_network_selftest_run()
     local all_bad = nil
     local same_count = true
     for frame = base + 5,last do
-        if NETWORK.hash[frame] ~= hashes[frame] then
+        if UNI_LIB.network.hash[frame] ~= hashes[frame] then
             same_all = false
             if not all_bad then
                 all_bad = string.format("frame %d got %s want %s",frame,
-                    DEV_test_network_selftest_hash_text(NETWORK.hash[frame]),
+                    DEV_test_network_selftest_hash_text(UNI_LIB.network.hash[frame]),
                     DEV_test_network_selftest_hash_text(hashes[frame]))
             end
         end
-        if (NETWORK.last_event_count or 0) ~= sfx_counts[frame]
+        if (UNI_LIB.network.last_event_count or 0) ~= sfx_counts[frame]
         or UNI_LIB.session.count_vfx() ~= vfx_counts[frame] then
             same_count = false
         end
@@ -169,13 +169,13 @@ function DEV_test_network_selftest_run()
     UNI_LIB.session.restore_frame(base)
     UNI_LIB.session.resim_frames(base,last)
     local undone_ok = obj_stage_game_scene_main["state"] == "main"
-    local diverged = NETWORK.hash[base + 5] ~= hashes[base + 5]
+    local diverged = UNI_LIB.network.hash[base + 5] ~= hashes[base + 5]
     check("wallbreak not resimulated",undone_ok and diverged,
         string.format("state=%s hash_changed=%s",obj_stage_game_scene_main["state"],tostring(diverged)))
     check("replay determinism",same_all,all_bad or string.format("%d frames",last - base))
     check("replay vfx/sfx count",same_count,"per-frame match")
-    check("no duplicate audio",SIMULATION.sfx_play_count == sfx_after_A,
-        string.format("after rollback %d -> %d",sfx_after_A,SIMULATION.sfx_play_count))
+    check("no duplicate audio",UNI_LIB.simulation.sfx_play_count == sfx_after_A,
+        string.format("after rollback %d -> %d",sfx_after_A,UNI_LIB.simulation.sfx_play_count))
     -- 5) 战斗: 近身 5P 命中
     for _ = 1,10 do
         update_game_scene_network()
@@ -189,17 +189,17 @@ function DEV_test_network_selftest_run()
     local vfx2 = {}
     local max_vfx = 0
     for _ = 1,24 do
-        local frame = SIMULATION.frame + 1
-        SIMULATION.input_set("L",frame,16) -- P
-        SIMULATION.input_set("R",frame,0)
+        local frame = UNI_LIB.simulation.frame + 1
+        UNI_LIB.simulation.input_set("L",frame,16) -- P
+        UNI_LIB.simulation.input_set("R",frame,0)
         update_game_scene_network()
-        hashes2[frame] = NETWORK.hash[frame]
+        hashes2[frame] = UNI_LIB.network.hash[frame]
         vfx2[frame] = UNI_LIB.session.count_vfx()
         if vfx2[frame] > max_vfx then
             max_vfx = vfx2[frame]
         end
     end
-    local last2 = SIMULATION.frame
+    local last2 = UNI_LIB.simulation.frame
     check("combat produced vfx",max_vfx > 0,string.format("max_vfx=%d",max_vfx))
     local roll2 = last2 - 10
     UNI_LIB.session.restore_frame(roll2)
@@ -212,11 +212,11 @@ function DEV_test_network_selftest_run()
     local same2 = true
     local bad2 = nil
     for frame = roll2 + 1,last2 do
-        if NETWORK.hash[frame] ~= hashes2[frame] then
+        if UNI_LIB.network.hash[frame] ~= hashes2[frame] then
             same2 = false
             if not bad2 then
                 bad2 = string.format("frame %d got %s want %s",frame,
-                    DEV_test_network_selftest_hash_text(NETWORK.hash[frame]),
+                    DEV_test_network_selftest_hash_text(UNI_LIB.network.hash[frame]),
                     DEV_test_network_selftest_hash_text(hashes2[frame]))
             end
         end
@@ -252,34 +252,34 @@ function DEV_test_network_selftest_run()
     for _ = 1,10 do
         update_game_scene_network()
     end
-    local base3 = SIMULATION.frame
+    local base3 = UNI_LIB.simulation.frame
     local script = {16,32,64,128,272,512,8192,4096,20,22,18,17}
     local hashes3 = {}
     for i = 1,120 do
-        local frame = SIMULATION.frame + 1
+        local frame = UNI_LIB.simulation.frame + 1
         local slot = (math.floor((i - 1)/6) % #script) + 1
         local phase_in_slot = (i - 1) % 6
         local bits = 0
         if phase_in_slot < 3 then
             bits = script[slot]
         end
-        SIMULATION.input_set("L",frame,bits)
-        SIMULATION.input_set("R",frame,0)
+        UNI_LIB.simulation.input_set("L",frame,bits)
+        UNI_LIB.simulation.input_set("R",frame,0)
         update_game_scene_network()
-        hashes3[frame] = NETWORK.hash[frame]
+        hashes3[frame] = UNI_LIB.network.hash[frame]
     end
-    local last3 = SIMULATION.frame
+    local last3 = UNI_LIB.simulation.frame
     local roll3 = base3 + 60
     UNI_LIB.session.restore_frame(roll3)
     UNI_LIB.session.resim_frames(roll3,last3)
     local same3 = true
     local bad3 = nil
     for frame = roll3 + 1,last3 do
-        if NETWORK.hash[frame] ~= hashes3[frame] then
+        if UNI_LIB.network.hash[frame] ~= hashes3[frame] then
             same3 = false
             if not bad3 then
                 bad3 = string.format("frame %d got %s want %s",frame,
-                    DEV_test_network_selftest_hash_text(NETWORK.hash[frame]),
+                    DEV_test_network_selftest_hash_text(UNI_LIB.network.hash[frame]),
                     DEV_test_network_selftest_hash_text(hashes3[frame]))
             end
         end
@@ -294,11 +294,11 @@ function DEV_test_network_selftest_run()
     ))
     DEV_test_network_selftest_log(string.format(
         "rollbacks=%d resim_frames=%d roots=%d vfx=%d sfx_played=%d",
-        NETWORK.rollback_count,NETWORK.resim_frame_count,
-        #NETWORK.root_object_names,UNI_LIB.session.count_vfx(),SIMULATION.sfx_play_count
+        UNI_LIB.network.rollback_count,UNI_LIB.network.resim_frame_count,
+        #UNI_LIB.network.root_object_names,UNI_LIB.session.count_vfx(),UNI_LIB.simulation.sfx_play_count
     ))
     DEV_test_network_selftest_log(string.format("RESULT pass=%d fail=%d",pass,fail))
-    NETWORK.selftest.fail_count = fail
+    UNI_LIB.network.selftest.fail_count = fail
     if fail > 0 then
         print("[network selftest] FAILED")
     else
@@ -306,7 +306,7 @@ function DEV_test_network_selftest_run()
     end
 end
 function DEV_test_network_selftest_update()
-    local st = NETWORK.selftest
+    local st = UNI_LIB.network.selftest
     if st.done then
         love.event.quit((st.fail_count and st.fail_count > 0) and 1 or 0)
         return

@@ -8,15 +8,15 @@ function DEV_test_network_vfxtes_boot()
     NETWORK_VFX_TEST.dir = love.filesystem.getSaveDirectory()
     print("[vfx test] save dir: " .. tostring(NETWORK_VFX_TEST.dir))
     DEV_DEBUG_TRAINNING_TOGGLE = false
-    NETWORK.input_frozen = true
-    SIMULATION.local_side = "L"
-    NETWORK.online = false
-    if not NETWORK.enabled then
+    UNI_LIB.network.input_frozen = true
+    UNI_LIB.simulation.local_side = "L"
+    UNI_LIB.network.online = false
+    if not UNI_LIB.network.enabled then
         UNI_LIB.session.enable(false)
     end
     for frame = 0,600 do
-        SIMULATION.input_set("L",frame,0)
-        SIMULATION.input_set("R",frame,0)
+        UNI_LIB.simulation.input_set("L",frame,0)
+        UNI_LIB.simulation.input_set("R",frame,0)
     end
 end
 function DEV_test_network_vfxtes_should_takeover()
@@ -106,15 +106,15 @@ function DEV_test_network_vfxtes_update()
     end
     -- 5P: 两边同时出招(测互相命中)
     if f >= 40 and f <= 44 then
-        SIMULATION.input_set("L",SIMULATION.frame + 1,16)
-        SIMULATION.input_set("R",SIMULATION.frame + 1,16)
+        UNI_LIB.simulation.input_set("L",UNI_LIB.simulation.frame + 1,16)
+        UNI_LIB.simulation.input_set("R",UNI_LIB.simulation.frame + 1,16)
     end
     -- 5S / 5H
     if f >= 70 and f <= 74 then
-        SIMULATION.input_set("L",SIMULATION.frame + 1,32)
+        UNI_LIB.simulation.input_set("L",UNI_LIB.simulation.frame + 1,32)
     end
     if f >= 100 and f <= 104 then
-        SIMULATION.input_set("L",SIMULATION.frame + 1,128)
+        UNI_LIB.simulation.input_set("L",UNI_LIB.simulation.frame + 1,128)
     end
     local prof_enabled = os.getenv("NETWORK_PROFILE") == "1"
     local t0 = prof_enabled and love.timer.getTime() or 0
@@ -123,15 +123,15 @@ function DEV_test_network_vfxtes_update()
     if prof_enabled then
         local dt = (love.timer.getTime() - t0) * 1000
         local dkb = collectgarbage("count") - kb0
-        NETWORK.prof_t = (NETWORK.prof_t or 0) + dt
-        NETWORK.prof_kb = (NETWORK.prof_kb or 0) + dkb
+        UNI_LIB.network.prof_t = (UNI_LIB.network.prof_t or 0) + dt
+        UNI_LIB.network.prof_kb = (UNI_LIB.network.prof_kb or 0) + dkb
         if f % 60 == 0 then
             print(string.format("[prof] f=%d adv=%.2fms pres=%.2fms alloc=%.1fKB/frame heap=%.1fMB",
-                f, NETWORK.prof_t / 60, (NETWORK.prof_p or 0) / 60, NETWORK.prof_kb / 60,
+                f, UNI_LIB.network.prof_t / 60, (UNI_LIB.network.prof_p or 0) / 60, UNI_LIB.network.prof_kb / 60,
                 collectgarbage("count") / 1024))
-            NETWORK.prof_p = 0
-            NETWORK.prof_t = 0
-            NETWORK.prof_kb = 0
+            UNI_LIB.network.prof_p = 0
+            UNI_LIB.network.prof_t = 0
+            UNI_LIB.network.prof_kb = 0
         end
     end
     local tp0 = prof_enabled and love.timer.getTime() or 0
@@ -139,7 +139,7 @@ function DEV_test_network_vfxtes_update()
         update_game_scene_presentation()
     end
     if prof_enabled then
-        NETWORK.prof_p = (NETWORK.prof_p or 0) + (love.timer.getTime() - tp0) * 1000
+        UNI_LIB.network.prof_p = (UNI_LIB.network.prof_p or 0) + (love.timer.getTime() - tp0) * 1000
     end
     if f == 46 then
         DEV_test_network_vfxtes_shot("hit",f)

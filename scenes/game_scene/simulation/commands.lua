@@ -1,12 +1,12 @@
 -- 应用队列命令(替代闭包队列, 让队列本身是可快照的纯数据)
--- 队列里的每一项是 {kind = "...", ...}; 执行入口 SIMULATION.command_execute
+-- 队列里的每一项是 {kind = "...", ...}; 执行入口 UNI_LIB.simulation.command_execute
 local function command_side_char(side)
     if side == "L" then
         return obj_char_game_scene_char_LP
     end
     return obj_char_game_scene_char_RP
 end
-function SIMULATION.command_execute(cmd)
+function UNI_LIB.simulation.command_execute(cmd)
     if type(cmd) == "function" then
         cmd()
         return
@@ -96,7 +96,7 @@ function SIMULATION.command_execute(cmd)
     end
 end
 -- 压入相机命令(从角色/投物上取已经算好的 point_linear 动画)
-function SIMULATION.cmd_camera(source,with_enclose)
+function UNI_LIB.simulation.cmd_camera(source,with_enclose)
     local x = source["camera_x_shake_anim"]
     local y = source["camera_y_shake_anim"]
     if type(x) ~= "table" or x["prop"] == nil
@@ -120,25 +120,25 @@ function SIMULATION.cmd_camera(source,with_enclose)
         obj_stage_game_scene_main["camera_active_application_table"],cmd
     )
 end
-function SIMULATION.cmd_wallstick_camera(multiplier)
+function UNI_LIB.simulation.cmd_wallstick_camera(multiplier)
     table.insert(
         obj_stage_game_scene_main["camera_active_application_table"],
         {kind = "wallstick_camera",multiplier = multiplier}
     )
 end
-function SIMULATION.cmd_wallstick_visual(sprite_sheet,pause)
+function UNI_LIB.simulation.cmd_wallstick_visual(sprite_sheet,pause)
     table.insert(
         obj_stage_game_scene_main["wallstick_stage_obj_active_application_table"],
         {kind = "wallstick_visual",sprite_sheet = sprite_sheet,pause = pause}
     )
 end
-function SIMULATION.cmd_wallstick_enter(side,collision_side)
+function UNI_LIB.simulation.cmd_wallstick_enter(side,collision_side)
     table.insert(
         obj_stage_game_scene_main["wallstick_char_obj_active_application_table"],
         {kind = "wallstick_enter",side = side,collision_side = collision_side}
     )
 end
-function SIMULATION.cmd_wallbreak(hit_side,hurt_side,wallbreak_side)
+function UNI_LIB.simulation.cmd_wallbreak(hit_side,hurt_side,wallbreak_side)
     table.insert(
         obj_stage_game_scene_main["wallbreak_active_application_table"],
         {kind = "wallbreak",hit_side = hit_side,hurt_side = hurt_side,

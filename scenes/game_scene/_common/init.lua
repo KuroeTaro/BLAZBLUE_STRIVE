@@ -292,7 +292,7 @@ function preset_game_scene()
     end
 end
 function preset_game_scene_offline()
-    init_simulation()
+    UNI_LIB.simulation.init()
     if DEV_MODE then
         print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
     end
@@ -309,7 +309,7 @@ function preset_game_scene_offline()
     )
 end
 function preset_game_scene_online()
-    init_simulation()
+    UNI_LIB.simulation.init()
     if DEV_MODE then
         print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
     end
