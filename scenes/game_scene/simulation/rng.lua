@@ -39,14 +39,14 @@ end
 -- 否则两端初始状态就不同(整局从第 1 帧起全部分叉)
 local BOOT_RNG = simulation_game_scene_rng_new(0x13572468)
 local function random_active_rng()
-    if NETWORK == nil or NETWORK.sim_rng == nil or NETWORK.fx_rng == nil then
+    if NETWORK == nil or SIMULATION.sim_rng == nil or SIMULATION.fx_rng == nil then
         return BOOT_RNG
     end
     -- 默认用表现流: 只有 update_game_scene_core 内部才是判定流.
     if SIMULATION.rng_mode == "sim" then
-        return NETWORK.sim_rng
+        return SIMULATION.sim_rng
     end
-    return NETWORK.fx_rng
+    return SIMULATION.fx_rng
 end
 local function simulation_game_scene_random(a,b)
     return rng_random(random_active_rng(),a,b)
@@ -54,24 +54,24 @@ end
 -- 表现流用帧号派生, 不推进判定流
 function simulation_game_scene_fx_rng_reseed(frame,index)
     local seed = rng_bit.bxor(rng_bit.tobit(frame*2654435761 + (index or 0)),0x9E3779B9)
-    NETWORK.fx_rng = simulation_game_scene_rng_new(seed)
+    SIMULATION.fx_rng = simulation_game_scene_rng_new(seed)
 end
 function simulation_game_scene_install_random()
     if game_mode_is_online() then
-        NETWORK.math_random_installed = true
+        SIMULATION.math_random_installed = true
     end
     math.random = simulation_game_scene_random
 end
 function simulation_game_scene_snapshot_rng()
     return {
-        sim = NETWORK.sim_rng.s,
-        fx = NETWORK.fx_rng.s
+        sim = SIMULATION.sim_rng.s,
+        fx = SIMULATION.fx_rng.s
     }
 end
 function simulation_game_scene_restore_rng(snap)
     if not snap then
         return
     end
-    NETWORK.sim_rng.s = snap.sim
-    NETWORK.fx_rng.s = snap.fx
+    SIMULATION.sim_rng.s = snap.sim
+    SIMULATION.fx_rng.s = snap.fx
 end

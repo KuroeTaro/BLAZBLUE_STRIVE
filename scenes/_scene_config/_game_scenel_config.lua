@@ -12,7 +12,10 @@ SIMULATION = {
 	sfx_play_count = 0,
 	events_confirmed = 0,
 	local_side = "L",
-	rng_mode = "fx"
+	rng_mode = "fx",
+	sim_rng = nil,
+	fx_rng = nil,
+	math_random_installed = false
 }
 
 

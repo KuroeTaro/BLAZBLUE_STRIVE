@@ -98,7 +98,7 @@ local function state_dump(frame,side)
             lines[#lines + 1] = string.format("remote.%d=%s",f,tostring(NETWORK.net.remote_inputs[f]))
         end
     end
-    lines[#lines + 1] = "rng=" .. tostring(NETWORK.sim_rng.s)
+    lines[#lines + 1] = "rng=" .. tostring(SIMULATION.sim_rng.s)
     table.sort(lines)
     love.filesystem.write("state_" .. side .. ".txt",table.concat(lines,"\n"))
     print(string.format("[net] state dump frame=%d side=%s lines=%d",frame,side,#lines))
@@ -120,8 +120,8 @@ local function hash_roots_live()
             res[name] = v
         end
     end
-    if NETWORK.sim_rng ~= nil then
-        res["sim_rng"] = NETWORK.sim_rng.s
+    if SIMULATION.sim_rng ~= nil then
+        res["sim_rng"] = SIMULATION.sim_rng.s
     end
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)

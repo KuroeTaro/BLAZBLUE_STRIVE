@@ -344,7 +344,7 @@ function network_hash_world()
             end
         end
     end
-    h = network_hash_mix(h,NETWORK.sim_rng.s)
+    h = network_hash_mix(h,SIMULATION.sim_rng.s)
     return h
 end
 -- VFX: 记录生成帧, 回滚时删掉预测出来的对象
@@ -470,8 +470,8 @@ local function network_init()
     SIMULATION.rng_mode = "fx"
     simulation_game_scene_input_clear()
     simulation_game_scene_events_reset()
-    NETWORK.sim_rng = simulation_game_scene_rng_new(0x13572468)
-    NETWORK.fx_rng = simulation_game_scene_rng_new(0x24681357)
+    SIMULATION.sim_rng = simulation_game_scene_rng_new(0x13572468)
+    SIMULATION.fx_rng = simulation_game_scene_rng_new(0x24681357)
     network_build_roots()
     if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_shared then
         print("[network] shared data aliases: " .. tostring(network_assert_no_shared_data()))
@@ -492,8 +492,8 @@ function network_enable(online)
     NETWORK.snap_hash = {}
     simulation_game_scene_input_clear()
     simulation_game_scene_events_reset()
-    NETWORK.sim_rng = simulation_game_scene_rng_new(0x13572468)
-    NETWORK.fx_rng = simulation_game_scene_rng_new(0x24681357)
+    SIMULATION.sim_rng = simulation_game_scene_rng_new(0x13572468)
+    SIMULATION.fx_rng = simulation_game_scene_rng_new(0x24681357)
 end
 -- 推进一帧(唯一入口)
 local function network_step()
@@ -537,7 +537,7 @@ local function network_step()
     if SIMULATION.frame == 0 and NETWORK.snapshot[0] == nil then
         -- 开局重置判定随机流: 握手/过场期间任何消耗都不影响第 1 帧
         if NETWORK.net ~= nil then
-            NETWORK.sim_rng = simulation_game_scene_rng_new(0x13572468)
+            SIMULATION.sim_rng = simulation_game_scene_rng_new(0x13572468)
         end
         NETWORK.snapshot[0] = network_snapshot_world(0)
         -- 全量重同步需要回到第 0 帧, 这里单独留一份不被 GC 的初始快照
