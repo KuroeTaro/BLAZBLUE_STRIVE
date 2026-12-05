@@ -1,7 +1,7 @@
 -- 回滚自检: 同步跑一段仿真, 回滚后重算, 比较逐帧 hash / VFX 数 / 音效数
 -- 触发: 环境变量 NETWORK_SELFTEST=1, 进入 game_scene 训练模式后自动运行并退出
 function DEV_test_network_selftest_boot()
-    network_enable(false)
+    GAME_SCENE_SESSION.enable(false)
     -- 自检会做 60 帧深回滚, 用更大的窗口
     NETWORK.max_snapshot = 200
     NETWORK.selftest = {started = false,done = false,report = {},fail_count = 0}
@@ -42,7 +42,7 @@ function DEV_test_network_selftest_hash_text(h)
     return string.format("%08X",(h or 0) % 4294967296)
 end
 function DEV_test_network_selftest_diff_roots(saved)
-    local now = network_hash_roots()
+    local now = GAME_SCENE_SESSION.hash_roots()
     local count = 0
     for name,value in pairs(now) do
         if saved[name] ~= value then
@@ -84,7 +84,7 @@ function DEV_test_network_selftest_run()
     end
     local base = SIMULATION.frame
     local base_hash = NETWORK.hash[base]
-    local base_roots = network_hash_roots()
+    local base_roots = GAME_SCENE_SESSION.hash_roots()
     check("settle",base > 30,string.format(
         "frame=%d state=%s hash=%s roots=%d",
         base,obj_stage_game_scene_main["state"],
@@ -105,7 +105,7 @@ function DEV_test_network_selftest_run()
         update_game_scene_network()
         hashes[frame] = NETWORK.hash[frame]
         sfx_counts[frame] = NETWORK.last_event_count or 0
-        vfx_counts[frame] = network_count_vfx()
+        vfx_counts[frame] = GAME_SCENE_SESSION.count_vfx()
     end
     local last = SIMULATION.frame
     local sfx_after_A = SIMULATION.sfx_play_count
@@ -113,13 +113,13 @@ function DEV_test_network_selftest_run()
         string.format("frame=%d state=%s",last,obj_stage_game_scene_main["state"]))
     -- 2) wallbreak 中途恢复 + 重算
     local mid = base + 8
-    network_restore_frame(mid)
-    local mid_hash = network_hash_world()
+    GAME_SCENE_SESSION.restore_frame(mid)
+    local mid_hash = GAME_SCENE_SESSION.hash_world()
     check("restore fidelity @mid",mid_hash == hashes[mid],string.format(
         "frame=%d got %s want %s",mid,
         DEV_test_network_selftest_hash_text(mid_hash),DEV_test_network_selftest_hash_text(hashes[mid])
     ))
-    network_resim_frames(mid,last)
+    GAME_SCENE_SESSION.resim_frames(mid,last)
     local same_mid = true
     local mid_bad = nil
     for frame = mid + 1,last do
@@ -134,8 +134,8 @@ function DEV_test_network_selftest_run()
     end
     check("resim mid-wallbreak",same_mid,mid_bad or string.format("%d frames",last - mid))
     -- 3) 回到 wallbreak 之前
-    network_restore_frame(base)
-    local restored = network_hash_world()
+    GAME_SCENE_SESSION.restore_frame(base)
+    local restored = GAME_SCENE_SESSION.hash_world()
     check("restore fidelity @base",restored == base_hash,string.format(
         "got %s want %s",DEV_test_network_selftest_hash_text(restored),
         DEV_test_network_selftest_hash_text(base_hash)
@@ -146,8 +146,8 @@ function DEV_test_network_selftest_run()
     check("wallbreak undone",obj_stage_game_scene_main["state"] == "main",
         string.format("state=%s",obj_stage_game_scene_main["state"]))
     -- 4) 从墙破已生效的帧重算
-    network_restore_frame(base + 4)
-    network_resim_frames(base + 4,last)
+    GAME_SCENE_SESSION.restore_frame(base + 4)
+    GAME_SCENE_SESSION.resim_frames(base + 4,last)
     local same_all = true
     local all_bad = nil
     local same_count = true
@@ -161,13 +161,13 @@ function DEV_test_network_selftest_run()
             end
         end
         if (NETWORK.last_event_count or 0) ~= sfx_counts[frame]
-        or network_count_vfx() ~= vfx_counts[frame] then
+        or GAME_SCENE_SESSION.count_vfx() ~= vfx_counts[frame] then
             same_count = false
         end
     end
     -- 4b) 从 base 重算(没有触发): wallbreak 必须完全消失
-    network_restore_frame(base)
-    network_resim_frames(base,last)
+    GAME_SCENE_SESSION.restore_frame(base)
+    GAME_SCENE_SESSION.resim_frames(base,last)
     local undone_ok = obj_stage_game_scene_main["state"] == "main"
     local diverged = NETWORK.hash[base + 5] ~= hashes[base + 5]
     check("wallbreak not resimulated",undone_ok and diverged,
@@ -194,7 +194,7 @@ function DEV_test_network_selftest_run()
         simulation_game_scene_input_set("R",frame,0)
         update_game_scene_network()
         hashes2[frame] = NETWORK.hash[frame]
-        vfx2[frame] = network_count_vfx()
+        vfx2[frame] = GAME_SCENE_SESSION.count_vfx()
         if vfx2[frame] > max_vfx then
             max_vfx = vfx2[frame]
         end
@@ -202,13 +202,13 @@ function DEV_test_network_selftest_run()
     local last2 = SIMULATION.frame
     check("combat produced vfx",max_vfx > 0,string.format("max_vfx=%d",max_vfx))
     local roll2 = last2 - 10
-    network_restore_frame(roll2)
-    check("combat restore fidelity",network_hash_world() == hashes2[roll2],string.format(
+    GAME_SCENE_SESSION.restore_frame(roll2)
+    check("combat restore fidelity",GAME_SCENE_SESSION.hash_world() == hashes2[roll2],string.format(
         "frame=%d got %s want %s",roll2,
-        DEV_test_network_selftest_hash_text(network_hash_world()),
+        DEV_test_network_selftest_hash_text(GAME_SCENE_SESSION.hash_world()),
         DEV_test_network_selftest_hash_text(hashes2[roll2])
     ))
-    network_resim_frames(roll2,last2)
+    GAME_SCENE_SESSION.resim_frames(roll2,last2)
     local same2 = true
     local bad2 = nil
     for frame = roll2 + 1,last2 do
@@ -222,8 +222,8 @@ function DEV_test_network_selftest_run()
         end
     end
     check("combat rollback resim",same2,bad2 or string.format("%d frames",last2 - roll2))
-    check("vfx count after rollback",network_count_vfx() == vfx2[last2],string.format(
-        "now=%d want=%d",network_count_vfx(),vfx2[last2]
+    check("vfx count after rollback",GAME_SCENE_SESSION.count_vfx() == vfx2[last2],string.format(
+        "now=%d want=%d",GAME_SCENE_SESSION.count_vfx(),vfx2[last2]
     ))
     -- 5b) overdrive 亮度 VFX: 进 OD 变亮, 退出后恢复且 VFX 自己删除
     for _ = 1,10 do
@@ -231,7 +231,7 @@ function DEV_test_network_selftest_run()
     end
     local od_char = obj_char_game_scene_char_LP
     local od_const = od_char["brightness_const"]
-    local od_vfx_base = network_count_vfx()
+    local od_vfx_base = GAME_SCENE_SESSION.count_vfx()
     insert_VFX_game_scene_char_overdrive_brightness(od_char)
     for _ = 1,60 do
         od_char["overdrive_gauge"][3] = "on"
@@ -270,8 +270,8 @@ function DEV_test_network_selftest_run()
     end
     local last3 = SIMULATION.frame
     local roll3 = base3 + 60
-    network_restore_frame(roll3)
-    network_resim_frames(roll3,last3)
+    GAME_SCENE_SESSION.restore_frame(roll3)
+    GAME_SCENE_SESSION.resim_frames(roll3,last3)
     local same3 = true
     local bad3 = nil
     for frame = roll3 + 1,last3 do
@@ -286,7 +286,7 @@ function DEV_test_network_selftest_run()
     end
     check("moves smoke 120f",last3 - base3 == 120,string.format("%d frames",last3 - base3))
     check("moves rollback resim",same3,bad3 or string.format("%d frames",last3 - roll3))
-    local audit = network_audit_world()
+    local audit = GAME_SCENE_SESSION.audit_world()
     DEV_test_network_selftest_log(string.format(
         "audit: func_refs=%d userdata=%d object_refs=%d anim_refs=%d vfx=%d proj=%d",
         audit.function_refs,audit.userdata_refs,audit.object_refs,
@@ -295,7 +295,7 @@ function DEV_test_network_selftest_run()
     DEV_test_network_selftest_log(string.format(
         "rollbacks=%d resim_frames=%d roots=%d vfx=%d sfx_played=%d",
         NETWORK.rollback_count,NETWORK.resim_frame_count,
-        #NETWORK.root_object_names,network_count_vfx(),SIMULATION.sfx_play_count
+        #NETWORK.root_object_names,GAME_SCENE_SESSION.count_vfx(),SIMULATION.sfx_play_count
     ))
     DEV_test_network_selftest_log(string.format("RESULT pass=%d fail=%d",pass,fail))
     NETWORK.selftest.fail_count = fail

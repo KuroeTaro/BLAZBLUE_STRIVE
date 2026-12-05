@@ -62,7 +62,7 @@ local function dump_snapshot(frame,side)
             end
         end
     end
-    lines[#lines + 1] = "HASHWORLD=" .. tostring(network_hash_snapshot(world))
+    lines[#lines + 1] = "HASHWORLD=" .. tostring(GAME_SCENE_SESSION.hash_snapshot(world))
     table.sort(lines)
     love.filesystem.write("snap_" .. frame .. "_" .. side .. ".txt",table.concat(lines,"\n"))
     print(string.format("[net] snapshot dump frame=%d side=%s lines=%d",frame,side,#lines))
@@ -83,7 +83,7 @@ local function state_dump(frame,side)
         lines[#lines + 1] = nm .. "=" .. tostring(_G[nm])
     end
     for _,sd in ipairs({"L","R"}) do
-        local char = network_side_char(sd)
+        local char = GAME_SCENE_SESSION.side_char(sd)
         for _,tn in ipairs(NETWORK_PROJECTILE_TABLES) do
             for pi = 1,#char[tn] do
                 dump_value(lines,sd .. "." .. tn .. "." .. pi,char[tn][pi],0)
@@ -124,7 +124,7 @@ local function hash_roots_live()
         res["sim_rng"] = SIMULATION.sim_rng.s
     end
     for _,side in ipairs({"L","R"}) do
-        local char = network_side_char(side)
+        local char = GAME_SCENE_SESSION.side_char(side)
         for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
             local list = char[table_name] or {}
             for j = 1,#list do
@@ -236,7 +236,7 @@ function DEV_gc(f)
     if O.framehash then
         NETWORK.framehash = NETWORK.framehash or {}
         NETWORK.framehash[#NETWORK.framehash + 1] = string.format("%d %d", f,
-            math.floor(network_hash_snapshot(NETWORK.snapshot[f])) % 4294967296)
+            math.floor(GAME_SCENE_SESSION.hash_snapshot(NETWORK.snapshot[f])) % 4294967296)
         if #NETWORK.framehash % 200 == 0 then
             love.filesystem.write("framehash_" ..
                 tostring(NETWORK_OPTIONS.side or "?") .. ".txt",

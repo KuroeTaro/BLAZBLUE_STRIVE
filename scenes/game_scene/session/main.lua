@@ -1345,6 +1345,7 @@ GAME_SCENE_SESSION = {
     restore_frame = network_restore_frame,
     resim_frames = network_resim_frames,
     hash_world = network_hash_world,
+    hash_snapshot = network_hash_snapshot,
     hash_roots = network_hash_roots,
     count_vfx = network_count_vfx,
     audit_world = network_audit_world,
