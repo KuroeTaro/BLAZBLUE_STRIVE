@@ -233,17 +233,6 @@ end
 -- 内联函数参数(function() ... end)会被编译成 op 列表 + 这个 thunk
 -- 行为外置: 绑定对象后的 op 执行器(VFX/projectile 的 update 等)
 -- 共享 upvalue 盒: 同一个 creator 里创建的方法共用一张表
-function UNI_LIB.simulation.boxes_of(obj,defaults)
-    local boxes = obj["__boxes"]
-    if boxes == nil then
-        boxes = {}
-        for name,value in pairs(defaults) do
-            boxes[name] = value
-        end
-        obj["__boxes"] = boxes
-    end
-    return boxes
-end
 function UNI_LIB.simulation.behavior_fn(ops,self_obj,boxes)
     return function()
         local prev_self = anim_self

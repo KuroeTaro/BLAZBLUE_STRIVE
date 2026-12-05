@@ -30,7 +30,6 @@ local M = {
     restore_rng = UNI_LIB.simulation.restore_rng,
     -- behavior / anim
     behavior_fn = UNI_LIB.simulation.behavior_fn,
-    boxes_of = UNI_LIB.simulation.boxes_of,
     anim_run = UNI_LIB.simulation.anim_run,
     command_execute = UNI_LIB.simulation.command_execute,
 }

@@ -39,7 +39,7 @@ function compileFunction(fn, selfName, outerCaps, boxed){
       case 'Identifier':
         if(sc.has(e.name)) return '{"lv",'+q(e.name)+'}';
         if(e.name === selfName) return '{"self"}';
-        if(boxed.has(e.name)) return '{"bx",'+q(e.name)+'}';
+        if(boxed.has(e.name)) return '{"idx",{"self"},{"s",'+q(e.name)+'}}';
         if(caps.has(e.name)) return '{"v",'+e.name+'}';
         return '{"g",'+q(e.name)+'}';
       case 'MemberExpression': return '{"mem",'+ex(e.base,sc)+','+q(e.identifier.name)+'}';
@@ -86,7 +86,7 @@ function compileFunction(fn, selfName, outerCaps, boxed){
           if(v.type==='MemberExpression') return '{"set",'+ex(v.base,sc)+','+q(v.identifier.name)+','+value+'}';
           if(v.type==='Identifier'){
             if(sc.has(v.name)) return '{"setlv",'+q(v.name)+','+value+'}';
-            if(boxed.has(v.name)) return '{"setbx",'+q(v.name)+','+value+'}';
+            if(boxed.has(v.name)) return '{"set",{"self"},{"s",'+q(v.name)+'},'+value+'}' ;
             return '{"setid",'+q(v.name)+','+value+'}';
           }
           throw new Error('assign '+v.type);
@@ -95,7 +95,7 @@ function compileFunction(fn, selfName, outerCaps, boxed){
           if(v.type==='IndexExpression') return '{"idx",'+ex(v.base,sc)+','+ex(v.index,sc)+'}';
           if(v.type==='MemberExpression') return '{"mem",'+ex(v.base,sc)+','+q(v.identifier.name)+'}';
           if(sc.has(v.name)) return '{"lv",'+q(v.name)+'}';
-          if(boxed.has(v.name)) return '{"bx",'+q(v.name)+'}';
+          if(boxed.has(v.name)) return '{"idx",{"self"},{"s",'+q(v.name)+'}}';
           return '{"id",'+q(v.name)+'}';
         });
         return '{"setm",{'+lhs.join(',')+'},{'+(s.init||[]).map(x=>ex(x,sc)).join(',')+'}}';
@@ -175,12 +175,8 @@ function convertFile(file){
               for(const b of methodBoxed) boxedHere.add(b);
               const ops = compileFunction(init, self, caps, methodBoxed);
               let args = ops + ',' + self;
-              if(methodBoxed.size > 0){
-                const fields = Array.from(methodBoxed).map(nm=> nm + '=' + nm).join(',');
-                args += ',simulation_game_scene_boxes_of(' + self + ',{' + fields + '})';
-              }
               edits.push({start:init.range[0],end:init.range[1],
-                text:'simulation_game_scene_behavior_fn('+args+')'});
+                text:'UNI_LIB.simulation.behavior_fn('+args+')'});
               ok++;
               return;
             }catch(err){
