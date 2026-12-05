@@ -45,8 +45,8 @@ function M.record_current()
         return
     end
     M.frame = M.frame + 1
-    local l = simulation_game_scene_input_bits_from_current_command("L")
-    local r = simulation_game_scene_input_bits_from_current_command("R")
+    local l = simulation_game_scene_input_current_bits("L")
+    local r = simulation_game_scene_input_current_bits("R")
     M.lines[#M.lines + 1] = string.format("%d %d %d", M.frame, l or 0, r or 0)
     if M.frame % 120 == 0 then
         M.flush()

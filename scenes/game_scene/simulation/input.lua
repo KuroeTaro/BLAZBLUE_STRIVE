@@ -67,7 +67,7 @@ local function input_bot_bits(side,frame)
 end
 -- 采样本地真实输入(键盘/手柄) -> bit
 -- 当前输入表 -> bits(离线录制用)
-function simulation_game_scene_input_bits_from_current_command(side)
+function simulation_game_scene_input_current_bits(side)
     return input_table_to_bits(INPUT_SYS_CURRENT_COMMAND[side])
 end
 function simulation_game_scene_input_sample_local(side,frame)
