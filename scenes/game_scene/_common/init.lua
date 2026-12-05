@@ -279,7 +279,7 @@ function load_game_scene_announcer_HUD_anim()
 end
 function unload_game_scene_all()
     for key in pairs(_G) do
-        if (string.find(key,"game_scene") or string.find(key,"CANVAS")) and key ~= "GAME_SCENE_DEV_OPTIONS"
+        if (string.find(key,"game_scene") or string.find(key,"CANVAS")) and key ~= "DEV_OPTIONS"
         then -- 检查变量名是否以 "prefix_" 开头
             _G[key] = nil -- 删除该变量
         end

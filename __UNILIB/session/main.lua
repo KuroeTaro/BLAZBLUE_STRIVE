@@ -1335,7 +1335,6 @@ function update_game_scene_network_poll()
     UNI_LIB.network.net:update(now)
     UNI_LIB.network.net:apply_to(UNI_LIB.simulation.input, UNI_LIB.network.net.remote_side)
 end
-
 -- 装配: session 是编排层, 允许单向依赖 simulation/replay/state
 require("__UNILIB.simulation.main")
 require("__UNILIB.replay.main")
@@ -1345,5 +1344,4 @@ build({
     replay = UNI_LIB.replay,
     state = UNI_LIB.state,
 })
-
 UNI_LIB.session = SESSION

@@ -2,7 +2,6 @@
 -- 一次性排查工具(ytrace/回滚日志/自检对比/命令日志等)已清理
 require("__UNILIB.dev.options")
 local O = DEV_OPTIONS
-
 local function dump_value(lines,prefix,v,depth)
     local t = type(v)
     if t == "number" then
@@ -19,7 +18,6 @@ local function dump_value(lines,prefix,v,depth)
         end
     end
 end
-
 local function snapshot_lines(world)
     local lines = {}
     for i,name in ipairs(UNI_LIB.network.root_object_names) do
@@ -42,7 +40,6 @@ local function snapshot_lines(world)
     table.sort(lines)
     return lines
 end
-
 local function dump_snapshot(frame,side)
     local world = UNI_LIB.network.snapshot[frame]
     if world == nil then
@@ -68,7 +65,6 @@ local function dump_snapshot(frame,side)
     print(string.format("[net] snapshot dump frame=%d side=%s lines=%d",frame,side,#lines))
     return true
 end
-
 local function state_dump(frame,side)
     local lines = {}
     for i = 1,#UNI_LIB.network.root_object_names do
@@ -103,7 +99,6 @@ local function state_dump(frame,side)
     love.filesystem.write("state_" .. side .. ".txt",table.concat(lines,"\n"))
     print(string.format("[net] state dump frame=%d side=%s lines=%d",frame,side,#lines))
 end
-
 local function hash_roots_live()
     local res = {}
     for i = 1,#UNI_LIB.network.root_object_names do
@@ -135,7 +130,6 @@ local function hash_roots_live()
     end
     return res
 end
-
 -- 每帧仿真结束后: 输入日志(受 NETWORK_UDP_INPUTLOG + 区间控制)
 function DEV_after_step(frame)
     if O.inputlog and frame >= O.inputlog_from and frame <= O.inputlog_to then
@@ -147,7 +141,6 @@ function DEV_after_step(frame)
             tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"])))
     end
 end
-
 -- 快照生成前: 指定帧快照/状态转储 + 角色字段快照
 function DEV_before_snapshot(frame)
     if O.snapdump_frame ~= nil
@@ -196,38 +189,6 @@ function DEV_before_snapshot(frame)
         end
     end
 end
-
--- 每 60 帧: rootdump / snap_autodump
-function DEV_gc_per60(f)
-    local world = UNI_LIB.network.snapshot[f]
-    if world == nil then
-        return
-    end
-    if O.rootdump then
-        local out = {}
-        for i,name in ipairs(UNI_LIB.network.root_object_names) do
-            out[#out + 1] = string.format("%s=%08X", name,
-                UNI_LIB.state.hash_obj(world.objs[i] or {}) % 4294967296)
-        end
-        for _,side in ipairs({"L","R"}) do
-            local list = world.proj[side] or {}
-            for i,item in ipairs(list) do
-                out[#out + 1] = string.format("proj.%s.%d=%08X", side, i,
-                    UNI_LIB.state.hash_projectile(item) % 4294967296)
-            end
-        end
-        out[#out + 1] = "rng.sim=" .. tostring(world.rng.sim)
-        table.sort(out)
-        love.filesystem.write("roots_" .. f .. "_" ..
-            tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
-    end
-    if O.snap_autodump then
-        local lines = snapshot_lines(world)
-        love.filesystem.write("snapf_" .. f .. "_" ..
-            tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(lines,"\n"))
-    end
-end
-
 -- 每帧 GC 前: 逐帧 hash / 指定区间快照 / 最终输入
 function DEV_gc(f)
     if UNI_LIB.network.snapshot[f] == nil then
@@ -264,7 +225,36 @@ function DEV_gc(f)
             table.concat(UNI_LIB.network.input_final,"\n"))
     end
 end
-
+-- 每 60 帧: rootdump / snap_autodump
+function DEV_gc_per60(f)
+    local world = UNI_LIB.network.snapshot[f]
+    if world == nil then
+        return
+    end
+    if O.rootdump then
+        local out = {}
+        for i,name in ipairs(UNI_LIB.network.root_object_names) do
+            out[#out + 1] = string.format("%s=%08X", name,
+                UNI_LIB.state.hash_obj(world.objs[i] or {}) % 4294967296)
+        end
+        for _,side in ipairs({"L","R"}) do
+            local list = world.proj[side] or {}
+            for i,item in ipairs(list) do
+                out[#out + 1] = string.format("proj.%s.%d=%08X", side, i,
+                    UNI_LIB.state.hash_projectile(item) % 4294967296)
+            end
+        end
+        out[#out + 1] = "rng.sim=" .. tostring(world.rng.sim)
+        table.sort(out)
+        love.filesystem.write("roots_" .. f .. "_" ..
+            tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
+    end
+    if O.snap_autodump then
+        local lines = snapshot_lines(world)
+        love.filesystem.write("snapf_" .. f .. "_" ..
+            tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(lines,"\n"))
+    end
+end
 -- desync 确认时: 落盘该帧 root hash 与输入信息
 function DEV_on_desync(f)
     local lines = {
@@ -290,7 +280,6 @@ function DEV_on_desync(f)
             tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
     end
 end
-
 return {
     dev_after_step = DEV_after_step,
     dev_before_snapshot = DEV_before_snapshot,
