@@ -70,6 +70,7 @@ function load_game_scene_require(LP_name,RP_name,stage_name)
     require_queue_push_module("scenes.game_scene.characters." .. RP_name .. "._VFX")
     require_queue_push_module("scenes.game_scene.stage." .. stage_name)
     require_queue_push_folder("scenes/game_scene/simulation")
+    require_queue_push_folder("scenes/game_scene/replay")
     require_queue_push_folder("scenes/game_scene/network")
 end
 function load_game_scene_thread_table(LP_name,RP_name,stage_name)
