@@ -1,7 +1,7 @@
 -- network 组件入口: 只暴露传输层(protocol/transport/network_session)
-local protocol = require("scenes.__fundamental_module.network.protocol")
-local transport = require("scenes.__fundamental_module.network.transport")
-local network_session = require("scenes.__fundamental_module.network.network_session")
+local protocol = require("__UNILIB.network.protocol")
+local transport = require("__UNILIB.network.transport")
+local network_session = require("__UNILIB.network.network_session")
 
 function UNI_LIB.network.init()
 	UNI_LIB.network.enabled = false
