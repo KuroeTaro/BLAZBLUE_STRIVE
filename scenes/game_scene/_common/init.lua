@@ -139,7 +139,7 @@ function load_game_scene_announcer_HUD_obj()
     obj_HUD_game_scene_log["FCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_log["LCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_log["LCD"] = {0,0,0,0,0,0,0,0}
-    obj_HUD_game_scene_log["state"] = "off" -- NETWORK_LINK.state
+    obj_HUD_game_scene_log["state"] = "off"
     obj_HUD_game_scene_log["sprite"] = 0
     -- HUD_timer
     obj_HUD_game_scene_timer = {780,85,nil,0,1,1,0,0}

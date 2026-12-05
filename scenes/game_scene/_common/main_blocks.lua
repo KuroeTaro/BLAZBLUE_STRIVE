@@ -9,7 +9,7 @@ function DEV_enter_placeholder_scene()
     load_placeholder_scene_prep()
     load_scene_prep_routine()
 end
--- side_update
+-- black_solid_pause
 local function update_game_scene_match_black_solid_pause_offline()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
@@ -33,7 +33,7 @@ local function update_game_scene_match_black_solid_pause_offline()
 end
 local function update_game_scene_match_black_solid_pause_online()
     SCENE_TIMER = SCENE_TIMER + 1
-    update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
+    update_game_scene_HUD_log(obj_HUD_game_scene_log)
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     -- 黑屏期间只收包/推进握手, 不推进仿真
     network_poll()
@@ -58,117 +58,102 @@ local function update_game_scene_match_black_solid_pause_online()
     end
 end
 function update_game_scene_match_black_solid_pause()
-    local switch = {
-        [GAME_MODE_OFFLINE_TRAINING] = update_game_scene_match_black_solid_pause_offline,
-        [GAME_MODE_OFFLINE_MATCH] = update_game_scene_match_black_solid_pause_offline,
-        [GAME_MODE_ONLINE_MATCH] = update_game_scene_match_black_solid_pause_online,
-        [GAME_MODE_ONLINE_TRAINING] = update_game_scene_match_black_solid_pause_online,
-        [GAME_MODE_REPLAY] = update_game_scene_match_black_solid_pause_offline,
-        [GAME_MODE_DEV_CASE] = update_game_scene_match_black_solid_pause_offline,
-    }
-    local fn = switch[GAME_MODE]
-    if fn == nil then
-        -- 缺省不兜底: 没定义的 GAME_MODE 直接报错, 暴露调用位置
-        error("update_game_scene_match_black_solid_pause: 未定义的 GAME_MODE=" .. tostring(GAME_MODE))
+    if not game_mode_is_online() then
+        update_game_scene_match_black_solid_pause_offline()
+    else
+        update_game_scene_match_black_solid_pause_online()
     end
-    fn()
+end
+-- match_animation_ease_in
+local function update_game_scene_match_animation_ease_in_offline()
+end
+local function update_game_scene_match_animation_ease_in_online()
 end
 function update_game_scene_match_animation_ease_in()
-    if game_mode_is_online() then
-        update_game_scene_match_animation_ease_in_online()
-    else
+    if not game_mode_is_online() then
         update_game_scene_match_animation_ease_in_offline()
-    end
-end
-function update_game_scene_match_animation_ease_in_offline()
-end
-function update_game_scene_match_animation_ease_out()
-    if game_mode_is_online() then
-        update_game_scene_match_animation_ease_out_online()
     else
-        update_game_scene_match_animation_ease_out_offline()
+        update_game_scene_match_animation_ease_in_online()
     end
 end
-function update_game_scene_match_animation_ease_out_offline()
+-- match_animation_ease_out
+local function update_game_scene_match_animation_ease_out_offline()
 end
-function update_game_scene_match_animation_ease_in_online()
-end
-function update_game_scene_match_animation_ease_out_online()
-end
-function update_game_scene_match_animation_ease_in_online()
+local function update_game_scene_match_animation_ease_out_online()
 end
 function update_game_scene_match_animation_ease_out()
+    if not game_mode_is_online() then
+        update_game_scene_match_animation_ease_out_offline()
+    else
+        update_game_scene_match_animation_ease_out_online()
+    end
+end
+-- round_black_solid_ease_in
+local function update_game_scene_round_black_solid_ease_in_offline()
+    SCENE_TIMER = SCENE_TIMER + 1
+    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
+    update_game_scene_char()
+    point_linear_animator(
+        obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
+    )
+    -- 状态出口
+    if SCENE_TIMER >= 5
+    and get_point_linear_anim_end_state(
+        obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
+    )
+    then
+        SCENE_TIMER = 0
+        GAME_SCENE_STATE = "main"
+        reset_game_scene_HUD_log_connected()
+        current_update_block = update_game_scene_main
+        obj_char_game_scene_char_LP["state"] = "5_stand_idle"
+        obj_char_game_scene_char_RP["state"] = "5_stand_idle"
+    end
+end
+local function update_game_scene_round_black_solid_ease_in_online()
+    SCENE_TIMER = SCENE_TIMER + 1
+    update_game_scene_HUD_log(obj_HUD_game_scene_log)
+    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
+    update_game_scene_char()
+    point_linear_animator(
+        obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
+    )
+    -- 状态出口
+    if SCENE_TIMER >= 5
+    and get_point_linear_anim_end_state(
+        obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
+    )
+    then
+        SCENE_TIMER = 0
+        GAME_SCENE_STATE = "main"
+        reset_game_scene_HUD_log_connected()
+        current_update_block = update_game_scene_main
+        obj_char_game_scene_char_LP["state"] = "5_stand_idle"
+        obj_char_game_scene_char_RP["state"] = "5_stand_idle"
+    end
 end
 function update_game_scene_round_black_solid_ease_in()
-    if game_mode_is_online() then
-        update_game_scene_round_black_solid_ease_in_online()
-    else
+    if not game_mode_is_online() then
         update_game_scene_round_black_solid_ease_in_offline()
+    else
+        update_game_scene_round_black_solid_ease_in_online()
     end
 end
-function update_game_scene_round_black_solid_ease_in_offline()
-    SCENE_TIMER = SCENE_TIMER + 1
-    update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
-    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
-    update_game_scene_char()
-    point_linear_animator(
-        obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
-    )
-    -- 状态出口
-    if SCENE_TIMER >= 5
-    and get_point_linear_anim_end_state(
-        obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
-    )
-    then
-        SCENE_TIMER = 0
-        GAME_SCENE_STATE = "main"
-        reset_game_scene_HUD_log_connected()
-        current_update_block = update_game_scene_main
-        obj_char_game_scene_char_LP["state"] = "5_stand_idle"
-        obj_char_game_scene_char_RP["state"] = "5_stand_idle"
-    end
+-- round_black_solid_ease_out
+local function update_game_scene_round_black_solid_ease_out_offline()
 end
-function update_game_scene_round_black_solid_ease_in_online()
-    SCENE_TIMER = SCENE_TIMER + 1
-    update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
-    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
-    update_game_scene_char()
-    point_linear_animator(
-        obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
-    )
-    -- 状态出口
-    if SCENE_TIMER >= 5
-    and get_point_linear_anim_end_state(
-        obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
-    )
-    then
-        SCENE_TIMER = 0
-        GAME_SCENE_STATE = "main"
-        reset_game_scene_HUD_log_connected()
-        current_update_block = update_game_scene_main
-        obj_char_game_scene_char_LP["state"] = "5_stand_idle"
-        obj_char_game_scene_char_RP["state"] = "5_stand_idle"
-    end
+local function update_game_scene_round_black_solid_ease_out_online()
 end
 function update_game_scene_round_black_solid_ease_out()
-    if game_mode_is_online() then
-        update_game_scene_round_black_solid_ease_out_online()
-    else
+    if not game_mode_is_online() then
         update_game_scene_round_black_solid_ease_out_offline()
-    end
-end
-function update_game_scene_round_black_solid_ease_out_offline()
-end
-function update_game_scene_round_annoucer_ease_in()
-    if game_mode_is_online() then
-        update_game_scene_round_annoucer_ease_in_online()
     else
-        update_game_scene_round_annoucer_ease_in_offline()
+        update_game_scene_round_black_solid_ease_out_online()
     end
 end
-function update_game_scene_round_annoucer_ease_in_offline()
+-- round_annoucer_ease_in
+local function update_game_scene_round_annoucer_ease_in_offline()
     SCENE_TIMER = SCENE_TIMER + 1
-    update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
     if SCENE_TIMER <= 5 then
@@ -259,9 +244,9 @@ function update_game_scene_round_annoucer_ease_in_offline()
         obj_HUD_game_scene_timer["state"] = "off"
     end
 end
-function update_game_scene_round_annoucer_ease_in_online()
+local function update_game_scene_round_annoucer_ease_in_online()
     SCENE_TIMER = SCENE_TIMER + 1
-    update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
+    update_game_scene_HUD_log(obj_HUD_game_scene_log)
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
     if SCENE_TIMER <= 5 then
@@ -351,117 +336,25 @@ function update_game_scene_round_annoucer_ease_in_online()
         common_game_scene_HUD_timer_reset()
         obj_HUD_game_scene_timer["state"] = "off"
     end
-end
-function update_game_scene_round_black_solid_ease_out_online()
 end
 function update_game_scene_round_annoucer_ease_in()
-    SCENE_TIMER = SCENE_TIMER + 1
-    update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
-    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
-    update_game_scene_char()
-    if SCENE_TIMER <= 5 then
-        point_linear_animator(
-            obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
-        )
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_act_common,105)
-    elseif SCENE_TIMER <= 30 then
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_act_common,105)
-    elseif SCENE_TIMER < 105 then
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_act_common,105)
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_act_num,75)
-    elseif SCENE_TIMER == 105 then
-        obj_annoucer_game_scene_act_common[4] = 0
-        obj_annoucer_game_scene_act_num[4] = 0
-        obj_HUD_game_scene_timer[4] = 0
-        init_point_linear_anim_with(
-            obj_HUD_game_scene_timer,anim_UI_point_linear_game_scene_timer_ease_in_opacity_0_1
-        )
-    elseif SCENE_TIMER <= 115 then
-        -- do_nothing
-    elseif SCENE_TIMER < 135 then
-        state_machine_UI_game_scene_HUD_ACT_common(obj_HUD_game_scene_ease_in,50)
-        point_linear_animator(
-            obj_HUD_game_scene_timer,anim_UI_point_linear_game_scene_timer_ease_in_opacity_0_1
-        )
-    elseif SCENE_TIMER == 160 then
-        -- input_sys_save
-        obj_char_game_scene_char_LP["input_sys_state"] = "save" -- none_save_load
-        init_input_sys_cache_LP(obj_char_game_scene_char_LP)
-        obj_char_game_scene_char_RP["input_sys_state"] = "save" -- none_save_load
-        init_input_sys_cache_RP(obj_char_game_scene_char_RP)
-        obj_char_game_scene_char_LP["input_sys_state_negative_edge"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_negative_edge_init("L")(obj_char_game_scene_char_LP)
-        obj_char_game_scene_char_RP["input_sys_state_negative_edge"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_negative_edge_init("R")(obj_char_game_scene_char_RP)
-        state_machine_char_game_scene_char_LP_input_sys_cache()
-        state_machine_char_game_scene_char_RP_input_sys_cache()
-        state_machine_char_game_scene_char_LP_input_sys_cache_negative_edge()
-        state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
-    elseif SCENE_TIMER < 165 then
-        state_machine_UI_game_scene_HUD_ACT_common(obj_HUD_game_scene_ease_in,50)
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_lets_dance,40)
-        state_machine_char_game_scene_char_LP_input_sys_cache()
-        state_machine_char_game_scene_char_RP_input_sys_cache()
-        state_machine_char_game_scene_char_LP_input_sys_cache_negative_edge()
-        state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
-    elseif SCENE_TIMER == 165 then
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_lets_dance,40)
-        state_machine_char_game_scene_char_LP_input_sys_cache()
-        state_machine_char_game_scene_char_RP_input_sys_cache()
-        state_machine_char_game_scene_char_LP_input_sys_cache_negative_edge()
-        state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
-    elseif SCENE_TIMER < 175 then
-        state_machine_UI_game_scene_HUD_ACT_common(obj_annoucer_game_scene_lets_dance,40)
-        state_machine_char_game_scene_char_LP_input_sys_cache()
-        state_machine_char_game_scene_char_RP_input_sys_cache()
-        state_machine_char_game_scene_char_LP_input_sys_cache_negative_edge()
-        state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
-    elseif SCENE_TIMER == 175 then
-        obj_annoucer_game_scene_lets_dance[4] = 0
-        state_machine_char_game_scene_char_LP_input_sys_cache()
-        state_machine_char_game_scene_char_RP_input_sys_cache()
-        state_machine_char_game_scene_char_LP_input_sys_cache_negative_edge()
-        state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
-    elseif SCENE_TIMER < 180 then
-        state_machine_char_game_scene_char_LP_input_sys_cache()
-        state_machine_char_game_scene_char_RP_input_sys_cache()
-        state_machine_char_game_scene_char_LP_input_sys_cache_negative_edge()
-        state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
-    elseif SCENE_TIMER == 180 then
-        SCENE_TIMER = 0
-        GAME_SCENE_STATE = "main"
-        -- 改变char_LP RP的状态到可运行
-        reset_game_scene_HUD_log_connected()
-        current_update_block = update_game_scene_main
-        obj_char_game_scene_char_LP["state"] = "5_stand_idle"
-        obj_char_game_scene_char_RP["state"] = "5_stand_idle"
-        obj_char_game_scene_char_LP["input_sys_state"] = "load" -- none_save_load
-        obj_char_game_scene_char_RP["input_sys_state"] = "load" -- none_save_load
-        obj_char_game_scene_char_LP["input_sys_state_negative_edge"] = "load" -- none_save_load
-        obj_char_game_scene_char_RP["input_sys_state_negative_edge"] = "load" -- none_save_load
-        update_game_scene_main()
-        -- HUD
-        common_game_scene_HUD_toggle_dynamic(1)
-        common_game_scene_HUD_toggle_ease_in(0)
-        common_game_scene_HUD_timer_reset()
-        obj_HUD_game_scene_timer["state"] = "off"
+    if not game_mode_is_online() then
+        update_game_scene_round_annoucer_ease_in_offline()
+    else
+        update_game_scene_round_annoucer_ease_in_online()
     end
+end
+-- round_annoucer_ease_out
+local function update_game_scene_round_annoucer_ease_out_offline()
+end
+local function update_game_scene_round_annoucer_ease_out_online()
 end
 function update_game_scene_round_annoucer_ease_out()
-    if game_mode_is_online() then
-        update_game_scene_round_annoucer_ease_out_online()
-    else
+    if not game_mode_is_online() then
         update_game_scene_round_annoucer_ease_out_offline()
+    else
+        update_game_scene_round_annoucer_ease_out_online()
     end
-end
-function update_game_scene_round_annoucer_ease_out_offline()
-end
--- main_update
-local function update_game_scene_main_offline()
-    update_game_scene_core()
-    update_game_scene_presentation()
-end
-function update_game_scene_round_annoucer_ease_out_online()
 end
 -- main_update
 local function update_game_scene_main_offline()
@@ -882,6 +775,7 @@ function update_game_scene_wallbreak()
         )
     end
 end
+-- presentation_update
 function update_game_scene_presentation_offline()
     update_game_scene_HUD()
 end
@@ -1253,7 +1147,7 @@ function update_game_scene_HUD()
     update_game_scene_HUD_overdrive_timer(obj_char_game_scene_char_LP,obj_HUD_game_scene_overdrive_timer_LP)
     update_game_scene_HUD_overdrive_timer(obj_char_game_scene_char_RP,obj_HUD_game_scene_overdrive_timer_RP)
     -- 联机状态 HUD
-    update_game_scene_HUD_log_network(obj_HUD_game_scene_log)
+    update_game_scene_HUD_log(obj_HUD_game_scene_log)
 end
 function update_game_scene_HUD_timer(timer_obj)
     local switch = {
@@ -1430,7 +1324,7 @@ function update_game_scene_HUD_overdrive_timer(obj_char,timer_obj)
     local this_function = switch[timer_obj["state"]]
     if this_function then this_function() end
 end
-function update_game_scene_HUD_log_network(obj)
+function update_game_scene_HUD_log(obj)
     if not game_mode_is_online() then
         return
     end

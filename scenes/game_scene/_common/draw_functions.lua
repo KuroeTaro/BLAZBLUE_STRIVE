@@ -1,17 +1,4 @@
--- 画联机状态 HUD(RECONNECTING / TIME OUT DISCONNECTED)
-function draw_game_scene_HUD_log()
-    local obj = obj_HUD_game_scene_log
-    if obj == nil or obj[4] == 0 then
-        return
-    end
-    local sheet = image_sprite_sheet_game_scene_HUD_network
-    if sheet == nil then
-        return
-    end
-    sheet["sprite_batch"]:clear()
-    draw_2d_image_sprite_batch(obj,sheet,obj[8])
-    love.graphics.draw(sheet["sprite_batch"])
-end
+-- main
 function draw_game_scene_main()
     -- 绘制场景固定物
     draw_game_scene_stage_static() -- alpha 2 draw calls
@@ -460,6 +447,19 @@ function draw_game_scene_act_common(obj,image_sprite_sheet)
         f = 50
     end
     draw_2d_image_sprite_batch(obj,image_sprite_sheet,f)
+end
+function draw_game_scene_HUD_log()
+    local obj = obj_HUD_game_scene_log
+    if obj == nil or obj[4] == 0 then
+        return
+    end
+    local sheet = image_sprite_sheet_game_scene_HUD_network
+    if sheet == nil then
+        return
+    end
+    sheet["sprite_batch"]:clear()
+    draw_2d_image_sprite_batch(obj,sheet,obj[8])
+    love.graphics.draw(sheet["sprite_batch"])
 end
 -- glsl_draws
 -- VFX
