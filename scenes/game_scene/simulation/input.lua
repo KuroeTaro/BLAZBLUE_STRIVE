@@ -116,6 +116,13 @@ function simulation_game_scene_dump_input_trace()
     return true
 end
 function simulation_game_scene_input_apply(frame)
+    if game_mode_is_online() then
+        simulation_game_scene_input_apply_online(frame)
+    else
+        simulation_game_scene_input_apply_offline(frame)
+    end
+end
+function simulation_game_scene_input_apply_offline(frame)
     for _,side in ipairs({"L","R"}) do
         -- 第 0 帧之前统一按 0 处理
         local bits = 0
@@ -125,9 +132,42 @@ function simulation_game_scene_input_apply(frame)
         if SIMULATION.input_frozen_side and SIMULATION.input_frozen_side[side] then
             bits = SIMULATION.input_frozen_side[side]
         end
-        if NETWORK.net ~= nil then
-            NETWORK.net:note_used(side,frame,bits)
+        local dev_o = GAME_SCENE_DEV_OPTIONS
+        if dev_o ~= nil and dev_o.inputlog
+        and frame >= dev_o.inputlog_from
+        and frame <= dev_o.inputlog_to then
+            print(string.format("[use] side=%s f=%d bits=%s stored=%s",
+                side, frame, tostring(bits),
+                tostring(SIMULATION.input[side][frame])))
         end
+        local command = INPUT_SYS_CURRENT_COMMAND[side]
+        input_bits_to_table(bits,command)
+        state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE[side],command)
+        if side == "L" then trace_l = bits else trace_r = bits end
+    end
+    input_trace_push(frame,trace_l or 0,trace_r or 0)
+    if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.inputdump then
+        SIMULATION.input_use = SIMULATION.input_use or {}
+        SIMULATION.input_use[#SIMULATION.input_use + 1] =
+            string.format("%d %s %s", frame, tostring(trace_l or 0), tostring(trace_r or 0))
+        if frame % 600 == 0 then
+            love.filesystem.write("inputs_" ..
+                tostring(NETWORK_OPTIONS and NETWORK_OPTIONS.side or "?") .. ".txt",
+                table.concat(SIMULATION.input_use,"\n"))
+        end
+    end
+end
+function simulation_game_scene_input_apply_online(frame)
+    for _,side in ipairs({"L","R"}) do
+        -- 第 0 帧之前统一按 0 处理
+        local bits = 0
+        if frame >= 0 then
+            bits = simulation_game_scene_input_get(side,frame)
+        end
+        if SIMULATION.input_frozen_side and SIMULATION.input_frozen_side[side] then
+            bits = SIMULATION.input_frozen_side[side]
+        end
+        NETWORK.net:note_used(side,frame,bits)
         local dev_o = GAME_SCENE_DEV_OPTIONS
         if dev_o ~= nil and dev_o.inputlog
         and frame >= dev_o.inputlog_from
