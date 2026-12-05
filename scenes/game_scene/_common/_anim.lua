@@ -1,7 +1,7 @@
 -- [[自动生成, 请勿手改]]
 -- 人类可读源: scenes/game_scene/_source/_common/_anim.lua
 -- 源指纹: 46efe404f69d
--- 重新生成: node tools/network/build_game_scene_ops.js
+-- 重新生成: node tools/simulation/build_game_scene_ops.js
 -- 0_general_hurt_falled_knockout
     -- 需要修改的角色属性
         -- 打击方

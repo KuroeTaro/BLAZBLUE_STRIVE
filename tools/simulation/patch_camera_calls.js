@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 把 table.insert(<queue>["camera_active_application_table"], function() ... end)
-// 换成 network_cmd_camera(source, with_enclose)
+// 换成 simulation_game_scene_cmd_camera(source, with_enclose)
 // 用 fs 直接读写: 转换后的动画文件行极长, 编辑器的 read/write 会截断
 'use strict';
 const fs = require('fs');
@@ -37,7 +37,7 @@ function convert(file){
           const text=src.slice(fn.range[0],fn.range[1]);
           const withEnclose=text.indexOf('camera_enclosing_anim')>=0;
           edits.push({start:n.range[0],end:n.range[1],
-            text:'network_cmd_camera('+source+','+(withEnclose?'true':'false')+')'});
+            text:'simulation_game_scene_cmd_camera('+source+','+(withEnclose?'true':'false')+')'});
         }
       }
     }

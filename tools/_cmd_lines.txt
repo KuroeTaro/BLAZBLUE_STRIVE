@@ -1,5 +1,5 @@
 -- 更新动画飞行道具视觉特效为纯数据格式
-node tools/netplay/build_game_scene_ops.js
+node tools/simulation/build_game_scene_ops.js
 -- 更新json文件
 python tools\json_frame_key_to_number.py --fix
 -- 打包dds文件为bin_pack

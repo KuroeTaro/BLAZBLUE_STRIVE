@@ -1,7 +1,7 @@
 -- [[自动生成, 请勿手改]]
 -- 人类可读源: scenes/game_scene/_source/characters/TRM/_projectile.lua
 -- 源指纹: 49f1ddc489d7
--- 重新生成: node tools/network/build_game_scene_ops.js
+-- 重新生成: node tools/simulation/build_game_scene_ops.js
 -- insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot
 -- 1-8 type life x y velocity projectile_clash_type f
 -- sprite_sheet
