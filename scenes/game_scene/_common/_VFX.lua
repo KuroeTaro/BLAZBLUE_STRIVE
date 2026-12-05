@@ -1,6 +1,6 @@
 -- [[自动生成, 请勿手改]]
 -- 人类可读源: scenes/game_scene/_source/_common/_VFX.lua
--- 源指纹: 6bbc8b5f9705
+-- 源指纹: f8322903ced7
 -- 重新生成: node tools/simulation/build_game_scene_ops.js
 -- burst
 function insert_VFX_game_scene_char_burst_front(obj_char)

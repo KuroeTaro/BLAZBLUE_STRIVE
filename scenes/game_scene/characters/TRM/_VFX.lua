@@ -1,6 +1,6 @@
 -- [[自动生成, 请勿手改]]
 -- 人类可读源: scenes/game_scene/_source/characters/TRM/_VFX.lua
--- 源指纹: a2a2ab37b8d6
+-- 源指纹: 1a0da777bf00
 -- 重新生成: node tools/simulation/build_game_scene_ops.js
 function insert_VFX_game_scene_char_TRM_2P_move(obj_char)
     local obj_VFX = {0,0,0,1,1,1,0,0}

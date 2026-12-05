@@ -1,6 +1,6 @@
 -- [[自动生成, 请勿手改]]
 -- 人类可读源: scenes/game_scene/_source/characters/TRM/_anim.lua
--- 源指纹: e8918e475c67
+-- 源指纹: c925a48ff592
 -- 重新生成: node tools/simulation/build_game_scene_ops.js
 -- character_animation
 -- all_ground_idle_animation

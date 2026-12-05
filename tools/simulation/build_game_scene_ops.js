@@ -33,7 +33,7 @@ function walkLua(dir, out) {
   return out;
 }
 function run(scriptPath, args) {
-  execFileSync(process.execPath, [path.join(ROOT, 'tools', 'network', scriptPath), ...args], {
+  execFileSync(process.execPath, [path.join(ROOT, 'tools', 'simulation', scriptPath), ...args], {
     cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit']
   });
 }
