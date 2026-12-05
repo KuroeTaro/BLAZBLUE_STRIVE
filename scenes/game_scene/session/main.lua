@@ -1,6 +1,16 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
 local protocol = require("scenes.game_scene.network.protocol")
+
+-- 依赖注入: 由本文件底部装配, 或外部调用 build() 重新装配
+local S = nil
+local R = nil
+local STATE = nil
+function build(deps)
+    S = deps.simulation
+    R = deps.replay
+    STATE = deps.state
+end
 -- 开发者模块只在 DEV_MODE 加载; 发行模式完全不碰 dev 代码
 local dev_diag = nil
 if DEV_MODE then
@@ -149,7 +159,7 @@ local function network_snapshot_projectiles()
             local list_snap = {}
             for i = 1,#list do
                 local obj = list[i]
-                list_snap[i] = {ref = obj,snap = GAME_SCENE_STATE.snapshot_obj(obj)}
+                list_snap[i] = {ref = obj,snap = STATE.snapshot_obj(obj)}
             end
             side_snap[table_name] = list_snap
         end
@@ -168,7 +178,7 @@ local function network_restore_projectiles(snap)
             end
             for i = 1,#list_snap do
                 local item = list_snap[i]
-                GAME_SCENE_STATE.restore_obj(item.ref,item.snap)
+                STATE.restore_obj(item.ref,item.snap)
                 list[i] = item.ref
             end
         end
@@ -185,7 +195,7 @@ local function network_snapshot_vfx()
             local list_snap = {}
             for i = 1,#list do
                 local obj = list[i]
-                list_snap[i] = {ref = obj,snap = GAME_SCENE_STATE.snapshot_obj(obj)}
+                list_snap[i] = {ref = obj,snap = STATE.snapshot_obj(obj)}
             end
             side_snap[table_name] = list_snap
         end
@@ -207,7 +217,7 @@ local function network_restore_vfx(snap)
             end
             for i = 1,#list_snap do
                 local item = list_snap[i]
-                GAME_SCENE_STATE.restore_obj(item.ref,item.snap)
+                STATE.restore_obj(item.ref,item.snap)
                 list[i] = item.ref
             end
         end
@@ -220,14 +230,14 @@ local function network_snapshot_world(frame)
         scalars = {},
         proj = network_snapshot_projectiles(),
         vfx = network_snapshot_vfx(),
-        rng = simulation_game_scene_snapshot_rng(),
+        rng = S.snapshot_rng(),
         side_rng = {}
     }
     for i = 1,#NETWORK.root_object_names do
         local name = NETWORK.root_object_names[i]
         local obj = _G[name]
         if obj ~= nil then
-            world.objs[i] = GAME_SCENE_STATE.snapshot_obj(obj)
+            world.objs[i] = STATE.snapshot_obj(obj)
         end
     end
     for i = 1,#NETWORK.root_scalar_names do
@@ -276,7 +286,7 @@ local function network_restore_world(world)
         local obj = _G[name]
         local snap = world.objs[i]
         if obj ~= nil and snap ~= nil then
-            GAME_SCENE_STATE.restore_obj(obj,snap)
+            STATE.restore_obj(obj,snap)
         end
     end
     for name,value in pairs(world.scalars) do
@@ -284,7 +294,7 @@ local function network_restore_world(world)
     end
     network_restore_vfx(world.vfx)
     network_restore_projectiles(world.proj)
-    simulation_game_scene_restore_rng(world.rng)
+    S.restore_rng(world.rng)
     network_restore_side_rng("L",world.side_rng.L)
     network_restore_side_rng("R",world.side_rng.R)
     SIMULATION.frame = world.frame
@@ -295,7 +305,7 @@ function network_hash_snapshot(world)
     for i = 1,#NETWORK.root_object_names do
         local snap = world.objs[i]
         if snap ~= nil then
-            h = session_bit.tobit(h + GAME_SCENE_STATE.hash_obj(snap) + i)
+            h = session_bit.tobit(h + STATE.hash_obj(snap) + i)
         end
     end
     -- 必须按固定顺序混合: pairs 顺序在不同进程可能不同, 两个及以上标量时
@@ -304,19 +314,19 @@ function network_hash_snapshot(world)
         local name = NETWORK.root_scalar_names[i]
         local value = world.scalars[name]
         if type(value) == "number" then
-            h = GAME_SCENE_STATE.hash_number(h,value)
+            h = STATE.hash_number(h,value)
         end
     end
     for _,side in ipairs({"L","R"}) do
         local list = world.proj[side]
         if list ~= nil then
             for j = 1,#list do
-                h = session_bit.tobit(h + GAME_SCENE_STATE.hash_projectile(list[j]) + j*131)
+                h = session_bit.tobit(h + STATE.hash_projectile(list[j]) + j*131)
             end
         end
     end
     if world.rng ~= nil and world.rng.sim ~= nil then
-        h = GAME_SCENE_STATE.hash_mix(h,world.rng.sim)
+        h = STATE.hash_mix(h,world.rng.sim)
     end
     return h
 end
@@ -325,13 +335,13 @@ function network_hash_world()
     for i = 1,#NETWORK.root_object_names do
         local obj = _G[NETWORK.root_object_names[i]]
         if obj ~= nil then
-            h = session_bit.tobit(h + GAME_SCENE_STATE.hash_obj(obj) + i)
+            h = session_bit.tobit(h + STATE.hash_obj(obj) + i)
         end
     end
     for i = 1,#NETWORK.root_scalar_names do
         local value = _G[NETWORK.root_scalar_names[i]]
         if type(value) == "number" then
-            h = GAME_SCENE_STATE.hash_number(h,value)
+            h = STATE.hash_number(h,value)
         end
     end
     for _,side in ipairs({"L","R"}) do
@@ -339,11 +349,11 @@ function network_hash_world()
         for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
             local list = char[table_name]
             for j = 1,#list do
-                h = session_bit.tobit(h + GAME_SCENE_STATE.hash_projectile(list[j]) + j*131)
+                h = session_bit.tobit(h + STATE.hash_projectile(list[j]) + j*131)
             end
         end
     end
-    h = GAME_SCENE_STATE.hash_mix(h,SIMULATION.sim_rng.s)
+    h = STATE.hash_mix(h,SIMULATION.sim_rng.s)
     return h
 end
 -- VFX: 记录生成帧, 回滚时删掉预测出来的对象
@@ -430,15 +440,15 @@ local function network_wrap_fx_functions()
 end
 local function network_init()
     init_network()
-    simulation_game_scene_input_clear()
-    simulation_game_scene_events_reset()
-    SIMULATION.sim_rng = simulation_game_scene_rng_new(0x13572468)
-    SIMULATION.fx_rng = simulation_game_scene_rng_new(0x24681357)
+    S.input_clear()
+    S.events_reset()
+    SIMULATION.sim_rng = S.rng_new(0x13572468)
+    SIMULATION.fx_rng = S.rng_new(0x24681357)
     network_build_roots()
     if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_shared then
-        print("[network] shared data aliases: " .. tostring(GAME_SCENE_STATE.assert_no_shared_data()))
+        print("[network] shared data aliases: " .. tostring(STATE.assert_no_shared_data()))
     end
-    simulation_game_scene_install_random()
+    S.install_random()
     network_wrap_fx_functions()
     NETWORK.ready = true
 end
@@ -452,10 +462,10 @@ function network_enable(online)
     NETWORK.snapshot = {}
     NETWORK.hash = {}
     NETWORK.snap_hash = {}
-    simulation_game_scene_input_clear()
-    simulation_game_scene_events_reset()
-    SIMULATION.sim_rng = simulation_game_scene_rng_new(0x13572468)
-    SIMULATION.fx_rng = simulation_game_scene_rng_new(0x24681357)
+    S.input_clear()
+    S.events_reset()
+    SIMULATION.sim_rng = S.rng_new(0x13572468)
+    SIMULATION.fx_rng = S.rng_new(0x24681357)
 end
 -- 推进一帧(唯一入口)
 local function network_step()
@@ -499,7 +509,7 @@ local function network_step()
     if SIMULATION.frame == 0 and NETWORK.snapshot[0] == nil then
         -- 开局重置判定随机流: 握手/过场期间任何消耗都不影响第 1 帧
         if NETWORK.net ~= nil then
-            SIMULATION.sim_rng = simulation_game_scene_rng_new(0x13572468)
+            SIMULATION.sim_rng = S.rng_new(0x13572468)
         end
         NETWORK.snapshot[0] = network_snapshot_world(0)
         -- 全量重同步需要回到第 0 帧, 这里单独留一份不被 GC 的初始快照
@@ -514,23 +524,23 @@ local function network_step()
             -- 回滚重算: 必须沿用当时记录的输入, 不能重新采样现在的键盘,
             -- 否则历史输入会被改写, 表现为按住方向键时动作/动画反复切换
         else
-            local bits = simulation_game_scene_input_sample_local(side,frame)
+            local bits = S.input_sample_local(side,frame)
             if NETWORK.net ~= nil then
                 NETWORK.net:send_input(frame,bits)
             end
         end
     end
-    simulation_game_scene_fx_rng_reseed(frame,0)
-    simulation_game_scene_input_apply(frame)
+    S.fx_rng_reseed(frame,0)
+    S.input_apply(frame)
     -- 记录本帧实际参与仿真的输入(含预测值): 重连重同步和回放都用这一份
     NETWORK.used_bits[frame] = {
-        simulation_game_scene_input_get("L",frame),
-        simulation_game_scene_input_get("R",frame),
+        S.input_get("L",frame),
+        S.input_get("R",frame),
     }
-    if GAME_SCENE_REPLAY.is_active() then
-        GAME_SCENE_REPLAY.record(frame, NETWORK.used_bits[frame][1], NETWORK.used_bits[frame][2])
+    if R.is_active() then
+        R.record(frame, NETWORK.used_bits[frame][1], NETWORK.used_bits[frame][2])
     end
-    simulation_game_scene_events_begin(frame)
+    S.events_begin(frame)
     SIMULATION.capture_events = true
     update_game_scene_core()
     SIMULATION.capture_events = false
@@ -538,7 +548,7 @@ local function network_step()
     if DEV_enabled() then
         dev_diag.dev_after_step(frame)
     end
-    NETWORK.last_event_count = simulation_game_scene_events_count(frame)
+    NETWORK.last_event_count = S.events_count(frame)
     NETWORK.hash[frame] = network_hash_world()
     if frame == 1 then
         local function ctrl_name(side)
@@ -566,8 +576,8 @@ local function network_step()
             confirmed = frame
         end
         NETWORK.confirmed_frame = confirmed
-        simulation_game_scene_events_confirm(confirmed)
-        simulation_game_scene_events_drop_until(confirmed)
+        S.events_confirm(confirmed)
+        S.events_drop_until(confirmed)
         -- 校验边界要取两端的共同确认帧: 只有双方都确认过的帧才算定稿,
         -- 否则一端已 GC 定稿、另一端还在窗口内被重算, 会拿不同版本比较
         local peer_confirmed = NETWORK.net.peer_ack or 0
@@ -645,8 +655,8 @@ local function network_step()
         end
     elseif not NETWORK.online then
         NETWORK.confirmed_frame = frame
-        simulation_game_scene_events_confirm(frame)
-        simulation_game_scene_events_drop_until(frame)
+        S.events_confirm(frame)
+        S.events_drop_until(frame)
     end
     network_snapshot_gc()
 end
@@ -900,7 +910,7 @@ function network_restore_frame(target)
     if not world then
         return false
     end
-    simulation_game_scene_events_discard_after(target)
+    S.events_discard_after(target)
     network_restore_world(world)
     network_remove_vfx_after(target)
     SIMULATION.frame = target
@@ -911,19 +921,19 @@ function network_resim_frames(from,to)
     SIMULATION.resimulating = true
     for frame = from + 1,to do
         SIMULATION.frame = frame
-        simulation_game_scene_fx_rng_reseed(frame,0)
-        simulation_game_scene_input_apply(frame)
+        S.fx_rng_reseed(frame,0)
+        S.input_apply(frame)
         -- 重算也要刷新 used_bits: 全量重同步/回放依赖"最终状态用的那一组输入"
         NETWORK.used_bits[frame] = {
-            simulation_game_scene_input_get("L",frame),
-            simulation_game_scene_input_get("R",frame),
+            S.input_get("L",frame),
+            S.input_get("R",frame),
         }
-        simulation_game_scene_events_begin(frame)
+        S.events_begin(frame)
         SIMULATION.capture_events = true
         update_game_scene_core()
         SIMULATION.capture_events = false
         network_stamp_vfx(frame)
-        NETWORK.last_event_count = simulation_game_scene_events_count(frame)
+        NETWORK.last_event_count = S.events_count(frame)
         NETWORK.hash[frame] = network_hash_world()
         NETWORK.snapshot[frame] = network_snapshot_world(frame)
         if frame % 60 == 0 then
@@ -933,7 +943,7 @@ function network_resim_frames(from,to)
         NETWORK.resim_frame_count = NETWORK.resim_frame_count + 1
     end
     SIMULATION.resimulating = false
-    simulation_game_scene_events_drop_until(SIMULATION.events_confirmed or 0)
+    S.events_drop_until(SIMULATION.events_confirmed or 0)
 end
 -- 回滚到 target 并重算回原来的当前帧
 function network_rollback_to(target)
@@ -952,7 +962,7 @@ function network_hash_roots()
         local name = NETWORK.root_object_names[i]
         local obj = _G[name]
         if obj ~= nil then
-            res[name] = GAME_SCENE_STATE.hash_obj(obj)
+            res[name] = STATE.hash_obj(obj)
         end
     end
     return res
@@ -960,7 +970,7 @@ end
 -- 场景 preset 时调用: 重建根集/随机流
 -- 回放入口(场景 unload 时调用)
 function network_replay_finish()
-    GAME_SCENE_REPLAY.finish()
+    R.finish()
 end
 
 function network_scene_preset()
@@ -1000,13 +1010,13 @@ function network_audit_world()
             elseif t == "userdata" then
                 stats.userdata_refs = stats.userdata_refs + 1
             elseif t == "table" then
-                if GAME_SCENE_STATE.key_is_container(k) then
+                if STATE.key_is_container(k) then
                     for i = 1,#v do
                         visit_object(v[i])
                     end
                 elseif type(k) == "string" and k:find("animation",1,true) then
                     stats.animation_refs = stats.animation_refs + 1
-                elseif not GAME_SCENE_STATE.table_is_pure(v) then
+                elseif not STATE.table_is_pure(v) then
                     stats.object_refs = stats.object_refs + 1
                 end
             end
@@ -1110,7 +1120,7 @@ function network_net_start_from_env()
     end
     net:start_handshake()
     -- 回放: 联机开始就录制双方输入, 定期落盘
-    GAME_SCENE_REPLAY.start({
+    R.start({
         mode = GAME_MODE,
         build = protocol.BUILD,
         side = side,
@@ -1318,3 +1328,27 @@ function update_game_scene_network_poll()
     NETWORK.net:update(now)
     NETWORK.net:apply_to(SIMULATION.input, NETWORK.net.remote_side)
 end
+
+-- 装配: session 是编排层, 允许单向依赖 simulation/replay/state
+build({
+    simulation = require("scenes.game_scene.simulation.main"),
+    replay = require("scenes.game_scene.replay.main"),
+    state = require("scenes.game_scene.state.main"),
+})
+
+GAME_SCENE_SESSION = {
+    scene_preset = network_scene_preset,
+    update = network_update,
+    poll = network_poll,
+    enable = network_enable,
+    replay_finish = network_replay_finish,
+    restore_frame = network_restore_frame,
+    resim_frames = network_resim_frames,
+    hash_world = network_hash_world,
+    hash_roots = network_hash_roots,
+    count_vfx = network_count_vfx,
+    audit_world = network_audit_world,
+    side_char = network_side_char,
+}
+
+return GAME_SCENE_SESSION

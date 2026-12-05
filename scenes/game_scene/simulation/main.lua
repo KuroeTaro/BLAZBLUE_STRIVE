@@ -27,6 +27,8 @@ local M = {
     rng_new = simulation_game_scene_rng_new,
     install_random = simulation_game_scene_install_random,
     fx_rng_reseed = simulation_game_scene_fx_rng_reseed,
+    snapshot_rng = simulation_game_scene_snapshot_rng,
+    restore_rng = simulation_game_scene_restore_rng,
     -- behavior / anim
     behavior_fn = simulation_game_scene_behavior_fn,
     boxes_of = simulation_game_scene_boxes_of,
