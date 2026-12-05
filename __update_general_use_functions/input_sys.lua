@@ -113,11 +113,11 @@ function update_input_online()
     INPUT_SYS_CURRENT_JOYSTICK_TABLE = love.joystick.getJoysticks()
     -- 如果掉线 尝试控制器重连
     update_try_joystick_reconnect_online()
-    INPUT_SYS_CURRENT_CONTROLLER[UNI_LIB.simulation.remote_side] = {"network"}
+    INPUT_SYS_CURRENT_CONTROLLER[(UNI_LIB.simulation.remote_side or "R")] = {"network"}
     -- 检测键盘的按键 如果有键盘按键按下则设定键盘为本侧控制器
-    update_try_keyboard_assign(UNI_LIB.simulation.local_side)
+    update_try_keyboard_assign((UNI_LIB.simulation.local_side or "L"))
     -- 检查手柄的按键 如果有手柄按键按下则设定手柄为本侧控制器
-    update_try_joystick_assign_iterate(UNI_LIB.simulation.local_side)
+    update_try_joystick_assign_iterate((UNI_LIB.simulation.local_side or "L"))
     -- legacy
     INPUT_SYS_JOYSTICK_STATE[2] = INPUT_SYS_JOYSTICK_STATE[0]
     INPUT_SYS_JOYSTICK_STATE[3] = INPUT_SYS_JOYSTICK_STATE[1]
@@ -217,7 +217,7 @@ function update_try_joystick_reconnect_offline()
     update_try_joystick_reconnect_iterate("R")
 end
 function update_try_joystick_reconnect_online()
-    update_try_joystick_reconnect_iterate(UNI_LIB.simulation.local_side)
+    update_try_joystick_reconnect_iterate((UNI_LIB.simulation.local_side or "L"))
 end
 --加载手柄
 --获得所有指令的现在布尔值和上一帧布尔值（键盘）
