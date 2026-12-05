@@ -1,3 +1,4 @@
+local debug_order_load_timing_record, debug_order_load_timing_summary
 local function DEV_print(...)
     if DEV_MODE then
         print(...)
@@ -33,7 +34,7 @@ function run_table_order_load()
         if DEV_MODE then
             DEV_DEBUG_ORDER_LOAD_LAST_STEP = string.format("require_queue %s %.2fms",step_name,step_time*1000)
             DEV_DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEV_DEBUG_UPDATE_COUNT
-            if DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+            if step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
                 print("[require_queue] " .. string.format("%-62s %.2fms",step_name,step_time*1000))
             end
         end
@@ -103,7 +104,7 @@ function run_table_order_load()
         if DEV_MODE then
             DEV_DEBUG_ORDER_LOAD_LAST_STEP = string.format("warm_up %s %.2fms",step_name,step_time*1000)
             DEV_DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEV_DEBUG_UPDATE_COUNT
-            if DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+            if step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
                 print("[warm_up] " .. string.format("%-62s %.2fms",step_name,step_time*1000))
             end
         end
@@ -204,6 +205,37 @@ end
 --     [draw] 35.20ms SpriteBatch 4096x2048 纹理:order_load_game_scene_char_LP_frames[37] shader:默认 blend:add 目标:屏幕
 -- 驱动的延迟工作(编译 shader 变体 / 让纹理常驻显存)一般在 draw call 提交时发生,会算进这一次调用;
 -- 如果打印的是 0 张、而 [frame] 的 present 很大,说明工作被拖到了 present
+function debug_order_load_timing_record(i,load_order,step_time)
+    local name = ORDER_LOAD_TABLE[i]
+    DEV_DEBUG_ORDER_LOAD_LAST_STEP = string.format("%s[%d] %.2fms",name,load_order,step_time*1000)
+    DEV_DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEV_DEBUG_UPDATE_COUNT
+    DEV_DEBUG_ORDER_LOAD_TOTAL[i] = (DEV_DEBUG_ORDER_LOAD_TOTAL[i] or 0) + step_time
+    if DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+        print("[order_load] " .. DEV_DEBUG_ORDER_LOAD_LAST_STEP)
+    end
+end
+function debug_order_load_timing_summary()
+    local index_table = {}
+    local all_time = 0
+    for i = 1,THREAD_AMOUNT do
+        if DEV_DEBUG_ORDER_LOAD_TOTAL[i] then
+            index_table[#index_table + 1] = i
+            all_time = all_time + DEV_DEBUG_ORDER_LOAD_TOTAL[i]
+        end
+    end
+    table.sort(index_table,function(a,b)
+        return DEV_DEBUG_ORDER_LOAD_TOTAL[a] > DEV_DEBUG_ORDER_LOAD_TOTAL[b]
+    end)
+    print(string.format("[order_load] 全部加载完成,order_load 合计 %.2fms",all_time*1000))
+    for k = 1,#index_table do
+        local i = index_table[k]
+        print(string.format(
+            "[order_load]   %-48s %8.2fms  %d 步",
+            ORDER_LOAD_TABLE[i],DEV_DEBUG_ORDER_LOAD_TOTAL[i]*1000,ORDER_SIZE_TABLE[i]
+        ))
+    end
+    DEV_DEBUG_ORDER_LOAD_TOTAL = {}
+end
 function debug_wrap_draw()
     local original_draw = love.graphics.draw
     local original_rectangle = love.graphics.rectangle
@@ -247,37 +279,6 @@ function debug_wrap_draw()
             describe(nil,spend_time,"rectangle")
         end
     end
-end
-function debug_order_load_timing_record(i,load_order,step_time)
-    local name = ORDER_LOAD_TABLE[i]
-    DEV_DEBUG_ORDER_LOAD_LAST_STEP = string.format("%s[%d] %.2fms",name,load_order,step_time*1000)
-    DEV_DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEV_DEBUG_UPDATE_COUNT
-    DEV_DEBUG_ORDER_LOAD_TOTAL[i] = (DEV_DEBUG_ORDER_LOAD_TOTAL[i] or 0) + step_time
-    if DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
-        print("[order_load] " .. DEV_DEBUG_ORDER_LOAD_LAST_STEP)
-    end
-end
-function debug_order_load_timing_summary()
-    local index_table = {}
-    local all_time = 0
-    for i = 1,THREAD_AMOUNT do
-        if DEV_DEBUG_ORDER_LOAD_TOTAL[i] then
-            index_table[#index_table + 1] = i
-            all_time = all_time + DEV_DEBUG_ORDER_LOAD_TOTAL[i]
-        end
-    end
-    table.sort(index_table,function(a,b)
-        return DEV_DEBUG_ORDER_LOAD_TOTAL[a] > DEV_DEBUG_ORDER_LOAD_TOTAL[b]
-    end)
-    print(string.format("[order_load] 全部加载完成,order_load 合计 %.2fms",all_time*1000))
-    for k = 1,#index_table do
-        local i = index_table[k]
-        print(string.format(
-            "[order_load]   %-48s %8.2fms  %d 步",
-            ORDER_LOAD_TABLE[i],DEV_DEBUG_ORDER_LOAD_TOTAL[i]*1000,ORDER_SIZE_TABLE[i]
-        ))
-    end
-    DEV_DEBUG_ORDER_LOAD_TOTAL = {}
 end
 function init_order_load_table()
     THREAD_TABLE = {}
