@@ -4,6 +4,8 @@ require("advance_require_functions")
 require("draw_general_use_functions")
 require_all_in_folder("__update_general_use_functions")
 require_all_in_folder("scenes/_scene_config")
+if DEV_MODE then require("__UNILIB.dev.mode") end
+require("__UNILIB.session.main")
 require_all_in_folder("scenes/load_scene")
 require_all_init_load_function()
 if DEV_MODE then

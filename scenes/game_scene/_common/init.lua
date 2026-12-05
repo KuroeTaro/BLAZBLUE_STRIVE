@@ -279,13 +279,12 @@ function load_game_scene_announcer_HUD_anim()
 end
 function unload_game_scene_all()
     for key in pairs(_G) do
-        if string.find(key,"game_scene") or string.find(key,"CANVAS")
+        if (string.find(key,"game_scene") or string.find(key,"CANVAS")) and key ~= "GAME_SCENE_DEV_OPTIONS"
         then -- 检查变量名是否以 "prefix_" 开头
             _G[key] = nil -- 删除该变量
         end
     end
     unrequire_prefix("scenes.game_scene.")
-    unrequire_prefix("__UNILIB")
 end
 -- game_scene 唯一的 preset: 模式由 GAME_MODE 决定
 -- 0 local_training 1 local_match 2 online_match 3 online_training

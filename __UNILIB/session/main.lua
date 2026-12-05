@@ -6,6 +6,7 @@ end
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
 local protocol = require("__UNILIB.network.protocol")
+require("__UNILIB.network.main")
 
 -- 依赖注入: 由本文件底部装配, 或外部调用 build() 重新装配
 local SESSION = {}
@@ -22,11 +23,11 @@ local dev_diag = nil
 if DEV_MODE then
     require("__UNILIB.dev.options")
     dev_diag = require("__UNILIB.dev.diagnostics")
-    if NETWORK_SELF_TEST_MODE then
-        require("__UNILIB.dev.case_test.selftest")
+    if os.getenv("NETWORK_SELFTEST") == "1" then
+    require("__UNILIB.dev.case_test.selftest")
     end
-    if NETWORK_VFX_TEST_MODE then
-        require("__UNILIB.dev.case_test.vfxtest")
+    if os.getenv("NETWORK_VFX_TEST") == "1" then
+    require("__UNILIB.dev.case_test.vfxtest")
     end
 end
 local network_assert_roots_complete
