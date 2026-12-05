@@ -773,7 +773,7 @@ local function network_resync_on_req(frame, hash)
     end
 end
 
--- 收到补发的输入: 写入输入表, 由 network_update 逐帧重算追平
+-- 收到补发的输入: 写入输入表, 由 update_game_scene_network 逐帧重算追平
 local function network_resync_on_input(from, hash, entries)
     local link = NETWORK_LINK
     if NETWORK_OPTIONS.log then
@@ -904,193 +904,6 @@ local function network_step_with_catchup()
     while caught < 8 and (NETWORK.net.remote_max or 0) - SIMULATION.frame > 2 do
         network_step()
         caught = caught + 1
-    end
-end
-
-function network_update()
-    if NETWORK.net == nil or NETWORK.net.state ~= "ready" then
-        network_step()
-        return
-    end
-    -- 断线状态机只对真实联机生效(自检/回放没有真实对端)
-    if not NETWORK.online then
-        network_step_with_catchup()
-        return
-    end
-    local now = love.timer.getTime()
-    local link = NETWORK_LINK
-
-    -- HUD ease_in 播完再冻结仿真; ease_out 播完再恢复推进
-    if link.pending_freeze then
-        if NETWORK.net:silent_time(now) <= NETWORK_LINK_RECONNECT_AFTER then
-            -- 动画还没播完对方就回来了: 取消冻结, 走恢复流程
-            link.pending_freeze = false
-            link.state = "connected"
-            link.since = 0
-            link.pending_resume = true
-            return
-        end
-        if (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
-            link.pending_freeze = false
-            link.state = "timeout"
-            link.timeout_at = nil
-            return
-        end
-        network_step_with_catchup()
-        if not network_hud_log_is_animating() then
-            link.pending_freeze = false
-            if NETWORK_OPTIONS.log then
-                print("[net] HUD ease_in 完成, 冻结仿真")
-            end
-        end
-        return
-    end
-    if link.pending_resume then
-        network_poll_only()
-        if not network_hud_log_is_animating() then
-            link.pending_resume = false
-            if NETWORK_OPTIONS.log then
-                print("[net] HUD ease_out 完成, 恢复仿真")
-            end
-        end
-        return
-    end
-
-    -- 重同步期间对方彻底没声了就不能一直黑屏等: 按超时断连处理
-    if network_link_is_resyncing()
-    and NETWORK.net:silent_time(now) > NETWORK_LINK_TIMEOUT_AFTER then
-        link.state = "timeout"
-        link.timeout_at = nil
-        if NETWORK_OPTIONS.log then
-            print("[net] 重同步超时: 对方无响应")
-        end
-        return
-    end
-
-    -- 全量重同步: 不停地向对方要输入日志
-    if link.state == "requesting_full" then
-        network_poll_only()
-        if link.last_req == nil or (now - link.last_req) > 0.3 then
-            link.last_req = now
-            network_resync_send_reset_req()
-        end
-        return
-    end
-
-    -- 全量重同步: 我方作为发送方, 冻结并把输入日志发过去
-    if link.state == "serving_full" then
-        network_poll_only()
-        if link.last_full_send == nil or (now - link.last_full_send) > 0.4 then
-            link.last_full_send = now
-            local to = link.full_to or 0
-            local f = 1
-            while f <= to do
-                local last = math.min(to, f + RESYNC_FULL_BATCH - 1)
-                local entries = {}
-                for k = f,last do
-                    entries[#entries + 1] = NETWORK.used_bits[k] or {0,0}
-                end
-                local pkt = protocol.pkt_resync_reset(NETWORK.net:next_seq(), f - 1, to, entries)
-                network_send_pkt(pkt)
-                network_send_pkt(pkt)
-                f = last + 1
-            end
-        end
-        return
-    end
-
-    -- 全量重同步: 从第 0 帧用对方输入重算
-    if link.state == "replaying_full" then
-        network_poll_only()
-        local target = link.full_to or SIMULATION.frame
-        local n = 0
-        while SIMULATION.frame < target do
-            local nf = SIMULATION.frame + 1
-            local b = link.full_log and link.full_log[nf]
-            if b == nil then
-                break
-            end
-            SIMULATION.input["L"][nf] = b[1]
-            SIMULATION.input["R"][nf] = b[2]
-            network_step()
-            n = n + 1
-        end
-        if SIMULATION.frame >= target then
-            link.state = "connected"
-            link.since = 0
-            link.pending_resume = true
-            link.full_log = nil
-            link.replay_started = nil
-            -- 对齐后清掉网络层遗留的帧号/回滚请求, 避免立刻又触发回滚
-            NETWORK.net:set_frame(SIMULATION.frame)
-            NETWORK.net.remote_max = SIMULATION.frame
-            NETWORK.net.rollback_frame = nil
-            network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), SIMULATION.frame))
-            print(string.format("[net] 全量重同步完成: 帧 %d", SIMULATION.frame))
-        end
-        return
-    end
-
-    -- 重同步中: 用收到的输入逐帧重算, 追平后恢复
-    if link.state == "resyncing" then
-        network_poll_only()
-        local target = link.target or SIMULATION.frame
-        local n = 0
-        while SIMULATION.frame < target do
-            network_step()
-            n = n + 1
-        end
-        if SIMULATION.frame >= target then
-            link.state = "connected"
-            link.since = 0
-            link.pending_resume = true
-            link.serve = nil
-            network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), SIMULATION.frame))
-            print(string.format("[net] resync 完成: 追到帧 %d", SIMULATION.frame))
-        end
-        return
-    end
-
-    if link.state == "connected" then
-        if NETWORK.net:silent_time(now) > NETWORK_LINK_RECONNECT_AFTER then
-            link.state = "reconnecting"
-            link.since = now
-            link.last_req = nil
-            link.pending_freeze = true
-            if NETWORK_OPTIONS.log then
-                print("[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结")
-            end
-            return
-        end
-        -- 预测超过 9 帧就停住等真实包(收到后走回滚), 不再继续预测
-        if SIMULATION.frame - (NETWORK.net.remote_max or 0) > 9 then
-            return
-        end
-        network_step_with_catchup()
-        return
-    end
-
-    -- 断线中: 冻结仿真, 只收包
-    network_poll_only()
-    if link.state == "timeout" then
-        -- 断连提示显示完再开始计时(之后由 main_online 决定何时离开场景)
-        if link.timeout_at == nil and not network_hud_log_is_animating() then
-            link.timeout_at = now
-        end
-        return
-    end
-    -- 对方回来了: 立刻发对齐请求(同帧会直接 ACK 回到 connected)
-    if link.last_req == nil or (now - link.last_req) > 0.25 then
-        link.last_req = now
-        network_resync_send_req()
-    end
-    network_resync_pump_serve()
-    if (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
-        link.state = "timeout"
-        link.timeout_at = nil
-        if NETWORK_OPTIONS.log then
-            print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))
-        end
     end
 end
 function network_snapshot_gc()
@@ -1356,4 +1169,190 @@ function network_net_start_from_env()
         bind_ip, bind_port, peer_ip, peer_port, side, session_id))
     return true
 end
--- 调试: 把某个帧的完整仿真状态写成文本, 两边 diff 用
+-- 接口
+function update_game_scene_network()
+    if NETWORK.net == nil or NETWORK.net.state ~= "ready" then
+        network_step()
+        return
+    end
+    -- 断线状态机只对真实联机生效(自检/回放没有真实对端)
+    if not NETWORK.online then
+        network_step_with_catchup()
+        return
+    end
+    local now = love.timer.getTime()
+    local link = NETWORK_LINK
+
+    -- HUD ease_in 播完再冻结仿真; ease_out 播完再恢复推进
+    if link.pending_freeze then
+        if NETWORK.net:silent_time(now) <= NETWORK_LINK_RECONNECT_AFTER then
+            -- 动画还没播完对方就回来了: 取消冻结, 走恢复流程
+            link.pending_freeze = false
+            link.state = "connected"
+            link.since = 0
+            link.pending_resume = true
+            return
+        end
+        if (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
+            link.pending_freeze = false
+            link.state = "timeout"
+            link.timeout_at = nil
+            return
+        end
+        network_step_with_catchup()
+        if not network_hud_log_is_animating() then
+            link.pending_freeze = false
+            if NETWORK_OPTIONS.log then
+                print("[net] HUD ease_in 完成, 冻结仿真")
+            end
+        end
+        return
+    end
+    if link.pending_resume then
+        network_poll_only()
+        if not network_hud_log_is_animating() then
+            link.pending_resume = false
+            if NETWORK_OPTIONS.log then
+                print("[net] HUD ease_out 完成, 恢复仿真")
+            end
+        end
+        return
+    end
+
+    -- 重同步期间对方彻底没声了就不能一直黑屏等: 按超时断连处理
+    if network_link_is_resyncing()
+    and NETWORK.net:silent_time(now) > NETWORK_LINK_TIMEOUT_AFTER then
+        link.state = "timeout"
+        link.timeout_at = nil
+        if NETWORK_OPTIONS.log then
+            print("[net] 重同步超时: 对方无响应")
+        end
+        return
+    end
+
+    -- 全量重同步: 不停地向对方要输入日志
+    if link.state == "requesting_full" then
+        network_poll_only()
+        if link.last_req == nil or (now - link.last_req) > 0.3 then
+            link.last_req = now
+            network_resync_send_reset_req()
+        end
+        return
+    end
+
+    -- 全量重同步: 我方作为发送方, 冻结并把输入日志发过去
+    if link.state == "serving_full" then
+        network_poll_only()
+        if link.last_full_send == nil or (now - link.last_full_send) > 0.4 then
+            link.last_full_send = now
+            local to = link.full_to or 0
+            local f = 1
+            while f <= to do
+                local last = math.min(to, f + RESYNC_FULL_BATCH - 1)
+                local entries = {}
+                for k = f,last do
+                    entries[#entries + 1] = NETWORK.used_bits[k] or {0,0}
+                end
+                local pkt = protocol.pkt_resync_reset(NETWORK.net:next_seq(), f - 1, to, entries)
+                network_send_pkt(pkt)
+                network_send_pkt(pkt)
+                f = last + 1
+            end
+        end
+        return
+    end
+
+    -- 全量重同步: 从第 0 帧用对方输入重算
+    if link.state == "replaying_full" then
+        network_poll_only()
+        local target = link.full_to or SIMULATION.frame
+        local n = 0
+        while SIMULATION.frame < target do
+            local nf = SIMULATION.frame + 1
+            local b = link.full_log and link.full_log[nf]
+            if b == nil then
+                break
+            end
+            SIMULATION.input["L"][nf] = b[1]
+            SIMULATION.input["R"][nf] = b[2]
+            network_step()
+            n = n + 1
+        end
+        if SIMULATION.frame >= target then
+            link.state = "connected"
+            link.since = 0
+            link.pending_resume = true
+            link.full_log = nil
+            link.replay_started = nil
+            -- 对齐后清掉网络层遗留的帧号/回滚请求, 避免立刻又触发回滚
+            NETWORK.net:set_frame(SIMULATION.frame)
+            NETWORK.net.remote_max = SIMULATION.frame
+            NETWORK.net.rollback_frame = nil
+            network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), SIMULATION.frame))
+            print(string.format("[net] 全量重同步完成: 帧 %d", SIMULATION.frame))
+        end
+        return
+    end
+
+    -- 重同步中: 用收到的输入逐帧重算, 追平后恢复
+    if link.state == "resyncing" then
+        network_poll_only()
+        local target = link.target or SIMULATION.frame
+        local n = 0
+        while SIMULATION.frame < target do
+            network_step()
+            n = n + 1
+        end
+        if SIMULATION.frame >= target then
+            link.state = "connected"
+            link.since = 0
+            link.pending_resume = true
+            link.serve = nil
+            network_send_pkt(protocol.pkt_resync_ack(NETWORK.net:next_seq(), SIMULATION.frame))
+            print(string.format("[net] resync 完成: 追到帧 %d", SIMULATION.frame))
+        end
+        return
+    end
+
+    if link.state == "connected" then
+        if NETWORK.net:silent_time(now) > NETWORK_LINK_RECONNECT_AFTER then
+            link.state = "reconnecting"
+            link.since = now
+            link.last_req = nil
+            link.pending_freeze = true
+            if NETWORK_OPTIONS.log then
+                print("[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结")
+            end
+            return
+        end
+        -- 预测超过 9 帧就停住等真实包(收到后走回滚), 不再继续预测
+        if SIMULATION.frame - (NETWORK.net.remote_max or 0) > 9 then
+            return
+        end
+        network_step_with_catchup()
+        return
+    end
+
+    -- 断线中: 冻结仿真, 只收包
+    network_poll_only()
+    if link.state == "timeout" then
+        -- 断连提示显示完再开始计时(之后由 main_online 决定何时离开场景)
+        if link.timeout_at == nil and not network_hud_log_is_animating() then
+            link.timeout_at = now
+        end
+        return
+    end
+    -- 对方回来了: 立刻发对齐请求(同帧会直接 ACK 回到 connected)
+    if link.last_req == nil or (now - link.last_req) > 0.25 then
+        link.last_req = now
+        network_resync_send_req()
+    end
+    network_resync_pump_serve()
+    if (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
+        link.state = "timeout"
+        link.timeout_at = nil
+        if NETWORK_OPTIONS.log then
+            print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))
+        end
+    end
+end

@@ -52,26 +52,7 @@ function M.record_current()
         M.flush()
     end
 end
--- 本地对战主循环调用: match 模式才录, 首次自动开始
-function game_scene_replay_match_update()
-    if not game_mode_is_match() then
-        return
-    end
-    if not M.active then
-        M.start({
-            mode = GAME_MODE,
-            build = nil,
-            side = SIMULATION.local_side,
-            char_l = CHAR_SELECT_LR["L"],
-            char_r = CHAR_SELECT_LR["R"],
-            stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
-        })
-        if not M.active then
-            return
-        end
-    end
-    M.record_current()
-end
+
 function M.is_active()
     return M.active == true
 end
@@ -110,6 +91,27 @@ function M.finish()
     M.flush()
     print(string.format("[replay] 已保存 %s (%d 帧)", M.path, (M.frame or 0) + 1))
     M.active = false
+end
+
+-- 本地对战主循环调用: match 模式才录, 首次自动开始
+function update_game_scene_match_replay()
+    if not game_mode_is_match() then
+        return
+    end
+    if not M.active then
+        M.start({
+            mode = GAME_MODE,
+            build = nil,
+            side = SIMULATION.local_side,
+            char_l = CHAR_SELECT_LR["L"],
+            char_r = CHAR_SELECT_LR["R"],
+            stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
+        })
+        if not M.active then
+            return
+        end
+    end
+    M.record_current()
 end
 
 return M

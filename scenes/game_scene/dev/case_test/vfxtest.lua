@@ -119,7 +119,7 @@ function DEV_test_network_vfxtes_update()
     local prof_enabled = os.getenv("NETWORK_PROFILE") == "1"
     local t0 = prof_enabled and love.timer.getTime() or 0
     local kb0 = prof_enabled and collectgarbage("count") or 0
-    network_update()
+    update_game_scene_network()
     if prof_enabled then
         local dt = (love.timer.getTime() - t0) * 1000
         local dkb = collectgarbage("count") - kb0

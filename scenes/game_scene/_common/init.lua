@@ -273,10 +273,6 @@ function load_game_scene_announcer_HUD_anim()
     anim_char_point_linear_game_scene_overdrive_brightness_ease_out["fix_type"] = false
 end
 function unload_game_scene_all()
-    -- 离开场景时把回放落盘
-    if type(network_replay_finish) == "function" then
-        network_replay_finish()
-    end
     for key in pairs(_G) do
         if string.find(key,"game_scene") or string.find(key,"CANVAS")
         then -- 检查变量名是否以 "prefix_" 开头

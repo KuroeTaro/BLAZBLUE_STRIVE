@@ -351,11 +351,11 @@ end
 -- main_update
 local function update_game_scene_main_offline()
     update_game_scene_core()
-    game_scene_replay_match_update()
     update_game_scene_presentation()
+    update_game_scene_match_replay()
 end
 local function update_game_scene_main_online()
-    network_update()
+    update_game_scene_network()
     update_game_scene_presentation()
     -- 超时断连: "已断连"提示显示满 NETWORK_LINK_TIMEOUT_HOLD 后, 开发者模式下自动离开场景
     if DEV_MODE and NETWORK_LINK ~= nil and NETWORK_LINK.state == "timeout"

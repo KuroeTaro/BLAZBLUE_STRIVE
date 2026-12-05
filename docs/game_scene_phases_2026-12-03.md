@@ -84,8 +84,8 @@ scenes/game_scene/dev/
 ### 3.1 帧循环
 
 - 仿真固定 60Hz；`network_step()` 是唯一推进入口
-- `network_update()`：收包/输入 → 回滚检查 → 推进一步 → 追帧（最多 8 步）
-- 线上模式主循环：`update_game_scene_main_online()` = `network_update()` + `update_game_scene_presentation()`
+- `update_game_scene_network()`：收包/输入 → 回滚检查 → 推进一步 → 追帧（最多 8 步）
+- 线上模式主循环：`update_game_scene_main_online()` = `update_game_scene_network()` + `update_game_scene_presentation()`
 
 ### 3.2 快照 / 回滚 / 哈希
 
@@ -96,7 +96,7 @@ scenes/game_scene/dev/
 
 ### 3.3 断线 / 重连
 
-状态机（`network_update` 内）：
+状态机（`update_game_scene_network` 内）：
 
 ```
 connected --(1s 无包)--> reconnecting --(再 7s)--> timeout --(提示 7s)--> placeholder_scene
