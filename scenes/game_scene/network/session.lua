@@ -430,44 +430,7 @@ local function network_wrap_fx_functions()
     end
 end
 local function network_init()
-    NETWORK = {
-        enabled = false,
-        online = false,
-        frame = 0,
-        confirmed_frame = 0,
-        -- 只留最近 10 帧快照(实测回滚距离 4~8 帧); 输入历史不受此限制, 用于回放
-        max_snapshot = NETWORK_OPTIONS.snap_window,
-        max_rollback = 30,
-        snapshot = {},
-        hash = {},
-        root_hash = {},
-        input = {L = {},R = {}},
-        -- 每帧实际参与仿真的输入(重同步/回放用; 包含预测值)
-        used_bits = {},
-        initial_snapshot = nil,
-        sfx_play_count = 0,
-        rollback_count = 0,
-        resim_frame_count = 0,
-        root_object_names = {},
-        -- 数字类型的仿真全局: 必须进快照/hash, 否则回滚后残留未来值
-        root_scalar_names = {
-            "SCENE_TIMER",
-            "obj_stage_game_scene_mid_collision_anchor",
-        },
-        ready = false,
-        local_side = "L"
-    }
-    SIMULATION.frame = 0
-    SIMULATION.local_side = "L"
-    SIMULATION.bot = nil
-    SIMULATION.resimulating = false
-    SIMULATION.input_trace = {}
-    SIMULATION.input_use = {}
-    SIMULATION.input_frozen_side = nil
-    SIMULATION.capture_events = false
-    SIMULATION.sfx_play_count = 0
-    SIMULATION.events_confirmed = 0
-    SIMULATION.rng_mode = "fx"
+    init_network()
     simulation_game_scene_input_clear()
     simulation_game_scene_events_reset()
     SIMULATION.sim_rng = simulation_game_scene_rng_new(0x13572468)

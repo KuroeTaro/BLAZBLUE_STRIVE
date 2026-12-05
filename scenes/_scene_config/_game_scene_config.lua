@@ -1,23 +1,61 @@
 -- game_scene
--- 仿真状态容器(离线/联机共用)
-SIMULATION = {
-	frame = 0,
-	input = {L = {}, R = {}},
-	input_trace = {},
-	input_use = {},
-	input_frozen_side = nil,
-	bot = nil,
-	resimulating = false,
-	capture_events = false,
-	sfx_play_count = 0,
-	events_confirmed = 0,
-	local_side = "L",
-	remote_side = "R",
-	rng_mode = "fx",
-	sim_rng = nil,
-	fx_rng = nil,
-	math_random_installed = false
-}
+-- 仿真/联机状态容器: 这里只声明空表, 具体字段由 init_* 赋值
+SIMULATION = {}
+NETWORK = {}
+
+function init_simulation_offline()
+	SIMULATION.frame = 0
+	SIMULATION.input = {L = {}, R = {}}
+	SIMULATION.input_trace = {}
+	SIMULATION.input_use = {}
+	SIMULATION.input_frozen_side = nil
+	SIMULATION.bot = nil
+	SIMULATION.resimulating = false
+	SIMULATION.capture_events = false
+	SIMULATION.sfx_play_count = 0
+	SIMULATION.events_confirmed = 0
+	SIMULATION.local_side = "L"
+	SIMULATION.remote_side = "R"
+	SIMULATION.rng_mode = "fx"
+	SIMULATION.sim_rng = nil
+	SIMULATION.fx_rng = nil
+	SIMULATION.math_random_installed = false
+end
+function init_simulation_online()
+	SIMULATION.frame = 0
+	SIMULATION.input = {L = {}, R = {}}
+	SIMULATION.input_trace = {}
+	SIMULATION.input_use = {}
+	SIMULATION.input_frozen_side = nil
+	SIMULATION.bot = nil
+	SIMULATION.resimulating = false
+	SIMULATION.capture_events = false
+	SIMULATION.sfx_play_count = 0
+	SIMULATION.events_confirmed = 0
+	SIMULATION.local_side = "L"
+	SIMULATION.remote_side = "R"
+	SIMULATION.rng_mode = "fx"
+	SIMULATION.sim_rng = nil
+	SIMULATION.fx_rng = nil
+	SIMULATION.math_random_installed = false
+end
+function init_network()
+	NETWORK.enabled = false
+	NETWORK.online = false
+	NETWORK.confirmed_frame = 0
+	NETWORK.max_snapshot = NETWORK_OPTIONS.snap_window
+	NETWORK.max_rollback = 30
+	NETWORK.snapshot = {}
+	NETWORK.hash = {}
+	NETWORK.root_hash = {}
+	NETWORK.used_bits = {}
+	NETWORK.initial_snapshot = nil
+	NETWORK.rollback_count = 0
+	NETWORK.resim_frame_count = 0
+	NETWORK.root_object_names = {}
+	NETWORK.root_scalar_names = {"SCENE_TIMER","obj_stage_game_scene_mid_collision_anchor"}
+	NETWORK.ready = false
+end
 -- collision
 COLLIDE_TICK = 16
 -- game_speed

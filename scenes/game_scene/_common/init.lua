@@ -285,6 +285,14 @@ end
 -- 0 local_training 1 local_match 2 online_match 3 online_training
 -- 4 replay 5 dev_case (开发者手动测试 = 本地训练 + DEV_MODE)
 function preset_game_scene()
+    if game_mode_is_online() or game_mode_is_dev() then
+        preset_game_scene_online()
+    else
+        preset_game_scene_offline()
+    end
+end
+function preset_game_scene_offline()
+    init_simulation_offline()
     if DEV_MODE then
         print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
     end
@@ -299,8 +307,23 @@ function preset_game_scene()
     init_character_anim_with(
         char_RP,char_RP["character_animation"]
     )
-    -- 线上模式会在这里建立/重建网络会话(离线时内部跳过)
-    if game_mode_is_online() then
-        network_scene_preset()
+end
+function preset_game_scene_online()
+    init_simulation_online()
+    if DEV_MODE then
+        print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
     end
+    local char_LP = obj_char_game_scene_char_LP
+    local char_RP = obj_char_game_scene_char_RP
+    obj_UI_game_scene_black_solid[4] = 1
+    char_LP["character_animation"] = char_LP["init_animation_load_function"](char_LP)
+    char_RP["character_animation"] = char_RP["init_animation_load_function"](char_RP)
+    init_character_anim_with(
+        char_LP,char_LP["character_animation"]
+    )
+    init_character_anim_with(
+        char_RP,char_RP["character_animation"]
+    )
+    -- 线上/开发者用例: 建立或重建网络会话
+    network_scene_preset()
 end
