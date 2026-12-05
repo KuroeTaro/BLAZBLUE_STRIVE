@@ -37,8 +37,8 @@ local network_resync_on_reset_req
 local network_snapshot_gc
 local network_rollback_to
 local network_net_start_from_env
-local function DEV_enabled()
-    return dev_diag ~= nil and DEV_game_scene_enabled()
+local function DEV_options_enabled()
+    return dev_diag ~= nil and _G.DEV_options_enabled()
 end
 -- 联机运行参数: 启动时从环境变量读一次, 功能函数只读这张表
 NETWORK_OPTIONS = {
@@ -91,7 +91,7 @@ local function network_build_roots()
     add("INPUT_SYS_CURRENT_COMMAND_STATE")
     UNI_LIB.network.root_object_names = names
     -- dev/options 只在 DEV_MODE 加载; 发行模式下这里是 nil
-    if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_roots then
+    if DEV_OPTIONS ~= nil and DEV_OPTIONS.assert_roots then
         SESSION.assert_roots_complete()
     end
 end
@@ -452,7 +452,7 @@ local function network_init()
     UNI_LIB.simulation.sim_rng = S.rng_new(0x13572468)
     UNI_LIB.simulation.fx_rng = S.rng_new(0x24681357)
     network_build_roots()
-    if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_shared then
+    if DEV_OPTIONS ~= nil and DEV_OPTIONS.assert_shared then
         DEV_print("[network] shared data aliases: " .. tostring(STATE.assert_no_shared_data()))
     end
     S.install_random()
@@ -552,7 +552,7 @@ local function network_step()
     update_game_scene_core()
     UNI_LIB.simulation.capture_events = false
     network_stamp_vfx(frame)
-    if DEV_enabled() then
+    if DEV_options_enabled() then
         dev_diag.dev_after_step(frame)
     end
     UNI_LIB.network.last_event_count = S.events_count(frame)
@@ -566,13 +566,13 @@ local function network_step()
             tostring(UNI_LIB.simulation.local_side), tostring(UNI_LIB.simulation.local_side),
             ctrl_name("L"), ctrl_name("R")))
     end
-    if DEV_enabled() then
+    if DEV_options_enabled() then
         dev_diag.dev_before_snapshot(frame)
     end
     UNI_LIB.network.snapshot[frame] = network_snapshot_world(frame)
     if frame % 60 == 0 then
         UNI_LIB.network.snap_hash[frame] = SESSION.hash_snapshot(UNI_LIB.network.snapshot[frame])
-        if DEV_enabled() then
+        if DEV_options_enabled() then
             UNI_LIB.network.root_hash[frame] = dev_diag.hash_roots_live()
         end
     end
@@ -640,7 +640,7 @@ local function network_step()
                             DEV_print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                 f, math.floor(final_hash) % 4294967296, remote))
                         end
-                        if DEV_enabled() then
+                        if DEV_options_enabled() then
                             dev_diag.dev_on_desync(f)
                         end
                     end
@@ -893,14 +893,14 @@ function SESSION.snapshot_gc()
     for f in pairs(UNI_LIB.network.snapshot) do
         if f < oldest and f < (UNI_LIB.network.confirmed_frame or 0) - 2 then
             if f % 60 == 0 then
-                if DEV_enabled() then
+                if DEV_options_enabled() then
                     dev_diag.dev_gc_per60(f)
                 end
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
                 -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
                 UNI_LIB.network.snap_hash[f] = SESSION.hash_snapshot(UNI_LIB.network.snapshot[f])
             end
-            if DEV_enabled() then
+            if DEV_options_enabled() then
                 dev_diag.dev_gc(f)
             end
             UNI_LIB.network.snapshot[f] = nil
@@ -1345,4 +1345,4 @@ build({
 
 UNI_LIB.session = SESSION
 
-return GAME_SCENE_SESSION
+return SESSION

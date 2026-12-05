@@ -95,27 +95,6 @@ function M.finish()
     M.active = false
 end
 
--- 本地对战主循环调用: match 模式才录, 首次自动开始
-function update_game_scene_match_replay()
-    if not game_mode_is_match() then
-        return
-    end
-    if not M.active then
-        M.start({
-            mode = GAME_MODE,
-            build = nil,
-            side = UNI_LIB.simulation.local_side,
-            char_l = CHAR_SELECT_LR["L"],
-            char_r = CHAR_SELECT_LR["R"],
-            stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
-        })
-        if not M.active then
-            return
-        end
-    end
-    M.record_current()
-end
-
 -- 组件注册: 其它模块通过这个全局使用 replay, 不再 require 本文件
 UNI_LIB.replay = M
 

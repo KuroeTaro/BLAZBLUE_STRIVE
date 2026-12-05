@@ -13,7 +13,7 @@ local M = {
     input_apply = UNI_LIB.simulation.input_apply,
     input_sample_local = UNI_LIB.simulation.input_sample_local,
     input_current_bits = UNI_LIB.simulation.input_current_bits,
-    input_dump_trace = simulation_game_scene_input_dump_trace,
+    dump_input_trace = UNI_LIB.simulation.dump_input_trace,
     -- events
     events_reset = UNI_LIB.simulation.events_reset,
     events_begin = UNI_LIB.simulation.events_begin,
