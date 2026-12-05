@@ -779,10 +779,10 @@ function update_game_scene_presentation_online()
     SIMULATION.rng_mode = prev_mode
 end
 function update_game_scene_presentation()
-    if game_mode_is_online() then
-        update_game_scene_presentation_online()
-    else
+    if not game_mode_is_online() then
         update_game_scene_presentation_offline()
+    else
+        update_game_scene_presentation_online()
     end
 end
 -- sub_function

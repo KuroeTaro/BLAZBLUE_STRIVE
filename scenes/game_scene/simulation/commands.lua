@@ -1,5 +1,11 @@
 -- 应用队列命令(替代闭包队列, 让队列本身是可快照的纯数据)
 -- 队列里的每一项是 {kind = "...", ...}; 执行入口 simulation_game_scene_command_execute
+local function command_side_char(side)
+    if side == "L" then
+        return obj_char_game_scene_char_LP
+    end
+    return obj_char_game_scene_char_RP
+end
 function simulation_game_scene_command_execute(cmd)
     if type(cmd) == "function" then
         cmd()
@@ -49,8 +55,8 @@ function simulation_game_scene_command_execute(cmd)
         )
         wallstick["state"] = "ease_in"
     elseif kind == "wallstick_enter" then
-        local obj_char_a = network_side_char(cmd.side)
-        local obj_char_b = network_side_char((cmd.side == "L") and "R" or "L")
+        local obj_char_a = command_side_char(cmd.side)
+        local obj_char_b = command_side_char((cmd.side == "L") and "R" or "L")
         local collision_side = cmd.collision_side
         -- init_wallsitck
         obj_char_a[5] = -collision_side
@@ -81,8 +87,8 @@ function simulation_game_scene_command_execute(cmd)
         obj_char_b["hit_hurt_blockstop_countdown"] = 30
         obj_char_b["last_hitstop_frame"] = 0
     elseif kind == "wallbreak" then
-        local hit_side_obj_char = network_side_char(cmd.hit_side)
-        local hurt_side_obj_char = network_side_char(cmd.hurt_side)
+        local hit_side_obj_char = command_side_char(cmd.hit_side)
+        local hurt_side_obj_char = command_side_char(cmd.hurt_side)
         common_game_scene_apply_wallbreak_damage(hurt_side_obj_char)
         load_game_scene_stage_apply_wallbreak_start_init(
             hit_side_obj_char,hurt_side_obj_char

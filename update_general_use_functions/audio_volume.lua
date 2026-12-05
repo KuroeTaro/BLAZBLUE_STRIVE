@@ -33,10 +33,10 @@ function update_SFX_VOLUME(obj)
     obj["audio"]:setVolume(obj[1]*SFX_VOLUME/10)
 end
 function play_obj_audio(obj)
-    if game_mode_is_online() then
-        play_obj_audio_online(obj)
-    else
+    if not game_mode_is_online() then
         play_obj_audio_offline(obj)
+    else
+        play_obj_audio_online(obj)
     end
 end
 function play_obj_audio_offline(obj)
@@ -45,7 +45,7 @@ function play_obj_audio_offline(obj)
 end
 function play_obj_audio_online(obj)
     -- 回滚联机: 仿真里只登记事件, 到"本端确认帧"再真正播放(不会重复)
-    if NETWORK ~= nil and NETWORK.capture_events then
+    if NETWORK ~= nil and SIMULATION.capture_events then
         simulation_game_scene_emit_sfx(obj)
         return
     end
@@ -53,17 +53,17 @@ function play_obj_audio_online(obj)
     love.audio.play(obj["audio"])
 end
 function stop_obj_audio(obj)
-    if game_mode_is_online() then
-        stop_obj_audio_online(obj)
-    else
+    if not game_mode_is_online() then
         stop_obj_audio_offline(obj)
+    else
+        stop_obj_audio_online(obj)
     end
 end
 function stop_obj_audio_offline(obj)
     love.audio.stop(obj["audio"])
 end
 function stop_obj_audio_online(obj)
-    if NETWORK ~= nil and NETWORK.capture_events then
+    if NETWORK ~= nil and SIMULATION.capture_events then
         simulation_game_scene_events_emit({kind = "sfx_stop",obj = obj})
         return
     end

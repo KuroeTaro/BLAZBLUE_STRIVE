@@ -584,7 +584,7 @@ local function network_step()
             return c and tostring(c[1]) or "nil"
         end
         print(string.format("[network] input match=%s local=%s controllerL=%s controllerR=%s",
-            tostring(NETWORK_MATCH_SIDE), tostring(SIMULATION.local_side),
+            tostring(SIMULATION.local_side), tostring(SIMULATION.local_side),
             ctrl_name("L"), ctrl_name("R")))
     end
     if DEV_enabled() then
@@ -1334,12 +1334,11 @@ function network_net_start_from_env()
     net.on_resync_reset_req = network_resync_on_reset_req
     net.on_resync_reset = network_resync_on_reset
     NETWORK.online = true
-    SIMULATION.local_side = side
-    -- 关键: 游戏自己的控制器分配用的是 NETWORK_MATCH_SIDE(默认写死 "L"),
+    -- 关键: 游戏自己的控制器分配用的是 SIMULATION.local_side(默认写死 "L"),
     -- 非 L 侧会把键盘分配给对面, 本地这边拿到的是 {"network"} 控制器,
     -- 采样出来就是 0/残值, 表现为 hold 指令一帧按下一帧松开
-    NETWORK_MATCH_SIDE = side
-    NETWORK_OTHER_SIDE = (side == "L") and "R" or "L"
+    SIMULATION.local_side = side
+    SIMULATION.remote_side = (side == "L") and "R" or "L"
     if INPUT_SYS_CURRENT_CONTROLLER[side] == nil then
         INPUT_SYS_CURRENT_CONTROLLER[side] = {"keyboard"}
     end

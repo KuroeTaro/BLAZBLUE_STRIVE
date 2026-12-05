@@ -115,14 +115,7 @@ function simulation_game_scene_dump_input_trace()
     print("[network] input trace written, lines=" .. tostring(#SIMULATION.input_trace))
     return true
 end
-function simulation_game_scene_input_apply(frame)
-    if game_mode_is_online() then
-        simulation_game_scene_input_apply_online(frame)
-    else
-        simulation_game_scene_input_apply_offline(frame)
-    end
-end
-function simulation_game_scene_input_apply_offline(frame)
+local function simulation_game_scene_input_apply_offline(frame)
     for _,side in ipairs({"L","R"}) do
         -- 第 0 帧之前统一按 0 处理
         local bits = 0
@@ -157,7 +150,7 @@ function simulation_game_scene_input_apply_offline(frame)
         end
     end
 end
-function simulation_game_scene_input_apply_online(frame)
+local function simulation_game_scene_input_apply_online(frame)
     for _,side in ipairs({"L","R"}) do
         -- 第 0 帧之前统一按 0 处理
         local bits = 0
@@ -191,5 +184,12 @@ function simulation_game_scene_input_apply_online(frame)
                 tostring(NETWORK_OPTIONS and NETWORK_OPTIONS.side or "?") .. ".txt",
                 table.concat(SIMULATION.input_use,"\n"))
         end
+    end
+end
+function simulation_game_scene_input_apply(frame)
+    if not game_mode_is_online() then
+        simulation_game_scene_input_apply_offline(frame)
+    else
+        simulation_game_scene_input_apply_online(frame)
     end
 end

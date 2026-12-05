@@ -12,13 +12,12 @@ SIMULATION = {
 	sfx_play_count = 0,
 	events_confirmed = 0,
 	local_side = "L",
+	remote_side = "R",
 	rng_mode = "fx",
 	sim_rng = nil,
 	fx_rng = nil,
 	math_random_installed = false
 }
-
-
 -- collision
 COLLIDE_TICK = 16
 -- game_speed
@@ -32,9 +31,6 @@ TRAINING_MODE_CONFIG = {}
 TRAINING_MODE_CONFIG["announcer"] = false
 -- network
 NETWORK_ONLINE_ENABLED = false -- 传输层就绪后打开
-NETWORK_MATCH_SIDE = "L"
-NETWORK_OTHER_SIDE = "R"
-ROLLBACK_INPUT_TABLE = {}
 -- draw & HUD
 ROUND_COUNTER = 1
 ROUND_FT = 2
