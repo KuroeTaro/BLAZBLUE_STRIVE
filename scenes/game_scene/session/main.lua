@@ -1337,6 +1337,6 @@ build({
     state = require("scenes.game_scene.state.main"),
 })
 
-FUNDAMENTAL_MODULE.session = SESSION
+UNI_LIB.session = SESSION
 
 return GAME_SCENE_SESSION

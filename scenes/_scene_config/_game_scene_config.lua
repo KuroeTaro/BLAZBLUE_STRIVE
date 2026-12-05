@@ -2,7 +2,6 @@
 -- 仿真/联机状态容器: 这里只声明空表, 具体字段由 init_* 赋值
 SIMULATION = {}
 NETWORK = {}
-FUNDAMENTAL_MODULE = {}
 
 function init_simulation()
 	SIMULATION.frame = 0

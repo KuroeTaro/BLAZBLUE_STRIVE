@@ -37,8 +37,8 @@ function M.assert_no_shared_data()
         if obj ~= nil then
             for k,v in pairs(obj) do
                 if type(v) == "table" and data[v]
-                and not FUNDAMENTAL_MODULE.state.key_is_behavior(k)
-                and not FUNDAMENTAL_MODULE.state.key_is_container(k) then
+                and not UNI_LIB.state.key_is_behavior(k)
+                and not UNI_LIB.state.key_is_container(k) then
                     bad = bad + 1
                     print(string.format("[network] shared data alias: %s.%s", root, tostring(k)))
                 end
@@ -101,7 +101,7 @@ function M.table_is_pure(v,depth)
         local tx = type(x)
         if tx == "number" or tx == "string" or tx == "boolean" then
         elseif tx == "table" then
-            if not FUNDAMENTAL_MODULE.state.table_is_pure(x,depth + 1) then
+            if not UNI_LIB.state.table_is_pure(x,depth + 1) then
                 return false
             end
         else
@@ -122,17 +122,17 @@ function M.snapshot_obj(obj)
             -- 否则会残留上一招的特效/动作
             snap[k] = v
         elseif t == "table" then
-            if FUNDAMENTAL_MODULE.state.key_is_container(k) then
+            if UNI_LIB.state.key_is_container(k) then
                 -- 容器单独处理
-            elseif FUNDAMENTAL_MODULE.state.key_is_ref_list(k) then
+            elseif UNI_LIB.state.key_is_ref_list(k) then
                 local list = {}
                 for i = 1,#v do
                     list[i] = v[i]
                 end
                 snap[k] = list
-            elseif FUNDAMENTAL_MODULE.state.key_is_behavior(k) then
+            elseif UNI_LIB.state.key_is_behavior(k) then
                 snap[k] = v
-            elseif FUNDAMENTAL_MODULE.state.table_is_pure(v) then
+            elseif UNI_LIB.state.table_is_pure(v) then
                 snap[k] = common_table_deepcopy(v)
             else
                 snap[k] = v
@@ -148,9 +148,9 @@ function M.restore_pure_table(dst,src)
         if type(v) == "table" then
             if type(dst[k]) == "table"
             and getmetatable(dst[k]) == nil
-            and FUNDAMENTAL_MODULE.state.table_is_pure(v)
+            and UNI_LIB.state.table_is_pure(v)
             then
-                FUNDAMENTAL_MODULE.state.restore_pure_table(dst[k],v)
+                UNI_LIB.state.restore_pure_table(dst[k],v)
             else
                 dst[k] = common_table_deepcopy(v)
             end
@@ -172,7 +172,7 @@ function M.restore_pure_in_place(dst,src)
             if type(dv) == "table"
             and getmetatable(dv) == nil
             then
-                FUNDAMENTAL_MODULE.state.restore_pure_in_place(dv,v)
+                UNI_LIB.state.restore_pure_in_place(dv,v)
             else
                 dst[k] = common_table_deepcopy(v)
             end
@@ -190,18 +190,18 @@ end
 function M.restore_obj(obj,snap)
     for k,v in pairs(snap) do
         local restore_in_place = type(v) == "table"
-            and FUNDAMENTAL_MODULE.state.table_is_pure(v)
-            and not FUNDAMENTAL_MODULE.state.key_is_behavior(k)
-            and not FUNDAMENTAL_MODULE.state.key_is_ref_list(k)
+            and UNI_LIB.state.table_is_pure(v)
+            and not UNI_LIB.state.key_is_behavior(k)
+            and not UNI_LIB.state.key_is_ref_list(k)
         if restore_in_place then
             local dst = obj[k]
             if type(dst) == "table" and getmetatable(dst) == nil then
                 -- 原地恢复: 动画表/子对象被多处引用时, 身份必须保持不变
-                FUNDAMENTAL_MODULE.state.restore_pure_in_place(dst,v)
+                UNI_LIB.state.restore_pure_in_place(dst,v)
             else
                 obj[k] = common_table_deepcopy(v)
             end
-        elseif type(v) == "table" and FUNDAMENTAL_MODULE.state.key_is_ref_list(k) then
+        elseif type(v) == "table" and UNI_LIB.state.key_is_ref_list(k) then
             local list = {}
             for i = 1,#v do
                 list[i] = v[i]
@@ -212,14 +212,14 @@ function M.restore_obj(obj,snap)
         end
     end
     for k,v in pairs(obj) do
-        if snap[k] == nil and not FUNDAMENTAL_MODULE.state.key_is_container(k) then
+        if snap[k] == nil and not UNI_LIB.state.key_is_container(k) then
             local t = type(v)
             if t == "number" or t == "string" or t == "boolean" then
                 obj[k] = nil
             elseif t == "table" then
-                if FUNDAMENTAL_MODULE.state.key_is_ref_list(k) or FUNDAMENTAL_MODULE.state.key_is_behavior(k) then
+                if UNI_LIB.state.key_is_ref_list(k) or UNI_LIB.state.key_is_behavior(k) then
                     obj[k] = nil
-                elseif FUNDAMENTAL_MODULE.state.table_is_pure(v) then
+                elseif UNI_LIB.state.table_is_pure(v) then
                     obj[k] = nil
                 else
                     -- 残留的对象引用(例如回滚前是 wallbreak, 现在不是)
@@ -240,31 +240,31 @@ function M.hash_mix(h,v)
 end
 function M.hash_string(h,text)
     for i = 1,#text do
-        h = FUNDAMENTAL_MODULE.state.hash_mix(h,text:byte(i))
+        h = UNI_LIB.state.hash_mix(h,text:byte(i))
     end
     return h
 end
 function M.hash_number(h,v)
     -- 强制 32 位整数: 浮点累加会因 pairs 顺序产生不同结果
     local n = math.floor(v*4096 + 0.5) % 4294967296
-    return FUNDAMENTAL_MODULE.state.hash_mix(h,state_bit.tobit(n))
+    return UNI_LIB.state.hash_mix(h,state_bit.tobit(n))
 end
 function M.hash_value(h,value)
     local t = type(value)
     if t == "number" then
-        return FUNDAMENTAL_MODULE.state.hash_number(h,value)
+        return UNI_LIB.state.hash_number(h,value)
     elseif t == "string" then
-        return FUNDAMENTAL_MODULE.state.hash_string(h,value)
+        return UNI_LIB.state.hash_string(h,value)
     elseif t == "boolean" then
-        return FUNDAMENTAL_MODULE.state.hash_mix(h,value and 1 or 2)
+        return UNI_LIB.state.hash_mix(h,value and 1 or 2)
     end
-    return FUNDAMENTAL_MODULE.state.hash_mix(h,3)
+    return UNI_LIB.state.hash_mix(h,3)
 end
 function M.hash_key(h,k)
     if type(k) == "number" then
-        return FUNDAMENTAL_MODULE.state.hash_number(h,k)
+        return UNI_LIB.state.hash_number(h,k)
     end
-    return FUNDAMENTAL_MODULE.state.hash_string(h,tostring(k))
+    return UNI_LIB.state.hash_string(h,tostring(k))
 end
 function M.hash_table(hash,t,depth)
     depth = depth or 0
@@ -274,15 +274,15 @@ function M.hash_table(hash,t,depth)
     local acc = 0
     for k,v in pairs(t) do
         local pair_hash = HASH_SEED
-        pair_hash = FUNDAMENTAL_MODULE.state.hash_key(pair_hash,k)
+        pair_hash = UNI_LIB.state.hash_key(pair_hash,k)
         if type(v) == "table" then
-            if FUNDAMENTAL_MODULE.state.table_is_pure(v) then
-                pair_hash = FUNDAMENTAL_MODULE.state.hash_table(pair_hash,v,depth + 1)
+            if UNI_LIB.state.table_is_pure(v) then
+                pair_hash = UNI_LIB.state.hash_table(pair_hash,v,depth + 1)
             else
                 pair_hash = nil -- 对象引用不进 hash
             end
         else
-            pair_hash = FUNDAMENTAL_MODULE.state.hash_value(pair_hash,v)
+            pair_hash = UNI_LIB.state.hash_value(pair_hash,v)
         end
         if pair_hash ~= nil then
             acc = state_bit.tobit(acc + pair_hash)
@@ -311,8 +311,8 @@ function M.hash_pair(k,v)
     if NETWORK_HASH_IGNORE[k] ~= nil then
         include = false
     end
-    if FUNDAMENTAL_MODULE.state.key_is_container(k) or FUNDAMENTAL_MODULE.state.key_is_behavior(k)
-    or FUNDAMENTAL_MODULE.state.key_is_ref_list(k) then
+    if UNI_LIB.state.key_is_container(k) or UNI_LIB.state.key_is_behavior(k)
+    or UNI_LIB.state.key_is_ref_list(k) then
         include = false
     end
     if type(k) == "number" and k ~= 5 and k ~= 6 then
@@ -322,14 +322,14 @@ function M.hash_pair(k,v)
         return nil
     end
     local h = HASH_SEED
-    h = FUNDAMENTAL_MODULE.state.hash_key(h,k)
+    h = UNI_LIB.state.hash_key(h,k)
     if type(v) == "table" then
-        if not FUNDAMENTAL_MODULE.state.table_is_pure(v) then
+        if not UNI_LIB.state.table_is_pure(v) then
             return nil
         end
-        h = FUNDAMENTAL_MODULE.state.hash_table(h,v,0)
+        h = UNI_LIB.state.hash_table(h,v,0)
     else
-        h = FUNDAMENTAL_MODULE.state.hash_value(h,v)
+        h = UNI_LIB.state.hash_value(h,v)
     end
     return h
 end
@@ -340,7 +340,7 @@ function M.hash_obj(obj)
         if NETWORK_HASH_IGNORE[k] then
             include = false
         end
-        if FUNDAMENTAL_MODULE.state.key_is_container(k) or FUNDAMENTAL_MODULE.state.key_is_behavior(k) or FUNDAMENTAL_MODULE.state.key_is_ref_list(k) then
+        if UNI_LIB.state.key_is_container(k) or UNI_LIB.state.key_is_behavior(k) or UNI_LIB.state.key_is_ref_list(k) then
             include = false
         end
         -- 顶层数字键 [1..8] 是 x/y/z/opacity/sx/sy/r/f: 只有 5(朝向) 和 6(y 缩放)
@@ -351,15 +351,15 @@ function M.hash_obj(obj)
         end
         if include then
             local pair_hash = HASH_SEED
-            pair_hash = FUNDAMENTAL_MODULE.state.hash_key(pair_hash,k)
+            pair_hash = UNI_LIB.state.hash_key(pair_hash,k)
             if type(v) == "table" then
-                if FUNDAMENTAL_MODULE.state.table_is_pure(v) then
-                    pair_hash = FUNDAMENTAL_MODULE.state.hash_table(pair_hash,v,0)
+                if UNI_LIB.state.table_is_pure(v) then
+                    pair_hash = UNI_LIB.state.hash_table(pair_hash,v,0)
                 else
                     pair_hash = nil -- 对象引用不进 hash
                 end
             else
-                pair_hash = FUNDAMENTAL_MODULE.state.hash_value(pair_hash,v)
+                pair_hash = UNI_LIB.state.hash_value(pair_hash,v)
             end
             if pair_hash ~= nil then
                 acc = state_bit.tobit(acc + pair_hash)
@@ -369,10 +369,10 @@ function M.hash_obj(obj)
     return state_bit.tobit(acc)
 end
 function M.hash_projectile(obj)
-    return FUNDAMENTAL_MODULE.state.hash_obj(obj)
+    return UNI_LIB.state.hash_obj(obj)
 end
 
 -- 组件注册
-FUNDAMENTAL_MODULE.state = M
+UNI_LIB.state = M
 
 return M
