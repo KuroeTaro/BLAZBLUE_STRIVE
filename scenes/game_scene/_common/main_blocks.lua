@@ -349,6 +349,28 @@ function update_game_scene_round_annoucer_ease_out()
     end
 end
 -- main_update
+-- 本地对战录制: 首帧启动 replay, 之后把本帧输入交给 replay
+function game_scene_replay_match_update()
+    if not game_mode_is_match() then
+        return
+    end
+    if not GAME_SCENE_REPLAY.is_active() then
+        GAME_SCENE_REPLAY.start({
+            mode = GAME_MODE,
+            side = SIMULATION.local_side,
+            char_l = CHAR_SELECT_LR["L"],
+            char_r = CHAR_SELECT_LR["R"],
+            stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
+        })
+        if not GAME_SCENE_REPLAY.is_active() then
+            return
+        end
+    end
+    GAME_SCENE_REPLAY.record_frame(
+        simulation_game_scene_input_current_bits("L"),
+        simulation_game_scene_input_current_bits("R")
+    )
+end
 local function update_game_scene_main_offline()
     update_game_scene_core()
     update_game_scene_presentation()

@@ -39,20 +39,17 @@ function M.start(meta)
     M.active = true
 end
 
--- 离线/本地对战: 自主从当前输入表抓取本帧输入并记录
-function M.record_current()
+-- 记录一帧(由调用方提供最终输入; replay 不关心来源)
+function M.record_frame(bits_l, bits_r)
     if not M.active then
         return
     end
     M.frame = M.frame + 1
-    local l = simulation_game_scene_input_current_bits("L")
-    local r = simulation_game_scene_input_current_bits("R")
-    M.lines[#M.lines + 1] = string.format("%d %d %d", M.frame, l or 0, r or 0)
+    M.lines[#M.lines + 1] = string.format("%d %d %d", M.frame, bits_l or 0, bits_r or 0)
     if M.frame % 120 == 0 then
         M.flush()
     end
 end
-
 function M.is_active()
     return M.active == true
 end
