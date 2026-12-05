@@ -21,8 +21,7 @@ function UNI_LIB.network.init()
 	UNI_LIB.network.ready = false
 end
 
-return { 
-    protocol = protocol,
-    transport = transport,
-    network_session = network_session,
-}
+
+UNI_LIB.network.protocol = protocol
+UNI_LIB.network.transport = transport
+UNI_LIB.network.network_session = network_session

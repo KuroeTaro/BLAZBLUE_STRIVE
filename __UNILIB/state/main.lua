@@ -374,5 +374,3 @@ end
 
 -- 组件注册
 UNI_LIB.state = M
-
-return M

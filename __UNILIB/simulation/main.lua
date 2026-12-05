@@ -52,5 +52,3 @@ function UNI_LIB.simulation.init()
 	UNI_LIB.simulation.fx_rng = nil
 	UNI_LIB.simulation.math_random_installed = false
 end
-
-return M

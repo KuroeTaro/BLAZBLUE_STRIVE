@@ -91,5 +91,3 @@ function M.finish()
 end
 -- 组件注册: 其它模块通过这个全局使用 replay, 不再 require 本文件
 UNI_LIB.replay = M
-
-return M

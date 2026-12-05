@@ -5,8 +5,8 @@ local function DEV_print(...)
 end
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
-local protocol = require("__UNILIB.network.protocol")
 require("__UNILIB.network.main")
+local protocol = UNI_LIB.network.protocol
 
 -- 依赖注入: 由本文件底部装配, 或外部调用 build() 重新装配
 local SESSION = {}
@@ -1062,8 +1062,8 @@ function SESSION.net_start_from_env()
         DEV_print("[network] bad NETWORK_UDP_PEER/BIND")
         return false
     end
-    local transport = require("__UNILIB.network.transport")
-    local network_session = require("__UNILIB.network.network_session")
+    local transport = UNI_LIB.network.transport
+    local network_session = UNI_LIB.network.network_session
     local sock, err = transport.new()
     if sock == nil then
         DEV_print("[network] transport unavailable: " .. tostring(err))
@@ -1337,12 +1337,13 @@ function update_game_scene_network_poll()
 end
 
 -- 装配: session 是编排层, 允许单向依赖 simulation/replay/state
+require("__UNILIB.simulation.main")
+require("__UNILIB.replay.main")
+require("__UNILIB.state.main")
 build({
-    simulation = require("__UNILIB.simulation.main"),
-    replay = require("__UNILIB.replay.main"),
-    state = require("__UNILIB.state.main"),
+    simulation = UNI_LIB.simulation,
+    replay = UNI_LIB.replay,
+    state = UNI_LIB.state,
 })
 
 UNI_LIB.session = SESSION
-
-return SESSION
