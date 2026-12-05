@@ -2,21 +2,21 @@
 -- 规则:
 --   音频: 只在本端"确认帧"播放一次, 回滚丢弃未确认帧的事件 -> 不会重复播放
 --   VFX : 在仿真帧当场生成(位置正确), 回滚时按 "__frame" 删掉预测出来的对象
-NETWORK_EVENT_LIST = NETWORK_EVENT_LIST or {}
+SIMULATION_EVENT_LIST = SIMULATION_EVENT_LIST or {}
 function simulation_game_scene_events_reset()
-    NETWORK_EVENT_LIST = {}
+    SIMULATION_EVENT_LIST = {}
 end
 function simulation_game_scene_events_begin(frame)
-    NETWORK_EVENT_LIST[frame] = {}
+    SIMULATION_EVENT_LIST[frame] = {}
 end
 function simulation_game_scene_events_emit(event)
     if not NETWORK.capture_events then
         return
     end
-    local list = NETWORK_EVENT_LIST[NETWORK.frame]
+    local list = SIMULATION_EVENT_LIST[NETWORK.frame]
     if not list then
         list = {}
-        NETWORK_EVENT_LIST[NETWORK.frame] = list
+        SIMULATION_EVENT_LIST[NETWORK.frame] = list
     end
     list[#list + 1] = event
 end
@@ -37,7 +37,7 @@ function simulation_game_scene_events_confirm(frame)
         return
     end
     for f = (NETWORK.events_confirmed or 0) + 1,frame do
-        local list = NETWORK_EVENT_LIST[f]
+        local list = SIMULATION_EVENT_LIST[f]
         if list then
             for i = 1,#list do
                 local event = list[i]
@@ -49,28 +49,28 @@ function simulation_game_scene_events_confirm(frame)
                     end
                 end
             end
-            NETWORK_EVENT_LIST[f] = nil
+            SIMULATION_EVENT_LIST[f] = nil
         end
     end
     NETWORK.events_confirmed = frame
 end
 function simulation_game_scene_events_discard_after(frame)
-    for f in pairs(NETWORK_EVENT_LIST) do
+    for f in pairs(SIMULATION_EVENT_LIST) do
         if f > frame then
-            NETWORK_EVENT_LIST[f] = nil
+            SIMULATION_EVENT_LIST[f] = nil
         end
     end
     -- 注意: 不回收 events_confirmed —— 已经播出去的音效不能因为回滚再播一次
 end
 function simulation_game_scene_events_drop_until(frame)
-    for f in pairs(NETWORK_EVENT_LIST) do
+    for f in pairs(SIMULATION_EVENT_LIST) do
         if type(f) == "number" and f <= frame then
-            NETWORK_EVENT_LIST[f] = nil
+            SIMULATION_EVENT_LIST[f] = nil
         end
     end
 end
 function simulation_game_scene_events_count(frame)
-    local list = NETWORK_EVENT_LIST[frame]
+    local list = SIMULATION_EVENT_LIST[frame]
     if not list then
         return 0
     end

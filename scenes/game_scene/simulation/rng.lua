@@ -2,7 +2,7 @@
 -- 用 LuaJIT 的 bit 库做 32 位运算, 结果与平台无关
 SIMULATION_GAME_SCENE_RNG_DEFAULT_SEED = 0x1F2E3D4C
 local rng_bit = require("bit")
-local function simulation_game_scene_rng_next(rng)
+local function rng_next(rng)
     -- xorshift32, 返回 [0,1)
     local x = rng.s
     x = rng_bit.bxor(x,rng_bit.lshift(x,13))
@@ -11,9 +11,9 @@ local function simulation_game_scene_rng_next(rng)
     rng.s = x
     return (x % 4294967296)/4294967296
 end
-local function simulation_game_scene_rng_random(rng,a,b)
+local function rng_random(rng,a,b)
     -- 与 math.random 参数兼容: () / (n) / (a,b)
-    local r = simulation_game_scene_rng_next(rng)
+    local r = rng_next(rng)
     if a == nil then
         return r
     end
@@ -38,7 +38,7 @@ end
 -- 场景初始化(建角色)发生在 network_init 之前, 那时也必须用确定性随机,
 -- 否则两端初始状态就不同(整局从第 1 帧起全部分叉)
 local BOOT_RNG = simulation_game_scene_rng_new(0x13572468)
-local function simulation_game_scene_random_active_rng()
+local function random_active_rng()
     if NETWORK == nil or NETWORK.sim_rng == nil or NETWORK.fx_rng == nil then
         return BOOT_RNG
     end
@@ -49,7 +49,7 @@ local function simulation_game_scene_random_active_rng()
     return NETWORK.fx_rng
 end
 local function simulation_game_scene_random(a,b)
-    return simulation_game_scene_rng_random(simulation_game_scene_random_active_rng(),a,b)
+    return rng_random(random_active_rng(),a,b)
 end
 -- 表现流用帧号派生, 不推进判定流
 function simulation_game_scene_fx_rng_reseed(frame,index)

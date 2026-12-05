@@ -42,8 +42,8 @@ local MODE_UPDATE = {
     -- 开发者用例测试: 小键盘 - 手动退出(区分人为关闭/异常退出)
     [GAME_MODE_DEV_CASE] = function()
         if love.keyboard.isDown("kp-") then
-            if type(network_dump_input_trace) == "function" then
-                network_dump_input_trace()
+            if type(simulation_game_scene_dump_input_trace) == "function" then
+                simulation_game_scene_dump_input_trace()
             end
             love.event.quit()
         end
