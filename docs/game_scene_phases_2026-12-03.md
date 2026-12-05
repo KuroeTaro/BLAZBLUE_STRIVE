@@ -107,11 +107,11 @@ connected --(1s 无包)--> reconnecting --(再 7s)--> timeout --(提示 7s)--> p
 - 时间参数（`session.lua`）：
   `NETWORK_LINK_RECONNECT_AFTER = 1.0`、`NETWORK_LINK_TIMEOUT_AFTER = 7.0`、
   `NETWORK_LINK_TIMEOUT_HOLD = 7.0`
-- `reconnecting`：冻结仿真，只收包，HUD_network 显示 0（正在尝试重连）
+- `reconnecting`：冻结仿真，只收包，HUD_log 显示 0（正在尝试重连）
 - 增量对齐：`RESYNC_REQ/RESYNC_INPUT/RESYNC_ACK`，用 `used_bits` 补发对方缺失的输入
 - 增量失败：`RESYNC_RESET` 全量重同步——领先方冻结并发送 1..当前帧的输入日志，
   落后方回到第 0 帧快照重算追平
-- `timeout`：HUD_network 显示 1（超时断连），提示停留 7s 后：
+- `timeout`：HUD_log 显示 1（超时断连），提示停留 7s 后：
   - `DEV_MODE`：`update_game_scene_main_online` 调 `DEV_enter_placeholder_scene()` 进占位场景
   - 正式版：停在"已断连"提示（等新的 start_scene 接正式流程；占位场景正常玩家不进）
 
@@ -121,7 +121,7 @@ connected --(1s 无包)--> reconnecting --(再 7s)--> timeout --(提示 7s)--> p
 - `network_enable()` 不再创建会话，只设置 enabled/online 与帧状态
 - 进入 game_scene 之后的仿真/表现路径不再判空 `NETWORK`
 - 仍在判空的地方：全局 `update_input()`、自检的 `should_takeover`（preset 前会调用）、
-  `network_poll()` 的 `NETWORK.net`（离线时 net 为 nil）
+  `update_game_scene_network_poll()` 的 `NETWORK.net`（离线时 net 为 nil）
 
 ### 3.5 占位场景（update_block 沙盒）
 

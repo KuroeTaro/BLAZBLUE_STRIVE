@@ -31,10 +31,10 @@ local function update_game_scene_match_black_solid_pause_offline()
 end
 local function update_game_scene_match_black_solid_pause_online()
     SCENE_TIMER = SCENE_TIMER + 1
-    update_game_scene_HUD_log(obj_HUD_game_scene_log)
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     -- 黑屏期间只收包/推进握手, 不推进仿真
-    network_poll()
+    update_game_scene_HUD_log(obj_HUD_game_scene_log)
+    update_game_scene_network_poll()
     if not NETWORK.net:started(love.timer.getTime()) then
         return
     end

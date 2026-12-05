@@ -58,6 +58,9 @@ function load_game_scene_prep()
 end
 function load_game_scene_require(LP_name,RP_name,stage_name)
     require_queue_push_folder("scenes/game_scene/_common")
+    require_queue_push_folder("scenes/game_scene/network")
+    require_queue_push_folder("scenes/game_scene/replay")
+    require_queue_push_folder("scenes/game_scene/simulation")
     require_queue_push_module("scenes.game_scene.characters." .. LP_name .. ".left")
     require_queue_push_module("scenes.game_scene.characters." .. RP_name .. ".right")
     require_queue_push_module("scenes.game_scene.characters." .. LP_name .. "._character_function")
@@ -69,9 +72,6 @@ function load_game_scene_require(LP_name,RP_name,stage_name)
     require_queue_push_module("scenes.game_scene.characters." .. LP_name .. "._VFX")
     require_queue_push_module("scenes.game_scene.characters." .. RP_name .. "._VFX")
     require_queue_push_module("scenes.game_scene.stage." .. stage_name)
-    require_queue_push_folder("scenes/game_scene/simulation")
-    require_queue_push_folder("scenes/game_scene/replay")
-    require_queue_push_folder("scenes/game_scene/network")
 end
 function load_game_scene_thread_table(LP_name,RP_name,stage_name)
     -- false = 没有线程(只在主线程加载,例如纯计算的数据),run_table_order_load 会直接当作数据已就绪
@@ -212,10 +212,10 @@ function order_load_game_scene_UI_HUD(load_order)
         end,
         [4] = function()
             -- 断线重连 HUD: sprite_batch 里 0=正在尝试重连, 1=超时断连
-            image_sprite_sheet_game_scene_HUD_network =
+            image_sprite_sheet_game_scene_HUD_log =
             common_sprite_sheet_load(
-                "asset/game_scene/common/texture/HUD/HUD_network.json",
-                warm_up_record_image(ASSET_DATA[4]["HUD_network_sprite_batch"])
+                "asset/game_scene/common/texture/HUD/HUD_log.json",
+                warm_up_record_image(ASSET_DATA[4]["HUD_log_sprite_batch"])
             )
         end
     }

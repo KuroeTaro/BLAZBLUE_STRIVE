@@ -995,15 +995,6 @@ function network_hash_roots()
     end
     return res
 end
--- 只收包/推进握手, 不推进仿真(黑屏/暂停阶段用)
-function network_poll()
-    if NETWORK.net == nil then
-        return
-    end
-    local now = love.timer.getTime()
-    NETWORK.net:update(now)
-    NETWORK.net:apply_to(SIMULATION.input, NETWORK.net.remote_side)
-end
 -- 场景 preset 时调用: 重建根集/随机流
 -- 回放入口(场景 unload 时调用)
 function network_replay_finish()
@@ -1013,15 +1004,15 @@ end
 function network_scene_preset()
     network_init()
     network_link_reset()
-    if NETWORK_SELF_TEST_MODE then
-        DEV_test_network_selftest_boot()
-    end
-    if NETWORK_VFX_TEST_MODE then
-        DEV_test_network_vfxtes_boot()
-    end
-    if NETWORK_LOCAL_TEST_MODE then
-        -- 本地训练: 强制离线
-    elseif NETWORK_OPTIONS.peer ~= nil then
+    if DEV_MODE then
+        if NETWORK_SELF_TEST_MODE then
+            DEV_test_network_selftest_boot()
+        end
+        if NETWORK_VFX_TEST_MODE then
+            DEV_test_network_vfxtes_boot()
+        end
+    end   
+    if NETWORK_OPTIONS.peer ~= nil then
         network_enable(true)
         network_net_start_from_env()
     elseif NETWORK_ONLINE_ENABLED then
@@ -1355,4 +1346,13 @@ function update_game_scene_network()
             print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))
         end
     end
+end
+function update_game_scene_network_poll()
+    -- 只收包/推进握手, 不推进仿真(黑屏/暂停阶段用)
+    if NETWORK.net == nil then
+        return
+    end
+    local now = love.timer.getTime()
+    NETWORK.net:update(now)
+    NETWORK.net:apply_to(SIMULATION.input, NETWORK.net.remote_side)
 end

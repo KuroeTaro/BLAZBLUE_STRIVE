@@ -200,7 +200,7 @@ function draw_game_scene_main()
     love.graphics.setBlendMode("add")
     love.graphics.draw(image_sprite_sheet["sprite_batch"])
     love.graphics.setBlendMode("alpha")
-    -- network_HUD
+    -- HUD_log
     draw_game_scene_HUD_log()
     -- DEBUG
     draw_game_scene_char_LP_hurtbox()
@@ -453,7 +453,7 @@ function draw_game_scene_HUD_log()
     if obj == nil or obj[4] == 0 then
         return
     end
-    local sheet = image_sprite_sheet_game_scene_HUD_network
+    local sheet = image_sprite_sheet_game_scene_HUD_log
     if sheet == nil then
         return
     end
