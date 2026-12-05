@@ -1,3 +1,8 @@
+local function DEV_print(...)
+    if DEV_MODE then
+        print(...)
+    end
+end
 -- 回放录制: 每帧记录双方"实际参与仿真的输入", 定期落盘
 -- 格式(纯文本, 便于 diff / 手改):
 --   # BBSTRIVE replay v1
@@ -86,7 +91,7 @@ function M.finish()
         return
     end
     M.flush()
-    print(string.format("[replay] 已保存 %s (%d 帧)", M.path, (M.frame or 0) + 1))
+    DEV_print(string.format("[replay] 已保存 %s (%d 帧)", M.path, (M.frame or 0) + 1))
     M.active = false
 end
 

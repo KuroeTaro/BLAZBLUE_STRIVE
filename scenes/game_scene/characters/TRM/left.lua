@@ -5648,7 +5648,7 @@ function state_gate_game_scene_char_LP_from_hurt(
                 return true
             end
         elseif self_side_obj_char["height"] == "OTG" then
-            assert("此受伤动画为OTG状态中结束了")
+            if DEV_MODE then assert("此受伤动画为OTG状态中结束了") end
         end
         return
     end

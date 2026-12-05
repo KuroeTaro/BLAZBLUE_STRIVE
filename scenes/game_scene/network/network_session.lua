@@ -1,3 +1,8 @@
+local function DEV_print(...)
+    if DEV_MODE then
+        print(...)
+    end
+end
 -- 联机会话逻辑(与游戏解耦, 只用 transport + protocol)
 -- 负责: 握手 / 每帧输入冗余发送 / 远端输入缓冲 / 迟到的远端输入 -> 回滚点
 local protocol = require("scenes.game_scene.network.protocol")
@@ -107,7 +112,7 @@ function S:update(time_now)
     and time_now - self.started_at >= self.drop_after then
         self.drop_done = true
         self.drop_until = time_now + (self.drop_ms or 3000) / 1000
-        print(string.format("[net] 开发者断线注入: %.2fs", (self.drop_ms or 3000) / 1000))
+        DEV_print(string.format("[net] 开发者断线注入: %.2fs", (self.drop_ms or 3000) / 1000))
     end
     local dropping = self.drop_until ~= nil and time_now < self.drop_until
     local packets = dropping and {} or self.sock:poll()
@@ -201,11 +206,11 @@ function S:handle(pkt)
         local ack, build = protocol.read_ack(pkt)
         if #pkt.payload < 8 and self.build_warned ~= true then
             self.build_warned = true
-            print("[net] BUILD MISMATCH: peer is running an older build (no build field)")
+            DEV_print("[net] BUILD MISMATCH: peer is running an older build (no build field)")
         end
         if build ~= nil and build ~= protocol.BUILD and self.build_warned ~= true then
             self.build_warned = true
-            print(string.format("[net] BUILD MISMATCH local=%d remote=%d",
+            DEV_print(string.format("[net] BUILD MISMATCH local=%d remote=%d",
                 protocol.BUILD, build))
         end
         if ack ~= nil and ack > self.peer_ack then
@@ -286,7 +291,7 @@ function S:apply_to(input, side)
         if bits ~= nil and table_side[f] ~= bits then
             if os.getenv("NETWORK_UDP_INPUTLOG") == "1"
             and f >= log_from and f <= log_to then
-                print(string.format("[fix] side=%s f=%d old=%s new=%s",
+                DEV_print(string.format("[fix] side=%s f=%d old=%s new=%s",
                     tostring(side), f, tostring(table_side[f]), tostring(bits)))
             end
             table_side[f] = bits

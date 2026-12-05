@@ -1,3 +1,8 @@
+local function DEV_print(...)
+    if DEV_MODE then
+        print(...)
+    end
+end
 -- GAME_MODE 只使用 _scene_config 里的全局常量 GAME_MODE_*, 这里不再定义同义局部变量
 -- 开发期: 断线超时后进占位场景(占位场景只有 DEV_MODE 能进, 正式版停在断连提示,
 -- 等新的 start_scene 做好后再接正式流程)
@@ -5,7 +10,7 @@ function DEV_enter_placeholder_scene()
     if load_placeholder_scene_prep == nil then
         require("scenes/placeholder_scene/load_function")
     end
-    print("[net] 断线超时, 进入 placeholder_scene")
+    DEV_print("[net] 断线超时, 进入 placeholder_scene")
     load_placeholder_scene_prep()
     load_scene_prep_routine()
 end
@@ -980,19 +985,19 @@ function update_game_scene_application_table_validation()
     (char_LP["state"] == "wallbreak_hurt" or
     char_RP["state"] == "wallbreak_hurt"))
     then
-        print("Did you code a guarantee projectile that active after the owner was hurt?")
-        print(
+        DEV_print("Did you code a guarantee projectile that active after the owner was hurt?")
+        DEV_print(
             "or you made a extremely fucking wired hurt animation that could cause both characters to be in wallstick state at the same frame?"
         )
-        print(
+        DEV_print(
             "These texts only show when you have a sync wallstick or wallbreak process that cause more than 1 wallstick or wallbreak effect at the same frame."
         )
-        print(
+        DEV_print(
             "You could do that but I won't code a wallstick with it since this would cause a sync wallstick or wallbreak."
         )
-        print("That is a issue even arcsys deal it shity.")
-        print("I would just ban the wallbreak/wallstick process with it. BTW I don't like guarantee projectile either")
-        print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000000")
+        DEV_print("That is a issue even arcsys deal it shity.")
+        DEV_print("I would just ban the wallbreak/wallstick process with it. BTW I don't like guarantee projectile either")
+        DEV_print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000000")
     end
 end
 function update_game_scene_wallbreak_application_table()
@@ -1005,7 +1010,7 @@ function update_game_scene_wallbreak_application_table()
         obj_stage_main["wallbreak_active_application_table"] = {}
     elseif #obj_stage_main["wallbreak_active_application_table"] > 1 then
         obj_stage_main["wallbreak_active_application_table"] = {}
-        print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000001")
+        DEV_print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000001")
     end
 end
 function update_game_scene_wallstick_stage_obj_application_table()
@@ -1017,14 +1022,14 @@ function update_game_scene_wallstick_stage_obj_application_table()
     end
     if #obj_stage_main["wallstick_stage_obj_active_application_table"] == 1 then
         if obj_stage_main["state"] == "wallbreak" then
-            print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000002")
+            DEV_print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000002")
             return
         end
         UNI_LIB.simulation.command_execute(obj_stage_main["wallstick_stage_obj_active_application_table"][1])
         obj_stage_main["wallstick_stage_obj_active_application_table"] = {}
     elseif #obj_stage_main["wallstick_stage_obj_active_application_table"] > 1 then
         obj_stage_main["wallstick_stage_obj_active_application_table"] = {}
-        print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000003")
+        DEV_print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000003")
     end
 end
 function update_game_scene_wallstick_char_obj_application_table()
@@ -1038,7 +1043,7 @@ function update_game_scene_wallstick_char_obj_application_table()
     end
     if #obj_stage_main["wallstick_char_obj_active_application_table"] == 1 then
         if obj_stage_main["state"] == "wallbreak" then
-            print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000004")
+            DEV_print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000004")
             return
         end
         char_LP["collision_move_available_cache"] = char_LP["collision_move_available"]
@@ -1047,7 +1052,7 @@ function update_game_scene_wallstick_char_obj_application_table()
         obj_stage_main["wallstick_char_obj_active_application_table"] = {}
     elseif #obj_stage_main["wallstick_char_obj_active_application_table"] > 1 then
         obj_stage_main["wallstick_char_obj_active_application_table"] = {}
-        print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000005")
+        DEV_print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000005")
     end
 end
 function update_game_scene_camera_application_table()

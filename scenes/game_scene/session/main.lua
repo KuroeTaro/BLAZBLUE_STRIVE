@@ -1,3 +1,8 @@
+local function DEV_print(...)
+    if DEV_MODE then
+        print(...)
+    end
+end
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
 local protocol = require("scenes.game_scene.network.protocol")
@@ -39,7 +44,7 @@ NETWORK_OPTIONS = {
     side = os.getenv("NETWORK_UDP_SIDE") or "L",
     bind = os.getenv("NETWORK_UDP_BIND") or "0.0.0.0:28961",
     peer = os.getenv("NETWORK_UDP_PEER"),
-    log = os.getenv("NETWORK_UDP_LOG") == "1",
+    log = DEV_MODE and (os.getenv("NETWORK_UDP_LOG") == "1"),
     latency_ms = tonumber(os.getenv("NETWORK_UDP_LATENCY_MS") or "0") or 0,
     bot = os.getenv("NETWORK_UDP_BOT") == "1",
     session_id = tonumber(os.getenv("NETWORK_UDP_SESSION") or "0") or 0,
@@ -125,16 +130,16 @@ function SESSION.assert_roots_complete()
     for name in pairs(scanned) do
         if not registered[name] and not network_is_presentation_name(name) then
             missing = missing + 1
-            print("[network] root missing: " .. name)
+            DEV_print("[network] root missing: " .. name)
         end
     end
     for name in pairs(registered) do
         if not scanned[name] and name:sub(1,4) == "obj_" then
             extra = extra + 1
-            print("[network] root extra: " .. name)
+            DEV_print("[network] root extra: " .. name)
         end
     end
-    print(string.format("[network] roots=%d scanned=%d missing=%d extra=%d (presentation excluded)",
+    DEV_print(string.format("[network] roots=%d scanned=%d missing=%d extra=%d (presentation excluded)",
         #UNI_LIB.network.root_object_names, scanned_count, missing, extra))
     return missing + extra
 end
@@ -447,7 +452,7 @@ local function network_init()
     UNI_LIB.simulation.fx_rng = S.rng_new(0x24681357)
     network_build_roots()
     if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_shared then
-        print("[network] shared data aliases: " .. tostring(STATE.assert_no_shared_data()))
+        DEV_print("[network] shared data aliases: " .. tostring(STATE.assert_no_shared_data()))
     end
     S.install_random()
     network_wrap_fx_functions()
@@ -495,14 +500,14 @@ local function network_step()
             if rb_target < UNI_LIB.simulation.frame - (UNI_LIB.network.max_snapshot or 10) - 1 then
                 UNI_LIB.network.rollback_too_far = (UNI_LIB.network.rollback_too_far or 0) + 1
                 if UNI_LIB.network.rollback_too_far <= 5 then
-                    print(string.format("[net] rollback beyond window target=%d cur=%d",
+                    DEV_print(string.format("[net] rollback beyond window target=%d cur=%d",
                         rb_target, UNI_LIB.simulation.frame))
                 end
             end
             if not SESSION.rollback_to(rb_target) then
                 UNI_LIB.network.rollback_fail = (UNI_LIB.network.rollback_fail or 0) + 1
                 if UNI_LIB.network.rollback_fail <= 5 then
-                    print(string.format("[net] rollback fail target=%d cur=%d", rb, UNI_LIB.simulation.frame))
+                    DEV_print(string.format("[net] rollback fail target=%d cur=%d", rb, UNI_LIB.simulation.frame))
                 end
             end
         end
@@ -556,7 +561,7 @@ local function network_step()
             local c = INPUT_SYS_CURRENT_CONTROLLER[side]
             return c and tostring(c[1]) or "nil"
         end
-        print(string.format("[network] input match=%s local=%s controllerL=%s controllerR=%s",
+        DEV_print(string.format("[network] input match=%s local=%s controllerL=%s controllerR=%s",
             tostring(UNI_LIB.simulation.local_side), tostring(UNI_LIB.simulation.local_side),
             ctrl_name("L"), ctrl_name("R")))
     end
@@ -631,7 +636,7 @@ local function network_step()
                         UNI_LIB.network.desync_count = (UNI_LIB.network.desync_count or 0) + 1
                         if UNI_LIB.network.desync_count <= 8
                         and NETWORK_OPTIONS.hashcheck then
-                            print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
+                            DEV_print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                 f, math.floor(final_hash) % 4294967296, remote))
                         end
                         if DEV_enabled() then
@@ -648,7 +653,7 @@ local function network_step()
         and stable_frame >= 0 and stable_frame % 60 == 0
         and UNI_LIB.network.last_stable_log ~= stable_frame then
             UNI_LIB.network.last_stable_log = stable_frame
-            print(string.format("[net] conf=%d rb=%d fail=%d desync=%d maxdist=%d hskip=%d cskip=%d",
+            DEV_print(string.format("[net] conf=%d rb=%d fail=%d desync=%d maxdist=%d hskip=%d cskip=%d",
                 confirmed, UNI_LIB.network.rollback_count,
                 UNI_LIB.network.rollback_fail or 0, UNI_LIB.network.desync_count or 0,
                 UNI_LIB.network.max_rb_dist or 0,
@@ -714,7 +719,7 @@ local function network_resync_on_req(frame, hash)
     local mine = UNI_LIB.simulation.frame
     local my_hash = network_hash_u32(frame)
     if my_hash == nil or my_hash ~= hash then
-        print(string.format("[net] 增量对齐失败: 帧 %d 状态不一致 local=%s remote=%s, 转全量重同步",
+        DEV_print(string.format("[net] 增量对齐失败: 帧 %d 状态不一致 local=%s remote=%s, 转全量重同步",
             frame, tostring(my_hash), tostring(hash)))
         if mine > frame then
             -- 我领先: 我是权威状态, 把我的输入日志全发给对方, 让对方重算
@@ -736,7 +741,7 @@ local function network_resync_on_req(frame, hash)
     end
     if mine > frame then
         link.serve = {from = frame, to = mine, next = frame + 1}
-        print(string.format("[net] resync: 对齐到帧 %d, 补发输入到 %d", frame, mine))
+        DEV_print(string.format("[net] resync: 对齐到帧 %d, 补发输入到 %d", frame, mine))
         return
     end
     -- 我落后: 主动把自己的对齐请求发过去, 让对方断
@@ -750,7 +755,7 @@ end
 local function network_resync_on_input(from, hash, entries)
     local link = NETWORK_LINK
     if NETWORK_OPTIONS.log then
-        print(string.format("[net] resync: 收到输入 %d..%d", from + 1, from + #entries))
+        DEV_print(string.format("[net] resync: 收到输入 %d..%d", from + 1, from + #entries))
     end
     for i,bits in ipairs(entries) do
         local f = from + i
@@ -785,7 +790,7 @@ function SESSION.resync_on_reset_req()
     link.state = "serving_full"
     link.full_to = UNI_LIB.simulation.frame
     link.last_full_send = nil
-    print(string.format("[net] 全量重同步: 发送 1..%d 的输入", link.full_to))
+    DEV_print(string.format("[net] 全量重同步: 发送 1..%d 的输入", link.full_to))
 end
 
 -- 收到全量输入: 回到第 0 帧开始重算, 追平后恢复
@@ -799,7 +804,7 @@ local function network_resync_on_reset(from, to, entries)
     if link.replay_started ~= true then
         link.replay_started = true
         if UNI_LIB.network.initial_snapshot == nil then
-            print("[net] 全量重同步失败: 没有第 0 帧快照")
+            DEV_print("[net] 全量重同步失败: 没有第 0 帧快照")
             link.state = "timeout"
             link.timeout_at = nil
             return
@@ -812,7 +817,7 @@ local function network_resync_on_reset(from, to, entries)
         UNI_LIB.network.hash = {}
         UNI_LIB.network.snap_hash = {}
         UNI_LIB.network.snapshot = {[0] = network_snapshot_world(0)}
-        print(string.format("[net] 全量重同步: 从第 0 帧重算到 %d", to))
+        DEV_print(string.format("[net] 全量重同步: 从第 0 帧重算到 %d", to))
     end
     link.state = "replaying_full"
 end
@@ -1053,19 +1058,19 @@ function SESSION.net_start_from_env()
     local bind_ip, bind_port = bind:match("^([^:]+):(%d+)$")
     local side = NETWORK_OPTIONS.side
     if peer_ip == nil or bind_ip == nil then
-        print("[network] bad NETWORK_UDP_PEER/BIND")
+        DEV_print("[network] bad NETWORK_UDP_PEER/BIND")
         return false
     end
     local transport = require("scenes.game_scene.network.transport")
     local network_session = require("scenes.game_scene.network.network_session")
     local sock, err = transport.new()
     if sock == nil then
-        print("[network] transport unavailable: " .. tostring(err))
+        DEV_print("[network] transport unavailable: " .. tostring(err))
         return false
     end
     local ok, oerr = sock:open(bind_ip, tonumber(bind_port))
     if not ok then
-        print("[network] bind failed: " .. tostring(oerr))
+        DEV_print("[network] bind failed: " .. tostring(oerr))
         return false
     end
     local session_id = NETWORK_OPTIONS.session_id
@@ -1094,7 +1099,7 @@ function SESSION.net_start_from_env()
         if local_hash ~= remote_hash then
             UNI_LIB.network.desync_count = (UNI_LIB.network.desync_count or 0) + 1
             if UNI_LIB.network.desync_count <= 8 then
-                print(string.format("[net] DESYNC frame=%d local=%08X remote=%08X",
+                DEV_print(string.format("[net] DESYNC frame=%d local=%08X remote=%08X",
                     frame, local_hash, remote_hash))
             end
         end
@@ -1129,7 +1134,7 @@ function SESSION.net_start_from_env()
         char_r = CHAR_SELECT_LR["R"],
         stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
     })
-    print(string.format("[network] udp bind=%s:%s peer=%s:%s side=%s session=%08X",
+    DEV_print(string.format("[network] udp bind=%s:%s peer=%s:%s side=%s session=%08X",
         bind_ip, bind_port, peer_ip, peer_port, side, session_id))
     return true
 end
@@ -1167,7 +1172,7 @@ function update_game_scene_network()
         if not network_hud_log_is_animating() then
             link.pending_freeze = false
             if NETWORK_OPTIONS.log then
-                print("[net] HUD ease_in 完成, 冻结仿真")
+                DEV_print("[net] HUD ease_in 完成, 冻结仿真")
             end
         end
         return
@@ -1177,7 +1182,7 @@ function update_game_scene_network()
         if not network_hud_log_is_animating() then
             link.pending_resume = false
             if NETWORK_OPTIONS.log then
-                print("[net] HUD ease_out 完成, 恢复仿真")
+                DEV_print("[net] HUD ease_out 完成, 恢复仿真")
             end
         end
         return
@@ -1189,7 +1194,7 @@ function update_game_scene_network()
         link.state = "timeout"
         link.timeout_at = nil
         if NETWORK_OPTIONS.log then
-            print("[net] 重同步超时: 对方无响应")
+            DEV_print("[net] 重同步超时: 对方无响应")
         end
         return
     end
@@ -1253,7 +1258,7 @@ function update_game_scene_network()
             UNI_LIB.network.net.remote_max = UNI_LIB.simulation.frame
             UNI_LIB.network.net.rollback_frame = nil
             network_send_pkt(protocol.pkt_resync_ack(UNI_LIB.network.net:next_seq(), UNI_LIB.simulation.frame))
-            print(string.format("[net] 全量重同步完成: 帧 %d", UNI_LIB.simulation.frame))
+            DEV_print(string.format("[net] 全量重同步完成: 帧 %d", UNI_LIB.simulation.frame))
         end
         return
     end
@@ -1273,7 +1278,7 @@ function update_game_scene_network()
             link.pending_resume = true
             link.serve = nil
             network_send_pkt(protocol.pkt_resync_ack(UNI_LIB.network.net:next_seq(), UNI_LIB.simulation.frame))
-            print(string.format("[net] resync 完成: 追到帧 %d", UNI_LIB.simulation.frame))
+            DEV_print(string.format("[net] resync 完成: 追到帧 %d", UNI_LIB.simulation.frame))
         end
         return
     end
@@ -1285,7 +1290,7 @@ function update_game_scene_network()
             link.last_req = nil
             link.pending_freeze = true
             if NETWORK_OPTIONS.log then
-                print("[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结")
+                DEV_print("[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结")
             end
             return
         end
@@ -1316,7 +1321,7 @@ function update_game_scene_network()
         link.state = "timeout"
         link.timeout_at = nil
         if NETWORK_OPTIONS.log then
-            print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))
+            DEV_print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))
         end
     end
 end
