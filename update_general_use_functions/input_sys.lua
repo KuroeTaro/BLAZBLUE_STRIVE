@@ -61,15 +61,53 @@ function init_input()
     end
 end
 function update_input()
-    if game_mode_is_online() then
-        update_input_online()
-    else
+    if not game_mode_is_online() then
         update_input_offline()
+    else
+        update_input_online()
     end
 end
 function update_input_offline()
-    --加载手柄
-    update_controller()
+    INPUT_SYS_CURRENT_JOYSTICK_TABLE = love.joystick.getJoysticks()
+    -- 如果掉线 尝试控制器重连
+    update_try_joystick_reconnect_offline()
+    local L_controller = INPUT_SYS_CURRENT_CONTROLLER["L"]
+    local R_controller = INPUT_SYS_CURRENT_CONTROLLER["R"]
+    local reassigned_controller_id = get_joystick_id(R_controller[2])
+    if L_controller[1] == nil then
+        update_try_keyboard_reassign("L",R_controller)
+        update_try_joystick_reassign_iterate("L",reassigned_controller_id)
+    elseif L_controller[1] == "joystick" and L_controller[2] and L_controller[2]:isConnected() == false then
+        L_controller[1] = nil
+        L_controller[2] = nil
+        update_try_keyboard_reassign("L",R_controller)
+        update_try_joystick_reassign_iterate("L",reassigned_controller_id)
+    end
+    L_controller = INPUT_SYS_CURRENT_CONTROLLER["L"]
+    R_controller = INPUT_SYS_CURRENT_CONTROLLER["R"]
+    reassigned_controller_id = get_joystick_id(L_controller[2])
+    if R_controller[1] == nil then
+        update_try_keyboard_reassign("R",L_controller)
+        update_try_joystick_reassign_iterate("R",reassigned_controller_id)
+    elseif R_controller[1] == "joystick" and R_controller[2] and R_controller[2]:isConnected() == false then
+        R_controller[1] = nil
+        R_controller[2] = nil
+        update_try_keyboard_reassign("R",L_controller)
+        update_try_joystick_reassign_iterate("R",reassigned_controller_id)
+    end
+    -- legacy
+    INPUT_SYS_JOYSTICK_STATE[2] = INPUT_SYS_JOYSTICK_STATE[0]
+    INPUT_SYS_JOYSTICK_STATE[3] = INPUT_SYS_JOYSTICK_STATE[1]
+    if INPUT_SYS_CURRENT_JOYSTICK_TABLE[1] == nil then
+        INPUT_SYS_JOYSTICK_STATE[0] = 0
+    else
+        INPUT_SYS_JOYSTICK_STATE[0] = 1
+    end
+    if INPUT_SYS_CURRENT_JOYSTICK_TABLE[2] == nil then
+        INPUT_SYS_JOYSTICK_STATE[1] = 0
+    else
+        INPUT_SYS_JOYSTICK_STATE[1] = 1
+    end
     --获得所有指令的现在布尔值和上一帧布尔值
     --并且赋值到INPUT_SYS_CURRENT_COMMAND和perCommand
     get_input_sys_current_command(INPUT_SYS_CURRENT_COMMAND["L"],INPUT_SYS_CURRENT_CONTROLLER["L"])
@@ -79,10 +117,27 @@ function update_input_offline()
     state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE["R"],INPUT_SYS_CURRENT_COMMAND["R"])
 end
 function update_input_online()
-    --联机时输入完全由 network 按帧驱动(simulation_game_scene_input_apply 里每帧调状态机),
-    --这里不能再用本地键盘跑一遍, 否则本地玩家的"按下"会在仿真前就被推进成 Holding,
-    --表现为: 本地出不了招, 对面却能看到(对面收到的是 bits, 状态机是 Released->Pressing)
-    update_controller()
+    INPUT_SYS_CURRENT_JOYSTICK_TABLE = love.joystick.getJoysticks()
+    -- 如果掉线 尝试控制器重连
+    update_try_joystick_reconnect_online()
+    INPUT_SYS_CURRENT_CONTROLLER[NETWORK_OTHER_SIDE] = {"network",ROLLBACK_INPUT_TABLE}
+    -- 检测键盘的按键 如果有键盘按键按下则设定键盘为本侧控制器
+    update_try_keyboard_assign(NETWORK_MATCH_SIDE)
+    -- 检查手柄的按键 如果有手柄按键按下则设定手柄为本侧控制器
+    update_try_joystick_assign_iterate(NETWORK_MATCH_SIDE)
+    -- legacy
+    INPUT_SYS_JOYSTICK_STATE[2] = INPUT_SYS_JOYSTICK_STATE[0]
+    INPUT_SYS_JOYSTICK_STATE[3] = INPUT_SYS_JOYSTICK_STATE[1]
+    if INPUT_SYS_CURRENT_JOYSTICK_TABLE[1] == nil then
+        INPUT_SYS_JOYSTICK_STATE[0] = 0
+    else
+        INPUT_SYS_JOYSTICK_STATE[0] = 1
+    end
+    if INPUT_SYS_CURRENT_JOYSTICK_TABLE[2] == nil then
+        INPUT_SYS_JOYSTICK_STATE[1] = 0
+    else
+        INPUT_SYS_JOYSTICK_STATE[1] = 1
+    end
 end
 --将手柄按键的值转化为指令表内的数值
 function get_joystick_buttom_command(js,button_name)
@@ -165,65 +220,6 @@ function update_try_joystick_reconnect_online()
     update_try_joystick_reconnect_iterate(NETWORK_MATCH_SIDE)
 end
 --加载手柄
-function update_controller()
-    INPUT_SYS_CURRENT_JOYSTICK_TABLE = love.joystick.getJoysticks()
-    if game_mode_is_online() then
-        -- 如果掉线 尝试控制器重连
-        update_try_joystick_reconnect_online()
-        INPUT_SYS_CURRENT_CONTROLLER[NETWORK_OTHER_SIDE] = {"network",ROLLBACK_INPUT_TABLE}
-        -- 检测键盘的按键 如果有键盘按键按下则设定键盘为本侧控制器
-        update_try_keyboard_assign(NETWORK_MATCH_SIDE)
-        -- 检查手柄的按键 如果有手柄按键按下则设定手柄为本侧控制器
-        update_try_joystick_assign_iterate(NETWORK_MATCH_SIDE)
-    else
-        -- 如果掉线 尝试控制器重连
-        update_try_joystick_reconnect_offline()
-        local L_controller = INPUT_SYS_CURRENT_CONTROLLER["L"]
-        local R_controller = INPUT_SYS_CURRENT_CONTROLLER["R"]
-        local reassigned_controller_id = get_joystick_id(R_controller[2])
-        if L_controller[1] == nil then
-            -- 检测键盘的按键 如果有键盘按键按下则设定键盘为本侧控制器
-            update_try_keyboard_reassign("L",R_controller)
-            -- 检测手柄的按钮 如果有手柄按键按下则设定手柄为本侧控制器
-            update_try_joystick_reassign_iterate("L",reassigned_controller_id)
-        elseif L_controller[1] == "joystick" and L_controller[2]:isConnected() == false then
-            L_controller[1] = nil
-            L_controller[2] = nil
-            -- 检测键盘的按键 如果有键盘按键按下则设定键盘为本侧控制器
-            update_try_keyboard_reassign("L",R_controller)
-            -- 检测手柄的按钮 如果有手柄按键按下则设定手柄为本侧控制器
-            update_try_joystick_reassign_iterate("L",reassigned_controller_id)
-        end
-        L_controller = INPUT_SYS_CURRENT_CONTROLLER["L"]
-        R_controller = INPUT_SYS_CURRENT_CONTROLLER["R"]
-        local reassigned_controller_id = get_joystick_id(L_controller[2])
-        if R_controller[1] == nil then
-            update_try_keyboard_reassign("R",L_controller)
-            -- 检测手柄的按钮 如果有手柄按键按下则设定手柄为本侧控制器
-            update_try_joystick_reassign_iterate("R",reassigned_controller_id)
-        elseif R_controller[1] == "joystick" and R_controller[2]:isConnected() == false then
-            R_controller[1] = nil
-            R_controller[2] = nil
-            -- 检测键盘的按键 如果有键盘按键按下则设定键盘为本侧控制器
-            update_try_keyboard_reassign("R",L_controller)
-            -- 检测手柄的按钮 如果有手柄按键按下则设定手柄为本侧控制器
-            update_try_joystick_reassign_iterate("R",reassigned_controller_id)
-        end
-    end
-    -- legacy
-    INPUT_SYS_JOYSTICK_STATE[2] = INPUT_SYS_JOYSTICK_STATE[0]
-    INPUT_SYS_JOYSTICK_STATE[3] = INPUT_SYS_JOYSTICK_STATE[1]
-    if INPUT_SYS_CURRENT_JOYSTICK_TABLE[1] == nil then
-        INPUT_SYS_JOYSTICK_STATE[0] = 0
-    else
-        INPUT_SYS_JOYSTICK_STATE[0] = 1
-    end
-    if INPUT_SYS_CURRENT_JOYSTICK_TABLE[2] == nil then
-        INPUT_SYS_JOYSTICK_STATE[1] = 0
-    else
-        INPUT_SYS_JOYSTICK_STATE[1] = 1
-    end
-end
 --获得所有指令的现在布尔值和上一帧布尔值（键盘）
 function get_input_sys_current_command(INPUT_SYS_CURRENT_COMMAND,INPUT_SYS_CURRENT_CONTROLLER)
     if INPUT_SYS_CURRENT_CONTROLLER[1] == "keyboard" then
