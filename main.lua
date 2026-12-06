@@ -157,8 +157,10 @@ function love.update()
 		and UNI_LIB.dev.test.selftest.should_takeover()
 	local vfxtest_takeover = NETWORK_VFX_TEST_MODE
 		and UNI_LIB.dev.test.vfxtest.should_takeover()
+	local overdrive_takeover = NETWORK_OVERDRIVE_TEST_MODE
+		and UNI_LIB.dev.test.overdrivetest.should_takeover()
 	-- input
-	if not selftest_takeover and not vfxtest_takeover then
+	if not selftest_takeover and not vfxtest_takeover and not overdrive_takeover then
 		update_input()
 	end
 	if (not DEV_MODE) or (not DEV_DEBUG_PAUSE) then
@@ -167,6 +169,8 @@ function love.update()
 			UNI_LIB.dev.test.selftest.update()
 		elseif vfxtest_takeover then
 			UNI_LIB.dev.test.vfxtest.update()
+		elseif overdrive_takeover then
+			UNI_LIB.dev.test.overdrivetest.update()
 		else
 			current_update_block()
 		end

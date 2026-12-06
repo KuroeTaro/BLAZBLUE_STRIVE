@@ -8,5 +8,6 @@ dev.test = {
     selftest = require("__UNILIB.dev.test.selftest"),
     udptest = require("__UNILIB.dev.test.udptest"),
     vfxtest = require("__UNILIB.dev.test.vfxtest"),
+    overdrivetest = require("__UNILIB.dev.test.overdrivetest"),
 }
 UNI_LIB.dev = dev

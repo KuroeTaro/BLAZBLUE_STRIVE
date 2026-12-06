@@ -1,0 +1,56 @@
+-- overdrive 测试: 让角色使用一次 burst_overdrive 动画
+NETWORK_OVERDRIVE_TEST = NETWORK_OVERDRIVE_TEST or {}
+local boot, should_takeover, update
+
+function boot()
+    NETWORK_OVERDRIVE_TEST.frame = 0
+    NETWORK_OVERDRIVE_TEST.dir = love.filesystem.getSaveDirectory()
+    print("[overdrive test] save dir: " .. tostring(NETWORK_OVERDRIVE_TEST.dir))
+    NETWORK.input_frozen = true
+    SIMULATION.local_side = "L"
+    NETWORK.online = false
+    if init_simulation ~= nil then init_simulation() end
+    for frame = 0,600 do
+        UNI_LIB.session.simulation.input_set("L",frame,0)
+        UNI_LIB.session.simulation.input_set("R",frame,0)
+    end
+end
+
+function should_takeover()
+    if not NETWORK_OVERDRIVE_TEST.dir then return false end
+    if obj_char_game_scene_char_LP == nil then return false end
+    if current_update_block ~= update_game_scene_main then return false end
+    return SCENE_TIMER >= 20
+end
+
+function update()
+    local st = NETWORK_OVERDRIVE_TEST
+    st.frame = st.frame + 1
+    local f = st.frame
+    local L = obj_char_game_scene_char_LP
+    local R = obj_char_game_scene_char_RP
+    if f == 1 then
+        L["x"] = 60
+        R["x"] = 220
+        L["overdrive_gauge"][3] = "on"
+        local anim = load_game_scene_anim_char_common_burst_overdrive(
+            L,R,70-13,false,
+            character_function_game_scene_TRM_overdrive_state_character_uncommon_init
+        )
+        L["character_animation"] = anim
+        init_character_anim_with(L,anim)
+        L["state"] = "burst_overdrive"
+        print("[overdrive test] started")
+    end
+    update_game_scene_presentation()
+    if f == 40 then
+        print("[overdrive test] state=" .. tostring(L["state"]) .. " f=" .. tostring(L["f"]))
+        love.graphics.captureScreenshot("overdrive.png")
+    end
+    if f >= 80 then
+        print("[overdrive test] done")
+        love.event.quit(0)
+    end
+end
+
+return { boot = boot, should_takeover = should_takeover, update = update }

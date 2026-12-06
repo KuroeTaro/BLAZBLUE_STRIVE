@@ -8,6 +8,7 @@
 local TEST_ENV = {
     { env = "NETWORK_SELFTEST",    mode = 5, flag = "NETWORK_SELF_TEST_MODE" },
     { env = "NETWORK_VFX_TEST",    mode = 5, flag = "NETWORK_VFX_TEST_MODE" },
+    { env = "NETWORK_OVERDRIVE_TEST", mode = 5, flag = "NETWORK_OVERDRIVE_TEST_MODE" },
     { env = "NETWORK_ONLINE_TEST", mode = 3, flag = "NETWORK_ONLINE_TEST_MODE" },
     { env = "NETWORK_OFFLINE_TEST",  mode = 0, flag = "NETWORK_LOCAL_TEST_MODE" },
 }
