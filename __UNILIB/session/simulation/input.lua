@@ -205,3 +205,12 @@ function simulation_game_scene_input_apply(frame)
         simulation_game_scene_input_apply_online(frame)
     end
 end
+
+return {
+    clear = simulation_game_scene_input_clear,
+    set = simulation_game_scene_input_set,
+    get = simulation_game_scene_input_get,
+    current_bits = simulation_game_scene_input_current_bits,
+    sample_local = simulation_game_scene_input_sample_local,
+    apply = simulation_game_scene_input_apply,
+}

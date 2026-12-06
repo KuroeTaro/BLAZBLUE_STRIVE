@@ -282,3 +282,10 @@ function simulation_game_scene_anim_run(ops)
     anim_boxes = prev_boxes
     return result
 end
+
+return {
+    locals_begin = simulation_game_scene_anim_locals_begin,
+    locals_end = simulation_game_scene_anim_locals_end,
+    fn = simulation_game_scene_anim_fn,
+    run = simulation_game_scene_anim_run,
+}

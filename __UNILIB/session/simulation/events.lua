@@ -76,3 +76,13 @@ function simulation_game_scene_events_count(frame)
     end
     return #list
 end
+
+return {
+    reset = simulation_game_scene_events_reset,
+    begin = simulation_game_scene_events_begin,
+    emit = simulation_game_scene_events_emit,
+    confirm = simulation_game_scene_events_confirm,
+    discard_after = simulation_game_scene_events_discard_after,
+    drop_until = simulation_game_scene_events_drop_until,
+    count = simulation_game_scene_events_count,
+}

@@ -145,3 +145,12 @@ function simulation_game_scene_cmd_wallbreak(hit_side,hurt_side,wallbreak_side)
             wallbreak_side = wallbreak_side}
     )
 end
+
+return {
+    command_execute = simulation_game_scene_command_execute,
+    cmd_camera = simulation_game_scene_cmd_camera,
+    cmd_wallstick_camera = simulation_game_scene_cmd_wallstick_camera,
+    cmd_wallstick_visual = simulation_game_scene_cmd_wallstick_visual,
+    cmd_wallstick_enter = simulation_game_scene_cmd_wallstick_enter,
+    cmd_wallbreak = simulation_game_scene_cmd_wallbreak,
+}

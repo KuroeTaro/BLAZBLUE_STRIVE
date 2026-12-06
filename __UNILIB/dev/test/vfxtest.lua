@@ -18,7 +18,7 @@ function test_network_vfxtes_boot()
     SIMULATION.local_side = "L"
     NETWORK.online = false
     if not NETWORK.enabled then
-        GAME_SCENE_SESSION.enable(false)
+        UNI_LIB.session.enable(false)
     end
     for frame = 0,600 do
         simulation_game_scene_input_set("L",frame,0)
@@ -38,14 +38,14 @@ function test_network_vfxtes_dump(tag)
     for _,side in ipairs({"L","R"}) do
         local counts = {}
         for _,tn in ipairs(NETWORK_VFX_TABLES) do
-            counts[#counts + 1] = tn .. "=" .. #GAME_SCENE_SESSION.side_char(side)[tn]
+            counts[#counts + 1] = tn .. "=" .. #UNI_LIB.session.side_char(side)[tn]
         end
         print("[vfx count] " .. tag .. " " .. side .. " " .. table.concat(counts, " "))
-        local ch = GAME_SCENE_SESSION.side_char(side)
+        local ch = UNI_LIB.session.side_char(side)
         print(string.format("[hp] %s %s hp=%.2f/%0.2f state=%s hitfn=%s",
             tag, side, ch["health_gauge"][1], ch["health_gauge"][2], tostring(ch["state"]),
             tostring(ch["hit_VFX_insert_function"] ~= nil)))
-        local char = GAME_SCENE_SESSION.side_char(side)
+        local char = UNI_LIB.session.side_char(side)
         for _,tn in ipairs(NETWORK_VFX_TABLES) do
             for i = 1,#char[tn] do
                 local o = char[tn][i]
@@ -67,7 +67,7 @@ function test_network_vfxtes_shot(name,frame)
     love.graphics.captureScreenshot(file)
     NETWORK_VFX_TEST.shots = NETWORK_VFX_TEST.shots + 1
     print(string.format("[vfx test] frame=%d shot=%s vfx=%d",
-        frame,file,GAME_SCENE_SESSION.count_vfx()))
+        frame,file,UNI_LIB.session.count_vfx()))
 end
 function test_network_vfxtes_mem_test()
     local char = obj_char_game_scene_char_LP

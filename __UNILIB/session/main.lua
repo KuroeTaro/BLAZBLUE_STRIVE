@@ -1,4 +1,6 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
+UNI_LIB = UNI_LIB or {}
+UNI_LIB.session = UNI_LIB.session or {}
 local session_bit = require("bit")
 local protocol = require("__UNILIB.session.network.protocol")
 
@@ -1324,7 +1326,7 @@ function update_game_scene_network_poll()
 end
 
 -- 装配: session 是编排层, 允许单向依赖 simulation/replay/state
-GAME_SCENE_SESSION = {
+local SESSION = {
     scene_preset = network_scene_preset,
     update = network_update,
     poll = network_poll,
@@ -1340,4 +1342,8 @@ GAME_SCENE_SESSION = {
     side_char = network_side_char,
 }
 
-return GAME_SCENE_SESSION
+for k,v in pairs(SESSION) do
+    UNI_LIB.session[k] = v
+end
+
+return UNI_LIB.session
