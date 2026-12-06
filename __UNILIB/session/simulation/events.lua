@@ -3,21 +3,21 @@
 --   音频: 只在本端"确认帧"播放一次, 回滚丢弃未确认帧的事件 -> 不会重复播放
 --   VFX : 在仿真帧当场生成(位置正确), 回滚时按 "__frame" 删掉预测出来的对象
 local SIMULATION_EVENT_LIST = {}
-local simulation_game_scene_events_reset
-local simulation_game_scene_events_begin
-local simulation_game_scene_events_emit
+local events_reset
+local events_begin
+local events_emit
 local simulation_game_scene_emit_sfx
 local simulation_game_scene_events_confirm
 local simulation_game_scene_events_discard_after
 local simulation_game_scene_events_drop_until
 local simulation_game_scene_events_count
-function simulation_game_scene_events_reset()
+function events_reset()
     SIMULATION_EVENT_LIST = {}
 end
-function simulation_game_scene_events_begin(frame)
+function events_begin(frame)
     SIMULATION_EVENT_LIST[frame] = {}
 end
-function simulation_game_scene_events_emit(event)
+function events_emit(event)
     if not SIMULATION.capture_events then
         return
     end
@@ -29,9 +29,9 @@ function simulation_game_scene_events_emit(event)
     list[#list + 1] = event
 end
 function simulation_game_scene_emit_sfx(sfx_obj)
-    simulation_game_scene_events_emit({kind = "sfx",obj = sfx_obj})
+    events_emit({kind = "sfx",obj = sfx_obj})
 end
-local function simulation_game_scene_events_play_sfx(sfx_obj)
+local function events_play_sfx(sfx_obj)
     if not sfx_obj or not sfx_obj["audio"] then
         return
     end
@@ -50,7 +50,7 @@ function simulation_game_scene_events_confirm(frame)
             for i = 1,#list do
                 local event = list[i]
                 if event.kind == "sfx" then
-                    simulation_game_scene_events_play_sfx(event.obj)
+                    events_play_sfx(event.obj)
                 elseif event.kind == "sfx_stop" then
                     if event.obj and event.obj["audio"] then
                         love.audio.stop(event.obj["audio"])
@@ -85,9 +85,9 @@ function simulation_game_scene_events_count(frame)
     return #list
 end
 local E = {
-    reset = simulation_game_scene_events_reset,
-    begin = simulation_game_scene_events_begin,
-    emit = simulation_game_scene_events_emit,
+    reset = events_reset,
+    begin = events_begin,
+    emit = events_emit,
     confirm = simulation_game_scene_events_confirm,
     discard_after = simulation_game_scene_events_discard_after,
     drop_until = simulation_game_scene_events_drop_until,

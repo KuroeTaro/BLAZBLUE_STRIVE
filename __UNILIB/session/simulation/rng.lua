@@ -78,4 +78,8 @@ end
 
 return {
     new = simulation_game_scene_rng_new,
+    fx_rng_reseed = simulation_game_scene_fx_rng_reseed,
+    install_random = simulation_game_scene_install_random,
+    snapshot = simulation_game_scene_snapshot_rng,
+    restore = simulation_game_scene_restore_rng,
 }

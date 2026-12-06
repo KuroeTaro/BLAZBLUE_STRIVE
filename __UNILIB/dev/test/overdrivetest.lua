@@ -11,8 +11,8 @@ function boot()
     NETWORK.online = false
     if init_simulation ~= nil then init_simulation() end
     for frame = 0,600 do
-        UNI_LIB.session.simulation.input_set("L",frame,0)
-        UNI_LIB.session.simulation.input_set("R",frame,0)
+        UNI_LIB.session.simulation.input.set("L",frame,0)
+        UNI_LIB.session.simulation.input.set("R",frame,0)
     end
 end
 
