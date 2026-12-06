@@ -6,7 +6,7 @@ if DEV_MODE then
     io.stdout:setvbuf("no")
 end
 -- DEV_MODE
---   true  : 开发者模式. main.lua 会 require scenes/game_scene/dev 下的模块,
+--   true  : 开发者模式. main.lua 会 require __UNILIB/dev 下的模块,
 --           并且只调用以 DEV_ 开头的入口函数(调用点全部在 DEV_MODE 判定内)
 --   false : 发行模式. dev 模块不会被 require, 所有开发者逻辑都不存在
 -- 由 main.lua 在加载本配置之前读环境变量 DEV_MODE 决定, 这里只是兜底默认值

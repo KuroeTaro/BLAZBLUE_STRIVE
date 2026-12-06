@@ -1,9 +1,9 @@
 -- simulation 组件入口: 只组合本文件夹实现, 返回对外 API
-require("scenes.game_scene.simulation.rng")
-require("scenes.game_scene.simulation.input")
-require("scenes.game_scene.simulation.events")
-require("scenes.game_scene.simulation.commands")
-require("scenes.game_scene.simulation.anim")
+require("__UNILIB.simulation.rng")
+require("__UNILIB.simulation.input")
+require("__UNILIB.simulation.events")
+require("__UNILIB.simulation.commands")
+require("__UNILIB.simulation.anim")
 
 local M = {
     -- input

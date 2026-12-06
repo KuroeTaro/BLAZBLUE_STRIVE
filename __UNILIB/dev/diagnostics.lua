@@ -1,6 +1,6 @@
 -- game_scene 诊断(保留的常用工具): 快照/hash 对比、输入日志
 -- 一次性排查工具(ytrace/回滚日志/自检对比/命令日志等)已清理
-require("scenes.game_scene.dev.options")
+require("__UNILIB.dev.options")
 local O = GAME_SCENE_DEV_OPTIONS
 
 local function dump_value(lines,prefix,v,depth)

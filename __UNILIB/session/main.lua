@@ -1,26 +1,20 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
-local protocol = require("scenes.game_scene.network.protocol")
+local protocol = require("__UNILIB.network.protocol")
 
--- 依赖注入: 由本文件底部装配, 或外部调用 build() 重新装配
-local S = nil
-local R = nil
-local STATE = nil
-function build(deps)
-    S = deps.simulation
-    R = deps.replay
-    STATE = deps.state
-end
+local S = require("__UNILIB.simulation.main")
+local R = require("__UNILIB.replay.main")
+local STATE = require("__UNILIB.state.main")
 -- 开发者模块只在 DEV_MODE 加载; 发行模式完全不碰 dev 代码
 local dev_diag = nil
 if DEV_MODE then
-    require("scenes.game_scene.dev.options")
-    dev_diag = require("scenes.game_scene.dev.diagnostics")
+    require("__UNILIB.dev.options")
+    dev_diag = require("__UNILIB.dev.diagnostics")
     if NETWORK_SELF_TEST_MODE then
-        require("scenes.game_scene.dev.case_test.selftest")
+        require("__UNILIB.dev.case_test.selftest")
     end
     if NETWORK_VFX_TEST_MODE then
-        require("scenes.game_scene.dev.case_test.vfxtest")
+        require("__UNILIB.dev.case_test.vfxtest")
     end
 end
 local network_assert_roots_complete
@@ -1055,8 +1049,8 @@ function network_net_start_from_env()
         print("[network] bad NETWORK_UDP_PEER/BIND")
         return false
     end
-    local transport = require("scenes.game_scene.network.transport")
-    local network_session = require("scenes.game_scene.network.network_session")
+    local transport = require("__UNILIB.network.transport")
+    local network_session = require("__UNILIB.network.network_session")
     local sock, err = transport.new()
     if sock == nil then
         print("[network] transport unavailable: " .. tostring(err))
@@ -1330,12 +1324,6 @@ function update_game_scene_network_poll()
 end
 
 -- 装配: session 是编排层, 允许单向依赖 simulation/replay/state
-build({
-    simulation = require("scenes.game_scene.simulation.main"),
-    replay = require("scenes.game_scene.replay.main"),
-    state = require("scenes.game_scene.state.main"),
-})
-
 GAME_SCENE_SESSION = {
     scene_preset = network_scene_preset,
     update = network_update,

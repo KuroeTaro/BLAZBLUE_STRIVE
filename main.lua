@@ -7,8 +7,8 @@ require_all_in_folder("scenes/_scene_config")
 require_all_in_folder("scenes/load_scene")
 require_all_init_load_function()
 if DEV_MODE then
-	require("scenes.game_scene.dev.manual_test.debug")
-	require("scenes.game_scene.dev.mode")
+	require("__UNILIB.dev.manual_test.debug")
+	require("__UNILIB.dev.mode")
 end
 if DEV_MODE then
 	debug_wrap_require()
@@ -132,7 +132,7 @@ function love.load()
 	and DEV_game_scene_case_test_run_udp() then
 		return
 	end
-	-- 模式启动流程: 测试环境变量 -> GAME_MODE(见 scenes/game_scene/dev/mode.lua)
+	-- 模式启动流程: 测试环境变量 -> GAME_MODE(见 __UNILIB/dev/mode.lua)
 	if DEV_MODE and DEV_game_scene_mode_boot_select()then
 		load_game_scene_prep()
 		load_scene_prep_routine()
@@ -149,7 +149,7 @@ function love.update()
 	-- 内存上限: 数据化后的 op 表常驻约 20MB, 原来 10MB 会导致每帧都全量 GC(~15ms)
 	set_nuGC(0.001,48,true)
 	DEBUG_GC_TIME = love.timer.getTime() - gc_time
-	-- 各模式的开发者逻辑: 统一在 scenes/game_scene/dev/mode.lua 里按 GAME_MODE 分发
+	-- 各模式的开发者逻辑: 统一在 __UNILIB/dev/mode.lua 里按 GAME_MODE 分发
 	-- (返回 true 表示该模式请求退出本帧, 例如 dev_case 的小键盘 0)
 	if DEV_MODE and DEV_game_scene_mode_update() then
 		return

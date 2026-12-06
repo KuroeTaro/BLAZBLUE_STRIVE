@@ -54,7 +54,7 @@ function DEV_game_scene_case_test_run_udp()
     if os.getenv("NETWORK_UDP_TEST") ~= "1" then
         return false
     end
-    local udptest = require("scenes.game_scene.dev.case_test.udptest")
+    local udptest = require("__UNILIB.dev.case_test.udptest")
     local ok = udptest.run()
     local ok2 = udptest.session()
     print((ok and ok2) and "[udp test] ALL PASS" or "[udp test] FAILED")

@@ -1,6 +1,6 @@
--- 开发者选项: 只有 DEV_MODE 才加载(见 scenes/game_scene/dev/options.lua)
+-- 开发者选项: 只有 DEV_MODE 才加载(见 __UNILIB/dev/options.lua)
 if DEV_MODE then
-    require("scenes.game_scene.dev.options")
+    require("__UNILIB.dev.options")
 end
 -- 按帧号索引的输入缓冲: 20 条指令压成 20 bit
 -- 输入只允许从 SIMULATION.input[side][frame] 读, 仿真内部不再读键盘
