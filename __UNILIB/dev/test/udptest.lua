@@ -7,7 +7,8 @@ local function log(fmt, ...)
     print(string.format("[udp test] " .. fmt, ...))
 end
 
-function DEV_test_network_udptest_run()
+local test_network_udptest_run, test_network_udptest_session
+function test_network_udptest_run()
     print("[udp test] start")
     local port_a, port_b = 28961, 28960
     local a = transport.new()
@@ -160,7 +161,7 @@ function DEV_test_network_udptest_run()
     return fail == 0
 end
 -- 会话层测试: 握手 + 输入交换 + 迟到输入触发回滚
-function DEV_test_network_udptest_session()
+function test_network_udptest_session()
     local NS = require("__UNILIB.network.network_session")
     local a = transport.new()
     local b = transport.new()
@@ -246,4 +247,4 @@ function DEV_test_network_udptest_session()
     b:close()
     return ok
 end
-return { run = DEV_test_network_udptest_run, session = DEV_test_network_udptest_session }
+return { run = test_network_udptest_run, session = test_network_udptest_session }
