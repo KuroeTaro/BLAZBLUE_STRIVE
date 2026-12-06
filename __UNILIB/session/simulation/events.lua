@@ -93,6 +93,4 @@ local E = {
     drop_until = simulation_game_scene_events_drop_until,
     count = simulation_game_scene_events_count,
 }
-
 return E
-

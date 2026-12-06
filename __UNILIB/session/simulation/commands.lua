@@ -1,18 +1,18 @@
 -- 应用队列命令(替代闭包队列, 让队列本身是可快照的纯数据)
--- 队列里的每一项是 {kind = "...", ...}; 执行入口 simulation_game_scene_command_execute
-local simulation_game_scene_command_execute
-local simulation_game_scene_cmd_camera
-local simulation_game_scene_cmd_wallstick_camera
-local simulation_game_scene_cmd_wallstick_visual
-local simulation_game_scene_cmd_wallstick_enter
-local simulation_game_scene_cmd_wallbreak
+-- 队列里的每一项是 {kind = "...", ...}; 执行入口 cmd_execute
+local cmd_execute
+local cmd_camera
+local cmd_wallstick_camera
+local cmd_wallstick_visual
+local cmd_wallstick_enter
+local cmd_wallbreak
 local function command_side_char(side)
     if side == "L" then
         return obj_char_game_scene_char_LP
     end
     return obj_char_game_scene_char_RP
 end
-function simulation_game_scene_command_execute(cmd)
+function cmd_execute(cmd)
     if type(cmd) == "function" then
         cmd()
         return
@@ -102,7 +102,7 @@ function simulation_game_scene_command_execute(cmd)
     end
 end
 -- 压入相机命令(从角色/投物上取已经算好的 point_linear 动画)
-function simulation_game_scene_cmd_camera(source,with_enclose)
+function cmd_camera(source,with_enclose)
     local x = source["camera_x_shake_anim"]
     local y = source["camera_y_shake_anim"]
     if type(x) ~= "table" or x["prop"] == nil
@@ -126,25 +126,25 @@ function simulation_game_scene_cmd_camera(source,with_enclose)
         obj_stage_game_scene_main["camera_active_application_table"],cmd
     )
 end
-function simulation_game_scene_cmd_wallstick_camera(multiplier)
+function cmd_wallstick_camera(multiplier)
     table.insert(
         obj_stage_game_scene_main["camera_active_application_table"],
         {kind = "wallstick_camera",multiplier = multiplier}
     )
 end
-function simulation_game_scene_cmd_wallstick_visual(sprite_sheet,pause)
+function cmd_wallstick_visual(sprite_sheet,pause)
     table.insert(
         obj_stage_game_scene_main["wallstick_stage_obj_active_application_table"],
         {kind = "wallstick_visual",sprite_sheet = sprite_sheet,pause = pause}
     )
 end
-function simulation_game_scene_cmd_wallstick_enter(side,collision_side)
+function cmd_wallstick_enter(side,collision_side)
     table.insert(
         obj_stage_game_scene_main["wallstick_char_obj_active_application_table"],
         {kind = "wallstick_enter",side = side,collision_side = collision_side}
     )
 end
-function simulation_game_scene_cmd_wallbreak(hit_side,hurt_side,wallbreak_side)
+function cmd_wallbreak(hit_side,hurt_side,wallbreak_side)
     table.insert(
         obj_stage_game_scene_main["wallbreak_active_application_table"],
         {kind = "wallbreak",hit_side = hit_side,hurt_side = hurt_side,
@@ -152,11 +152,11 @@ function simulation_game_scene_cmd_wallbreak(hit_side,hurt_side,wallbreak_side)
     )
 end
 local C = {
-    command_execute = simulation_game_scene_command_execute,
-    cmd_camera = simulation_game_scene_cmd_camera,
-    cmd_wallstick_camera = simulation_game_scene_cmd_wallstick_camera,
-    cmd_wallstick_visual = simulation_game_scene_cmd_wallstick_visual,
-    cmd_wallstick_enter = simulation_game_scene_cmd_wallstick_enter,
-    cmd_wallbreak = simulation_game_scene_cmd_wallbreak,
+    cmd_execute = cmd_execute,
+    cmd_camera = cmd_camera,
+    cmd_wallstick_camera = cmd_wallstick_camera,
+    cmd_wallstick_visual = cmd_wallstick_visual,
+    cmd_wallstick_enter = cmd_wallstick_enter,
+    cmd_wallbreak = cmd_wallbreak,
 }
 return C

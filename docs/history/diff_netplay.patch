@@ -296,8 +296,8 @@ index 00000000..f7b15283
 +++ b/scenes/game_scene/netplay/commands.lua
 @@ -0,0 +1,142 @@
 +-- 应用队列命令(替代闭包队列, 让队列本身是可快照的纯数据)
-+-- 队列里的每一项是 {kind = "...", ...}; 执行入口 netplay_command_execute
-+function netplay_command_execute(cmd)
++-- 队列里的每一项是 {kind = "...", ...}; 执行入口 netplay_cmd_execute
++function netplay_cmd_execute(cmd)
 +    if type(cmd) == "function" then
 +        cmd()
 +        return

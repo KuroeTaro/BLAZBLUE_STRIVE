@@ -1001,7 +1001,7 @@ function update_game_scene_wallbreak_application_table()
         return
     end
     if #obj_stage_main["wallbreak_active_application_table"] == 1 then
-        UNI_LIB.session.simulation.commands.command_execute(obj_stage_main["wallbreak_active_application_table"][1])
+        UNI_LIB.session.simulation.commands.cmd_execute(obj_stage_main["wallbreak_active_application_table"][1])
         obj_stage_main["wallbreak_active_application_table"] = {}
     elseif #obj_stage_main["wallbreak_active_application_table"] > 1 then
         obj_stage_main["wallbreak_active_application_table"] = {}
@@ -1020,7 +1020,7 @@ function update_game_scene_wallstick_stage_obj_application_table()
             print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000002")
             return
         end
-        UNI_LIB.session.simulation.commands.command_execute(obj_stage_main["wallstick_stage_obj_active_application_table"][1])
+        UNI_LIB.session.simulation.commands.cmd_execute(obj_stage_main["wallstick_stage_obj_active_application_table"][1])
         obj_stage_main["wallstick_stage_obj_active_application_table"] = {}
     elseif #obj_stage_main["wallstick_stage_obj_active_application_table"] > 1 then
         obj_stage_main["wallstick_stage_obj_active_application_table"] = {}
@@ -1043,7 +1043,7 @@ function update_game_scene_wallstick_char_obj_application_table()
         end
         char_LP["collision_move_available_cache"] = char_LP["collision_move_available"]
         char_RP["collision_move_available_cache"] = char_RP["collision_move_available"]
-        UNI_LIB.session.simulation.commands.command_execute(obj_stage_main["wallstick_char_obj_active_application_table"][1])
+        UNI_LIB.session.simulation.commands.cmd_execute(obj_stage_main["wallstick_char_obj_active_application_table"][1])
         obj_stage_main["wallstick_char_obj_active_application_table"] = {}
     elseif #obj_stage_main["wallstick_char_obj_active_application_table"] > 1 then
         obj_stage_main["wallstick_char_obj_active_application_table"] = {}
@@ -1057,7 +1057,7 @@ function update_game_scene_camera_application_table()
         return
     end
     if #obj_stage_main["camera_active_application_table"] == 1 then
-        UNI_LIB.session.simulation.commands.command_execute(obj_stage_main["camera_active_application_table"][1])
+        UNI_LIB.session.simulation.commands.cmd_execute(obj_stage_main["camera_active_application_table"][1])
         obj_stage_main["camera_active_application_table"] = {}
     elseif #obj_stage_main["camera_active_application_table"] > 1 then
         -- 更新状态
