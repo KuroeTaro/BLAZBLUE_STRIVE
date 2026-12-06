@@ -46,7 +46,7 @@ end
 function play_obj_audio_online(obj)
     -- 回滚联机: 仿真里只登记事件, 到"本端确认帧"再真正播放(不会重复)
     if NETWORK ~= nil and SIMULATION.capture_events then
-        UNI_LIB.session.simulation.events.emit_sfx(obj)
+        UNI_LIB.session.simulation.events.emit({kind = "sfx",obj = obj})
         return
     end
     love.audio.stop(obj["audio"])

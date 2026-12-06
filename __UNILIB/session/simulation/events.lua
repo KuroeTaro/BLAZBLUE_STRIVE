@@ -6,11 +6,11 @@ local SIMULATION_EVENT_LIST = {}
 local events_reset
 local events_begin
 local events_emit
-local simulation_game_scene_emit_sfx
-local simulation_game_scene_events_confirm
-local simulation_game_scene_events_discard_after
-local simulation_game_scene_events_drop_until
-local simulation_game_scene_events_count
+local events_play_sfx
+local events_confirm
+local events_discard_after
+local events_drop_until
+local events_count
 function events_reset()
     SIMULATION_EVENT_LIST = {}
 end
@@ -28,10 +28,7 @@ function events_emit(event)
     end
     list[#list + 1] = event
 end
-function simulation_game_scene_emit_sfx(sfx_obj)
-    events_emit({kind = "sfx",obj = sfx_obj})
-end
-local function events_play_sfx(sfx_obj)
+function events_play_sfx(sfx_obj)
     if not sfx_obj or not sfx_obj["audio"] then
         return
     end
@@ -40,7 +37,7 @@ local function events_play_sfx(sfx_obj)
     love.audio.play(sfx_obj["audio"])
 end
 -- 确认到 frame: 播放 <= frame 的事件, 然后释放
-function simulation_game_scene_events_confirm(frame)
+function events_confirm(frame)
     if not frame or frame <= (SIMULATION.events_confirmed or 0) then
         return
     end
@@ -62,7 +59,7 @@ function simulation_game_scene_events_confirm(frame)
     end
     SIMULATION.events_confirmed = frame
 end
-function simulation_game_scene_events_discard_after(frame)
+function events_discard_after(frame)
     for f in pairs(SIMULATION_EVENT_LIST) do
         if f > frame then
             SIMULATION_EVENT_LIST[f] = nil
@@ -70,14 +67,14 @@ function simulation_game_scene_events_discard_after(frame)
     end
     -- 注意: 不回收 events_confirmed —— 已经播出去的音效不能因为回滚再播一次
 end
-function simulation_game_scene_events_drop_until(frame)
+function events_drop_until(frame)
     for f in pairs(SIMULATION_EVENT_LIST) do
         if type(f) == "number" and f <= frame then
             SIMULATION_EVENT_LIST[f] = nil
         end
     end
 end
-function simulation_game_scene_events_count(frame)
+function events_count(frame)
     local list = SIMULATION_EVENT_LIST[frame]
     if not list then
         return 0
@@ -88,10 +85,9 @@ local E = {
     reset = events_reset,
     begin = events_begin,
     emit = events_emit,
-    emit_sfx = simulation_game_scene_emit_sfx,
-    confirm = simulation_game_scene_events_confirm,
-    discard_after = simulation_game_scene_events_discard_after,
-    drop_until = simulation_game_scene_events_drop_until,
-    count = simulation_game_scene_events_count,
+    confirm = events_confirm,
+    discard_after = events_discard_after,
+    drop_until = events_drop_until,
+    count = events_count,
 }
 return E
