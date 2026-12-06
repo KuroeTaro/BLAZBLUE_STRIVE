@@ -1,6 +1,5 @@
 -- UDP 回环自检: 同一进程开两个 socket, 走完整握手 + 输入冗余 + 丢包恢复
 -- 触发: NETWORK_UDP_TEST=1
-io.stdout:setvbuf("no")
 local transport = require("__UNILIB.network.transport")
 local protocol = require("__UNILIB.network.protocol")
 

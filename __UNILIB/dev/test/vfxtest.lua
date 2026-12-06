@@ -1,7 +1,7 @@
 -- 视觉测试: 自动打几下 + 截图, 用来确认 VFX 出现位置和是否残留
 -- 触发: NETWORK_VFX_TEST=1, 进训练场景主循环后接管 update
 NETWORK_VFX_TEST = NETWORK_VFX_TEST or {}
-function DEV_test_network_vfxtes_boot()
+function test_network_vfxtes_boot()
     NETWORK_VFX_TEST.active = false
     NETWORK_VFX_TEST.frame = 0
     NETWORK_VFX_TEST.shots = 0
@@ -19,7 +19,7 @@ function DEV_test_network_vfxtes_boot()
         simulation_game_scene_input_set("R",frame,0)
     end
 end
-function DEV_test_network_vfxtes_should_takeover()
+function test_network_vfxtes_should_takeover()
     if not NETWORK_VFX_TEST or not NETWORK_VFX_TEST.dir then
         return false
     end
@@ -28,7 +28,7 @@ function DEV_test_network_vfxtes_should_takeover()
     end
     return SCENE_TIMER >= 20
 end
-function DEV_test_network_vfxtes_dump(tag)
+function test_network_vfxtes_dump(tag)
     for _,side in ipairs({"L","R"}) do
         local counts = {}
         for _,tn in ipairs(NETWORK_VFX_TABLES) do
@@ -55,15 +55,15 @@ function DEV_test_network_vfxtes_dump(tag)
         end
     end
 end
-function DEV_test_network_vfxtes_shot(name,frame)
-    DEV_test_network_vfxtes_dump(name)
+function test_network_vfxtes_shot(name,frame)
+    test_network_vfxtes_dump(name)
     local file = "vfx_" .. name .. ".png"
     love.graphics.captureScreenshot(file)
     NETWORK_VFX_TEST.shots = NETWORK_VFX_TEST.shots + 1
     print(string.format("[vfx test] frame=%d shot=%s vfx=%d",
         frame,file,GAME_SCENE_SESSION.count_vfx()))
 end
-function DEV_test_network_vfxtes_mem_test()
+function test_network_vfxtes_mem_test()
     local char = obj_char_game_scene_char_LP
     collectgarbage("collect")
     local h0 = collectgarbage("count")
@@ -89,20 +89,20 @@ function DEV_test_network_vfxtes_mem_test()
     collectgarbage("collect")
     print(string.format("[mem] heap after tests=%.1fMB", collectgarbage("count") / 1024))
 end
-function DEV_test_network_vfxtes_update()
+function test_network_vfxtes_update()
     local st = NETWORK_VFX_TEST
     st.frame = st.frame + 1
     local f = st.frame
     -- 先站稳
     if f == 1 and os.getenv("NETWORK_MEM_TEST") == "1" then
-        DEV_test_network_vfxtes_mem_test()
+        test_network_vfxtes_mem_test()
     end
     if f == 1 then
         obj_char_game_scene_char_LP["x"] = 60
         obj_char_game_scene_char_RP["x"] = 220
     end
     if f == 30 then
-        DEV_test_network_vfxtes_shot("idle",f)
+        test_network_vfxtes_shot("idle",f)
     end
     -- 5P: 两边同时出招(测互相命中)
     if f >= 40 and f <= 44 then
@@ -142,16 +142,22 @@ function DEV_test_network_vfxtes_update()
         NETWORK.prof_p = (NETWORK.prof_p or 0) + (love.timer.getTime() - tp0) * 1000
     end
     if f == 46 then
-        DEV_test_network_vfxtes_shot("hit",f)
+        test_network_vfxtes_shot("hit",f)
     end
     if f == 120 then
-        DEV_test_network_vfxtes_shot("after_hit",f)
+        test_network_vfxtes_shot("after_hit",f)
     end
     if f == 200 then
-        DEV_test_network_vfxtes_shot("after_all",f)
+        test_network_vfxtes_shot("after_all",f)
     end
     if f >= (tonumber(os.getenv("NETWORK_VFX_FRAMES") or "") or 200) then
         print("[vfx test] done, shots=" .. tostring(st.shots))
         love.event.quit(0)
     end
 end
+
+return {
+    boot = test_network_vfxtes_boot,
+    should_takeover = test_network_vfxtes_should_takeover,
+    update = test_network_vfxtes_update,
+}

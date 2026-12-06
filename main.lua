@@ -155,11 +155,11 @@ function love.update()
 	end
 	-- 回滚自检接管: 进入 game_scene 主循环后由 selftest 自己推进仿真
 	local selftest_takeover = NETWORK_SELF_TEST_MODE
-		and rawget(_G,"DEV_test_network_selftest_should_takeover") ~= nil
-		and DEV_test_network_selftest_should_takeover()
+		and rawget(_G,"test_network_selftest_should_takeover") ~= nil
+		and test_network_selftest_should_takeover()
 	local vfxtest_takeover = NETWORK_VFX_TEST_MODE
-		and rawget(_G,"DEV_test_network_vfxtes_should_takeover") ~= nil
-		and DEV_test_network_vfxtes_should_takeover()
+		and rawget(_G,"test_network_vfxtes_should_takeover") ~= nil
+		and test_network_vfxtes_should_takeover()
 	-- input
 	if not selftest_takeover and not vfxtest_takeover then
 		update_input()
@@ -167,9 +167,9 @@ function love.update()
 	if (not DEV_MODE) or (not DEV_DEBUG_PAUSE) then
 		update_game_record_duration()
 		if selftest_takeover then
-			DEV_test_network_selftest_update()
+			UNI_LIB.dev.test.selftest.update()
 		elseif vfxtest_takeover then
-			DEV_test_network_vfxtes_update()
+			UNI_LIB.dev.test.vfxtest.update()
 		else
 			current_update_block()
 		end

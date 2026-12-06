@@ -13,27 +13,6 @@ local TEST_ENV = {
 }
 -- 返回 true 表示这是"测试/自检"启动, 需要跳过片头直接进 game_scene
 local M = {}
-function M.boot_select()
-    local selected = nil
-    for _,item in ipairs(TEST_ENV) do
-        local on = os.getenv(item.env) == "1"
-        _G[item.flag] = on
-        if on and selected == nil then
-            selected = item
-        end
-    end
-    if selected == nil then
-        return false
-    end
-    GAME_MODE = selected.mode
-    CHAR_SELECT_LR["L"] = 4
-    CHAR_SELECT_LR["R"] = 4
-    DEV_DEBUG_TRAINNING_TOGGLE = false
-    if selected.flag == "NETWORK_ONLINE_TEST_MODE" then
-        io.stdout:setvbuf("no")
-    end
-    return true
-end
 -- 每帧: 按 GAME_MODE 跑对应模式的开发者逻辑
 local MODE_UPDATE = {
     -- 本地训练 + DEV_MODE = 开发者手动测试: 挂 manual_test 的全套调试功能
@@ -50,6 +29,24 @@ local MODE_UPDATE = {
         end
     end,
 }
+function M.boot_select()
+    local selected = nil
+    for _,item in ipairs(TEST_ENV) do
+        local on = os.getenv(item.env) == "1"
+        _G[item.flag] = on
+        if on and selected == nil then
+            selected = item
+        end
+    end
+    if selected == nil then
+        return false
+    end
+    GAME_MODE = selected.mode
+    CHAR_SELECT_LR["L"] = 4
+    CHAR_SELECT_LR["R"] = 4
+    DEV_DEBUG_TRAINNING_TOGGLE = false
+    return true
+end
 -- 用例测试: NETWORK_UDP_TEST=1 时跑 UDP 传输/会话自检, 跑完直接退出
 function M.udp_case_run()
     if os.getenv("NETWORK_UDP_TEST") ~= "1" then
@@ -62,12 +59,10 @@ function M.udp_case_run()
     love.event.quit((ok and ok2) and 0 or 1)
     return true
 end
-
 function M.update()
     local fn = MODE_UPDATE[GAME_MODE]
     if fn ~= nil then
         fn()
     end
 end
-
 return M

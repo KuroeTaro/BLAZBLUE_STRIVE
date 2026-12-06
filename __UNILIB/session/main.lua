@@ -972,10 +972,10 @@ function network_scene_preset()
     network_link_reset()
     if DEV_MODE then
         if NETWORK_SELF_TEST_MODE then
-            DEV_test_network_selftest_boot()
+            UNI_LIB.dev.test.selftest.boot()
         end
         if NETWORK_VFX_TEST_MODE then
-            DEV_test_network_vfxtes_boot()
+            UNI_LIB.dev.test.vfxtest.boot()
         end
     end   
     if NETWORK_OPTIONS.peer ~= nil then

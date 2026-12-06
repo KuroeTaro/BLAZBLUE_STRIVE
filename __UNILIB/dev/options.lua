@@ -37,5 +37,4 @@ function O.enabled()
         or o.snapdump_from ~= nil or o.snapdump_ranges ~= nil
         or o.chardump_frame ~= nil or o.inputlog
 end
-
 return O
