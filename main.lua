@@ -127,8 +127,7 @@ function love.load()
 	current_update_block = update_load_scene_load_pre_timer
 	current_draw_block = function() end
 	-- 用例测试: NETWORK_UDP_TEST=1 时跑 UDP 传输/会话自检并退出
-	if DEV_MODE and DEV_game_scene_case_test_run_udp ~= nil
-	and UNI_LIB.dev.mode.udp_case_run() then
+	if DEV_MODE and UNI_LIB.dev.mode.udp_case_run() then
 		return
 	end
 	-- 模式启动流程: 测试环境变量 -> GAME_MODE(见 __UNILIB/dev/mode.lua)
@@ -138,7 +137,7 @@ function love.load()
 	end
 end
 function love.update()
-	if DEV_MODE then
+		if DEV_MODE then
 		-- http://127.0.0.1:8000
 		require("lovebird").update()
 		DEV_debug_global_update()
@@ -155,11 +154,9 @@ function love.update()
 	end
 	-- 回滚自检接管: 进入 game_scene 主循环后由 selftest 自己推进仿真
 	local selftest_takeover = NETWORK_SELF_TEST_MODE
-		and rawget(_G,"test_network_selftest_should_takeover") ~= nil
-		and test_network_selftest_should_takeover()
+		and UNI_LIB.dev.test.selftest.should_takeover()
 	local vfxtest_takeover = NETWORK_VFX_TEST_MODE
-		and rawget(_G,"test_network_vfxtes_should_takeover") ~= nil
-		and test_network_vfxtes_should_takeover()
+		and UNI_LIB.dev.test.vfxtest.should_takeover()
 	-- input
 	if not selftest_takeover and not vfxtest_takeover then
 		update_input()
