@@ -10,7 +10,12 @@
 local anim_current_locals = nil
 local anim_self = nil
 local anim_boxes = nil
+local simulation_game_scene_anim_locals_begin
+local simulation_game_scene_anim_locals_end
+local simulation_game_scene_boxes_of
+local simulation_game_scene_behavior_fn
 local simulation_game_scene_anim_fn
+local simulation_game_scene_anim_run
 local function anim_eval(e)
     local tag = e[1]
     if tag == "n" or tag == "s" or tag == "b" or tag == "v" then
@@ -283,7 +288,7 @@ function simulation_game_scene_anim_run(ops)
     return result
 end
 
-return {
+local A = {
     locals_begin = simulation_game_scene_anim_locals_begin,
     locals_end = simulation_game_scene_anim_locals_end,
     fn = simulation_game_scene_anim_fn,
@@ -293,3 +298,6 @@ return {
     behavior_fn = simulation_game_scene_behavior_fn,
     boxes_of = simulation_game_scene_boxes_of,
 }
+
+return A
+
