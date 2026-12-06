@@ -33,21 +33,32 @@ function update()
         L["x"] = 60
         R["x"] = 220
         L["overdrive_gauge"][3] = "on"
+        L["height"] = "stand"
+        L["sprite_sheet"] = "burst_overdrive_ground"
+        L["anchor_pos"] = {300,615}
+        L["pushbox"] = {0,-185,120,370}
         local anim = load_game_scene_anim_char_common_burst_overdrive(
             L,R,70-13,false,
             character_function_game_scene_TRM_overdrive_state_character_uncommon_init
         )
+        st.anim = anim
         L["character_animation"] = anim
         init_character_anim_with(L,anim)
         L["state"] = "burst_overdrive"
         print("[overdrive test] started")
     end
+    if update_game_scene_core ~= nil then update_game_scene_core() end
+    if st.anim ~= nil and L["character_animation"] ~= st.anim then
+        L["character_animation"] = st.anim
+        init_character_anim_with(L,st.anim)
+        L["state"] = "burst_overdrive"
+    end
     update_game_scene_presentation()
     if f == 40 then
         print("[overdrive test] state=" .. tostring(L["state"]) .. " f=" .. tostring(L["f"]))
-        love.graphics.captureScreenshot("overdrive.png")
+        love.graphics.captureScreenshot("overdrive_test.png")
     end
-    if f >= 80 then
+    if f >= 40 then
         print("[overdrive test] done")
         love.event.quit(0)
     end
