@@ -78,7 +78,7 @@ end
 function common_game_scene_apply_wallbreak(hit_side_obj_char,hurt_side_obj_char,wallbreak_side)
     -- apply_extra_wallbreak_health_damage_and_knockout_special
     hurt_side_obj_char["wallhurt_wallstick_on_side"] = wallbreak_side
-    simulation_game_scene_cmd_wallbreak(
+    UNI_LIB.session.simulation.commands.cmd_wallbreak(
         hit_side_obj_char["player_side"],hurt_side_obj_char["player_side"],wallbreak_side
     )
 end
@@ -501,7 +501,7 @@ function common_game_scene_strike_hurt_function_common_block(
     hurt_side_obj_char["hit_hurt_blockstop_countdown"] = hit_side_obj_char["hit_hurt_blockstop_countdown"]
     hurt_side_obj_char["last_hitstop_frame"] = 0
     -- camera_shake_enclose
-    simulation_game_scene_cmd_camera(hit_side_obj_char,false)
+    UNI_LIB.session.simulation.commands.cmd_camera(hit_side_obj_char,false)
     -- character_shake
     hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
     common_game_scene_create_hurtstop_wiggle_animation(
@@ -582,9 +582,9 @@ function common_game_scene_strike_hurt_function_common_hurt(
     end
     -- insert_camera_shake_enclose
     if not hit_side_obj_char["camera_enclosing_anim"]["nil_mark"] then
-        simulation_game_scene_cmd_camera(hit_side_obj_char,true)
+        UNI_LIB.session.simulation.commands.cmd_camera(hit_side_obj_char,true)
     else
-        simulation_game_scene_cmd_camera(hit_side_obj_char,false)
+        UNI_LIB.session.simulation.commands.cmd_camera(hit_side_obj_char,false)
     end
     -- character_shake
     hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
@@ -629,7 +629,7 @@ function common_game_scene_strike_hurt_function_common_armor(
     hurt_side_obj_char["hit_hurt_blockstop_countdown"] = hit_side_obj_char["hit_hurt_blockstop_countdown"]
     hurt_side_obj_char["last_hitstop_frame"] = 0
     -- camera_shake
-    simulation_game_scene_cmd_camera(hit_side_obj_char,false)
+    UNI_LIB.session.simulation.commands.cmd_camera(hit_side_obj_char,false)
     -- character_shake
     hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
     common_game_scene_create_hurtstop_wiggle_animation(
@@ -748,7 +748,7 @@ function common_game_scene_projectile_hurt_function_common_block(
     hurt_side_obj_char["hit_hurt_blockstop_countdown"] = obj_projectile["hit_hurt_blockstop_countdown"]
     hurt_side_obj_char["last_hitstop_frame"] = 0
     -- camera_shake_enclose
-    simulation_game_scene_cmd_camera(obj_projectile,false)
+    UNI_LIB.session.simulation.commands.cmd_camera(obj_projectile,false)
     -- character_shake
     hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
     common_game_scene_create_hurtstop_wiggle_animation(
@@ -826,9 +826,9 @@ function common_game_scene_projectile_hurt_function_common_hurt(
     end
     -- insert_camera_shake_enclose
     if not obj_projectile["camera_enclosing_anim"]["nil_mark"] then
-        simulation_game_scene_cmd_camera(obj_projectile,true)
+        UNI_LIB.session.simulation.commands.cmd_camera(obj_projectile,true)
     else
-        simulation_game_scene_cmd_camera(obj_projectile,false)
+        UNI_LIB.session.simulation.commands.cmd_camera(obj_projectile,false)
     end
     -- character_shake
     hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
@@ -873,7 +873,7 @@ function common_game_scene_projectile_hurt_function_common_armor(
     hurt_side_obj_char["hit_hurt_blockstop_countdown"] = obj_projectile["hit_hurt_blockstop_countdown"]
     hurt_side_obj_char["last_hitstop_frame"] = 0
     -- camera_shake
-    simulation_game_scene_cmd_camera(obj_projectile,false)
+    UNI_LIB.session.simulation.commands.cmd_camera(obj_projectile,false)
     -- character_shake
     hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
     common_game_scene_create_hurtstop_wiggle_animation(
@@ -961,7 +961,7 @@ function common_game_scene_projectile_RC_red_yellow_hurt_function_common_block(
     -- camera_shake_enclose
     obj_projectile["camera_x_shake_anim"],obj_projectile["camera_y_shake_anim"] =
     common_game_scene_hit_load_camera_shake_anim(0.35,30)
-    simulation_game_scene_cmd_camera(obj_projectile,false)
+    UNI_LIB.session.simulation.commands.cmd_camera(obj_projectile,false)
     -- block_animation
     if common_game_scene_check_crouch_direction(hurt_side_obj_char) and hurt_side_obj_char["height"] == "stand" then
         hurt_side_obj_char["height"] = "crouch"
@@ -1030,7 +1030,7 @@ function common_game_scene_projectile_RC_red_yellow_hurt_function_common_hurt(
         37.5,
         75
     }
-    simulation_game_scene_cmd_camera(obj_projectile,true)
+    UNI_LIB.session.simulation.commands.cmd_camera(obj_projectile,true)
     -- hurt_animation
     if hurt_side_obj_char["height"] == "stand" then
         hurt_side_obj_char["character_animation"] = obj_projectile["stand_hurt_animation"]

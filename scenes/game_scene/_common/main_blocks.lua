@@ -1110,19 +1110,19 @@ function update_game_scene_test_and_apply_wallstick_sub(obj_char_a,obj_char_b)
         then
             -- camera_shake
             obj_stage_main["camera_active_application_table"] = {}
-            simulation_game_scene_cmd_wallstick_camera(0.9)
+            UNI_LIB.session.simulation.commands.cmd_wallstick_camera(0.9)
             -- onwall_hit_effect_stage_obj (确认进入wallstick状态)
-            simulation_game_scene_cmd_wallstick_visual(1,60)
+            UNI_LIB.session.simulation.commands.cmd_wallstick_visual(1,60)
         -- not_engage_wallstick_but_shows_onwall_hit_effect_stage_obj
         else
-            simulation_game_scene_cmd_wallstick_visual(0,0)
+            UNI_LIB.session.simulation.commands.cmd_wallstick_visual(0,0)
         end
     end
     -- wallstick_state_change
     if obj_char_a["wallhurt_wallstickable"] and collision_side ~= 0
     and obj_char_a["wallstick_gauge"][1] >= obj_char_a["wallstick_gauge"][2]
     then
-        simulation_game_scene_cmd_wallstick_enter(obj_char_a["player_side"],collision_side)
+        UNI_LIB.session.simulation.commands.cmd_wallstick_enter(obj_char_a["player_side"],collision_side)
     end
 end
 function update_game_scene_game_speed_sub_frame()

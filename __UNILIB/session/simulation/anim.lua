@@ -10,12 +10,12 @@
 local anim_current_locals = nil
 local anim_self = nil
 local anim_boxes = nil
-local simulation_game_scene_anim_locals_begin
-local simulation_game_scene_anim_locals_end
-local simulation_game_scene_boxes_of
-local simulation_game_scene_behavior_fn
-local simulation_game_scene_anim_fn
-local simulation_game_scene_anim_run
+local locals_begin
+local locals_end
+local boxes_of
+local behavior_fn
+local anim_fn
+local anim_run
 local function anim_eval(e)
     local tag = e[1]
     if tag == "n" or tag == "s" or tag == "b" or tag == "v" then
@@ -46,7 +46,7 @@ local function anim_eval(e)
     elseif tag == "fn" then
         -- 内联函数参数: 每次求值建一个 thunk, 不写回 op 表
         -- (写回去会让动画表混进函数, 破坏纯数据/快照)
-        return simulation_game_scene_anim_fn(e[2])
+        return anim_fn(e[2])
     elseif tag == "mcall" then
         local base = anim_eval(e[2])
         local fn = base[e[3]]
@@ -187,7 +187,7 @@ local function anim_run_ops(ops)
             end
         elseif tag == "if" then
             if anim_eval(op[2]) then
-                if simulation_game_scene_anim_run(op[3]) then
+                if anim_run(op[3]) then
                     return true
                 end
             elseif op[4] ~= nil then
@@ -196,7 +196,7 @@ local function anim_run_ops(ops)
                     -- elseif: 分支本身还是一个 if op
                     else_branch = { else_branch }
                 end
-                if simulation_game_scene_anim_run(else_branch) then
+                if anim_run(else_branch) then
                     return true
                 end
             end
@@ -222,24 +222,24 @@ local function anim_run_ops(ops)
                 anim_assign(lhss[j],values[j])
             end
         else
-            error("simulation_game_scene_anim_run: unknown op tag " .. tostring(tag))
+            error("anim_run: unknown op tag " .. tostring(tag))
         end
     end
     return false
 end
 -- 动画机中的递进工具 开始和结束
-function simulation_game_scene_anim_locals_begin()
+function locals_begin()
     local prev = anim_current_locals
     anim_current_locals = {}
     return prev
 end
-function simulation_game_scene_anim_locals_end(prev)
+function locals_end(prev)
     anim_current_locals = prev
 end
 -- 内联函数参数(function() ... end)会被编译成 op 列表 + 这个 thunk
 -- 行为外置: 绑定对象后的 op 执行器(VFX/projectile 的 update 等)
 -- 共享 upvalue 盒: 同一个 creator 里创建的方法共用一张表
-function simulation_game_scene_boxes_of(obj,defaults)
+function boxes_of(obj,defaults)
     local boxes = obj["__boxes"]
     if boxes == nil then
         boxes = {}
@@ -250,7 +250,7 @@ function simulation_game_scene_boxes_of(obj,defaults)
     end
     return boxes
 end
-function simulation_game_scene_behavior_fn(ops,self_obj,boxes)
+function behavior_fn(ops,self_obj,boxes)
     return function()
         local prev_self = anim_self
         local prev_locals = anim_current_locals
@@ -258,22 +258,22 @@ function simulation_game_scene_behavior_fn(ops,self_obj,boxes)
         anim_self = self_obj
         anim_boxes = boxes
         anim_current_locals = {}
-        simulation_game_scene_anim_run(ops)
+        anim_run(ops)
         anim_current_locals = prev_locals
         anim_self = prev_self
         anim_boxes = prev_boxes
     end
 end
-function simulation_game_scene_anim_fn(ops)
+function anim_fn(ops)
     local fn = function()
         local prev = anim_current_locals
         anim_current_locals = {}
-        simulation_game_scene_anim_run(ops)
+        anim_run(ops)
         anim_current_locals = prev
     end
     return fn
 end
-function simulation_game_scene_anim_run(ops)
+function anim_run(ops)
     if ops == nil then
         return false
     end
@@ -289,15 +289,11 @@ function simulation_game_scene_anim_run(ops)
 end
 
 local A = {
-    locals_begin = simulation_game_scene_anim_locals_begin,
-    locals_end = simulation_game_scene_anim_locals_end,
-    fn = simulation_game_scene_anim_fn,
-    run = simulation_game_scene_anim_run,
-    anim_fn = simulation_game_scene_anim_fn,
-    anim_run = simulation_game_scene_anim_run,
-    behavior_fn = simulation_game_scene_behavior_fn,
-    boxes_of = simulation_game_scene_boxes_of,
+    locals_begin = locals_begin,
+    locals_end = locals_end,
+    fn = anim_fn,
+    run = anim_run,
+    behavior_fn = behavior_fn,
+    boxes_of = boxes_of
 }
-
 return A
-

@@ -1,5 +1,11 @@
 -- 应用队列命令(替代闭包队列, 让队列本身是可快照的纯数据)
 -- 队列里的每一项是 {kind = "...", ...}; 执行入口 simulation_game_scene_command_execute
+local simulation_game_scene_command_execute
+local simulation_game_scene_cmd_camera
+local simulation_game_scene_cmd_wallstick_camera
+local simulation_game_scene_cmd_wallstick_visual
+local simulation_game_scene_cmd_wallstick_enter
+local simulation_game_scene_cmd_wallbreak
 local function command_side_char(side)
     if side == "L" then
         return obj_char_game_scene_char_LP
@@ -146,7 +152,7 @@ function simulation_game_scene_cmd_wallbreak(hit_side,hurt_side,wallbreak_side)
     )
 end
 
-return {
+local C = {
     command_execute = simulation_game_scene_command_execute,
     cmd_camera = simulation_game_scene_cmd_camera,
     cmd_wallstick_camera = simulation_game_scene_cmd_wallstick_camera,
@@ -154,3 +160,6 @@ return {
     cmd_wallstick_enter = simulation_game_scene_cmd_wallstick_enter,
     cmd_wallbreak = simulation_game_scene_cmd_wallbreak,
 }
+
+return C
+
