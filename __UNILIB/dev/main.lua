@@ -4,9 +4,6 @@ local dev = {}
 dev.options = require("__UNILIB.dev.options")
 dev.mode = require("__UNILIB.dev.mode")
 dev.diagnostics = require("__UNILIB.dev.diagnostics")
-dev.manual_test = {
-    debug = require("__UNILIB.dev.manual_test.debug"),
-}
 dev.test = {
     selftest = require("__UNILIB.dev.test.selftest"),
     udptest = require("__UNILIB.dev.test.udptest"),
