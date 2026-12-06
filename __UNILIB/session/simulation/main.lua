@@ -22,7 +22,7 @@ local M = {
     events_discard_after = EVENTS.discard_after,
     events_drop_until = EVENTS.drop_until,
     events_count = EVENTS.count,
-    emit_sfx = simulation_game_scene_emit_sfx,
+    emit_sfx = EVENTS.emit_sfx,
     -- rng
     rng_new = simulation_game_scene_rng_new,
     install_random = simulation_game_scene_install_random,
