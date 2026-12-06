@@ -1,7 +1,12 @@
 -- 视觉测试: 自动打几下 + 截图, 用来确认 VFX 出现位置和是否残留
 -- 触发: NETWORK_VFX_TEST=1, 进训练场景主循环后接管 update
 NETWORK_VFX_TEST = NETWORK_VFX_TEST or {}
-local test_network_vfxtes_boot, test_network_vfxtes_should_takeover, test_network_vfxtes_dump, test_network_vfxtes_shot, test_network_vfxtes_mem_test, test_network_vfxtes_update
+local test_network_vfxtes_boot
+local test_network_vfxtes_should_takeover
+local test_network_vfxtes_dump
+local test_network_vfxtes_shot
+local test_network_vfxtes_mem_test
+local test_network_vfxtes_update
 function test_network_vfxtes_boot()
     NETWORK_VFX_TEST.active = false
     NETWORK_VFX_TEST.frame = 0
@@ -156,7 +161,6 @@ function test_network_vfxtes_update()
         love.event.quit(0)
     end
 end
-
 return {
     boot = test_network_vfxtes_boot,
     should_takeover = test_network_vfxtes_should_takeover,

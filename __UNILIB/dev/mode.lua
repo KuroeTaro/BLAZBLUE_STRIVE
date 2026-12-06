@@ -47,8 +47,8 @@ function M.boot_select()
     DEV_DEBUG_TRAINNING_TOGGLE = false
     return true
 end
--- 用例测试: NETWORK_UDP_TEST=1 时跑 UDP 传输/会话自检, 跑完直接退出
 function M.udp_case_run()
+    -- 用例测试: NETWORK_UDP_TEST=1 时跑 UDP 传输/会话自检, 跑完直接退出
     if os.getenv("NETWORK_UDP_TEST") ~= "1" then
         return false
     end

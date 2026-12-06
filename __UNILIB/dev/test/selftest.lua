@@ -1,6 +1,12 @@
 -- 回滚自检: 同步跑一段仿真, 回滚后重算, 比较逐帧 hash / VFX 数 / 音效数
 -- 触发: 环境变量 NETWORK_SELFTEST=1, 进入 game_scene 训练模式后自动运行并退出
-local test_network_selftest_boot, test_network_selftest_should_takeover, test_network_selftest_log, test_network_selftest_hash_text, test_network_selftest_diff_roots, test_network_selftest_run, test_network_selftest_update
+local test_network_selftest_boot
+local test_network_selftest_should_takeover
+local test_network_selftest_log
+local test_network_selftest_hash_text
+local test_network_selftest_diff_roots
+local test_network_selftest_run
+local test_network_selftest_update
 function test_network_selftest_boot()
     GAME_SCENE_SESSION.enable(false)
     -- 自检会做 60 帧深回滚, 用更大的窗口

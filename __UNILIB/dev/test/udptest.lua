@@ -2,12 +2,11 @@
 -- 触发: NETWORK_UDP_TEST=1
 local transport = require("__UNILIB.network.transport")
 local protocol = require("__UNILIB.network.protocol")
-
+local test_network_udptest_run
+local test_network_udptest_session
 local function log(fmt, ...)
     print(string.format("[udp test] " .. fmt, ...))
 end
-
-local test_network_udptest_run, test_network_udptest_session
 function test_network_udptest_run()
     print("[udp test] start")
     local port_a, port_b = 28961, 28960
@@ -247,4 +246,7 @@ function test_network_udptest_session()
     b:close()
     return ok
 end
-return { run = test_network_udptest_run, session = test_network_udptest_session }
+return {
+    run = test_network_udptest_run,
+    session = test_network_udptest_session
+}

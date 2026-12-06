@@ -23,7 +23,6 @@ local function prune_old_replays()
         love.filesystem.remove("replay/" .. names[i])
     end
 end
-
 function M.start(meta)
     M.active = false
     -- 只在 match 模式录制(离线对战/联机对战), 训练/回放/开发者模式不录
@@ -38,7 +37,6 @@ function M.start(meta)
     prune_old_replays()
     M.active = true
 end
-
 -- 记录一帧(由调用方提供最终输入; replay 不关心来源)
 function M.record_frame(bits_l, bits_r)
     if not M.active then
@@ -53,7 +51,6 @@ end
 function M.is_active()
     return M.active == true
 end
-
 function M.record(frame, bits_l, bits_r)
     if not M.active then
         return
@@ -64,7 +61,6 @@ function M.record(frame, bits_l, bits_r)
         M.flush()
     end
 end
-
 function M.flush()
     if not M.active then
         return
@@ -80,7 +76,6 @@ function M.flush()
     end
     love.filesystem.write(M.path, table.concat(out,"\n") .. "\n")
 end
-
 function M.finish()
     if not M.active then
         return
@@ -89,7 +84,6 @@ function M.finish()
     print(string.format("[replay] 已保存 %s (%d 帧)", M.path, (M.frame or 0) + 1))
     M.active = false
 end
-
 -- 本地对战主循环调用: match 模式才录, 首次自动开始
 function update_game_scene_match_replay()
     if not game_mode_is_match() then
@@ -110,8 +104,6 @@ function update_game_scene_match_replay()
     end
     M.record_current()
 end
-
 -- 组件注册: 其它模块通过这个全局使用 replay, 不再 require 本文件
 GAME_SCENE_REPLAY = M
-
 return M

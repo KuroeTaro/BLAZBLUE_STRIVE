@@ -2,7 +2,6 @@
 -- 一次性排查工具(ytrace/回滚日志/自检对比/命令日志等)已清理
 require("__UNILIB.dev.options")
 local O = require("__UNILIB.dev.options")
-
 local function dump_value(lines,prefix,v,depth)
     local t = type(v)
     if t == "number" then
@@ -19,7 +18,6 @@ local function dump_value(lines,prefix,v,depth)
         end
     end
 end
-
 local function snapshot_lines(world)
     local lines = {}
     for i,name in ipairs(NETWORK.root_object_names) do
@@ -42,7 +40,6 @@ local function snapshot_lines(world)
     table.sort(lines)
     return lines
 end
-
 local function dump_snapshot(frame,side)
     local world = NETWORK.snapshot[frame]
     if world == nil then
@@ -68,7 +65,6 @@ local function dump_snapshot(frame,side)
     print(string.format("[net] snapshot dump frame=%d side=%s lines=%d",frame,side,#lines))
     return true
 end
-
 local function state_dump(frame,side)
     local lines = {}
     for i = 1,#NETWORK.root_object_names do
@@ -103,7 +99,6 @@ local function state_dump(frame,side)
     love.filesystem.write("state_" .. side .. ".txt",table.concat(lines,"\n"))
     print(string.format("[net] state dump frame=%d side=%s lines=%d",frame,side,#lines))
 end
-
 local function hash_roots_live()
     local res = {}
     for i = 1,#NETWORK.root_object_names do
@@ -135,7 +130,6 @@ local function hash_roots_live()
     end
     return res
 end
-
 -- 每帧仿真结束后: 输入日志(受 NETWORK_UDP_INPUTLOG + 区间控制)
 function after_step(frame)
     if O.inputlog and frame >= O.inputlog_from and frame <= O.inputlog_to then
@@ -147,7 +141,6 @@ function after_step(frame)
             tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"])))
     end
 end
-
 -- 快照生成前: 指定帧快照/状态转储 + 角色字段快照
 function before_snapshot(frame)
     if O.snapdump_frame ~= nil
@@ -196,7 +189,6 @@ function before_snapshot(frame)
         end
     end
 end
-
 -- 每 60 帧: rootdump / snap_autodump
 function gc_per60(f)
     local world = NETWORK.snapshot[f]
@@ -227,7 +219,6 @@ function gc_per60(f)
             tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(lines,"\n"))
     end
 end
-
 -- 每帧 GC 前: 逐帧 hash / 指定区间快照 / 最终输入
 function gc(f)
     if NETWORK.snapshot[f] == nil then
@@ -264,7 +255,6 @@ function gc(f)
             table.concat(NETWORK.input_final,"\n"))
     end
 end
-
 -- desync 确认时: 落盘该帧 root hash 与输入信息
 function on_desync(f)
     local lines = {
@@ -290,7 +280,6 @@ function on_desync(f)
             tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
     end
 end
-
 return {
     after_step = after_step,
     before_snapshot = before_snapshot,
