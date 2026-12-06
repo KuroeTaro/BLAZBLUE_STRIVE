@@ -2,7 +2,15 @@
 -- 规则:
 --   音频: 只在本端"确认帧"播放一次, 回滚丢弃未确认帧的事件 -> 不会重复播放
 --   VFX : 在仿真帧当场生成(位置正确), 回滚时按 "__frame" 删掉预测出来的对象
-SIMULATION_EVENT_LIST = SIMULATION_EVENT_LIST or {}
+local SIMULATION_EVENT_LIST = {}
+local simulation_game_scene_events_reset
+local simulation_game_scene_events_begin
+local simulation_game_scene_events_emit
+local simulation_game_scene_emit_sfx
+local simulation_game_scene_events_confirm
+local simulation_game_scene_events_discard_after
+local simulation_game_scene_events_drop_until
+local simulation_game_scene_events_count
 function simulation_game_scene_events_reset()
     SIMULATION_EVENT_LIST = {}
 end
@@ -76,7 +84,7 @@ function simulation_game_scene_events_count(frame)
     end
     return #list
 end
-return {
+local E = {
     reset = simulation_game_scene_events_reset,
     begin = simulation_game_scene_events_begin,
     emit = simulation_game_scene_events_emit,
@@ -85,3 +93,6 @@ return {
     drop_until = simulation_game_scene_events_drop_until,
     count = simulation_game_scene_events_count,
 }
+
+return E
+

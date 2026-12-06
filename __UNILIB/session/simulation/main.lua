@@ -15,13 +15,13 @@ local M = {
     input_current_bits = simulation_game_scene_input_current_bits,
     input_dump_trace = simulation_game_scene_input_dump_trace,
     -- events
-    events_reset = simulation_game_scene_events_reset,
-    events_begin = simulation_game_scene_events_begin,
-    events_emit = simulation_game_scene_events_emit,
-    events_confirm = simulation_game_scene_events_confirm,
-    events_discard_after = simulation_game_scene_events_discard_after,
-    events_drop_until = simulation_game_scene_events_drop_until,
-    events_count = simulation_game_scene_events_count,
+    events_reset = EVENTS.reset,
+    events_begin = EVENTS.begin,
+    events_emit = EVENTS.emit,
+    events_confirm = EVENTS.confirm,
+    events_discard_after = EVENTS.discard_after,
+    events_drop_until = EVENTS.drop_until,
+    events_count = EVENTS.count,
     emit_sfx = simulation_game_scene_emit_sfx,
     -- rng
     rng_new = simulation_game_scene_rng_new,
@@ -33,7 +33,7 @@ local M = {
     behavior_fn = simulation_game_scene_behavior_fn,
     boxes_of = simulation_game_scene_boxes_of,
     anim_run = simulation_game_scene_anim_run,
-    command_execute = simulation_game_scene_command_execute,
+    cmd_execute = simulation_game_scene_cmd_execute,
 }
 
 M.rng = RNG
