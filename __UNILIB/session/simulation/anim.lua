@@ -21,7 +21,12 @@ local function anim_eval(e)
     if tag == "n" or tag == "s" or tag == "b" or tag == "v" then
         return e[2]
     elseif tag == "g" then
-        return _G[e[2]]
+        local value = _G
+        for part in tostring(e[2]):gmatch("[^%.]+") do
+            if value == nil then return nil end
+            value = value[part]
+        end
+        return value
     elseif tag == "lv" then
         local locals = anim_current_locals
         if locals then
@@ -287,7 +292,6 @@ function anim_run(ops)
     anim_boxes = prev_boxes
     return result
 end
-
 local A = {
     locals_begin = locals_begin,
     locals_end = locals_end,
