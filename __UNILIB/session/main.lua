@@ -11,10 +11,10 @@ if DEV_MODE then
     require("__UNILIB.dev.options")
     dev_diag = require("__UNILIB.dev.diagnostics")
     if NETWORK_SELF_TEST_MODE then
-        require("__UNILIB.dev.case_test.selftest")
+        require("__UNILIB.dev.test.selftest")
     end
     if NETWORK_VFX_TEST_MODE then
-        require("__UNILIB.dev.case_test.vfxtest")
+        require("__UNILIB.dev.test.vfxtest")
     end
 end
 local network_assert_roots_complete

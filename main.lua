@@ -7,8 +7,7 @@ require_all_in_folder("scenes/_scene_config")
 require_all_in_folder("scenes/load_scene")
 require_all_init_load_function()
 if DEV_MODE then
-	require("__UNILIB.dev.manual_test.debug")
-	require("__UNILIB.dev.mode")
+    require("__UNILIB.dev.main")
 end
 if DEV_MODE then
 	debug_wrap_require()
