@@ -288,4 +288,8 @@ return {
     locals_end = simulation_game_scene_anim_locals_end,
     fn = simulation_game_scene_anim_fn,
     run = simulation_game_scene_anim_run,
+    anim_fn = simulation_game_scene_anim_fn,
+    anim_run = simulation_game_scene_anim_run,
+    behavior_fn = simulation_game_scene_behavior_fn,
+    boxes_of = simulation_game_scene_boxes_of,
 }

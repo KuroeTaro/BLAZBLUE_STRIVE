@@ -17,8 +17,8 @@ function test_network_selftest_boot()
     NETWORK.online = false
     DEV_DEBUG_TRAINNING_TOGGLE = false
     for frame = 0,1200 do
-        simulation_game_scene_input_set("L",frame,0)
-        simulation_game_scene_input_set("R",frame,0)
+        UNI_LIB.session.simulation.input.set("L",frame,0)
+        UNI_LIB.session.simulation.input.set("R",frame,0)
     end
     print("[network selftest] boot ok, roots=" .. tostring(#NETWORK.root_object_names))
 end
@@ -197,8 +197,8 @@ function test_network_selftest_run()
     local max_vfx = 0
     for _ = 1,24 do
         local frame = SIMULATION.frame + 1
-        simulation_game_scene_input_set("L",frame,16) -- P
-        simulation_game_scene_input_set("R",frame,0)
+        UNI_LIB.session.simulation.input.set("L",frame,16) -- P
+        UNI_LIB.session.simulation.input.set("R",frame,0)
         update_game_scene_network()
         hashes2[frame] = NETWORK.hash[frame]
         vfx2[frame] = UNI_LIB.session.count_vfx()
@@ -270,8 +270,8 @@ function test_network_selftest_run()
         if phase_in_slot < 3 then
             bits = script[slot]
         end
-        simulation_game_scene_input_set("L",frame,bits)
-        simulation_game_scene_input_set("R",frame,0)
+        UNI_LIB.session.simulation.input.set("L",frame,bits)
+        UNI_LIB.session.simulation.input.set("R",frame,0)
         update_game_scene_network()
         hashes3[frame] = NETWORK.hash[frame]
     end

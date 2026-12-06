@@ -185,7 +185,7 @@ function character_animator(
         else
             -- 编译后的帧事件是纯数据 op 列表
             local prev = simulation_game_scene_anim_locals_begin()
-            simulation_game_scene_anim_run(key_frame_event)
+            UNI_LIB.session.simulation.anim.run(key_frame_event)
             simulation_game_scene_anim_locals_end(prev)
         end
     end
@@ -219,7 +219,7 @@ function stage_animator(
             key_frame_event()
         else
             local prev = simulation_game_scene_anim_locals_begin()
-            simulation_game_scene_anim_run(key_frame_event)
+            UNI_LIB.session.simulation.anim.run(key_frame_event)
             simulation_game_scene_anim_locals_end(prev)
         end
     end
