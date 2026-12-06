@@ -1,6 +1,6 @@
 -- UDP 传输层(Windows / LuaJIT FFI, 无第三方依赖)
 -- 用法:
---   local transport = require("__UNILIB.network.transport")
+--   local transport = require("__UNILIB.session.network.transport")
 --   local s = transport.new()
 --   s:open("0.0.0.0", 28961)
 --   s:send_to("100.107.251.49", 28960, data)

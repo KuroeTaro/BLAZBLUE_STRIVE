@@ -1,6 +1,6 @@
 -- 联机会话逻辑(与游戏解耦, 只用 transport + protocol)
 -- 负责: 握手 / 每帧输入冗余发送 / 远端输入缓冲 / 迟到的远端输入 -> 回滚点
-local protocol = require("__UNILIB.network.protocol")
+local protocol = require("__UNILIB.session.network.protocol")
 
 local S = {}
 S.__index = S

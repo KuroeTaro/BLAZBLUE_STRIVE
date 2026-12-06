@@ -1,10 +1,10 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 local session_bit = require("bit")
-local protocol = require("__UNILIB.network.protocol")
+local protocol = require("__UNILIB.session.network.protocol")
 
-local S = require("__UNILIB.simulation.main")
-local R = require("__UNILIB.replay.main")
-local STATE = require("__UNILIB.state.main")
+local S = require("__UNILIB.session.simulation.main")
+local R = require("__UNILIB.session.replay.main")
+local STATE = require("__UNILIB.session.state.main")
 -- 开发者模块只在 DEV_MODE 加载; 发行模式完全不碰 dev 代码
 local dev_diag = nil
 if DEV_MODE then
@@ -1049,8 +1049,8 @@ function network_net_start_from_env()
         print("[network] bad NETWORK_UDP_PEER/BIND")
         return false
     end
-    local transport = require("__UNILIB.network.transport")
-    local network_session = require("__UNILIB.network.network_session")
+    local transport = require("__UNILIB.session.network.transport")
+    local network_session = require("__UNILIB.session.network.network_session")
     local sock, err = transport.new()
     if sock == nil then
         print("[network] transport unavailable: " .. tostring(err))
