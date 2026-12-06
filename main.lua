@@ -1,4 +1,5 @@
 -- setup force hot compilation
+require("__UNILIB.main")
 require("jit.opt").start("hotloop=1","hotexit=120")
 require("advance_require_functions")
 require("draw_general_use_functions")
