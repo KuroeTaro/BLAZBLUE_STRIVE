@@ -151,7 +151,6 @@ function simulation_game_scene_cmd_wallbreak(hit_side,hurt_side,wallbreak_side)
             wallbreak_side = wallbreak_side}
     )
 end
-
 local C = {
     command_execute = simulation_game_scene_command_execute,
     cmd_camera = simulation_game_scene_cmd_camera,
@@ -160,6 +159,4 @@ local C = {
     cmd_wallstick_enter = simulation_game_scene_cmd_wallstick_enter,
     cmd_wallbreak = simulation_game_scene_cmd_wallbreak,
 }
-
 return C
-

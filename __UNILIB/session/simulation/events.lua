@@ -76,7 +76,6 @@ function simulation_game_scene_events_count(frame)
     end
     return #list
 end
-
 return {
     reset = simulation_game_scene_events_reset,
     begin = simulation_game_scene_events_begin,

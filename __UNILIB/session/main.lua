@@ -17,11 +17,10 @@ if DEV_MODE then
     end
     if NETWORK_VFX_TEST_MODE then
         require("__UNILIB.dev.test.vfxtest")
-    require("__UNILIB.dev.test.overdrivetest")
     end
-        if NETWORK_OVERDRIVE_TEST_MODE then
-            UNI_LIB.dev.test.overdrivetest.boot()
-        end
+    if NETWORK_OVERDRIVE_TEST_MODE then
+        require("__UNILIB.dev.test.overdrivetest")
+    end
 end
 local network_assert_roots_complete
 local network_snapshot_side_rng
@@ -982,6 +981,9 @@ function network_scene_preset()
         end
         if NETWORK_VFX_TEST_MODE then
             UNI_LIB.dev.test.vfxtest.boot()
+        end
+        if NETWORK_OVERDRIVE_TEST_MODE then
+            UNI_LIB.dev.test.overdrivetest.boot()
         end
     end   
     if NETWORK_OPTIONS.peer ~= nil then
