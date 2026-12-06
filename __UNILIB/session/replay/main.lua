@@ -4,11 +4,8 @@
 --   # mode=.. build=.. side=.. chars=L,R stage=..
 --   frame bitsL bitsR
 local M = {}
-
 local VERSION = 1
-
 local MAX_REPLAYS = 100
-
 -- 只保留最近 MAX_REPLAYS 场: 文件名按时间排序, 超出删最旧的
 local function prune_old_replays()
     local names = {}
@@ -106,5 +103,4 @@ function update_game_scene_match_replay()
 end
 UNI_LIB = UNI_LIB or {}
 UNI_LIB.replay = M
-
 return M
