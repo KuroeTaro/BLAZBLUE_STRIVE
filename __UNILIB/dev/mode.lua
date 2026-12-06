@@ -12,7 +12,8 @@ local TEST_ENV = {
     { env = "NETWORK_OFFLINE_TEST",  mode = 0, flag = "NETWORK_LOCAL_TEST_MODE" },
 }
 -- 返回 true 表示这是"测试/自检"启动, 需要跳过片头直接进 game_scene
-function DEV_game_scene_mode_boot_select()
+local M = {}
+function M.boot_select()
     local selected = nil
     for _,item in ipairs(TEST_ENV) do
         local on = os.getenv(item.env) == "1"
@@ -50,7 +51,7 @@ local MODE_UPDATE = {
     end,
 }
 -- 用例测试: NETWORK_UDP_TEST=1 时跑 UDP 传输/会话自检, 跑完直接退出
-function DEV_game_scene_case_test_run_udp()
+function M.udp_case_run()
     if os.getenv("NETWORK_UDP_TEST") ~= "1" then
         return false
     end
@@ -62,9 +63,11 @@ function DEV_game_scene_case_test_run_udp()
     return true
 end
 
-function DEV_game_scene_mode_update()
+function M.update()
     local fn = MODE_UPDATE[GAME_MODE]
     if fn ~= nil then
         fn()
     end
 end
+
+return M

@@ -1,7 +1,7 @@
 -- game_scene 诊断(保留的常用工具): 快照/hash 对比、输入日志
 -- 一次性排查工具(ytrace/回滚日志/自检对比/命令日志等)已清理
 require("__UNILIB.dev.options")
-local O = GAME_SCENE_DEV_OPTIONS
+local O = require("__UNILIB.dev.options")
 
 local function dump_value(lines,prefix,v,depth)
     local t = type(v)
@@ -137,7 +137,7 @@ local function hash_roots_live()
 end
 
 -- 每帧仿真结束后: 输入日志(受 NETWORK_UDP_INPUTLOG + 区间控制)
-function DEV_after_step(frame)
+function after_step(frame)
     if O.inputlog and frame >= O.inputlog_from and frame <= O.inputlog_to then
         print(string.format("[in] f=%d L=%s R=%s confirmed=%s cmdR_right=%s cmdR_left=%s",
             frame, tostring(SIMULATION.input["L"][frame]),
@@ -149,7 +149,7 @@ function DEV_after_step(frame)
 end
 
 -- 快照生成前: 指定帧快照/状态转储 + 角色字段快照
-function DEV_before_snapshot(frame)
+function before_snapshot(frame)
     if O.snapdump_frame ~= nil
     and frame == O.snapdump_frame + (NETWORK.max_snapshot or 10) - 1
     and NETWORK.snap_dumped ~= true then
@@ -198,7 +198,7 @@ function DEV_before_snapshot(frame)
 end
 
 -- 每 60 帧: rootdump / snap_autodump
-function DEV_gc_per60(f)
+function gc_per60(f)
     local world = NETWORK.snapshot[f]
     if world == nil then
         return
@@ -229,7 +229,7 @@ function DEV_gc_per60(f)
 end
 
 -- 每帧 GC 前: 逐帧 hash / 指定区间快照 / 最终输入
-function DEV_gc(f)
+function gc(f)
     if NETWORK.snapshot[f] == nil then
         return
     end
@@ -266,7 +266,7 @@ function DEV_gc(f)
 end
 
 -- desync 确认时: 落盘该帧 root hash 与输入信息
-function DEV_on_desync(f)
+function on_desync(f)
     local lines = {
         string.format("f=%d", f),
         "inpL=" .. tostring(SIMULATION.input["L"][f]),
@@ -292,10 +292,10 @@ function DEV_on_desync(f)
 end
 
 return {
-    dev_after_step = DEV_after_step,
-    dev_before_snapshot = DEV_before_snapshot,
-    dev_gc_per60 = DEV_gc_per60,
-    dev_gc = DEV_gc,
-    dev_on_desync = DEV_on_desync,
+    after_step = after_step,
+    before_snapshot = before_snapshot,
+    gc_per60 = gc_per60,
+    gc = gc,
+    on_desync = on_desync,
     hash_roots_live = hash_roots_live,
 }

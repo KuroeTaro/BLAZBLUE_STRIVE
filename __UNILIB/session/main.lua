@@ -25,7 +25,7 @@ local network_snapshot_gc
 local network_rollback_to
 local network_net_start_from_env
 local function DEV_enabled()
-    return dev_diag ~= nil and DEV_game_scene_enabled()
+    return dev_diag ~= nil and UNI_LIB.dev.options.enabled()
 end
 -- 联机运行参数: 启动时从环境变量读一次, 功能函数只读这张表
 NETWORK_OPTIONS = {
@@ -78,7 +78,7 @@ local function network_build_roots()
     add("INPUT_SYS_CURRENT_COMMAND_STATE")
     NETWORK.root_object_names = names
     -- dev/options 只在 DEV_MODE 加载; 发行模式下这里是 nil
-    if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_roots then
+    if UNI_LIB.dev.options ~= nil and UNI_LIB.dev.options.assert_roots then
         network_assert_roots_complete()
     end
 end
@@ -439,7 +439,7 @@ local function network_init()
     SIMULATION.sim_rng = S.rng_new(0x13572468)
     SIMULATION.fx_rng = S.rng_new(0x24681357)
     network_build_roots()
-    if GAME_SCENE_DEV_OPTIONS ~= nil and GAME_SCENE_DEV_OPTIONS.assert_shared then
+    if UNI_LIB.dev.options ~= nil and UNI_LIB.dev.options.assert_shared then
         print("[network] shared data aliases: " .. tostring(STATE.assert_no_shared_data()))
     end
     S.install_random()
@@ -540,7 +540,7 @@ local function network_step()
     SIMULATION.capture_events = false
     network_stamp_vfx(frame)
     if DEV_enabled() then
-        dev_diag.dev_after_step(frame)
+        dev_diag.after_step(frame)
     end
     NETWORK.last_event_count = S.events_count(frame)
     NETWORK.hash[frame] = network_hash_world()
@@ -554,7 +554,7 @@ local function network_step()
             ctrl_name("L"), ctrl_name("R")))
     end
     if DEV_enabled() then
-        dev_diag.dev_before_snapshot(frame)
+        dev_diag.before_snapshot(frame)
     end
     NETWORK.snapshot[frame] = network_snapshot_world(frame)
     if frame % 60 == 0 then
@@ -628,7 +628,7 @@ local function network_step()
                                 f, math.floor(final_hash) % 4294967296, remote))
                         end
                         if DEV_enabled() then
-                            dev_diag.dev_on_desync(f)
+                            dev_diag.on_desync(f)
                         end
                     end
                     NETWORK.desync_pending[f] = nil
@@ -881,14 +881,14 @@ function network_snapshot_gc()
         if f < oldest and f < (NETWORK.confirmed_frame or 0) - 2 then
             if f % 60 == 0 then
                 if DEV_enabled() then
-                    dev_diag.dev_gc_per60(f)
+                    dev_diag.gc_per60(f)
                 end
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
                 -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
                 NETWORK.snap_hash[f] = network_hash_snapshot(NETWORK.snapshot[f])
             end
             if DEV_enabled() then
-                dev_diag.dev_gc(f)
+                dev_diag.gc(f)
             end
             NETWORK.snapshot[f] = nil
             NETWORK.hash[f] = nil

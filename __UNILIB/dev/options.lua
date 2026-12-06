@@ -1,5 +1,5 @@
 -- game_scene 诊断开关(只在这里读 env)
-GAME_SCENE_DEV_OPTIONS = {
+local O = {
     -- 快照/状态转储
     rootdump = os.getenv("NETWORK_ROOTDUMP") == "1",
     snapdump_frame = tonumber(os.getenv("NETWORK_UDP_SNAPDUMP") or ""),
@@ -30,10 +30,12 @@ GAME_SCENE_DEV_OPTIONS = {
     assert_roots = os.getenv("NETWORK_ASSERT_ROOTS") == "1",
     assert_shared = os.getenv("NETWORK_ASSERT_SHARED") == "1",
 }
-function DEV_game_scene_enabled()
-    local o = GAME_SCENE_DEV_OPTIONS
+function O.enabled()
+    local o = O
     return o.rootdump or o.inputdump or o.framehash or o.pairhash
         or o.snapdump_frame ~= nil or o.statedump_frame ~= nil
         or o.snapdump_from ~= nil or o.snapdump_ranges ~= nil
         or o.chardump_frame ~= nil or o.inputlog
 end
+
+return O

@@ -13,6 +13,4 @@ dev.test = {
     udptest = require("__UNILIB.dev.test.udptest"),
     vfxtest = require("__UNILIB.dev.test.vfxtest"),
 }
-
 UNI_LIB.dev = dev
-return dev
