@@ -1,13 +1,13 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
 UNI_LIB = UNI_LIB or {}
 UNI_LIB.session = UNI_LIB.session or {}
+local dev_diag = nil
 local session_bit = require("bit")
 local protocol = require("__UNILIB.session.network.protocol")
 local SIM = require("__UNILIB.session.simulation.main")
 local R = require("__UNILIB.session.replay.main")
 local STATE = require("__UNILIB.session.state.main")
 -- 开发者模块只在 DEV_MODE 加载; 发行模式完全不碰 dev 代码
-local dev_diag = nil
 if DEV_MODE then
     require("__UNILIB.dev.options")
     dev_diag = require("__UNILIB.dev.diagnostics")
@@ -21,13 +21,6 @@ if DEV_MODE then
         require("__UNILIB.dev.test.overdrivetest")
     end
 end
-local network_assert_roots_complete
-local network_snapshot_side_rng
-local network_resync_send_reset_req
-local network_resync_on_reset_req
-local network_snapshot_gc
-local network_rollback_to
-local network_net_start_from_env
 local function DEV_enabled()
     return dev_diag ~= nil and UNI_LIB.dev.options.enabled()
 end
@@ -107,7 +100,7 @@ local function network_build_roots()
 end
 -- 开发期断言: 登记表要和"扫 _G"得到的集合一致, 防止漏登记
 -- 展示层对象: 不参与回滚/哈希(它们只读仿真状态, 不回写)
-NETWORK_PRESENTATION_PREFIX = {
+local NETWORK_PRESENTATION_PREFIX = {
     "obj_HUD_game_scene_",
     "obj_annoucer_game_scene_",
     "obj_UI_game_scene_"
@@ -348,31 +341,9 @@ function network_hash_snapshot(world)
     return h
 end
 function network_hash_world()
-    local h = 2166136261
-    for i = 1,#NETWORK.root_object_names do
-        local obj = _G[NETWORK.root_object_names[i]]
-        if obj ~= nil then
-            h = session_bit.tobit(h + STATE.hash_obj(obj) + i)
-        end
-    end
-    for i = 1,#NETWORK.root_scalar_names do
-        local value = _G[NETWORK.root_scalar_names[i]]
-        if type(value) == "number" then
-            h = STATE.hash_number(h,value)
-        end
-    end
-    for _,side in ipairs({"L","R"}) do
-        local char = network_side_char(side)
-        for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
-            local list = char[table_name]
-            for j = 1,#list do
-                h = session_bit.tobit(h + STATE.hash_projectile(list[j]) + j*131)
-            end
-        end
-    end
-    h = STATE.hash_mix(h,SIMULATION.sim_rng.s)
-    return h
+    return network_hash_snapshot(network_snapshot_world(SIMULATION.frame))
 end
+
 -- VFX: 记录生成帧, 回滚时删掉预测出来的对象
 NETWORK_VFX_TABLES = {
     "VFX_HUD_table",
@@ -985,9 +956,6 @@ function network_hash_roots()
 end
 -- 场景 preset 时调用: 重建根集/随机流
 -- 回放入口(场景 unload 时调用)
-function network_replay_finish()
-    R.finish()
-end
 
 function network_scene_preset()
     network_init()
@@ -1354,7 +1322,7 @@ local S = {
     update = network_update,
     poll = network_poll,
     enable = network_enable,
-    replay_finish = network_replay_finish,
+    replay_finish = R.finish,
     restore_frame = network_restore_frame,
     resim_frames = network_resim_frames,
     hash_world = network_hash_world,
