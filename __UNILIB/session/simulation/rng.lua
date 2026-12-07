@@ -9,7 +9,6 @@ local random_active_rng
 local _random
 local rng_new
 local fx_rng_reseed
-local install_random
 local snapshot_rng
 local restore_rng
 
@@ -67,12 +66,6 @@ function fx_rng_reseed(frame,index)
     local seed = rng_bit.bxor(rng_bit.tobit(frame*2654435761 + (index or 0)),0x9E3779B9)
     SIMULATION.fx_rng = rng_new(seed)
 end
-function install_random()
-    if game_mode_is_online() then
-        SIMULATION.math_random_installed = true
-    end
-    math.random = _random
-end
 function snapshot_rng()
     return {
         sim = SIMULATION.sim_rng.s,
@@ -86,10 +79,11 @@ function restore_rng(snap)
     SIMULATION.sim_rng.s = snap.sim
     SIMULATION.fx_rng.s = snap.fx
 end
+math.random = _random
+
 local R = {
     new = rng_new,
-    fx_rng_reseed = fx_rng_reseed,
-    install_random = install_random,
+    fx_rng_reseed = fx_rng_reseed,
     snapshot = snapshot_rng,
     restore = restore_rng,
 }

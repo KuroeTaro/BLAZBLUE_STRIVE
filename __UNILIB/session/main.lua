@@ -447,7 +447,6 @@ local function network_init()
     if UNI_LIB.dev.options ~= nil and UNI_LIB.dev.options.assert_shared then
         print("[network] shared data aliases: " .. tostring(STATE.assert_no_shared_data()))
     end
-    S.rng.install_random()
     network_wrap_fx_functions()
     NETWORK.ready = true
 end
