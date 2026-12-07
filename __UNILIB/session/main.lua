@@ -3,7 +3,7 @@ UNI_LIB = UNI_LIB or {}
 UNI_LIB.session = UNI_LIB.session or {}
 local session_bit = require("bit")
 local protocol = require("__UNILIB.session.network.protocol")
-local S = require("__UNILIB.session.simulation.main")
+local SIM = require("__UNILIB.session.simulation.main")
 local R = require("__UNILIB.session.replay.main")
 local STATE = require("__UNILIB.session.state.main")
 -- 开发者模块只在 DEV_MODE 加载; 发行模式完全不碰 dev 代码
@@ -50,6 +50,25 @@ NETWORK_OPTIONS = {
 -- 找出所有需要进快照的全局(只在场景初始化时做一次)
 -- 快照对象登记表: 按类别 + 固定顺序生成, 顺序在两端一致
 -- 以后要缩小边界(比如把 HUD/播报/UI 移出仿真)只需要删对应的 add_prefix
+local network_assert_roots_complete
+local network_side_char
+local network_snapshot_side_rng
+local network_hash_snapshot
+local network_hash_world
+local network_count_vfx
+local network_enable
+local network_resync_send_reset_req
+local network_resync_on_reset_req
+local network_link_is_resyncing
+local network_snapshot_gc
+local network_restore_frame
+local network_resim_frames
+local network_rollback_to
+local network_hash_roots
+local network_replay_finish
+local network_scene_preset
+local network_audit_world
+local network_net_start_from_env
 local function network_build_roots()
     local names = {}
     local function add(name)
@@ -228,7 +247,7 @@ local function network_snapshot_world(frame)
         scalars = {},
         proj = network_snapshot_projectiles(),
         vfx = network_snapshot_vfx(),
-        rng = S.rng.snapshot(),
+        rng = SIM.rng.snapshot(),
         side_rng = {}
     }
     for i = 1,#NETWORK.root_object_names do
@@ -292,7 +311,7 @@ local function network_restore_world(world)
     end
     network_restore_vfx(world.vfx)
     network_restore_projectiles(world.proj)
-    S.rng.restore(world.rng)
+    SIM.rng.restore(world.rng)
     network_restore_side_rng("L",world.side_rng.L)
     network_restore_side_rng("R",world.side_rng.R)
     SIMULATION.frame = world.frame
@@ -438,10 +457,10 @@ local function network_wrap_fx_functions()
 end
 local function network_init()
     init_network()
-    S.input.clear()
-    S.events.reset()
-    SIMULATION.sim_rng = S.rng.new(0x13572468)
-    SIMULATION.fx_rng = S.rng.new(0x24681357)
+    SIM.input.clear()
+    SIM.events.reset()
+    SIMULATION.sim_rng = SIM.rng.new(0x13572468)
+    SIMULATION.fx_rng = SIM.rng.new(0x24681357)
     network_build_roots()
     if UNI_LIB.dev.options ~= nil and UNI_LIB.dev.options.assert_shared then
         print("[network] shared data aliases: " .. tostring(STATE.assert_no_shared_data()))
@@ -459,10 +478,10 @@ function network_enable(online)
     NETWORK.snapshot = {}
     NETWORK.hash = {}
     NETWORK.snap_hash = {}
-    S.input.clear()
-    S.events.reset()
-    SIMULATION.sim_rng = S.rng.new(0x13572468)
-    SIMULATION.fx_rng = S.rng.new(0x24681357)
+    SIM.input.clear()
+    SIM.events.reset()
+    SIMULATION.sim_rng = SIM.rng.new(0x13572468)
+    SIMULATION.fx_rng = SIM.rng.new(0x24681357)
 end
 -- 推进一帧(唯一入口)
 local function network_step()
@@ -506,7 +525,7 @@ local function network_step()
     if SIMULATION.frame == 0 and NETWORK.snapshot[0] == nil then
         -- 开局重置判定随机流: 握手/过场期间任何消耗都不影响第 1 帧
         if NETWORK.net ~= nil then
-            SIMULATION.sim_rng = S.rng.new(0x13572468)
+            SIMULATION.sim_rng = SIM.rng.new(0x13572468)
         end
         NETWORK.snapshot[0] = network_snapshot_world(0)
         -- 全量重同步需要回到第 0 帧, 这里单独留一份不被 GC 的初始快照
@@ -521,23 +540,23 @@ local function network_step()
             -- 回滚重算: 必须沿用当时记录的输入, 不能重新采样现在的键盘,
             -- 否则历史输入会被改写, 表现为按住方向键时动作/动画反复切换
         else
-            local bits = S.input.sample_local(side,frame)
+            local bits = SIM.input.sample_local(side,frame)
             if NETWORK.net ~= nil then
                 NETWORK.net:send_input(frame,bits)
             end
         end
     end
-    S.rng.fx_rng_reseed(frame,0)
-    S.input.apply(frame)
+    SIM.rng.fx_rng_reseed(frame,0)
+    SIM.input.apply(frame)
     -- 记录本帧实际参与仿真的输入(含预测值): 重连重同步和回放都用这一份
     NETWORK.used_bits[frame] = {
-        S.input.get("L",frame),
-        S.input.get("R",frame),
+        SIM.input.get("L",frame),
+        SIM.input.get("R",frame),
     }
     if R.is_active() then
         R.record(frame, NETWORK.used_bits[frame][1], NETWORK.used_bits[frame][2])
     end
-    S.events.begin(frame)
+    SIM.events.begin(frame)
     SIMULATION.capture_events = true
     update_game_scene_core()
     SIMULATION.capture_events = false
@@ -545,7 +564,7 @@ local function network_step()
     if DEV_enabled() then
         dev_diag.after_step(frame)
     end
-    NETWORK.last_event_count = S.events.count(frame)
+    NETWORK.last_event_count = SIM.events.count(frame)
     NETWORK.hash[frame] = network_hash_world()
     if frame == 1 then
         local function ctrl_name(side)
@@ -573,8 +592,8 @@ local function network_step()
             confirmed = frame
         end
         NETWORK.confirmed_frame = confirmed
-        S.events.confirm(confirmed)
-        S.events.drop_until(confirmed)
+        SIM.events.confirm(confirmed)
+        SIM.events.drop_until(confirmed)
         -- 校验边界要取两端的共同确认帧: 只有双方都确认过的帧才算定稿,
         -- 否则一端已 GC 定稿、另一端还在窗口内被重算, 会拿不同版本比较
         local peer_confirmed = NETWORK.net.peer_ack or 0
@@ -652,8 +671,8 @@ local function network_step()
         end
     elseif not NETWORK.online then
         NETWORK.confirmed_frame = frame
-        S.events.confirm(frame)
-        S.events.drop_until(frame)
+        SIM.events.confirm(frame)
+        SIM.events.drop_until(frame)
     end
     network_snapshot_gc()
 end
@@ -907,7 +926,7 @@ function network_restore_frame(target)
     if not world then
         return false
     end
-    S.events.discard_after(target)
+    SIM.events.discard_after(target)
     network_restore_world(world)
     network_remove_vfx_after(target)
     SIMULATION.frame = target
@@ -918,19 +937,19 @@ function network_resim_frames(from,to)
     SIMULATION.resimulating = true
     for frame = from + 1,to do
         SIMULATION.frame = frame
-        S.rng.fx_rng_reseed(frame,0)
-        S.input.apply(frame)
+        SIM.rng.fx_rng_reseed(frame,0)
+        SIM.input.apply(frame)
         -- 重算也要刷新 used_bits: 全量重同步/回放依赖"最终状态用的那一组输入"
         NETWORK.used_bits[frame] = {
-            S.input.get("L",frame),
-            S.input.get("R",frame),
+            SIM.input.get("L",frame),
+            SIM.input.get("R",frame),
         }
-        S.events.begin(frame)
+        SIM.events.begin(frame)
         SIMULATION.capture_events = true
         update_game_scene_core()
         SIMULATION.capture_events = false
         network_stamp_vfx(frame)
-        NETWORK.last_event_count = S.events.count(frame)
+        NETWORK.last_event_count = SIM.events.count(frame)
         NETWORK.hash[frame] = network_hash_world()
         NETWORK.snapshot[frame] = network_snapshot_world(frame)
         if frame % 60 == 0 then
@@ -940,7 +959,7 @@ function network_resim_frames(from,to)
         NETWORK.resim_frame_count = NETWORK.resim_frame_count + 1
     end
     SIMULATION.resimulating = false
-    S.events.drop_until(SIMULATION.events_confirmed or 0)
+    SIM.events.drop_until(SIMULATION.events_confirmed or 0)
 end
 -- 回滚到 target 并重算回原来的当前帧
 function network_rollback_to(target)
@@ -1330,7 +1349,7 @@ function update_game_scene_network_poll()
 end
 
 -- 装配: session 是编排层, 允许单向依赖 simulation/replay/state
-local SESSION = {
+local S = {
     scene_preset = network_scene_preset,
     update = network_update,
     poll = network_poll,
@@ -1346,8 +1365,4 @@ local SESSION = {
     side_char = network_side_char,
 }
 
-for k,v in pairs(SESSION) do
-    UNI_LIB.session[k] = v
-end
-
-return UNI_LIB.session
+return S

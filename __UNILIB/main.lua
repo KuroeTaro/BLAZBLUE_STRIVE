@@ -6,6 +6,10 @@ if DEV_MODE then
     require("__UNILIB.dev.main")
 end
 
-require("__UNILIB.session.main")
+local session = require("__UNILIB.session.main")
+for k,v in pairs(UNI_LIB.session or {}) do
+    if session[k] == nil then session[k] = v end
+end
+UNI_LIB.session = session
 
 return UNILIB
