@@ -62,8 +62,8 @@ end
 function _random(a,b)
     return rng_random(random_active_rng(),a,b)
 end
--- 表现流用帧号派生, 不推进判定流
 function fx_rng_reseed(frame,index)
+    -- 表现流用帧号派生, 不推进判定流
     local seed = rng_bit.bxor(rng_bit.tobit(frame*2654435761 + (index or 0)),0x9E3779B9)
     SIMULATION.fx_rng = rng_new(seed)
 end
