@@ -75,7 +75,6 @@ function simulation_game_scene_restore_rng(snap)
     SIMULATION.sim_rng.s = snap.sim
     SIMULATION.fx_rng.s = snap.fx
 end
-
 return {
     new = simulation_game_scene_rng_new,
     fx_rng_reseed = simulation_game_scene_fx_rng_reseed,
