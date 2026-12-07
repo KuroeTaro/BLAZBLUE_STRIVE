@@ -354,19 +354,19 @@ function game_scene_replay_match_update()
     if not game_mode_is_match() then
         return
     end
-    if not UNI_LIB.replay.is_active() then
-        UNI_LIB.replay.start({
+    if not UNI_LIB.session.replay.is_active() then
+        UNI_LIB.session.replay.start({
             mode = GAME_MODE,
             side = SIMULATION.local_side,
             char_l = CHAR_SELECT_LR["L"],
             char_r = CHAR_SELECT_LR["R"],
             stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
         })
-        if not UNI_LIB.replay.is_active() then
+        if not UNI_LIB.session.replay.is_active() then
             return
         end
     end
-    UNI_LIB.replay.record_frame(
+    UNI_LIB.session.replay.record_frame(
         UNI_LIB.session.simulation.input.current_bits("L"),
         UNI_LIB.session.simulation.input.current_bits("R")
     )

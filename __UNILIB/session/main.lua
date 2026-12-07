@@ -58,7 +58,6 @@ local network_restore_frame
 local network_resim_frames
 local network_rollback_to
 local network_hash_roots
-local network_replay_finish
 local network_scene_preset
 local network_audit_world
 local network_net_start_from_env
@@ -1322,7 +1321,6 @@ local S = {
     update = network_update,
     poll = network_poll,
     enable = network_enable,
-    replay_finish = R.finish,
     restore_frame = network_restore_frame,
     resim_frames = network_resim_frames,
     hash_world = network_hash_world,
