@@ -8,7 +8,39 @@ local M = {}
 --   投物容器                         -> 由 session 单独处理(按引用 + 字段快照)
 --   应用队列(装闭包)                 -> 浅拷贝数组(元素按引用)
 local state_bit = require("bit")
-
+local HASH_SEED = 2166136261
+local NETWORK_CONTAINER_KEYS = {
+    projectile_front_table = true,
+    projectile_back_table = true,
+    projectile_burst_RC_table = true,
+    VFX_HUD_table = true,
+    VFX_status_front_table = true,
+    VFX_status_back_table = true,
+    VFX_common_front_table = true,
+    VFX_common_back_table = true,
+    VFX_hit_front_table = true,
+    VFX_hit_back_table = true,
+    VFX_black_overlay_table = true
+}
+local NETWORK_REF_LIST_KEYS = {
+    -- 应用队列现在是纯数据命令(见 network/commands.lua), 不再按引用数组处理
+}
+local NETWORK_HASH_IGNORE = {
+    -- 目前只是测试阶段之后要改 要从根据双方角色从文件获取 获取哪个字段不用参与修正
+    -- 纯视觉字段: 只影响绘制, 不参与判定, 不进 hash(否则两边绘制参数不同会误报 desync)
+    shot_sys_oroboros_aim_r = true, -- oroboros 旋转角度
+    shot_sys_reticle = true,        -- 准星随机初始位置
+    basic_prop_cache = true,        -- 绘制用的插值坐标缓存(非判定状态)
+    -- oroboros 链条锚点: 由准星(随机初始位置)算出的绘制坐标
+    shot_sys_oroboros_front = true,
+    shot_sys_oroboros_mid = true,
+    shot_sys_oroboros_back = true,
+    -- 动画引用表(名字不以 _animation 结尾, 之前没被 behavior 规则排除)
+    shot_sys_oroboros_animation_table = true,
+    shot_sys_reticle_animation_table = true,
+    -- VFX 生成位置(视觉), 由 VFX 随机/位置推导, 不参与判定
+    hit_VFX_dynamic_spawn_pos = true,
+}
 -- 设计约束: 角色/舞台字段不允许直接引用 *_data_* 全局表(box 类字段在赋值端已经复制)
 -- 这里只在开发期断言一次; 运行期恢复一律原地写, 不再逐表检查
 function M.assert_no_shared_data()
@@ -47,21 +79,7 @@ function M.assert_no_shared_data()
     end
     return bad
 end
-NETWORK_CONTAINER_KEYS = {
-    projectile_front_table = true,
-    projectile_back_table = true,
-    projectile_burst_RC_table = true,
-    VFX_HUD_table = true,
-    VFX_status_front_table = true,
-    VFX_status_back_table = true,
-    VFX_common_front_table = true,
-    VFX_common_back_table = true,
-    VFX_hit_front_table = true,
-    VFX_hit_back_table = true,
-    VFX_black_overlay_table = true
-}
--- 应用队列现在是纯数据命令(见 network/commands.lua), 不再按引用数组处理
-NETWORK_REF_LIST_KEYS = {}
+
 function M.key_is_container(k)
     return type(k) == "string" and NETWORK_CONTAINER_KEYS[k] == true
 end
@@ -231,7 +249,6 @@ function M.restore_obj(obj,snap)
 end
 -- hash: 与 pairs 遍历顺序无关(对每一对 key/value 单独算, 再累加)
 -- 否则深拷贝出来的表内部 hash 顺序变了, 同样的内容会算出不同的值
-local HASH_SEED = 2166136261
 function M.hash_mix(h,v)
     v = state_bit.tobit(v)
     h = state_bit.bxor(h,v)
@@ -290,21 +307,6 @@ function M.hash_table(hash,t,depth)
     end
     return state_bit.tobit(hash + acc)
 end
--- 纯视觉字段: 只影响绘制, 不参与判定, 不进 hash(否则两边绘制参数不同会误报 desync)
-NETWORK_HASH_IGNORE = {
-    shot_sys_oroboros_aim_r = true, -- oroboros 旋转角度
-    shot_sys_reticle = true,        -- 准星随机初始位置
-    basic_prop_cache = true,        -- 绘制用的插值坐标缓存(非判定状态)
-    -- oroboros 链条锚点: 由准星(随机初始位置)算出的绘制坐标
-    shot_sys_oroboros_front = true,
-    shot_sys_oroboros_mid = true,
-    shot_sys_oroboros_back = true,
-    -- 动画引用表(名字不以 _animation 结尾, 之前没被 behavior 规则排除)
-    shot_sys_oroboros_animation_table = true,
-    shot_sys_reticle_animation_table = true,
-    -- VFX 生成位置(视觉), 由 VFX 随机/位置推导, 不参与判定
-    hit_VFX_dynamic_spawn_pos = true,
-}
 -- 单个 key/value 的 pair hash(排查用: 定位到底是哪个字段导致 hash 不同)
 function M.hash_pair(k,v)
     local include = true
@@ -371,10 +373,8 @@ end
 function M.hash_projectile(obj)
     return UNI_LIB.session.state.hash_obj(obj)
 end
-
 -- 组件注册
 UNI_LIB = UNI_LIB or {}
 UNI_LIB.session = UNI_LIB.session or {}
 UNI_LIB.session.state = M
-
 return M
