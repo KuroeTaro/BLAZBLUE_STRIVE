@@ -24,6 +24,13 @@ local function input_bits_to_table(bits,command)
         end
     end
 end
+local simulation_game_scene_input_clear
+local simulation_game_scene_input_set
+local simulation_game_scene_input_get
+local simulation_game_scene_input_current_bits
+local simulation_game_scene_input_sample_local
+local simulation_game_scene_dump_input_trace
+local simulation_game_scene_input_apply
 function simulation_game_scene_input_clear()
     SIMULATION.input = {L = {}, R = {}}
 end
@@ -206,7 +213,7 @@ function simulation_game_scene_input_apply(frame)
     end
 end
 
-return {
+local I = {
     clear = simulation_game_scene_input_clear,
     set = simulation_game_scene_input_set,
     get = simulation_game_scene_input_get,
@@ -214,3 +221,6 @@ return {
     sample_local = simulation_game_scene_input_sample_local,
     apply = simulation_game_scene_input_apply,
 }
+
+return I
+

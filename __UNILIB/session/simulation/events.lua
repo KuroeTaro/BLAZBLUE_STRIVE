@@ -85,6 +85,7 @@ local E = {
     reset = events_reset,
     begin = events_begin,
     emit = events_emit,
+    emit_sfx = events_play_sfx,
     confirm = events_confirm,
     discard_after = events_discard_after,
     drop_until = events_drop_until,
