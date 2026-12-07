@@ -1,7 +1,7 @@
 -- 确定性随机数(整数状态, 可快照)
 -- 用 LuaJIT 的 bit 库做 32 位运算, 结果与平台无关
 local rng_bit = require("bit")
-local SIMULATION_GAME_SCENE_RNG_DEFAULT_SEED = 0x1F2E3D4C
+local RNG_DEFAULT_SEED = 0x1F2E3D4C
 local BOOT_RNG = 0
 local rng_next
 local rng_random
@@ -11,7 +11,6 @@ local rng_new
 local fx_rng_reseed
 local snapshot_rng
 local restore_rng
-
 function rng_next(rng)
     -- xorshift32, 返回 [0,1)
     local x = rng.s
@@ -38,9 +37,9 @@ function rng_random(rng,a,b)
     return math.floor(r*(hi - lo + 1)) + lo
 end
 function rng_new(seed)
-    local s = rng_bit.tobit(seed or SIMULATION_GAME_SCENE_RNG_DEFAULT_SEED)
+    local s = rng_bit.tobit(seed or RNG_DEFAULT_SEED)
     if s == 0 then
-        s = rng_bit.tobit(SIMULATION_GAME_SCENE_RNG_DEFAULT_SEED)
+        s = rng_bit.tobit(RNG_DEFAULT_SEED)
     end
     return {s = s}
 end
@@ -80,10 +79,10 @@ function restore_rng(snap)
     SIMULATION.fx_rng.s = snap.fx
 end
 math.random = _random
-
 local R = {
     new = rng_new,
-    fx_rng_reseed = fx_rng_reseed,
+    fx_rng_reseed = fx_rng_reseed,
+
     snapshot = snapshot_rng,
     restore = restore_rng,
 }
