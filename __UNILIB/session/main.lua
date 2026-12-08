@@ -1091,9 +1091,6 @@ function network_net_start_from_env()
         end
     end
     net:set_latency(NETWORK_OPTIONS.latency_ms)
-    if NETWORK_OPTIONS.bot then
-        SIMULATION.bot = true
-    end
     NETWORK.net = net
     -- 断线重连: 帧对齐/全量重同步回调
     net.on_resync_req = network_resync_on_req

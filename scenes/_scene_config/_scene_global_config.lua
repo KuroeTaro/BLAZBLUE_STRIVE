@@ -60,8 +60,6 @@ function init_simulation()
 	SIMULATION.input = {L = {}, R = {}}
 	SIMULATION.input_trace = {}
 	SIMULATION.input_use = {}
-	SIMULATION.input_frozen_side = nil
-	SIMULATION.bot = nil
 	SIMULATION.resimulating = false
 	SIMULATION.capture_events = false
 	SIMULATION.sfx_play_count = 0
@@ -71,7 +69,6 @@ function init_simulation()
 	SIMULATION.rng_mode = "fx"
 	SIMULATION.sim_rng = nil
 	SIMULATION.fx_rng = nil
-	SIMULATION.math_random_installed = false
 end
 function init_network()
 	NETWORK.enabled = false

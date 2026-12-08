@@ -61,8 +61,6 @@ G.init_simulation = function()
 	G.SIMULATION.input = {L = {}, R = {}}
 	G.SIMULATION.input_trace = {}
 	G.SIMULATION.input_use = {}
-	G.SIMULATION.input_frozen_side = nil
-	G.SIMULATION.bot = nil
 	G.SIMULATION.resimulating = false
 	G.SIMULATION.capture_events = false
 	G.SIMULATION.sfx_play_count = 0
@@ -72,7 +70,6 @@ G.init_simulation = function()
 	G.SIMULATION.rng_mode = "fx"
 	G.SIMULATION.sim_rng = nil
 	G.SIMULATION.fx_rng = nil
-	G.SIMULATION.math_random_installed = false
 end
 G.init_network = function()
 	G.NETWORK.enabled = false

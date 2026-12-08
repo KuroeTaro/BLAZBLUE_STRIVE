@@ -103,7 +103,7 @@ function input_current_bits(side)
     return input_table_to_bits(INPUT_SYS_CURRENT_COMMAND[side])
 end
 function input_sample_local(side,frame)
-    if SIMULATION.bot ~= nil then
+    if NETWORK_OPTIONS.bot ~= nil then
         local bits = input_bot_bits(side,frame)
         SIMULATION.input[side][frame] = bits
         return bits
@@ -126,9 +126,6 @@ function input_apply(frame)
         local bits = 0
         if frame >= 0 then
             bits = input_get(side,frame)
-        end
-        if SIMULATION.input_frozen_side and SIMULATION.input_frozen_side[side] then
-            bits = SIMULATION.input_frozen_side[side]
         end
         if game_mode_is_online() then
             NETWORK.net:note_used(side,frame,bits)
