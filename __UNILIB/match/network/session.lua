@@ -13,7 +13,6 @@ function S.new(sock, opts)
     self.remote_port = opts.remote_port
     self.local_side = opts.local_side or "L"
     self.remote_side = (self.local_side == "L") and "R" or "L"
-
     self.session = opts.session or 0x5EED0001
     self.char_l = opts.char_l or 4
     self.char_r = opts.char_r or 4
