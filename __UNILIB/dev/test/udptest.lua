@@ -1,7 +1,7 @@
 -- UDP 回环自检: 同一进程开两个 socket, 走完整握手 + 输入冗余 + 丢包恢复
 -- 触发: NETWORK_UDP_TEST=1
-local transport = require("__UNILIB.session.network.transport")
-local protocol = require("__UNILIB.session.network.protocol")
+local transport = require("__UNILIB.match.network.transport")
+local protocol = require("__UNILIB.match.network.protocol")
 local test_network_udptest_run
 local test_network_udptest_session
 local function log(fmt, ...)
@@ -161,7 +161,7 @@ function test_network_udptest_run()
 end
 -- 会话层测试: 握手 + 输入交换 + 迟到输入触发回滚
 function test_network_udptest_session()
-    local NS = require("__UNILIB.session.network.network_session")
+    local NS = require("__UNILIB.match.network.network_session")
     local a = transport.new()
     local b = transport.new()
     local port_a, port_b = 28971, 28970

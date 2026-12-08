@@ -8,7 +8,7 @@ local test_network_selftest_diff_roots
 local test_network_selftest_run
 local test_network_selftest_update
 function test_network_selftest_boot()
-    UNI_LIB.session.enable(false)
+    UNI_LIB.match.enable(false)
     -- 自检会做 60 帧深回滚, 用更大的窗口
     UNILIB._global.NETWORK.max_snapshot = 200
     UNILIB._global.NETWORK.selftest = {started = false,done = false,report = {},fail_count = 0}
@@ -17,8 +17,8 @@ function test_network_selftest_boot()
     UNILIB._global.NETWORK.online = false
     DEV_DEBUG_TRAINNING_TOGGLE = false
     for frame = 0,1200 do
-        UNI_LIB.session.simulation.input.set("L",frame,0)
-        UNI_LIB.session.simulation.input.set("R",frame,0)
+        UNI_LIB.match.simulation.input.set("L",frame,0)
+        UNI_LIB.match.simulation.input.set("R",frame,0)
     end
     print("[network selftest] boot ok, roots=" .. tostring(#UNILIB._global.NETWORK.root_object_names))
 end
@@ -49,7 +49,7 @@ function test_network_selftest_hash_text(h)
     return string.format("%08X",(h or 0) % 4294967296)
 end
 function test_network_selftest_diff_roots(saved)
-    local now = UNI_LIB.session.hash_roots()
+    local now = UNI_LIB.match.hash_roots()
     local count = 0
     for name,value in pairs(now) do
         if saved[name] ~= value then
@@ -79,9 +79,9 @@ function test_network_selftest_run()
     do
         local st = INPUT_SYS_CURRENT_COMMAND_STATE
         local orig = st["L"]["left"]
-        local snap = UNI_LIB.session.state.snapshot_obj(st)
+        local snap = UNI_LIB.match.state.snapshot_obj(st)
         st["L"]["left"] = "Holding"
-        UNI_LIB.session.state.restore_obj(st,snap)
+        UNI_LIB.match.state.restore_obj(st,snap)
         check("input_sys_state restore",st["L"]["left"] == orig,
             "left=" .. tostring(st["L"]["left"]))
     end
@@ -91,7 +91,7 @@ function test_network_selftest_run()
     end
     local base = UNILIB._global.SIMULATION.frame
     local base_hash = UNILIB._global.NETWORK.hash[base]
-    local base_roots = UNI_LIB.session.hash_roots()
+    local base_roots = UNI_LIB.match.hash_roots()
     check("settle",base > 30,string.format(
         "frame=%d state=%s hash=%s roots=%d",
         base,obj_stage_game_scene_main["state"],
@@ -112,7 +112,7 @@ function test_network_selftest_run()
         update_game_scene_network()
         hashes[frame] = UNILIB._global.NETWORK.hash[frame]
         sfx_counts[frame] = UNILIB._global.NETWORK.last_event_count or 0
-        vfx_counts[frame] = UNI_LIB.session.count_vfx()
+        vfx_counts[frame] = UNI_LIB.match.count_vfx()
     end
     local last = UNILIB._global.SIMULATION.frame
     local sfx_after_A = UNILIB._global.SIMULATION.sfx_play_count
@@ -120,13 +120,13 @@ function test_network_selftest_run()
         string.format("frame=%d state=%s",last,obj_stage_game_scene_main["state"]))
     -- 2) wallbreak 中途恢复 + 重算
     local mid = base + 8
-    UNI_LIB.session.restore_frame(mid)
-    local mid_hash = UNI_LIB.session.hash_world()
+    UNI_LIB.match.restore_frame(mid)
+    local mid_hash = UNI_LIB.match.hash_world()
     check("restore fidelity @mid",mid_hash == hashes[mid],string.format(
         "frame=%d got %s want %s",mid,
         test_network_selftest_hash_text(mid_hash),test_network_selftest_hash_text(hashes[mid])
     ))
-    UNI_LIB.session.resim_frames(mid,last)
+    UNI_LIB.match.resim_frames(mid,last)
     local same_mid = true
     local mid_bad = nil
     for frame = mid + 1,last do
@@ -141,8 +141,8 @@ function test_network_selftest_run()
     end
     check("resim mid-wallbreak",same_mid,mid_bad or string.format("%d frames",last - mid))
     -- 3) 回到 wallbreak 之前
-    UNI_LIB.session.restore_frame(base)
-    local restored = UNI_LIB.session.hash_world()
+    UNI_LIB.match.restore_frame(base)
+    local restored = UNI_LIB.match.hash_world()
     check("restore fidelity @base",restored == base_hash,string.format(
         "got %s want %s",test_network_selftest_hash_text(restored),
         test_network_selftest_hash_text(base_hash)
@@ -153,8 +153,8 @@ function test_network_selftest_run()
     check("wallbreak undone",obj_stage_game_scene_main["state"] == "main",
         string.format("state=%s",obj_stage_game_scene_main["state"]))
     -- 4) 从墙破已生效的帧重算
-    UNI_LIB.session.restore_frame(base + 4)
-    UNI_LIB.session.resim_frames(base + 4,last)
+    UNI_LIB.match.restore_frame(base + 4)
+    UNI_LIB.match.resim_frames(base + 4,last)
     local same_all = true
     local all_bad = nil
     local same_count = true
@@ -168,13 +168,13 @@ function test_network_selftest_run()
             end
         end
         if (UNILIB._global.NETWORK.last_event_count or 0) ~= sfx_counts[frame]
-        or UNI_LIB.session.count_vfx() ~= vfx_counts[frame] then
+        or UNI_LIB.match.count_vfx() ~= vfx_counts[frame] then
             same_count = false
         end
     end
     -- 4b) 从 base 重算(没有触发): wallbreak 必须完全消失
-    UNI_LIB.session.restore_frame(base)
-    UNI_LIB.session.resim_frames(base,last)
+    UNI_LIB.match.restore_frame(base)
+    UNI_LIB.match.resim_frames(base,last)
     local undone_ok = obj_stage_game_scene_main["state"] == "main"
     local diverged = UNILIB._global.NETWORK.hash[base + 5] ~= hashes[base + 5]
     check("wallbreak not resimulated",undone_ok and diverged,
@@ -197,11 +197,11 @@ function test_network_selftest_run()
     local max_vfx = 0
     for _ = 1,24 do
         local frame = UNILIB._global.SIMULATION.frame + 1
-        UNI_LIB.session.simulation.input.set("L",frame,16) -- P
-        UNI_LIB.session.simulation.input.set("R",frame,0)
+        UNI_LIB.match.simulation.input.set("L",frame,16) -- P
+        UNI_LIB.match.simulation.input.set("R",frame,0)
         update_game_scene_network()
         hashes2[frame] = UNILIB._global.NETWORK.hash[frame]
-        vfx2[frame] = UNI_LIB.session.count_vfx()
+        vfx2[frame] = UNI_LIB.match.count_vfx()
         if vfx2[frame] > max_vfx then
             max_vfx = vfx2[frame]
         end
@@ -209,13 +209,13 @@ function test_network_selftest_run()
     local last2 = UNILIB._global.SIMULATION.frame
     check("combat produced vfx",max_vfx > 0,string.format("max_vfx=%d",max_vfx))
     local roll2 = last2 - 10
-    UNI_LIB.session.restore_frame(roll2)
-    check("combat restore fidelity",UNI_LIB.session.hash_world() == hashes2[roll2],string.format(
+    UNI_LIB.match.restore_frame(roll2)
+    check("combat restore fidelity",UNI_LIB.match.hash_world() == hashes2[roll2],string.format(
         "frame=%d got %s want %s",roll2,
-        test_network_selftest_hash_text(UNI_LIB.session.hash_world()),
+        test_network_selftest_hash_text(UNI_LIB.match.hash_world()),
         test_network_selftest_hash_text(hashes2[roll2])
     ))
-    UNI_LIB.session.resim_frames(roll2,last2)
+    UNI_LIB.match.resim_frames(roll2,last2)
     local same2 = true
     local bad2 = nil
     for frame = roll2 + 1,last2 do
@@ -229,8 +229,8 @@ function test_network_selftest_run()
         end
     end
     check("combat rollback resim",same2,bad2 or string.format("%d frames",last2 - roll2))
-    check("vfx count after rollback",UNI_LIB.session.count_vfx() == vfx2[last2],string.format(
-        "now=%d want=%d",UNI_LIB.session.count_vfx(),vfx2[last2]
+    check("vfx count after rollback",UNI_LIB.match.count_vfx() == vfx2[last2],string.format(
+        "now=%d want=%d",UNI_LIB.match.count_vfx(),vfx2[last2]
     ))
     -- 5b) overdrive 亮度 VFX: 进 OD 变亮, 退出后恢复且 VFX 自己删除
     for _ = 1,10 do
@@ -238,7 +238,7 @@ function test_network_selftest_run()
     end
     local od_char = obj_char_game_scene_char_LP
     local od_const = od_char["brightness_const"]
-    local od_vfx_base = UNI_LIB.session.count_vfx()
+    local od_vfx_base = UNI_LIB.match.count_vfx()
     insert_VFX_game_scene_char_overdrive_brightness(od_char)
     for _ = 1,60 do
         od_char["overdrive_gauge"][3] = "on"
@@ -270,15 +270,15 @@ function test_network_selftest_run()
         if phase_in_slot < 3 then
             bits = script[slot]
         end
-        UNI_LIB.session.simulation.input.set("L",frame,bits)
-        UNI_LIB.session.simulation.input.set("R",frame,0)
+        UNI_LIB.match.simulation.input.set("L",frame,bits)
+        UNI_LIB.match.simulation.input.set("R",frame,0)
         update_game_scene_network()
         hashes3[frame] = UNILIB._global.NETWORK.hash[frame]
     end
     local last3 = UNILIB._global.SIMULATION.frame
     local roll3 = base3 + 60
-    UNI_LIB.session.restore_frame(roll3)
-    UNI_LIB.session.resim_frames(roll3,last3)
+    UNI_LIB.match.restore_frame(roll3)
+    UNI_LIB.match.resim_frames(roll3,last3)
     local same3 = true
     local bad3 = nil
     for frame = roll3 + 1,last3 do
@@ -293,7 +293,7 @@ function test_network_selftest_run()
     end
     check("moves smoke 120f",last3 - base3 == 120,string.format("%d frames",last3 - base3))
     check("moves rollback resim",same3,bad3 or string.format("%d frames",last3 - roll3))
-    local audit = UNI_LIB.session.audit_world()
+    local audit = UNI_LIB.match.audit_world()
     test_network_selftest_log(string.format(
         "audit: func_refs=%d userdata=%d object_refs=%d anim_refs=%d vfx=%d proj=%d",
         audit.function_refs,audit.userdata_refs,audit.object_refs,
@@ -302,7 +302,7 @@ function test_network_selftest_run()
     test_network_selftest_log(string.format(
         "rollbacks=%d resim_frames=%d roots=%d vfx=%d sfx_played=%d",
         UNILIB._global.NETWORK.rollback_count,UNILIB._global.NETWORK.resim_frame_count,
-        #UNILIB._global.NETWORK.root_object_names,UNI_LIB.session.count_vfx(),UNILIB._global.SIMULATION.sfx_play_count
+        #UNILIB._global.NETWORK.root_object_names,UNI_LIB.match.count_vfx(),UNILIB._global.SIMULATION.sfx_play_count
     ))
     test_network_selftest_log(string.format("RESULT pass=%d fail=%d",pass,fail))
     UNILIB._global.NETWORK.selftest.fail_count = fail
