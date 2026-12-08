@@ -78,11 +78,11 @@ function restore_rng(snap)
     SIMULATION.sim_rng.s = snap.sim
     SIMULATION.fx_rng.s = snap.fx
 end
+-- 将数学设置默认为这套固定种子随机数
 math.random = _random
 local R = {
     new = rng_new,
     fx_rng_reseed = fx_rng_reseed,
-
     snapshot = snapshot_rng,
     restore = restore_rng,
 }
