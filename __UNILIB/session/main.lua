@@ -963,7 +963,6 @@ function network_hash_roots()
 end
 -- 场景 preset 时调用: 重建根集/随机流
 -- 回放入口(场景 unload 时调用)
-
 function network_scene_preset()
     network_init()
     network_link_reset()
@@ -1048,7 +1047,7 @@ function network_net_start_from_env()
         return false
     end
     local transport = require("__UNILIB.session.network.transport")
-    local network_session = require("__UNILIB.session.network.network_session")
+    local session = require("__UNILIB.session.network.session")
     local sock, err = transport.new()
     if sock == nil then
         print("[network] transport unavailable: " .. tostring(err))
@@ -1063,7 +1062,7 @@ function network_net_start_from_env()
     if session_id == 0 then
         session_id = 0x40000000 + (os.time() % 0x3FFFFFFF)
     end
-    local net = network_session.new(sock, {
+    local net = session.new(sock, {
         remote_ip = peer_ip,
         remote_port = tonumber(peer_port),
         local_side = side,
