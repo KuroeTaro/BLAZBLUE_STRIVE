@@ -354,21 +354,21 @@ function game_scene_replay_match_update()
     if not UNILIB._global.game_mode_is_match() then
         return
     end
-    if not UNI_LIB.session.replay.is_active() then
-        UNI_LIB.session.replay.start({
+    if not UNI_LIB.match.replay.is_active() then
+        UNI_LIB.match.replay.start({
             mode = UNILIB._global.GAME_MODE,
             side = UNILIB._global.SIMULATION.local_side,
             char_l = UNILIB._global.CHAR_SELECT_LR["L"],
             char_r = UNILIB._global.CHAR_SELECT_LR["R"],
             stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
         })
-        if not UNI_LIB.session.replay.is_active() then
+        if not UNI_LIB.match.replay.is_active() then
             return
         end
     end
-    UNI_LIB.session.replay.record_frame(
-        UNI_LIB.session.simulation.input.current_bits("L"),
-        UNI_LIB.session.simulation.input.current_bits("R")
+    UNI_LIB.match.replay.record_frame(
+        UNI_LIB.match.simulation.input.current_bits("L"),
+        UNI_LIB.match.simulation.input.current_bits("R")
     )
 end
 local function update_game_scene_main_offline()
@@ -1001,7 +1001,7 @@ function update_game_scene_wallbreak_application_table()
         return
     end
     if #obj_stage_main["wallbreak_active_application_table"] == 1 then
-        UNI_LIB.session.simulation.commands.cmd_execute(obj_stage_main["wallbreak_active_application_table"][1])
+        UNI_LIB.match.simulation.commands.cmd_execute(obj_stage_main["wallbreak_active_application_table"][1])
         obj_stage_main["wallbreak_active_application_table"] = {}
     elseif #obj_stage_main["wallbreak_active_application_table"] > 1 then
         obj_stage_main["wallbreak_active_application_table"] = {}
@@ -1020,7 +1020,7 @@ function update_game_scene_wallstick_stage_obj_application_table()
             print("if you want do make the sync wallstick and wallbreak effect,this is a place to mod it.WALL#00000002")
             return
         end
-        UNI_LIB.session.simulation.commands.cmd_execute(obj_stage_main["wallstick_stage_obj_active_application_table"][1])
+        UNI_LIB.match.simulation.commands.cmd_execute(obj_stage_main["wallstick_stage_obj_active_application_table"][1])
         obj_stage_main["wallstick_stage_obj_active_application_table"] = {}
     elseif #obj_stage_main["wallstick_stage_obj_active_application_table"] > 1 then
         obj_stage_main["wallstick_stage_obj_active_application_table"] = {}
@@ -1043,7 +1043,7 @@ function update_game_scene_wallstick_char_obj_application_table()
         end
         char_LP["collision_move_available_cache"] = char_LP["collision_move_available"]
         char_RP["collision_move_available_cache"] = char_RP["collision_move_available"]
-        UNI_LIB.session.simulation.commands.cmd_execute(obj_stage_main["wallstick_char_obj_active_application_table"][1])
+        UNI_LIB.match.simulation.commands.cmd_execute(obj_stage_main["wallstick_char_obj_active_application_table"][1])
         obj_stage_main["wallstick_char_obj_active_application_table"] = {}
     elseif #obj_stage_main["wallstick_char_obj_active_application_table"] > 1 then
         obj_stage_main["wallstick_char_obj_active_application_table"] = {}
@@ -1057,7 +1057,7 @@ function update_game_scene_camera_application_table()
         return
     end
     if #obj_stage_main["camera_active_application_table"] == 1 then
-        UNI_LIB.session.simulation.commands.cmd_execute(obj_stage_main["camera_active_application_table"][1])
+        UNI_LIB.match.simulation.commands.cmd_execute(obj_stage_main["camera_active_application_table"][1])
         obj_stage_main["camera_active_application_table"] = {}
     elseif #obj_stage_main["camera_active_application_table"] > 1 then
         -- 更新状态
@@ -1110,19 +1110,19 @@ function update_game_scene_test_and_apply_wallstick_sub(obj_char_a,obj_char_b)
         then
             -- camera_shake
             obj_stage_main["camera_active_application_table"] = {}
-            UNI_LIB.session.simulation.commands.cmd_wallstick_camera(0.9)
+            UNI_LIB.match.simulation.commands.cmd_wallstick_camera(0.9)
             -- onwall_hit_effect_stage_obj (确认进入wallstick状态)
-            UNI_LIB.session.simulation.commands.cmd_wallstick_visual(1,60)
+            UNI_LIB.match.simulation.commands.cmd_wallstick_visual(1,60)
         -- not_engage_wallstick_but_shows_onwall_hit_effect_stage_obj
         else
-            UNI_LIB.session.simulation.commands.cmd_wallstick_visual(0,0)
+            UNI_LIB.match.simulation.commands.cmd_wallstick_visual(0,0)
         end
     end
     -- wallstick_state_change
     if obj_char_a["wallhurt_wallstickable"] and collision_side ~= 0
     and obj_char_a["wallstick_gauge"][1] >= obj_char_a["wallstick_gauge"][2]
     then
-        UNI_LIB.session.simulation.commands.cmd_wallstick_enter(obj_char_a["player_side"],collision_side)
+        UNI_LIB.match.simulation.commands.cmd_wallstick_enter(obj_char_a["player_side"],collision_side)
     end
 end
 function update_game_scene_game_speed_sub_frame()

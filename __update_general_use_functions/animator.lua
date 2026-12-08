@@ -184,9 +184,9 @@ function character_animator(
             key_frame_event()
         else
             -- 编译后的帧事件是纯数据 op 列表
-            local prev = UNI_LIB.session.simulation.anim.locals_begin()
-            UNI_LIB.session.simulation.anim.run(key_frame_event)
-            UNI_LIB.session.simulation.anim.locals_end(prev)
+            local prev = UNI_LIB.match.simulation.anim.locals_begin()
+            UNI_LIB.match.simulation.anim.run(key_frame_event)
+            UNI_LIB.match.simulation.anim.locals_end(prev)
         end
     end
 end
@@ -218,9 +218,9 @@ function stage_animator(
         if type(key_frame_event) == "function" then
             key_frame_event()
         else
-            local prev = UNI_LIB.session.simulation.anim.locals_begin()
-            UNI_LIB.session.simulation.anim.run(key_frame_event)
-            UNI_LIB.session.simulation.anim.locals_end(prev)
+            local prev = UNI_LIB.match.simulation.anim.locals_begin()
+            UNI_LIB.match.simulation.anim.run(key_frame_event)
+            UNI_LIB.match.simulation.anim.locals_end(prev)
         end
     end
 end
