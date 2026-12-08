@@ -161,7 +161,7 @@ function test_network_udptest_run()
 end
 -- 会话层测试: 握手 + 输入交换 + 迟到输入触发回滚
 function test_network_udptest_session()
-    local NS = require("__UNILIB.session.network.session")
+    local NS = require("__UNILIB.session.network.network_session")
     local a = transport.new()
     local b = transport.new()
     local port_a, port_b = 28971, 28970

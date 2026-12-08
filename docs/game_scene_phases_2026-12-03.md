@@ -231,7 +231,7 @@ DEV_MODE=1 NETWORK_ONLINE_TEST=1 + NETWORK_UDP_*   双实例联机
 | `scenes/_scene_config/_scene_global_config.lua` | GAME_MODE/DEV_MODE、模式常量与判定 |
 | `scenes/game_scene/_common/main_blocks.lua` | 状态钩子、仿真/表现、模式分发表 |
 | `scenes/game_scene/network/session.lua` | 帧循环、快照/回滚、哈希、断线重连、回放录制 |
-| `scenes/game_scene/network/session.lua` | 握手、输入缓冲、回滚点、重同步回调 |
+| `scenes/game_scene/network/network_session.lua` | 握手、输入缓冲、回滚点、重同步回调 |
 | `scenes/game_scene/network/state.lua` | 根对象登记、快照/恢复、hash |
 | `scenes/game_scene/network/protocol.lua` | 报文编解码（含 RESYNC_*） |
 | `scenes/game_scene/network/replay.lua` | 回放录制 |
