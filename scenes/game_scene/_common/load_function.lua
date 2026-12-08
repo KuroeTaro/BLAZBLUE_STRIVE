@@ -9,8 +9,8 @@ function load_game_scene_prep()
         "KGR",
         "TGR"
     }
-    local LP_name = char_id_to_name[CHAR_SELECT_LR["L"]]
-    local RP_name = char_id_to_name[CHAR_SELECT_LR["R"]]
+    local LP_name = char_id_to_name[UNILIB._global.CHAR_SELECT_LR["L"]]
+    local RP_name = char_id_to_name[UNILIB._global.CHAR_SELECT_LR["R"]]
     local stage_name = "alpha"
     local thread_LP_name = LP_name .. "_left"
     local thread_RP_name = RP_name .. "_right"
@@ -51,7 +51,7 @@ function load_game_scene_prep()
         false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
     } -- 如果有两个线程 = {false，false} 三个 = {false，false，false} 以此类推
     LOADING_FUNCTION_AMOUNT = 20 -- 和线程数相同
-    -- 所有模式都从同一个状态进入, 具体流程由 GAME_MODE 在状态函数内部决定
+    -- 所有模式都从同一个状态进入, 具体流程由 UNILIB._global.GAME_MODE 在状态函数内部决定
     NEXT_UPDATE_BLOCK = "update_game_scene_match_black_solid_pause"
     NEXT_DRAW_BLOCK = "draw_game_scene_main"
     NEXT_PRESET = "preset_game_scene"

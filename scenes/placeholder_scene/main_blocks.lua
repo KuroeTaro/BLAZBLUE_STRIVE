@@ -3,25 +3,25 @@
 --   1. 在 scenes/placeholder_scene/blocks/ 下新建 <名字>.lua, 实现 preset/update/draw
 --   2. 把名字加进 block.lua 的 BLOCKS 表
 --   3. 占位场景里 kp+ / kp* 切换 block 调, 做完后把 block 移成正式 update_block
--- 正常玩家不会进入这里, 所以所有逻辑只在 DEV_MODE 生效
+-- 正常玩家不会进入这里, 所以所有逻辑只在 UNILIB._global.DEV_MODE 生效
 local GAME_MODE_KEY = {
     [0] = "kp0", [1] = "kp1", [2] = "kp2", [3] = "kp3",
     [4] = "kp4", [5] = "kp5",
 }
 
 local function placeholder_scene_enter_game_scene(mode)
-    GAME_MODE = mode
-    CHAR_SELECT_LR["L"] = 4
-    CHAR_SELECT_LR["R"] = 4
+    UNILIB._global.GAME_MODE = mode
+    UNILIB._global.CHAR_SELECT_LR["L"] = 4
+    UNILIB._global.CHAR_SELECT_LR["R"] = 4
     load_game_scene_prep()
     load_scene_prep_routine()
 end
 
 function update_placeholder_scene_main()
-    if not DEV_MODE then
+    if not UNILIB._global.DEV_MODE then
         return
     end
-    -- kp0..kp5: 以对应 GAME_MODE 进 game_scene
+    -- kp0..kp5: 以对应 UNILIB._global.GAME_MODE 进 game_scene
     for mode = 0,5 do
         if love.keyboard.isDown(GAME_MODE_KEY[mode]) then
             placeholder_scene_enter_game_scene(mode)

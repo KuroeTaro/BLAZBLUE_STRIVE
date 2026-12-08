@@ -18,13 +18,13 @@ function events_begin(frame)
     SIMULATION_EVENT_LIST[frame] = {}
 end
 function events_emit(event)
-    if not SIMULATION.capture_events then
+    if not UNILIB._global.SIMULATION.capture_events then
         return
     end
-    local list = SIMULATION_EVENT_LIST[SIMULATION.frame]
+    local list = SIMULATION_EVENT_LIST[UNILIB._global.SIMULATION.frame]
     if not list then
         list = {}
-        SIMULATION_EVENT_LIST[SIMULATION.frame] = list
+        SIMULATION_EVENT_LIST[UNILIB._global.SIMULATION.frame] = list
     end
     list[#list + 1] = event
 end
@@ -32,16 +32,16 @@ function events_play_sfx(sfx_obj)
     if not sfx_obj or not sfx_obj["audio"] then
         return
     end
-    SIMULATION.sfx_play_count = (SIMULATION.sfx_play_count or 0) + 1
+    UNILIB._global.SIMULATION.sfx_play_count = (UNILIB._global.SIMULATION.sfx_play_count or 0) + 1
     love.audio.stop(sfx_obj["audio"])
     love.audio.play(sfx_obj["audio"])
 end
 -- 确认到 frame: 播放 <= frame 的事件, 然后释放
 function events_confirm(frame)
-    if not frame or frame <= (SIMULATION.events_confirmed or 0) then
+    if not frame or frame <= (UNILIB._global.SIMULATION.events_confirmed or 0) then
         return
     end
-    for f = (SIMULATION.events_confirmed or 0) + 1,frame do
+    for f = (UNILIB._global.SIMULATION.events_confirmed or 0) + 1,frame do
         local list = SIMULATION_EVENT_LIST[f]
         if list then
             for i = 1,#list do
@@ -57,7 +57,7 @@ function events_confirm(frame)
             SIMULATION_EVENT_LIST[f] = nil
         end
     end
-    SIMULATION.events_confirmed = frame
+    UNILIB._global.SIMULATION.events_confirmed = frame
 end
 function events_discard_after(frame)
     for f in pairs(SIMULATION_EVENT_LIST) do

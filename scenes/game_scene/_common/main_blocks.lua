@@ -1,5 +1,5 @@
--- GAME_MODE 只使用 _scene_config 里的全局常量 GAME_MODE_*, 这里不再定义同义局部变量
--- 开发期: 断线超时后进占位场景(占位场景只有 DEV_MODE 能进, 正式版停在断连提示,
+-- UNILIB._global.GAME_MODE 只使用 _scene_config 里的全局常量 GAME_MODE_*, 这里不再定义同义局部变量
+-- 开发期: 断线超时后进占位场景(占位场景只有 UNILIB._global.DEV_MODE 能进, 正式版停在断连提示,
 -- 等新的 start_scene 做好后再接正式流程)
 function DEV_enter_placeholder_scene()
     if load_placeholder_scene_prep == nil then
@@ -35,7 +35,7 @@ local function update_game_scene_match_black_solid_pause_online()
     -- 黑屏期间只收包/推进握手, 不推进仿真
     update_game_scene_HUD_log(obj_HUD_game_scene_log)
     update_game_scene_network_poll()
-    if not NETWORK.net:started(love.timer.getTime()) then
+    if not UNILIB._global.NETWORK.net:started(love.timer.getTime()) then
         return
     end
     if SCENE_TIMER >= 5 then
@@ -54,7 +54,7 @@ local function update_game_scene_match_black_solid_pause_online()
     end
 end
 function update_game_scene_match_black_solid_pause()
-    if not game_mode_is_online() then
+    if not UNILIB._global.game_mode_is_online() then
         update_game_scene_match_black_solid_pause_offline()
     else
         update_game_scene_match_black_solid_pause_online()
@@ -66,7 +66,7 @@ end
 local function update_game_scene_match_animation_ease_in_online()
 end
 function update_game_scene_match_animation_ease_in()
-    if not game_mode_is_online() then
+    if not UNILIB._global.game_mode_is_online() then
         update_game_scene_match_animation_ease_in_offline()
     else
         update_game_scene_match_animation_ease_in_online()
@@ -78,7 +78,7 @@ end
 local function update_game_scene_match_animation_ease_out_online()
 end
 function update_game_scene_match_animation_ease_out()
-    if not game_mode_is_online() then
+    if not UNILIB._global.game_mode_is_online() then
         update_game_scene_match_animation_ease_out_offline()
     else
         update_game_scene_match_animation_ease_out_online()
@@ -127,7 +127,7 @@ local function update_game_scene_round_black_solid_ease_in_online()
     end
 end
 function update_game_scene_round_black_solid_ease_in()
-    if not game_mode_is_online() then
+    if not UNILIB._global.game_mode_is_online() then
         update_game_scene_round_black_solid_ease_in_offline()
     else
         update_game_scene_round_black_solid_ease_in_online()
@@ -139,7 +139,7 @@ end
 local function update_game_scene_round_black_solid_ease_out_online()
 end
 function update_game_scene_round_black_solid_ease_out()
-    if not game_mode_is_online() then
+    if not UNILIB._global.game_mode_is_online() then
         update_game_scene_round_black_solid_ease_out_offline()
     else
         update_game_scene_round_black_solid_ease_out_online()
@@ -330,7 +330,7 @@ local function update_game_scene_round_annoucer_ease_in_online()
     end
 end
 function update_game_scene_round_annoucer_ease_in()
-    if not game_mode_is_online() then
+    if not UNILIB._global.game_mode_is_online() then
         update_game_scene_round_annoucer_ease_in_offline()
     else
         update_game_scene_round_annoucer_ease_in_online()
@@ -342,7 +342,7 @@ end
 local function update_game_scene_round_annoucer_ease_out_online()
 end
 function update_game_scene_round_annoucer_ease_out()
-    if not game_mode_is_online() then
+    if not UNILIB._global.game_mode_is_online() then
         update_game_scene_round_annoucer_ease_out_offline()
     else
         update_game_scene_round_annoucer_ease_out_online()
@@ -351,15 +351,15 @@ end
 -- main_update
 -- 本地对战录制: 首帧启动 replay, 之后把本帧输入交给 replay
 function game_scene_replay_match_update()
-    if not game_mode_is_match() then
+    if not UNILIB._global.game_mode_is_match() then
         return
     end
     if not UNI_LIB.session.replay.is_active() then
         UNI_LIB.session.replay.start({
-            mode = GAME_MODE,
-            side = SIMULATION.local_side,
-            char_l = CHAR_SELECT_LR["L"],
-            char_r = CHAR_SELECT_LR["R"],
+            mode = UNILIB._global.GAME_MODE,
+            side = UNILIB._global.SIMULATION.local_side,
+            char_l = UNILIB._global.CHAR_SELECT_LR["L"],
+            char_r = UNILIB._global.CHAR_SELECT_LR["R"],
             stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
         })
         if not UNI_LIB.session.replay.is_active() then
@@ -380,7 +380,7 @@ local function update_game_scene_main_online()
     update_game_scene_network()
     update_game_scene_presentation()
     -- 超时断连: "已断连"提示显示满 NETWORK_LINK_TIMEOUT_HOLD 后, 开发者模式下自动离开场景
-    if DEV_MODE and NETWORK_LINK ~= nil and NETWORK_LINK.state == "timeout"
+    if UNILIB._global.DEV_MODE and NETWORK_LINK ~= nil and NETWORK_LINK.state == "timeout"
     and NETWORK_LINK.timeout_at ~= nil
     and not NETWORK_LINK.leaving
     and (love.timer.getTime() - NETWORK_LINK.timeout_at) >= NETWORK_LINK_TIMEOUT_HOLD then
@@ -395,16 +395,16 @@ local function update_game_scene_main_replay()
 end
 function update_game_scene_main()
     local switch = {
-        [GAME_MODE_OFFLINE_TRAINING] = update_game_scene_main_offline,
-        [GAME_MODE_OFFLINE_MATCH] = update_game_scene_main_offline,
-        [GAME_MODE_ONLINE_MATCH] = update_game_scene_main_online,
-        [GAME_MODE_ONLINE_TRAINING] = update_game_scene_main_online,
-        [GAME_MODE_REPLAY] = update_game_scene_main_replay,
-        [GAME_MODE_DEV_CASE] = update_game_scene_main_offline,
+        [UNILIB._global.GAME_MODE_OFFLINE_TRAINING] = update_game_scene_main_offline,
+        [UNILIB._global.GAME_MODE_OFFLINE_MATCH] = update_game_scene_main_offline,
+        [UNILIB._global.GAME_MODE_ONLINE_MATCH] = update_game_scene_main_online,
+        [UNILIB._global.GAME_MODE_ONLINE_TRAINING] = update_game_scene_main_online,
+        [UNILIB._global.GAME_MODE_REPLAY] = update_game_scene_main_replay,
+        [UNILIB._global.GAME_MODE_DEV_CASE] = update_game_scene_main_offline,
     }
-    local fn = switch[GAME_MODE]
+    local fn = switch[UNILIB._global.GAME_MODE]
     if fn == nil then
-        error("update_game_scene_main: 未定义的 GAME_MODE=" .. tostring(GAME_MODE))
+        error("update_game_scene_main: 未定义的 UNILIB._global.GAME_MODE=" .. tostring(UNILIB._global.GAME_MODE))
     end
     fn()
 end
@@ -437,7 +437,7 @@ function update_game_scene_core()
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
     -- 训练模式功能 用来设置开局位置的快捷按钮
-    if game_mode_is_training() and DEV_DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
+    if UNILIB._global.game_mode_is_training() and DEV_DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
     and DEV_DEBUG_TRAINNING_TOGGLE then
         SCENE_TIMER = 5
         common_game_scene_init_chars_trainning()
@@ -453,7 +453,7 @@ function update_game_scene_core()
     common_game_scene_update_input_sys_direction(char_LP,char_RP)
     common_game_scene_update_input_sys_direction(char_RP,char_LP)
     -- 开发者训练模式功能 设置防御和受身
-    if game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_TOGGLE then
+    if UNILIB._global.game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_TOGGLE then
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["up"] = "Released"
@@ -478,7 +478,7 @@ function update_game_scene_core()
     -- -> uncommon_countdown -> uncommon_state_application(current_frame_by_character_update) -> actual_use(apply_on_objects_intercation)
     update_game_scene_char()
     -- 开发者训练模式功能 设置防御
-    if game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_TOGGLE then
+    if UNILIB._global.game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_TOGGLE then
         if DEV_DEBUG_TRAINNING_BLOCK ~= 0 and obj_char_game_scene_char_RP["hurt_state_target"] == "idle" then
             if DEV_DEBUG_TRAINNING_HEIGHT == 2 then
                 obj_char_game_scene_char_RP["direction_input"] = 1
@@ -655,7 +655,7 @@ function update_game_scene_core()
             common_update_game_scene_char_throw_clash()
         end
         -- 开发者训练模式功能 拆投
-        if (game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_THROW_CLASH
+        if (UNILIB._global.game_mode_dev_training_active() and DEV_DEBUG_TRAINNING_THROW_CLASH
         and DEV_DEBUG_TRAINNING_TOGGLE) then
             if (char_LP["state"] == "throw_testing" and char_RP["state"] == "throw_tested") then
                 char_LP["state"] = "throw_teched"
@@ -763,13 +763,13 @@ function update_game_scene_core()
     update_game_scene_stage()
     -- HUD 是表现层, 在 update_game_scene_presentation 里更新(不参与回滚)
     -- 更新角色DEBUG信息(只在开发者模式; 两端构建相同 => 推进一致, 不影响回滚)
-    if DEV_MODE then
+    if UNILIB._global.DEV_MODE then
         DEV_debug_game_scene_dev_frame_update(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     end
 end
 function update_game_scene_wallbreak()
     local obj_stage_main = obj_stage_game_scene_main
-    if game_mode_dev_training_active()
+    if UNILIB._global.game_mode_dev_training_active()
     and DEV_DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
     and DEV_DEBUG_TRAINNING_TOGGLE then
         SCENE_TIMER = 5
@@ -796,13 +796,13 @@ function update_game_scene_presentation_offline()
 end
 function update_game_scene_presentation_online()
     -- 表现层不允许消耗判定随机流
-    local prev_mode = SIMULATION.rng_mode
-    SIMULATION.rng_mode = "fx"
+    local prev_mode = UNILIB._global.SIMULATION.rng_mode
+    UNILIB._global.SIMULATION.rng_mode = "fx"
     update_game_scene_HUD()
-    SIMULATION.rng_mode = prev_mode
+    UNILIB._global.SIMULATION.rng_mode = prev_mode
 end
 function update_game_scene_presentation()
-    if not game_mode_is_online() then
+    if not UNILIB._global.game_mode_is_online() then
         update_game_scene_presentation_offline()
     else
         update_game_scene_presentation_online()
@@ -1340,7 +1340,7 @@ function update_game_scene_HUD_overdrive_timer(obj_char,timer_obj)
     if this_function then this_function() end
 end
 function update_game_scene_HUD_log(obj)
-    if not game_mode_is_online() then
+    if not UNILIB._global.game_mode_is_online() then
         return
     end
     -- 目标: 只在 main 显示; connected 隐藏, reconnecting/重同步显示 0, timeout 显示 1

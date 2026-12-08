@@ -1,9 +1,9 @@
--- 开发者选项: 只有 DEV_MODE 才加载(见 __UNILIB/dev/options.lua)
-if DEV_MODE then
+-- 开发者选项: 只有 UNILIB._global.DEV_MODE 才加载(见 __UNILIB/dev/options.lua)
+if UNILIB._global.DEV_MODE then
     require("__UNILIB.dev.options")
 end
 -- 按帧号索引的输入缓冲: 20 条指令压成 20 bit
--- 输入只允许从 SIMULATION.input[side][frame] 读, 仿真内部不再读键盘
+-- 输入只允许从 UNILIB._global.SIMULATION.input[side][frame] 读, 仿真内部不再读键盘
 local input_bit = require("bit")
 local input_table_to_bits
 local input_bits_to_table
@@ -57,30 +57,30 @@ function input_trace_push(frame,bits_l,bits_r)
     -- 把某一帧的输入写进全局 0/1 表, 并推进输入边沿状态机
     -- 回滚重算时这一步必须重放, 所以 STATE 也在快照根集里
     -- 输入轨迹环形缓冲(最近 300 帧), 用 kp0 落盘排查 hold 抖动
-    if SIMULATION.resimulating then
+    if UNILIB._global.SIMULATION.resimulating then
         return
     end
-    SIMULATION.input_trace = SIMULATION.input_trace or {}
-    local t = SIMULATION.input_trace
+    UNILIB._global.SIMULATION.input_trace = UNILIB._global.SIMULATION.input_trace or {}
+    local t = UNILIB._global.SIMULATION.input_trace
     local st = INPUT_SYS_CURRENT_COMMAND_STATE
     t[#t + 1] = string.format("f=%d side=%s local=%s %s %s L_right=%s L_left=%s R_right=%s R_left=%s prevR=%s",
         frame, tostring((NETWORK_OPTIONS and NETWORK_OPTIONS.side or "?")),
-        tostring(SIMULATION.local_side), tostring(bits_l), tostring(bits_r),
+        tostring(UNILIB._global.SIMULATION.local_side), tostring(bits_l), tostring(bits_r),
         tostring(st["L"]["right"]), tostring(st["L"]["left"]),
         tostring(st["R"]["right"]), tostring(st["R"]["left"]),
-        tostring(SIMULATION.input["R"][frame - 1]))
+        tostring(UNILIB._global.SIMULATION.input["R"][frame - 1]))
     while #t > TRACE_MAX do
         table.remove(t,1)
     end
 end
 function input_clear()
-    SIMULATION.input = {L = {}, R = {}}
+    UNILIB._global.SIMULATION.input = {L = {}, R = {}}
 end
 function input_set(side,frame,bits)
-    SIMULATION.input[side][frame] = input_bit.tobit(bits)
+    UNILIB._global.SIMULATION.input[side][frame] = input_bit.tobit(bits)
 end
 function input_get(side,frame)
-    local bits = SIMULATION.input[side][frame]
+    local bits = UNILIB._global.SIMULATION.input[side][frame]
     if bits ~= nil then
         return bits
     end
@@ -89,7 +89,7 @@ function input_get(side,frame)
     local lo = frame - 64
     if lo < 0 then lo = 0 end
     for g = frame - 1,lo,-1 do
-        local b = SIMULATION.input[side][g]
+        local b = UNILIB._global.SIMULATION.input[side][g]
         if b ~= nil then
             return b
         end
@@ -105,7 +105,7 @@ end
 function input_sample_local(side,frame)
     if NETWORK_OPTIONS.bot ~= nil then
         local bits = input_bot_bits(side,frame)
-        SIMULATION.input[side][frame] = bits
+        UNILIB._global.SIMULATION.input[side][frame] = bits
         return bits
     end
     local command = {}
@@ -117,7 +117,7 @@ function input_sample_local(side,frame)
         get_input_sys_current_command(command,controller)
     end
     local bits = input_table_to_bits(command)
-    SIMULATION.input[side][frame] = bits
+    UNILIB._global.SIMULATION.input[side][frame] = bits
     return bits
 end
 function input_apply(frame)
@@ -127,17 +127,17 @@ function input_apply(frame)
         if frame >= 0 then
             bits = input_get(side,frame)
         end
-        if game_mode_is_online() then
-            NETWORK.net:note_used(side,frame,bits)
+        if UNILIB._global.game_mode_is_online() then
+            UNILIB._global.NETWORK.net:note_used(side,frame,bits)
         end
-        if DEV_MODE then
+        if UNILIB._global.DEV_MODE then
             local dev_o = UNI_LIB.dev.options
             if dev_o ~= nil and dev_o.inputlog
             and frame >= dev_o.inputlog_from
             and frame <= dev_o.inputlog_to then
                 print(string.format("[use] side=%s f=%d bits=%s stored=%s",
                     side, frame, tostring(bits),
-                    tostring(SIMULATION.input[side][frame])))
+                    tostring(UNILIB._global.SIMULATION.input[side][frame])))
             end
         end
         local command = INPUT_SYS_CURRENT_COMMAND[side]
@@ -146,27 +146,27 @@ function input_apply(frame)
         if side == "L" then trace_l = bits else trace_r = bits end
     end
     input_trace_push(frame,trace_l or 0,trace_r or 0)
-    if DEV_MODE then
+    if UNILIB._global.DEV_MODE then
         if UNI_LIB.dev.options ~= nil and UNI_LIB.dev.options.inputdump then
-            SIMULATION.input_use = SIMULATION.input_use or {}
-            SIMULATION.input_use[#SIMULATION.input_use + 1] =
+            UNILIB._global.SIMULATION.input_use = UNILIB._global.SIMULATION.input_use or {}
+            UNILIB._global.SIMULATION.input_use[#UNILIB._global.SIMULATION.input_use + 1] =
                 string.format("%d %s %s", frame, tostring(trace_l or 0), tostring(trace_r or 0))
             if frame % 600 == 0 then
                 love.filesystem.write("inputs_" ..
                     tostring(NETWORK_OPTIONS and NETWORK_OPTIONS.side or "?") .. ".txt",
-                    table.concat(SIMULATION.input_use,"\n"))
+                    table.concat(UNILIB._global.SIMULATION.input_use,"\n"))
             end
         end
     end
 end
 function dump_input_trace()
-    if SIMULATION.input_trace == nil then
+    if UNILIB._global.SIMULATION.input_trace == nil then
         return false
     end
-    local text = table.concat(SIMULATION.input_trace,"\n")
+    local text = table.concat(UNILIB._global.SIMULATION.input_trace,"\n")
     love.filesystem.write("input_trace_" ..
         tostring((NETWORK_OPTIONS and NETWORK_OPTIONS.side or "?")) .. ".txt",text)
-    print("[network] input trace written, lines=" .. tostring(#SIMULATION.input_trace))
+    print("[network] input trace written, lines=" .. tostring(#UNILIB._global.SIMULATION.input_trace))
     return true
 end
 local I = {

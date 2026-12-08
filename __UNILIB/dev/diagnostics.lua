@@ -20,11 +20,11 @@ local function dump_value(lines,prefix,v,depth)
 end
 local function snapshot_lines(world)
     local lines = {}
-    for i,name in ipairs(NETWORK.root_object_names) do
+    for i,name in ipairs(UNILIB._global.NETWORK.root_object_names) do
         dump_value(lines,name,world.objs[i] or {},0)
     end
-    for i = 1,#NETWORK.root_scalar_names do
-        local name = NETWORK.root_scalar_names[i]
+    for i = 1,#UNILIB._global.NETWORK.root_scalar_names do
+        local name = UNILIB._global.NETWORK.root_scalar_names[i]
         lines[#lines + 1] = name .. "=" .. tostring(world.scalars[name])
     end
     for _,side in ipairs({"L","R"}) do
@@ -41,12 +41,12 @@ local function snapshot_lines(world)
     return lines
 end
 local function dump_snapshot(frame,side)
-    local world = NETWORK.snapshot[frame]
+    local world = UNILIB._global.NETWORK.snapshot[frame]
     if world == nil then
         return false
     end
     local lines = snapshot_lines(world)
-    for i,name in ipairs(NETWORK.root_object_names) do
+    for i,name in ipairs(UNILIB._global.NETWORK.root_object_names) do
         lines[#lines + 1] = string.format("HASHROOT.%s=%d", name,
             UNI_LIB.session.state.hash_obj(world.objs[i] or {}))
         if O.pairhash then
@@ -67,15 +67,15 @@ local function dump_snapshot(frame,side)
 end
 local function state_dump(frame,side)
     local lines = {}
-    for i = 1,#NETWORK.root_object_names do
-        local name = NETWORK.root_object_names[i]
+    for i = 1,#UNILIB._global.NETWORK.root_object_names do
+        local name = UNILIB._global.NETWORK.root_object_names[i]
         local obj = _G[name]
         if obj ~= nil then
             dump_value(lines,name,obj,0)
         end
     end
-    for i = 1,#NETWORK.root_scalar_names do
-        local nm = NETWORK.root_scalar_names[i]
+    for i = 1,#UNILIB._global.NETWORK.root_scalar_names do
+        local nm = UNILIB._global.NETWORK.root_scalar_names[i]
         lines[#lines + 1] = nm .. "=" .. tostring(_G[nm])
     end
     for _,sd in ipairs({"L","R"}) do
@@ -87,36 +87,36 @@ local function state_dump(frame,side)
         end
     end
     for f = frame - 6,frame + 6 do
-        lines[#lines + 1] = string.format("input.L.%d=%s",f,tostring(SIMULATION.input["L"][f]))
-        lines[#lines + 1] = string.format("input.R.%d=%s",f,tostring(SIMULATION.input["R"][f]))
-        if NETWORK.net ~= nil then
-            lines[#lines + 1] = string.format("used.%d=%s",f,tostring(NETWORK.net.used[f]))
-            lines[#lines + 1] = string.format("remote.%d=%s",f,tostring(NETWORK.net.remote_inputs[f]))
+        lines[#lines + 1] = string.format("input.L.%d=%s",f,tostring(UNILIB._global.SIMULATION.input["L"][f]))
+        lines[#lines + 1] = string.format("input.R.%d=%s",f,tostring(UNILIB._global.SIMULATION.input["R"][f]))
+        if UNILIB._global.NETWORK.net ~= nil then
+            lines[#lines + 1] = string.format("used.%d=%s",f,tostring(UNILIB._global.NETWORK.net.used[f]))
+            lines[#lines + 1] = string.format("remote.%d=%s",f,tostring(UNILIB._global.NETWORK.net.remote_inputs[f]))
         end
     end
-    lines[#lines + 1] = "rng=" .. tostring(SIMULATION.sim_rng.s)
+    lines[#lines + 1] = "rng=" .. tostring(UNILIB._global.SIMULATION.sim_rng.s)
     table.sort(lines)
     love.filesystem.write("state_" .. side .. ".txt",table.concat(lines,"\n"))
     print(string.format("[net] state dump frame=%d side=%s lines=%d",frame,side,#lines))
 end
 local function hash_roots_live()
     local res = {}
-    for i = 1,#NETWORK.root_object_names do
-        local name = NETWORK.root_object_names[i]
+    for i = 1,#UNILIB._global.NETWORK.root_object_names do
+        local name = UNILIB._global.NETWORK.root_object_names[i]
         local obj = _G[name]
         if obj ~= nil then
             res[name] = UNI_LIB.session.state.hash_obj(obj)
         end
     end
-    for i = 1,#NETWORK.root_scalar_names do
-        local name = NETWORK.root_scalar_names[i]
+    for i = 1,#UNILIB._global.NETWORK.root_scalar_names do
+        local name = UNILIB._global.NETWORK.root_scalar_names[i]
         local v = _G[name]
         if type(v) == "number" then
             res[name] = v
         end
     end
-    if SIMULATION.sim_rng ~= nil then
-        res["sim_rng"] = SIMULATION.sim_rng.s
+    if UNILIB._global.SIMULATION.sim_rng ~= nil then
+        res["sim_rng"] = UNILIB._global.SIMULATION.sim_rng.s
     end
     for _,side in ipairs({"L","R"}) do
         local char = UNI_LIB.session.side_char(side)
@@ -134,9 +134,9 @@ end
 function after_step(frame)
     if O.inputlog and frame >= O.inputlog_from and frame <= O.inputlog_to then
         print(string.format("[in] f=%d L=%s R=%s confirmed=%s cmdR_right=%s cmdR_left=%s",
-            frame, tostring(SIMULATION.input["L"][frame]),
-            tostring(SIMULATION.input["R"][frame]),
-            tostring(NETWORK.net and NETWORK.net.confirmed),
+            frame, tostring(UNILIB._global.SIMULATION.input["L"][frame]),
+            tostring(UNILIB._global.SIMULATION.input["R"][frame]),
+            tostring(UNILIB._global.NETWORK.net and UNILIB._global.NETWORK.net.confirmed),
             tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"]),
             tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"])))
     end
@@ -144,21 +144,21 @@ end
 -- 快照生成前: 指定帧快照/状态转储 + 角色字段快照
 function before_snapshot(frame)
     if O.snapdump_frame ~= nil
-    and frame == O.snapdump_frame + (NETWORK.max_snapshot or 10) - 1
-    and NETWORK.snap_dumped ~= true then
-        NETWORK.snap_dumped = dump_snapshot(O.snapdump_frame, NETWORK_OPTIONS.side)
+    and frame == O.snapdump_frame + (UNILIB._global.NETWORK.max_snapshot or 10) - 1
+    and UNILIB._global.NETWORK.snap_dumped ~= true then
+        UNILIB._global.NETWORK.snap_dumped = dump_snapshot(O.snapdump_frame, NETWORK_OPTIONS.side)
     end
     if O.statedump_frame ~= nil and frame == O.statedump_frame
-    and (NETWORK.net == nil or (NETWORK.net.confirmed or 0) >= frame) then
+    and (UNILIB._global.NETWORK.net == nil or (UNILIB._global.NETWORK.net.confirmed or 0) >= frame) then
         state_dump(frame, NETWORK_OPTIONS.side)
     end
     if O.chardump_frame ~= nil
-    and frame == O.chardump_frame + (NETWORK.max_snapshot or 10) then
-        local world = NETWORK.snapshot[O.chardump_frame]
+    and frame == O.chardump_frame + (UNILIB._global.NETWORK.max_snapshot or 10) then
+        local world = UNILIB._global.NETWORK.snapshot[O.chardump_frame]
         if world ~= nil then
             local out = {}
             local index = {}
-            for i,name in ipairs(NETWORK.root_object_names) do
+            for i,name in ipairs(UNILIB._global.NETWORK.root_object_names) do
                 index[name] = i
             end
             for _,side in ipairs({"L","R"}) do
@@ -191,13 +191,13 @@ function before_snapshot(frame)
 end
 -- 每 60 帧: rootdump / snap_autodump
 function gc_per60(f)
-    local world = NETWORK.snapshot[f]
+    local world = UNILIB._global.NETWORK.snapshot[f]
     if world == nil then
         return
     end
     if O.rootdump then
         local out = {}
-        for i,name in ipairs(NETWORK.root_object_names) do
+        for i,name in ipairs(UNILIB._global.NETWORK.root_object_names) do
             out[#out + 1] = string.format("%s=%08X", name,
                 UNI_LIB.session.state.hash_obj(world.objs[i] or {}) % 4294967296)
         end
@@ -221,17 +221,17 @@ function gc_per60(f)
 end
 -- 每帧 GC 前: 逐帧 hash / 指定区间快照 / 最终输入
 function gc(f)
-    if NETWORK.snapshot[f] == nil then
+    if UNILIB._global.NETWORK.snapshot[f] == nil then
         return
     end
     if O.framehash then
-        NETWORK.framehash = NETWORK.framehash or {}
-        NETWORK.framehash[#NETWORK.framehash + 1] = string.format("%d %d", f,
-            math.floor(UNI_LIB.session.hash_snapshot(NETWORK.snapshot[f])) % 4294967296)
-        if #NETWORK.framehash % 200 == 0 then
+        UNILIB._global.NETWORK.framehash = UNILIB._global.NETWORK.framehash or {}
+        UNILIB._global.NETWORK.framehash[#UNILIB._global.NETWORK.framehash + 1] = string.format("%d %d", f,
+            math.floor(UNI_LIB.session.hash_snapshot(UNILIB._global.NETWORK.snapshot[f])) % 4294967296)
+        if #UNILIB._global.NETWORK.framehash % 200 == 0 then
             love.filesystem.write("framehash_" ..
                 tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
-                table.concat(NETWORK.framehash,"\n"))
+                table.concat(UNILIB._global.NETWORK.framehash,"\n"))
         end
     end
     if O.snapdump_from ~= nil and O.snapdump_to ~= nil
@@ -247,29 +247,29 @@ function gc(f)
         end
     end
     if O.inputdump then
-        NETWORK.input_final = NETWORK.input_final or {}
-        NETWORK.input_final[#NETWORK.input_final + 1] = string.format("%d %s %s", f,
-            tostring(SIMULATION.input["L"][f]), tostring(SIMULATION.input["R"][f]))
+        UNILIB._global.NETWORK.input_final = UNILIB._global.NETWORK.input_final or {}
+        UNILIB._global.NETWORK.input_final[#UNILIB._global.NETWORK.input_final + 1] = string.format("%d %s %s", f,
+            tostring(UNILIB._global.SIMULATION.input["L"][f]), tostring(UNILIB._global.SIMULATION.input["R"][f]))
         love.filesystem.write("inputsf_" ..
             tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
-            table.concat(NETWORK.input_final,"\n"))
+            table.concat(UNILIB._global.NETWORK.input_final,"\n"))
     end
 end
 -- desync 确认时: 落盘该帧 root hash 与输入信息
 function on_desync(f)
     local lines = {
         string.format("f=%d", f),
-        "inpL=" .. tostring(SIMULATION.input["L"][f]),
-        "inpR=" .. tostring(SIMULATION.input["R"][f]),
-        "usedR=" .. tostring(NETWORK.net.used and NETWORK.net.used[f]),
-        "remR=" .. tostring(NETWORK.net.remote_inputs and NETWORK.net.remote_inputs[f]),
-        "confirmed=" .. tostring(NETWORK.confirmed_frame),
-        "toofar=" .. tostring(NETWORK.rollback_too_far or 0),
-        "rbfail=" .. tostring(NETWORK.rollback_fail or 0),
+        "inpL=" .. tostring(UNILIB._global.SIMULATION.input["L"][f]),
+        "inpR=" .. tostring(UNILIB._global.SIMULATION.input["R"][f]),
+        "usedR=" .. tostring(UNILIB._global.NETWORK.net.used and UNILIB._global.NETWORK.net.used[f]),
+        "remR=" .. tostring(UNILIB._global.NETWORK.net.remote_inputs and UNILIB._global.NETWORK.net.remote_inputs[f]),
+        "confirmed=" .. tostring(UNILIB._global.NETWORK.confirmed_frame),
+        "toofar=" .. tostring(UNILIB._global.NETWORK.rollback_too_far or 0),
+        "rbfail=" .. tostring(UNILIB._global.NETWORK.rollback_fail or 0),
     }
     love.filesystem.write("desyncinput_" .. f .. "_" ..
         tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(lines,"\n"))
-    local rh = NETWORK.root_hash[f]
+    local rh = UNILIB._global.NETWORK.root_hash[f]
     if rh ~= nil then
         local out = {}
         for k,v in pairs(rh) do

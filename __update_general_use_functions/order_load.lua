@@ -25,10 +25,10 @@ function run_table_order_load()
         local step_name = require_queue_step()
         DEV_DEBUG_REQUIRE_QUEUE_STEP = false
         step_time = love.timer.getTime() - step_time
-        if DEV_MODE then
+        if UNILIB._global.DEV_MODE then
             DEV_DEBUG_ORDER_LOAD_LAST_STEP = string.format("require_queue %s %.2fms",step_name,step_time*1000)
             DEV_DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEV_DEBUG_UPDATE_COUNT
-            if DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+            if UNILIB._global.DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
                 print("[require_queue] " .. string.format("%-62s %.2fms",step_name,step_time*1000))
             end
         end
@@ -67,7 +67,7 @@ function run_table_order_load()
                     end
                     ASSET_DATA[i]["__text"] = nil
                 end
-                if DEV_MODE then
+                if UNILIB._global.DEV_MODE then
                     print(string.format("[thread] %2d %-56s %.2fs",i,THREAD_TABLE[i],now - THREAD_START_TIME[i]))
                 end
             end
@@ -97,10 +97,10 @@ function run_table_order_load()
         local step_time = love.timer.getTime()
         local step_name = warm_up_queue_step()
         step_time = love.timer.getTime() - step_time
-        if DEV_MODE then
+        if UNILIB._global.DEV_MODE then
             DEV_DEBUG_ORDER_LOAD_LAST_STEP = string.format("warm_up %s %.2fms",step_name,step_time*1000)
             DEV_DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEV_DEBUG_UPDATE_COUNT
-            if DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+            if UNILIB._global.DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
                 print("[warm_up] " .. string.format("%-62s %.2fms",step_name,step_time*1000))
             end
         end
@@ -121,7 +121,7 @@ function run_table_order_load()
             _G[ORDER_LOAD_TABLE[i]](load_order)
             warm_up_record_end()
             step_time = love.timer.getTime() - step_time
-            if DEV_MODE then
+            if UNILIB._global.DEV_MODE then
                 debug_order_load_timing_record(i,load_order,step_time)
             end
             CURRENT_ORDER_TABLE[i] = CURRENT_ORDER_TABLE[i] + 1
@@ -129,7 +129,7 @@ function run_table_order_load()
                 CURRENT_ORDER_TABLE[i] = 0
                 LOAD_ONCE_TABLE[i] = true
                 LOADING_FUNCTION_AMOUNT = LOADING_FUNCTION_AMOUNT - 1
-                if DEV_MODE and LOADING_FUNCTION_AMOUNT == 0 then
+                if UNILIB._global.DEV_MODE and LOADING_FUNCTION_AMOUNT == 0 then
                     debug_order_load_timing_summary()
                 end
             end
@@ -143,7 +143,7 @@ end
 function common_read_text(path)
     local text = FILE_TEXT_CACHE[path]
     if text == nil then
-        if DEV_MODE then
+        if UNILIB._global.DEV_MODE then
             print("[text] 没有预读,主线程读盘: " .. path)
         end
         text = love.filesystem.read(path)
@@ -151,7 +151,7 @@ function common_read_text(path)
     return text
 end
 -- ---------------- 加载计时(调试用) ----------------
--- require 计时:main.lua 在 DEV_MODE 打开时把全局 require 换成这个,超过阈值的模块打印出来:
+-- require 计时:main.lua 在 UNILIB._global.DEV_MODE 打开时把全局 require 换成这个,超过阈值的模块打印出来:
 --     [require] scenes.game_scene.characters.TRM.left            85.20ms
 -- 嵌套 require 时外层的时间包含里层;require 队列里的那一项由 run_table_order_load 打印,这里不重复打印
 function debug_wrap_require()
@@ -164,7 +164,7 @@ function debug_wrap_require()
         local start_time = love.timer.getTime()
         module = original_require(name)
         local spend_time = love.timer.getTime() - start_time
-        if DEV_MODE and spend_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD and not DEV_DEBUG_REQUIRE_QUEUE_STEP then
+        if UNILIB._global.DEV_MODE and spend_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD and not DEV_DEBUG_REQUIRE_QUEUE_STEP then
             print(string.format("[require] %-56s %.2fms",name,spend_time*1000))
         end
         return module
@@ -185,7 +185,7 @@ function debug_wrap_slow_call_functions()
                 local result_1,result_2,result_3,result_4 = original(...)
                 local spend_time = love.timer.getTime() - start_time
                 debug_slow_call_depth = depth - 1
-                if DEV_MODE and spend_time > DEV_DEBUG_SLOW_CALL_THRESHOLD then
+                if UNILIB._global.DEV_MODE and spend_time > DEV_DEBUG_SLOW_CALL_THRESHOLD then
                     print(string.format(
                         "[call] 深度 %d %8.2fms  %s",
                         depth,spend_time*1000,name
@@ -198,7 +198,7 @@ function debug_wrap_slow_call_functions()
         end
     end
 end
--- 慢绘制探针:main.lua 在 DEV_MODE 打开时调用,把 love.graphics.draw / rectangle 包一层,
+-- 慢绘制探针:main.lua 在 UNILIB._global.DEV_MODE 打开时调用,把 love.graphics.draw / rectangle 包一层,
 -- 单次调用超过阈值就打印当时的绘制状态,用来找「第一次用某个招式卡一下」到底卡在哪个资源上:
 --     [draw] 35.20ms SpriteBatch 4096x2048 纹理:order_load_game_scene_char_LP_frames[37] shader:默认 blend:add 目标:屏幕
 -- 驱动的延迟工作(编译 shader 变体 / 让纹理常驻显存)一般在 draw call 提交时发生,会算进这一次调用;
@@ -230,7 +230,7 @@ function debug_wrap_draw()
         local start_time = love.timer.getTime()
         original_draw(drawable,...)
         local spend_time = love.timer.getTime() - start_time
-        if DEV_MODE and spend_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+        if UNILIB._global.DEV_MODE and spend_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
             local texture = drawable
             if drawable:typeOf("SpriteBatch") or drawable:typeOf("Mesh") or drawable:typeOf("ParticleSystem") then
                 texture = drawable:getTexture()
@@ -242,7 +242,7 @@ function debug_wrap_draw()
         local start_time = love.timer.getTime()
         original_rectangle(...)
         local spend_time = love.timer.getTime() - start_time
-        if DEV_MODE and spend_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+        if UNILIB._global.DEV_MODE and spend_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
             describe(nil,spend_time,"rectangle")
         end
     end
@@ -252,7 +252,7 @@ function debug_order_load_timing_record(i,load_order,step_time)
     DEV_DEBUG_ORDER_LOAD_LAST_STEP = string.format("%s[%d] %.2fms",name,load_order,step_time*1000)
     DEV_DEBUG_ORDER_LOAD_LAST_STEP_FRAME = DEV_DEBUG_UPDATE_COUNT
     DEV_DEBUG_ORDER_LOAD_TOTAL[i] = (DEV_DEBUG_ORDER_LOAD_TOTAL[i] or 0) + step_time
-    if DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
+    if UNILIB._global.DEV_MODE and step_time > DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD then
         print("[order_load] " .. DEV_DEBUG_ORDER_LOAD_LAST_STEP)
     end
 end

@@ -314,9 +314,9 @@ function state_machine_UI_char_select_scene_char_select_ease(obj,obj_char,obj_te
                 play_obj_audio(audio_SFX_char_select_scene_left_1)
                 obj["ease_state"] = "ease_out"
                 common_char_select_scene_reset_char_text_ease_out(obj_char,obj_text,obj_icon_cover,input_id)
-                CHAR_SELECT_LR[input_id] = CHAR_SELECT_LR[input_id] - 1
-                if CHAR_SELECT_LR[input_id] == 0 then
-                    CHAR_SELECT_LR[input_id] = 8
+                UNILIB._global.CHAR_SELECT_LR[input_id] = UNILIB._global.CHAR_SELECT_LR[input_id] - 1
+                if UNILIB._global.CHAR_SELECT_LR[input_id] == 0 then
+                    UNILIB._global.CHAR_SELECT_LR[input_id] = 8
                 end
                 init_point_linear_anim_with(
                     obj_char,anim_UI_point_linear_char_select_scene_char_select_char_ease_out_x
@@ -330,9 +330,9 @@ function state_machine_UI_char_select_scene_char_select_ease(obj,obj_char,obj_te
                 play_obj_audio(audio_SFX_char_select_scene_right_1)
                 obj["ease_state"] = "ease_out"
                 common_char_select_scene_reset_char_text_ease_out(obj_char,obj_text,obj_icon_cover,input_id)
-                CHAR_SELECT_LR[input_id] = CHAR_SELECT_LR[input_id] + 1
-                if CHAR_SELECT_LR[input_id] == 9 then
-                    CHAR_SELECT_LR[input_id] = 1
+                UNILIB._global.CHAR_SELECT_LR[input_id] = UNILIB._global.CHAR_SELECT_LR[input_id] + 1
+                if UNILIB._global.CHAR_SELECT_LR[input_id] == 9 then
+                    UNILIB._global.CHAR_SELECT_LR[input_id] = 1
                 end
                 init_point_linear_anim_with(
                     obj_char,anim_UI_point_linear_char_select_scene_char_select_char_ease_out_x
@@ -364,7 +364,7 @@ function state_machine_UI_char_select_scene_char_select_ease(obj,obj_char,obj_te
             then
                 obj["ease_state"] = "ease_in"
                 common_char_select_scene_reset_char_text_ease_in(obj_char,obj_text,obj_icon_cover,input_id)
-                obj[8] = CHAR_SELECT_LR[input_id]
+                obj[8] = UNILIB._global.CHAR_SELECT_LR[input_id]
                 init_point_linear_anim_with(
                     obj_char,anim_UI_point_linear_char_select_scene_char_select_char_ease_in_x
                 )
@@ -377,9 +377,9 @@ function state_machine_UI_char_select_scene_char_select_ease(obj,obj_char,obj_te
                 play_obj_audio(audio_SFX_char_select_scene_left_1)
                 obj["ease_state"] = "ease_out"
                 common_char_select_scene_reset_char_text_ease_out(obj_char,obj_text,obj_icon_cover,input_id)
-                CHAR_SELECT_LR[input_id] = CHAR_SELECT_LR[input_id] - 1
-                if CHAR_SELECT_LR[input_id] == 0 then
-                    CHAR_SELECT_LR[input_id] = 8
+                UNILIB._global.CHAR_SELECT_LR[input_id] = UNILIB._global.CHAR_SELECT_LR[input_id] - 1
+                if UNILIB._global.CHAR_SELECT_LR[input_id] == 0 then
+                    UNILIB._global.CHAR_SELECT_LR[input_id] = 8
                 end
                 init_point_linear_anim_with(
                     obj_char,anim_UI_point_linear_char_select_scene_char_select_char_ease_out_x
@@ -393,9 +393,9 @@ function state_machine_UI_char_select_scene_char_select_ease(obj,obj_char,obj_te
                 play_obj_audio(audio_SFX_char_select_scene_right_1)
                 obj["ease_state"] = "ease_out"
                 common_char_select_scene_reset_char_text_ease_out(obj_char,obj_text,obj_icon_cover,input_id)
-                CHAR_SELECT_LR[input_id] = CHAR_SELECT_LR[input_id] + 1
-                if CHAR_SELECT_LR[input_id] == 9 then
-                    CHAR_SELECT_LR[input_id] = 1
+                UNILIB._global.CHAR_SELECT_LR[input_id] = UNILIB._global.CHAR_SELECT_LR[input_id] + 1
+                if UNILIB._global.CHAR_SELECT_LR[input_id] == 9 then
+                    UNILIB._global.CHAR_SELECT_LR[input_id] = 1
                 end
                 init_point_linear_anim_with(
                     obj_char,anim_UI_point_linear_char_select_scene_char_select_char_ease_out_x
@@ -417,10 +417,10 @@ function state_machine_UI_char_select_scene_char_select_bar_mark_select(obj,obj_
             then
                 play_obj_audio(audio_SFX_char_select_scene_up_1)
                 obj_bar_mark["state"] = "up_twitch"
-                if CONTROL_METHOD[input_id] == 1 then
+                if UNILIB._global.CONTROL_METHOD[input_id] == 1 then
                     local side_table = {["L"] = 469,["R"] = 699}
                     obj_bar_mark[2] = side_table[input_id]
-                    CONTROL_METHOD[input_id] = 0
+                    UNILIB._global.CONTROL_METHOD[input_id] = 0
                 end
                 init_point_linear_anim_with(
                     obj_bar_mark,anim_UI_point_linear_char_select_scene_bar_mark_up_y
@@ -430,10 +430,10 @@ function state_machine_UI_char_select_scene_char_select_bar_mark_select(obj,obj_
             then
                 play_obj_audio(audio_SFX_char_select_scene_down_1)
                 obj_bar_mark["state"] = "down_twitch"
-                if CONTROL_METHOD[input_id] == 0 then
+                if UNILIB._global.CONTROL_METHOD[input_id] == 0 then
                     local side_table = {["L"] = 509,["R"] = 739}
                     obj_bar_mark[2] = side_table[input_id]
-                    CONTROL_METHOD[input_id] = 1
+                    UNILIB._global.CONTROL_METHOD[input_id] = 1
                 end
                 init_point_linear_anim_with(
                     obj_bar_mark,anim_UI_point_linear_char_select_scene_bar_mark_down_y
@@ -453,10 +453,10 @@ function state_machine_UI_char_select_scene_char_select_bar_mark_select(obj,obj_
             then
                 play_obj_audio(audio_SFX_char_select_scene_up_1)
                 obj_bar_mark["state"] = "up_twitch"
-                if CONTROL_METHOD[input_id] == 1 then
+                if UNILIB._global.CONTROL_METHOD[input_id] == 1 then
                     local side_table = {["L"] = 469,["R"] = 699}
                     obj_bar_mark[2] = side_table[input_id]
-                    CONTROL_METHOD[input_id] = 0
+                    UNILIB._global.CONTROL_METHOD[input_id] = 0
                 end
                 init_point_linear_anim_with(
                     obj_bar_mark,anim_UI_point_linear_char_select_scene_bar_mark_up_y
@@ -466,10 +466,10 @@ function state_machine_UI_char_select_scene_char_select_bar_mark_select(obj,obj_
             then
                 play_obj_audio(audio_SFX_char_select_scene_down_1)
                 obj_bar_mark["state"] = "down_twitch"
-                if CONTROL_METHOD[input_id] == 0 then
+                if UNILIB._global.CONTROL_METHOD[input_id] == 0 then
                     local side_table = {["L"] = 509,["R"] = 739}
                     obj_bar_mark[2] = side_table[input_id]
-                    CONTROL_METHOD[input_id] = 1
+                    UNILIB._global.CONTROL_METHOD[input_id] = 1
                 end
                 init_point_linear_anim_with(
                     obj_bar_mark,anim_UI_point_linear_char_select_scene_bar_mark_down_y
@@ -489,10 +489,10 @@ function state_machine_UI_char_select_scene_char_select_bar_mark_select(obj,obj_
             then
                 play_obj_audio(audio_SFX_char_select_scene_up_1)
                 obj_bar_mark["state"] = "up_twitch"
-                if CONTROL_METHOD[input_id] == 1 then
+                if UNILIB._global.CONTROL_METHOD[input_id] == 1 then
                     local side_table = {["L"] = 469,["R"] = 699}
                     obj_bar_mark[2] = side_table[input_id]
-                    CONTROL_METHOD[input_id] = 0
+                    UNILIB._global.CONTROL_METHOD[input_id] = 0
                 end
                 init_point_linear_anim_with(
                     obj_bar_mark,anim_UI_point_linear_char_select_scene_bar_mark_up_y
@@ -502,10 +502,10 @@ function state_machine_UI_char_select_scene_char_select_bar_mark_select(obj,obj_
             then
                 play_obj_audio(audio_SFX_char_select_scene_down_1)
                 obj_bar_mark["state"] = "down_twitch"
-                if CONTROL_METHOD[input_id] == 0 then
+                if UNILIB._global.CONTROL_METHOD[input_id] == 0 then
                     local side_table = {["L"] = 509,["R"] = 739}
                     obj_bar_mark[2] = side_table[input_id]
-                    CONTROL_METHOD[input_id] = 1
+                    UNILIB._global.CONTROL_METHOD[input_id] = 1
                 end
                 init_point_linear_anim_with(
                     obj_bar_mark,anim_UI_point_linear_char_select_scene_bar_mark_down_y
@@ -738,9 +738,9 @@ function state_machine_UI_char_select_scene_char_select_ease_train_dummy(obj,obj
                 play_obj_audio(audio_SFX_char_select_scene_left_1)
                 obj["ease_state"] = "ease_out"
                 common_char_select_scene_reset_char_text_ease_out(obj_char,obj_text,obj_icon_cover,"R")
-                CHAR_SELECT_LR["R"] = CHAR_SELECT_LR["R"] - 1
-                if CHAR_SELECT_LR["R"] == 0 then
-                    CHAR_SELECT_LR["R"] = 8
+                UNILIB._global.CHAR_SELECT_LR["R"] = UNILIB._global.CHAR_SELECT_LR["R"] - 1
+                if UNILIB._global.CHAR_SELECT_LR["R"] == 0 then
+                    UNILIB._global.CHAR_SELECT_LR["R"] = 8
                 end
                 init_point_linear_anim_with(
                     obj_char,anim_UI_point_linear_char_select_scene_char_select_char_ease_out_x
@@ -754,9 +754,9 @@ function state_machine_UI_char_select_scene_char_select_ease_train_dummy(obj,obj
                 play_obj_audio(audio_SFX_char_select_scene_right_1)
                 obj["ease_state"] = "ease_out"
                 common_char_select_scene_reset_char_text_ease_out(obj_char,obj_text,obj_icon_cover,"R")
-                CHAR_SELECT_LR["R"] = CHAR_SELECT_LR["R"] + 1
-                if CHAR_SELECT_LR["R"] == 9 then
-                    CHAR_SELECT_LR["R"] = 1
+                UNILIB._global.CHAR_SELECT_LR["R"] = UNILIB._global.CHAR_SELECT_LR["R"] + 1
+                if UNILIB._global.CHAR_SELECT_LR["R"] == 9 then
+                    UNILIB._global.CHAR_SELECT_LR["R"] = 1
                 end
                 init_point_linear_anim_with(
                     obj_char,anim_UI_point_linear_char_select_scene_char_select_char_ease_out_x
@@ -788,7 +788,7 @@ function state_machine_UI_char_select_scene_char_select_ease_train_dummy(obj,obj
             then
                 obj["ease_state"] = "ease_in"
                 common_char_select_scene_reset_char_text_ease_in(obj_char,obj_text,obj_icon_cover,"R")
-                obj[8] = CHAR_SELECT_LR["R"]
+                obj[8] = UNILIB._global.CHAR_SELECT_LR["R"]
                 init_point_linear_anim_with(
                     obj_char,anim_UI_point_linear_char_select_scene_char_select_char_ease_in_x
                 )
@@ -801,9 +801,9 @@ function state_machine_UI_char_select_scene_char_select_ease_train_dummy(obj,obj
                 play_obj_audio(audio_SFX_char_select_scene_left_1)
                 obj["ease_state"] = "ease_out"
                 common_char_select_scene_reset_char_text_ease_out(obj_char,obj_text,obj_icon_cover,"R")
-                CHAR_SELECT_LR["R"] = CHAR_SELECT_LR["R"] - 1
-                if CHAR_SELECT_LR["R"] == 0 then
-                    CHAR_SELECT_LR["R"] = 8
+                UNILIB._global.CHAR_SELECT_LR["R"] = UNILIB._global.CHAR_SELECT_LR["R"] - 1
+                if UNILIB._global.CHAR_SELECT_LR["R"] == 0 then
+                    UNILIB._global.CHAR_SELECT_LR["R"] = 8
                 end
                 init_point_linear_anim_with(
                     obj_char,anim_UI_point_linear_char_select_scene_char_select_char_ease_out_x
@@ -817,9 +817,9 @@ function state_machine_UI_char_select_scene_char_select_ease_train_dummy(obj,obj
                 play_obj_audio(audio_SFX_char_select_scene_right_1)
                 obj["ease_state"] = "ease_out"
                 common_char_select_scene_reset_char_text_ease_out(obj_char,obj_text,obj_icon_cover,"R")
-                CHAR_SELECT_LR["R"] = CHAR_SELECT_LR["R"] + 1
-                if CHAR_SELECT_LR["R"] == 9 then
-                    CHAR_SELECT_LR["R"] = 1
+                UNILIB._global.CHAR_SELECT_LR["R"] = UNILIB._global.CHAR_SELECT_LR["R"] + 1
+                if UNILIB._global.CHAR_SELECT_LR["R"] == 9 then
+                    UNILIB._global.CHAR_SELECT_LR["R"] = 1
                 end
                 init_point_linear_anim_with(
                     obj_char,anim_UI_point_linear_char_select_scene_char_select_char_ease_out_x
@@ -841,9 +841,9 @@ function state_machine_UI_char_select_scene_char_select_bar_mark_select_train_du
             then
                 play_obj_audio(audio_SFX_char_select_scene_up_1)
                 obj_bar_mark["state"] = "up_twitch"
-                if CONTROL_METHOD["R"] == 1 then
+                if UNILIB._global.CONTROL_METHOD["R"] == 1 then
                     obj_bar_mark[2] = 699
-                    CONTROL_METHOD["R"] = 0
+                    UNILIB._global.CONTROL_METHOD["R"] = 0
                 end
                 init_point_linear_anim_with(
                     obj_bar_mark,anim_UI_point_linear_char_select_scene_bar_mark_up_y
@@ -853,9 +853,9 @@ function state_machine_UI_char_select_scene_char_select_bar_mark_select_train_du
             then
                 play_obj_audio(audio_SFX_char_select_scene_down_1)
                 obj_bar_mark["state"] = "down_twitch"
-                if CONTROL_METHOD["R"] == 0 then
+                if UNILIB._global.CONTROL_METHOD["R"] == 0 then
                     obj_bar_mark[2] = 739
-                    CONTROL_METHOD["R"] = 1
+                    UNILIB._global.CONTROL_METHOD["R"] = 1
                 end
                 init_point_linear_anim_with(
                     obj_bar_mark,anim_UI_point_linear_char_select_scene_bar_mark_down_y
@@ -875,9 +875,9 @@ function state_machine_UI_char_select_scene_char_select_bar_mark_select_train_du
             then
                 play_obj_audio(audio_SFX_char_select_scene_up_1)
                 obj_bar_mark["state"] = "up_twitch"
-                if CONTROL_METHOD["R"] == 1 then
+                if UNILIB._global.CONTROL_METHOD["R"] == 1 then
                     obj_bar_mark[2] = 699
-                    CONTROL_METHOD["R"] = 0
+                    UNILIB._global.CONTROL_METHOD["R"] = 0
                 end
                 init_point_linear_anim_with(
                     obj_bar_mark,anim_UI_point_linear_char_select_scene_bar_mark_up_y
@@ -887,9 +887,9 @@ function state_machine_UI_char_select_scene_char_select_bar_mark_select_train_du
             then
                 play_obj_audio(audio_SFX_char_select_scene_down_1)
                 obj_bar_mark["state"] = "down_twitch"
-                if CONTROL_METHOD["R"] == 0 then
+                if UNILIB._global.CONTROL_METHOD["R"] == 0 then
                     obj_bar_mark[2] = 739
-                    CONTROL_METHOD["R"] = 1
+                    UNILIB._global.CONTROL_METHOD["R"] = 1
                 end
                 init_point_linear_anim_with(
                     obj_bar_mark,anim_UI_point_linear_char_select_scene_bar_mark_down_y
@@ -909,9 +909,9 @@ function state_machine_UI_char_select_scene_char_select_bar_mark_select_train_du
             then
                 play_obj_audio(audio_SFX_char_select_scene_up_1)
                 obj_bar_mark["state"] = "up_twitch"
-                if CONTROL_METHOD["R"] == 1 then
+                if UNILIB._global.CONTROL_METHOD["R"] == 1 then
                     obj_bar_mark[2] = 699
-                    CONTROL_METHOD["R"] = 0
+                    UNILIB._global.CONTROL_METHOD["R"] = 0
                 end
                 init_point_linear_anim_with(
                     obj_bar_mark,anim_UI_point_linear_char_select_scene_bar_mark_up_y
@@ -921,9 +921,9 @@ function state_machine_UI_char_select_scene_char_select_bar_mark_select_train_du
             then
                 play_obj_audio(audio_SFX_char_select_scene_down_1)
                 obj_bar_mark["state"] = "down_twitch"
-                if CONTROL_METHOD["R"] == 0 then
+                if UNILIB._global.CONTROL_METHOD["R"] == 0 then
                     obj_bar_mark[2] = 739
-                    CONTROL_METHOD["R"] = 1
+                    UNILIB._global.CONTROL_METHOD["R"] = 1
                 end
                 init_point_linear_anim_with(
                     obj_bar_mark,anim_UI_point_linear_char_select_scene_bar_mark_down_y

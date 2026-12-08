@@ -48,14 +48,14 @@ end
 -- 否则两端初始状态就不同(整局从第 1 帧起全部分叉)
 BOOT_RNG = rng_new(0x13572468)
 function random_active_rng()
-    if NETWORK == nil or SIMULATION.sim_rng == nil or SIMULATION.fx_rng == nil then
+    if UNILIB._global.NETWORK == nil or UNILIB._global.SIMULATION.sim_rng == nil or UNILIB._global.SIMULATION.fx_rng == nil then
         return BOOT_RNG
     end
     -- 默认用表现流: 只有 update_game_scene_core 内部才是判定流.
-    if SIMULATION.rng_mode == "sim" then
-        return SIMULATION.sim_rng
+    if UNILIB._global.SIMULATION.rng_mode == "sim" then
+        return UNILIB._global.SIMULATION.sim_rng
     end
-    return SIMULATION.fx_rng
+    return UNILIB._global.SIMULATION.fx_rng
 end
 function _random(a,b)
     return rng_random(random_active_rng(),a,b)
@@ -63,20 +63,20 @@ end
 function fx_rng_reseed(frame,index)
     -- 表现流用帧号派生, 不推进判定流
     local seed = rng_bit.bxor(rng_bit.tobit(frame*2654435761 + (index or 0)),0x9E3779B9)
-    SIMULATION.fx_rng = rng_new(seed)
+    UNILIB._global.SIMULATION.fx_rng = rng_new(seed)
 end
 function snapshot_rng()
     return {
-        sim = SIMULATION.sim_rng.s,
-        fx = SIMULATION.fx_rng.s
+        sim = UNILIB._global.SIMULATION.sim_rng.s,
+        fx = UNILIB._global.SIMULATION.fx_rng.s
     }
 end
 function restore_rng(snap)
     if not snap then
         return
     end
-    SIMULATION.sim_rng.s = snap.sim
-    SIMULATION.fx_rng.s = snap.fx
+    UNILIB._global.SIMULATION.sim_rng.s = snap.sim
+    UNILIB._global.SIMULATION.fx_rng.s = snap.fx
 end
 -- 将数学设置默认为这套固定种子随机数
 math.random = _random

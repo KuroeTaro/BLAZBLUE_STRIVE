@@ -281,20 +281,20 @@ function unload_game_scene_all()
     end
     unrequire_prefix("scenes.game_scene.")
 end
--- game_scene 唯一的 preset: 模式由 GAME_MODE 决定
+-- game_scene 唯一的 preset: 模式由 UNILIB._global.GAME_MODE 决定
 -- 0 local_training 1 local_match 2 online_match 3 online_training
--- 4 replay 5 dev_case (开发者手动测试 = 本地训练 + DEV_MODE)
+-- 4 replay 5 dev_case (开发者手动测试 = 本地训练 + UNILIB._global.DEV_MODE)
 function preset_game_scene()
-    if game_mode_is_online() or game_mode_is_dev() then
+    if UNILIB._global.game_mode_is_online() or UNILIB._global.game_mode_is_dev() then
         preset_game_scene_online()
     else
         preset_game_scene_offline()
     end
 end
 function preset_game_scene_offline()
-    init_simulation()
-    if DEV_MODE then
-        print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
+    UNILIB._global.init_simulation()
+    if UNILIB._global.DEV_MODE then
+        print("[scene] UNILIB._global.GAME_MODE=" .. tostring(UNILIB._global.GAME_MODE))
     end
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
@@ -309,9 +309,9 @@ function preset_game_scene_offline()
     )
 end
 function preset_game_scene_online()
-    init_simulation()
-    if DEV_MODE then
-        print("[scene] GAME_MODE=" .. tostring(GAME_MODE))
+    UNILIB._global.init_simulation()
+    if UNILIB._global.DEV_MODE then
+        print("[scene] UNILIB._global.GAME_MODE=" .. tostring(UNILIB._global.GAME_MODE))
     end
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP

@@ -6,10 +6,10 @@ function boot()
     NETWORK_OVERDRIVE_TEST.frame = 0
     NETWORK_OVERDRIVE_TEST.dir = love.filesystem.getSaveDirectory()
     print("[overdrive test] save dir: " .. tostring(NETWORK_OVERDRIVE_TEST.dir))
-    NETWORK.input_frozen = true
-    SIMULATION.local_side = "L"
-    NETWORK.online = false
-    if init_simulation ~= nil then init_simulation() end
+    UNILIB._global.NETWORK.input_frozen = true
+    UNILIB._global.SIMULATION.local_side = "L"
+    UNILIB._global.NETWORK.online = false
+    if UNILIB._global.init_simulation ~= nil then UNILIB._global.init_simulation() end
     for frame = 0,600 do
         UNI_LIB.session.simulation.input.set("L",frame,0)
         UNI_LIB.session.simulation.input.set("R",frame,0)

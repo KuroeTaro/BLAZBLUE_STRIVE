@@ -23,7 +23,7 @@ end
 function M.start(meta)
     M.active = false
     -- 只在 match 模式录制(离线对战/联机对战), 训练/回放/开发者模式不录
-    if not game_mode_is_match() then
+    if not UNILIB._global.game_mode_is_match() then
         return
     end
     M.meta = meta or {}
@@ -83,16 +83,16 @@ function M.finish()
 end
 -- 本地对战主循环调用: match 模式才录, 首次自动开始
 function update_game_scene_match_replay()
-    if not game_mode_is_match() then
+    if not UNILIB._global.game_mode_is_match() then
         return
     end
     if not M.active then
         M.start({
-            mode = GAME_MODE,
+            mode = UNILIB._global.GAME_MODE,
             build = nil,
-            side = SIMULATION.local_side,
-            char_l = CHAR_SELECT_LR["L"],
-            char_r = CHAR_SELECT_LR["R"],
+            side = UNILIB._global.SIMULATION.local_side,
+            char_l = UNILIB._global.CHAR_SELECT_LR["L"],
+            char_r = UNILIB._global.CHAR_SELECT_LR["R"],
             stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
         })
         if not M.active then

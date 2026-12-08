@@ -1,5 +1,5 @@
 function common_char_select_scene_reset_char_text_ease_out(obj_char,obj_text,obj_icon_cover,input_id)
-    local id = CHAR_SELECT_LR[input_id]
+    local id = UNILIB._global.CHAR_SELECT_LR[input_id]
     local side_table_char_pos = {
         ["L"] = LEFT_CHAR_SELECT_CHAR_POSITION,["R"] = RIGHT_CHAR_SELECT_CHAR_POSITION
     }
@@ -18,7 +18,7 @@ function common_char_select_scene_reset_char_text_ease_out(obj_char,obj_text,obj
     )
 end
 function common_char_select_scene_reset_char_text_ease_in(obj_char,obj_text,obj_icon_cover,input_id)
-    local id = CHAR_SELECT_LR[input_id]
+    local id = UNILIB._global.CHAR_SELECT_LR[input_id]
     local side_table_char_pos = {
         ["L"] = LEFT_CHAR_SELECT_CHAR_POSITION,["R"] = RIGHT_CHAR_SELECT_CHAR_POSITION
     }

@@ -7,10 +7,7 @@ require_all_in_folder("__update_general_use_functions")
 require_all_in_folder("scenes/_scene_config")
 require_all_in_folder("scenes/load_scene")
 require_all_init_load_function()
-if DEV_MODE then
-    require("__UNILIB.dev.main")
-end
-if DEV_MODE then
+if UNILIB._global.DEV_MODE then
 	debug_wrap_require()
 	debug_wrap_draw()
 end
@@ -80,7 +77,7 @@ function love.run()
 			GFRST = GFRST%(1/DRAW_RATE)
 		end
 		loop_time = love.timer.getTime() - loop_time
-		if DEV_MODE and loop_time > 0.016 then
+		if UNILIB._global.DEV_MODE and loop_time > 0.016 then
 			-- 加载中(最近 1 个逻辑帧执行过 order_load)把那一步也带上:
 			-- 驱动拖到 present 才做的编译 / 上传会算进这一帧的 present
 			local last_step = ""
@@ -128,17 +125,17 @@ function love.load()
 	current_update_block = update_load_scene_load_pre_timer
 	current_draw_block = function() end
 	-- 用例测试: NETWORK_UDP_TEST=1 时跑 UDP 传输/会话自检并退出
-	if DEV_MODE and UNI_LIB.dev.mode.udp_case_run() then
+	if UNILIB._global.DEV_MODE and UNI_LIB.dev.mode.udp_case_run() then
 		return
 	end
-	-- 模式启动流程: 测试环境变量 -> GAME_MODE(见 __UNILIB/dev/mode.lua)
-	if DEV_MODE and UNI_LIB.dev.mode.boot_select()then
+	-- 模式启动流程: 测试环境变量 -> UNILIB._global.GAME_MODE(见 __UNILIB/dev/mode.lua)
+	if UNILIB._global.DEV_MODE and UNI_LIB.dev.mode.boot_select()then
 		load_game_scene_prep()
 		load_scene_prep_routine()
 	end
 end
 function love.update()
-		if DEV_MODE then
+		if UNILIB._global.DEV_MODE then
 		-- http://127.0.0.1:8000
 		require("lovebird").update()
 		DEV_debug_global_update()
@@ -148,9 +145,9 @@ function love.update()
 	-- 内存上限: 数据化后的 op 表常驻约 20MB, 原来 10MB 会导致每帧都全量 GC(~15ms)
 	set_nuGC(0.001,48,true)
 	DEBUG_GC_TIME = love.timer.getTime() - gc_time
-	-- 各模式的开发者逻辑: 统一在 __UNILIB/dev/mode.lua 里按 GAME_MODE 分发
+	-- 各模式的开发者逻辑: 统一在 __UNILIB/dev/mode.lua 里按 UNILIB._global.GAME_MODE 分发
 	-- (返回 true 表示该模式请求退出本帧, 例如 dev_case 的小键盘 0)
-	if DEV_MODE and UNI_LIB.dev.mode.update() then
+	if UNILIB._global.DEV_MODE and UNI_LIB.dev.mode.update() then
 		return
 	end
 	-- 回滚自检接管: 进入 game_scene 主循环后由 selftest 自己推进仿真
@@ -164,7 +161,7 @@ function love.update()
 	if not selftest_takeover and not vfxtest_takeover and not overdrive_takeover then
 		update_input()
 	end
-	if (not DEV_MODE) or (not DEV_DEBUG_PAUSE) then
+	if (not UNILIB._global.DEV_MODE) or (not DEV_DEBUG_PAUSE) then
 		update_game_record_duration()
 		if selftest_takeover then
 			UNI_LIB.dev.test.selftest.update()
@@ -178,14 +175,14 @@ function love.update()
 	end
 	FPS = love.timer.getFPS()
 	FRAMES_DRAWN = FRAMES_DRAWN + 1
-	if DEV_MODE then
+	if UNILIB._global.DEV_MODE then
 		DEV_DEBUG_UPDATE_COUNT = DEV_DEBUG_UPDATE_COUNT + 1
 	end
 end
 function love.draw()
 	love.graphics.clear(7/255,19/255,31/255,1)
 	current_draw_block()
-	if DEV_MODE and DEV_DEBUG_INFO_SHOWS then
+	if UNILIB._global.DEV_MODE and DEV_DEBUG_INFO_SHOWS then
 		love.graphics.setColor(0,0,0,0.5)
 		DEV_debug_game_scene_dev_draw_debug_info_all(2,2)
 		DEV_debug_game_scene_dev_draw_debug_info_all(0,2)

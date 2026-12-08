@@ -74,7 +74,7 @@ function load_game_scene_obj_stage()
     obj_char_game_scene_char_RP["brightness_const"] = -0.05
     obj_char_game_scene_char_RP["contrast"] = 0.8
     obj_char_game_scene_char_RP["brightness_overdrive_const"] = 0.15
-    if CHAR_SELECT_LR["L"] == CHAR_SELECT_LR["R"] then
+    if UNILIB._global.CHAR_SELECT_LR["L"] == UNILIB._global.CHAR_SELECT_LR["R"] then
         obj_char_game_scene_char_RP["brightness"] = -0.5
         obj_char_game_scene_char_RP["brightness_const"] = -0.5
         obj_char_game_scene_char_RP["brightness_overdrive_const"] = -0.3
@@ -597,7 +597,7 @@ function load_game_scene_stage_apply_wallbreak_end_init(
     end
     load_game_scene_wallbreak_end_init_LP()
     load_game_scene_wallbreak_end_init_RP()
-    if game_mode_is_match() then
+    if UNILIB._global.game_mode_is_match() then
         obj_HUD_game_scene_timer["state"] = "on"
     end
     common_game_scene_init_input_sys_state_for_wallbreak(hurt_side_obj_char)

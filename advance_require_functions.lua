@@ -75,7 +75,7 @@ local function require_queue_expand_folder(folder)
 end
 -- 慢调用探针(调试用,见 thread_load.lua):新 require 进来的函数补包一层计时
 local function require_queue_after_require()
-    if DEV_MODE then
+    if UNILIB._global.DEV_MODE then
         debug_wrap_slow_call_functions()
     end
 end

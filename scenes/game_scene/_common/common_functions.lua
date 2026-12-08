@@ -4,7 +4,7 @@ function common_game_scene_HUD_timer_reset()
     ROUND_TIMER[2] = 9
     ROUND_TIMER[3] = 5
     ROUND_TIMER[4] = 9
-    if game_mode_is_training() then
+    if UNILIB._global.game_mode_is_training() then
         obj_HUD_game_scene_timer["state"] = "off"
     else
         obj_HUD_game_scene_timer["state"] = "on"
@@ -1968,7 +1968,7 @@ function common_game_scene_init_chars_trainning()
     load_game_scene_common_anim()
     local obj_camera = obj_stage_game_scene_camera
     -- 出生点选择: 只有开发者手动测试模式才允许用方向键改(其余模式用默认中心点)
-    if game_mode_dev_training_active() then
+    if UNILIB._global.game_mode_dev_training_active() then
         if test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE["L"]["up"]) then
             if DEV_DEBUG_TRAINNING_SPAWN_SIDE == 0 then
                 DEV_DEBUG_TRAINNING_SPAWN_SIDE = 1
@@ -2014,7 +2014,7 @@ function common_game_scene_init_chars_trainning()
     obj_char_game_scene_char_RP["overdrive_brightness_state"] = "default"
     obj_char_game_scene_char_RP["contrast"] = 0.8
     obj_char_game_scene_char_RP["brightness_overdrive_const"] = 0.15
-    if CHAR_SELECT_LR["L"] == CHAR_SELECT_LR["R"] then
+    if UNILIB._global.CHAR_SELECT_LR["L"] == UNILIB._global.CHAR_SELECT_LR["R"] then
         obj_char_game_scene_char_RP["brightness"] = -0.5
         obj_char_game_scene_char_RP["brightness_const"] = -0.5
         obj_char_game_scene_char_RP["brightness_overdrive_const"] = -0.3

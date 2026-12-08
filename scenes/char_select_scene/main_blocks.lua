@@ -82,8 +82,8 @@ function update_char_select_scene_ease_in_40f_130f()
         point_linear_animator(
             obj_UI_char_select_scene_glow["alpha_points"],anim_UI_point_linear_char_select_scene_glow_alpha_pt5_x
         )
-        obj_UI_char_select_scene_icon_select_right[1] = ICON_COVER_POSITION[CHAR_SELECT_LR["R"]][1]
-        obj_UI_char_select_scene_icon_select_right[2] = ICON_COVER_POSITION[CHAR_SELECT_LR["R"]][2]
+        obj_UI_char_select_scene_icon_select_right[1] = ICON_COVER_POSITION[UNILIB._global.CHAR_SELECT_LR["R"]][1]
+        obj_UI_char_select_scene_icon_select_right[2] = ICON_COVER_POSITION[UNILIB._global.CHAR_SELECT_LR["R"]][2]
         obj_UI_char_select_scene_icon_select_right[4] = 0
         init_point_linear_anim_with(
             obj_UI_char_select_scene_icon_select_right,
@@ -125,20 +125,20 @@ function update_char_select_scene_ease_in_40f_130f()
         point_linear_animator(
             obj_UI_char_select_scene_glow["alpha_points"],anim_UI_point_linear_char_select_scene_glow_alpha_pt5_x
         )
-        obj_UI_char_select_scene_icon_select_left[1] = ICON_COVER_POSITION[CHAR_SELECT_LR["L"]][1]
-        obj_UI_char_select_scene_icon_select_left[2] = ICON_COVER_POSITION[CHAR_SELECT_LR["L"]][2]
+        obj_UI_char_select_scene_icon_select_left[1] = ICON_COVER_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][1]
+        obj_UI_char_select_scene_icon_select_left[2] = ICON_COVER_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][2]
         obj_UI_char_select_scene_icon_select_left[4] = 0
         init_point_linear_anim_with(
             obj_UI_char_select_scene_icon_select_left,
             anim_UI_point_linear_char_select_scene_icon_select_ease_in_opacity_0_0p5
         )
         obj_UI_char_select_scene_char_select_left[4] = 0
-        obj_UI_char_select_scene_char_select_char_left[1] = LEFT_CHAR_SELECT_CHAR_POSITION[CHAR_SELECT_LR["L"]][1]
-        obj_UI_char_select_scene_char_select_char_left[2] = LEFT_CHAR_SELECT_CHAR_POSITION[CHAR_SELECT_LR["L"]][2]
-        obj_UI_char_select_scene_char_select_char_left[7] = LEFT_CHAR_SELECT_CHAR_POSITION[CHAR_SELECT_LR["L"]][3]
-        obj_UI_char_select_scene_char_select_text_left[1] = LEFT_CHAR_SELECT_TEXT_POSITION[CHAR_SELECT_LR["L"]][1]
-        obj_UI_char_select_scene_char_select_text_left[2] = LEFT_CHAR_SELECT_TEXT_POSITION[CHAR_SELECT_LR["L"]][2]
-        obj_UI_char_select_scene_char_select_text_left[7] = LEFT_CHAR_SELECT_TEXT_POSITION[CHAR_SELECT_LR["L"]][3]
+        obj_UI_char_select_scene_char_select_char_left[1] = LEFT_CHAR_SELECT_CHAR_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][1]
+        obj_UI_char_select_scene_char_select_char_left[2] = LEFT_CHAR_SELECT_CHAR_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][2]
+        obj_UI_char_select_scene_char_select_char_left[7] = LEFT_CHAR_SELECT_CHAR_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][3]
+        obj_UI_char_select_scene_char_select_text_left[1] = LEFT_CHAR_SELECT_TEXT_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][1]
+        obj_UI_char_select_scene_char_select_text_left[2] = LEFT_CHAR_SELECT_TEXT_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][2]
+        obj_UI_char_select_scene_char_select_text_left[7] = LEFT_CHAR_SELECT_TEXT_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][3]
         init_point_linear_anim_with(
             obj_UI_char_select_scene_char_select_left,
             anim_UI_point_linear_char_select_scene_char_select_ease_in_opacity_0_1
@@ -215,14 +215,14 @@ function update_char_select_scene_ease_in_40f_130f()
             obj_UI_char_select_scene_char_select_text_left,
             anim_UI_point_linear_char_select_scene_char_select_text_ease_in_x
         )
-        if game_mode_is_match() then
+        if UNILIB._global.game_mode_is_match() then
             obj_UI_char_select_scene_char_select_right[4] = 0
-            obj_UI_char_select_scene_char_select_char_right[1] = RIGHT_CHAR_SELECT_CHAR_POSITION[CHAR_SELECT_LR["R"]][1]
-            obj_UI_char_select_scene_char_select_char_right[2] = RIGHT_CHAR_SELECT_CHAR_POSITION[CHAR_SELECT_LR["R"]][2]
-            obj_UI_char_select_scene_char_select_char_right[7] = RIGHT_CHAR_SELECT_CHAR_POSITION[CHAR_SELECT_LR["R"]][3]
-            obj_UI_char_select_scene_char_select_text_right[1] = RIGHT_CHAR_SELECT_TEXT_POSITION[CHAR_SELECT_LR["R"]][1]
-            obj_UI_char_select_scene_char_select_text_right[2] = RIGHT_CHAR_SELECT_TEXT_POSITION[CHAR_SELECT_LR["R"]][2]
-            obj_UI_char_select_scene_char_select_text_right[7] = RIGHT_CHAR_SELECT_TEXT_POSITION[CHAR_SELECT_LR["R"]][3]
+            obj_UI_char_select_scene_char_select_char_right[1] = RIGHT_CHAR_SELECT_CHAR_POSITION[UNILIB._global.CHAR_SELECT_LR["R"]][1]
+            obj_UI_char_select_scene_char_select_char_right[2] = RIGHT_CHAR_SELECT_CHAR_POSITION[UNILIB._global.CHAR_SELECT_LR["R"]][2]
+            obj_UI_char_select_scene_char_select_char_right[7] = RIGHT_CHAR_SELECT_CHAR_POSITION[UNILIB._global.CHAR_SELECT_LR["R"]][3]
+            obj_UI_char_select_scene_char_select_text_right[1] = RIGHT_CHAR_SELECT_TEXT_POSITION[UNILIB._global.CHAR_SELECT_LR["R"]][1]
+            obj_UI_char_select_scene_char_select_text_right[2] = RIGHT_CHAR_SELECT_TEXT_POSITION[UNILIB._global.CHAR_SELECT_LR["R"]][2]
+            obj_UI_char_select_scene_char_select_text_right[7] = RIGHT_CHAR_SELECT_TEXT_POSITION[UNILIB._global.CHAR_SELECT_LR["R"]][3]
             init_point_linear_anim_with(
                 obj_UI_char_select_scene_char_select_right,
                 anim_UI_point_linear_char_select_scene_char_select_ease_in_opacity_0_1
@@ -273,7 +273,7 @@ function update_char_select_scene_ease_in_40f_130f()
             obj_UI_char_select_scene_char_select_right,
             anim_UI_point_linear_char_select_scene_char_select_ease_in_opacity_0_1
         )
-        if game_mode_is_match() then
+        if UNILIB._global.game_mode_is_match() then
             point_linear_animator(
                 obj_UI_char_select_scene_char_select_char_right,
                 anim_UI_point_linear_char_select_scene_char_select_char_ease_in_x
@@ -312,7 +312,7 @@ function update_char_select_scene_ease_in_40f_130f()
             obj_UI_char_select_scene_char_select_right,
             anim_UI_point_linear_char_select_scene_char_select_ease_in_opacity_0_1
         )
-        if game_mode_is_match() then
+        if UNILIB._global.game_mode_is_match() then
             point_linear_animator(
                 obj_UI_char_select_scene_char_select_char_right,
                 anim_UI_point_linear_char_select_scene_char_select_char_ease_in_x
@@ -343,7 +343,7 @@ function update_char_select_scene_ease_in_40f_130f()
             obj_UI_char_select_scene_char_select_text_left,
             anim_UI_point_linear_char_select_scene_char_select_text_ease_in_x
         )
-        if game_mode_is_match() then
+        if UNILIB._global.game_mode_is_match() then
             point_linear_animator(
                 obj_UI_char_select_scene_char_select_char_right,
                 anim_UI_point_linear_char_select_scene_char_select_char_ease_in_x
@@ -374,7 +374,7 @@ function update_char_select_scene_ease_in_40f_130f()
             obj_UI_char_select_scene_char_select_text_left,
             anim_UI_point_linear_char_select_scene_char_select_text_ease_in_x
         )
-        if game_mode_is_match() then
+        if UNILIB._global.game_mode_is_match() then
             point_linear_animator(
                 obj_UI_char_select_scene_char_select_char_right,
                 anim_UI_point_linear_char_select_scene_char_select_char_ease_in_x
@@ -402,14 +402,14 @@ function update_char_select_scene_ease_in_40f_130f()
             obj_UI_char_select_scene_glow["alpha_points"],anim_UI_point_linear_char_select_scene_glow_alpha_pt5_x
         )
         state_machine_UI_char_select_scene_char_select("L")
-        if game_mode_is_match() then
+        if UNILIB._global.game_mode_is_match() then
             state_machine_UI_char_select_scene_char_select("R")
         end
     end
     -- 场景出口
     if SCENE_TIMER >= 130 then
         state_machine_UI_char_select_scene_char_select("L")
-        if game_mode_is_match() then
+        if UNILIB._global.game_mode_is_match() then
             state_machine_UI_char_select_scene_char_select("R")
         end
         -- 初始化此出口所需属性
@@ -426,25 +426,25 @@ function update_char_select_scene_main()
     state_machine_UI_char_select_scene_timer(obj_UI_char_select_scene_timer)
     state_machine_UI_char_select_scene_ring_blink(obj_UI_char_select_scene_ring)
     state_machine_UI_char_select_scene_char_select("L")
-    if game_mode_is_match() then
+    if UNILIB._global.game_mode_is_match() then
         state_machine_UI_char_select_scene_char_select("R")
     end
-    if game_mode_is_training()
+    if UNILIB._global.game_mode_is_training()
     and obj_UI_char_select_scene_char_select_left["select_state"] == "locking"
     then
         -- 初始化此出口所需属性
         SCENE_TIMER = 0
-        CHAR_SELECT_LR["R"] = CHAR_SELECT_LR["L"]
+        UNILIB._global.CHAR_SELECT_LR["R"] = UNILIB._global.CHAR_SELECT_LR["L"]
         -- 初始化此出口所需要的动画机
         obj_UI_char_select_scene_char_select_right["select_state"] = "idle"
         obj_UI_char_select_scene_char_select_right["ease_state"] = "ease_in"
-        obj_UI_char_select_scene_char_select_char_right[1] = RIGHT_CHAR_SELECT_CHAR_POSITION[CHAR_SELECT_LR["L"]][1]
-        obj_UI_char_select_scene_char_select_char_right[2] = RIGHT_CHAR_SELECT_CHAR_POSITION[CHAR_SELECT_LR["L"]][2]
-        obj_UI_char_select_scene_char_select_char_right[7] = RIGHT_CHAR_SELECT_CHAR_POSITION[CHAR_SELECT_LR["L"]][3]
-        obj_UI_char_select_scene_char_select_text_right[1] = RIGHT_CHAR_SELECT_TEXT_POSITION[CHAR_SELECT_LR["L"]][1]
-        obj_UI_char_select_scene_char_select_text_right[2] = RIGHT_CHAR_SELECT_TEXT_POSITION[CHAR_SELECT_LR["L"]][2]
-        obj_UI_char_select_scene_char_select_text_right[7] = RIGHT_CHAR_SELECT_TEXT_POSITION[CHAR_SELECT_LR["L"]][3]
-        obj_UI_char_select_scene_char_select_right[8] = CHAR_SELECT_LR["L"]
+        obj_UI_char_select_scene_char_select_char_right[1] = RIGHT_CHAR_SELECT_CHAR_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][1]
+        obj_UI_char_select_scene_char_select_char_right[2] = RIGHT_CHAR_SELECT_CHAR_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][2]
+        obj_UI_char_select_scene_char_select_char_right[7] = RIGHT_CHAR_SELECT_CHAR_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][3]
+        obj_UI_char_select_scene_char_select_text_right[1] = RIGHT_CHAR_SELECT_TEXT_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][1]
+        obj_UI_char_select_scene_char_select_text_right[2] = RIGHT_CHAR_SELECT_TEXT_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][2]
+        obj_UI_char_select_scene_char_select_text_right[7] = RIGHT_CHAR_SELECT_TEXT_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][3]
+        obj_UI_char_select_scene_char_select_right[8] = UNILIB._global.CHAR_SELECT_LR["L"]
         init_point_linear_anim_with(
             obj_UI_char_select_scene_char_select_char_right,
             anim_UI_point_linear_char_select_scene_char_select_char_ease_in_x
@@ -455,7 +455,7 @@ function update_char_select_scene_main()
         )
         -- 更新 current_update_block
         current_update_block = update_char_select_scene_train_dummy_select
-    elseif game_mode_is_match()
+    elseif UNILIB._global.game_mode_is_match()
     and obj_UI_char_select_scene_char_select_left["select_state"] == "locked"
     and obj_UI_char_select_scene_char_select_right["select_state"] == "locked"
     then
@@ -530,9 +530,9 @@ function update_char_select_scene_train_dummy_select()
         obj_UI_char_select_scene_char_select_text_right[2] = 900
         obj_UI_char_select_scene_char_select_text_right[7] = 0
         obj_UI_char_select_scene_char_select_left["select_state"] = "unlocking"
-        obj_UI_char_select_scene_icon_select_left[1] = ICON_COVER_POSITION[CHAR_SELECT_LR["L"]][1]
-        obj_UI_char_select_scene_icon_select_left[2] = ICON_COVER_POSITION[CHAR_SELECT_LR["L"]][2]
-        obj_UI_char_select_scene_icon_select_left[8] = CHAR_SELECT_LR["L"]
+        obj_UI_char_select_scene_icon_select_left[1] = ICON_COVER_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][1]
+        obj_UI_char_select_scene_icon_select_left[2] = ICON_COVER_POSITION[UNILIB._global.CHAR_SELECT_LR["L"]][2]
+        obj_UI_char_select_scene_icon_select_left[8] = UNILIB._global.CHAR_SELECT_LR["L"]
         obj_UI_char_select_scene_icon_select_left[4] = 0.5
         -- 初始化此出口所需要的动画机
         init_point_linear_anim_with(

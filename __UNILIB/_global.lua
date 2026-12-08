@@ -1,3 +1,5 @@
+UNILIB = UNILIB or {}
+UNI_LIB = UNILIB
 local G = {}
 -- global
 -- ===== 模式变量(启动时定好, 运行期只读) =====
@@ -50,7 +52,7 @@ G.game_mode_is_dev = function()
 end
 -- 开发者训练用的假人/挂机控制是否生效:
 -- "开发者手动测试"不是独立模式, 而是 本地训练 + DEV_MODE
-G.game_mode_dev_training_active()
+G.game_mode_dev_training_active = function()
     return G.DEV_MODE and G.GAME_MODE == G.GAME_MODE_OFFLINE_TRAINING
 end
 -- 模拟和网络
