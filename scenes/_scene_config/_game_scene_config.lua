@@ -10,8 +10,6 @@ GAME_SPEED_APPLY_FIELD_NAME_TABLE = {
 -- train_mode
 TRAINING_MODE_CONFIG = {}
 TRAINING_MODE_CONFIG["announcer"] = false
--- network
-NETWORK_ONLINE_ENABLED = false -- 传输层就绪后打开
 -- draw & HUD
 ROUND_COUNTER = 1
 ROUND_FT = 2

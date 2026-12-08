@@ -981,8 +981,6 @@ function network_scene_preset()
     if NETWORK_OPTIONS.peer ~= nil then
         network_enable(true)
         network_net_start_from_env()
-    elseif NETWORK_ONLINE_ENABLED then
-        network_enable(true)
     end
 end
 -- 统计当前世界快照里还剩多少"行为引用"(用于判断离可序列化还差多少)
