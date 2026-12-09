@@ -261,9 +261,7 @@ function M.hash_table(hash,t,depth)
         local pair_hash = HASH_SEED
         pair_hash = UNI_LIB.match.state.hash_key(pair_hash,k)
         if type(v) == "table" then
-            if type(v["anim_HASH_ID"]) == "string" then
-                pair_hash = UNI_LIB.match.state.hash_string(pair_hash,v["anim_HASH_ID"])
-            elseif UNI_LIB.match.state.table_is_pure(v) then
+            if UNI_LIB.match.state.table_is_pure(v) then
                 pair_hash = UNI_LIB.match.state.hash_table(pair_hash,v,depth + 1)
             else
                 pair_hash = nil -- 对象引用不进 hash
@@ -296,9 +294,6 @@ function M.hash_pair(k,v)
     local h = HASH_SEED
     h = UNI_LIB.match.state.hash_key(h,k)
     if type(v) == "table" then
-        if type(v["anim_HASH_ID"]) == "string" then
-            return UNI_LIB.match.state.hash_string(h,v["anim_HASH_ID"])
-        end
         if not UNI_LIB.match.state.table_is_pure(v) then
             return nil
         end
@@ -328,9 +323,7 @@ function M.hash_obj(obj)
             local pair_hash = HASH_SEED
             pair_hash = UNI_LIB.match.state.hash_key(pair_hash,k)
             if type(v) == "table" then
-                if type(v["anim_HASH_ID"]) == "string" then
-                    pair_hash = UNI_LIB.match.state.hash_string(pair_hash,v["anim_HASH_ID"])
-                elseif UNI_LIB.match.state.table_is_pure(v) then
+                if UNI_LIB.match.state.table_is_pure(v) then
                     pair_hash = UNI_LIB.match.state.hash_table(pair_hash,v,0)
                 else
                     pair_hash = nil -- 对象引用不进 hash

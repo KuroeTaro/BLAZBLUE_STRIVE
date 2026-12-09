@@ -44,7 +44,6 @@ function load_game_scene_anim_char_common_0_general_hurt_falled_knockout(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_falled_knockout"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -107,7 +106,6 @@ function load_game_scene_anim_char_common_0_ground_hurt_lv0(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_ground_hurt_lv0"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -132,7 +130,6 @@ function load_game_scene_anim_char_common_0_ground_hurt_lv1(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_ground_hurt_lv1"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -157,7 +154,6 @@ function load_game_scene_anim_char_common_0_ground_hurt_lv2(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_ground_hurt_lv2"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -182,7 +178,6 @@ function load_game_scene_anim_char_common_0_ground_hurt_lv3(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_ground_hurt_lv3"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -207,7 +202,6 @@ function load_game_scene_anim_char_common_0_ground_hurt_lv4(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_ground_hurt_lv4"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -264,7 +258,6 @@ function load_game_scene_anim_char_common_0_ground_block_lv0(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_ground_block_lv0"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -290,7 +283,6 @@ function load_game_scene_anim_char_common_0_ground_block_lv1(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_ground_block_lv1"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -317,7 +309,6 @@ function load_game_scene_anim_char_common_0_ground_block_lv2(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_ground_block_lv2"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -343,7 +334,6 @@ function load_game_scene_anim_char_common_0_ground_block_lv3(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_ground_block_lv3"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -370,7 +360,6 @@ function load_game_scene_anim_char_common_0_ground_block_lv4(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_ground_block_lv4"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -394,7 +383,6 @@ function load_game_scene_anim_char_common_0_ground_FD_block(
     obj_char,block_animation
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_ground_FD_block"
     local prop_f = block_animation["prop_f"]
     local anim_length = block_animation["anim_length"]
     local block_type = block_animation["block_type"]
@@ -417,7 +405,6 @@ function load_game_scene_anim_char_common_0_air_block(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_air_block"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -480,7 +467,6 @@ function load_game_scene_anim_char_common_0_air_block_guard_crash(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_air_block_guard_crash"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -541,7 +527,6 @@ function load_game_scene_anim_char_common_0_Launcher_throw_tech(
     hit_side_obj_char,hurt_side_obj_char,teching_or_teched
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_Launcher_throw_tech"
     local hit_side = hit_side_obj_char["player_side"]
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
@@ -627,7 +612,6 @@ end
             ------
 function load_game_scene_anim_char_common_0_general_hurt_soft_knockdown_wallstick_air(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_soft_knockdown_wallstick_air"
     local side = obj_char["player_side"]
     local pushbox_data = common_game_scene_get_pushbox(side)
     local hurtbox_data = common_game_scene_get_hurtbox(side)
@@ -684,7 +668,6 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_down(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_down"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -714,7 +697,6 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_head_dow
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_head_down"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -744,7 +726,6 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_up(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_up"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -767,7 +748,6 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_up(
 end
 function load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_wallstick_ground(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_wallstick_ground"
     local side = obj_char["player_side"]
     local pushbox_data = common_game_scene_get_pushbox(side)
     local hurtbox_data = common_game_scene_get_hurtbox(side)
@@ -792,7 +772,6 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_wallstic
 end
 function load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_wallbreak(hit_side_obj_char,hurt_side_obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_wallbreak"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -844,7 +823,6 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_recovery_down(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_hard_recovery_down"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -874,7 +852,6 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -897,7 +874,6 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up(
 end
 function load_game_scene_anim_char_common_0_general_hurt_hard_recovery_wallstick_ground(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_hard_recovery_wallstick_ground"
     local side = obj_char["player_side"]
     local pushbox_data = common_game_scene_get_pushbox(side)
     local hurtbox_data = common_game_scene_get_hurtbox(side)
@@ -927,7 +903,6 @@ function load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -951,7 +926,6 @@ function load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
 end
 function load_game_scene_anim_char_common_0_general_hurt_soft_recovery_wallstick_air(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_soft_recovery_wallstick_air"
     local side = obj_char["player_side"]
     local pushbox_data = common_game_scene_get_pushbox(side)
     local hurtbox_data = common_game_scene_get_hurtbox(side)
@@ -1014,7 +988,6 @@ function load_game_scene_anim_char_common_0_general_hurt_launched_float(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_launched_float"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -1172,7 +1145,6 @@ function load_game_scene_anim_char_common_0_general_hurt_launched_high(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_launched_high"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -1210,7 +1182,6 @@ function load_game_scene_anim_char_common_0_general_hurt_launched_low(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_launched_low"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -1242,7 +1213,6 @@ function load_game_scene_anim_char_common_0_general_hurt_launched_mid_hori_heavy
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_launched_mid_hori_heavy"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -1273,7 +1243,6 @@ function load_game_scene_anim_char_common_0_general_hurt_launched_mid_up(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_launched_mid_up"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -1324,7 +1293,6 @@ function load_game_scene_anim_char_common_0_general_hurt_launched_rolling(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_launched_rolling"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -1360,7 +1328,6 @@ function load_game_scene_anim_char_common_0_general_hurt_launched_rotate(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_launched_rotate"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -1392,7 +1359,6 @@ function load_game_scene_anim_char_common_0_general_hurt_launched_wallbounce(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_launched_wallbounce"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -1425,7 +1391,6 @@ function load_game_scene_anim_char_common_0_general_hurt_launched_groundbounce(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_launched_groundbounce"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -1472,7 +1437,6 @@ function load_game_scene_anim_char_common_0_general_hurt_lanuched_throw_success_
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_lanuched_throw_success_PRC"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -1511,7 +1475,6 @@ function load_game_scene_anim_char_common_0_general_hurt_semi_launched_mid(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_semi_launched_mid"
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
     local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
@@ -1535,7 +1498,6 @@ function load_game_scene_anim_char_common_0_general_hurt_wallbreak(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,adv
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_0_general_hurt_wallbreak"
     res["prop_f"] = "f"
     res["anim_length"] = 1
     res[0] = {{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstickable"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_with_wallstick"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_without_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreak_adv"},{"v",adv}},{"if",{"un","not",{"v",obj_projectile}},{{"call",{"g","common_game_scene_char_apply_damage"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","hurt"},{"b",false}}}},{{"call",{"g","common_game_scene_projectile_apply_damage"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"v",obj_projectile},{"s","hurt"},{"b",false}}}}}}
@@ -1547,7 +1509,6 @@ function load_game_scene_anim_char_common_active_FD_block(
     obj_char,sprite_sheet,height
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_active_FD_block"
     local side = obj_char["player_side"]
     local pushbox_data = common_game_scene_get_pushbox(side)
     local hurtbox_data = common_game_scene_get_hurtbox(side)
@@ -1578,7 +1539,6 @@ function load_game_scene_anim_char_common_active_FD_block_to_idle(
     obj_char,sprite_sheet,height
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_active_FD_block_to_idle"
     local side = obj_char["player_side"]
     local pushbox_data = common_game_scene_get_pushbox(side)
     local hurtbox_data = common_game_scene_get_hurtbox(side)
@@ -1598,7 +1558,6 @@ function load_game_scene_anim_char_common_burst_burst(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_burst_burst"
     local obj_camera = obj_stage_game_scene_camera
     local self_side = self_side_obj_char["player_side"]
     local self_side_height = self_side_obj_char["height"]
@@ -1718,7 +1677,6 @@ function load_game_scene_anim_char_common_burst_overdrive(
     character_uncommon_init
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_burst_overdrive"
     local obj_camera = obj_stage_game_scene_camera
     local self_side = self_side_obj_char["player_side"]
     local self_side_move_SFX_table = common_game_scene_get_SFX_move(self_side)
@@ -1804,7 +1762,6 @@ function load_game_scene_anim_char_common_burst_RC_red(
     character_uncommon_update
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_burst_RC_red"
     local self_side = self_side_obj_char["player_side"]
     local self_side_height = self_side_obj_char["height"]
     local self_side_pushbox_data = common_game_scene_get_pushbox(self_side)
@@ -1879,7 +1836,6 @@ function load_game_scene_anim_char_common_burst_RC_blue(
     character_uncommon_update
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_burst_RC_blue"
     local obj_camera = obj_stage_game_scene_camera
     local self_side = self_side_obj_char["player_side"]
     local self_side_height = self_side_obj_char["height"]
@@ -1957,7 +1913,6 @@ function load_game_scene_anim_char_common_burst_RC_purple(
     character_uncommon_update
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_burst_RC_purple"
     local obj_camera = obj_stage_game_scene_camera
     local self_side = self_side_obj_char["player_side"]
     local self_side_height = self_side_obj_char["height"]
@@ -2035,7 +1990,6 @@ function load_game_scene_anim_char_common_burst_RC_yellow(
     character_uncommon_update
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_common_burst_RC_yellow"
     local self_side = self_side_obj_char["player_side"]
     local self_side_height = self_side_obj_char["height"]
     local self_side_pushbox_data = common_game_scene_get_pushbox(self_side)

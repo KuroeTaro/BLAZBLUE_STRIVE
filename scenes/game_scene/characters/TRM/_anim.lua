@@ -34,7 +34,6 @@
 -- _1_2_3_crouch
 function load_game_scene_anim_char_TRM_1_2_3_crouch(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_1_2_3_crouch"
     res["prop_f"] = "f"
     res["anim_length"] = 62
     for i = 1,7 do
@@ -50,7 +49,6 @@ end
 -- _1_2_3_crouch_turn
 function load_game_scene_anim_char_TRM_1_2_3_crouch_turn(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_1_2_3_crouch_turn"
     res["prop_f"] = "f"
     res["anim_length"] = 12
     res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","1_2_3_crouch_turn"}},{"set",{"v",obj_char},{"s","height"},{"s","crouch"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",80}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",292}},{"pos",{"n",297}}}}}}
@@ -62,7 +60,6 @@ end
 -- _1_2_3_crouch_to_stand_idle
 function load_game_scene_anim_char_TRM_1_2_3_crouch_to_stand_idle(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_1_2_3_crouch_to_stand_idle"
     res["prop_f"] = "f"
     res["anim_length"] = 5
     res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","1_2_3_crouch_to_stand_idle"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",190}},{"pos",{"n",380}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",292}},{"pos",{"n",420}}}}}}
@@ -73,7 +70,6 @@ end
 -- _5_stand_idle
 function load_game_scene_anim_char_TRM_5_stand_idle(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5_stand_idle"
     res["prop_f"] = "f"
     res["anim_length"] = 57
     for i = 1,7 do
@@ -87,7 +83,6 @@ end
 -- _5_stand_turn
 function load_game_scene_anim_char_TRM_5_stand_turn(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5_stand_turn"
     res["prop_f"] = "f"
     res["anim_length"] = 12
     res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","5_stand_turn"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",220}},{"pos",{"n",510}}}}}}
@@ -99,7 +94,6 @@ end
 -- _5_stand_dash_skid
 function load_game_scene_anim_char_TRM_5_stand_dash_skid(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5_stand_dash_skid"
     local side = obj_char["player_side"]
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     res["prop_f"] = "f"
@@ -142,7 +136,6 @@ end
 -- _4_walk
 function load_game_scene_anim_char_TRM_4_walk(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4_walk"
     local side = obj_char["player_side"]
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     local walk_speed = -7.0
@@ -173,7 +166,6 @@ end
 -- _4_walk_to_stand_idle
 function load_game_scene_anim_char_TRM_4_walk_to_stand_idle(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4_walk_to_stand_idle"
     res["prop_f"] = "f"
     res["anim_length"] = 8
     res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","4_walk_to_stand_idle"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",155}},{"pos",{"n",515}}}}}}
@@ -184,7 +176,6 @@ end
 -- _6_walk
 function load_game_scene_anim_char_TRM_6_walk(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_6_walk"
     local side = obj_char["player_side"]
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     local walk_speed = 9.0
@@ -215,7 +206,6 @@ end
 -- _6_walk_to_stand_idle
 function load_game_scene_anim_char_TRM_6_walk_to_stand_idle(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_6_walk_to_stand_idle"
     res["prop_f"] = "f"
     res["anim_length"] = 8
     res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","6_walk_to_stand_idle"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",155}},{"pos",{"n",515}}}}}}
@@ -260,7 +250,6 @@ end
             -- frame_adv
 function load_game_scene_anim_char_TRM_7_8_9_jump_air_to_stand_idle(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_7_8_9_jump_air_to_stand_idle"
     local side = obj_char["player_side"]
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     res["prop_f"] = "f"
@@ -305,7 +294,6 @@ function load_game_scene_anim_char_TRM_7_8_9_jump_air(
     horizontal_velocity,vertical_velocity,SFX_name
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_7_8_9_jump_air"
     local side = obj_char["player_side"]
     local hurtbox_data = common_game_scene_get_hurtbox(side)
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
@@ -378,7 +366,6 @@ end
             -- frame_adv
 function load_game_scene_anim_char_TRM_7_8_9_pre_jump(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_7_8_9_pre_jump"
     local side = obj_char["player_side"]
     res["prop_f"] = "f"
     res["anim_length"] = 4
@@ -423,7 +410,6 @@ end
             -- frame_adv
 function load_game_scene_anim_char_TRM_4dash_backdash(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4dash_backdash"
     local side = obj_char["player_side"]
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     local function update_horizontal_velocity(i)
@@ -481,7 +467,6 @@ end
             -- frame_adv
 function load_game_scene_anim_char_TRM_4dash_air_backdash(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4dash_air_backdash"
     local side = obj_char["player_side"]
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     local function update_vertical_velocity()
@@ -539,7 +524,6 @@ end
             ------
 function load_game_scene_anim_char_TRM_6dash_dash(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_6dash_dash"
     local side = obj_char["player_side"]
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     local dash_acceleration = 0.4
@@ -601,7 +585,6 @@ end
             -- frame_adv
 function load_game_scene_anim_char_TRM_6dash_air_dash(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_6dash_air_dash"
     local side = obj_char["player_side"]
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     local function update_horizontal_velocity(i)
@@ -635,7 +618,6 @@ end
 -- _6dash_dash_cancel
 function load_game_scene_anim_char_TRM_6dash_dash_cancel(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_6dash_dash_cancel"
     local side = obj_char["player_side"]
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     local dash_acceleration = 0.625
@@ -737,7 +719,6 @@ function load_game_scene_anim_char_TRM_2P(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_2P"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -761,7 +742,6 @@ function load_game_scene_anim_char_TRM_6P(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_6P"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -787,7 +767,6 @@ function load_game_scene_anim_char_TRM_5P(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5P"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -814,7 +793,6 @@ function load_game_scene_anim_char_TRM_2K(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_2K"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hit_side]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
@@ -843,7 +821,6 @@ function load_game_scene_anim_char_TRM_6K(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_6K"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hit_side]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
@@ -871,7 +848,6 @@ function load_game_scene_anim_char_TRM_5K(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5K"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hit_side]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
@@ -907,7 +883,6 @@ function load_game_scene_anim_char_TRM_2S(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_2S"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -938,7 +913,6 @@ function load_game_scene_anim_char_TRM_6S(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_6S"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_velocity_cache = hit_side_obj_char["velocity"][1]*hit_side_obj_char[5]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
@@ -967,7 +941,6 @@ function load_game_scene_anim_char_TRM_cS(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_cS"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     local function direction_input_mapping()
@@ -998,7 +971,6 @@ function load_game_scene_anim_char_TRM_fS(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_fS"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_velocity_cache = hit_side_obj_char["velocity"][1]*hit_side_obj_char[5]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
@@ -1024,7 +996,6 @@ end
 -- _5H
 function load_game_scene_anim_char_TRM_5H(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H"
     local side = obj_char["player_side"]
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "f"
@@ -1047,7 +1018,6 @@ function load_game_scene_anim_char_TRM_2Launcher(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_2Launcher"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -1076,7 +1046,6 @@ function load_game_scene_anim_char_TRM_4_6Launcher(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4_6Launcher"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hit_side]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
@@ -1097,7 +1066,6 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success_hurt(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4_6Launcher_success_hurt"
     local obj_camera = obj_stage_game_scene_camera
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
@@ -1158,7 +1126,6 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4_6Launcher_success"
     local obj_camera = obj_stage_game_scene_camera
     local obj_stage_main = obj_stage_game_scene_main
     local hit_side = hit_side_obj_char["player_side"]
@@ -1268,7 +1235,6 @@ function load_game_scene_anim_char_TRM_5Launcher(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4_6Launcher_camera_shake_anim"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -1300,7 +1266,6 @@ function load_game_scene_anim_char_TRM_j5P(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_j5P"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -1323,7 +1288,6 @@ function load_game_scene_anim_char_TRM_j2K(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_j2K"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -1346,7 +1310,6 @@ function load_game_scene_anim_char_TRM_j5K(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_j5K"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -1368,7 +1331,6 @@ function load_game_scene_anim_char_TRM_j5S(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_j5S"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -1395,7 +1357,6 @@ function load_game_scene_anim_char_TRM_j4_6Launcher(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_j4_6Launcher"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hit_side]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
@@ -1416,7 +1377,6 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success_hurt(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_j4_6Launcher_success_hurt"
     local obj_camera = obj_stage_game_scene_camera
     local hurt_side = hurt_side_obj_char["player_side"]
     local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
@@ -1471,7 +1431,6 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_j4_6Launcher_success"
     local obj_camera = obj_stage_game_scene_camera
     local obj_stage_main = obj_stage_game_scene_main
     local hit_side = hit_side_obj_char["player_side"]
@@ -1553,7 +1512,6 @@ function load_game_scene_anim_char_TRM_j5Launcher(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_j4_6Launcher_camera_shake_anim"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -1613,7 +1571,6 @@ function load_game_scene_anim_char_TRM_4SP_P(
     hit_side_obj_char,hurt_side_obj_char,sprite_sheet,anchor_pos
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_P"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     local function test_full_ability_gauge_anim_jump()
@@ -1651,7 +1608,6 @@ function load_game_scene_anim_char_TRM_6SP_P(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_6SP_P"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     local function update_horizontal_velocity(i)
@@ -1680,7 +1636,6 @@ function load_game_scene_anim_char_TRM_4SP_K(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_K"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hit_side]
     local hit_side_velocity_cache = hit_side_obj_char["velocity"][1]*hit_side_obj_char[5]
@@ -1705,7 +1660,6 @@ function load_game_scene_anim_char_TRM_6SP_K(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_6SP_K"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     local hit_side_stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(hit_side)
@@ -1738,7 +1692,6 @@ function load_game_scene_anim_char_TRM_4SP_S(
     hit_side_obj_char,hurt_side_obj_char,sprite_sheet,anchor_pos
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_S"
     local hit_side = hit_side_obj_char["player_side"]
     res["prop_f"] = "f"
     res["anim_length"] = 145
@@ -1760,7 +1713,6 @@ function load_game_scene_anim_char_TRM_4SP_S_4S(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_S_4S"
     local hit_side = hit_side_obj_char["player_side"]
     res["prop_f"] = "f"
     res["anim_length"] = 16
@@ -1775,7 +1727,6 @@ function load_game_scene_anim_char_TRM_4SP_S_H(
     hit_side_obj_char,hurt_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_S_H"
     local hit_side = hit_side_obj_char["player_side"]
     res["prop_f"] = "f"
     res["anim_length"] = 50
@@ -1804,7 +1755,6 @@ function load_game_scene_anim_char_TRM_6SP_S(
     hit_side_obj_char,hurt_side_obj_char,sprite_sheet,anchor_pos
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_6SP_S"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -1830,7 +1780,6 @@ function load_game_scene_anim_char_TRM_5UA_startup(
     hit_side_obj_char,hurt_side_obj_char,sprite_sheet,anchor_pos
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5UA_startup"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -1873,7 +1822,6 @@ function load_game_scene_anim_char_TRM_5UA_50_heat_follow(
     hit_side_obj_char,hurt_side_obj_char,sprite_sheet,anchor_pos
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5UA_50_heat_follow"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -1889,7 +1837,6 @@ function load_game_scene_anim_char_TRM_5UA_100_heat_follow(
     hit_side_obj_char,hurt_side_obj_char,sprite_sheet,anchor_pos
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5UA_100_heat_follow"
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
@@ -1931,7 +1878,6 @@ function load_game_scene_anim_char_TRM_5H_shot_sys_at_the_ready_ease_in(
     self_side_obj_char,opponent_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_shot_sys_at_the_ready_ease_in"
     res["prop_f"] = "shot_sys_f"
     res["anim_length"] = 12
     res[0] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",false}},{"set",{"v",self_side_obj_char},{"s","shot_sys_idle_cancel"},{"b",true}},{"call",{"g","insert_VFX_game_scene_char_TRM_oroboros_switch"},{{"v",self_side_obj_char},{"s","5H_switch_move_VFX"}}}}
@@ -1942,7 +1888,6 @@ function load_game_scene_anim_char_TRM_5H_shot_sys_at_the_ready_ease_out(
     self_side_obj_char,opponent_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_shot_sys_at_the_ready_ease_out"
     res["prop_f"] = "shot_sys_f"
     res["anim_length"] = 1
     res[0] = {{"call",{"g","insert_VFX_game_scene_char_TRM_oroboros_switch"},{{"v",self_side_obj_char},{"s","5H_switch_move_VFX"}}}}
@@ -1953,7 +1898,6 @@ function load_game_scene_anim_char_TRM_5H_shot_sys_at_the_ready_shot(
     self_side_obj_char,opponent_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_shot_sys_at_the_ready_shot"
     local obj_camera = obj_stage_game_scene_camera
     local obj_stage_main = obj_stage_game_scene_main
     res["prop_f"] = "shot_sys_f"
@@ -1973,7 +1917,6 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_chain_ease_in(
     obj
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_chain_ease_in"
     res["prop_f"] = "f_4"
     res["anim_length"] = 20
     res[0] = {{"set",{"v",obj},{"n",4},{"n",0}}}
@@ -1988,7 +1931,6 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_chain_ease_out(
     obj
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_chain_ease_out"
     res["prop_f"] = "f_4"
     res["anim_length"] = 20
     for i = 1,10 do
@@ -2006,7 +1948,6 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_chain_loop(
     obj,sprite_sheet
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_chain_loop"
     res["prop_f"] = "f_8"
     res["anim_length"] = 91
     res[0] = {{"set",{"v",obj},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",obj},{"n",4},{"n",1}},{"set",{"v",obj},{"n",8},{"n",0}}}
@@ -2021,7 +1962,6 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_mid_ease(
     obj,sprite_sheet
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_mid_ease"
     res["prop_f"] = "f_8"
     res["anim_length"] = 20
     res[0] = {{"set",{"v",obj},{"n",4},{"n",1}},{"set",{"v",obj},{"n",8},{"n",1}},{"set",{"v",obj},{"s","sprite_sheet"},{"v",sprite_sheet}}}
@@ -2036,7 +1976,6 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_mid_loop(
     obj
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_mid_loop"
     res["prop_f"] = "f_8"
     res["anim_length"] = 91
     res[0] = {{"set",{"v",obj},{"s","sprite_sheet"},{"s","5H_oroboros_loop_mid"}},{"set",{"v",obj},{"n",8},{"n",0}}}
@@ -2060,7 +1999,6 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_mid_loop(
 end
 function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_shot(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_shot"
     local obj_camera = obj_stage_game_scene_camera
     local oroboros_pos = {
         obj_char["shot_sys_oroboros_ease_current"][1],obj_char["shot_sys_oroboros_ease_current"][2]
@@ -2101,7 +2039,6 @@ end
     -- ease_out
 function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in"
     local side = obj_char["player_side"]
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "shot_sys_reticle_f_4"
@@ -2116,7 +2053,6 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in(obj_char)
 end
 function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_out(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_out"
     local side = obj_char["player_side"]
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "shot_sys_reticle_f_8"
@@ -2131,7 +2067,6 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unloc
     obj_char,sprite_sheet
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unlocking"
     local side = obj_char["player_side"]
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "shot_sys_reticle_f_8"
@@ -2146,7 +2081,6 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unloc
 end
 function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locked(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locked"
     res["prop_f"] = "shot_sys_reticle_f_8"
     res["anim_length"] = 41
     for i = 1,19 do
@@ -2159,7 +2093,6 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locked(obj_char)
 end
 function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_shot(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_shot"
     res["prop_f"] = "shot_sys_reticle_f_8"
     res["anim_length"] = 7
     res[0] = {{"set",{"v",obj_char},{"s","shot_sys_reticle_sprite_sheet"},{"s","5H_reticle_shot"}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",1}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",0}}}
@@ -2175,7 +2108,6 @@ function load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock(
     self_side_obj_char,opponent_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock"
     local self_side_shot_sys_state_cache = self_side_obj_char["shot_sys_state"]
     local opponent_side_quick_clean_hit_state =
         (self_side_obj_char["shot_sys_at_the_steady_quick_clean_hit_state"][opponent_side_obj_char["state"]])
@@ -2196,7 +2128,6 @@ function load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock_to_off(
     self_side_obj_char,opponent_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock_to_off"
     res["prop_f"] = "shot_sys_f"
     res["anim_length"] = 1
     res[0] = {}
@@ -2207,7 +2138,6 @@ function load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock_to_read
     self_side_obj_char,opponent_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock_to_ready"
     res["prop_f"] = "shot_sys_f"
     res["anim_length"] = 16
     res[0] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",false}},{"set",{"v",self_side_obj_char},{"s","shot_sys_idle_cancel"},{"b",true}}}
@@ -2219,7 +2149,6 @@ function load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_shot(
     self_side_obj_char,opponent_side_obj_char
 )
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_shot"
     res["prop_f"] = "shot_sys_f"
     res["anim_length"] = 45
     res[0] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",false}},{"set",{"v",self_side_obj_char},{"s","shot_sys_idle_cancel"},{"b",false}},{"call",{"g","insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot"},{{"v",self_side_obj_char},{"v",opponent_side_obj_char}}}}
@@ -2230,7 +2159,6 @@ end
 -- shot_sys_oroboros
 function load_game_scene_anim_char_TRM_4SP_S_oroboros_at_the_steady_shot(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_S_oroboros_at_the_steady_shot"
     local obj_camera = obj_stage_game_scene_camera
     local oroboros_pos = {
         obj_char["shot_sys_oroboros_ease_current"][1],obj_char["shot_sys_oroboros_ease_current"][2]
@@ -2264,7 +2192,6 @@ end
 -- shot_sys_reticle
 function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock"
     local side = obj_char["player_side"]
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     local opacity_cache = obj_char["shot_sys_reticle"][4]
@@ -2291,7 +2218,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock(obj_char
 end
 function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_off(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_off"
     local side = obj_char["player_side"]
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "shot_sys_reticle_f_8"
@@ -2304,7 +2230,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_off(o
 end
 function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_ready(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_ready"
     local side = obj_char["player_side"]
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     local opacity_cache = obj_char["shot_sys_reticle"][4]
@@ -2318,7 +2243,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_ready
 end
 function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_shot(obj_char)
     local res = {}
-    res["anim_HASH_ID"] = "load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_shot"
     local side = obj_char["player_side"]
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     local opacity_cache = obj_char["shot_sys_reticle"][4]
