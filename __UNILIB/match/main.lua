@@ -25,48 +25,6 @@ local function DEV_enabled()
     return dev_diag ~= nil and UNI_LIB.dev.options.enabled()
 end
 -- 联机运行参数: 启动时从环境变量读一次, 功能函数只读这张表
-NETWORK_OPTIONS = {
-    side = os.getenv("NETWORK_UDP_SIDE") or "L",
-    bind = os.getenv("NETWORK_UDP_BIND") or "0.0.0.0:28961",
-    peer = os.getenv("NETWORK_UDP_PEER"),
-    log = os.getenv("NETWORK_UDP_LOG") == "1",
-    latency_ms = tonumber(os.getenv("NETWORK_UDP_LATENCY_MS") or "0") or 0,
-    bot = os.getenv("NETWORK_UDP_BOT") == "1",
-    session_id = tonumber(os.getenv("NETWORK_UDP_SESSION") or "0") or 0,
-    snap_window = tonumber(os.getenv("NETWORK_SNAP_WINDOW") or "") or 10,
-    hashcheck = os.getenv("NETWORK_UDP_HASHCHECK") == "1",
-    no_catchup = os.getenv("NETWORK_NO_CATCHUP") == "1",
-}
--- 开发期断言: 登记表要和"扫 _G"得到的集合一致, 防止漏登记
--- 展示层对象: 不参与回滚/哈希(它们只读仿真状态, 不回写)
-NETWORK_PRESENTATION_PREFIX = {
-    "obj_HUD_game_scene_",
-    "obj_annoucer_game_scene_",
-    "obj_UI_game_scene_"
-}
--- 投物: 3 张表 x 2 侧, 每个对象存"引用 + 字段快照"
-NETWORK_PROJECTILE_TABLES = {
-    "projectile_front_table",
-    "projectile_back_table",
-    "projectile_burst_RC_table"
-}
-NETWORK_VFX_TABLES = {
-    "VFX_HUD_table",
-    "VFX_hit_front_table",
-    "VFX_hit_back_table",
-    "VFX_status_front_table",
-    "VFX_status_back_table",
-    "VFX_common_front_table",
-    "VFX_common_back_table",
-    "VFX_black_overlay_table"
-}
--- ===== 断线/重连状态机 =====
--- connected -> reconnecting(冻结仿真, 显示 0) -> timeout(显示 1, 停留后离开场景)
--- 只要重新收到包/重同步完成就回到 connected
-NETWORK_LINK_RECONNECT_AFTER = 1.0   -- 秒: 超过这么久没收到包 -> 判定对方掉线
-NETWORK_LINK_TIMEOUT_AFTER = 7.0     -- 秒: 尝试重连 7s 仍没恢复 -> 判定超时断连
-NETWORK_LINK_TIMEOUT_HOLD = 2.0      -- 秒: 超时提示(已断连)显示 2s -> 自动离开场景
-NETWORK_LINK = {state = "connected", since = 0, timeout_at = nil}
 -- ===== 重连后的帧对齐/全量重同步 =====
 -- 协议:
 --   RESYNC_REQ(frame,hash): 我在 frame, 你这一帧的 hash 是多少
@@ -162,8 +120,8 @@ function network_build_roots()
     end
 end
 function network_is_presentation_name(name)
-    for i = 1,#NETWORK_PRESENTATION_PREFIX do
-        local p = NETWORK_PRESENTATION_PREFIX[i]
+    for i = 1,#UNILIB._global.MATCH.NETWORK_PRESENTATION_PREFIX do
+        local p = UNILIB._global.MATCH.NETWORK_PRESENTATION_PREFIX[i]
         if name:sub(1,#p) == p then
             return true
         end
@@ -214,7 +172,7 @@ function network_snapshot_projectiles()
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
         local side_snap = {}
-        for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
+        for _,table_name in ipairs(UNILIB._global.MATCH.NETWORK_PROJECTILE_TABLES) do
             local list = char[table_name]
             local list_snap = {}
             for i = 1,#list do
@@ -230,7 +188,7 @@ end
 function network_restore_projectiles(snap)
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
-        for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
+        for _,table_name in ipairs(UNILIB._global.MATCH.NETWORK_PROJECTILE_TABLES) do
             local list = char[table_name]
             local list_snap = snap[side][table_name]
             for i = #list,1,-1 do
@@ -249,7 +207,7 @@ function network_snapshot_vfx()
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
         local side_snap = {}
-        for _,table_name in ipairs(NETWORK_VFX_TABLES) do
+        for _,table_name in ipairs(UNILIB._global.MATCH.NETWORK_VFX_TABLES) do
             local list = char[table_name]
             local list_snap = {}
             for i = 1,#list do
@@ -268,7 +226,7 @@ function network_restore_vfx(snap)
     end
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
-        for _,table_name in ipairs(NETWORK_VFX_TABLES) do
+        for _,table_name in ipairs(UNILIB._global.MATCH.NETWORK_VFX_TABLES) do
             local list = char[table_name]
             local list_snap = snap[side][table_name]
             for i = #list,1,-1 do
@@ -396,7 +354,7 @@ end
 function network_stamp_vfx(frame)
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
-        for _,table_name in ipairs(NETWORK_VFX_TABLES) do
+        for _,table_name in ipairs(UNILIB._global.MATCH.NETWORK_VFX_TABLES) do
             local list = char[table_name]
             for i = 1,#list do
                 local obj = list[i]
@@ -410,7 +368,7 @@ end
 function network_remove_vfx_after(frame)
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
-        for _,table_name in ipairs(NETWORK_VFX_TABLES) do
+        for _,table_name in ipairs(UNILIB._global.MATCH.NETWORK_VFX_TABLES) do
             local list = char[table_name]
             for i = #list,1,-1 do
                 local obj = list[i]
@@ -425,7 +383,7 @@ function network_count_vfx()
     local n = 0
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
-        for _,table_name in ipairs(NETWORK_VFX_TABLES) do
+        for _,table_name in ipairs(UNILIB._global.MATCH.NETWORK_VFX_TABLES) do
             n = n + #char[table_name]
         end
     end
@@ -495,8 +453,8 @@ end
 -- 推进一帧(唯一入口)
 function network_step()
     -- 全量重同步重算期间: 输入完全来自对方的日志, 不能再被网络层覆盖/触发回滚
-    local resync_replaying = NETWORK_LINK ~= nil
-        and NETWORK_LINK.state == "replaying_full"
+    local resync_replaying = UNILIB._global.MATCH.NETWORK_LINK ~= nil
+        and UNILIB._global.MATCH.NETWORK_LINK.state == "replaying_full"
     if UNILIB._global.NETWORK.net ~= nil and not resync_replaying then
         local now = love.timer.getTime()
         UNILIB._global.NETWORK.net:set_frame(UNILIB._global.SIMULATION.frame)
@@ -654,7 +612,7 @@ function network_step()
                     and math.floor(final_hash) % 4294967296 ~= remote then
                         UNILIB._global.NETWORK.desync_count = (UNILIB._global.NETWORK.desync_count or 0) + 1
                         if UNILIB._global.NETWORK.desync_count <= 8
-                        and NETWORK_OPTIONS.hashcheck then
+                        and UNILIB._global.MATCH.NETWORK_OPTIONS.hashcheck then
                             print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                 f, math.floor(final_hash) % 4294967296, remote))
                         end
@@ -668,7 +626,7 @@ function network_step()
         end
         -- 只打印已经出了快照窗口的帧, 这种 hash 才是最终值
         local stable_frame = frame - (UNILIB._global.NETWORK.max_snapshot or 120) - 120
-        if NETWORK_OPTIONS.log
+        if UNILIB._global.MATCH.NETWORK_OPTIONS.log
         and stable_frame >= 0 and stable_frame % 60 == 0
         and UNILIB._global.NETWORK.last_stable_log ~= stable_frame then
             UNILIB._global.NETWORK.last_stable_log = stable_frame
@@ -686,12 +644,12 @@ function network_step()
     network_snapshot_gc()
 end
 function network_link_reset()
-    NETWORK_LINK.state = "connected"
-    NETWORK_LINK.since = 0
-    NETWORK_LINK.timeout_at = nil
-    NETWORK_LINK.leaving = nil
-    NETWORK_LINK.pending_freeze = nil
-    NETWORK_LINK.pending_resume = nil
+    UNILIB._global.MATCH.NETWORK_LINK.state = "connected"
+    UNILIB._global.MATCH.NETWORK_LINK.since = 0
+    UNILIB._global.MATCH.NETWORK_LINK.timeout_at = nil
+    UNILIB._global.MATCH.NETWORK_LINK.leaving = nil
+    UNILIB._global.MATCH.NETWORK_LINK.pending_freeze = nil
+    UNILIB._global.MATCH.NETWORK_LINK.pending_resume = nil
 end
 function network_send_pkt(data)
     if UNILIB._global.NETWORK.net ~= nil then
@@ -714,7 +672,7 @@ function network_resync_send_req()
 end
 -- 对方在对齐帧 frame: 若我这一帧的 hash 一致, 负责把之后的输入补给它
 function network_resync_on_req(frame, hash)
-    local link = NETWORK_LINK
+    local link = UNILIB._global.MATCH.NETWORK_LINK
     local mine = UNILIB._global.SIMULATION.frame
     local my_hash = network_hash_u32(frame)
     if my_hash == nil or my_hash ~= hash then
@@ -751,8 +709,8 @@ function network_resync_on_req(frame, hash)
 end
 -- 收到补发的输入: 写入输入表, 由 update_game_scene_network 逐帧重算追平
 function network_resync_on_input(from, hash, entries)
-    local link = NETWORK_LINK
-    if NETWORK_OPTIONS.log then
+    local link = UNILIB._global.MATCH.NETWORK_LINK
+    if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
         print(string.format("[net] resync: 收到输入 %d..%d", from + 1, from + #entries))
     end
     for i,bits in ipairs(entries) do
@@ -765,7 +723,7 @@ function network_resync_on_input(from, hash, entries)
     link.last_input_at = love.timer.getTime()
 end
 function network_resync_on_ack(frame)
-    local link = NETWORK_LINK
+    local link = UNILIB._global.MATCH.NETWORK_LINK
     link.serve = nil
     if link.state ~= "connected" then
         link.state = "connected"
@@ -778,7 +736,7 @@ function network_resync_send_reset_req()
 end
 -- 对方要求全量: 冻结并把 1..当前帧 的输入按批发过去(定时重发直到 ACK)
 function network_resync_on_reset_req()
-    local link = NETWORK_LINK
+    local link = UNILIB._global.MATCH.NETWORK_LINK
     link.state = "serving_full"
     link.full_to = UNILIB._global.SIMULATION.frame
     link.last_full_send = nil
@@ -786,7 +744,7 @@ function network_resync_on_reset_req()
 end
 -- 收到全量输入: 回到第 0 帧开始重算, 追平后恢复
 function network_resync_on_reset(from, to, entries)
-    local link = NETWORK_LINK
+    local link = UNILIB._global.MATCH.NETWORK_LINK
     link.full_log = link.full_log or {}
     for i,bits in ipairs(entries) do
         link.full_log[from + i] = bits
@@ -814,7 +772,7 @@ function network_resync_on_reset(from, to, entries)
 end
 -- 把 serve 区间内的输入按批发出去(发两遍降低丢包影响)
 function network_resync_pump_serve()
-    local link = NETWORK_LINK
+    local link = UNILIB._global.MATCH.NETWORK_LINK
     local s = link.serve
     if s == nil then
         return
@@ -846,7 +804,7 @@ function network_poll_only()
 end
 -- 是否处于断线后的重同步阶段(此时不能把快速重播画给玩家)
 function network_link_is_resyncing()
-    local link = NETWORK_LINK
+    local link = UNILIB._global.MATCH.NETWORK_LINK
     if link == nil then
         return false
     end
@@ -862,7 +820,7 @@ function network_hud_log_is_animating()
 end
 function network_step_with_catchup()
     network_step()
-    if NETWORK_OPTIONS.no_catchup then
+    if UNILIB._global.MATCH.NETWORK_OPTIONS.no_catchup then
         return
     end
     -- 对方输入领先太多时, 一帧内多跑几步追上去(最多 8 步)
@@ -978,7 +936,7 @@ function network_scene_preset()
             UNI_LIB.dev.test.overdrivetest.boot()
         end
     end   
-    if NETWORK_OPTIONS.peer ~= nil then
+    if UNILIB._global.MATCH.NETWORK_OPTIONS.peer ~= nil then
         network_enable(true)
         network_net_start_from_env()
     end
@@ -1023,10 +981,10 @@ function network_audit_world()
     end
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
-        for _,tn in ipairs(NETWORK_VFX_TABLES) do
+        for _,tn in ipairs(UNILIB._global.MATCH.NETWORK_VFX_TABLES) do
             stats.vfx_objects = stats.vfx_objects + #char[tn]
         end
-        for _,tn in ipairs(NETWORK_PROJECTILE_TABLES) do
+        for _,tn in ipairs(UNILIB._global.MATCH.NETWORK_PROJECTILE_TABLES) do
             stats.projectile_objects = stats.projectile_objects + #char[tn]
         end
     end
@@ -1035,14 +993,14 @@ end
 -- 联机: 从环境变量读配置并开会话
 --   NETWORK_UDP_PEER=ip:port   NETWORK_UDP_BIND=ip:port   NETWORK_UDP_SIDE=L|R   NETWORK_UDP_DELAY=2
 function network_net_start_from_env()
-    local peer = NETWORK_OPTIONS.peer
+    local peer = UNILIB._global.MATCH.NETWORK_OPTIONS.peer
     if peer == nil then
         return false
     end
     local peer_ip, peer_port = peer:match("^([^:]+):(%d+)$")
-    local bind = NETWORK_OPTIONS.bind
+    local bind = UNILIB._global.MATCH.NETWORK_OPTIONS.bind
     local bind_ip, bind_port = bind:match("^([^:]+):(%d+)$")
-    local side = NETWORK_OPTIONS.side
+    local side = UNILIB._global.MATCH.NETWORK_OPTIONS.side
     if peer_ip == nil or bind_ip == nil then
         print("[network] bad NETWORK_UDP_PEER/BIND")
         return false
@@ -1059,7 +1017,7 @@ function network_net_start_from_env()
         print("[network] bind failed: " .. tostring(oerr))
         return false
     end
-    local session_id = NETWORK_OPTIONS.session_id
+    local session_id = UNILIB._global.MATCH.NETWORK_OPTIONS.session_id
     if session_id == 0 then
         session_id = 0x40000000 + (os.time() % 0x3FFFFFFF)
     end
@@ -1090,7 +1048,7 @@ function network_net_start_from_env()
             end
         end
     end
-    net:set_latency(NETWORK_OPTIONS.latency_ms)
+    net:set_latency(UNILIB._global.MATCH.NETWORK_OPTIONS.latency_ms)
     UNILIB._global.NETWORK.net = net
     -- 断线重连: 帧对齐/全量重同步回调
     net.on_resync_req = network_resync_on_req
@@ -1134,11 +1092,11 @@ function update_game_scene_network()
         return
     end
     local now = love.timer.getTime()
-    local link = NETWORK_LINK
+    local link = UNILIB._global.MATCH.NETWORK_LINK
 
     -- HUD ease_in 播完再冻结仿真; ease_out 播完再恢复推进
     if link.pending_freeze then
-        if UNILIB._global.NETWORK.net:silent_time(now) <= NETWORK_LINK_RECONNECT_AFTER then
+        if UNILIB._global.NETWORK.net:silent_time(now) <= UNILIB._global.MATCH.NETWORK_LINK_RECONNECT_AFTER then
             -- 动画还没播完对方就回来了: 取消冻结, 走恢复流程
             link.pending_freeze = false
             link.state = "connected"
@@ -1146,7 +1104,7 @@ function update_game_scene_network()
             link.pending_resume = true
             return
         end
-        if (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
+        if (now - link.since) > UNILIB._global.MATCH.NETWORK_LINK_TIMEOUT_AFTER then
             link.pending_freeze = false
             link.state = "timeout"
             link.timeout_at = nil
@@ -1155,7 +1113,7 @@ function update_game_scene_network()
         network_step_with_catchup()
         if not network_hud_log_is_animating() then
             link.pending_freeze = false
-            if NETWORK_OPTIONS.log then
+            if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
                 print("[net] HUD ease_in 完成, 冻结仿真")
             end
         end
@@ -1165,7 +1123,7 @@ function update_game_scene_network()
         network_poll_only()
         if not network_hud_log_is_animating() then
             link.pending_resume = false
-            if NETWORK_OPTIONS.log then
+            if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
                 print("[net] HUD ease_out 完成, 恢复仿真")
             end
         end
@@ -1174,10 +1132,10 @@ function update_game_scene_network()
 
     -- 重同步期间对方彻底没声了就不能一直黑屏等: 按超时断连处理
     if network_link_is_resyncing()
-    and UNILIB._global.NETWORK.net:silent_time(now) > NETWORK_LINK_TIMEOUT_AFTER then
+    and UNILIB._global.NETWORK.net:silent_time(now) > UNILIB._global.MATCH.NETWORK_LINK_TIMEOUT_AFTER then
         link.state = "timeout"
         link.timeout_at = nil
-        if NETWORK_OPTIONS.log then
+        if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
             print("[net] 重同步超时: 对方无响应")
         end
         return
@@ -1268,12 +1226,12 @@ function update_game_scene_network()
     end
 
     if link.state == "connected" then
-        if UNILIB._global.NETWORK.net:silent_time(now) > NETWORK_LINK_RECONNECT_AFTER then
+        if UNILIB._global.NETWORK.net:silent_time(now) > UNILIB._global.MATCH.NETWORK_LINK_RECONNECT_AFTER then
             link.state = "reconnecting"
             link.since = now
             link.last_req = nil
             link.pending_freeze = true
-            if NETWORK_OPTIONS.log then
+            if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
                 print("[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结")
             end
             return
@@ -1301,10 +1259,10 @@ function update_game_scene_network()
         network_resync_send_req()
     end
     network_resync_pump_serve()
-    if (now - link.since) > NETWORK_LINK_TIMEOUT_AFTER then
+    if (now - link.since) > UNILIB._global.MATCH.NETWORK_LINK_TIMEOUT_AFTER then
         link.state = "timeout"
         link.timeout_at = nil
-        if NETWORK_OPTIONS.log then
+        if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
             print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))
         end
     end

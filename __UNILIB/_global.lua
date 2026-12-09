@@ -78,7 +78,7 @@ G.init_network = function()
 	G.NETWORK.enabled = false
 	G.NETWORK.online = false
 	G.NETWORK.confirmed_frame = 0
-	G.NETWORK.max_snapshot = NETWORK_OPTIONS.snap_window
+	G.NETWORK.max_snapshot = G.MATCH.NETWORK_OPTIONS.snap_window
 	G.NETWORK.max_rollback = 30
 	G.NETWORK.snapshot = {}
 	G.NETWORK.hash = {}
@@ -161,4 +161,6 @@ G.init_match = function()
 	G.MATCH.NETWORK_LINK_TIMEOUT_HOLD = 2.0      -- 秒: 超时提示(已断连)显示 2s -> 自动离开场景
 	G.MATCH.NETWORK_LINK = {state = "connected", since = 0, timeout_at = nil}
 end
+G.init_match()
+
 UNILIB._global = G

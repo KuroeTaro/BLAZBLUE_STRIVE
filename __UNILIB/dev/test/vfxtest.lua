@@ -37,7 +37,7 @@ end
 function test_network_vfxtes_dump(tag)
     for _,side in ipairs({"L","R"}) do
         local counts = {}
-        for _,tn in ipairs(NETWORK_VFX_TABLES) do
+        for _,tn in ipairs(UNILIB._global.MATCH.NETWORK_VFX_TABLES) do
             counts[#counts + 1] = tn .. "=" .. #UNI_LIB.match.side_char(side)[tn]
         end
         print("[vfx count] " .. tag .. " " .. side .. " " .. table.concat(counts, " "))
@@ -46,7 +46,7 @@ function test_network_vfxtes_dump(tag)
             tag, side, ch["health_gauge"][1], ch["health_gauge"][2], tostring(ch["state"]),
             tostring(ch["hit_VFX_insert_function"] ~= nil)))
         local char = UNI_LIB.match.side_char(side)
-        for _,tn in ipairs(NETWORK_VFX_TABLES) do
+        for _,tn in ipairs(UNILIB._global.MATCH.NETWORK_VFX_TABLES) do
             for i = 1,#char[tn] do
                 local o = char[tn][i]
                 print(string.format("[vfx dump] %s %s %s i=%d life=%s f8=%s x=%.1f y=%.1f a=%.2f",

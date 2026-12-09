@@ -64,7 +64,7 @@ function input_trace_push(frame,bits_l,bits_r)
     local t = UNILIB._global.SIMULATION.input_trace
     local st = INPUT_SYS_CURRENT_COMMAND_STATE
     t[#t + 1] = string.format("f=%d side=%s local=%s %s %s L_right=%s L_left=%s R_right=%s R_left=%s prevR=%s",
-        frame, tostring((NETWORK_OPTIONS and NETWORK_OPTIONS.side or "?")),
+        frame, tostring((UNILIB._global.MATCH.NETWORK_OPTIONS and UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?")),
         tostring(UNILIB._global.SIMULATION.local_side), tostring(bits_l), tostring(bits_r),
         tostring(st["L"]["right"]), tostring(st["L"]["left"]),
         tostring(st["R"]["right"]), tostring(st["R"]["left"]),
@@ -103,7 +103,7 @@ function input_current_bits(side)
     return input_table_to_bits(INPUT_SYS_CURRENT_COMMAND[side])
 end
 function input_sample_local(side,frame)
-    if NETWORK_OPTIONS.bot ~= nil then
+    if UNILIB._global.MATCH.NETWORK_OPTIONS.bot ~= nil then
         local bits = input_bot_bits(side,frame)
         UNILIB._global.SIMULATION.input[side][frame] = bits
         return bits
@@ -153,7 +153,7 @@ function input_apply(frame)
                 string.format("%d %s %s", frame, tostring(trace_l or 0), tostring(trace_r or 0))
             if frame % 600 == 0 then
                 love.filesystem.write("inputs_" ..
-                    tostring(NETWORK_OPTIONS and NETWORK_OPTIONS.side or "?") .. ".txt",
+                    tostring(UNILIB._global.MATCH.NETWORK_OPTIONS and UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt",
                     table.concat(UNILIB._global.SIMULATION.input_use,"\n"))
             end
         end
@@ -165,7 +165,7 @@ function dump_input_trace()
     end
     local text = table.concat(UNILIB._global.SIMULATION.input_trace,"\n")
     love.filesystem.write("input_trace_" ..
-        tostring((NETWORK_OPTIONS and NETWORK_OPTIONS.side or "?")) .. ".txt",text)
+        tostring((UNILIB._global.MATCH.NETWORK_OPTIONS and UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?")) .. ".txt",text)
     print("[network] input trace written, lines=" .. tostring(#UNILIB._global.SIMULATION.input_trace))
     return true
 end

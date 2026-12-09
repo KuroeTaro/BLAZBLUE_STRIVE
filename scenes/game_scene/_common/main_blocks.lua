@@ -379,12 +379,12 @@ end
 local function update_game_scene_main_online()
     update_game_scene_network()
     update_game_scene_presentation()
-    -- 超时断连: "已断连"提示显示满 NETWORK_LINK_TIMEOUT_HOLD 后, 开发者模式下自动离开场景
-    if UNILIB._global.DEV_MODE and NETWORK_LINK ~= nil and NETWORK_LINK.state == "timeout"
-    and NETWORK_LINK.timeout_at ~= nil
-    and not NETWORK_LINK.leaving
-    and (love.timer.getTime() - NETWORK_LINK.timeout_at) >= NETWORK_LINK_TIMEOUT_HOLD then
-        NETWORK_LINK.leaving = true
+    -- 超时断连: "已断连"提示显示满 UNILIB._global.MATCH.NETWORK_LINK_TIMEOUT_HOLD 后, 开发者模式下自动离开场景
+    if UNILIB._global.DEV_MODE and UNILIB._global.MATCH.NETWORK_LINK ~= nil and UNILIB._global.MATCH.NETWORK_LINK.state == "timeout"
+    and UNILIB._global.MATCH.NETWORK_LINK.timeout_at ~= nil
+    and not UNILIB._global.MATCH.NETWORK_LINK.leaving
+    and (love.timer.getTime() - UNILIB._global.MATCH.NETWORK_LINK.timeout_at) >= UNILIB._global.MATCH.NETWORK_LINK_TIMEOUT_HOLD then
+        UNILIB._global.MATCH.NETWORK_LINK.leaving = true
         DEV_enter_placeholder_scene()
     end
 end
@@ -1345,7 +1345,7 @@ function update_game_scene_HUD_log(obj)
     end
     -- 目标: 只在 main 显示; connected 隐藏, reconnecting/重同步显示 0, timeout 显示 1
     local target = "connected"
-    local link = NETWORK_LINK
+    local link = UNILIB._global.MATCH.NETWORK_LINK
     if current_update_block == update_game_scene_main and link ~= nil then
         if link.state == "timeout" then
             target = "disconnected"

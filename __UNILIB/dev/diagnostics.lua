@@ -80,7 +80,7 @@ local function state_dump(frame,side)
     end
     for _,sd in ipairs({"L","R"}) do
         local char = UNI_LIB.match.side_char(sd)
-        for _,tn in ipairs(NETWORK_PROJECTILE_TABLES) do
+        for _,tn in ipairs(UNILIB._global.MATCH.NETWORK_PROJECTILE_TABLES) do
             for pi = 1,#char[tn] do
                 dump_value(lines,sd .. "." .. tn .. "." .. pi,char[tn][pi],0)
             end
@@ -120,7 +120,7 @@ local function hash_roots_live()
     end
     for _,side in ipairs({"L","R"}) do
         local char = UNI_LIB.match.side_char(side)
-        for _,table_name in ipairs(NETWORK_PROJECTILE_TABLES) do
+        for _,table_name in ipairs(UNILIB._global.MATCH.NETWORK_PROJECTILE_TABLES) do
             local list = char[table_name] or {}
             for j = 1,#list do
                 res[side .. "." .. table_name .. "[" .. j .. "]"] =
@@ -146,11 +146,11 @@ function before_snapshot(frame)
     if O.snapdump_frame ~= nil
     and frame == O.snapdump_frame + (UNILIB._global.NETWORK.max_snapshot or 10) - 1
     and UNILIB._global.NETWORK.snap_dumped ~= true then
-        UNILIB._global.NETWORK.snap_dumped = dump_snapshot(O.snapdump_frame, NETWORK_OPTIONS.side)
+        UNILIB._global.NETWORK.snap_dumped = dump_snapshot(O.snapdump_frame, UNILIB._global.MATCH.NETWORK_OPTIONS.side)
     end
     if O.statedump_frame ~= nil and frame == O.statedump_frame
     and (UNILIB._global.NETWORK.net == nil or (UNILIB._global.NETWORK.net.confirmed or 0) >= frame) then
-        state_dump(frame, NETWORK_OPTIONS.side)
+        state_dump(frame, UNILIB._global.MATCH.NETWORK_OPTIONS.side)
     end
     if O.chardump_frame ~= nil
     and frame == O.chardump_frame + (UNILIB._global.NETWORK.max_snapshot or 10) then
@@ -185,7 +185,7 @@ function before_snapshot(frame)
             end
             table.sort(out)
             love.filesystem.write("chardump_" .. O.chardump_frame .. "_" ..
-                (NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
+                (UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
         end
     end
 end
@@ -211,12 +211,12 @@ function gc_per60(f)
         out[#out + 1] = "rng.sim=" .. tostring(world.rng.sim)
         table.sort(out)
         love.filesystem.write("roots_" .. f .. "_" ..
-            tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
+            tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
     end
     if O.snap_autodump then
         local lines = snapshot_lines(world)
         love.filesystem.write("snapf_" .. f .. "_" ..
-            tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(lines,"\n"))
+            tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(lines,"\n"))
     end
 end
 -- 每帧 GC 前: 逐帧 hash / 指定区间快照 / 最终输入
@@ -230,18 +230,18 @@ function gc(f)
             math.floor(UNI_LIB.match.hash_snapshot(UNILIB._global.NETWORK.snapshot[f])) % 4294967296)
         if #UNILIB._global.NETWORK.framehash % 200 == 0 then
             love.filesystem.write("framehash_" ..
-                tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
+                tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt",
                 table.concat(UNILIB._global.NETWORK.framehash,"\n"))
         end
     end
     if O.snapdump_from ~= nil and O.snapdump_to ~= nil
     and f >= O.snapdump_from and f <= O.snapdump_to then
-        dump_snapshot(f, NETWORK_OPTIONS.side)
+        dump_snapshot(f, UNILIB._global.MATCH.NETWORK_OPTIONS.side)
     end
     if O.snapdump_ranges ~= nil then
         for _,r in ipairs(O.snapdump_ranges) do
             if f >= r[1] and f <= r[2] then
-                dump_snapshot(f, NETWORK_OPTIONS.side)
+                dump_snapshot(f, UNILIB._global.MATCH.NETWORK_OPTIONS.side)
                 break
             end
         end
@@ -251,7 +251,7 @@ function gc(f)
         UNILIB._global.NETWORK.input_final[#UNILIB._global.NETWORK.input_final + 1] = string.format("%d %s %s", f,
             tostring(UNILIB._global.SIMULATION.input["L"][f]), tostring(UNILIB._global.SIMULATION.input["R"][f]))
         love.filesystem.write("inputsf_" ..
-            tostring(NETWORK_OPTIONS.side or "?") .. ".txt",
+            tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt",
             table.concat(UNILIB._global.NETWORK.input_final,"\n"))
     end
 end
@@ -268,7 +268,7 @@ function on_desync(f)
         "rbfail=" .. tostring(UNILIB._global.NETWORK.rollback_fail or 0),
     }
     love.filesystem.write("desyncinput_" .. f .. "_" ..
-        tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(lines,"\n"))
+        tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(lines,"\n"))
     local rh = UNILIB._global.NETWORK.root_hash[f]
     if rh ~= nil then
         local out = {}
@@ -277,7 +277,7 @@ function on_desync(f)
         end
         table.sort(out)
         love.filesystem.write("roothash_" .. f .. "_" ..
-            tostring(NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
+            tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
     end
 end
 return {
