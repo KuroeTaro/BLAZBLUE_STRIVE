@@ -1,7 +1,7 @@
 -- 仿真 -> 表现的事件队列
 -- 规则:
 --   音频: 只在本端"确认帧"播放一次, 回滚丢弃未确认帧的事件 -> 不会重复播放
---   VFX : 在仿真帧当场生成(位置正确), 回滚时按 "__frame" 删掉预测出来的对象
+--   VFX : 在仿真帧当场生成, 属于回滚状态的一部分(恢复快照时预测出来的对象自然消失)
 local SIMULATION_EVENT_LIST = {}
 local events_reset
 local events_begin

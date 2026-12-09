@@ -65,24 +65,10 @@ local function update_game_scene_match_animation_ease_in_offline()
 end
 local function update_game_scene_match_animation_ease_in_online()
 end
-function update_game_scene_match_animation_ease_in()
-    if not UNILIB._global.game_mode_is_online() then
-        update_game_scene_match_animation_ease_in_offline()
-    else
-        update_game_scene_match_animation_ease_in_online()
-    end
-end
 -- match_animation_ease_out
 local function update_game_scene_match_animation_ease_out_offline()
 end
 local function update_game_scene_match_animation_ease_out_online()
-end
-function update_game_scene_match_animation_ease_out()
-    if not UNILIB._global.game_mode_is_online() then
-        update_game_scene_match_animation_ease_out_offline()
-    else
-        update_game_scene_match_animation_ease_out_online()
-    end
 end
 -- round_black_solid_ease_in
 local function update_game_scene_round_black_solid_ease_in_offline()
@@ -137,13 +123,6 @@ end
 local function update_game_scene_round_black_solid_ease_out_offline()
 end
 local function update_game_scene_round_black_solid_ease_out_online()
-end
-function update_game_scene_round_black_solid_ease_out()
-    if not UNILIB._global.game_mode_is_online() then
-        update_game_scene_round_black_solid_ease_out_offline()
-    else
-        update_game_scene_round_black_solid_ease_out_online()
-    end
 end
 -- round_annoucer_ease_in
 local function update_game_scene_round_annoucer_ease_in_offline()
@@ -341,13 +320,6 @@ local function update_game_scene_round_annoucer_ease_out_offline()
 end
 local function update_game_scene_round_annoucer_ease_out_online()
 end
-function update_game_scene_round_annoucer_ease_out()
-    if not UNILIB._global.game_mode_is_online() then
-        update_game_scene_round_annoucer_ease_out_offline()
-    else
-        update_game_scene_round_annoucer_ease_out_online()
-    end
-end
 -- network_update
 -- 要warp一层的原因
 -- update_game_scene_network会被清除
@@ -355,27 +327,6 @@ update_game_scene_network = UNILIB.match.new_update_block_network()
 update_game_scene_network_poll = UNILIB.match.new_update_block_network_poll()
 -- main_update
 -- 本地对战录制: 首帧启动 replay, 之后把本帧输入交给 replay
-function game_scene_replay_match_update()
-    if not UNILIB._global.game_mode_is_match() then
-        return
-    end
-    if not UNI_LIB.match.replay.is_active() then
-        UNI_LIB.match.replay.start({
-            mode = UNILIB._global.GAME_MODE,
-            side = UNILIB._global.SIMULATION.local_side,
-            char_l = UNILIB._global.CHAR_SELECT_LR["L"],
-            char_r = UNILIB._global.CHAR_SELECT_LR["R"],
-            stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
-        })
-        if not UNI_LIB.match.replay.is_active() then
-            return
-        end
-    end
-    UNI_LIB.match.replay.record_frame(
-        UNI_LIB.match.simulation.input.current_bits("L"),
-        UNI_LIB.match.simulation.input.current_bits("R")
-    )
-end
 local function update_game_scene_main_offline()
     update_game_scene_core()
     update_game_scene_presentation()

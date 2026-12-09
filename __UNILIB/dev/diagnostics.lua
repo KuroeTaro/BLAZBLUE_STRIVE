@@ -27,12 +27,6 @@ local function snapshot_lines(world)
         local name = UNILIB._global.NETWORK.root_scalar_names[i]
         lines[#lines + 1] = name .. "=" .. tostring(world.scalars[name])
     end
-    for _,side in ipairs({"L","R"}) do
-        local list = world.proj[side] or {}
-        for i,item in ipairs(list) do
-            dump_value(lines,"proj." .. side .. "." .. i,item,0)
-        end
-    end
     lines[#lines + 1] = "rng.sim=" .. tostring(world.rng.sim)
     lines[#lines + 1] = "rng.fx=" .. tostring(world.rng.fx)
     lines[#lines + 1] = "side_rng.L=" .. tostring(world.side_rng.L and world.side_rng.L.s)
@@ -200,13 +194,6 @@ function gc_per60(f)
         for i,name in ipairs(UNILIB._global.NETWORK.root_object_names) do
             out[#out + 1] = string.format("%s=%08X", name,
                 UNI_LIB.match.state.hash_obj(world.objs[i] or {}) % 4294967296)
-        end
-        for _,side in ipairs({"L","R"}) do
-            local list = world.proj[side] or {}
-            for i,item in ipairs(list) do
-                out[#out + 1] = string.format("proj.%s.%d=%08X", side, i,
-                    UNI_LIB.match.state.hash_projectile(item) % 4294967296)
-            end
         end
         out[#out + 1] = "rng.sim=" .. tostring(world.rng.sim)
         table.sort(out)

@@ -12,12 +12,3 @@ function preset_placeholder_scene()
         DEV_placeholder_block_load(1)
     end
 end
-function unload_placeholder_scene_all()
-    for key in pairs(_G) do
-        if string.find(key,"placeholder_scene") then
-            _G[key] = nil
-        end
-    end
-    unrequire_prefix("scenes/placeholder_scene")
-    unrequire_prefix("threads/placeholder_scene")
-end

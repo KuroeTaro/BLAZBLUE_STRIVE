@@ -338,13 +338,6 @@ function load_input_sys_cache_recache(input,obj_char)
         end
     end
 end
-function load_input_sys_cache_negative_edge_recache(input,obj_char)
-    for i = 1,20 do
-        if input[INPUT_SYS_COMMAND_TABLE[i]] == "Pressing" then
-            obj_char["input_sys_cache_negative_edge"][INPUT_SYS_COMMAND_TABLE[i]] = true
-        end
-    end
-end
 -- 绘制input_sys
 function draw_input_sys(x_offset,y_offset)
     for i,v in ipairs(INPUT_SYS_COMMAND_TABLE) do
@@ -395,13 +388,6 @@ function test_input_sys_press_or_hold(input)
 end
 function test_input_sys_press(input)
     if input == "Pressing" then
-        return true
-    else
-        return false
-    end
-end
-function test_input_sys_hold(input)
-    if input == "Holding" then
         return true
     else
         return false

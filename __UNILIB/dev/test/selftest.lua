@@ -79,9 +79,9 @@ function test_network_selftest_run()
     do
         local st = INPUT_SYS_CURRENT_COMMAND_STATE
         local orig = st["L"]["left"]
-        local snap = UNI_LIB.match.state.snapshot_obj(st)
+        local snap = UNI_LIB.match.state.graph_capture({st})
         st["L"]["left"] = "Holding"
-        UNI_LIB.match.state.restore_obj(st,snap)
+        UNI_LIB.match.state.graph_restore(snap)
         check("input_sys_state restore",st["L"]["left"] == orig,
             "left=" .. tostring(st["L"]["left"]))
     end
@@ -293,12 +293,6 @@ function test_network_selftest_run()
     end
     check("moves smoke 120f",last3 - base3 == 120,string.format("%d frames",last3 - base3))
     check("moves rollback resim",same3,bad3 or string.format("%d frames",last3 - roll3))
-    local audit = UNI_LIB.match.audit_world()
-    test_network_selftest_log(string.format(
-        "audit: func_refs=%d userdata=%d object_refs=%d anim_refs=%d vfx=%d proj=%d",
-        audit.function_refs,audit.userdata_refs,audit.object_refs,
-        audit.animation_refs,audit.vfx_objects,audit.projectile_objects
-    ))
     test_network_selftest_log(string.format(
         "rollbacks=%d resim_frames=%d roots=%d vfx=%d sfx_played=%d",
         UNILIB._global.NETWORK.rollback_count,UNILIB._global.NETWORK.resim_frame_count,

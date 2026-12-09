@@ -1,3 +1,7 @@
+-- [[人类可读源]] 正常 Lua 闭包写法, 运行时**不加载**这个文件.
+-- 改完跑: node tools/simulation/build_game_scene_ops.js
+-- 生成物: scenes/game_scene 下同相对路径的文件(本文件在 _source 下, 不会被加载)
+
 -- character_animation
 -- all_ground_idle_animation
     -- 需要修改的角色属性

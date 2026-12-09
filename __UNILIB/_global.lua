@@ -74,9 +74,6 @@ G.init_match = function()
 		fuzz_seed = tonumber(os.getenv("NETWORK_UDP_FUZZ_SEED") or "") or 0,
 		fuzz_frames = tonumber(os.getenv("NETWORK_UDP_FUZZ_FRAMES") or "") or 0,
 		no_catchup = os.getenv("NETWORK_NO_CATCHUP") == "1",
-		-- 快照方式: "graph"(默认, 身份保持的图快照) / "legacy"(旧的逐字段规则, 留作对照)
-		-- 两端必须用同一种(hash 里 userdata 字段的处理不同)
-		snapshot_mode = os.getenv("NETWORK_SNAPSHOT_MODE") or "graph",
 		-- 开发者校验: >0 时每帧回滚这么多帧再用同样输入重算, 比较前后的全量状态(只在 DEV_MODE 生效)
 		verify_rollback = tonumber(os.getenv("NETWORK_VERIFY_ROLLBACK") or "") or 0,
 		-- VFX 的 draw_sync 在仿真帧末尾执行一次(锁定生成位置, 见 match/main.lua network_sync_vfx_spawn)
@@ -102,22 +99,10 @@ G.init_match = function()
 		"VFX_common_back_table",
 		"VFX_black_overlay_table"
 	}
-	G.MATCH.NETWORK_CONTAINER_KEYS = {
-		projectile_front_table = true,
-		projectile_back_table = true,
-		projectile_burst_RC_table = true,
-		VFX_HUD_table = true,
-		VFX_status_front_table = true,
-		VFX_status_back_table = true,
-		VFX_common_front_table = true,
-		VFX_common_back_table = true,
-		VFX_hit_front_table = true,
-		VFX_hit_back_table = true,
-		VFX_black_overlay_table = true
-	}
-	G.MATCH.NETWORK_REF_LIST_KEYS = {
-		-- 应用队列现在是纯数据命令(见 network/commands.lua), 不再按引用数组处理
-	}
+	-- 投物/VFX 容器 key: 不进判定 hash(由上面两张表生成)
+	G.MATCH.NETWORK_CONTAINER_KEYS = {}
+	for _,name in ipairs(G.MATCH.NETWORK_PROJECTILE_TABLES) do G.MATCH.NETWORK_CONTAINER_KEYS[name] = true end
+	for _,name in ipairs(G.MATCH.NETWORK_VFX_TABLES) do G.MATCH.NETWORK_CONTAINER_KEYS[name] = true end
 	-- 图快照不进入的 key: 只按引用保存, 不还原内容
 	-- 默认已经排除 behavior key / 冻结表(动画) / 有元表的表;
 	-- 体量很大且运行期不变的资源表可以登记在这里提速(DEV_MODE 第 1 帧会打印各子树体量)
@@ -129,6 +114,12 @@ G.init_match = function()
 		-- 仿真里每帧拷贝 obj[1..8], 其中 [1][2] 来自绘制阶段的 logic_graphic_pos_sync,
 		-- 重算期间不跑绘制, 所以这里必然和原始运行不同(纯视觉, 也在 HASH_IGNORE 里)
 		basic_prop_cache = true,
+	}
+	-- 回滚校验比较投物/VFX 列表里的对象时忽略的字段
+	-- [1][2] 是 draw 函数在绘制时写的屏幕坐标, 重算期间不跑绘制; 也不进判定 hash
+	G.MATCH.NETWORK_VERIFY_CONTAINER_IGNORE = {
+		[1] = true,
+		[2] = true,
 	}
 	-- 回滚校验比较前先调用的"逻辑 -> 绘制坐标"同步函数(只从仿真状态计算绘制字段, 不改仿真)
 	-- 绘制阶段写的 obj[1][2][3][7] 等字段由它们统一重新计算, 比较时就不会因为"上一次绘制"不同而误报
@@ -153,7 +144,7 @@ G.init_match = function()
 		shot_sys_oroboros_front = true,
 		shot_sys_oroboros_mid = true,
 		shot_sys_oroboros_back = true,
-		-- 动画引用表(名字不以 _animation 结尾, 之前没被 behavior 规则排除)
+		-- 动画槽位表(视觉)
 		shot_sys_oroboros_animation_table = true,
 		shot_sys_reticle_animation_table = true,
 		-- VFX 生成位置(视觉), 由 VFX 随机/位置推导, 不参与判定
@@ -189,11 +180,11 @@ G.init_network = function()
 	G.NETWORK.hash = {}
 	G.NETWORK.root_hash = {}
 	G.NETWORK.used_bits = {}
-	G.NETWORK.initial_snapshot = nil
 	G.NETWORK.rollback_count = 0
 	G.NETWORK.resim_frame_count = 0
 	G.NETWORK.root_object_names = {}
 	G.NETWORK.root_scalar_names = {"SCENE_TIMER","obj_stage_game_scene_mid_collision_anchor"}
+	G.NETWORK.root_ref_scalars = {}
 	G.NETWORK.ready = false
 end
 G.init_match()

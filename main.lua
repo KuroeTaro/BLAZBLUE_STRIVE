@@ -158,7 +158,9 @@ function love.update()
 	local overdrive_takeover = NETWORK_OVERDRIVE_TEST_MODE
 		and UNI_LIB.dev.test.overdrivetest.should_takeover()
 	-- input
-	if not selftest_takeover and not vfxtest_takeover and not overdrive_takeover then
+	-- 本地回滚测试: 输入全部来自 fuzz, 不能再在仿真外读键盘/推进输入状态机(回滚重算时不会重放这一步)
+	if not selftest_takeover and not vfxtest_takeover and not overdrive_takeover
+	and not NETWORK_ROLLBACK_TEST_MODE then
 		update_input()
 	end
 	if (not UNILIB._global.DEV_MODE) or (not DEV_DEBUG_PAUSE) then

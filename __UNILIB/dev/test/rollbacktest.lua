@@ -2,7 +2,7 @@
 -- 不走 UDP, 结果只取决于快照/恢复是否完整
 -- 触发: DEV_MODE=1 NETWORK_ROLLBACK_TEST=1
 --   可选: NETWORK_VERIFY_ROLLBACK=3(回滚深度) NETWORK_UDP_FUZZ_FRAMES=3000(帧数)
---         NETWORK_UDP_FUZZ_SEED=0 NETWORK_SNAPSHOT_MODE=legacy|graph
+--         NETWORK_UDP_FUZZ_SEED=0
 -- 退出码: 0 = 全部一致, 1 = 有不一致, 2 = 运行时错误
 local boot
 local orig_core = nil
@@ -74,7 +74,7 @@ function boot()
             end
         end
     end
-    print(string.format("[rollback test] boot ok mode=%s depth=%d frames=%d seed=%d",
-        tostring(opts.snapshot_mode), opts.verify_rollback, opts.fuzz_frames, opts.fuzz_seed or 0))
+    print(string.format("[rollback test] boot ok depth=%d frames=%d seed=%d",
+        opts.verify_rollback, opts.fuzz_frames, opts.fuzz_seed or 0))
 end
 return { boot = boot }

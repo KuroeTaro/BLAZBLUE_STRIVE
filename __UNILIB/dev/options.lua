@@ -28,7 +28,6 @@ local O = {
 
     -- 开发期断言
     assert_roots = os.getenv("NETWORK_ASSERT_ROOTS") == "1",
-    assert_shared = os.getenv("NETWORK_ASSERT_SHARED") == "1",
 }
 function O.enabled()
     local o = O

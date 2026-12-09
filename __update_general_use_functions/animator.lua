@@ -180,14 +180,7 @@ function character_animator(
     obj_char[anim["prop_f"]] = f + 1
     local key_frame_event = anim[f + 1]
     if key_frame_event then
-        if type(key_frame_event) == "function" then
-            key_frame_event()
-        else
-            -- 编译后的帧事件是纯数据 op 列表
-            local prev = UNI_LIB.match.simulation.anim.locals_begin()
-            UNI_LIB.match.simulation.anim.run(key_frame_event)
-            UNI_LIB.match.simulation.anim.locals_end(prev)
-        end
+        key_frame_event()
     end
 end
 function get_character_anim_end_state(
@@ -215,13 +208,7 @@ function stage_animator(
     obj_stage[anim["prop_f"]] = f + 1
     local key_frame_event = anim[f + 1]
     if key_frame_event then
-        if type(key_frame_event) == "function" then
-            key_frame_event()
-        else
-            local prev = UNI_LIB.match.simulation.anim.locals_begin()
-            UNI_LIB.match.simulation.anim.run(key_frame_event)
-            UNI_LIB.match.simulation.anim.locals_end(prev)
-        end
+        key_frame_event()
     end
 end
 function get_stage_anim_end_state(

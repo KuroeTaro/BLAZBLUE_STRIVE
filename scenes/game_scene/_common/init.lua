@@ -272,15 +272,6 @@ function load_game_scene_announcer_HUD_anim()
     anim_char_point_linear_game_scene_overdrive_brightness_ease_out["loop"] = false
     anim_char_point_linear_game_scene_overdrive_brightness_ease_out["fix_type"] = false
 end
-function unload_game_scene_all()
-    for key in pairs(_G) do
-        if string.find(key,"game_scene") or string.find(key,"CANVAS")
-        then -- 检查变量名是否以 "prefix_" 开头
-            _G[key] = nil -- 删除该变量
-        end
-    end
-    unrequire_prefix("scenes.game_scene.")
-end
 -- game_scene 唯一的 preset: 模式由 UNILIB._global.GAME_MODE 决定
 -- 0 local_training 1 local_match 2 online_match 3 online_training
 -- 4 replay 5 dev_case (开发者手动测试 = 本地训练 + UNILIB._global.DEV_MODE)

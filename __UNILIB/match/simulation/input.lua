@@ -46,7 +46,13 @@ local FUZZ_PLAN = {}
 local FUZZ_RNG = {}
 local FUZZ_COVERAGE = {L = {}, R = {}}
 local function fuzz_rand(side)
-    local v = FUZZ_RNG[side] or ((side == "L") and 0x13572468 or 0x24681357)
+    local v = FUZZ_RNG[side]
+    if v == nil then
+        -- NETWORK_UDP_FUZZ_SEED 决定招式序列: 不同种子 -> 不同的出招顺序
+        local cfg = UNILIB._global.MATCH.NETWORK_OPTIONS
+        local seed = math.floor((cfg and cfg.fuzz_seed) or 0)
+        v = (((side == "L") and 0x13572468 or 0x24681357) + seed*7919) % 2147483648
+    end
     v = (v * 1103515245 + 12345) % 2147483648
     FUZZ_RNG[side] = v
     return v / 2147483648

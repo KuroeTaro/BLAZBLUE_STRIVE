@@ -10,11 +10,6 @@ local function fuzz_rand(self)
     return self.fuzz_state / 4294967296
 end
 
-local function fuzz_rand(self)
-    self.fuzz_state = (self.fuzz_state * 1664525 + 1013904223) % 4294967296
-    return self.fuzz_state / 4294967296
-end
-
 function S.new(sock, opts)
     opts = opts or {}
     local self = setmetatable({}, S)
@@ -50,16 +45,6 @@ function S.new(sock, opts)
     -- 开发者断线注入: 联机 N 秒后丢掉 M 毫秒的收包(只影响本进程)
     self.drop_after = tonumber(os.getenv("NETWORK_UDP_DROP_AFTER") or "")
     self.drop_ms = tonumber(os.getenv("NETWORK_UDP_DROP_MS") or "")
-    self.fuzz_loss = tonumber(os.getenv("NETWORK_UDP_LOSS") or "") or 0
-    self.fuzz_dup = tonumber(os.getenv("NETWORK_UDP_DUP") or "") or 0
-    self.fuzz_jitter = (tonumber(os.getenv("NETWORK_UDP_JITTER_MS") or "") or 0) / 1000
-    self.fuzz_reorder = tonumber(os.getenv("NETWORK_UDP_REORDER") or "") or 0
-    local default_seed = (self.local_side == "L") and 0x13572468 or 0x24681357
-    self.fuzz_state = math.floor(tonumber(os.getenv("NETWORK_UDP_FUZZ_SEED") or "") or default_seed) % 4294967296
-    if self.fuzz_state == 0 then self.fuzz_state = 1 end
-    self.fuzz_dropped = 0
-    self.fuzz_duplicated = 0
-    self.out_queue = self.out_queue or {}
     self.fuzz_loss = tonumber(os.getenv("NETWORK_UDP_LOSS") or "") or 0
     self.fuzz_dup = tonumber(os.getenv("NETWORK_UDP_DUP") or "") or 0
     self.fuzz_jitter = (tonumber(os.getenv("NETWORK_UDP_JITTER_MS") or "") or 0) / 1000
@@ -218,30 +203,6 @@ function S:handle(pkt)
                     self.rollback_frame = inp.frame
                 end
             end
-        end
-    elseif pkt.type == T.RESYNC_REQ then
-        local req = protocol.read_resync_req(pkt)
-        if req ~= nil and self.on_resync_req ~= nil then
-            self.on_resync_req(req.frame, req.hash)
-        end
-    elseif pkt.type == T.RESYNC_INPUT then
-        local data = protocol.read_resync_input(pkt)
-        if data ~= nil and self.on_resync_input ~= nil then
-            self.on_resync_input(data.from, data.hash, data.entries)
-        end
-    elseif pkt.type == T.RESYNC_RESET_REQ then
-        if self.on_resync_reset_req ~= nil then
-            self.on_resync_reset_req()
-        end
-    elseif pkt.type == T.RESYNC_RESET then
-        local data = protocol.read_resync_reset(pkt)
-        if data ~= nil and self.on_resync_reset ~= nil then
-            self.on_resync_reset(data.from, data.to, data.entries)
-        end
-    elseif pkt.type == T.RESYNC_ACK then
-        local frame = protocol.read_resync_ack(pkt)
-        if frame ~= nil and self.on_resync_ack ~= nil then
-            self.on_resync_ack(frame)
         end
     elseif pkt.type == T.ACK then
         local ack, build = protocol.read_ack(pkt)

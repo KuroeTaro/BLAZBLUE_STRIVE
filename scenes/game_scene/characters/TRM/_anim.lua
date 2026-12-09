@@ -1,7 +1,3 @@
--- [[自动生成, 请勿手改]]
--- 人类可读源: scenes/game_scene/_source/characters/TRM/_anim.lua
--- 源指纹: c925a48ff592
--- 重新生成: node tools/simulation/build_game_scene_ops.js
 -- character_animation
 -- all_ground_idle_animation
     -- 需要修改的角色属性
@@ -37,13 +33,57 @@ function load_game_scene_anim_char_TRM_1_2_3_crouch(obj_char)
     res["prop_f"] = "f"
     res["anim_length"] = 62
     for i = 1,7 do
-        res[i*7 + 5] = {{"set",{"v",obj_char},{"n",8},{"bin","+",{"v",i},{"n",2}}}}
+        res[i*7 + 5] = function()
+            -- draw_correction
+            obj_char[8] = i + 2
+        end
     end
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","1_2_3_crouch"}},{"set",{"v",obj_char},{"s","height"},{"s","crouch"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",175}}},{"pos",{"n",180}},{"pos",{"n",350}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",80}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",292}},{"pos",{"n",420}}}}}}
-    res[2] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",160}}},{"pos",{"n",190}},{"pos",{"n",320}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",1}}}
-    res[5] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",2}}}
-    res[61] = {{"set",{"v",obj_char},{"s","f"},{"n",5}},{"set",{"v",obj_char},{"n",8},{"n",2}}}
-    res[62] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "1_2_3_crouch"
+        obj_char["height"] = "crouch" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        -- state_number
+        obj_char["friction"] = 1
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-142.5,120,285}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-175,180,350}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-80,-355}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {292,420}
+    end
+    res[2] = function()
+        -- collide
+        obj_char["hurtbox_table"] = {{0,-160,190,320}}
+        -- draw_correction
+        obj_char[8] = 1
+    end
+    res[5] = function()
+        -- collide
+        obj_char["hurtbox_table"] = {{0,-150,200,300}}
+        -- draw_correction
+        obj_char[8] = 2
+    end
+    res[61] = function()
+        -- state
+        obj_char["f"] = 5
+        -- draw_correction
+        obj_char[8] = 2
+    end
+    res[62] = function()
+        -- animation_end
+    end
     return res
 end
 -- _1_2_3_crouch_turn
@@ -51,10 +91,42 @@ function load_game_scene_anim_char_TRM_1_2_3_crouch_turn(obj_char)
     local res = {}
     res["prop_f"] = "f"
     res["anim_length"] = 12
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","1_2_3_crouch_turn"}},{"set",{"v",obj_char},{"s","height"},{"s","crouch"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",80}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",292}},{"pos",{"n",297}}}}}}
-    res[4] = {{"set",{"v",obj_char},{"n",8},{"n",1}}}
-    res[8] = {{"set",{"v",obj_char},{"n",8},{"n",2}}}
-    res[12] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "1_2_3_crouch_turn"
+        obj_char["height"] = "crouch" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        -- state_number
+        obj_char["friction"] = 1
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-142.5,120,285}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-150,200,300}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-80,-355}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {292,297}
+    end
+    res[4] = function()
+        -- draw_correction
+        obj_char[8] = 1
+    end
+    res[8] = function()
+        -- draw_correction
+        obj_char[8] = 2
+    end
+    res[12] = function()
+        -- animation_end
+    end
     return res
 end
 -- _1_2_3_crouch_to_stand_idle
@@ -62,9 +134,40 @@ function load_game_scene_anim_char_TRM_1_2_3_crouch_to_stand_idle(obj_char)
     local res = {}
     res["prop_f"] = "f"
     res["anim_length"] = 5
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","1_2_3_crouch_to_stand_idle"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",190}},{"pos",{"n",380}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",292}},{"pos",{"n",420}}}}}}
-    res[2] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",205}}},{"pos",{"n",165}},{"pos",{"n",410}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",1}}}
-    res[5] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "1_2_3_crouch_to_stand_idle"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        -- state_number
+        obj_char["friction"] = 1
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-142.5,120,285}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-190,190,380}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {292,420}
+    end
+    res[2] = function()
+        -- collide
+        obj_char["hurtbox_table"] = {{0,-205,165,410}}
+        -- draw_correction
+        obj_char[8] = 1
+    end
+    res[5] = function()
+        -- animation_end
+    end
     return res
 end
 -- _5_stand_idle
@@ -73,11 +176,45 @@ function load_game_scene_anim_char_TRM_5_stand_idle(obj_char)
     res["prop_f"] = "f"
     res["anim_length"] = 57
     for i = 1,7 do
-        res[i*7] = {{"set",{"v",obj_char},{"n",8},{"v",i}}}
+        res[i*7] = function()
+            -- draw_correction
+            obj_char[8] = i
+        end
     end
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","5_stand_idle"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",215}},{"pos",{"n",510}}}}}}
-    res[8*7] = {{"set",{"v",obj_char},{"s","f"},{"n",0}},{"set",{"v",obj_char},{"n",8},{"n",0}}}
-    res[57] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "5_stand_idle"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        -- state_number
+        obj_char["friction"] = 1
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {215,510}
+    end
+    res[8*7] = function()
+        -- state
+        obj_char["f"] = 0
+        -- draw_correction
+        obj_char[8] = 0
+    end
+    res[57] = function()
+        -- animation_end
+    end
     return res
 end
 -- _5_stand_turn
@@ -85,10 +222,42 @@ function load_game_scene_anim_char_TRM_5_stand_turn(obj_char)
     local res = {}
     res["prop_f"] = "f"
     res["anim_length"] = 12
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","5_stand_turn"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",220}},{"pos",{"n",510}}}}}}
-    res[4] = {{"set",{"v",obj_char},{"n",8},{"n",1}}}
-    res[8] = {{"set",{"v",obj_char},{"n",8},{"n",2}}}
-    res[12] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "5_stand_turn"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        -- state_number
+        obj_char["friction"] = 1
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {220,510}
+    end
+    res[4] = function()
+        -- draw_correction
+        obj_char[8] = 1
+    end
+    res[8] = function()
+        -- draw_correction
+        obj_char[8] = 2
+    end
+    res[12] = function()
+        -- animation_end
+    end
     return res
 end
 -- _5_stand_dash_skid
@@ -98,11 +267,59 @@ function load_game_scene_anim_char_TRM_5_stand_dash_skid(obj_char)
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     res["prop_f"] = "f"
     res["anim_length"] = 16
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","5_stand_dash_skid"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",obj_char},{"s","friction"},{"n",10}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",160}}},{"pos",{"n",290}},{"pos",{"n",320}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",323}},{"pos",{"n",515}}}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_dash_skid"}}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_step_0"}}}}}
-    res[4] = {{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",1}}}
-    res[8] = {{"set",{"v",obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",2}}}
-    res[12] = {{"set",{"v",obj_char},{"n",8},{"n",3}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_step_1"}}}}}
-    res[16] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "5_stand_dash_skid"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        obj_char["idle_cancel"] = false
+        -- state_number
+        obj_char["friction"] = 10
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-142.5,120,285}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-160,290,320}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {323,515}
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_dash_skid"])
+        play_obj_audio(stage_interactive_SFX_table["ground_step_0"])
+    end
+    res[4] = function()
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["hurtbox_table"] = {{0,-215,170,430}}
+        -- draw_correction
+        obj_char[8] = 1
+    end
+    res[8] = function()
+        -- state
+        obj_char["idle_cancel"] = true
+        -- collide
+        obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        -- draw_correction
+        obj_char[8] = 2
+    end
+    res[12] = function()
+        -- draw_correction
+        obj_char[8] = 3
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_step_1"])
+    end
+    res[16] = function()
+        -- animation_end
+    end
     return res
 end
 -- all_ground_walk_dash
@@ -145,22 +362,122 @@ function load_game_scene_anim_char_TRM_4_walk(obj_char)
     res["prop_f"] = "f"
     res["anim_length"] = 85
     for i = 1,84 do
-        res[i] = {{"call",{"v",update_horizontal_velocity},{}}}
+        res[i] = function()
+            -- update
+            update_horizontal_velocity()
+        end
     end
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","4_walk"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"idx",{"v",obj_char},{"n",5}},{"v",walk_speed}}},{"pos",{"n",0}}}}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",120}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",170}},{"pos",{"n",510}}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[7] = {{"set",{"v",obj_char},{"n",8},{"n",1}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[14] = {{"set",{"v",obj_char},{"n",8},{"n",2}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[21] = {{"set",{"v",obj_char},{"n",8},{"n",3}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_step_0"}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[28] = {{"set",{"v",obj_char},{"n",8},{"n",4}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[35] = {{"set",{"v",obj_char},{"n",8},{"n",5}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[42] = {{"set",{"v",obj_char},{"n",8},{"n",6}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[49] = {{"set",{"v",obj_char},{"n",8},{"n",7}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_step_1"}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[56] = {{"set",{"v",obj_char},{"n",8},{"n",8}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[63] = {{"set",{"v",obj_char},{"n",8},{"n",9}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[70] = {{"set",{"v",obj_char},{"n",8},{"n",10}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[77] = {{"set",{"v",obj_char},{"n",8},{"n",11}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[84] = {{"set",{"v",obj_char},{"s","f"},{"n",14}},{"set",{"v",obj_char},{"n",8},{"n",2}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_step_0"}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[85] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "4_walk"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        -- state_number
+        obj_char["velocity"] = {obj_char[5]*walk_speed,0}
+        obj_char["friction"] = 1
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-120,-455}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {170,510}
+        -- update
+        update_horizontal_velocity()
+    end
+    res[7] = function()
+        -- draw_correction
+        obj_char[8] = 1
+        -- update
+        update_horizontal_velocity()
+    end
+    res[14] = function()
+        -- draw_correction
+        obj_char[8] = 2
+        -- update
+        update_horizontal_velocity()
+    end
+    res[21] = function()
+        -- draw_correction
+        obj_char[8] = 3
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_step_0"])
+        -- update
+        update_horizontal_velocity()
+    end
+    res[28] = function()
+        -- draw_correction
+        obj_char[8] = 4
+        -- update
+        update_horizontal_velocity()
+    end
+    res[35] = function()
+        -- draw_correction
+        obj_char[8] = 5
+        -- update
+        update_horizontal_velocity()
+    end
+    res[42] = function()
+        -- draw_correction
+        obj_char[8] = 6
+        -- update
+        update_horizontal_velocity()
+    end
+    res[49] = function()
+        -- draw_correction
+        obj_char[8] = 7
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_step_1"])
+        -- update
+        update_horizontal_velocity()
+    end
+    res[56] = function()
+        -- draw_correction
+        obj_char[8] = 8
+        -- update
+        update_horizontal_velocity()
+    end
+    res[63] = function()
+        -- draw_correction
+        obj_char[8] = 9
+        -- update
+        update_horizontal_velocity()
+    end
+    res[70] = function()
+        -- draw_correction
+        obj_char[8] = 10
+        -- update
+        update_horizontal_velocity()
+    end
+    res[77] = function()
+        -- draw_correction
+        obj_char[8] = 11
+        -- update
+        update_horizontal_velocity()
+    end
+    res[84] = function()
+        -- state
+        obj_char["f"] = 14
+        -- draw_correction
+        obj_char[8] = 2
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_step_0"])
+        -- update
+        update_horizontal_velocity()
+    end
+    res[85] = function()
+        -- animation_end
+    end
     return res
 end
 -- _4_walk_to_stand_idle
@@ -168,9 +485,39 @@ function load_game_scene_anim_char_TRM_4_walk_to_stand_idle(obj_char)
     local res = {}
     res["prop_f"] = "f"
     res["anim_length"] = 8
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","4_walk_to_stand_idle"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",155}},{"pos",{"n",515}}}}}}
-    res[3] = {{"set",{"v",obj_char},{"n",8},{"n",1}}}
-    res[8] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "4_walk_to_stand_idle"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        -- state_number
+        obj_char["velocity"] = {0,0}
+        obj_char["friction"] = 1
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {155,515}
+    end
+    res[3] = function()
+        -- draw_correction
+        obj_char[8] = 1
+    end
+    res[8] = function()
+        -- animation_end
+    end
     return res
 end
 -- _6_walk
@@ -185,22 +532,120 @@ function load_game_scene_anim_char_TRM_6_walk(obj_char)
     res["prop_f"] = "f"
     res["anim_length"] = 85
     for i = 1,84 do
-        res[i] = {{"call",{"v",update_horizontal_velocity},{}}}
+        res[i] = function()
+            -- update
+            update_horizontal_velocity()
+        end
     end
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","6_walk"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"idx",{"v",obj_char},{"n",5}},{"v",walk_speed}}},{"pos",{"n",0}}}}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",288}},{"pos",{"n",510}}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[7] = {{"set",{"v",obj_char},{"n",8},{"n",1}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[14] = {{"set",{"v",obj_char},{"n",8},{"n",2}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[21] = {{"set",{"v",obj_char},{"n",8},{"n",3}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_step_0"}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[28] = {{"set",{"v",obj_char},{"n",8},{"n",4}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[35] = {{"set",{"v",obj_char},{"n",8},{"n",5}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[42] = {{"set",{"v",obj_char},{"n",8},{"n",6}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[49] = {{"set",{"v",obj_char},{"n",8},{"n",7}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[56] = {{"set",{"v",obj_char},{"n",8},{"n",8}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[63] = {{"set",{"v",obj_char},{"n",8},{"n",9}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_step_1"}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[70] = {{"set",{"v",obj_char},{"n",8},{"n",10}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[77] = {{"set",{"v",obj_char},{"n",8},{"n",11}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[84] = {{"set",{"v",obj_char},{"s","f"},{"n",14}},{"set",{"v",obj_char},{"n",8},{"n",2}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[85] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "6_walk"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        -- state_number
+        obj_char["velocity"] = {obj_char[5]*walk_speed,0}
+        obj_char["friction"] = 1
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {288,510}
+        -- update
+        update_horizontal_velocity()
+    end
+    res[7] = function()
+        -- draw_correction
+        obj_char[8] = 1
+        -- update
+        update_horizontal_velocity()
+    end
+    res[14] = function()
+        -- draw_correction
+        obj_char[8] = 2
+        -- update
+        update_horizontal_velocity()
+    end
+    res[21] = function()
+        -- draw_correction
+        obj_char[8] = 3
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_step_0"])
+        -- update
+        update_horizontal_velocity()
+    end
+    res[28] = function()
+        -- draw_correction
+        obj_char[8] = 4
+        -- update
+        update_horizontal_velocity()
+    end
+    res[35] = function()
+        -- draw_correction
+        obj_char[8] = 5
+        -- update
+        update_horizontal_velocity()
+    end
+    res[42] = function()
+        -- draw_correction
+        obj_char[8] = 6
+        -- update
+        update_horizontal_velocity()
+    end
+    res[49] = function()
+        -- draw_correction
+        obj_char[8] = 7
+        -- update
+        update_horizontal_velocity()
+    end
+    res[56] = function()
+        -- draw_correction
+        obj_char[8] = 8
+        -- update
+        update_horizontal_velocity()
+    end
+    res[63] = function()
+        -- draw_correction
+        obj_char[8] = 9
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_step_1"])
+        -- update
+        update_horizontal_velocity()
+    end
+    res[70] = function()
+        -- draw_correction
+        obj_char[8] = 10
+        -- update
+        update_horizontal_velocity()
+    end
+    res[77] = function()
+        -- draw_correction
+        obj_char[8] = 11
+        -- update
+        update_horizontal_velocity()
+    end
+    res[84] = function()
+        -- state
+        obj_char["f"] = 14
+        -- draw_correction
+        obj_char[8] = 2
+        -- update
+        update_horizontal_velocity()
+    end
+    res[85] = function()
+        -- animation_end
+    end
     return res
 end
 -- _6_walk_to_stand_idle
@@ -208,9 +653,39 @@ function load_game_scene_anim_char_TRM_6_walk_to_stand_idle(obj_char)
     local res = {}
     res["prop_f"] = "f"
     res["anim_length"] = 8
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","6_walk_to_stand_idle"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",155}},{"pos",{"n",515}}}}}}
-    res[3] = {{"set",{"v",obj_char},{"n",8},{"n",1}}}
-    res[8] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "6_walk_to_stand_idle"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        -- state_number
+        obj_char["velocity"] = {0,0}
+        obj_char["friction"] = 1
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {155,515}
+    end
+    res[3] = function()
+        -- draw_correction
+        obj_char[8] = 1
+    end
+    res[8] = function()
+        -- animation_end
+    end
     return res
 end
 -- _7_8_9_jump_air_to_stand_idle
@@ -254,10 +729,64 @@ function load_game_scene_anim_char_TRM_7_8_9_jump_air_to_stand_idle(obj_char)
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     res["prop_f"] = "f"
     res["anim_length"] = 8
-    res[0] = {{"set",{"v",obj_char},{"s","y"},{"n",0}},{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","7_8_9_jump_air_to_stand_idle"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"idx",{"idx",{"v",obj_char},{"s","air_move"}},{"s","jump"}},{"n",1},{"idx",{"idx",{"idx",{"v",obj_char},{"s","air_move"}},{"s","jump"}},{"n",2}}},{"set",{"idx",{"idx",{"v",obj_char},{"s","air_move"}},{"s","air_dash"}},{"n",1},{"idx",{"idx",{"idx",{"v",obj_char},{"s","air_move"}},{"s","air_dash"}},{"n",2}}},{"set",{"v",obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",obj_char},{"s","velocity_cache"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",180}},{"pos",{"n",380}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",325}},{"pos",{"n",480}}}}},{"call",{"g","insert_VFX_game_scene_stage_smoke_land_blow"},{{"v",obj_char},{"un","-",{"n",355}},{"un","-",{"n",160}},{"n",1},{"n",1},{"n",1},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_land"}}}}}
-    res[3] = {{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",side}}},{}}}
-    res[5] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",1}}}
-    res[8] = {}
+    res[0] = function()
+        -- state
+        obj_char["y"] = 0
+        obj_char["sprite_sheet"] = "7_8_9_jump_air_to_stand_idle"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        obj_char["idle_cancel"] = false
+        obj_char["air_move"]["jump"][1] = obj_char["air_move"]["jump"][2]
+        obj_char["air_move"]["air_dash"][1] = obj_char["air_move"]["air_dash"][2]
+        -- state_number
+        obj_char["velocity"] = {0,0}
+        obj_char["velocity_cache"] = {0,0}
+        obj_char["friction"] = 1
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- frame_data
+        obj_char["startup_frame"] = 0
+        obj_char["active_frame"] = 0
+        obj_char["recovery_frame"] = 0
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-190,180,380}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {325,480}
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_land_blow(
+            obj_char,-355,-160,1,1,1,0
+        )
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_land"])
+    end
+    res[3] = function()
+        -- state
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        obj_char["idle_cancel"] = true
+        -- input_sys_cache
+        obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(side)()
+    end
+    res[5] = function()
+        -- collide
+        obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        -- draw_correction
+        obj_char[8] = 1
+    end
+    res[8] = function()
+        -- animation_end
+    end
     return res
 end
 -- _7_8_9_jump_air
@@ -312,23 +841,141 @@ function load_game_scene_anim_char_TRM_7_8_9_jump_air(
     res["prop_f"] = "f"
     res["anim_length"] = 35
     for i = 1,8 do
-        res[i] = {{"call",{"v",update_before_falling},{}}}
+        res[i] = function()
+            -- update
+            update_before_falling()
+        end
     end
     for i = 9,35 do
-        res[i] = {{"call",{"v",update_maintain_horizontal_velocity},{}}}
+        res[i] = function()
+            -- update
+            update_maintain_horizontal_velocity()
+        end
     end
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",obj_char},{"s","height"},{"s","air"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1},{"v",horizontal_velocity}},{"if",{"bin","~=",{"v",vertical_velocity},{"nil"}},{{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",2},{"v",vertical_velocity}}},nil},{"set",{"v",obj_char},{"s","friction"},{"n",0}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurtbox_data},{"v",sprite_sheet}},{"n",0}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",130}}},{"pos",{"un","-",{"n",320}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"call",{"g","common_table_deepcopy"},{{"v",anchor_pos}}}},{"if",{"v",SFX_name},{{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"v",SFX_name}}}}},nil},{"call",{"v",update_before_falling},{}}}
-    res[4] = {{"set",{"v",obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",obj_char},{"s","input_sys_state"},{"s","load_without_direction"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",side}}},{}},{"set",{"v",obj_char},{"n",8},{"n",1}},{"call",{"v",update_before_falling},{}}}
-    res[8] = {{"set",{"v",obj_char},{"s","f"},{"n",0}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"call",{"v",update_before_falling},{}}}
-    res[9] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurtbox_data},{"v",sprite_sheet}},{"n",2}}}}},{"set",{"v",obj_char},{"n",8},{"n",2}},{"call",{"v",update_maintain_horizontal_velocity},{}}}
-    res[13] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurtbox_data},{"v",sprite_sheet}},{"n",3}}}}},{"set",{"v",obj_char},{"n",8},{"n",3}},{"call",{"v",update_maintain_horizontal_velocity},{}}}
-    res[17] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurtbox_data},{"v",sprite_sheet}},{"n",4}}}}},{"set",{"v",obj_char},{"n",8},{"n",4}},{"call",{"v",update_maintain_horizontal_velocity},{}}}
-    res[21] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurtbox_data},{"v",sprite_sheet}},{"n",5}}}}},{"set",{"v",obj_char},{"n",8},{"n",5}},{"call",{"v",update_maintain_horizontal_velocity},{}}}
-    res[25] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurtbox_data},{"v",sprite_sheet}},{"n",6}}}}},{"set",{"v",obj_char},{"n",8},{"n",6}},{"call",{"v",update_maintain_horizontal_velocity},{}}}
-    res[26] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurtbox_data},{"v",sprite_sheet}},{"n",7}}}}},{"set",{"v",obj_char},{"n",8},{"n",7}},{"call",{"v",update_maintain_horizontal_velocity},{}}}
-    res[30] = {{"set",{"v",obj_char},{"n",8},{"n",8}},{"call",{"v",update_maintain_horizontal_velocity},{}}}
-    res[34] = {{"set",{"v",obj_char},{"s","f"},{"n",26}},{"set",{"v",obj_char},{"n",8},{"n",7}},{"call",{"v",update_maintain_horizontal_velocity},{}}}
-    res[35] = {}
+    res[0] = function()
+        -- 上升阶段开始
+        -- state
+        obj_char["sprite_sheet"] = sprite_sheet
+        obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        obj_char["idle_cancel"] = false
+        -- state_number
+        obj_char["velocity"][1] = horizontal_velocity
+        if vertical_velocity ~= nil then
+            obj_char["velocity"][2] = vertical_velocity
+        end
+        obj_char["friction"] = 0
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-100,120,200}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][0])
+        obj_char["collision_ground_height_offset"] = 185
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-130,-320}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = common_table_deepcopy(anchor_pos)
+        -- play_SFX
+        if SFX_name then
+            play_obj_audio(stage_interactive_SFX_table[SFX_name])
+        end
+        -- update
+        update_before_falling()
+    end
+    res[4] = function()
+        -- state
+        obj_char["idle_cancel"] = true
+        -- input_sys_cache
+        obj_char["input_sys_state"] = "load_without_direction" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(side)()
+        -- draw_correction
+        obj_char[8] = 1
+        -- update
+        update_before_falling()
+    end
+    res[8] = function()
+        -- 上升阶段循环结束
+        -- state
+        obj_char["f"] = 0
+        -- draw_correction
+        obj_char[8] = 0
+        -- update
+        update_before_falling()
+    end
+    res[9] = function()
+        -- 上升到下降的转换阶段
+        -- collide
+        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][2])
+        -- draw_correction
+        obj_char[8] = 2
+        -- update
+        update_maintain_horizontal_velocity()
+    end
+    res[13] = function()
+        -- collide
+        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][3])
+        -- draw_correction
+        obj_char[8] = 3
+        -- update
+        update_maintain_horizontal_velocity()
+    end
+    res[17] = function()
+        -- collide
+        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][4])
+        -- draw_correction
+        obj_char[8] = 4
+        -- update
+        update_maintain_horizontal_velocity()
+    end
+    res[21] = function()
+        -- collide
+        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][5])
+        -- draw_correction
+        obj_char[8] = 5
+        -- update
+        update_maintain_horizontal_velocity()
+    end
+    res[25] = function()
+        -- collide
+        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][6])
+        -- draw_correction
+        obj_char[8] = 6
+        -- update
+        update_maintain_horizontal_velocity()
+    end
+    res[26] = function()
+        -- 下降阶段开始
+        -- collide
+        obj_char["hurtbox_table"] = common_table_deepcopy(hurtbox_data[sprite_sheet][7])
+        -- draw_correction
+        obj_char[8] = 7
+        -- update
+        update_maintain_horizontal_velocity()
+    end
+    res[30] = function()
+        -- draw_correction
+        obj_char[8] = 8
+        -- update
+        update_maintain_horizontal_velocity()
+    end
+    res[34] = function()
+        -- state
+        obj_char["f"] = 26
+        -- draw_correction
+        obj_char[8] = 7
+        -- update
+        update_maintain_horizontal_velocity()
+    end
+    res[35] = function()
+        -- animation_end
+    end
     return res
 end
 -- _7_8_9_pre_jump
@@ -369,10 +1016,70 @@ function load_game_scene_anim_char_TRM_7_8_9_pre_jump(obj_char)
     local side = obj_char["player_side"]
     res["prop_f"] = "f"
     res["anim_length"] = 4
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","7_8_9_pre_jump"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",obj_char},{"s","move_state"},{"s","recovery"}},{"if",{"lg","and",{"lg","and",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"idx",{"g","INPUT_SYS_CURRENT_COMMAND_STATE"},{"v",side}},{"s","dash"}}}},{"bin","<=",{"idx",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1}},{"n",1.0}}},{"bin","==",{"idx",{"v",obj_char},{"s","direction_input"}},{"n",9}}},{{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1},{"bin","*",{"n",25},{"idx",{"v",obj_char},{"n",5}}}}},nil},{"if",{"bin","==",{"idx",{"v",obj_char},{"s","direction_input"}},{"n",7}},{{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1},{"call",{"mem",{"g","math"},"max"},{{"n",7},{"call",{"mem",{"g","math"},"abs"},{{"idx",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1}}}}}}},{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1},{"bin","*",{"un","-",{"idx",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1}}},{"idx",{"v",obj_char},{"n",5}}}}},{"if",{"bin","==",{"idx",{"v",obj_char},{"s","direction_input"}},{"n",9}},{{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1},{"call",{"mem",{"g","math"},"max"},{{"n",9},{"call",{"mem",{"g","math"},"abs"},{{"idx",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1}}}}}}},{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1},{"bin","*",{"idx",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1}},{"idx",{"v",obj_char},{"n",5}}}}},nil}},{"set",{"v",obj_char},{"s","velocity_cache"},{"tbl",{{"pos",{"idx",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1}}},{"pos",{"n",0}}}}},{"set",{"v",obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",obj_char},{"s","friction"},{"n",7}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"idx",{"idx",{"v",obj_char},{"s","air_move"}},{"s","jump"}},{"n",1},{"idx",{"idx",{"idx",{"v",obj_char},{"s","air_move"}},{"s","jump"}},{"n",2}}},{"set",{"idx",{"idx",{"v",obj_char},{"s","air_move"}},{"s","air_dash"}},{"n",1},{"idx",{"idx",{"idx",{"v",obj_char},{"s","air_move"}},{"s","air_dash"}},{"n",2}}},{"set",{"v",obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",obj_char},{"s","throw_inv_countdown"},{"n",4}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",side}}},{{"v",obj_char}}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",275}},{"pos",{"n",415}}}}}}
-    res[2] = {{"set",{"v",obj_char},{"n",8},{"n",1}}}
-    res[3] = {{"set",{"v",obj_char},{"n",8},{"n",2}},{"call",{"g","insert_VFX_game_scene_stage_smoke_vertical_shot"},{{"v",obj_char},{"un","-",{"n",470}},{"un","-",{"n",380}},{"n",1},{"n",1},{"n",1},{"n",0}}}}
-    res[4] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "7_8_9_pre_jump"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- state_number
+        if test_input_sys_press_or_hold(INPUT_SYS_CURRENT_COMMAND_STATE[side]["dash"])
+        and obj_char["velocity"][1] <= 1.0
+        and obj_char["direction_input"] == 9
+        then
+            obj_char["velocity"][1] = 25*obj_char[5]
+        end
+        if obj_char["direction_input"] == 7 then
+            obj_char["velocity"][1] = math.max(7,math.abs(obj_char["velocity"][1]))
+            obj_char["velocity"][1] = -obj_char["velocity"][1]*obj_char[5]
+        elseif obj_char["direction_input"] == 9 then
+            obj_char["velocity"][1] = math.max(9,math.abs(obj_char["velocity"][1]))
+            obj_char["velocity"][1] = obj_char["velocity"][1]*obj_char[5]
+        end
+        obj_char["velocity_cache"] = {obj_char["velocity"][1],0}
+        obj_char["velocity"] = {0,0}
+        obj_char["friction"] = 7
+        obj_char["gravity"] = 2.5
+        obj_char["air_move"]["jump"][1] = obj_char["air_move"]["jump"][2]
+        obj_char["air_move"]["air_dash"][1] = obj_char["air_move"]["air_dash"][2]
+        -- enemy_friend_interaction
+        obj_char["throw_inv"] = true
+        obj_char["throw_inv_countdown"] = 4
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- frame_data
+        obj_char["startup_frame"] = 0
+        obj_char["active_frame"] = 0
+        obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(side)(obj_char)
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-215,170,430}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {275,415}
+    end
+    res[2] = function()
+        -- draw_correction
+        obj_char[8] = 1
+    end
+    res[3] = function()
+        -- draw_correction
+        obj_char[8] = 2
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_vertical_shot(obj_char,-470,-380,1,1,1,0)
+    end
+    res[4] = function()
+        -- animation_end
+    end
     return res
 end
 -- _4dash_backdash
@@ -418,18 +1125,127 @@ function load_game_scene_anim_char_TRM_4dash_backdash(obj_char)
     res["prop_f"] = "f"
     res["anim_length"] = 30
     for i = 1,10 do
-        res[i] = {{"call",{"v",update_horizontal_velocity},{{"v",i}}}}
+        res[i] = function()
+            -- update
+            update_horizontal_velocity(i)
+        end
     end
-    res[0] = {{"set",{"v",obj_char},{"s","y"},{"un","-",{"n",190}}},{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","4dash_backdash"}},{"set",{"v",obj_char},{"s","height"},{"s","air"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"un","-",{"n",32.0}},{"idx",{"v",obj_char},{"n",5}}}},{"pos",{"un","-",{"n",7.0}}}}}},{"set",{"v",obj_char},{"s","friction"},{"n",0}},{"set",{"v",obj_char},{"s","gravity"},{"n",1.0}},{"set",{"v",obj_char},{"s","strike_inv"},{"b",true}},{"set",{"v",obj_char},{"s","strike_inv_countdown"},{"n",7}},{"set",{"v",obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",obj_char},{"s","throw_inv_countdown"},{"n",15}},{"set",{"v",obj_char},{"s","projectile_inv"},{"b",true}},{"set",{"v",obj_char},{"s","projectile_inv_countdown"},{"n",6}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",175}}},{"pos",{"un","-",{"n",200}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",275}},{"pos",{"n",505}}}}},{"call",{"v",update_horizontal_velocity},{{"n",0}}}}
-    res[2] = {{"set",{"v",obj_char},{"n",8},{"n",1}},{"call",{"v",update_horizontal_velocity},{{"n",2}}}}
-    res[7] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",15}}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",170}},{"pos",{"n",360}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",2}},{"call",{"v",update_horizontal_velocity},{{"n",7}}}}
-    res[11] = {{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1},{"bin","*",{"un","-",{"n",6.0}},{"idx",{"v",obj_char},{"n",5}}}},{"set",{"v",obj_char},{"n",8},{"n",1}}}
-    res[13] = {{"set",{"v",obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",side}}},{{"v",obj_char}}}}
-    res[15] = {{"set",{"v",obj_char},{"s","y"},{"n",0}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",2},{"n",0}},{"set",{"v",obj_char},{"s","friction"},{"n",10}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",225}}},{"pos",{"n",180}},{"pos",{"n",450}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",3}},{"call",{"g","insert_VFX_game_scene_stage_smoke_land_blow"},{{"v",obj_char},{"un","-",{"n",340}},{"un","-",{"n",160}},{"n",1},{"n",1},{"n",1},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_land"}}}}}
-    res[18] = {{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",side}}},{}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",195}}},{"pos",{"n",205}},{"pos",{"n",390}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",4}}}
-    res[22] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",170}},{"pos",{"n",400}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",5}}}
-    res[26] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",6}}}
-    res[30] = {}
+    res[0] = function()
+        -- state
+        obj_char["y"] = -190
+        obj_char["sprite_sheet"] = "4dash_backdash"
+        obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        obj_char["idle_cancel"] = false
+        -- state_number
+        obj_char["velocity"] = {-32.0*obj_char[5],-7.0}
+        obj_char["friction"] = 0
+        obj_char["gravity"] = 1.0
+        -- enemy_friend_interaction
+        obj_char["strike_inv"] = true
+        obj_char["strike_inv_countdown"] = 7
+        obj_char["throw_inv"] = true
+        obj_char["throw_inv_countdown"] = 15
+        obj_char["projectile_inv"] = true
+        obj_char["projectile_inv_countdown"] = 6
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- frame_data
+        obj_char["startup_frame"] = 0
+        obj_char["active_frame"] = 0
+        obj_char["recovery_frame"] = 0
+        -- collide
+        obj_char["pushbox"] = {0,-100,120,200}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-175,-200}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {275,505}
+        -- update
+        update_horizontal_velocity(0)
+    end
+    res[2] = function()
+        -- draw_correction
+        obj_char[8] = 1
+        -- update
+        update_horizontal_velocity(2)
+    end
+    res[7] = function()
+        -- collide
+        obj_char["hurtbox_table"] = {{-15,-100,170,360}}
+        -- draw_correction
+        obj_char[8] = 2
+        -- update
+        update_horizontal_velocity(7)
+    end
+    res[11] = function()
+        -- state_number
+        obj_char["velocity"][1] = - 6.0*obj_char[5]
+        -- draw_correction
+        obj_char[8] = 1
+    end
+    res[13] = function()
+        -- input_sys_cache
+        obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(side)(obj_char)
+    end
+    res[15] = function()
+        -- state
+        obj_char["y"] = 0
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        -- state_number
+        obj_char["velocity"][2] = 0
+        obj_char["friction"] = 10
+        obj_char["gravity"] = 2.5
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["hurtbox_table"] = {{0,-225,180,450}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        obj_char[8] = 3
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_land_blow(
+            obj_char,-340,-160,1,1,1,0
+        )
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_land"])
+    end
+    res[18] = function()
+        -- state
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none"
+        obj_char["idle_cancel"] = true
+        -- input_sys_cache
+        obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(side)()
+        -- collide
+        obj_char["hurtbox_table"] = {{0,-195,205,390}}
+        -- draw_correction
+        obj_char[8] = 4
+    end
+    res[22] = function()
+        -- collide
+        obj_char["hurtbox_table"] = {{0,-200,170,400}}
+        -- draw_correction
+        obj_char[8] = 5
+    end
+    res[26] = function()
+        -- collide
+        obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        -- draw_correction
+        obj_char[8] = 6
+    end
+    res[30] = function()
+        -- animation_end
+    end
     return res
 end
 -- _4dash_air_backdash
@@ -478,15 +1294,90 @@ function load_game_scene_anim_char_TRM_4dash_air_backdash(obj_char)
     res["prop_f"] = "f"
     res["anim_length"] = 11
     for i = 1,5 do
-        res[i] = {{"call",{"v",update_vertical_velocity},{}}}
+        res[i] = function()
+            -- update
+            update_vertical_velocity()
+        end
     end
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","4dash_air_backdash"}},{"set",{"v",obj_char},{"s","height"},{"s","air"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1},{"bin","*",{"un","-",{"n",25}},{"idx",{"v",obj_char},{"n",5}}}},{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",2},{"bin","*",{"idx",{"idx",{"v",obj_char},{"s","velocity"}},{"n",2}},{"n",0.6}}},{"set",{"v",obj_char},{"s","friction"},{"n",0}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",side}}},{{"v",obj_char}}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",125}}},{"pos",{"n",260}},{"pos",{"n",270}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",130}}},{"pos",{"un","-",{"n",260}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",242}},{"pos",{"n",285}}}}},{"call",{"g","insert_VFX_game_scene_stage_4dash_air_backdash_shockwave"},{{"v",obj_char},{"n",150},{"un","-",{"n",400}},{"n",0.75},{"un","-",{"n",0.75}},{"n",0.75},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","air_backdash"}}}},{"call",{"v",update_vertical_velocity},{}}}
-    res[3] = {{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",125}}},{"pos",{"n",260}},{"pos",{"n",270}}}}},{"pos",{"tbl",{{"pos",{"n",30}},{"pos",{"un","-",{"n",80}}},{"pos",{"n",260}},{"pos",{"n",260}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",1}},{"call",{"v",update_vertical_velocity},{}}}
-    res[5] = {{"set",{"v",obj_char},{"n",8},{"n",2}},{"call",{"v",update_vertical_velocity},{}}}
-    res[6] = {{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1},{"bin","*",{"un","-",{"n",25}},{"idx",{"v",obj_char},{"n",5}}}},{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",2},{"n",0}},{"set",{"v",obj_char},{"s","gravity"},{"n",0}},{"set",{"v",obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",side}}},{}}}
-    res[7] = {{"set",{"v",obj_char},{"n",8},{"n",3}}}
-    res[9] = {{"set",{"v",obj_char},{"n",8},{"n",4}}}
-    res[11] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "4dash_air_backdash"
+        obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        obj_char["idle_cancel"] = false
+        -- state_number
+        obj_char["velocity"][1] = -25*obj_char[5]
+        obj_char["velocity"][2] = obj_char["velocity"][2]*0.6
+        obj_char["friction"] = 0
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- frame_data
+        obj_char["startup_frame"] = 0
+        obj_char["active_frame"] = 0
+        obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(side)(obj_char)
+        -- collide
+        obj_char["pushbox"] = {0,-100,120,200}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-125,260,270}}
+        obj_char["collision_ground_height_offset"] = 185
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-130,-260}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {242,285}
+        -- insert_VFX
+        insert_VFX_game_scene_stage_4dash_air_backdash_shockwave(obj_char,150,-400,0.75,-0.75,0.75,0)
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["air_backdash"])
+        -- update
+        update_vertical_velocity()
+    end
+    res[3] = function()
+        -- collide
+        obj_char["hurtbox_table"] = {{0,-125,260,270},{30,-80,260,260}}
+        -- draw_correction
+        obj_char[8] = 1
+        -- update
+        update_vertical_velocity()
+    end
+    res[5] = function()
+        -- draw_correction
+        obj_char[8] = 2
+        -- update
+        update_vertical_velocity()
+    end
+    res[6] = function()
+        -- state
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        obj_char["idle_cancel"] = true
+        -- state_number
+        obj_char["velocity"][1] = -25*obj_char[5]
+        obj_char["velocity"][2] = 0
+        obj_char["gravity"] = 0
+        -- input_sys_cache
+        obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(side)()
+    end
+    res[7] = function()
+        -- draw_correction
+        obj_char[8] = 3
+    end
+    res[9] = function()
+        -- draw_correction
+        obj_char[8] = 4
+    end
+    res[11] = function()
+        -- animation_end
+    end
     return res
 end
 -- _6dash_dash
@@ -535,19 +1426,128 @@ function load_game_scene_anim_char_TRM_6dash_dash(obj_char)
     res["prop_f"] = "f"
     res["anim_length"] = 37
     for i = 1,36 do
-        res[i] = {{"call",{"v",update_horizontal_velocity},{}}}
+        res[i] = function()
+            -- update
+            update_horizontal_velocity()
+        end
     end
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","6dash_dash"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"n",19.6},{"idx",{"v",obj_char},{"n",5}}}},{"pos",{"n",0}}}}},{"set",{"v",obj_char},{"s","friction"},{"n",100}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",285}},{"pos",{"n",380}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"n",60}},{"pos",{"un","-",{"n",350}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",288}},{"pos",{"n",510}}}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_dash_start_up"}}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_dash_loop"}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[4] = {{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",390}},{"pos",{"n",300}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",1}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[8] = {{"set",{"v",obj_char},{"n",8},{"n",2}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_step_0"}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[12] = {{"set",{"v",obj_char},{"n",8},{"n",3}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[16] = {{"set",{"v",obj_char},{"n",8},{"n",4}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[20] = {{"set",{"v",obj_char},{"n",8},{"n",5}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[24] = {{"set",{"v",obj_char},{"n",8},{"n",6}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_step_1"}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[28] = {{"set",{"v",obj_char},{"n",8},{"n",7}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[32] = {{"set",{"v",obj_char},{"n",8},{"n",8}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[36] = {{"set",{"v",obj_char},{"s","f"},{"n",4}},{"set",{"v",obj_char},{"n",8},{"n",1}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_dash_loop"}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[37] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "6dash_dash"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        -- state_number
+        obj_char["velocity"] = {19.6*obj_char[5],0}
+        obj_char["friction"] = 100
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-190,285,380}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {60,-350}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {288,510}
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_dash_start_up"])
+        play_obj_audio(stage_interactive_SFX_table["ground_dash_loop"])
+        -- update
+        update_horizontal_velocity()
+    end
+    res[4] = function()
+        -- collide
+        obj_char["pushbox"] = {0,-142.5,120,285}
+        obj_char["hurtbox_table"] = {{0,-150,390,300}}
+        -- draw_correction
+        obj_char[8] = 1
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- update
+        update_horizontal_velocity()
+    end
+    res[8] = function()
+        -- draw_correction
+        obj_char[8] = 2
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_step_0"])
+        -- update
+        update_horizontal_velocity()
+    end
+    res[12] = function()
+        -- draw_correction
+        obj_char[8] = 3
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- update
+        update_horizontal_velocity()
+    end
+    res[16] = function()
+        -- draw_correction
+        obj_char[8] = 4
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- update
+        update_horizontal_velocity()
+    end
+    res[20] = function()
+        -- draw_correction
+        obj_char[8] = 5
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- update
+        update_horizontal_velocity()
+    end
+    res[24] = function()
+        -- draw_correction
+        obj_char[8] = 6
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_step_1"])
+        -- update
+        update_horizontal_velocity()
+    end
+    res[28] = function()
+        -- draw_correction
+        obj_char[8] = 7
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- update
+        update_horizontal_velocity()
+    end
+    res[32] = function()
+        -- draw_correction
+        obj_char[8] = 8
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- update
+        update_horizontal_velocity()
+    end
+    res[36] = function()
+        -- state
+        obj_char["f"] = 4
+        -- draw_correction
+        obj_char[8] = 1
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_dash_loop"])
+        -- update
+        update_horizontal_velocity()
+    end
+    res[37] = function()
+        -- animation_end
+    end
     return res
 end
 -- _6dash_air_dash
@@ -600,19 +1600,110 @@ function load_game_scene_anim_char_TRM_6dash_air_dash(obj_char)
     res["prop_f"] = "f"
     res["anim_length"] = 24
     for i = 1,11 do
-        res[i] = {{"call",{"v",update_vertical_velocity},{{"v",i}}}}
+        res[i] = function()
+            -- update
+            update_vertical_velocity(i)
+        end
     end
     for i = 12,23 do
-        res[i] = {{"call",{"v",update_horizontal_velocity},{{"v",i}}}}
+        res[i] = function()
+            -- update
+            update_horizontal_velocity(i)
+        end
     end
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","6dash_air_dash"}},{"set",{"v",obj_char},{"s","height"},{"s","air"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",1},{"bin","*",{"n",4},{"idx",{"v",obj_char},{"n",5}}}},{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",2},{"bin","*",{"idx",{"idx",{"v",obj_char},{"s","velocity"}},{"n",2}},{"n",0.6}}},{"set",{"v",obj_char},{"s","friction"},{"n",0}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",side}}},{{"v",obj_char}}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",125}}},{"pos",{"n",260}},{"pos",{"n",270}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",130}}},{"pos",{"un","-",{"n",260}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",350}},{"pos",{"n",283}}}}},{"call",{"v",update_vertical_velocity},{{"n",0}}}}
-    res[3] = {{"set",{"v",obj_char},{"n",8},{"n",1}},{"call",{"v",update_vertical_velocity},{{"n",3}}}}
-    res[6] = {{"set",{"v",obj_char},{"n",8},{"n",2}},{"call",{"v",update_vertical_velocity},{{"n",6}}}}
-    res[12] = {{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"idx",{"v",obj_char},{"s","velocity"}},{"n",2},{"n",0}},{"set",{"v",obj_char},{"s","gravity"},{"n",0}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",125}}},{"pos",{"n",260}},{"pos",{"n",270}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",65}}},{"pos",{"un","-",{"n",50}}},{"pos",{"n",260}},{"pos",{"n",120}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",3}},{"call",{"g","insert_VFX_game_scene_stage_6dash_air_dash_shockwave"},{{"v",obj_char},{"n",50},{"un","-",{"n",430}},{"n",0.75},{"n",0.75},{"n",0.75},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","air_dash"}}}},{"call",{"v",update_horizontal_velocity},{{"n",12}}}}
-    res[15] = {{"set",{"v",obj_char},{"n",8},{"n",4}},{"call",{"v",update_horizontal_velocity},{{"n",15}}}}
-    res[18] = {{"set",{"v",obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",side}}},{}},{"set",{"v",obj_char},{"n",8},{"n",5}},{"call",{"v",update_horizontal_velocity},{{"n",18}}}}
-    res[21] = {{"set",{"v",obj_char},{"n",8},{"n",0}},{"call",{"v",update_horizontal_velocity},{{"n",21}}}}
-    res[24] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "6dash_air_dash"
+        obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        obj_char["idle_cancel"] = false
+        -- state_number
+        obj_char["velocity"][1] = 4*obj_char[5]
+        obj_char["velocity"][2] = obj_char["velocity"][2]*0.6
+        obj_char["friction"] = 0
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- frame_data
+        obj_char["startup_frame"] = 0
+        obj_char["active_frame"] = 0
+        obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(side)(obj_char)
+        -- collide
+        obj_char["pushbox"] = {0,-100,120,200}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-125,260,270}}
+        obj_char["collision_ground_height_offset"] = 185
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-130,-260}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {350,283}
+        -- update
+        update_vertical_velocity(0)
+    end
+    res[3] = function()
+        -- draw_correction
+        obj_char[8] = 1
+        -- update
+        update_vertical_velocity(3)
+    end
+    res[6] = function()
+        -- draw_correction
+        obj_char[8] = 2
+        -- update
+        update_vertical_velocity(6)
+    end
+    res[12] = function()
+        -- state
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        -- state_number
+        obj_char["velocity"][2] = 0
+        obj_char["gravity"] = 0
+        -- collide
+        obj_char["hurtbox_table"] = {{0,-125,260,270},{-65,-50,260,120}}
+        -- draw_correction
+        obj_char[8] = 3
+        -- insert_VFX
+        insert_VFX_game_scene_stage_6dash_air_dash_shockwave(obj_char,50,-430,0.75,0.75,0.75,0)
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["air_dash"])
+        -- update
+        update_horizontal_velocity(12)
+    end
+    res[15] = function()
+        -- draw_correction
+        obj_char[8] = 4
+        -- update
+        update_horizontal_velocity(15)
+    end
+    res[18] = function()
+        -- state
+        obj_char["idle_cancel"] = true
+        -- input_sys_cache
+        obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(side)()
+        -- draw_correction
+        obj_char[8] = 5
+        -- update
+        update_horizontal_velocity(18)
+    end
+    res[21] = function()
+        -- draw_correction
+        obj_char[8] = 0
+        -- update
+        update_horizontal_velocity(21)
+    end
+    res[24] = function()
+        -- animation_end
+    end
     return res
 end
 -- _6dash_dash_cancel
@@ -629,17 +1720,116 @@ function load_game_scene_anim_char_TRM_6dash_dash_cancel(obj_char)
     res["prop_f"] = "f"
     res["anim_length"] = 26
     for i = 1,26 do
-        res[i] = {{"call",{"v",update_horizontal_velocity},{}}}
+        res[i] = function()
+            -- update
+            update_horizontal_velocity()
+        end
     end
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","6dash_dash"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"n",21.25},{"idx",{"v",obj_char},{"n",5}}}},{"pos",{"n",0}}}}},{"set",{"v",obj_char},{"s","friction"},{"n",100}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",285}},{"pos",{"n",380}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"n",60}},{"pos",{"un","-",{"n",350}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",288}},{"pos",{"n",510}}}}},{"call",{"g","insert_VFX_game_scne_stage_dash_cancel_blow"},{{"v",obj_char},{"un","-",{"n",870}},{"un","-",{"n",175}},{"n",1},{"n",1},{"n",1},{"n",0}}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_dash_start_up"}}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_dash_cancel"}}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_dash_loop"}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[4] = {{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",390}},{"pos",{"n",300}}}}}}}},{"set",{"v",obj_char},{"n",8},{"n",1}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[8] = {{"set",{"v",obj_char},{"n",8},{"n",2}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_step_0"}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[10] = {{"set",{"v",obj_char},{"s","idle_cancel"},{"b",false}}}
-    res[12] = {{"set",{"v",obj_char},{"n",8},{"n",3}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[16] = {{"set",{"v",obj_char},{"n",8},{"n",4}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[20] = {{"set",{"v",obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",side}}},{{"v",obj_char}}},{"set",{"v",obj_char},{"n",8},{"n",5}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[24] = {{"set",{"v",obj_char},{"n",8},{"n",6}},{"call",{"g","insert_VFX_game_scene_stage_smoke_dash_shot"},{{"v",obj_char},{"un","-",{"n",1800}},{"un","-",{"n",600}},{"n",0.5},{"n",1},{"n",1},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",stage_interactive_SFX_table},{"s","ground_step_1"}}}},{"call",{"v",update_horizontal_velocity},{}}}
-    res[26] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "6dash_dash"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        obj_char["idle_cancel"] = true
+        -- state_number
+        obj_char["velocity"] = {21.25*obj_char[5],0}
+        obj_char["friction"] = 100
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- frame_data
+        obj_char["startup_frame"] = 0
+        obj_char["active_frame"] = 0
+        obj_char["recovery_frame"] = 0
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-190,285,380}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {60,-350}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {288,510}
+        -- insert_VFX
+        insert_VFX_game_scne_stage_dash_cancel_blow(obj_char,-870,-175,1,1,1,0)
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_dash_start_up"])
+        play_obj_audio(stage_interactive_SFX_table["ground_dash_cancel"])
+        play_obj_audio(stage_interactive_SFX_table["ground_dash_loop"])
+        -- update
+        update_horizontal_velocity()
+    end
+    res[4] = function()
+        -- collide
+        obj_char["pushbox"] = {0,-142.5,120,285}
+        obj_char["hurtbox_table"] = {{0,-150,390,300}}
+        -- draw_correction
+        obj_char[8] = 1
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- update
+        update_horizontal_velocity()
+    end
+    res[8] = function()
+        -- draw_correction
+        obj_char[8] = 2
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_step_0"])
+        -- update
+        update_horizontal_velocity()
+    end
+    res[10] = function()
+        -- state
+        obj_char["idle_cancel"] = false
+    end
+    res[12] = function()
+        -- draw_correction
+        obj_char[8] = 3
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- update
+        update_horizontal_velocity()
+    end
+    res[16] = function()
+        -- draw_correction
+        obj_char[8] = 4
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- update
+        update_horizontal_velocity()
+    end
+    res[20] = function()
+        -- input_sys_cache
+        obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(side)(obj_char)
+        -- draw_correction
+        obj_char[8] = 5
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- update
+        update_horizontal_velocity()
+    end
+    res[24] = function()
+        -- draw_correction
+        obj_char[8] = 6
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,-1800,-600,0.5,1,1,0)
+        -- play_SFX
+        play_obj_audio(stage_interactive_SFX_table["ground_step_1"])
+        -- update
+        update_horizontal_velocity()
+    end
+    res[26] = function()
+        -- animation_end
+    end
     return res
 end
 -- 统一所有地面的速度阻力
@@ -723,18 +1913,222 @@ function load_game_scene_anim_char_TRM_2P(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 27
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","2P"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","crouch"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","all"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",4}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv0"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_low"},{"s","stand"},{"s","5_stand_idle"},{"n",37.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv0"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_mid"},{"s","stand"},{"s","5_stand_idle"},{"n",37.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv0"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",37.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv0"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",37.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",22.5},{"n",5},{"n",1.035},{"un","-",{"n",17.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",17.5},{"n",5},{"n",1.00},{"un","-",{"n",12.5}},{"n",12.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",12.5},{"n",5},{"n",1.035},{"un","-",{"n",5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver1"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",13}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",95}},{"pos",{"un","-",{"n",380}}},{"pos",{"n",0.8}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",95}},{"pos",{"un","-",{"n",380}}},{"pos",{"n",0.4}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",70}},{"pos",{"un","-",{"n",700}}},{"pos",{"n",1}},{"pos",{"n",1.1}},{"pos",{"n",1.1}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2P_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2P_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2P_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2P_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",80}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",295}},{"pos",{"n",315}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.25},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[1] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",150}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",240}},{"pos",{"n",100}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}},{"pos",{"tbl",{{"pos",{"n",150}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",290}},{"pos",{"n",150}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","insert_VFX_game_scene_char_TRM_2P_move"},{{"v",hit_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[6] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}}}}}}
-    res[11] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[15] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[16] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}}}}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[23] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[27] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "2P"
+        hit_side_obj_char["height"] = "crouch" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "all" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 4
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv0(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_low","stand","5_stand_idle",
+            37.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv0(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_mid","stand","5_stand_idle",
+            37.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv0(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            37.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv0(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            37.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            22.5,5,1.035,-17.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            17.5,5,1.00,-12.5,12.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            12.5,5,1.035,-5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver1
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 13
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-142.5,120,285}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,200,300}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver0
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {95,-380,0.8,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver0
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {95,-380,0.4,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver0
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {70,-700,1,1.1,1.1,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver0
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["2P_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["2P_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["2P_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["2P_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-80,-355}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {295,315}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.25,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[1] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[2] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[4] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{150,-200,240,100}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,200,300},{150,-200,290,150}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_2P_move(hit_side_obj_char)
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[5] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[6] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,200,300}}
+    end
+    res[11] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[15] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[16] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,200,300}}
+    end
+    res[19] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[23] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[27] = function()
+        -- animation_end
+    end
     return res
 end
 -- _6P
@@ -746,20 +2140,250 @@ function load_game_scene_anim_char_TRM_6P(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 42
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","6P"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","high"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",10}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_mid"},{"s","stand"},{"s","5_stand_idle"},{"n",52.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.035},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",52.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",52.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.035},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",52.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",12.5},{"n",5},{"n",1.035},{"un","-",{"n",22.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",27.5},{"n",5},{"n",1.00},{"un","-",{"n",22.5}},{"n",12.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",60},{"n",5},{"n",1.035},{"un","-",{"n",6.25}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver2"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",15}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",10}}},{"pos",{"un","-",{"n",105}}},{"pos",{"n",230}},{"pos",{"n",210}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_dynamic_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",150}}},{"pos",{"un","-",{"n",510}}},{"pos",{"n",0.9}},{"pos",{"n",0.8}},{"pos",{"n",0.8}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_dynamic_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",150}}},{"pos",{"un","-",{"n",510}}},{"pos",{"n",0.45}},{"pos",{"n",0.8}},{"pos",{"n",0.8}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",150}}},{"pos",{"un","-",{"n",510}}},{"pos",{"n",1}},{"pos",{"n",0.8}},{"pos",{"n",0.8}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6P_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6P_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6P_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6P_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",170}}},{"pos",{"un","-",{"n",435}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",280}},{"pos",{"n",495}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.25},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",25}}},{"pos",{"un","-",{"n",75}}},{"pos",{"n",320}},{"pos",{"n",150}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",225}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}},{"call",{"g","insert_VFX_game_scene_char_TRM_6P_move"},{{"v",hit_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","common_oroboros"}}}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[6] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[8] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",95}},{"pos",{"un","-",{"n",300}}},{"pos",{"n",130}},{"pos",{"n",240}}}}},{"pos",{"tbl",{{"pos",{"n",170}},{"pos",{"un","-",{"n",275}}},{"pos",{"n",20}},{"pos",{"n",190}}}}},{"pos",{"tbl",{{"pos",{"n",190}},{"pos",{"un","-",{"n",255}}},{"pos",{"n",20}},{"pos",{"n",150}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",90}}},{"pos",{"un","-",{"n",405}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hit_side_obj_char},{"n",500},{"un","-",{"n",160}},{"n",0.5},{"un","-",{"n",0.8}},{"n",0.8},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[13] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",170}}},{"pos",{"n",220}},{"pos",{"n",340}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[18] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[23] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[28] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[32] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",205}}},{"pos",{"n",180}},{"pos",{"n",410}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",105}}},{"pos",{"un","-",{"n",445}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[33] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[36] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}}}
-    res[38] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}}}
-    res[42] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "6P"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "high" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 10
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_mid","stand","5_stand_idle",
+            52.5,5,1.00,0,2.5,1.035,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            52.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            52.5,5,1.00,0,2.5,1.035,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            52.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            12.5,5,1.035,-22.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            27.5,5,1.00,-22.5,12.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            60,5,1.035,-6.25,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver2
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 15
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{-10,-105,230,210}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_dynamic_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {-150,-510,0.9,0.8,0.8,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_dynamic_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {-150,-510,0.45,0.8,0.8,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {-150,-510,1,0.8,0.8,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["6P_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["6P_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["6P_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["6P_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-170,-435}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {280,495}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.25,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[2] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-25,-75,320,150}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-225,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_6P_move(hit_side_obj_char)
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["common_oroboros"])
+    end
+    res[4] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+        -- play_SFX
+    end
+    res[6] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[8] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{95,-300,130,240},{170,-275,20,190},{190,-255,20,150}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-90,-405}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hit_side_obj_char,500,-160,0.5,-0.8,0.8,0
+        )
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[13] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-170,220,340}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[18] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[23] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[28] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[32] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-205,180,410}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-105,-445}
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[33] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[36] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[38] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+    end
+    res[42] = function()
+        -- animation_end
+    end
     return res
 end
 -- _5P
@@ -771,18 +2395,220 @@ function load_game_scene_anim_char_TRM_5P(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 27
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","5P"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","all"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",4}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv0"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_high"},{"s","stand"},{"s","5_stand_idle"},{"n",37.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv0"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",37.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv0"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",37.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv0"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",37.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",22.5},{"n",5},{"n",1.035},{"un","-",{"n",17.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",17.5},{"n",5},{"n",1.00},{"un","-",{"n",12.5}},{"n",12.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",12.5},{"n",5},{"n",1.035},{"un","-",{"n",5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver1"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",13}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",99}},{"pos",{"un","-",{"n",600}}},{"pos",{"n",0.8}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",99}},{"pos",{"un","-",{"n",600}}},{"pos",{"n",0.4}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",75}},{"pos",{"un","-",{"n",915}}},{"pos",{"n",1}},{"pos",{"n",1.1}},{"pos",{"n",1.1}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","5P_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","5P_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","5P_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","5P_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",200}},{"pos",{"n",510}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.25},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[1] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",130}},{"pos",{"un","-",{"n",416}}},{"pos",{"n",260}},{"pos",{"n",98}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}},{"pos",{"tbl",{{"pos",{"n",130}},{"pos",{"un","-",{"n",416}}},{"pos",{"n",290}},{"pos",{"n",128}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","insert_VFX_game_scene_char_TRM_5P_move"},{{"v",hit_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[8] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}}}
-    res[10] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[15] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[22] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[27] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "5P"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "all" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 4
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv0(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_high","stand","5_stand_idle",
+            37.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv0(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            37.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv0(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            37.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv0(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            37.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            22.5,5,1.035,-17.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            17.5,5,1.00,-12.5,12.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            12.5,5,1.035,-5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver1
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 13
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver0
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {99,-600,0.8,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver0
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {99,-600,0.4,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver0
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {75,-915,1,1.1,1.1,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver0
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["5P_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["5P_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["5P_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["5P_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {200,510}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.25,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[1] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[2] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[4] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{130,-416,260,98}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30},{130,-416,290,128}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_5P_move(hit_side_obj_char)
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[5] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[8] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+    end
+    res[10] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[12] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[15] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+    end
+    res[19] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[22] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[27] = function()
+        -- animation_end
+    end
     return res
 end
 -- _2K
@@ -798,22 +2624,250 @@ function load_game_scene_anim_char_TRM_2K(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 39
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","2K"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","crouch"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","low"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",10}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv1"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_low"},{"s","stand"},{"s","5_stand_idle"},{"n",25},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv1"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_mid"},{"s","stand"},{"s","5_stand_idle"},{"n",25},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv1"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",25},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv1"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",25},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",22.5},{"n",5},{"n",1.035},{"un","-",{"n",17.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",17.5},{"n",5},{"n",1.00},{"un","-",{"n",12.5}},{"n",12.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",12.5},{"n",5},{"n",1.035},{"un","-",{"n",5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver1"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",13}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",125}}},{"pos",{"n",200}},{"pos",{"n",250}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",115}},{"pos",{"un","-",{"n",306}}},{"pos",{"n",0.8}},{"pos",{"n",1}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",115}},{"pos",{"un","-",{"n",306}}},{"pos",{"n",0.4}},{"pos",{"n",1}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",100}},{"pos",{"un","-",{"n",614}}},{"pos",{"n",0.9}},{"pos",{"n",1.2}},{"pos",{"n",1.2}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2K_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2K_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2K_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2K_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",290}},{"pos",{"n",300}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.30},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",200}},{"pos",{"n",200}}}}}}}}}
-    res[3] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hit_side_obj_char},{"n",550},{"un","-",{"n",160}},{"n",0.5},{"un","-",{"n",0.8}},{"n",0.8},{"n",0}}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",75}}},{"pos",{"n",200}},{"pos",{"n",150}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[6] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",160}},{"pos",{"un","-",{"n",52.5}}},{"pos",{"n",260}},{"pos",{"n",105}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",75}}},{"pos",{"n",200}},{"pos",{"n",150}}}}},{"pos",{"tbl",{{"pos",{"n",160}},{"pos",{"un","-",{"n",62.5}}},{"pos",{"n",300}},{"pos",{"n",125}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[10] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",75}}},{"pos",{"n",200}},{"pos",{"n",150}}}}},{"pos",{"tbl",{{"pos",{"n",170}},{"pos",{"un","-",{"n",40}}},{"pos",{"n",140}},{"pos",{"n",80}}}}}}}}}
-    res[11] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",75}}},{"pos",{"n",200}},{"pos",{"n",150}}}}}}}}}
-    res[15] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[17] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[22] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",200}},{"pos",{"n",200}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[26] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",125}}},{"pos",{"n",200}},{"pos",{"n",250}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",80}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[30] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[34] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}}}
-    res[39] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "2K"
+        hit_side_obj_char["height"] = "crouch" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "low" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 10
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv1(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_low","stand","5_stand_idle",
+            25,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv1(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_mid","stand","5_stand_idle",
+            25,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv1(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            25,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv1(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            25,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            22.5,5,1.035,-17.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            17.5,5,1.00,-12.5,12.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            12.5,5,1.035,-5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver1
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 13
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-142.5,120,285}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-125,200,250}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver0
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {115,-306,0.8,1,1,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver0
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {115,-306,0.4,1,1,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver0
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {100,-614,0.9,1.2,1.2,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["2K_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["2K_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["2K_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["2K_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-355}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {290,300}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.30,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[2] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-100,200,200}}
+    end
+    res[3] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hit_side_obj_char,550,-160,0.5,-0.8,0.8,0
+        )
+    end
+    res[4] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-75,200,150}}
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[6] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{160,-52.5,260,105}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-75,200,150},{160,-62.5,300,125}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[10] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-75,200,150},{170,-40,140,80}}
+    end
+    res[11] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[12] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-75,200,150}}
+    end
+    res[15] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[17] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[19] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[22] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-100,200,200}}
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[26] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-125,200,250}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-80,-355}
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[30] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,200,300}}
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[34] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[39] = function()
+        -- animation_end
+    end
     return res
 end
 -- _6K
@@ -827,20 +2881,266 @@ function load_game_scene_anim_char_TRM_6K(
     local hit_side_velocity_cache = hit_side_obj_char["velocity"][1]*hit_side_obj_char[5]
     res["prop_f"] = "f"
     res["anim_length"] = 44
-    local __np_boxes = {hit_side_velocity_cache = hit_side_velocity_cache}
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","6K"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","low"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"if",{"bin","<",{"bx","hit_side_velocity_cache"},{"n",0}},{{"setbx","hit_side_velocity_cache",{"n",0}}},nil},{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"bin","+",{"bx","hit_side_velocity_cache"},{"n",60}},{"idx",{"v",hit_side_obj_char},{"n",5}}}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_low"},{"s","stand"},{"s","5_stand_idle"},{"n",35},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.07},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_mid"},{"s","stand"},{"s","5_stand_idle"},{"n",35},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",35},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.07},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",35},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",7.5},{"n",5},{"n",1.07},{"un","-",{"n",42.5}},{"n",2.5},{"n",1.07},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",22.5},{"n",5},{"n",1.00},{"un","-",{"n",7.5}},{"n",12.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",45},{"n",5},{"n",1.07},{"un","-",{"n",7.5}},{"n",2.5},{"n",1.07},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver2"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",15}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_dynamic_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}},{"pos",{"n",0.6}},{"pos",{"n",0.8}},{"pos",{"n",0.8}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_dynamic_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}},{"pos",{"n",0.3}},{"pos",{"n",0.8}},{"pos",{"n",0.8}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_dynamic_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}},{"pos",{"n",0.8}},{"pos",{"n",1.0}},{"pos",{"n",1.0}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6K_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6K_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6K_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6K_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",370}},{"pos",{"n",540}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.30},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}},__boxes=__np_boxes}
-    res[3] = {{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"bin","+",{"n",120},{"bx","hit_side_velocity_cache"}}}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",190}},{"pos",{"n",400}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}},__boxes=__np_boxes}
-    res[8] = {{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"bin","+",{"n",80},{"bx","hit_side_velocity_cache"}}}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}},__boxes=__np_boxes}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"bin","+",{"n",40},{"bx","hit_side_velocity_cache"}}}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hit_side_obj_char},{"n",550},{"un","-",{"n",160}},{"n",0.5},{"un","-",{"n",0.8}},{"n",0.8},{"n",0}}},__boxes=__np_boxes}
-    res[15] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"bin","+",{"n",20},{"bx","hit_side_velocity_cache"}}}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",90}},{"pos",{"un","-",{"n",180}}},{"pos",{"n",140}},{"pos",{"n",250}}}}},{"pos",{"tbl",{{"pos",{"n",180}},{"pos",{"un","-",{"n",160}}},{"pos",{"n",40}},{"pos",{"n",210}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",15}}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",200}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",110}},{"pos",{"un","-",{"n",375}}},{"pos",{"n",50}},{"pos",{"n",110}}}}},{"pos",{"tbl",{{"pos",{"n",90}},{"pos",{"un","-",{"n",180}}},{"pos",{"n",170}},{"pos",{"n",280}}}}},{"pos",{"tbl",{{"pos",{"n",180}},{"pos",{"un","-",{"n",160}}},{"pos",{"n",70}},{"pos",{"n",240}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",180}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}},__boxes=__np_boxes}
-    res[20] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",15}}},{"pos",{"un","-",{"n",220}}},{"pos",{"n",230}},{"pos",{"n",440}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}},__boxes=__np_boxes}
-    res[24] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",50}}},{"pos",{"un","-",{"n",240}}},{"pos",{"n",180}},{"pos",{"n",480}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}},__boxes=__np_boxes}
-    res[26] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},__boxes=__np_boxes}
-    res[28] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}},__boxes=__np_boxes}
-    res[32] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",30}}},{"pos",{"un","-",{"n",240}}},{"pos",{"n",180}},{"pos",{"n",480}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}},__boxes=__np_boxes}
-    res[36] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",15}}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",40}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}},__boxes=__np_boxes}
-    res[40] = {{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"n",5}}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",5}}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",15}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}},__boxes=__np_boxes}
-    res[44] = {{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"n",25}}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",1}},__boxes=__np_boxes}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "6K"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "low" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        if hit_side_velocity_cache < 0 then
+            hit_side_velocity_cache = 0
+        end
+        hit_side_obj_char["velocity"] = {(hit_side_velocity_cache + 60)*hit_side_obj_char[5],0}
+        hit_side_obj_char["friction"] = 1
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_low","stand","5_stand_idle",
+            35,5,1.00,0,2.5,1.07,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_mid","stand","5_stand_idle",
+            35,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            35,5,1.00,0,2.5,1.07,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            35,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            7.5,5,1.07,-42.5,2.5,1.07,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            22.5,5,1.00,-7.5,12.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            45,5,1.07,-7.5,2.5,1.07,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver2
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 15
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_dynamic_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {0,0,0.6,0.8,0.8,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_dynamic_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {0,0,0.3,0.8,0.8,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] = insert_VFX_game_scene_char_counter_blast_dynamic_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {0,0,0.8,1.0,1.0,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["6K_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["6K_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["6K_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["6K_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {370,540}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.30,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[3] = function()
+        -- state_number
+        hit_side_obj_char["velocity"] = {hit_side_obj_char[5]*(120 + hit_side_velocity_cache),0}
+        hit_side_obj_char["friction"] = 1
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-200,190,400}}
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[8] = function()
+        -- state_number
+        hit_side_obj_char["velocity"] = {hit_side_obj_char[5]*(80 + hit_side_velocity_cache),0}
+        hit_side_obj_char["friction"] = 1
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[12] = function()
+        -- state_number
+        hit_side_obj_char["velocity"] = {hit_side_obj_char[5]*(40 + hit_side_velocity_cache),0}
+        hit_side_obj_char["friction"] = 1
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hit_side_obj_char,550,-160,0.5,-0.8,0.8,0
+        )
+    end
+    res[15] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- state_number
+        hit_side_obj_char["velocity"] = {hit_side_obj_char[5]*(20 + hit_side_velocity_cache),0}
+        hit_side_obj_char["friction"] = 1
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{90,-180,140,250},{180,-160,40,210}}
+        hit_side_obj_char["hurtbox_table"] = {{-15,-215,200,430},{110,-375,50,110},{90,-180,170,280},{180,-160,70,240}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-180,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[20] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{-15,-220,230,440}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[24] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-50,-240,180,480}}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[26] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[28] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[32] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-30,-240,180,480}}
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[36] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["friction"] = 1
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-15,-215,170,430},{-40,-455,100,50}}
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[40] = function()
+        -- state_number
+        hit_side_obj_char["velocity"] = {hit_side_obj_char[5]*(5),0}
+        hit_side_obj_char["friction"] = 1
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-5,-215,170,430},{-15,-455,100,50}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[44] = function()
+        -- state_number
+        hit_side_obj_char["velocity"] = {hit_side_obj_char[5]*(25),0}
+        hit_side_obj_char["friction"] = 1
+        -- animation_end
+    end
     return res
 end
 -- _5K
@@ -860,22 +3160,266 @@ function load_game_scene_anim_char_TRM_5K(
     res["prop_f"] = "f"
     res["anim_length"] = 36
     for i = 1,9 do
-        res[i] = {{"call",{"v",direction_input_mapping},{}}}
+        res[i] = function()
+            -- update
+            direction_input_mapping()
+        end
     end
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","5K"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","all"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",7}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_high"},{"s","stand"},{"s","5_stand_idle"},{"n",42.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",42.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",42.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",42.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",18.25},{"n",5},{"n",1.035},{"un","-",{"n",22.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",27.5},{"n",5},{"n",1.00},{"un","-",{"n",17.5}},{"n",12.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",18.25},{"n",5},{"n",1.035},{"un","-",{"n",5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver1"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","direction_input_cache"},{"n",9}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",14}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",20}}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",200}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",36}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",145}},{"pos",{"un","-",{"n",555}}},{"pos",{"n",0.8}},{"pos",{"n",1}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",145}},{"pos",{"un","-",{"n",555}}},{"pos",{"n",0.4}},{"pos",{"n",1}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",150}},{"pos",{"un","-",{"n",860}}},{"pos",{"n",0.9}},{"pos",{"n",1.2}},{"pos",{"n",1.2}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","5K_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","5K_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","5K_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","5K_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",145}}},{"pos",{"un","-",{"n",440}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",235}},{"pos",{"n",510}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.30},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}},{"call",{"v",direction_input_mapping},{}}}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",24}}},{"pos",{"un","-",{"n",220}}},{"pos",{"n",200}},{"pos",{"n",440}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",60}}},{"pos",{"un","-",{"n",460}}},{"pos",{"n",100}},{"pos",{"n",40}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}},{"call",{"v",direction_input_mapping},{}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",28}}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",200}},{"pos",{"n",250}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",50}}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",154}},{"pos",{"n",200}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",170}}},{"pos",{"un","-",{"n",400}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}},{"call",{"v",direction_input_mapping},{}}}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",187}},{"pos",{"un","-",{"n",300}}},{"pos",{"n",320}},{"pos",{"n",100}}}}},{"pos",{"tbl",{{"pos",{"n",87}},{"pos",{"un","-",{"n",210}}},{"pos",{"n",120}},{"pos",{"n",80}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",28}}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",200}},{"pos",{"n",250}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",50}}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",154}},{"pos",{"n",200}}}}},{"pos",{"tbl",{{"pos",{"n",187}},{"pos",{"un","-",{"n",300}}},{"pos",{"n",360}},{"pos",{"n",140}}}}},{"pos",{"tbl",{{"pos",{"n",87}},{"pos",{"un","-",{"n",210}}},{"pos",{"n",160}},{"pos",{"n",120}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}},{"call",{"v",direction_input_mapping},{}}}
-    res[8] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",28}}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",200}},{"pos",{"n",250}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",50}}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",154}},{"pos",{"n",200}}}}},{"pos",{"tbl",{{"pos",{"n",117}},{"pos",{"un","-",{"n",300}}},{"pos",{"n",180}},{"pos",{"n",100}}}}},{"pos",{"tbl",{{"pos",{"n",67}},{"pos",{"un","-",{"n",210}}},{"pos",{"n",80}},{"pos",{"n",80}}}}}}}},{"call",{"v",direction_input_mapping},{}}}
-    res[11] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",28}}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",200}},{"pos",{"n",250}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",50}}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",154}},{"pos",{"n",200}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[14] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[15] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[18] = {{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hit_side_obj_char},{"un","-",{"n",550}},{"un","-",{"n",160}},{"n",0.5},{"n",0.8},{"n",0.8},{"n",0}}}}
-    res[20] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",5}}},{"pos",{"un","-",{"n",225}}},{"pos",{"n",180}},{"pos",{"n",450}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",140}}},{"pos",{"un","-",{"n",425}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[23] = {{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[26] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[31] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[36] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "5K"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "all" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 7
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_high","stand","5_stand_idle",
+            42.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            42.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            42.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            42.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            18.25,5,1.035,-22.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            27.5,5,1.00,-17.5,12.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            18.25,5,1.035,-5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver1
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- direction_input
+        hit_side_obj_char["direction_input_cache"] = 9
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 14
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{-20,-215,200,430},{-36,-455,100,50}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver0
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {145,-555,0.8,1,1,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver0
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {145,-555,0.4,1,1,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver0
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {150,-860,0.9,1.2,1.2,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["5K_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["5K_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["5K_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["5K_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-145,-440}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {235,510}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.30,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+        -- update
+        direction_input_mapping()
+    end
+    res[2] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-24,-220,200,440},{-60,-460,100,40}}
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+        -- update
+        direction_input_mapping()
+    end
+    res[4] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-28,-325,200,250},{-50,-100,154,200}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-170,-400}
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+        -- update
+        direction_input_mapping()
+    end
+    res[5] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{187,-300,320,100},{87,-210,120,80}}
+        hit_side_obj_char["hurtbox_table"] =
+        {{-28,-325,200,250},{-50,-100,154,200},{187,-300,360,140},{87,-210,160,120}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+        -- update
+        direction_input_mapping()
+    end
+    res[8] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{-28,-325,200,250},{-50,-100,154,200},{117,-300,180,100},{67,-210,80,80}}
+        -- update
+        direction_input_mapping()
+    end
+    res[11] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-28,-325,200,250},{-50,-100,154,200}}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[14] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[15] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[18] = function()
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hit_side_obj_char,-550,-160,0.5,0.8,0.8,0
+        )
+    end
+    res[20] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{-5,-225,180,450}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-140,-425}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[23] = function()
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[26] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[31] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[36] = function()
+        -- animation_end
+    end
     return res
 end
 -- _2S
@@ -887,25 +3431,268 @@ function load_game_scene_anim_char_TRM_2S(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 56
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","2S"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","crouch"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","all"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",10}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_low"},{"s","stand"},{"s","5_stand_idle"},{"n",72.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.035},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_mid"},{"s","stand"},{"s","5_stand_idle"},{"n",72.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",72.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.035},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",72.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",8.75},{"n",5},{"n",1.035},{"un","-",{"n",27.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",22.5},{"n",5},{"n",1.00},{"un","-",{"n",25}},{"n",12.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",42.5},{"n",5},{"n",1.035},{"un","-",{"n",12.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver2"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",16}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",305}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",0.9}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",305}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",0.45}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",305}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",1}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2S_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2S_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2S_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2S_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",50}}},{"pos",{"un","-",{"n",345}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",292}},{"pos",{"n",405}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.35},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[3] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",10}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",220}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[8] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",20}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",240}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hit_side_obj_char},{"n",760},{"un","-",{"n",160}},{"n",0.5},{"un","-",{"n",0.8}},{"n",0.8},{"n",0}}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hit_side_obj_char},{"un","-",{"n",550}},{"un","-",{"n",160}},{"n",0.5},{"n",0.8},{"n",0.8},{"n",0}}}}
-    res[10] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",180}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",130}},{"pos",{"n",200}}}}},{"pos",{"tbl",{{"pos",{"n",325}},{"pos",{"un","-",{"n",75}}},{"pos",{"n",420}},{"pos",{"n",150}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",20}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",240}},{"pos",{"n",300}}}}},{"pos",{"tbl",{{"pos",{"n",180}},{"pos",{"un","-",{"n",110}}},{"pos",{"n",170}},{"pos",{"n",220}}}}},{"pos",{"tbl",{{"pos",{"n",240}},{"pos",{"un","-",{"n",85}}},{"pos",{"n",280}},{"pos",{"n",170}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}},{"call",{"g","insert_VFX_game_scene_char_TRM_2S_move"},{{"v",hit_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[13] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}}}
-    res[16] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",20}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",240}},{"pos",{"n",300}}}}},{"pos",{"tbl",{{"pos",{"n",180}},{"pos",{"un","-",{"n",110}}},{"pos",{"n",170}},{"pos",{"n",220}}}}},{"pos",{"tbl",{{"pos",{"n",225}},{"pos",{"un","-",{"n",85}}},{"pos",{"n",185}},{"pos",{"n",170}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",20}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",240}},{"pos",{"n",300}}}}},{"pos",{"tbl",{{"pos",{"n",180}},{"pos",{"un","-",{"n",110}}},{"pos",{"n",170}},{"pos",{"n",220}}}}}}}}}
-    res[22] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",20}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",240}},{"pos",{"n",300}}}}},{"pos",{"tbl",{{"pos",{"n",165}},{"pos",{"un","-",{"n",110}}},{"pos",{"n",140}},{"pos",{"n",220}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[25] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",20}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",240}},{"pos",{"n",300}}}}},{"pos",{"tbl",{{"pos",{"n",145}},{"pos",{"un","-",{"n",110}}},{"pos",{"n",100}},{"pos",{"n",220}}}}}}}}}
-    res[26] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[28] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",10}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",220}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",80}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[31] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}}}
-    res[32] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",10}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[39] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}}}
-    res[46] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",11}}}
-    res[52] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",12}}}
-    res[56] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "2S"
+        hit_side_obj_char["height"] = "crouch" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "all" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 10
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_low","stand","5_stand_idle",
+            72.5,5,1.00,0,2.5,1.035,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_mid","stand","5_stand_idle",
+            72.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            72.5,5,1.00,0,2.5,1.035,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            72.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            8.75,5,1.035,-27.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            22.5,5,1.00,-25,12.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            42.5,5,1.035,-12.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver2
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 16
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-142.5,120,285}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,200,300}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {305,-325,0.9,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {305,-325,0.45,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {305,-325,1,0.75,0.75,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["2S_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["2S_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["2S_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["2S_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-50,-345}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {292,405}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.35,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[3] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[5] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{10,-150,220,300}}
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[8] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{20,-150,240,300}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hit_side_obj_char,760,-160,0.5,-0.8,0.8,0
+        )
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hit_side_obj_char,-550,-160,0.5,0.8,0.8,0
+        )
+    end
+    res[10] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{180,-100,130,200},{325,-75,420,150}}
+        hit_side_obj_char["hurtbox_table"] = {{20,-150,240,300},{180,-110,170,220},{240,-85,280,170}}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_2S_move(hit_side_obj_char)
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[12] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[13] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+    end
+    res[16] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{20,-150,240,300},{180,-110,170,220},{225,-85,185,170}}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[19] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{20,-150,240,300},{180,-110,170,220}}
+    end
+    res[22] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{20,-150,240,300},{165,-110,140,220}}
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[25] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{20,-150,240,300},{145,-110,100,220}}
+    end
+    res[26] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[28] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{10,-150,220,300}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-80,-355}
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[31] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+    end
+    res[32] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{10,-150,200,300}}
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[39] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[46] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 11
+    end
+    res[52] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 12
+    end
+    res[56] = function()
+        -- animation_end
+    end
     return res
 end
 -- _6S
@@ -918,22 +3705,297 @@ function load_game_scene_anim_char_TRM_6S(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 59
-    local __np_boxes = {hit_side_velocity_cache = hit_side_velocity_cache}
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","6S"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","all"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"if",{"bin","<",{"bx","hit_side_velocity_cache"},{"n",0}},{{"setbx","hit_side_velocity_cache",{"n",0}}},nil},{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"bin","+",{"bx","hit_side_velocity_cache"},{"n",21.5}},{"idx",{"v",hit_side_obj_char},{"n",5}}}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",50}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",32.5},{"n",5},{"n",1.00},{"un","-",{"n",27.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv3"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",32.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",32.5},{"n",5},{"n",1.00},{"un","-",{"n",27.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv3"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",32.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",22.5},{"n",5},{"n",1.035},{"un","-",{"n",27.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",32.5},{"n",5},{"n",1.00},{"un","-",{"n",17.5}},{"n",12.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",32.5},{"n",5},{"n",1.035},{"un","-",{"n",5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver2"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",17}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",210}}},{"pos",{"n",180}},{"pos",{"n",420}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",130}},{"pos",{"un","-",{"n",690}}},{"pos",{"n",0.9}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",130}},{"pos",{"un","-",{"n",690}}},{"pos",{"n",0.45}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",130}},{"pos",{"un","-",{"n",690}}},{"pos",{"n",1}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6S_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6S_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6S_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6S_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",430}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",375}},{"pos",{"n",510}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.35},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hit_side_obj_char},{"un","-",{"n",420}},{"un","-",{"n",160}},{"n",0.5},{"n",0.8},{"n",0.8},{"n",0}}},{"call",{"g","insert_VFX_game_scene_char_TRM_6S_move"},{{"v",hit_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","common_oroboros"}}}},__boxes=__np_boxes}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",190}},{"pos",{"n",400}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}},__boxes=__np_boxes}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",190}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",125}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",60}},{"pos",{"n",280}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",90}}},{"pos",{"un","-",{"n",420}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}},__boxes=__np_boxes}
-    res[11] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",200}},{"pos",{"un","-",{"n",450}}},{"pos",{"n",350}},{"pos",{"n",100}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",270}},{"pos",{"n",380}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",65}}},{"pos",{"un","-",{"n",400}}},{"pos",{"n",60}},{"pos",{"n",40}}}}},{"pos",{"tbl",{{"pos",{"n",200}},{"pos",{"un","-",{"n",260}}},{"pos",{"n",130}},{"pos",{"n",200}}}}},{"pos",{"tbl",{{"pos",{"n",150}},{"pos",{"un","-",{"n",385}}},{"pos",{"n",370}},{"pos",{"n",160}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}},__boxes=__np_boxes}
-    res[15] = {{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",5}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",300}},{"pos",{"un","-",{"n",350}}},{"pos",{"n",330}},{"pos",{"n",150}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",270}},{"pos",{"n",380}}}}},{"pos",{"tbl",{{"pos",{"n",80}},{"pos",{"un","-",{"n",395}}},{"pos",{"n",60}},{"pos",{"n",30}}}}},{"pos",{"tbl",{{"pos",{"n",210}},{"pos",{"un","-",{"n",135}}},{"pos",{"n",150}},{"pos",{"n",270}}}}},{"pos",{"tbl",{{"pos",{"n",300}},{"pos",{"un","-",{"n",350}}},{"pos",{"n",380}},{"pos",{"n",190}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",175}},{"pos",{"un","-",{"n",500}}},{"pos",{"n",0.9}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",175}},{"pos",{"un","-",{"n",500}}},{"pos",{"n",0.45}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",175}},{"pos",{"un","-",{"n",500}}},{"pos",{"n",1}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",100}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hit_side_obj_char},{"n",760},{"un","-",{"n",160}},{"n",0.5},{"un","-",{"n",0.8}},{"n",0.8},{"n",0}}},__boxes=__np_boxes}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",270}},{"pos",{"n",380}}}}},{"pos",{"tbl",{{"pos",{"n",200}},{"pos",{"un","-",{"n",135}}},{"pos",{"n",130}},{"pos",{"n",270}}}}},{"pos",{"tbl",{{"pos",{"n",245}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",320}},{"pos",{"n",200}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}},__boxes=__np_boxes}
-    res[24] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",270}},{"pos",{"n",380}}}}},{"pos",{"tbl",{{"pos",{"n",190}},{"pos",{"un","-",{"n",140}}},{"pos",{"n",110}},{"pos",{"n",280}}}}},{"pos",{"tbl",{{"pos",{"n",210}},{"pos",{"un","-",{"n",330}}},{"pos",{"n",220}},{"pos",{"n",160}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}},__boxes=__np_boxes}
-    res[29] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",270}},{"pos",{"n",380}}}}},{"pos",{"tbl",{{"pos",{"n",170}},{"pos",{"un","-",{"n",160}}},{"pos",{"n",70}},{"pos",{"n",320}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}},__boxes=__np_boxes}
-    res[36] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",240}},{"pos",{"n",380}}}}},{"pos",{"tbl",{{"pos",{"n",140}},{"pos",{"un","-",{"n",170}}},{"pos",{"n",40}},{"pos",{"n",340}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}},__boxes=__np_boxes}
-    res[37] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},__boxes=__np_boxes}
-    res[42] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",190}},{"pos",{"n",400}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}},__boxes=__np_boxes}
-    res[47] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}},__boxes=__np_boxes}
-    res[51] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",35}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",11}},__boxes=__np_boxes}
-    res[55] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",12}},__boxes=__np_boxes}
-    res[59] = {__boxes=__np_boxes}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "6S"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "all" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        if hit_side_velocity_cache < 0 then
+            hit_side_velocity_cache = 0
+        end
+        hit_side_obj_char["velocity"] = {(hit_side_velocity_cache + 21.5)*hit_side_obj_char[5],0}
+        hit_side_obj_char["friction"] = 50
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            32.5,5,1.00,-27.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv3(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            32.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            32.5,5,1.00,-27.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv3(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            32.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            22.5,5,1.035,-27.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            32.5,5,1.00,-17.5,12.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            32.5,5,1.035,-5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver2
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 17
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-210,180,420}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {130,-690,0.9,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {130,-690,0.45,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {130,-690,1,0.75,0.75,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["6S_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["6S_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["6S_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["6S_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-430}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {375,510}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+            common_game_scene_hit_load_camera_shake_anim(0.35,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hit_side_obj_char,-420,-160,0.5,0.8,0.8,0
+        )
+        insert_VFX_game_scene_char_TRM_6S_move(hit_side_obj_char)
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["common_oroboros"])
+    end
+    res[2] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-200,190,400}}
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[5] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,190,430},{125,-215,60,280}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-90,-420}
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[11] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{200,-450,350,100}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-190,270,380},{-65,-400,60,40},{200,-260,130,200},{150,-385,370,160}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[15] = function()
+        -- state_number
+        hit_side_obj_char["friction"] = 5
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{300,-350,330,150}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-190,270,380},{80,-395,60,30},{210,-135,150,270},{300,-350,380,190}}
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {175,-500,0.9,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {175,-500,0.45,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {175,-500,1,0.75,0.75,0,false,false}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-100,-355}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hit_side_obj_char,760,-160,0.5,-0.8,0.8,0
+        )
+    end
+    res[19] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-190,270,380},{200,-135,130,270},{245,-325,320,200}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[24] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-190,270,380},{190,-140,110,280},{210,-330,220,160}}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[29] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-190,270,380},{170,-160,70,320}}
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[36] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-190,240,380},{140,-170,40,340}}
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[37] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[42] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-200,190,400}}
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[47] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[51] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{35,-455,100,50}}
+        -- draw_correction
+        hit_side_obj_char[8] = 11
+    end
+    res[55] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 12
+    end
+    res[59] = function()
+        -- animation_end
+    end
     return res
 end
 -- _cS
@@ -952,18 +4014,239 @@ function load_game_scene_anim_char_TRM_cS(
     res["prop_f"] = "f"
     res["anim_length"] = 29
     for i = 1,13 do
-        res[i] = {{"call",{"v",direction_input_mapping},{}}}
+        res[i] = function()
+            -- update
+            direction_input_mapping()
+        end
     end
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","cS"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","all"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","direction_input_cache"},{"n",9}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",10}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv3"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_high"},{"s","stand"},{"s","5_stand_idle"},{"n",42.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv3"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",42.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv3"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",42.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv3"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",42.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",18.25},{"n",5},{"n",1.035},{"un","-",{"n",22.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",22.5},{"n",5},{"n",1.00},{"un","-",{"n",25}},{"n",12.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",18.25},{"n",5},{"n",1.035},{"un","-",{"n",6.25}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver2"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",16}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",10}},{"pos",{"un","-",{"n",580}}},{"pos",{"n",0.6}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",10}},{"pos",{"un","-",{"n",580}}},{"pos",{"n",0.3}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",10}},{"pos",{"un","-",{"n",580}}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","cS_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","cS_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","cS_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","cS_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",320}},{"pos",{"n",510}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.35},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}},{"call",{"v",direction_input_mapping},{}}}
-    res[3] = {{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",145}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}},{"call",{"v",direction_input_mapping},{}}}
-    res[6] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",185}},{"pos",{"un","-",{"n",230}}},{"pos",{"n",240}},{"pos",{"n",350}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}},{"pos",{"tbl",{{"pos",{"n",185}},{"pos",{"un","-",{"n",230}}},{"pos",{"n",290}},{"pos",{"n",400}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}},{"call",{"g","insert_VFX_game_scene_char_TRM_cS_move"},{{"v",hit_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}},{"call",{"v",direction_input_mapping},{}}}
-    res[10] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"v",direction_input_mapping},{}}}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}},{"pos",{"tbl",{{"pos",{"n",172}},{"pos",{"un","-",{"n",225}}},{"pos",{"n",174}},{"pos",{"n",340}}}}}}}},{"call",{"v",direction_input_mapping},{}}}
-    res[17] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[20] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}},{"pos",{"tbl",{{"pos",{"n",126}},{"pos",{"un","-",{"n",222.5}}},{"pos",{"n",82}},{"pos",{"n",280}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[22] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[26] = {{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",120}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[29] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "cS"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "all" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["direction_input_cache"] = 9
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 10
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv3(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_high","stand","5_stand_idle",
+            42.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv3(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            42.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv3(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            42.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv3(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            42.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            18.25,5,1.035,-22.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            22.5,5,1.00,-25,12.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            18.25,5,1.035,-6.25,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver2
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 16
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {10,-580,0.6,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {10,-580,0.3,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {10,-580,0.75,0.75,0.75,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["cS_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["cS_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["cS_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["cS_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {320,510}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.35,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+        -- update
+        direction_input_mapping()
+    end
+    res[3] = function()
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-145,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+        -- update
+        direction_input_mapping()
+    end
+    res[6] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{185,-230,240,350}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30},{185,-230,290,400}}
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_cS_move(hit_side_obj_char)
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+        -- update
+        direction_input_mapping()
+    end
+    res[10] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- update
+        direction_input_mapping()
+    end
+    res[12] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30},{172,-225,174,340}}
+        -- update
+        direction_input_mapping()
+    end
+    res[17] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[20] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30},{126,-222.5,82,280}}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[22] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[26] = function()
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-120,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[29] = function()
+        -- animation_end
+    end
     return res
 end
 -- _fS
@@ -976,21 +4259,271 @@ function load_game_scene_anim_char_TRM_fS(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 40
-    local __np_boxes = {hit_side_velocity_cache = hit_side_velocity_cache}
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","fS"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","all"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"if",{"bin","<",{"bx","hit_side_velocity_cache"},{"n",0}},{{"setbx","hit_side_velocity_cache",{"n",0}}},nil},{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"bin","+",{"bx","hit_side_velocity_cache"},{"n",55}},{"idx",{"v",hit_side_obj_char},{"n",5}}}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",12}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_high"},{"s","stand"},{"s","5_stand_idle"},{"n",42.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.035},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",42.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",42.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.035},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",42.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",27.5},{"n",5},{"n",1.035},{"un","-",{"n",15}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",32.5},{"n",5},{"n",1.00},{"un","-",{"n",12.5}},{"n",12.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",17.5},{"n",5},{"n",1.035},{"un","-",{"n",6.25}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver2"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",16}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",220}},{"pos",{"n",400}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",40}}},{"pos",{"un","-",{"n",600}}},{"pos",{"n",0.6}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",40}}},{"pos",{"un","-",{"n",600}}},{"pos",{"n",0.3}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",40}}},{"pos",{"un","-",{"n",600}}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","fS_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","fS_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","fS_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","fS_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",20}}},{"pos",{"un","-",{"n",375}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",320}},{"pos",{"n",510}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.30},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}},__boxes=__np_boxes}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",4}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",50}}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",250}},{"pos",{"n",380}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}},__boxes=__np_boxes}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",65}}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",250}},{"pos",{"n",380}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hit_side_obj_char},{"un","-",{"n",550}},{"un","-",{"n",160}},{"n",0.5},{"n",0.8},{"n",0.8},{"n",0}}},__boxes=__np_boxes}
-    res[9] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",85}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",280}},{"pos",{"n",120}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",80}}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",250}},{"pos",{"n",400}}}}},{"pos",{"tbl",{{"pos",{"n",20}},{"pos",{"un","-",{"n",230}}},{"pos",{"n",150}},{"pos",{"n",160}}}}},{"pos",{"tbl",{{"pos",{"n",20}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",300}},{"pos",{"n",160}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}},__boxes=__np_boxes}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",160}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",280}},{"pos",{"n",120}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",80}}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",250}},{"pos",{"n",400}}}}},{"pos",{"tbl",{{"pos",{"n",95}},{"pos",{"un","-",{"n",230}}},{"pos",{"n",150}},{"pos",{"n",160}}}}},{"pos",{"tbl",{{"pos",{"n",85}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",300}},{"pos",{"n",160}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",35}},{"pos",{"un","-",{"n",600}}},{"pos",{"n",0.6}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",35}},{"pos",{"un","-",{"n",600}}},{"pos",{"n",0.3}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",35}},{"pos",{"un","-",{"n",600}}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}},__boxes=__np_boxes}
-    res[16] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",50}}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",250}},{"pos",{"n",400}}}}},{"pos",{"tbl",{{"pos",{"n",95}},{"pos",{"un","-",{"n",230}}},{"pos",{"n",150}},{"pos",{"n",160}}}}},{"pos",{"tbl",{{"pos",{"n",75}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",300}},{"pos",{"n",160}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}},__boxes=__np_boxes}
-    res[21] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",40}}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",250}},{"pos",{"n",400}}}}},{"pos",{"tbl",{{"pos",{"n",80}},{"pos",{"un","-",{"n",235}}},{"pos",{"n",75}},{"pos",{"n",120}}}}},{"pos",{"tbl",{{"pos",{"n",60}},{"pos",{"un","-",{"n",335}}},{"pos",{"n",200}},{"pos",{"n",120}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}},__boxes=__np_boxes}
-    res[24] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",30}}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",230}},{"pos",{"n",400}}}}},{"pos",{"tbl",{{"pos",{"n",80}},{"pos",{"un","-",{"n",235}}},{"pos",{"n",75}},{"pos",{"n",120}}}}},{"pos",{"tbl",{{"pos",{"n",60}},{"pos",{"un","-",{"n",335}}},{"pos",{"n",200}},{"pos",{"n",120}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}},__boxes=__np_boxes}
-    res[27] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",30}}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",230}},{"pos",{"n",400}}}}}}}},__boxes=__np_boxes}
-    res[29] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",20}}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",210}},{"pos",{"n",400}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}},__boxes=__np_boxes}
-    res[32] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",30}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",100}}},{"pos",{"un","-",{"n",405}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}},__boxes=__np_boxes}
-    res[36] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",20}}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",30}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",105}}},{"pos",{"un","-",{"n",445}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}},__boxes=__np_boxes}
-    res[37] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},__boxes=__np_boxes}
-    res[40] = {__boxes=__np_boxes}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "fS"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "all" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        if hit_side_velocity_cache < 0 then
+            hit_side_velocity_cache = 0
+        end
+        hit_side_obj_char["velocity"] = {(hit_side_velocity_cache + 55)*hit_side_obj_char[5],0}
+        hit_side_obj_char["friction"] = 12
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_high","stand","5_stand_idle",
+            42.5,5,1.00,0,2.5,1.035,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            42.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            42.5,5,1.00,0,2.5,1.035,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            42.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            27.5,5,1.035,-15,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            32.5,5,1.00,-12.5,12.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            17.5,5,1.035,-6.25,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver2
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 16
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-200,220,400}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {-40,-600,0.6,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {-40,-600,0.3,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {-40,-600,0.75,0.75,0.75,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["fS_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["fS_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["fS_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["fS_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-20,-375}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {320,510}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.30,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[2] = function()
+        -- state_number
+        hit_side_obj_char["friction"] = 4
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-50,-190,250,380}}
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[5] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-65,-190,250,380}}
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hit_side_obj_char,-550,-160,0.5,0.8,0.8,0
+        )
+    end
+    res[9] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{85,-325,280,120}}
+        hit_side_obj_char["hurtbox_table"] = {{-80,-200,250,400},{20,-230,150,160},{20,-325,300,160}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[12] = function()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{160,-325,280,120}}
+        hit_side_obj_char["hurtbox_table"] = {{-80,-200,250,400},{95,-230,150,160},{85,-325,300,160}}
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {35,-600,0.6,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {35,-600,0.3,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {35,-600,0.75,0.75,0.75,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[16] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{-50,-200,250,400},{95,-230,150,160},{75,-325,300,160}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[21] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-40,-200,250,400},{80,-235,75,120},{60,-335,200,120}}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[24] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-30,-200,230,400},{80,-235,75,120},{60,-335,200,120}}
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[27] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-30,-200,230,400}}
+    end
+    res[29] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-20,-200,210,400}}
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[32] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{-30,-455,100,50}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-100,-405}
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[36] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-20,-215,170,430},{-30,-455,100,50}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-105,-445}
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[37] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+    end
+    res[40] = function()
+        -- animation_end
+    end
     return res
 end
 -- _5H
@@ -1000,17 +4533,78 @@ function load_game_scene_anim_char_TRM_5H(obj_char)
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "f"
     res["anim_length"] = 60
-    res[0] = {{"set",{"v",obj_char},{"s","sprite_sheet"},{"s","5H"}},{"set",{"v",obj_char},{"s","height"},{"s","stand"}},{"set",{"v",obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",obj_char},{"s","friction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",obj_char},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",200}},{"pos",{"n",515}}}}}}
-    res[3] = {{"set",{"v",obj_char},{"n",8},{"n",1}}}
-    res[7] = {{"set",{"v",obj_char},{"n",8},{"n",2}}}
-    res[11] = {{"call",{"g","play_obj_audio"},{{"idx",{"v",move_SFX_table},{"s","5H_knife_clip_0"}}}},{"set",{"v",obj_char},{"n",8},{"n",3}}}
-    res[16] = {{"call",{"g","play_obj_audio"},{{"idx",{"v",move_SFX_table},{"s","5H_knife_clip_1"}}}},{"set",{"v",obj_char},{"n",8},{"n",4}}}
-    res[22] = {{"set",{"v",obj_char},{"n",8},{"n",5}}}
-    res[28] = {{"call",{"g","play_obj_audio"},{{"idx",{"v",move_SFX_table},{"s","5H_knife_clip_2"}}}},{"set",{"v",obj_char},{"n",8},{"n",6}}}
-    res[35] = {{"call",{"g","play_obj_audio"},{{"idx",{"v",move_SFX_table},{"s","5H_knife_whiff"}}}},{"set",{"v",obj_char},{"n",8},{"n",7}}}
-    res[41] = {{"set",{"v",obj_char},{"n",8},{"n",8}}}
-    res[50] = {{"set",{"v",obj_char},{"n",8},{"n",9}}}
-    res[60] = {}
+    res[0] = function()
+        -- state
+        obj_char["sprite_sheet"] = "5H"
+        obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        obj_char["move_state"] = "none" -- none_startup_active_recovery
+        -- state_number
+        obj_char["friction"] = 1
+        obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        obj_char["horizontal_velocity_correction"] = 1
+        obj_char["gravity_correction"] = 1
+        obj_char["damage_correction"] = 1
+        -- collide
+        obj_char["pushbox"] = {0,-185,120,370}
+        obj_char["pushbox_opponent_collision_active"] = true
+        obj_char["hitbox_table"] = {}
+        obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        obj_char[8] = 0
+        obj_char["anchor_pos"] = {200,515}
+    end
+    res[3] = function()
+        -- draw_correction
+        obj_char[8] = 1
+    end
+    res[7] = function()
+        -- draw_correction
+        obj_char[8] = 2
+    end
+    res[11] = function()
+        -- play_SFX
+        play_obj_audio(move_SFX_table["5H_knife_clip_0"])
+        -- draw_correction
+        obj_char[8] = 3
+    end
+    res[16] = function()
+        -- play_SFX
+        play_obj_audio(move_SFX_table["5H_knife_clip_1"])
+        -- draw_correction
+        obj_char[8] = 4
+    end
+    res[22] = function()
+        -- draw_correction
+        obj_char[8] = 5
+    end
+    res[28] = function()
+        -- play_SFX
+        play_obj_audio(move_SFX_table["5H_knife_clip_2"])
+        -- draw_correction
+        obj_char[8] = 6
+    end
+    res[35] = function()
+        -- play_SFX
+        play_obj_audio(move_SFX_table["5H_knife_whiff"])
+        -- draw_correction
+        obj_char[8] = 7
+    end
+    res[41] = function()
+        -- draw_correction
+        obj_char[8] = 8
+    end
+    res[50] = function()
+        -- draw_correction
+        obj_char[8] = 9
+    end
+    res[60] = function()
+        -- animation_end
+    end
     return res
 end
 -- _2Launcher
@@ -1022,23 +4616,277 @@ function load_game_scene_anim_char_TRM_2Launcher(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 50
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","2Launcher"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","crouch"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","low"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",7}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_low"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_low"},{"s","air"},{"s","knockdown"},{"n",15},{"n",5},{"n",1.00},{"un","-",{"n",15}},{"n",2.5},{"n",1.035},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_down"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_hard_knockdown_down"},{"s","air"},{"s","knockdown_recovery"},{"un","-",{"n",12}},{"n",5},{"n",1.00},{"un","-",{"n",10}},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_hard_recovery_down"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_hard_recovery_down"},{"s","OTG"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_mid"},{"s","stand"},{"s","5_stand_idle"},{"n",32.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_low"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_low"},{"s","air"},{"s","knockdown"},{"n",15},{"n",5},{"n",1.00},{"un","-",{"n",15}},{"n",2.5},{"n",1.035},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_down"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_hard_knockdown_down"},{"s","air"},{"s","knockdown_recovery"},{"un","-",{"n",12}},{"n",5},{"n",1.00},{"un","-",{"n",10}},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_hard_recovery_down"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_hard_recovery_down"},{"s","OTG"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",32.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_low"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_low"},{"s","air"},{"s","knockdown_recovery"},{"n",8},{"n",5},{"n",1.035},{"un","-",{"n",22.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",22.5},{"n",5},{"n",1.00},{"un","-",{"n",25}},{"n",12.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",42},{"n",5},{"n",1.035},{"un","-",{"n",6.25}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver3"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",15}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",100}},{"pos",{"un","-",{"n",350}}},{"pos",{"n",0.6}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",100}},{"pos",{"un","-",{"n",350}}},{"pos",{"n",0.3}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",100}},{"pos",{"un","-",{"n",350}}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2Launcher_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2Launcher_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2Launcher_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","2Launcher_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hit_side_obj_char},{"n",640},{"un","-",{"n",160}},{"n",0.5},{"un","-",{"n",0.8}},{"n",0.8},{"n",0}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",80}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",330}},{"pos",{"n",310}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.30},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[9] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",240}},{"pos",{"un","-",{"n",65}}},{"pos",{"n",320}},{"pos",{"n",130}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",25}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",250}},{"pos",{"n",300}}}}},{"pos",{"tbl",{{"pos",{"n",240}},{"pos",{"un","-",{"n",72.5}}},{"pos",{"n",350}},{"pos",{"n",145}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",10}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",220}},{"pos",{"n",300}}}}},{"pos",{"tbl",{{"pos",{"n",155}},{"pos",{"un","-",{"n",110}}},{"pos",{"n",70}},{"pos",{"n",220}}}}}}}}}
-    res[14] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}},{"pos",{"tbl",{{"pos",{"n",120}},{"pos",{"un","-",{"n",115}}},{"pos",{"n",40}},{"pos",{"n",230}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",120}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[16] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[23] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[26] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[27] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[30] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[31] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",200}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}}}
-    res[37] = {{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",90}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",11}}}
-    res[40] = {{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",80}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",12}}}
-    res[44] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",13}}}
-    res[50] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "2Launcher"
+        hit_side_obj_char["height"] = "crouch" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "low" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 7
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_low(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_low","air","knockdown",
+            15,5,1.00,-15,2.5,1.035,
+            load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_down(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_knockdown_down","air","knockdown_recovery",
+                -12,5,1.00,-10,2.5,1.00,
+                nil,nil,nil,nil,function() end
+            ),
+            load_game_scene_anim_char_common_0_general_hurt_hard_recovery_down(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_recovery_down","OTG","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_mid","stand","5_stand_idle",
+            32.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_low(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_low","air","knockdown",
+            15,5,1.00,-15,2.5,1.035,
+            load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_down(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_knockdown_down","air","knockdown_recovery",
+                -12,5,1.00,-10,2.5,1.00,
+                nil,nil,nil,nil,function() end
+            ),
+            load_game_scene_anim_char_common_0_general_hurt_hard_recovery_down(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_recovery_down","OTG","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            32.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_low(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_low","air","knockdown_recovery",
+            8,5,1.035,-22.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            22.5,5,1.00,-25,12.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            42,5,1.035,-6.25,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver3
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 15
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-142.5,120,285}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,200,300}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {100,-350,0.6,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {100,-350,0.3,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {100,-350,0.75,0.75,0.75,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["2Launcher_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["2Launcher_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["2Launcher_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["2Launcher_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hit_side_obj_char,640,-160,0.5,-0.8,0.8,0
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-80,-355}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {330,310}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.30,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[4] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[5] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[9] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{240,-65,320,130}}
+        hit_side_obj_char["hurtbox_table"] = {{25,-150,250,300},{240,-72.5,350,145}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[12] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{10,-150,220,300},{155,-110,70,220}}
+    end
+    res[14] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,200,300},{120,-115,40,230}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-120,-355}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[16] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,200,300}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[19] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[23] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[26] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[27] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[30] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[31] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,200,300}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[37] = function()
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-90,-355}
+        -- draw_correction
+        hit_side_obj_char[8] = 11
+    end
+    res[40] = function()
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-80,-355}
+        -- draw_correction
+        hit_side_obj_char[8] = 12
+    end
+    res[44] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 13
+    end
+    res[50] = function()
+        -- animation_end
+    end
     return res
 end
 -- _4_6Launcher
@@ -1051,15 +4899,183 @@ function load_game_scene_anim_char_TRM_4_6Launcher(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 42
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","default_throw_distance"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","4_6Launcher"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","throw"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","all"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",7}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","throw_success_animation"},{"call",{"g","load_game_scene_anim_char_TRM_4_6Launcher_success"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}}},{"set",{"v",hit_side_obj_char},{"s","throw_hurt_success_animation"},{"call",{"g","load_game_scene_anim_char_TRM_4_6Launcher_success_hurt"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}}},{"set",{"v",hit_side_obj_char},{"s","throw_hurt_PRC_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_lanuched_throw_success_PRC"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",12},{"n",5},{"n",1.00},{"un","-",{"n",18}},{"n",1.5},{"n",1.00},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","throw_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_throw_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_throw_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"if",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"v",hit_side_input},{"s","left"}}}},{{"set",{"idx",{"v",hit_side_obj_char},{"s","input_sys_cache"}},{"s","left"},{"b",true}}},{"if",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"v",hit_side_input},{"s","right"}}}},{{"set",{"idx",{"v",hit_side_obj_char},{"s","input_sys_cache"}},{"s","right"},{"b",true}}},nil}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",18}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_throw_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","4_6Launcher_throw"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","4_6Launcher_whiff"}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",150}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",245}},{"pos",{"n",530}}}}},{"call",{"g","load_game_scene_anim_char_TRM_4_6Launcher_camera_shake_anim"},{{"v",hit_side_obj_char},{"n",1.2}}},{"call",{"g","load_game_scene_anim_char_TRM_4_6Launcher_camera_enclose_anim"},{{"v",hit_side_obj_char}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[1] = {{"set",{"v",hit_side_obj_char},{"s","default_throw_distance"},{"n",240}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","throw_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",75}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",160}},{"pos",{"n",350}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",18}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}},{"pos",{"tbl",{{"pos",{"n",75}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",180}},{"pos",{"n",370}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"s","default_throw_distance"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","throw_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",2}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",22}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[14] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",35}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[35] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[40] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",16}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[42] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["default_throw_distance"] = 0
+        hit_side_obj_char["sprite_sheet"] = "4_6Launcher"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "throw" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "all" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 7
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["throw_success_animation"] = load_game_scene_anim_char_TRM_4_6Launcher_success(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        hit_side_obj_char["throw_hurt_success_animation"] = load_game_scene_anim_char_TRM_4_6Launcher_success_hurt(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        hit_side_obj_char["throw_hurt_PRC_animation"] =
+        load_game_scene_anim_char_common_0_general_hurt_lanuched_throw_success_PRC(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            12,5,1.00,-18,1.5,1.00,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["throw_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_throw_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_throw_hurt_function
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        if test_input_sys_press_or_hold(hit_side_input["left"]) then
+            hit_side_obj_char["input_sys_cache"]["left"] = true
+        elseif test_input_sys_press_or_hold(hit_side_input["right"]) then
+            hit_side_obj_char["input_sys_cache"]["right"] = true
+        end
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 0
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{-18,-455,100,50}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = nil
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = nil
+        hit_side_obj_char["hit_block_VFX_insert_function"] = nil
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = nil
+        hit_side_obj_char["hit_counter_VFX_insert_function"] = nil
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = nil
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = nil
+        -- SFX
+        hit_side_obj_char["hit_throw_SFX"] = hit_side_move_SFX_table["4_6Launcher_throw"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["4_6Launcher_whiff"]
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-150,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {245,530}
+        -- camera_animation_load
+        load_game_scene_anim_char_TRM_4_6Launcher_camera_shake_anim(hit_side_obj_char,1.2)
+        load_game_scene_anim_char_TRM_4_6Launcher_camera_enclose_anim(hit_side_obj_char)
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[1] = function()
+        -- state
+        hit_side_obj_char["default_throw_distance"] = 240
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["throw_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{75,-190,160,350}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{-18,-455,100,50},{75,-190,180,370}}
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[4] = function()
+        -- state
+        hit_side_obj_char["default_throw_distance"] = 0
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["throw_active"] = false
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{-2,-455,100,50}}
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[12] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{22,-455,100,50}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[14] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{35,-455,100,50}}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[19] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[35] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[40] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{16,-455,100,50}}
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[42] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_4_6Launcher_success_hurt(
@@ -1097,29 +5113,198 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success_hurt(
     res["prop_f"] = "f"
     res["anim_length"] = 90
     for i = 28,36 do
-        res[i] = {{"call",{"v",update_hurtstop_wiggle},{}}}
+        res[i] = function()
+            -- update
+            update_hurtstop_wiggle()
+        end
     end
     for i = 37,43 do
-        res[i] = {{"call",{"v",update_y_37f_43f},{{"v",i}}}}
+        res[i] = function()
+            -- update
+            update_y_37f_43f(i)
+        end
     end
     for i = 44,55 do
-        res[i] = {{"call",{"v",update_y_44f_55f},{{"v",i}}}}
+        res[i] = function()
+            -- update
+            update_y_44f_55f(i)
+        end
     end
     for i = 56,60 do
-        res[i] = {{"call",{"v",update_y_56f_60f},{{"v",i}}}}
+        res[i] = function()
+            -- update
+            update_y_56f_60f(i)
+        end
     end
-    res[0] = {{"set",{"v",hurt_side_obj_char},{"s","y"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"s","0_stand_hurt_high"}},{"set",{"v",hurt_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hurt_side_obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",hurt_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hurt_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"s","gravity"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstick_on_side"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstickable"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_with_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_without_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreak_adv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","self_knockdown_animation"},{"nil"}},{"set",{"v",hurt_side_obj_char},{"s","self_knockdown_recovery_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_hard_recovery_up"},{"s","OTG"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv_countdown"},{"n",27}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv_countdown"},{"bin","+",{"idx",{"v",res},{"s","anim_length"}},{"n",5}}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv_countdown"},{"n",27}},{"set",{"v",hurt_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_pushbox_data},{"s","0_stand_hurt_high"}},{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"call",{"g","common_table_deepcopy"},{{"idx",{"v",hurt_side_anchor_data},{"s","0_stand_hurt_high"}}}}}}
-    res[1] = {{"set",{"v",hurt_side_obj_char},{"s","state_cache"},{"s","knockdown_recovery"}}}
-    res[27] = {{"set",{"v",hurt_side_obj_char},{"s","x"},{"bin","+",{"idx",{"v",hit_side_obj_char},{"s","x"}},{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"n",315}}}},{"call",{"g","collision_pushbox_stage_relocate_x"},{{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","x"},{"bin","+",{"idx",{"v",hurt_side_obj_char},{"s","x"}},{"bin","*",{"idx",{"v",hurt_side_obj_char},{"n",5}},{"n",315}}}},{"set",{"v",hurt_side_obj_char},{"s","y"},{"un","-",{"n",160}}},{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"s","0_general_hurt_launched_high"}},{"set",{"v",hurt_side_obj_char},{"s","height"},{"s","air"}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_pushbox_data},{"s","0_general_hurt_launched_high"}},{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","0_general_hurt_launched_high"}},{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"call",{"g","common_table_deepcopy"},{{"idx",{"v",hurt_side_anchor_data},{"s","0_general_hurt_launched_high"}}}}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_x_animation"},{"call",{"g","common_game_scene_create_hurtstop_wiggle_animation"},{{"n",9},{"s","hurtstop_wiggle_x"},{"n",15}}}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_y_animation"},{"call",{"g","common_game_scene_create_hurtstop_wiggle_animation"},{{"n",9},{"s","hurtstop_wiggle_y"},{"n",7}}}},{"call",{"g","init_point_linear_anim_with"},{{"v",hurt_side_obj_char},{"idx",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_x_animation"}}}},{"call",{"g","init_point_linear_anim_with"},{{"v",hurt_side_obj_char},{"idx",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_y_animation"}}}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_current_x"},{"bin","*",{"bin","*",{"idx",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_x"}},{"bin","-",{"call",{"mem",{"g","math"},"random"},{}},{"n",0.5}}},{"n",2}}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_current_y"},{"bin","*",{"bin","*",{"idx",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_y"}},{"bin","-",{"call",{"mem",{"g","math"},"random"},{}},{"n",0.5}}},{"n",2}}}}
-    res[37] = {{"set",{"v",hurt_side_obj_char},{"s","physics_lock"},{"b",false}},{"call",{"g","common_game_scene_char_apply_damage"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","hurt"},{"b",false}}},{"call",{"g","common_game_scene_char_apply_hurt_velocity"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"b",false},{"n",12.5},{"n",1},{"n",1},{"n",0},{"n",0},{"n",1},{"b",false}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","0_general_hurt_launched_high"}},{"n",1}}}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",1}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_x"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_y"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_current_x"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_current_y"},{"n",0}},{"call",{"v",update_y_37f_43f},{{"n",37}}}}
-    res[40] = {{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","0_general_hurt_launched_high"}},{"n",3}}}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",3}},{"call",{"v",update_y_37f_43f},{{"n",40}}}}
-    res[44] = {{"set",{"v",hurt_side_obj_char},{"s","y"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"s","0_general_hurt_hard_knockdown_up"}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_pushbox_data},{"s","0_general_hurt_hard_knockdown_up"}},{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","0_general_hurt_hard_knockdown_up"}},{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"call",{"g","common_table_deepcopy"},{{"idx",{"v",hurt_side_anchor_data},{"s","0_general_hurt_hard_knockdown_up"}}}}},{"call",{"g","insert_VFX_game_scene_stage_smoke_land_blow"},{{"v",hurt_side_obj_char},{"un","-",{"n",355}},{"un","-",{"n",160}},{"n",1},{"n",1},{"n",1},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hurt_side_stage_interactive_SFX_table},{"s","ground_hard_knockdown"}}}},{"call",{"v",update_y_44f_55f},{{"n",44}}}}
-    res[49] = {{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_pushbox_data},{"s","0_general_hurt_hard_knockdown_up"}},{"n",2}}}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","0_general_hurt_hard_knockdown_up"}},{"n",2}}}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",2}},{"call",{"v",update_y_44f_55f},{{"n",49}}}}
-    res[53] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",4}},{"call",{"v",update_y_44f_55f},{{"n",53}}}}
-    res[57] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",5}},{"call",{"v",update_y_56f_60f},{{"n",57}}}}
-    res[60] = {{"set",{"v",hurt_side_obj_char},{"s","height"},{"s","OTG"}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","0_general_hurt_hard_knockdown_up"}},{"n",6}}}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",6}},{"call",{"v",update_y_56f_60f},{{"n",60}}}}
-    res[65] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",7}}}
-    res[90] = {}
+    res[0] = function()
+        -- state
+        hurt_side_obj_char["y"] = 0
+        hurt_side_obj_char["sprite_sheet"] = "0_stand_hurt_high"
+        hurt_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hurt_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- state_number
+        hurt_side_obj_char["velocity"] = {0,0}
+        hurt_side_obj_char["gravity"] = 0
+        -- enemy_friend_interaction
+        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
+        hurt_side_obj_char["wallhurt_wallstickable"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
+        hurt_side_obj_char["self_knockdown_animation"] = nil
+        hurt_side_obj_char["self_knockdown_recovery_animation"] =
+        load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_recovery_up","OTG","5_stand_idle",
+            nil,nil,nil,nil,nil,nil,
+            nil,nil,nil,nil,function() end
+        )
+        hurt_side_obj_char["strike_inv"] = true
+        hurt_side_obj_char["strike_inv_countdown"] = 27
+        hurt_side_obj_char["throw_inv"] = true
+        hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5
+        hurt_side_obj_char["projectile_inv"] = true
+        hurt_side_obj_char["projectile_inv_countdown"] = 27
+        -- frame_data
+        hurt_side_obj_char["startup_frame"] = 0
+        hurt_side_obj_char["active_frame"] = 0
+        hurt_side_obj_char["recovery_frame"] = 0
+        -- collide
+        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_stand_hurt_high"][0])
+        hurt_side_obj_char["pushbox_opponent_collision_active"] = false
+        hurt_side_obj_char["hitbox_table"] = {}
+        hurt_side_obj_char["hurtbox_table"] = {}
+        hurt_side_obj_char["collision_ground_height_offset"] = 0
+        -- draw_correction
+        hurt_side_obj_char[8] = 0
+        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["0_stand_hurt_high"])
+    end
+    res[1] = function()
+        -- state
+        hurt_side_obj_char["state_cache"] = "knockdown_recovery"
+    end
+    res[27] = function()
+        -- state
+        hurt_side_obj_char["x"] = hit_side_obj_char["x"] + hit_side_obj_char[5]*315
+        collision_pushbox_stage_relocate_x(hurt_side_obj_char)
+        hit_side_obj_char["x"] = hurt_side_obj_char["x"] + hurt_side_obj_char[5]*315
+        hurt_side_obj_char["y"] = -160
+        hurt_side_obj_char["sprite_sheet"] = "0_general_hurt_launched_high"
+        hurt_side_obj_char["height"] = "air"
+        -- collide
+        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_launched_high"][0])
+        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
+        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_launched_high"][0])
+        -- draw_correction
+        hurt_side_obj_char[8] = 0
+        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["0_general_hurt_launched_high"])
+        -- character_shake
+        hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
+        common_game_scene_create_hurtstop_wiggle_animation(
+            9,"hurtstop_wiggle_x",15
+        )
+        hurt_side_obj_char["hurtstop_wiggle_y_animation"] =
+        common_game_scene_create_hurtstop_wiggle_animation(
+            9,"hurtstop_wiggle_y",7
+        )
+        init_point_linear_anim_with(
+            hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_x_animation"]
+        )
+        init_point_linear_anim_with(
+            hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_y_animation"]
+        )
+        hurt_side_obj_char["hurtstop_wiggle_current_x"] =
+        (hurt_side_obj_char["hurtstop_wiggle_x"]*(math.random() - 0.5)*2)
+        hurt_side_obj_char["hurtstop_wiggle_current_y"] =
+        (hurt_side_obj_char["hurtstop_wiggle_y"]*(math.random() - 0.5)*2)
+    end
+    res[37] = function()
+        -- state
+        hurt_side_obj_char["physics_lock"] = false
+        -- state_number
+        common_game_scene_char_apply_damage(
+            hit_side_obj_char,hurt_side_obj_char,"hurt",false
+        )
+        common_game_scene_char_apply_hurt_velocity(
+            hit_side_obj_char,hurt_side_obj_char,false,12.5,1,1,0,0,1,false
+        )
+        -- collide
+        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
+        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_launched_high"][1])
+        -- draw_correction
+        hurt_side_obj_char[8] = 1
+        hurt_side_obj_char["hurtstop_wiggle_x"] = 0
+        hurt_side_obj_char["hurtstop_wiggle_y"] = 0
+        hurt_side_obj_char["hurtstop_wiggle_current_x"] = 0
+        hurt_side_obj_char["hurtstop_wiggle_current_y"] = 0
+        -- update
+        update_y_37f_43f(37)
+    end
+    res[40] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_launched_high"][3])
+        -- draw_correction
+        hurt_side_obj_char[8] = 3
+        -- update
+        update_y_37f_43f(40)
+    end
+    res[44] = function()
+        -- state
+        hurt_side_obj_char["y"] = 0
+        hurt_side_obj_char["sprite_sheet"] = "0_general_hurt_hard_knockdown_up"
+        -- collide
+        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_hard_knockdown_up"][0])
+        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_up"][0])
+        -- draw_correction
+        hurt_side_obj_char[8] = 0
+        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["0_general_hurt_hard_knockdown_up"])
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_land_blow(
+            hurt_side_obj_char,-355,-160,1,1,1,0
+        )
+        -- play_SFX
+        play_obj_audio(hurt_side_stage_interactive_SFX_table["ground_hard_knockdown"])
+        -- update
+        update_y_44f_55f(44)
+    end
+    res[49] = function()
+        -- collide
+        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_hard_knockdown_up"][2])
+        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_up"][2])
+        -- draw_correction
+        hurt_side_obj_char[8] = 2
+        -- update
+        update_y_44f_55f(49)
+    end
+    res[53] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 4
+        -- update
+        update_y_44f_55f(53)
+    end
+    res[57] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 5
+        -- update
+        update_y_56f_60f(57)
+    end
+    res[60] = function()
+        -- state
+        hurt_side_obj_char["height"] = "OTG"
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_up"][6])
+        -- draw_correction
+        hurt_side_obj_char[8] = 6
+        -- update
+        update_y_56f_60f(60)
+    end
+    res[65] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 7
+    end
+    res[90] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_4_6Launcher_success(
@@ -1133,25 +5318,212 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 129
-    res[0] = {{"local","hit_side_dx",{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"n",200}}},{"if",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"v",hit_side_input},{"s","left"}}}},{{"setlv","hit_side_dx",{"un","-",{"n",200}}}},{"if",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"v",hit_side_input},{"s","right"}}}},{{"setlv","hit_side_dx",{"n",200}}},nil}},{"set",{"v",hurt_side_obj_char},{"s","x"},{"bin","+",{"idx",{"v",hit_side_obj_char},{"s","x"}},{"lv","hit_side_dx"}}},{"call",{"g","collision_pushbox_stage_relocate_x"},{{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","x"},{"bin","-",{"idx",{"v",hurt_side_obj_char},{"s","x"}},{"lv","hit_side_dx"}}},{"if",{"un","not",{"call",{"g","common_game_scene_get_character_facing_currect"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}}},{{"set",{"v",hit_side_obj_char},{"n",5},{"un","-",{"idx",{"v",hit_side_obj_char},{"n",5}}}}},nil},{"set",{"v",hurt_side_obj_char},{"n",5},{"un","-",{"idx",{"v",hit_side_obj_char},{"n",5}}}},{"set",{"v",hit_side_obj_char},{"s","default_throw_distance"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","4_6Launcher_success"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","throw"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","all"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","throw_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"idx",{"v",res},{"s","anim_length"}}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"idx",{"v",res},{"s","anim_length"}}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"idx",{"v",res},{"s","anim_length"}}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_throw_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_throw_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",250}},{"pos",{"un","-",{"n",500}}},{"pos",{"n",0.8}},{"pos",{"n",0.6}},{"pos",{"n",0.6}},{"pos",{"n",0.262}},{"pos",{"b",true}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",249}},{"pos",{"n",530}}}}},{"set",{"v",obj_camera},{"s","3d_pos_z_target"},{"bin","-",{"bin","/",{"bin","*",{"bin","-",{"call",{"mem",{"g","math"},"abs"},{{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","x"}},{"idx",{"v",hurt_side_obj_char},{"s","x"}}}}},{"n",720}},{"un","-",{"n",170}}},{"n",720}},{"n",800}}},{"set",{"v",obj_camera},{"s","3d_pos_z_target"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",obj_camera},{"s","3d_pos_z_target"}},{"un","-",{"n",800}}}}},{"set",{"v",obj_camera},{"s","3d_pos_z_target"},{"call",{"mem",{"g","math"},"max"},{{"idx",{"v",obj_camera},{"s","3d_pos_z_target"}},{"un","-",{"n",970}}}}},{"set",{"v",obj_camera},{"s","3d_pos_x_target"},{"bin","/",{"bin","+",{"idx",{"v",hit_side_obj_char},{"s","x"}},{"idx",{"v",hurt_side_obj_char},{"s","x"}}},{"n",2}}},{"set",{"v",obj_camera},{"s","3d_pos_x_target"},{"call",{"mem",{"g","math"},"max"},{{"idx",{"v",obj_camera},{"s","3d_pos_x_target"}},{"bin","-",{"un","-",{"n",1350}},{"bin","*",{"bin","+",{"idx",{"v",obj_camera},{"s","3d_pos_z_target"}},{"n",800}},{"n",1}}}}}},{"set",{"v",obj_camera},{"s","3d_pos_x_target"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",obj_camera},{"s","3d_pos_x_target"}},{"bin","+",{"n",1350},{"bin","*",{"bin","+",{"idx",{"v",obj_camera},{"s","3d_pos_z_target"}},{"n",800}},{"n",1}}}}}},{"set",{"v",obj_camera},{"s","3d_pos_y_target"},{"bin","+",{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hit_side_obj_char},{"s","y"}},{"idx",{"v",hurt_side_obj_char},{"s","y"}}}},{"n",75}}},{"set",{"v",obj_camera},{"s","3d_pos_y_target"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",obj_camera},{"s","3d_pos_y_target"}},{"un","-",{"n",365}}}}},{"set",{"v",obj_camera},{"s","3d_pos_y_target"},{"bin","+",{"idx",{"v",obj_camera},{"s","3d_pos_y_target"}},{"bin","*",{"bin","+",{"n",800},{"idx",{"v",obj_camera},{"s","3d_pos_z_target"}}},{"n",0.5}}}},{"set",{"v",obj_camera},{"s","3d_pos_y_target"},{"call",{"mem",{"g","math"},"max"},{{"idx",{"v",obj_camera},{"s","3d_pos_y_target"}},{"un","-",{"n",900}}}}},{"local","x",{"call",{"mem",{"g","math"},"max"},{{"call",{"mem",{"g","math"},"min"},{{"bin","/",{"bin","+",{"idx",{"v",hit_side_obj_char},{"s","x"}},{"idx",{"v",hurt_side_obj_char},{"s","x"}}},{"n",2}},{"n",1550}}},{"un","-",{"n",1550}}}}},{"set",{"v",hit_side_obj_char},{"s","enclose_position_offset"},{"tbl",{{"pos",{"bin","-",{"lv","x"},{"idx",{"v",obj_camera},{"s","3d_pos_x_target"}}}},{"pos",{"bin","-",{"un","-",{"n",295}},{"idx",{"v",obj_camera},{"s","3d_pos_y_target"}}}},{"pos",{"n",120}}}}},{"call",{"g","UNI_LIB.match.simulation.commands.cmd_camera"},{{"v",hit_side_obj_char},{"b",true}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[7] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[13] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[22] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[26] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[27] = {{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",true}},{"call",{"idx",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"}},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","4_6Launcher_hit"}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[37] = {{"set",{"v",hit_side_obj_char},{"s","physics_lock"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}}}
-    res[45] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[55] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[60] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[67] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[72] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}}}
-    res[74] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",11}}}
-    res[77] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}}}}}}
-    res[81] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",12}}}
-    res[84] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",13}}}
-    res[120] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",14}}}
-    res[125] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",15}}}
-    res[129] = {}
+    res[0] = function()
+        -- throw_relocate_x
+        local hit_side_dx = hit_side_obj_char[5]*200
+        if test_input_sys_press_or_hold(hit_side_input["left"]) then
+            hit_side_dx = -200
+        elseif test_input_sys_press_or_hold(hit_side_input["right"]) then
+            hit_side_dx = 200
+        end
+        hurt_side_obj_char["x"] = hit_side_obj_char["x"] + hit_side_dx
+        collision_pushbox_stage_relocate_x(hurt_side_obj_char)
+        hit_side_obj_char["x"] = hurt_side_obj_char["x"] - hit_side_dx
+        -- facing_currect
+        if not common_game_scene_get_character_facing_currect(hit_side_obj_char,hurt_side_obj_char) then
+            hit_side_obj_char[5] = -hit_side_obj_char[5]
+        end
+        hurt_side_obj_char[5] = -hit_side_obj_char[5]
+        -- state
+        hit_side_obj_char["default_throw_distance"] = 0
+        hit_side_obj_char["sprite_sheet"] = "4_6Launcher_success"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "throw" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "all" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["velocity"] = {0,0}
+        hit_side_obj_char["friction"] = 1
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["throw_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = true
+        hit_side_obj_char["strike_inv_countdown"] = res["anim_length"]
+        hit_side_obj_char["throw_inv"] = true
+        hit_side_obj_char["throw_inv_countdown"] = res["anim_length"]
+        hit_side_obj_char["projectile_inv"] = true
+        hit_side_obj_char["projectile_inv_countdown"] = res["anim_length"]
+        hit_side_obj_char["hit_function"] = common_game_scene_throw_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_throw_hurt_function
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 0
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = false
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {250,-500,0.8,0.6,0.6,0.262,true,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = nil
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = nil
+        hit_side_obj_char["hit_counter_VFX_insert_function"] = nil
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = nil
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {249,530}
+        -- camera_animation_application
+        obj_camera["3d_pos_z_target"] =
+        (math.abs(hit_side_obj_char["x"] - hurt_side_obj_char["x"]) - 720)*(-170)/720 - 800
+        obj_camera["3d_pos_z_target"] = math.min(obj_camera["3d_pos_z_target"],-800)
+        obj_camera["3d_pos_z_target"] = math.max(obj_camera["3d_pos_z_target"],-970)
+        obj_camera["3d_pos_x_target"] = (hit_side_obj_char["x"] + hurt_side_obj_char["x"])/2 -- 必须要保持两个pushbox宽度相同
+        obj_camera["3d_pos_x_target"] = math.max(
+            obj_camera["3d_pos_x_target"],-1350 - (obj_camera["3d_pos_z_target"] + 800)*1
+        )
+        obj_camera["3d_pos_x_target"] = math.min(
+            obj_camera["3d_pos_x_target"],1350 + (obj_camera["3d_pos_z_target"] + 800)*1
+        )
+        obj_camera["3d_pos_y_target"] = math.min(hit_side_obj_char["y"],hurt_side_obj_char["y"]) + 75
+        obj_camera["3d_pos_y_target"] = math.min(obj_camera["3d_pos_y_target"],-365)
+        obj_camera["3d_pos_y_target"] = obj_camera["3d_pos_y_target"] + (800 + obj_camera["3d_pos_z_target"])*0.5
+        obj_camera["3d_pos_y_target"] = math.max(obj_camera["3d_pos_y_target"],-900)
+        local x = math.max(math.min((hit_side_obj_char["x"] + hurt_side_obj_char["x"])/2,1550),-1550)
+        hit_side_obj_char["enclose_position_offset"] = {
+            x - obj_camera["3d_pos_x_target"],
+            -295 - obj_camera["3d_pos_y_target"],
+            120
+        }
+        UNI_LIB.match.simulation.commands.cmd_camera(hit_side_obj_char,true)
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[7] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[13] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[22] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[26] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[27] = function()
+        -- state
+        hit_side_obj_char["hit_cancel"] = true
+        -- insert_VFX
+        hit_side_obj_char["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["4_6Launcher_hit"])
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[37] = function()
+        -- state
+        hit_side_obj_char["physics_lock"] = false
+        -- collide
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+    end
+    res[45] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[55] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[60] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[67] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[72] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[74] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 11
+    end
+    res[77] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430}}
+    end
+    res[81] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 12
+    end
+    res[84] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 13
+    end
+    res[120] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 14
+    end
+    res[125] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 15
+    end
+    res[129] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_4_6Launcher_camera_enclose_anim(obj_char)
@@ -1239,26 +5611,267 @@ function load_game_scene_anim_char_TRM_5Launcher(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 65
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","5Launcher"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","mid"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",4}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_semi_launched_mid"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_semi_launched_mid"},{"s","air"},{"s","5_stand_idle"},{"n",5},{"n",7},{"n",1.00},{"n",0},{"n",2},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",5},{"n",7},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_semi_launched_mid"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_semi_launched_mid"},{"s","air"},{"s","5_stand_idle"},{"n",5},{"n",7},{"n",1.00},{"n",0},{"n",2},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",5},{"n",7},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",5},{"n",7},{"n",1.035},{"un","-",{"n",35}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",10},{"n",5},{"n",1.00},{"n",10},{"n",7.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",32},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver2"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",15}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",25}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",20}}},{"pos",{"un","-",{"n",690}}},{"pos",{"n",0.6}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",20}}},{"pos",{"un","-",{"n",690}}},{"pos",{"n",0.3}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",20}}},{"pos",{"un","-",{"n",690}}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","5Launcher_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","5Launcher_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","5Launcher_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","5Launcher_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",170}}},{"pos",{"un","-",{"n",425}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",415}},{"pos",{"n",635}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.30},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[1] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[3] = {{"call",{"g","insert_VFX_game_scene_char_TRM_5Launcher_move_glow"},{{"v",hit_side_obj_char}}}}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",10}}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",190}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",40}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[15] = {{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hit_side_obj_char},{"n",500},{"un","-",{"n",160}},{"n",0.5},{"un","-",{"n",0.8}},{"n",0.8},{"n",0}}}}
-    res[17] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",237.5}}},{"pos",{"n",210}},{"pos",{"n",475}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",140}},{"pos",{"un","-",{"n",285}}},{"pos",{"n",180}},{"pos",{"n",450}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",237.5}}},{"pos",{"n",210}},{"pos",{"n",475}}}}},{"pos",{"tbl",{{"pos",{"n",140}},{"pos",{"un","-",{"n",285}}},{"pos",{"n",230}},{"pos",{"n",500}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",150}}},{"pos",{"un","-",{"n",385}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}},{"call",{"g","insert_VFX_game_scene_char_TRM_5Launcher_move_slash"},{{"v",hit_side_obj_char}}}}
-    res[20] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[22] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",237.5}}},{"pos",{"n",210}},{"pos",{"n",475}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[26] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",237.5}}},{"pos",{"n",210}},{"pos",{"n",475}}}}}}}}}
-    res[28] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",237.5}}},{"pos",{"n",210}},{"pos",{"n",475}}}}}}}}}
-    res[30] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[40] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[43] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[45] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[48] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}}}
-    res[51] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",25}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}}}
-    res[56] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",25}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",11}}}
-    res[59] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",12}}},{"pos",{"un","-",{"n",455}}},{"pos",{"n",100}},{"pos",{"n",50}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",12}}}
-    res[65] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "5Launcher"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "mid" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 4
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_semi_launched_mid(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_semi_launched_mid","air","5_stand_idle",
+            5,7,1.00,0,2,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            5,7,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_semi_launched_mid(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_semi_launched_mid","air","5_stand_idle",
+            5,7,1.00,0,2,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            5,7,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            5,7,1.035,-35,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            10,5,1.00,10,7.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            32,5,1.00,0,2.5,1.00,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver2
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 15
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{-25,-455,100,50}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {-20,-690,0.6,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {-20,-690,0.3,0.75,0.75,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {-20,-690,0.75,0.75,0.75,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["5Launcher_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["5Launcher_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["5Launcher_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["5Launcher_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-170,-425}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {415,635}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.30,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[1] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[3] = function()
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_5Launcher_move_glow(hit_side_obj_char)
+    end
+    res[5] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{-10,-215,190,430},{-40,-455,100,50}}
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[15] = function()
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hit_side_obj_char,500,-160,0.5,-0.8,0.8,0
+        )
+    end
+    res[17] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-237.5,210,475}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[19] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{140,-285,180,450}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-237.5,210,475},{140,-285,230,500}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-150,-385}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_5Launcher_move_slash(hit_side_obj_char)
+    end
+    res[20] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[22] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-237.5,210,475}}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[26] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-237.5,210,475}}
+    end
+    res[28] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-237.5,210,475}}
+    end
+    res[30] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[40] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[43] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[45] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[48] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+    end
+    res[51] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{-25,-455,100,50}}
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[56] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{-25,-455,100,50}}
+        -- draw_correction
+        hit_side_obj_char[8] = 11
+    end
+    res[59] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{-12,-455,100,50}}
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 12
+    end
+    res[65] = function()
+        -- animation_end
+    end
     return res
 end
 -- _j5P
@@ -1270,17 +5883,220 @@ function load_game_scene_anim_char_TRM_j5P(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 24
-    res[0] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","j5P"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","air"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","mid"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",4}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv0"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_high"},{"s","stand"},{"s","5_stand_idle"},{"n",7.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv0"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",7.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv0"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",7.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv0"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",7.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",10},{"n",5},{"n",1.035},{"un","-",{"n",12.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",10},{"n",5},{"n",1.00},{"n",5},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",10},{"n",5},{"n",1.035},{"un","-",{"n",5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver0"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",13}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",130}}},{"pos",{"n",270}},{"pos",{"n",280}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",70}}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",0.8}},{"pos",{"n",1}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"b",true}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",70}}},{"pos",{"un","-",{"n",325}}},{"pos",{"n",0.4}},{"pos",{"n",1}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"b",true}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",100}}},{"pos",{"un","-",{"n",710}}},{"pos",{"n",1}},{"pos",{"n",1.35}},{"pos",{"n",1.35}},{"pos",{"n",0}},{"pos",{"b",true}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5P_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5P_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5P_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5P_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",130}}},{"pos",{"un","-",{"n",260}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",310}},{"pos",{"n",290}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.25},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[3] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",160}},{"pos",{"un","-",{"n",60}}},{"pos",{"n",120}},{"pos",{"n",120}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",135}}},{"pos",{"n",230}},{"pos",{"n",290}}}}},{"pos",{"tbl",{{"pos",{"n",160}},{"pos",{"un","-",{"n",60}}},{"pos",{"n",150}},{"pos",{"n",150}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[6] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[8] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",135}}},{"pos",{"n",260}},{"pos",{"n",290}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[16] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",130}}},{"pos",{"n",270}},{"pos",{"n",280}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[20] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",125}}},{"pos",{"n",260}},{"pos",{"n",270}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[24] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}}}
+    res[0] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "j5P"
+        hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "mid" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 4
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv0(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_high","stand","5_stand_idle",
+            7.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv0(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            7.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv0(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            7.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv0(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            7.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            10,5,1.035,-12.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            10,5,1.00,5,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            10,5,1.035,-5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver0
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 13
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-100,120,200}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-130,270,280}}
+        hit_side_obj_char["collision_ground_height_offset"] = 185
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver0
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {-70,-325,0.8,1,1,0,true,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver0
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {-70,-325,0.4,1,1,0,true,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver0
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {-100,-710,1,1.35,1.35,0,true,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver0
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["j5P_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["j5P_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["j5P_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["j5P_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-130,-260}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {310,290}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.25,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[2] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[3] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[4] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{160,-60,120,120}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-135,230,290},{160,-60,150,150}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[6] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[8] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-135,260,290}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[12] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[16] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-130,270,280}}
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[19] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[20] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-125,260,270}}
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[24] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- animation_end
+    end
     return res
 end
 -- _j2K
@@ -1292,17 +6108,237 @@ function load_game_scene_anim_char_TRM_j2K(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 30
-    res[0] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","j2K"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","air"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","mid"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",4}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.575}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_high"},{"s","stand"},{"s","5_stand_idle"},{"n",15},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",15},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",15},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",15},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",0},{"n",5},{"n",1.035},{"n",7.5},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",5},{"n",5},{"n",1.00},{"n",5},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",27.5},{"n",5},{"n",1.035},{"un","-",{"n",5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","character_function_game_scene_TRM_j2K_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","character_function_game_scene_TRM_j2K_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver2"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",15}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",235}},{"pos",{"n",320}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",245}},{"pos",{"un","-",{"n",120}}},{"pos",{"n",0.6}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",1.571}},{"pos",{"b",true}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",245}},{"pos",{"un","-",{"n",120}}},{"pos",{"n",0.4}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",1.571}},{"pos",{"b",true}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",245}},{"pos",{"un","-",{"n",120}}},{"pos",{"n",0.9}},{"pos",{"n",0.75}},{"pos",{"n",0.75}},{"pos",{"n",1.571}},{"pos",{"b",true}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j2K_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j2K_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j2K_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j2K_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",130}}},{"pos",{"un","-",{"n",260}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",240}},{"pos",{"n",480}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.35},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[9] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"n",65}},{"pos",{"n",150}},{"pos",{"n",190}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",165}}},{"pos",{"n",210}},{"pos",{"n",350}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"n",65}},{"pos",{"n",210}},{"pos",{"n",250}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[11] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[14] = {{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",165}}},{"pos",{"n",210}},{"pos",{"n",350}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"n",65}},{"pos",{"n",180}},{"pos",{"n",200}}}}}}}}}
-    res[15] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}}}
-    res[16] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",165}}},{"pos",{"n",210}},{"pos",{"n",350}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[21] = {{"if",{"idx",{"v",hit_side_obj_char},{"s","hit_cancel"}},{{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}}},nil}}
-    res[25] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",155}}},{"pos",{"n",230}},{"pos",{"n",330}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[30] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}}}
+    res[0] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "j2K"
+        hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "mid" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 4
+        hit_side_obj_char["gravity"] = 2.575
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        -- hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_TRM_j2K_hurt(hit_side_obj_char)
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_high","stand","5_stand_idle",
+            15,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            15,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            15,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            15,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            0,5,1.035,7.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            5,5,1.00,5,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            27.5,5,1.035,-5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = character_function_game_scene_TRM_j2K_strike_hit_function
+        hit_side_obj_char["hurt_function"] = character_function_game_scene_TRM_j2K_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver2
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 15
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-100,120,200}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,235,320}}
+        hit_side_obj_char["collision_ground_height_offset"] = 185
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {245,-120,0.6,0.75,0.75,1.571,true,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {245,-120,0.4,0.75,0.75,1.571,true,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {245,-120,0.9,0.75,0.75,1.571,true,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["j2K_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["j2K_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["j2K_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["j2K_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-130,-260}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {240,480}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.35,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[4] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[9] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{0,65,150,190}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-165,210,350},{0,65,210,250}}
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[11] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[14] = function()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-165,210,350},{0,65,180,200}}
+    end
+    res[15] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+    end
+    res[16] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[19] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-165,210,350}}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[21] = function()
+        -- idle_cancel
+        if hit_side_obj_char["hit_cancel"] then
+            -- state
+            hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+            hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+            hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+            hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+            hit_side_obj_char["hit_cancel"] = false
+            hit_side_obj_char["idle_cancel"] = true
+            -- state_number
+            hit_side_obj_char["gravity"] = 2.5
+            -- enemy_friend_interaction
+            hit_side_obj_char["horizontal_velocity_correction"] = 1
+            hit_side_obj_char["gravity_correction"] = 1
+            hit_side_obj_char["damage_correction"] = 1
+            -- input_sys_cache
+            hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+            common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        end
+    end
+    res[25] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-155,230,330}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[30] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- animation_end
+    end
     return res
 end
 -- _j5K
@@ -1314,16 +6350,220 @@ function load_game_scene_anim_char_TRM_j5K(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 27
-    res[0] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","j5K"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","air"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","mid"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",4}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.575}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv1"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_high"},{"s","stand"},{"s","5_stand_idle"},{"n",10},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv1"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",10},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv1"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",10},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv1"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",10},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",7.5},{"n",5},{"n",1.035},{"un","-",{"n",12.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",7.5},{"n",5},{"n",1.00},{"n",5},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",12.5},{"n",5},{"n",1.035},{"un","-",{"n",5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver1"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",14}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",235}},{"pos",{"n",320}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",135}},{"pos",{"un","-",{"n",440}}},{"pos",{"n",0.8}},{"pos",{"n",1}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",135}},{"pos",{"un","-",{"n",440}}},{"pos",{"n",0.4}},{"pos",{"n",1}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver0"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",80}},{"pos",{"un","-",{"n",895}}},{"pos",{"n",0.85}},{"pos",{"n",1.5}},{"pos",{"n",1.5}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5K_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5K_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5K_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5K_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",130}}},{"pos",{"un","-",{"n",260}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",330}},{"pos",{"n",370}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.30},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[6] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",242.5}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",310}},{"pos",{"n",100}}}}},{"pos",{"tbl",{{"pos",{"n",100}},{"pos",{"un","-",{"n",165}}},{"pos",{"n",160}},{"pos",{"n",70}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",235}},{"pos",{"n",320}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",18}}},{"pos",{"un","-",{"n",335}}},{"pos",{"n",180}},{"pos",{"n",50}}}}},{"pos",{"tbl",{{"pos",{"n",242.5}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",350}},{"pos",{"n",140}}}}},{"pos",{"tbl",{{"pos",{"n",100}},{"pos",{"un","-",{"n",165}}},{"pos",{"n",200}},{"pos",{"n",110}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[9] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",235}},{"pos",{"n",320}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",18}}},{"pos",{"un","-",{"n",335}}},{"pos",{"n",180}},{"pos",{"n",50}}}}},{"pos",{"tbl",{{"pos",{"n",187.5}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",140}},{"pos",{"n",120}}}}},{"pos",{"tbl",{{"pos",{"n",132.5}},{"pos",{"un","-",{"n",140}}},{"pos",{"n",30}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",235}},{"pos",{"n",320}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",18}}},{"pos",{"un","-",{"n",335}}},{"pos",{"n",180}},{"pos",{"n",50}}}}},{"pos",{"tbl",{{"pos",{"n",157.5}},{"pos",{"un","-",{"n",210}}},{"pos",{"n",80}},{"pos",{"n",90}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[16] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",150}}},{"pos",{"n",235}},{"pos",{"n",320}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[20] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[22] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[24] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",125}}},{"pos",{"n",260}},{"pos",{"n",270}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[27] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}}}
+    res[0] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "j5K"
+        hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "mid" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 4
+        hit_side_obj_char["gravity"] = 2.575
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv1(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_high","stand","5_stand_idle",
+            10,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv1(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            10,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv1(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            10,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv1(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            10,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            7.5,5,1.035,-12.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            7.5,5,1.00,5,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            12.5,5,1.035,-5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver1
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 14
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-100,120,200}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,235,320}}
+        hit_side_obj_char["collision_ground_height_offset"] = 185
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver0
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {135,-440,0.8,1,1,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver0
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {135,-440,0.4,1,1,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver0
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {80,-895,0.85,1.5,1.5,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["j5K_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["j5K_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["j5K_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["j5K_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-130,-260}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {330,370}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.30,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[2] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[6] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{242.5,-215,310,100},{100,-165,160,70}}
+        hit_side_obj_char["hurtbox_table"] =
+        {{0,-150,235,320},{-18,-335,180,50},{242.5,-215,350,140},{100,-165,200,110}}
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[9] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] =
+        {{0,-150,235,320},{-18,-335,180,50},{187.5,-215,140,120},{132.5,-140,30,30}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[12] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,235,320},{-18,-335,180,50},{157.5,-210,80,90}}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[16] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-150,235,320}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[20] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[22] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[24] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-125,260,270}}
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[27] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- animation_end
+    end
     return res
 end
 -- _j5S
@@ -1335,21 +6575,235 @@ function load_game_scene_anim_char_TRM_j5S(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 50
-    res[0] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","j5S"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","air"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","mid"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",4}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.575}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_high"},{"s","stand"},{"s","5_stand_idle"},{"n",15},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",15},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",15},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",15},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",12.5},{"n",5},{"n",1.035},{"un","-",{"n",17.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",12.5},{"n",5},{"n",1.00},{"n",5},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",25},{"n",5},{"n",1.035},{"un","-",{"n",12.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver2"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",18}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",140}}},{"pos",{"n",260}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_dynamic_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",10}},{"pos",{"un","-",{"n",315}}},{"pos",{"n",0.6}},{"pos",{"n",1}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_dynamic_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",10}},{"pos",{"un","-",{"n",315}}},{"pos",{"n",0.3}},{"pos",{"n",1}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_dynamic_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",10}},{"pos",{"un","-",{"n",315}}},{"pos",{"n",0.75}},{"pos",{"n",1}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"b",false}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5S_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5S_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5S_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5S_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",130}}},{"pos",{"un","-",{"n",260}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",350}},{"pos",{"n",330}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.35},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[6] = {{"call",{"g","insert_VFX_game_scene_char_TRM_j5S_move"},{{"v",hit_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","common_oroboros"}}}}}
-    res[9] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",200}},{"pos",{"n",10}},{"pos",{"n",400}},{"pos",{"n",190}}}}},{"pos",{"tbl",{{"pos",{"n",275}},{"pos",{"un","-",{"n",145}}},{"pos",{"n",250}},{"pos",{"n",120}}}}},{"pos",{"tbl",{{"pos",{"n",200}},{"pos",{"un","-",{"n",255}}},{"pos",{"n",220}},{"pos",{"n",100}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",140}}},{"pos",{"n",280}},{"pos",{"n",300}}}}},{"pos",{"tbl",{{"pos",{"n",170}},{"pos",{"un","-",{"n",50}}},{"pos",{"n",530}},{"pos",{"n",380}}}}},{"pos",{"tbl",{{"pos",{"n",200}},{"pos",{"un","-",{"n",255}}},{"pos",{"n",290}},{"pos",{"n",170}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[13] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",140}}},{"pos",{"n",260}},{"pos",{"n",300}}}}},{"pos",{"tbl",{{"pos",{"n",115}},{"pos",{"un","-",{"n",80}}},{"pos",{"n",360}},{"pos",{"n",240}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",140}}},{"pos",{"n",260}},{"pos",{"n",300}}}}},{"pos",{"tbl",{{"pos",{"n",95}},{"pos",{"un","-",{"n",80}}},{"pos",{"n",280}},{"pos",{"n",220}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[25] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",140}}},{"pos",{"n",260}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[30] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[31] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[35] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[36] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}}}
-    res[40] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[45] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}}}
-    res[50] = {}
+    res[0] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "j5S"
+        hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "mid" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 4
+        hit_side_obj_char["gravity"] = 2.575
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_high","stand","5_stand_idle",
+            15,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            15,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            15,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            15,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            12.5,5,1.035,-17.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            12.5,5,1.00,5,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            25,5,1.035,-12.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver2
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 18
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-100,120,200}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-140,260,300}}
+        hit_side_obj_char["collision_ground_height_offset"] = 185
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_dynamic_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {10,-315,0.6,1,1,0,false,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_dynamic_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {10,-315,0.3,1,1,0,false,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] = insert_VFX_game_scene_char_counter_blast_dynamic_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {10,-315,0.75,1,1,0,false,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["j5S_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["j5S_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["j5S_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["j5S_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-130,-260}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {350,330}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.35,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[2] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[4] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[6] = function()
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_j5S_move(hit_side_obj_char)
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["common_oroboros"])
+    end
+    res[9] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{200,10,400,190},{275,-145,250,120},{200,-255,220,100}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-140,280,300},{170,-50,530,380},{200,-255,290,170}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[13] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-140,260,300},{115,-80,360,240}}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[19] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-140,260,300},{95,-80,280,220}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[25] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-140,260,300}}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[30] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[31] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[35] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[36] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+    end
+    res[40] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[45] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[50] = function()
+        -- animation_end
+    end
     return res
 end
 -- _j4_6Launcher
@@ -1362,15 +6816,175 @@ function load_game_scene_anim_char_TRM_j4_6Launcher(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 42
-    res[0] = {{"set",{"v",hit_side_obj_char},{"s","default_throw_distance"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","j4_6Launcher"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","air"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","throw"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","all"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",7}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","throw_success_animation"},{"call",{"g","load_game_scene_anim_char_TRM_j4_6Launcher_success"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}}},{"set",{"v",hit_side_obj_char},{"s","throw_hurt_success_animation"},{"call",{"g","load_game_scene_anim_char_TRM_j4_6Launcher_success_hurt"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}}},{"set",{"v",hit_side_obj_char},{"s","throw_hurt_PRC_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_lanuched_throw_success_PRC"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",12},{"n",5},{"n",1.00},{"un","-",{"n",18}},{"n",1.5},{"n",1.00},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","throw_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_throw_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_throw_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"if",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"v",hit_side_input},{"s","left"}}}},{{"set",{"idx",{"v",hit_side_obj_char},{"s","input_sys_cache"}},{"s","left"},{"b",true}}},{"if",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"v",hit_side_input},{"s","right"}}}},{{"set",{"idx",{"v",hit_side_obj_char},{"s","input_sys_cache"}},{"s","right"},{"b",true}}},nil}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",140}}},{"pos",{"n",250}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_throw_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j4_6Launcher_throw"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j4_6Launcher_whiff"}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",130}}},{"pos",{"un","-",{"n",260}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",300}},{"pos",{"n",310}}}}},{"call",{"g","load_game_scene_anim_char_TRM_j4_6Launcher_camera_shake_anim"},{{"v",hit_side_obj_char},{"n",1.2}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[1] = {{"set",{"v",hit_side_obj_char},{"s","default_throw_distance"},{"n",360}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","throw_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",160}}},{"pos",{"n",560}},{"pos",{"n",80}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",140}}},{"pos",{"n",250}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"s","default_throw_distance"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","throw_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",140}}},{"pos",{"n",250}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[7] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[11] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[18] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[35] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[40] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",140}}},{"pos",{"n",250}},{"pos",{"n",300}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[42] = {}
+    res[0] = function()
+        -- state
+        hit_side_obj_char["default_throw_distance"] = 0
+        hit_side_obj_char["sprite_sheet"] = "j4_6Launcher"
+        hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "throw" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "all" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 7
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["throw_success_animation"] = load_game_scene_anim_char_TRM_j4_6Launcher_success(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        hit_side_obj_char["throw_hurt_success_animation"] = load_game_scene_anim_char_TRM_j4_6Launcher_success_hurt(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        hit_side_obj_char["throw_hurt_PRC_animation"] =
+        load_game_scene_anim_char_common_0_general_hurt_lanuched_throw_success_PRC(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            12,5,1.00,-18,1.5,1.00,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["throw_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_throw_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_throw_hurt_function
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        if test_input_sys_press_or_hold(hit_side_input["left"]) then
+            hit_side_obj_char["input_sys_cache"]["left"] = true
+        elseif test_input_sys_press_or_hold(hit_side_input["right"]) then
+            hit_side_obj_char["input_sys_cache"]["right"] = true
+        end
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 0
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-100,120,200}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-140,250,300}}
+        hit_side_obj_char["collision_ground_height_offset"] = 185
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = nil
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = nil
+        hit_side_obj_char["hit_block_VFX_insert_function"] = nil
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = nil
+        hit_side_obj_char["hit_counter_VFX_insert_function"] = nil
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = nil
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = nil
+        -- SFX
+        hit_side_obj_char["hit_throw_SFX"] = hit_side_move_SFX_table["j4_6Launcher_throw"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["j4_6Launcher_whiff"]
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-130,-260}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {300,310}
+        -- camera_animation_load
+        load_game_scene_anim_char_TRM_j4_6Launcher_camera_shake_anim(hit_side_obj_char,1.2)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[1] = function()
+        -- state
+        hit_side_obj_char["default_throw_distance"] = 360
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["throw_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{0,-160,560,80}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-140,250,300}}
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[4] = function()
+        -- state
+        hit_side_obj_char["default_throw_distance"] = 0
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["throw_active"] = false
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-140,250,300}}
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[7] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[11] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[18] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[35] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[40] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-140,250,300}}
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[42] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_j4_6Launcher_success_hurt(
@@ -1405,26 +7019,181 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success_hurt(
     res["prop_f"] = "f"
     res["anim_length"] = 84
     for i = 13,18 do
-        res[i] = {{"call",{"v",update_13f_18f},{}}}
+        res[i] = function()
+            -- update
+            update_13f_18f()
+        end
     end
     for i = 29,45 do
-        res[i] = {{"call",{"v",update_y_29f_45f},{{"v",i}}}}
+        res[i] = function()
+            -- update
+            update_y_29f_45f(i)
+        end
     end
     for i = 46,53 do
-        res[i] = {{"call",{"v",update_y_46f_53f},{{"v",i}}}}
+        res[i] = function()
+            -- update
+            update_y_46f_53f(i)
+        end
     end
-    res[0] = {{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"s","0_general_hurt_launched_high"}},{"set",{"v",hurt_side_obj_char},{"s","height"},{"s","air"}},{"set",{"v",hurt_side_obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",hurt_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hurt_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"s","friction"},{"n",4}},{"set",{"v",hurt_side_obj_char},{"s","gravity"},{"call",{"mem",{"g","math"},"max"},{{"bin","/",{"call",{"mem",{"g","math"},"abs"},{{"bin","-",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"n",185}}}},{"n",50}},{"n",7.5}}}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstick_on_side"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallstickable"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_with_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreakable_without_wallstick"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","wallhurt_wallbreak_adv"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","self_knockdown_animation"},{"nil"}},{"set",{"v",hurt_side_obj_char},{"s","self_knockdown_recovery_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_hard_recovery_down"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_hard_recovery_down"},{"s","OTG"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","strike_inv_countdown"},{"n",12}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","throw_inv_countdown"},{"bin","+",{"idx",{"v",res},{"s","anim_length"}},{"n",5}}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","projectile_inv_countdown"},{"n",12}},{"set",{"v",hurt_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_pushbox_data},{"s","0_general_hurt_launched_high"}},{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"tbl",{}}},{"set",{"v",hurt_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"call",{"g","common_table_deepcopy"},{{"idx",{"v",hurt_side_anchor_data},{"s","0_general_hurt_launched_high"}}}}}}
-    res[1] = {{"set",{"v",hurt_side_obj_char},{"s","state_cache"},{"s","knockdown_recovery"}}}
-    res[12] = {{"set",{"v",hurt_side_obj_char},{"s","x"},{"bin","+",{"idx",{"v",hit_side_obj_char},{"s","x"}},{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"n",265}}}},{"call",{"g","collision_pushbox_stage_relocate_x"},{{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","x"},{"bin","+",{"idx",{"v",hurt_side_obj_char},{"s","x"}},{"bin","*",{"idx",{"v",hurt_side_obj_char},{"n",5}},{"n",265}}}},{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"s","0_general_hurt_launched_low"}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_pushbox_data},{"s","0_general_hurt_launched_low"}},{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","0_general_hurt_launched_low"}},{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",2}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"call",{"g","common_table_deepcopy"},{{"idx",{"v",hurt_side_anchor_data},{"s","0_general_hurt_launched_low"}}}}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_x_animation"},{"call",{"g","common_game_scene_create_hurtstop_wiggle_animation"},{{"n",6},{"s","hurtstop_wiggle_x"},{"n",15}}}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_y_animation"},{"call",{"g","common_game_scene_create_hurtstop_wiggle_animation"},{{"n",6},{"s","hurtstop_wiggle_y"},{"n",7}}}},{"call",{"g","init_point_linear_anim_with"},{{"v",hurt_side_obj_char},{"idx",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_x_animation"}}}},{"call",{"g","init_point_linear_anim_with"},{{"v",hurt_side_obj_char},{"idx",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_y_animation"}}}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_current_x"},{"bin","*",{"bin","*",{"idx",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_x"}},{"bin","-",{"call",{"mem",{"g","math"},"random"},{}},{"n",0.5}}},{"n",2}}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_current_y"},{"bin","*",{"bin","*",{"idx",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_y"}},{"bin","-",{"call",{"mem",{"g","math"},"random"},{}},{"n",0.5}}},{"n",2}}}}
-    res[19] = {{"set",{"v",hurt_side_obj_char},{"s","physics_lock"},{"b",false}},{"set",{"v",hurt_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"n",9.25}}},{"pos",{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","0_general_hurt_launched_low"}},{"n",1}}}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",1}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_x"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_y"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_current_x"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","hurtstop_wiggle_current_y"},{"n",0}}}
-    res[22] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",3}}}
-    res[29] = {{"set",{"v",hurt_side_obj_char},{"s","y"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","sprite_sheet"},{"s","0_general_hurt_hard_knockdown_down"}},{"set",{"v",hurt_side_obj_char},{"s","gravity"},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_pushbox_data},{"s","0_general_hurt_hard_knockdown_down"}},{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","0_general_hurt_hard_knockdown_down"}},{"n",0}}}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hurt_side_obj_char},{"s","anchor_pos"},{"call",{"g","common_table_deepcopy"},{{"idx",{"v",hurt_side_anchor_data},{"s","0_general_hurt_hard_knockdown_down"}}}}},{"call",{"g","insert_VFX_game_scene_stage_smoke_land_blow"},{{"v",hurt_side_obj_char},{"un","-",{"n",355}},{"un","-",{"n",160}},{"n",1},{"n",1},{"n",1},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hurt_side_stage_interactive_SFX_table},{"s","ground_hard_knockdown"}}}},{"call",{"v",update_y_29f_45f},{{"n",29}}}}
-    res[36] = {{"set",{"v",hurt_side_obj_char},{"s","pushbox"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_pushbox_data},{"s","0_general_hurt_hard_knockdown_down"}},{"n",2}}}}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","0_general_hurt_hard_knockdown_down"}},{"n",2}}}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",2}},{"call",{"v",update_y_29f_45f},{{"n",36}}}}
-    res[42] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",4}},{"call",{"v",update_y_29f_45f},{{"n",42}}}}
-    res[48] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",5}},{"call",{"v",update_y_46f_53f},{{"n",48}}}}
-    res[53] = {{"set",{"v",hurt_side_obj_char},{"s","height"},{"s","OTG"}},{"set",{"v",hurt_side_obj_char},{"s","hurtbox_table"},{"call",{"g","common_table_deepcopy"},{{"idx",{"idx",{"v",hurt_side_hurtbox_data},{"s","0_general_hurt_hard_knockdown_down"}},{"n",6}}}}},{"set",{"v",hurt_side_obj_char},{"n",8},{"n",6}},{"call",{"v",update_y_46f_53f},{{"n",60}}}}
-    res[58] = {{"set",{"v",hurt_side_obj_char},{"n",8},{"n",7}}}
-    res[84] = {}
+    res[0] = function()
+        -- state
+        hurt_side_obj_char["sprite_sheet"] = "0_general_hurt_launched_high"
+        hurt_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        hurt_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- state_number
+        hurt_side_obj_char["velocity"] = {0,0}
+        hurt_side_obj_char["friction"] = 4
+        hurt_side_obj_char["gravity"] = math.max(math.abs(hit_side_obj_char["y"] - 185)/50,7.5)
+        -- enemy_friend_interaction
+        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
+        hurt_side_obj_char["wallhurt_wallstickable"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
+        hurt_side_obj_char["self_knockdown_animation"] = nil
+        hurt_side_obj_char["self_knockdown_recovery_animation"] =
+        load_game_scene_anim_char_common_0_general_hurt_hard_recovery_down(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_recovery_down","OTG","5_stand_idle",
+            nil,nil,nil,nil,nil,nil,
+            nil,nil,nil,nil,function() end
+        )
+        hurt_side_obj_char["strike_inv"] = true
+        hurt_side_obj_char["strike_inv_countdown"] = 12
+        hurt_side_obj_char["throw_inv"] = true
+        hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5
+        hurt_side_obj_char["projectile_inv"] = true
+        hurt_side_obj_char["projectile_inv_countdown"] = 12
+        -- frame_data
+        hurt_side_obj_char["startup_frame"] = 0
+        hurt_side_obj_char["active_frame"] = 0
+        hurt_side_obj_char["recovery_frame"] = 0
+        -- collide
+        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_launched_high"][0])
+        hurt_side_obj_char["pushbox_opponent_collision_active"] = false
+        hurt_side_obj_char["hitbox_table"] = {}
+        hurt_side_obj_char["hurtbox_table"] = {}
+        hurt_side_obj_char["collision_ground_height_offset"] = 0
+        -- draw_correction
+        hurt_side_obj_char[8] = 0
+        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["0_general_hurt_launched_high"])
+    end
+    res[1] = function()
+        -- state
+        hurt_side_obj_char["state_cache"] = "knockdown_recovery"
+    end
+    res[12] = function()
+        -- state
+        hurt_side_obj_char["x"] = hit_side_obj_char["x"] + hit_side_obj_char[5]*265
+        collision_pushbox_stage_relocate_x(hurt_side_obj_char)
+        hit_side_obj_char["x"] = hurt_side_obj_char["x"] + hurt_side_obj_char[5]*265
+        hurt_side_obj_char["sprite_sheet"] = "0_general_hurt_launched_low"
+        -- collide
+        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_launched_low"][0])
+        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
+        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_launched_low"][0])
+        -- draw_correction
+        hurt_side_obj_char[8] = 2
+        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["0_general_hurt_launched_low"])
+        -- character_shake
+        hurt_side_obj_char["hurtstop_wiggle_x_animation"] =
+        common_game_scene_create_hurtstop_wiggle_animation(
+            6,"hurtstop_wiggle_x",15
+        )
+        hurt_side_obj_char["hurtstop_wiggle_y_animation"] =
+        common_game_scene_create_hurtstop_wiggle_animation(
+            6,"hurtstop_wiggle_y",7
+        )
+        init_point_linear_anim_with(
+            hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_x_animation"]
+        )
+        init_point_linear_anim_with(
+            hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_y_animation"]
+        )
+        hurt_side_obj_char["hurtstop_wiggle_current_x"] =
+        (hurt_side_obj_char["hurtstop_wiggle_x"]*(math.random() - 0.5)*2)
+        hurt_side_obj_char["hurtstop_wiggle_current_y"] =
+        (hurt_side_obj_char["hurtstop_wiggle_y"]*(math.random() - 0.5)*2)
+    end
+    res[19] = function()
+        -- state
+        hurt_side_obj_char["physics_lock"] = false
+        -- state_number
+        hurt_side_obj_char["velocity"] = {hit_side_obj_char[5]*9.25,0}
+        -- collide
+        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
+        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_launched_low"][1])
+        -- draw_correction
+        hurt_side_obj_char[8] = 1
+        hurt_side_obj_char["hurtstop_wiggle_x"] = 0
+        hurt_side_obj_char["hurtstop_wiggle_y"] = 0
+        hurt_side_obj_char["hurtstop_wiggle_current_x"] = 0
+        hurt_side_obj_char["hurtstop_wiggle_current_y"] = 0
+    end
+    res[22] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 3
+    end
+    res[29] = function()
+        -- state
+        hurt_side_obj_char["y"] = 0
+        hurt_side_obj_char["sprite_sheet"] = "0_general_hurt_hard_knockdown_down"
+        -- state_number
+        hurt_side_obj_char["gravity"] = 0
+        -- collide
+        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_hard_knockdown_down"][0])
+        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_down"][0])
+        -- draw_correction
+        hurt_side_obj_char[8] = 0
+        hurt_side_obj_char["anchor_pos"] = common_table_deepcopy(hurt_side_anchor_data["0_general_hurt_hard_knockdown_down"])
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_land_blow(
+            hurt_side_obj_char,-355,-160,1,1,1,0
+        )
+        -- play_SFX
+        play_obj_audio(hurt_side_stage_interactive_SFX_table["ground_hard_knockdown"])
+        -- update
+        update_y_29f_45f(29)
+    end
+    res[36] = function()
+        -- collide
+        hurt_side_obj_char["pushbox"] = common_table_deepcopy(hurt_side_pushbox_data["0_general_hurt_hard_knockdown_down"][2])
+        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_down"][2])
+        -- draw_correction
+        hurt_side_obj_char[8] = 2
+        -- update
+        update_y_29f_45f(36)
+    end
+    res[42] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 4
+        -- update
+        update_y_29f_45f(42)
+    end
+    res[48] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 5
+        -- update
+        update_y_46f_53f(48)
+    end
+    res[53] = function()
+        -- state
+        hurt_side_obj_char["height"] = "OTG"
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = common_table_deepcopy(hurt_side_hurtbox_data["0_general_hurt_hard_knockdown_down"][6])
+        -- draw_correction
+        hurt_side_obj_char[8] = 6
+        -- update
+        update_y_46f_53f(60)
+    end
+    res[58] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 7
+    end
+    res[84] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_j4_6Launcher_success(
@@ -1439,20 +7208,195 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success(
     local hit_side_stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 48
-    res[0] = {{"local","hit_side_dx",{"bin","*",{"idx",{"v",hit_side_obj_char},{"n",5}},{"n",200}}},{"if",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"v",hit_side_input},{"s","left"}}}},{{"setlv","hit_side_dx",{"un","-",{"n",200}}}},{"if",{"call",{"g","test_input_sys_press_or_hold"},{{"idx",{"v",hit_side_input},{"s","right"}}}},{{"setlv","hit_side_dx",{"n",200}}},nil}},{"set",{"v",hurt_side_obj_char},{"s","x"},{"bin","+",{"idx",{"v",hit_side_obj_char},{"s","x"}},{"lv","hit_side_dx"}}},{"call",{"g","collision_pushbox_stage_relocate_x"},{{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","x"},{"bin","-",{"idx",{"v",hurt_side_obj_char},{"s","x"}},{"lv","hit_side_dx"}}},{"if",{"un","not",{"call",{"g","common_game_scene_get_character_facing_currect"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}}},{{"set",{"v",hit_side_obj_char},{"n",5},{"un","-",{"idx",{"v",hit_side_obj_char},{"n",5}}}}},nil},{"set",{"v",hurt_side_obj_char},{"n",5},{"un","-",{"idx",{"v",hit_side_obj_char},{"n",5}}}},{"set",{"v",hit_side_obj_char},{"s","default_throw_distance"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","j4_6Launcher_success"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","air"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","throw"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","all"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"call",{"mem",{"g","math"},"max"},{{"bin","/",{"call",{"mem",{"g","math"},"abs"},{{"bin","+",{"idx",{"v",hit_side_obj_char},{"s","y"}},{"n",180}}}},{"n",200}},{"n",1}}}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","throw_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"idx",{"v",res},{"s","anim_length"}}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"idx",{"v",res},{"s","anim_length"}}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"idx",{"v",res},{"s","anim_length"}}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_throw_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_throw_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",355}},{"pos",{"un","-",{"n",595}}},{"pos",{"n",0.9}},{"pos",{"n",1}},{"pos",{"n",1}},{"pos",{"n",1.047}},{"pos",{"b",true}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"nil"}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",130}}},{"pos",{"un","-",{"n",260}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",335}},{"pos",{"n",435}}}}},{"call",{"g","UNI_LIB.match.simulation.commands.cmd_camera"},{{"v",hit_side_obj_char},{"b",false}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[9] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",true}},{"call",{"idx",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"}},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","j4_6Launcher_hit"}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"s","physics_lock"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[24] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[27] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","8_jump"}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",350}},{"pos",{"n",430}}}}}}
-    res[32] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[37] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[40] = {{"set",{"v",hit_side_obj_char},{"s","y"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","7_8_9_jump_air_to_stand_idle"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","velocity_cache"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",190}}},{"pos",{"n",180}},{"pos",{"n",380}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",325}},{"pos",{"n",480}}}}},{"call",{"g","insert_VFX_game_scene_stage_smoke_land_blow"},{{"v",hit_side_obj_char},{"un","-",{"n",355}},{"un","-",{"n",160}},{"n",1},{"n",1},{"n",1},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_stage_interactive_SFX_table},{"s","ground_land"}}}}}
-    res[43] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[45] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[48] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}}}}}}
+    res[0] = function()
+        -- throw_relocate_x
+        local hit_side_dx = hit_side_obj_char[5]*200
+        if test_input_sys_press_or_hold(hit_side_input["left"]) then
+            hit_side_dx = -200
+        elseif test_input_sys_press_or_hold(hit_side_input["right"]) then
+            hit_side_dx = 200
+        end
+        hurt_side_obj_char["x"] = hit_side_obj_char["x"] + hit_side_dx
+        collision_pushbox_stage_relocate_x(hurt_side_obj_char)
+        hit_side_obj_char["x"] = hurt_side_obj_char["x"] - hit_side_dx
+        -- facing_currect
+        if not common_game_scene_get_character_facing_currect(hit_side_obj_char,hurt_side_obj_char) then
+            hit_side_obj_char[5] = -hit_side_obj_char[5]
+        end
+        hurt_side_obj_char[5] = -hit_side_obj_char[5]
+        -- state
+        hit_side_obj_char["default_throw_distance"] = 0
+        hit_side_obj_char["sprite_sheet"] = "j4_6Launcher_success"
+        hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "throw" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "all" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["velocity"] = {0,0}
+        hit_side_obj_char["friction"] = 1
+        hit_side_obj_char["gravity"] = math.max(math.abs(hit_side_obj_char["y"] + 180)/200,1)
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["throw_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = true
+        hit_side_obj_char["strike_inv_countdown"] = res["anim_length"]
+        hit_side_obj_char["throw_inv"] = true
+        hit_side_obj_char["throw_inv_countdown"] = res["anim_length"]
+        hit_side_obj_char["projectile_inv"] = true
+        hit_side_obj_char["projectile_inv_countdown"] = res["anim_length"]
+        hit_side_obj_char["hit_function"] = common_game_scene_throw_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_throw_hurt_function
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 0
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-100,120,200}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = false
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {355,-595,0.9,1,1,1.047,true,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = nil
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = nil
+        hit_side_obj_char["hit_counter_VFX_insert_function"] = nil
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = nil
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-130,-260}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {335,435}
+        -- camera_animation_application
+        UNI_LIB.match.simulation.commands.cmd_camera(hit_side_obj_char,false)
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[2] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[5] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[9] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[12] = function()
+        -- state
+        hit_side_obj_char["hit_cancel"] = true
+        -- insert_VFX
+        hit_side_obj_char["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["j4_6Launcher_hit"])
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[19] = function()
+        -- state
+        hit_side_obj_char["physics_lock"] = false
+        -- collide
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[24] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[27] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "8_jump"
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+        hit_side_obj_char["anchor_pos"] = {350,430}
+    end
+    res[32] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[37] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[40] = function()
+        -- state
+        hit_side_obj_char["y"] = 0
+        hit_side_obj_char["sprite_sheet"] = "7_8_9_jump_air_to_stand_idle"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        -- state_number
+        hit_side_obj_char["velocity"] = {0,0}
+        hit_side_obj_char["velocity_cache"] = {0,0}
+        hit_side_obj_char["friction"] = 1
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hurtbox_table"] = {{0,-190,180,380}}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {325,480}
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_land_blow(
+            hit_side_obj_char,-355,-160,1,1,1,0
+        )
+        -- play_SFX
+        play_obj_audio(hit_side_stage_interactive_SFX_table["ground_land"])
+    end
+    res[43] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[45] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[48] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = false
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430}}
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_j4_6Launcher_camera_shake_anim(obj_char,multiplyer)
@@ -1516,17 +7460,224 @@ function load_game_scene_anim_char_TRM_j5Launcher(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 40
-    res[0] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","j5Launcher"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","air"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","mid"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",4}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",3.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_stand_hurt_high"},{"s","stand"},{"s","5_stand_idle"},{"n",12.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",12.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_hurt_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_crouch_hurt"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",12.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv2"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",12.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",10},{"n",5},{"n",1.035},{"un","-",{"n",27.5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",10},{"n",5},{"n",1.00},{"n",5},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",25},{"n",5},{"n",1.035},{"un","-",{"n",5}},{"n",2.5},{"n",1.035},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",200}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver2"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",18}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",160}}},{"pos",{"n",220}},{"pos",{"n",340}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",185}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",10}}},{"pos",{"n",200}},{"pos",{"n",0.6}},{"pos",{"n",0.8}},{"pos",{"n",0.8}},{"pos",{"n",3.14}},{"pos",{"b",false}},{"pos",{"b",true}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",10}}},{"pos",{"n",200}},{"pos",{"n",0.3}},{"pos",{"n",0.8}},{"pos",{"n",0.8}},{"pos",{"n",3.14}},{"pos",{"b",false}},{"pos",{"b",true}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_attack_socket_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"un","-",{"n",10}}},{"pos",{"n",200}},{"pos",{"n",0.75}},{"pos",{"n",0.8}},{"pos",{"n",0.8}},{"pos",{"n",3.14}},{"pos",{"b",false}},{"pos",{"b",true}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5Launcher_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5Launcher_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5Launcher_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","j5Launcher_whiff"}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",130}}},{"pos",{"un","-",{"n",260}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",325}},{"pos",{"n",380}}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.35},{"n",15}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",130}}},{"pos",{"n",220}},{"pos",{"n",280}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[8] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[10] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",205}}},{"pos",{"un","-",{"n",45}}},{"pos",{"n",220}},{"pos",{"n",100}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",230}}},{"pos",{"un","-",{"n",125}}},{"pos",{"n",170}},{"pos",{"n",60}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",120}}},{"pos",{"n",250}},{"pos",{"n",260}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",205}}},{"pos",{"un","-",{"n",45}}},{"pos",{"n",260}},{"pos",{"n",140}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",230}}},{"pos",{"un","-",{"n",125}}},{"pos",{"n",210}},{"pos",{"n",100}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[14] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",120}}},{"pos",{"n",250}},{"pos",{"n",260}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",215}}},{"pos",{"un","-",{"n",70}}},{"pos",{"n",180}},{"pos",{"n",80}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",205}}},{"pos",{"un","-",{"n",130}}},{"pos",{"n",160}},{"pos",{"n",40}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[18] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",120}}},{"pos",{"n",250}},{"pos",{"n",260}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",210}}},{"pos",{"un","-",{"n",70}}},{"pos",{"n",170}},{"pos",{"n",60}}}}},{"pos",{"tbl",{{"pos",{"un","-",{"n",195}}},{"pos",{"un","-",{"n",130}}},{"pos",{"n",140}},{"pos",{"n",60}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[22] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",120}}},{"pos",{"n",250}},{"pos",{"n",260}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[25] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[30] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[35] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[40] = {}
+    res[0] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "j5Launcher"
+        hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "mid" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 4
+        hit_side_obj_char["gravity"] = 3.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_stand_hurt_high","stand","5_stand_idle",
+            12.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            12.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_ground_hurt_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"0_crouch_hurt","crouch","1_2_3_crouch",
+            12.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv2(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            12.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            10,5,1.035,-27.5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            10,5,1.00,5,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            25,5,1.035,-5,2.5,1.035,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver2
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 18
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-100,120,200}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-160,220,340}}
+        hit_side_obj_char["collision_ground_height_offset"] = 185
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_attack_socket_ver1
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {-10,200,0.6,0.8,0.8,3.14,false,true}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_attack_socket_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {-10,200,0.3,0.8,0.8,3.14,false,true}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] =
+        insert_VFX_game_scene_char_counter_blast_attack_socket_ver1
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {-10,200,0.75,0.8,0.8,3.14,false,true}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["j5Launcher_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["j5Launcher_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["j5Launcher_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["j5Launcher_whiff"]
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-130,-260}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {325,380}
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.35,15)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[4] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-130,220,280}}
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[8] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[10] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{-205,-45,220,100},{-230,-125,170,60}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-120,250,260},{-205,-45,260,140},{-230,-125,210,100}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[14] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-120,250,260},{-215,-70,180,80},{-205,-130,160,40}}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[18] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-120,250,260},{-210,-70,170,60},{-195,-130,140,60}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[22] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-120,250,260}}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[25] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[30] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[35] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[40] = function()
+        -- animation_end
+    end
     return res
 end
 -- uncommon_hurt_animations
@@ -1583,24 +7734,184 @@ function load_game_scene_anim_char_TRM_4SP_P(
     end
     res["prop_f"] = "f"
     res["anim_length"] = 85
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",5}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","none"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"if",{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_at_the_steady_state_table"}},{"idx",{"v",hit_side_obj_char},{"s","shot_sys_state"}}},{{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_off_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}}},nil},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"call",{"g","common_table_deepcopy"},{{"v",anchor_pos}}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[10] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[13] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[15] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","4SP_P"}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",190}},{"pos",{"n",515}}}}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[23] = {{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",1},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",1}},{"n",100.0}},{"idx",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",2}}}}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","4SP_P_clip_2"}}}},{"call",{"v",test_full_ability_gauge_anim_jump},{}}}
-    res[30] = {{"set",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",1},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",1}},{"n",100.0}},{"idx",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",2}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","4SP_P_clip_0"}}}},{"call",{"v",test_full_ability_gauge_anim_jump},{}}}
-    res[35] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[39] = {{"set",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",1},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",1}},{"n",100.0}},{"idx",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",2}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","4SP_P_clip_1"}}}},{"call",{"v",test_full_ability_gauge_anim_jump},{}}}
-    res[44] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[48] = {{"set",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",1},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",1}},{"n",100.0}},{"idx",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",2}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","4SP_P_clip_0"}}}},{"call",{"v",test_full_ability_gauge_anim_jump},{}}}
-    res[52] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",11}}}
-    res[57] = {{"set",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",1},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",1}},{"n",100.0}},{"idx",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",2}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",12}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","4SP_P_clip_2"}}}}}
-    res[61] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",13}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","4SP_P_knife_whiff"}}}}}
-    res[66] = {{"set",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",1},{"call",{"mem",{"g","math"},"min"},{{"bin","+",{"idx",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",1}},{"n",100.0}},{"idx",{"idx",{"v",hit_side_obj_char},{"s","ability_gauge"}},{"n",2}}}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","4SP_P_clip_1"}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",14}}}
-    res[75] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",15}}}
-    res[85] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = sprite_sheet
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 5
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "none" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys
+        if hit_side_obj_char["shot_sys_at_the_steady_state_table"][hit_side_obj_char["shot_sys_state"]] then
+            character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_off_init(
+                hit_side_obj_char,hurt_side_obj_char
+            )
+        end
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = common_table_deepcopy(anchor_pos)
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[5] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[10] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[13] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[15] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "4SP_P"
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        hit_side_obj_char["anchor_pos"] = {190,515}
+    end
+    res[19] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[23] = function()
+        -- state
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        hit_side_obj_char["ability_gauge"][1] = math.min(
+            hit_side_obj_char["ability_gauge"][1] + 100.0,hit_side_obj_char["ability_gauge"][2]
+        )
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["4SP_P_clip_2"])
+        -- update
+        test_full_ability_gauge_anim_jump()
+    end
+    res[30] = function()
+        -- sub_obj_table
+        hit_side_obj_char["ability_gauge"][1] = math.min(
+            hit_side_obj_char["ability_gauge"][1] + 100.0,hit_side_obj_char["ability_gauge"][2]
+        )
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["4SP_P_clip_0"])
+        -- update
+        test_full_ability_gauge_anim_jump()
+    end
+    res[35] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[39] = function()
+        -- sub_obj_table
+        hit_side_obj_char["ability_gauge"][1] = math.min(
+            hit_side_obj_char["ability_gauge"][1] + 100.0,hit_side_obj_char["ability_gauge"][2]
+        )
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["4SP_P_clip_1"])
+        -- update
+        test_full_ability_gauge_anim_jump()
+    end
+    res[44] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[48] = function()
+        -- sub_obj_table
+        hit_side_obj_char["ability_gauge"][1] = math.min(
+            hit_side_obj_char["ability_gauge"][1] + 100.0,hit_side_obj_char["ability_gauge"][2]
+        )
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["4SP_P_clip_0"])
+        -- update
+        test_full_ability_gauge_anim_jump()
+    end
+    res[52] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 11
+    end
+    res[57] = function()
+        -- sub_obj_table
+        hit_side_obj_char["ability_gauge"][1] = math.min(
+            hit_side_obj_char["ability_gauge"][1] + 100.0,hit_side_obj_char["ability_gauge"][2]
+        )
+        -- draw_correction
+        hit_side_obj_char[8] = 12
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["4SP_P_clip_2"])
+    end
+    res[61] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 13
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["4SP_P_knife_whiff"])
+    end
+    res[66] = function()
+        -- sub_obj_table
+        hit_side_obj_char["ability_gauge"][1] = math.min(
+            hit_side_obj_char["ability_gauge"][1] + 100.0,hit_side_obj_char["ability_gauge"][2]
+        )
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["4SP_P_clip_1"])
+        -- draw_correction
+        hit_side_obj_char[8] = 14
+    end
+    res[75] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 15
+    end
+    res[85] = function()
+        -- animation_end
+    end
     return res
 end
 -- _6SP_P
@@ -1616,19 +7927,161 @@ function load_game_scene_anim_char_TRM_6SP_P(
     res["prop_f"] = "f"
     res["anim_length"] = 37
     for i = 5,14 do
-        res[i] = {{"call",{"v",update_horizontal_velocity},{{"v",i}}}}
+        res[i] = function()
+            update_horizontal_velocity(i)
+        end
     end
-    res[0] = {{"set",{"v",hit_side_obj_char},{"s","y"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","6SP_P"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",1.0}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",19}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",195}}},{"pos",{"n",205}},{"pos",{"n",390}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"if",{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_at_the_steady_state_table"}},{"idx",{"v",hit_side_obj_char},{"s","shot_sys_state"}}},{{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_ready_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}}},nil},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",275}},{"pos",{"n",505}}}}}}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",170}},{"pos",{"n",400}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"s","y"},{"un","-",{"n",185.75}}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","air"}},{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"un","-",{"n",44.0}},{"idx",{"v",hit_side_obj_char},{"n",5}}}},{"pos",{"un","-",{"n",7.0}}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",1.0}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",15}}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",170}},{"pos",{"n",360}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",175}}},{"pos",{"un","-",{"n",200}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"call",{"g","insert_VFX_game_scene_char_TRM_6SP_P_spawn_halo"},{{"v",hit_side_obj_char}}},{"call",{"v",update_horizontal_velocity},{{"n",5}}}}
-    res[8] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}},{"call",{"g","insert_projectile_game_scene_char_TRM_6SP_P"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","insert_VFX_game_scene_char_TRM_6SP_P_curse_ball_spawner"},{{"v",hit_side_obj_char}}},{"call",{"v",update_horizontal_velocity},{{"n",8}}}}
-    res[11] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","6SP_P_whiff"}}}},{"call",{"v",update_horizontal_velocity},{{"n",11}}}}
-    res[15] = {{"set",{"idx",{"v",hit_side_obj_char},{"s","velocity"}},{"n",1},{"bin","*",{"un","-",{"n",9.0}},{"idx",{"v",hit_side_obj_char},{"n",5}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[19] = {{"set",{"v",hit_side_obj_char},{"s","y"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"idx",{"v",hit_side_obj_char},{"s","velocity"}},{"n",2},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",10}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",225}}},{"pos",{"n",180}},{"pos",{"n",450}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","insert_VFX_game_scene_stage_smoke_land_blow"},{{"v",hit_side_obj_char},{"un","-",{"n",340}},{"un","-",{"n",160}},{"n",1},{"n",1},{"n",1},{"n",0}}}}
-    res[24] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",195}}},{"pos",{"n",205}},{"pos",{"n",390}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[29] = {{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",170}},{"pos",{"n",400}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[33] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[37] = {}
+    res[0] = function()
+        -- state
+        hit_side_obj_char["y"] = 0
+        hit_side_obj_char["sprite_sheet"] = "6SP_P"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["velocity"] = {0,0}
+        hit_side_obj_char["friction"] = 0
+        hit_side_obj_char["gravity"] = 1.0
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = true
+        hit_side_obj_char["throw_inv_countdown"] = 19
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-195,205,390}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys
+        if hit_side_obj_char["shot_sys_at_the_steady_state_table"][hit_side_obj_char["shot_sys_state"]] then
+            character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_ready_init(
+                hit_side_obj_char,hurt_side_obj_char
+            )
+        end
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+        hit_side_obj_char["anchor_pos"] = {275,505}
+    end
+    res[2] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-200,170,400}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[5] = function()
+        -- state
+        hit_side_obj_char["y"] = -185.75
+        hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        -- state_number
+        hit_side_obj_char["velocity"] = {-44.0*hit_side_obj_char[5],-7.0}
+        hit_side_obj_char["friction"] = 0
+        hit_side_obj_char["gravity"] = 1.0
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-100,120,200}
+        hit_side_obj_char["hurtbox_table"] = {{-15,-100,170,360}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-175,-200}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_6SP_P_spawn_halo(hit_side_obj_char)
+        -- update
+        update_horizontal_velocity(5)
+    end
+    res[8] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+        -- insert_projectile
+        insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side_obj_char)
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_6SP_P_curse_ball_spawner(hit_side_obj_char)
+        -- update
+        update_horizontal_velocity(8)
+    end
+    res[11] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["6SP_P_whiff"])
+        -- update
+        update_horizontal_velocity(11)
+    end
+    res[15] = function()
+        -- state_number
+        hit_side_obj_char["velocity"][1] = -9.0*hit_side_obj_char[5]
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[19] = function()
+        -- state
+        hit_side_obj_char["y"] = 0
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        -- state_number
+        hit_side_obj_char["velocity"][2] = 0
+        hit_side_obj_char["friction"] = 10
+        hit_side_obj_char["gravity"] = 2.5
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["hurtbox_table"] = {{0,-225,180,450}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_land_blow(
+            hit_side_obj_char,-340,-160,1,1,1,0
+        )
+    end
+    res[24] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-195,205,390}}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[29] = function()
+        -- state
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none"
+        hit_side_obj_char["idle_cancel"] = true
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-200,170,400}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[33] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[37] = function()
+        -- animation_end
+    end
     return res
 end
 -- _4SP_K
@@ -1642,17 +8095,118 @@ function load_game_scene_anim_char_TRM_4SP_K(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 40
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","4SP_K"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","crouch"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"bin","+",{"v",hit_side_velocity_cache},{"n",82.5}},{"idx",{"v",hit_side_obj_char},{"n",5}}}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",6}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",175}}},{"pos",{"n",180}},{"pos",{"n",350}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",80}}},{"pos",{"un","-",{"n",355}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",315}},{"pos",{"n",330}}}}},{"call",{"g","insert_VFX_game_scene_stage_smoke_horizontal_shot"},{{"v",hit_side_obj_char},{"un","-",{"n",275}},{"un","-",{"n",160}},{"n",0.5},{"n",0.8},{"n",0.8},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","4SP_K_whiff"}}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[3] = {{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",65}}},{"pos",{"n",120}},{"pos",{"n",130}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",75}}},{"pos",{"n",280}},{"pos",{"n",150}}}}}}}},{"if",{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_at_the_ready_state_table"}},{"idx",{"v",hit_side_obj_char},{"s","shot_sys_state"}}},{{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_ease_in_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}}},nil},{"if",{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_at_the_steady_state_table"}},{"idx",{"v",hit_side_obj_char},{"s","shot_sys_state"}}},{{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_ready_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}}},nil},{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[8] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[13] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[16] = {{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",142.5}}},{"pos",{"n",120}},{"pos",{"n",285}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",125}}},{"pos",{"n",220}},{"pos",{"n",250}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[21] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",160}}},{"pos",{"n",190}},{"pos",{"n",320}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[27] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",175}}},{"pos",{"n",180}},{"pos",{"n",350}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[30] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[32] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[35] = {{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[40] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "4SP_K"
+        hit_side_obj_char["height"] = "crouch" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["velocity"] = {(hit_side_velocity_cache + 82.5)*hit_side_obj_char[5],0}
+        hit_side_obj_char["friction"] = 6
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-142.5,120,285}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = false
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-175,180,350}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-80,-355}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {315,330}
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hit_side_obj_char,-275,-160,0.5,0.8,0.8,0
+        )
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["4SP_K_whiff"])
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[3] = function()
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-65,120,130}
+        hit_side_obj_char["hurtbox_table"] = {{0,-75,280,150}}
+        -- shot_sys
+        if hit_side_obj_char["shot_sys_at_the_ready_state_table"][hit_side_obj_char["shot_sys_state"]] then
+            character_function_game_scene_TRM_shot_sys_at_the_ready_ease_in_init(
+                hit_side_obj_char,hurt_side_obj_char
+            )
+        end
+        if hit_side_obj_char["shot_sys_at_the_steady_state_table"][hit_side_obj_char["shot_sys_state"]] then
+            character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_ready_init(
+                hit_side_obj_char,hurt_side_obj_char
+            )
+        end
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[8] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[13] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[16] = function()
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-142.5,120,285}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hurtbox_table"] = {{0,-125,220,250}}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[21] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-160,190,320}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[27] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-175,180,350}}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[30] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[32] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[35] = function()
+        -- state
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none"
+        hit_side_obj_char["idle_cancel"] = true
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[40] = function()
+        -- animation_end
+    end
     return res
 end
 -- _6SP_K
@@ -1669,22 +8223,172 @@ function load_game_scene_anim_char_TRM_6SP_K(
     res["prop_f"] = "f"
     res["anim_length"] = 47
     for i = 9,18 do
-        res[i] = {{"call",{"v",update_horizontal_velocity},{{"v",i}}}}
+        res[i] = function()
+            update_horizontal_velocity(i)
+        end
     end
-    res[0] = {{"set",{"v",hit_side_obj_char},{"s","y"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","6SP_K"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",1}},{"set",{"idx",{"v",hit_side_obj_char},{"s","health_gauge"}},{"n",1},{"bin","*",{"idx",{"idx",{"v",hit_side_obj_char},{"s","health_gauge"}},{"n",1}},{"n",0.925}}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",19}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",195}}},{"pos",{"n",205}},{"pos",{"n",390}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"if",{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_at_the_steady_state_table"}},{"idx",{"v",hit_side_obj_char},{"s","shot_sys_state"}}},{{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_ready_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}}},nil},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",275}},{"pos",{"n",505}}}}}}
-    res[4] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",170}},{"pos",{"n",400}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[9] = {{"set",{"v",hit_side_obj_char},{"s","y"},{"un","-",{"n",200}}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","air"}},{"set",{"v",hit_side_obj_char},{"s","velocity"},{"tbl",{{"pos",{"bin","*",{"un","-",{"n",38.0}},{"idx",{"v",hit_side_obj_char},{"n",5}}}},{"pos",{"un","-",{"n",9.5}}}}}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",120}},{"pos",{"n",200}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"un","-",{"n",15}}},{"pos",{"un","-",{"n",100}}},{"pos",{"n",170}},{"pos",{"n",360}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",175}}},{"pos",{"un","-",{"n",200}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"call",{"v",update_horizontal_velocity},{{"n",9}}}}
-    res[10] = {{"set",{"v",hit_side_obj_char},{"s","shot_sys_scapegoat_exist"},{"b",true}},{"call",{"g","insert_projectile_game_scene_char_TRM_6SP_K"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_move_SFX_table},{"s","6SP_K_scapegoat_ease_in"}}}},{"call",{"v",update_horizontal_velocity},{{"n",10}}}}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}},{"call",{"v",update_horizontal_velocity},{{"n",12}}}}
-    res[17] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}},{"call",{"v",update_horizontal_velocity},{{"n",17}}}}
-    res[19] = {{"set",{"idx",{"v",hit_side_obj_char},{"s","velocity"}},{"n",1},{"bin","*",{"un","-",{"n",11.0}},{"idx",{"v",hit_side_obj_char},{"n",5}}}}}
-    res[22] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[26] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[30] = {{"set",{"v",hit_side_obj_char},{"s","y"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"idx",{"v",hit_side_obj_char},{"s","velocity"}},{"n",2},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",10}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",225}}},{"pos",{"n",180}},{"pos",{"n",450}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","insert_VFX_game_scene_stage_smoke_land_blow"},{{"v",hit_side_obj_char},{"un","-",{"n",340}},{"un","-",{"n",160}},{"n",1},{"n",1},{"n",1},{"n",0}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_stage_interactive_SFX_table},{"s","ground_land"}}}}}
-    res[34] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",195}}},{"pos",{"n",205}},{"pos",{"n",390}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[38] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",200}}},{"pos",{"n",170}},{"pos",{"n",400}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[43] = {{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[47] = {}
+    res[0] = function()
+        -- state
+        hit_side_obj_char["y"] = 0
+        hit_side_obj_char["sprite_sheet"] = "6SP_K"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["velocity"] = {0,0}
+        hit_side_obj_char["friction"] = 0
+        hit_side_obj_char["gravity"] = 1
+        hit_side_obj_char["health_gauge"][1] = hit_side_obj_char["health_gauge"][1]*0.925
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = true
+        hit_side_obj_char["throw_inv_countdown"] = 19
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-195,205,390}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys
+        if hit_side_obj_char["shot_sys_at_the_steady_state_table"][hit_side_obj_char["shot_sys_state"]] then
+            character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_ready_init(
+                hit_side_obj_char,hurt_side_obj_char
+            )
+        end
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+        hit_side_obj_char["anchor_pos"] = {275,505}
+    end
+    res[4] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-200,170,400}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[9] = function()
+        -- state
+        hit_side_obj_char["y"] = -200
+        hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
+        -- state_number
+        hit_side_obj_char["velocity"] = {-38.0*hit_side_obj_char[5],-9.5}
+        hit_side_obj_char["friction"] = 0
+        hit_side_obj_char["gravity"] = 1
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-100,120,200}
+        hit_side_obj_char["hurtbox_table"] = {{-15,-100,170,360}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-175,-200}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        -- update
+        update_horizontal_velocity(9)
+    end
+    res[10] = function()
+        -- shot_sys
+        hit_side_obj_char["shot_sys_scapegoat_exist"] = true
+        -- insert_projectile
+        insert_projectile_game_scene_char_TRM_6SP_K(hit_side_obj_char,hurt_side_obj_char)
+        -- play_SFX
+        play_obj_audio(hit_side_move_SFX_table["6SP_K_scapegoat_ease_in"])
+        -- update
+        update_horizontal_velocity(10)
+    end
+    res[12] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+        -- update
+        update_horizontal_velocity(12)
+    end
+    res[17] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+        -- update
+        update_horizontal_velocity(17)
+    end
+    res[19] = function()
+        -- state_number
+        hit_side_obj_char["velocity"][1] = -11.0*hit_side_obj_char[5]
+    end
+    res[22] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[26] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[30] = function()
+        -- state
+        hit_side_obj_char["y"] = 0
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        -- state_number
+        hit_side_obj_char["velocity"][2] = 0
+        hit_side_obj_char["friction"] = 10
+        hit_side_obj_char["gravity"] = 2.5
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["hurtbox_table"] = {{0,-225,180,450}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_land_blow(
+            hit_side_obj_char,-340,-160,1,1,1,0
+        )
+        -- play_SFX
+        play_obj_audio(hit_side_stage_interactive_SFX_table["ground_land"])
+    end
+    res[34] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-195,205,390}}
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[38] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-200,170,400}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[43] = function()
+        -- state
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none"
+        hit_side_obj_char["idle_cancel"] = true
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[47] = function()
+        -- animation_end
+    end
     return res
 end
 -- _4SP_S
@@ -1696,16 +8400,109 @@ function load_game_scene_anim_char_TRM_4SP_S(
     res["prop_f"] = "f"
     res["anim_length"] = 145
     for i = 1,23 do
-        res[i*5 + 24] = {{"set",{"v",hit_side_obj_char},{"n",8},{"bin","+",{"v",i},{"n",5}}}}
+        res[i*5 + 24] = function()
+            -- draw_correction
+            hit_side_obj_char[8] = i + 5
+        end
     end
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",5}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state_negative_edge"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_negative_edge_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_steady_lock_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"call",{"g","common_table_deepcopy"},{{"v",anchor_pos}}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[1] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","4SP_S"}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",155}},{"pos",{"n",510}}}}}}
-    res[6] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[11] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[18] = {{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load_without_direction"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state_negative_edge"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_negative_edge_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[24] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[144] = {{"set",{"v",hit_side_obj_char},{"s","f"},{"n",24}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[145] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = sprite_sheet
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 5
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        hit_side_obj_char["input_sys_state_negative_edge"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_negative_edge_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_steady_lock_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = common_table_deepcopy(anchor_pos)
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[1] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "4SP_S"
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+        hit_side_obj_char["anchor_pos"] = {155,510}
+    end
+    res[6] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[11] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[18] = function()
+        -- state
+        hit_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = true
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load_without_direction" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        hit_side_obj_char["input_sys_state_negative_edge"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_negative_edge_state_machine(hit_side)()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[24] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[144] = function()
+        -- state
+        hit_side_obj_char["f"] = 24
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[145] = function()
+        -- animation_end
+    end
     return res
 end
 -- _4SP_S_4S
@@ -1716,10 +8513,78 @@ function load_game_scene_anim_char_TRM_4SP_S_4S(
     local hit_side = hit_side_obj_char["player_side"]
     res["prop_f"] = "f"
     res["anim_length"] = 16
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","4SP_S_4S"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",5}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","none"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_ready_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",155}},{"pos",{"n",510}}}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[6] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[11] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[16] = {{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}}}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "4SP_S_4S"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 5
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "none" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_ready_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {155,510}
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[6] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[11] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[16] = function()
+        -- state
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- animation_end
+    end
     return res
 end
 -- _4SP_S_H
@@ -1730,24 +8595,197 @@ function load_game_scene_anim_char_TRM_4SP_S_H(
     local hit_side = hit_side_obj_char["player_side"]
     res["prop_f"] = "f"
     res["anim_length"] = 50
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","4SP_S_H"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",5}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_steady_shot_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",215}},{"pos",{"n",510}}}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[1] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[2] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[3] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}}}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[7] = {{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[9] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}}}
-    res[11] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[13] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[15] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}}}
-    res[18] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[21] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[23] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}}}
-    res[28] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[32] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",5}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state_negative_edge"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_negative_edge_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_animation"},{"call",{"g","load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock_to_ready"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}}},{"call",{"g","init_character_anim_without"},{{"v",hit_side_obj_char},{"idx",{"v",hit_side_obj_char},{"s","shot_sys_animation"}}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_steady_quick_aim_clean_hit_update"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_state"},{"s","at_the_steady_lock"}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[36] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","4SP_S"}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",155}},{"pos",{"n",510}}}}}}
-    res[43] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[50] = {{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","unblock"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state_negative_edge"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_negative_edge_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_at_the_steady_aim"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_at_the_steady_clean_hit"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",true}},{"set",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_aim_process"}},{"n",1},{"idx",{"idx",{"v",hit_side_obj_char},{"s","shot_sys_aim_process"}},{"n",4}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "4SP_S_H"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 5
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_steady_shot_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {215,510}
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[1] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[2] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[3] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+    end
+    res[5] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[7] = function()
+        -- state
+        hit_side_obj_char["idle_cancel"] = true
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[9] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+    end
+    res[11] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[13] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[15] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+    end
+    res[18] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[21] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[23] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+    end
+    res[28] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[32] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["friction"] = 5
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state_negative_edge"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_negative_edge_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys
+        hit_side_obj_char["shot_sys_animation"] =
+            load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock_to_ready(
+                hit_side_obj_char,hurt_side_obj_char
+            )
+        init_character_anim_without(
+            hit_side_obj_char,hit_side_obj_char["shot_sys_animation"]
+        )
+        character_function_game_scene_TRM_shot_sys_at_the_steady_quick_aim_clean_hit_update(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        hit_side_obj_char["shot_sys_state"] = "at_the_steady_lock"
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[36] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "4SP_S"
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        hit_side_obj_char["anchor_pos"] = {155,510}
+    end
+    res[43] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[50] = function()
+        -- state
+        hit_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = true
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state_negative_edge"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_negative_edge_state_machine(hit_side)()
+        -- shot_sys
+        hit_side_obj_char["shot_sys_at_the_steady_aim"] = true
+        hit_side_obj_char["shot_sys_at_the_steady_clean_hit"] = true
+        hit_side_obj_char["shot_sys_fire_cancel"] = true
+        hit_side_obj_char["shot_sys_aim_process"][1] = hit_side_obj_char["shot_sys_aim_process"][4]
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+        -- animation_end
+    end
     return res
 end
 -- _6SP_S
@@ -1759,19 +8797,247 @@ function load_game_scene_anim_char_TRM_6SP_S(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 45
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","strike"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","all"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",5}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","hit_damage"},{"n",300.0}},{"set",{"v",hit_side_obj_char},{"s","hit_damage_correction_factor"},{"n",0.9}},{"set",{"v",hit_side_obj_char},{"s","hit_heat_gain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","hit_wallbreak_damage"},{"n",20.0}},{"set",{"v",hit_side_obj_char},{"s","hurt_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","blocked_heat_gain"},{"n",8.0}},{"set",{"v",hit_side_obj_char},{"s","block_heat_gain"},{"n",2.0}},{"set",{"v",hit_side_obj_char},{"s","block_risk_gauge_gain"},{"n",25.0}},{"set",{"v",hit_side_obj_char},{"s","FD_block_heat_drain"},{"n",5.0}},{"set",{"v",hit_side_obj_char},{"s","stand_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",7.5},{"n",5},{"n",1.125},{"un","-",{"n",37.5}},{"n",2.5},{"n",1.07},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",290}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","stand_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv3"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","4_stand_block_high"},{"s","stand"},{"s","5_stand_idle"},{"n",62.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",7.5},{"n",5},{"n",1.125},{"un","-",{"n",37.5}},{"n",2.5},{"n",1.07},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",290}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","crouch_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_ground_block_lv3"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_crouch_block"},{"s","crouch"},{"s","1_2_3_crouch"},{"n",62.5},{"n",5},{"n",1.00},{"n",0},{"n",2.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","air_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",7.5},{"n",5},{"n",1.125},{"un","-",{"n",37.5}},{"n",2.5},{"n",1.07},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",290}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","air_block_animation"},{"call",{"g","load_game_scene_anim_char_common_0_air_block"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","1_4_7_air_block"},{"s","air"},{"s","5_stand_idle"},{"n",37.5},{"n",5},{"n",1.00},{"un","-",{"n",22.5}},{"n",12.5},{"n",1.00},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}}},{"set",{"v",hit_side_obj_char},{"s","OTG_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_launched_high"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_launched_high"},{"s","air"},{"s","knockdown_recovery"},{"n",27.5},{"n",5},{"n",1.125},{"un","-",{"n",5}},{"n",2.5},{"n",1.07},{"nil"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"s","0_general_hurt_soft_recovery_ground"},{"s","stand"},{"s","5_stand_idle"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"nil"},{"fn",{}}}},{"nil"},{"nil"},{"fn",{{"set",{"v",hurt_side_obj_char},{"s","y"},{"call",{"mem",{"g","math"},"min"},{{"idx",{"v",hurt_side_obj_char},{"s","y"}},{"un","-",{"n",290}}}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","wallstick_hurt_animation"},{"call",{"g","load_game_scene_anim_char_common_0_general_hurt_wallbreak"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char},{"nil"},{"b",false}}}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_function"},{"g","common_game_scene_strike_hit_function"}},{"set",{"v",hit_side_obj_char},{"s","hurt_function"},{"g","common_game_scene_strike_hurt_function"}},{"set",{"v",hit_side_obj_char},{"s","strike_counter_ver_function"},{"g","common_game_scene_counter_ver3"}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","hit_hurt_blockstop_countdown"},{"n",17}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function"},{"g","insert_VFX_game_scene_char_blast_special"}},{"set",{"v",hit_side_obj_char},{"s","hit_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"n",0}},{"pos",{"n",0}},{"pos",{"b",true}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_blast_dynamic_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_block_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}},{"pos",{"n",0.3}},{"pos",{"n",0.8}},{"pos",{"n",0.8}},{"pos",{"n",0}},{"pos",{"b",true}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function"},{"g","insert_VFX_game_scene_char_counter_blast_special"}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_VFX_insert_function_argument"},{"tbl",{{"pos",{"n",0}},{"pos",{"n",0}},{"pos",{"n",1}},{"pos",{"n",0}},{"pos",{"n",0}},{"pos",{"n",0}},{"pos",{"b",true}},{"pos",{"b",false}}}}},{"set",{"v",hit_side_obj_char},{"s","hurt_block_VFX_insert_function"},{"g","insert_VFX_game_scene_char_block_ver1"}},{"set",{"v",hit_side_obj_char},{"s","hit_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6SP_S_hit"}}},{"set",{"v",hit_side_obj_char},{"s","hit_block_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6SP_S_block"}}},{"set",{"v",hit_side_obj_char},{"s","hit_counter_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6SP_S_counter"}}},{"set",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"},{"idx",{"v",hit_side_move_SFX_table},{"s","6SP_S_whiff"}}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"call",{"g","common_table_deepcopy"},{{"v",anchor_pos}}}},{"setm",{{"idx",{"v",hit_side_obj_char},{"s","camera_x_shake_anim"}},{"idx",{"v",hit_side_obj_char},{"s","camera_y_shake_anim"}}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.35},{"n",10}}}}},{"set",{"v",hit_side_obj_char},{"s","camera_enclosing_anim"},{"call",{"g","common_game_scene_load_camera_enclose_anim_nil"},{}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[3] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[5] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","6SP_S"}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",200}},{"pos",{"n",570}}}}}}
-    res[8] = {{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","active"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",120}},{"pos",{"un","-",{"n",425}}},{"pos",{"n",160}},{"pos",{"n",320}}}}},{"pos",{"tbl",{{"pos",{"n",220}},{"pos",{"un","-",{"n",425}}},{"pos",{"n",40}},{"pos",{"n",290}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}},{"pos",{"tbl",{{"pos",{"n",120}},{"pos",{"un","-",{"n",425}}},{"pos",{"n",220}},{"pos",{"n",370}}}}},{"pos",{"tbl",{{"pos",{"n",220}},{"pos",{"un","-",{"n",425}}},{"pos",{"n",90}},{"pos",{"n",340}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}},{"call",{"g","insert_VFX_game_scene_char_TRM_6SP_S_move"},{{"v",hit_side_obj_char}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",hit_side_obj_char},{"s","hit_whiff_SFX"}}}}}
-    res[11] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","punish"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","strike_active"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}},{"pos",{"tbl",{{"pos",{"n",120}},{"pos",{"un","-",{"n",425}}},{"pos",{"n",150}},{"pos",{"n",280}}}}}}}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_ease_in_init"},{{"v",hit_side_obj_char},{"v",hurt_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[15] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}},{"pos",{"tbl",{{"pos",{"n",120}},{"pos",{"un","-",{"n",380}}},{"pos",{"n",140}},{"pos",{"n",240}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[17] = {{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}}}
-    res[20] = {{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[22] = {{"set",{"v",hit_side_obj_char},{"s","hit_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_guard_type"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","idle"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","none"}},{"set",{"v",hit_side_obj_char},{"s","hit_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","load"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_state_machine"},{{"v",hit_side}}},{}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}}}
-    res[25] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[32] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[39] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[49] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = sprite_sheet
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hit_type"] = "strike" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "all" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 5
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["hit_damage"] = 300.0
+        hit_side_obj_char["hit_damage_correction_factor"] = 0.9
+        hit_side_obj_char["hit_heat_gain"] = 5.0
+        hit_side_obj_char["hit_wallbreak_damage"] = 20.0
+        hit_side_obj_char["hurt_heat_gain"] = 2.0
+        hit_side_obj_char["blocked_heat_gain"] = 8.0
+        hit_side_obj_char["block_heat_gain"] = 2.0
+        hit_side_obj_char["block_risk_gauge_gain"] = 25.0
+        hit_side_obj_char["FD_block_heat_drain"] = 5.0
+        hit_side_obj_char["stand_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            7.5,5,1.125,-37.5,2.5,1.07,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-290) end
+        )
+        hit_side_obj_char["stand_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv3(
+            hit_side_obj_char,hurt_side_obj_char,"4_stand_block_high","stand","5_stand_idle",
+            62.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["crouch_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            7.5,5,1.125,-37.5,2.5,1.07,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-290) end
+        )
+        hit_side_obj_char["crouch_block_animation"] = load_game_scene_anim_char_common_0_ground_block_lv3(
+            hit_side_obj_char,hurt_side_obj_char,"1_crouch_block","crouch","1_2_3_crouch",
+            62.5,5,1.00,0,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["air_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            7.5,5,1.125,-37.5,2.5,1.07,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-290) end
+        )
+        hit_side_obj_char["air_block_animation"] = load_game_scene_anim_char_common_0_air_block(
+            hit_side_obj_char,hurt_side_obj_char,"1_4_7_air_block","air","5_stand_idle",
+            37.5,5,1.00,-22.5,12.5,1.00,
+            nil,nil,nil,nil,function() end
+        )
+        hit_side_obj_char["OTG_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_launched_high(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_launched_high","air","knockdown_recovery",
+            27.5,5,1.125,-5,2.5,1.07,
+            nil,
+            load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+                hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+                nil,nil,nil,nil,nil,nil,
+                nil,nil,nil,nil,function() end
+            ),
+            nil,nil,function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-290) end
+        )
+        hit_side_obj_char["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,nil,false
+        )
+        hit_side_obj_char["strike_active"] = false -- 防止在同一动作的active多次触发
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["hit_function"] = common_game_scene_strike_hit_function
+        hit_side_obj_char["hurt_function"] = common_game_scene_strike_hurt_function
+        hit_side_obj_char["strike_counter_ver_function"] = common_game_scene_counter_ver3
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- game_speed
+        hit_side_obj_char["hit_hurt_blockstop_countdown"] = 17
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- sub_obj_table
+        -- VFX
+        hit_side_obj_char["hit_VFX_insert_function"] = insert_VFX_game_scene_char_blast_special
+        hit_side_obj_char["hit_VFX_insert_function_argument"] = {0,0,1,0,0,0,true,false}
+        hit_side_obj_char["hit_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_blast_dynamic_ver1
+        hit_side_obj_char["hit_block_VFX_insert_function_argument"] = {0,0,0.3,0.8,0.8,0,true,false}
+        hit_side_obj_char["hit_counter_VFX_insert_function"] = insert_VFX_game_scene_char_counter_blast_special
+        hit_side_obj_char["hit_counter_VFX_insert_function_argument"] = {0,0,1,0,0,0,true,false}
+        hit_side_obj_char["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+        -- SFX
+        hit_side_obj_char["hit_SFX"] = hit_side_move_SFX_table["6SP_S_hit"]
+        hit_side_obj_char["hit_block_SFX"] = hit_side_move_SFX_table["6SP_S_block"]
+        hit_side_obj_char["hit_counter_SFX"] = hit_side_move_SFX_table["6SP_S_counter"]
+        hit_side_obj_char["hit_whiff_SFX"] = hit_side_move_SFX_table["6SP_S_whiff"]
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = common_table_deepcopy(anchor_pos)
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_hit_load_camera_shake_anim(0.35,10)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[3] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[5] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "6SP_S"
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+        hit_side_obj_char["anchor_pos"] = {200,570}
+    end
+    res[8] = function()
+        -- state
+        hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = true
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {{120,-425,160,320},{220,-425,40,290}}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30},{120,-425,220,370},{220,-425,90,340}}
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_6SP_S_move(hit_side_obj_char)
+        -- play_SFX
+        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+    end
+    res[11] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "punish" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_active"] = false
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30},{120,-425,150,280}}
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_ease_in_init(
+            hit_side_obj_char,hurt_side_obj_char
+        )
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[15] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30},{120,-380,140,240}}
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[17] = function()
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+    end
+    res[20] = function()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[22] = function()
+        -- state
+        hit_side_obj_char["hit_type"] = "none" -- none_strike_throw_burst
+        hit_side_obj_char["hit_guard_type"] = "none" -- none_all_low_mid_high
+        hit_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "none" -- none_startup_active_recovery
+        hit_side_obj_char["hit_cancel"] = false
+        hit_side_obj_char["idle_cancel"] = true
+        -- state_number
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "load" -- none_save_load
+        common_game_scene_get_input_sys_cache_state_machine(hit_side)()
+        -- collide
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+    end
+    res[25] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[32] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[39] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[49] = function()
+        -- animation_end
+    end
     return res
 end
 -- _4UA
@@ -1784,38 +9050,172 @@ function load_game_scene_anim_char_TRM_5UA_startup(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 152
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","5UA_startup"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","startup"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",5}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",305}},{"pos",{"n",495}}}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[3] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[6] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[17] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[24] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[30] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[35] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[40] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[44] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[49] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",7}}}
-    res[58] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",8}}}
-    res[63] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[67] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}}}
-    res[71] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",11}}}
-    res[75] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[79] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}}}
-    res[83] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",11}}}
-    res[87] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[91] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}}}
-    res[95] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",11}}}
-    res[99] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[103] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}}}
-    res[107] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",11}}}
-    res[111] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",9}}}
-    res[115] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",10}}}
-    res[119] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",11}}}
-    res[123] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",12}}}
-    res[129] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",13}}}
-    res[137] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",14}}}
-    res[145] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",15}}}
-    res[151] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",15}}}
-    res[152] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "5UA_startup"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 5
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {305,495}
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[3] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[6] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[17] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[24] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[30] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[35] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[40] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[44] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[49] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[58] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[63] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[67] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[71] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 11
+    end
+    res[75] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[79] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[83] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 11
+    end
+    res[87] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[91] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[95] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 11
+    end
+    res[99] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[103] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[107] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 11
+    end
+    res[111] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9
+    end
+    res[115] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 10
+    end
+    res[119] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 11
+    end
+    res[123] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 12
+    end
+    res[129] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 13
+    end
+    res[137] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 14
+    end
+    res[145] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 15
+    end
+    res[151] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 15
+    end
+    res[152] = function()
+        -- aniamtion_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5UA_50_heat_follow(
@@ -1826,11 +9226,64 @@ function load_game_scene_anim_char_TRM_5UA_50_heat_follow(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 25
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","5UA_50_heat_follow"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",5}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",205}},{"pos",{"n",500}}}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}}}
-    res[6] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[11] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[18] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[25] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "5UA_50_heat_follow"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 5
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {205,500}
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[6] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[11] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[18] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[25] = function()
+        -- aniamtion_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5UA_100_heat_follow(
@@ -1841,33 +9294,166 @@ function load_game_scene_anim_char_TRM_5UA_100_heat_follow(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 168
-    res[0] = {{"call",{"g","common_game_scene_reset_velocity_by_ground_friction"},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","5UA_100_heat_follow_0"}},{"set",{"v",hit_side_obj_char},{"s","height"},{"s","stand"}},{"set",{"v",hit_side_obj_char},{"s","hurt_state_target"},{"s","counter"}},{"set",{"v",hit_side_obj_char},{"s","move_state"},{"s","recovery"}},{"set",{"v",hit_side_obj_char},{"s","idle_cancel"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","friction"},{"n",5}},{"set",{"v",hit_side_obj_char},{"s","gravity"},{"n",2.5}},{"set",{"v",hit_side_obj_char},{"s","strike_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","strike_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","throw_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","throw_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv"},{"b",false}},{"set",{"v",hit_side_obj_char},{"s","projectile_inv_countdown"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","horizontal_velocity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","gravity_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","damage_correction"},{"n",1}},{"set",{"v",hit_side_obj_char},{"s","startup_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","active_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","recovery_frame"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","input_sys_state"},{"s","save"}},{"call",{"call",{"g","common_game_scene_get_input_sys_cache_init"},{{"v",hit_side}}},{{"v",hit_side_obj_char}}},{"set",{"v",hit_side_obj_char},{"s","pushbox"},{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",185}}},{"pos",{"n",120}},{"pos",{"n",370}}}}},{"set",{"v",hit_side_obj_char},{"s","pushbox_opponent_collision_active"},{"b",true}},{"set",{"v",hit_side_obj_char},{"s","hitbox_table"},{"tbl",{}}},{"set",{"v",hit_side_obj_char},{"s","hurtbox_table"},{"tbl",{{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",215}}},{"pos",{"n",170}},{"pos",{"n",430}}}}},{"pos",{"tbl",{{"pos",{"n",0}},{"pos",{"un","-",{"n",445}}},{"pos",{"n",100}},{"pos",{"n",30}}}}}}}},{"set",{"v",hit_side_obj_char},{"s","collision_ground_height_offset"},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","shot_sys_oroboros_anchor_pos"},{"tbl",{{"pos",{"un","-",{"n",110}}},{"pos",{"un","-",{"n",455}}}}}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",665}},{"pos",{"n",690}}}}},{"setid","CHARACTER_VISUAL_FRONT",{"v",hit_side}},{"call",{"g","insert_VFX_game_scene_char_TRM_5UA_100_heat_follow_arua"},{{"v",hit_side_obj_char}}}}
-    res[6] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[12] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[18] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[24] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[30] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[36] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","5UA_100_heat_follow_1"}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",460}},{"pos",{"n",625}}}}}}
-    res[42] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[48] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[54] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[60] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","5UA_100_heat_follow_2"}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",755}},{"pos",{"n",795}}}}}}
-    res[66] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[72] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[78] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[84] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[90] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[96] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","5UA_100_heat_follow_3"}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",740}},{"pos",{"n",725}}}}}}
-    res[102] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[108] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[114] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",3}}}
-    res[121] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",4}}}
-    res[128] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",5}}}
-    res[134] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",6}}}
-    res[140] = {{"set",{"v",hit_side_obj_char},{"s","sprite_sheet"},{"s","5UA_100_heat_follow_4"}},{"set",{"v",hit_side_obj_char},{"n",8},{"n",0}},{"set",{"v",hit_side_obj_char},{"s","anchor_pos"},{"tbl",{{"pos",{"n",210}},{"pos",{"n",470}}}}}}
-    res[158] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",1}}}
-    res[164] = {{"set",{"v",hit_side_obj_char},{"n",8},{"n",2}}}
-    res[168] = {}
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "5UA_100_heat_follow_0"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 5
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {665,690}
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_5UA_100_heat_follow_arua(hit_side_obj_char)
+    end
+    res[6] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[12] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[18] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[24] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[30] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[36] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "5UA_100_heat_follow_1"
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {460,625}
+    end
+    res[42] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[48] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[54] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[60] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "5UA_100_heat_follow_2"
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {755,795}
+    end
+    res[66] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[72] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[78] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[84] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[90] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[96] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "5UA_100_heat_follow_3"
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {740,725}
+    end
+    res[102] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[108] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[114] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[121] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[128] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[134] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[140] = function()
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "5UA_100_heat_follow_4"
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {210,470}
+    end
+    res[158] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[164] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[168] = function()
+        -- aniamtion_end
+    end
     return res
 end
 -- _4SP_S_UA
@@ -1880,8 +9466,18 @@ function load_game_scene_anim_char_TRM_5H_shot_sys_at_the_ready_ease_in(
     local res = {}
     res["prop_f"] = "shot_sys_f"
     res["anim_length"] = 12
-    res[0] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",false}},{"set",{"v",self_side_obj_char},{"s","shot_sys_idle_cancel"},{"b",true}},{"call",{"g","insert_VFX_game_scene_char_TRM_oroboros_switch"},{{"v",self_side_obj_char},{"s","5H_switch_move_VFX"}}}}
-    res[12] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",true}}}
+    res[0] = function()
+        -- shot_sys
+        self_side_obj_char["shot_sys_fire_cancel"] = false
+        self_side_obj_char["shot_sys_idle_cancel"] = true
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_oroboros_switch(self_side_obj_char,"5H_switch_move_VFX")
+    end
+    res[12] = function()
+        -- shot_sys
+        self_side_obj_char["shot_sys_fire_cancel"] = true
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5H_shot_sys_at_the_ready_ease_out(
@@ -1890,8 +9486,13 @@ function load_game_scene_anim_char_TRM_5H_shot_sys_at_the_ready_ease_out(
     local res = {}
     res["prop_f"] = "shot_sys_f"
     res["anim_length"] = 1
-    res[0] = {{"call",{"g","insert_VFX_game_scene_char_TRM_oroboros_switch"},{{"v",self_side_obj_char},{"s","5H_switch_move_VFX"}}}}
-    res[1] = {}
+    res[0] = function()
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_oroboros_switch(self_side_obj_char,"5H_switch_move_VFX")
+    end
+    res[1] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5H_shot_sys_at_the_ready_shot(
@@ -1903,13 +9504,65 @@ function load_game_scene_anim_char_TRM_5H_shot_sys_at_the_ready_shot(
     res["prop_f"] = "shot_sys_f"
     res["anim_length"] = 18
     for i = 13,17 do
-        res[i] = {{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_update"},{{"v",self_side_obj_char},{"v",opponent_side_obj_char}}}}
+        res[i] = function()
+            character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_update(
+                self_side_obj_char,opponent_side_obj_char
+            )
+        end
     end
-    res[0] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",false}},{"set",{"v",self_side_obj_char},{"s","shot_sys_idle_cancel"},{"b",false}},{"call",{"mem",{"g","table"},"insert"},{{"idx",{"v",obj_stage_main},{"s","camera_active_application_table"}},{"fn",{{"setm",{{"id","anim_stage_point_linear_game_scene_camera_shake_x"},{"id","anim_stage_point_linear_game_scene_camera_shake_y"}},{{"call",{"g","common_game_scene_hit_load_camera_shake_anim"},{{"n",0.25},{"n",15}}}}},{"call",{"g","init_point_linear_anim_without"},{{"v",obj_camera},{"g","anim_stage_point_linear_game_scene_camera_shake_x"}}},{"call",{"g","init_point_linear_anim_without"},{{"v",obj_camera},{"g","anim_stage_point_linear_game_scene_camera_shake_y"}}},{"set",{"v",obj_camera},{"s","state"},{"s","active"}}}}}}}
-    res[1] = {{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_update"},{{"v",self_side_obj_char},{"v",opponent_side_obj_char}}},{"call",{"g","insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot"},{{"v",self_side_obj_char},{"v",opponent_side_obj_char}}}}
-    res[6] = {{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_update"},{{"v",self_side_obj_char},{"v",opponent_side_obj_char}}},{"if",{"bin","<",{"idx",{"idx",{"v",self_side_obj_char},{"s","shot_sys_aim_process"}},{"n",1}},{"idx",{"idx",{"v",self_side_obj_char},{"s","shot_sys_aim_process"}},{"n",3}}},{{"call",{"g","character_function_game_scene_TRM_shot_sys_init_new_reticle_pos"},{{"v",self_side_obj_char},{"v",opponent_side_obj_char},{"n",100}}}},nil}}
-    res[12] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_idle_cancel"},{"b",true}},{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",true}},{"call",{"g","character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_update"},{{"v",self_side_obj_char},{"v",opponent_side_obj_char}}}}
-    res[18] = {}
+    res[0] = function()
+        -- shot_sys
+        self_side_obj_char["shot_sys_fire_cancel"] = false
+        self_side_obj_char["shot_sys_idle_cancel"] = false
+        -- 当前帧的aim_process已由进入shot前的状态机*_update完成，此处不再调用以避免同帧双算
+        -- camera_animation_application
+        table.insert(
+            obj_stage_main["camera_active_application_table"],
+            function()
+                -- cameara_animation_load
+                anim_stage_point_linear_game_scene_camera_shake_x,
+                anim_stage_point_linear_game_scene_camera_shake_y =
+                common_game_scene_hit_load_camera_shake_anim(0.25,15)
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+                )
+                obj_camera["state"] = "active"
+            end
+        )
+    end
+    res[1] = function()
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_update(
+            self_side_obj_char,opponent_side_obj_char
+        )
+        -- insert_projectile
+        insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(self_side_obj_char,opponent_side_obj_char)
+    end
+    res[6] = function()
+        -- shot_sys
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_update(
+            self_side_obj_char,opponent_side_obj_char
+        )
+        if self_side_obj_char["shot_sys_aim_process"][1] < self_side_obj_char["shot_sys_aim_process"][3] then
+            character_function_game_scene_TRM_shot_sys_init_new_reticle_pos(
+                self_side_obj_char,opponent_side_obj_char,100
+            )
+        end
+    end
+    res[12] = function()
+        -- shot_sys
+        self_side_obj_char["shot_sys_idle_cancel"] = true
+        self_side_obj_char["shot_sys_fire_cancel"] = true
+        character_function_game_scene_TRM_shot_sys_at_the_ready_aim_process_update(
+            self_side_obj_char,opponent_side_obj_char
+        )
+    end
+    res[18] = function()
+        -- animation_end
+    end
     return res
 end
 -- shot_sys_oroboros
@@ -1919,12 +9572,29 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_chain_ease_in(
     local res = {}
     res["prop_f"] = "f_4"
     res["anim_length"] = 20
-    res[0] = {{"set",{"v",obj},{"n",4},{"n",0}}}
-    res[3] = {{"set",{"v",obj},{"n",4},{"n",0.56}}}
-    res[7] = {{"set",{"v",obj},{"n",4},{"n",0.80}}}
-    res[11] = {{"set",{"v",obj},{"n",4},{"n",0.92}}}
-    res[15] = {{"set",{"v",obj},{"n",4},{"n",0.98}}}
-    res[20] = {}
+    res[0] = function()
+        -- shot_sys_oroboros
+        obj[4] = 0
+    end
+    res[3] = function()
+        -- shot_sys_oroboros
+        obj[4] = 0.56
+    end
+    res[7] = function()
+        -- shot_sys_oroboros
+        obj[4] = 0.80
+    end
+    res[11] = function()
+        -- shot_sys_oroboros
+        obj[4] = 0.92
+    end
+    res[15] = function()
+        -- shot_sys_oroboros
+        obj[4] = 0.98
+    end
+    res[20] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_chain_ease_out(
@@ -1934,14 +9604,28 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_chain_ease_out(
     res["prop_f"] = "f_4"
     res["anim_length"] = 20
     for i = 1,10 do
-        res[i] = {{"set",{"v",obj},{"n",4},{"bin","-",{"n",1},{"bin","*",{"n",0.8},{"bin","/",{"bin","+",{"v",i},{"n",1}},{"n",10}}}}}}
+        res[i] = function()
+            -- shot_sys_oroboros
+            obj[4] = 1 - 0.8*((i + 1)/10)
+        end
     end
     for i = 11,20 do
-        res[i] = {{"set",{"v",obj},{"n",4},{"bin","-",{"n",0.12},{"bin","*",{"n",0.12},{"bin","/",{"bin","-",{"v",i},{"n",10}},{"n",10}}}}}}
+        res[i] = function()
+            -- shot_sys_oroboros
+            obj[4] = 0.12 - 0.12*((i - 10)/10)
+        end
     end
-    res[0] = {{"set",{"v",obj},{"n",4},{"n",0.92}}}
-    res[10] = {{"set",{"v",obj},{"n",4},{"n",0.12}}}
-    res[20] = {}
+    res[0] = function()
+        -- shot_sys_oroboros
+        obj[4] = 0.92
+    end
+    res[10] = function()
+        -- shot_sys_oroboros
+        obj[4] = 0.12
+    end
+    res[20] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_chain_loop(
@@ -1950,12 +9634,26 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_chain_loop(
     local res = {}
     res["prop_f"] = "f_8"
     res["anim_length"] = 91
-    res[0] = {{"set",{"v",obj},{"s","sprite_sheet"},{"v",sprite_sheet}},{"set",{"v",obj},{"n",4},{"n",1}},{"set",{"v",obj},{"n",8},{"n",0}}}
-    for i = 1,14 do
-        res[i*6] = {{"set",{"v",obj},{"n",8},{"v",i}}}
+    res[0] = function()
+        -- shot_sys_oroboros
+        obj["sprite_sheet"] = sprite_sheet
+        obj[4] = 1
+        obj[8] = 0
     end
-    res[90] = {{"set",{"v",obj},{"s","f_8"},{"n",0}},{"set",{"v",obj},{"n",8},{"n",0}}}
-    res[91] = {}
+    for i = 1,14 do
+        res[i*6] = function()
+            -- shot_sys_oroboros
+            obj[8] = i
+        end
+    end
+    res[90] = function()
+        -- shot_sys_oroboros
+        obj["f_8"] = 0
+        obj[8] = 0
+    end
+    res[91] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_mid_ease(
@@ -1964,12 +9662,31 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_mid_ease(
     local res = {}
     res["prop_f"] = "f_8"
     res["anim_length"] = 20
-    res[0] = {{"set",{"v",obj},{"n",4},{"n",1}},{"set",{"v",obj},{"n",8},{"n",1}},{"set",{"v",obj},{"s","sprite_sheet"},{"v",sprite_sheet}}}
-    res[3] = {{"set",{"v",obj},{"n",8},{"n",1}}}
-    res[7] = {{"set",{"v",obj},{"n",8},{"n",2}}}
-    res[11] = {{"set",{"v",obj},{"n",8},{"n",3}}}
-    res[15] = {{"set",{"v",obj},{"n",8},{"n",4}}}
-    res[20] = {}
+    res[0] = function()
+        -- shot_sys_oroboros
+        obj[4] = 1
+        obj[8] = 1
+        obj["sprite_sheet"] = sprite_sheet
+    end
+    res[3] = function()
+        -- shot_sys_oroboros
+        obj[8] = 1
+    end
+    res[7] = function()
+        -- shot_sys_oroboros
+        obj[8] = 2
+    end
+    res[11] = function()
+        -- shot_sys_oroboros
+        obj[8] = 3
+    end
+    res[15] = function()
+        -- shot_sys_oroboros
+        obj[8] = 4
+    end
+    res[20] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_mid_loop(
@@ -1978,23 +9695,75 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_mid_loop(
     local res = {}
     res["prop_f"] = "f_8"
     res["anim_length"] = 91
-    res[0] = {{"set",{"v",obj},{"s","sprite_sheet"},{"s","5H_oroboros_loop_mid"}},{"set",{"v",obj},{"n",8},{"n",0}}}
-    res[6] = {{"set",{"v",obj},{"n",8},{"n",1}}}
-    res[12] = {{"set",{"v",obj},{"n",8},{"n",2}}}
-    res[18] = {{"set",{"v",obj},{"n",8},{"n",3}}}
-    res[24] = {{"set",{"v",obj},{"n",8},{"n",4}}}
-    res[30] = {{"set",{"v",obj},{"n",8},{"n",5}}}
-    res[36] = {{"set",{"v",obj},{"n",8},{"n",6}}}
-    res[42] = {{"set",{"v",obj},{"n",8},{"n",7}}}
-    res[48] = {{"set",{"v",obj},{"n",8},{"n",8}}}
-    res[54] = {{"set",{"v",obj},{"n",8},{"n",9}}}
-    res[60] = {{"set",{"v",obj},{"n",8},{"n",10}}}
-    res[66] = {{"set",{"v",obj},{"n",8},{"n",11}}}
-    res[72] = {{"set",{"v",obj},{"n",8},{"n",12}}}
-    res[78] = {{"set",{"v",obj},{"n",8},{"n",13}}}
-    res[84] = {{"set",{"v",obj},{"n",8},{"n",14}}}
-    res[90] = {{"set",{"v",obj},{"s","f_8"},{"n",0}},{"set",{"v",obj},{"n",8},{"n",0}}}
-    res[91] = {}
+    res[0] = function()
+        -- shot_sys_oroboros
+        obj["sprite_sheet"] = "5H_oroboros_loop_mid"
+        obj[8] = 0
+    end
+    res[6] = function()
+        -- shot_sys_oroboros
+        obj[8] = 1
+    end
+    res[12] = function()
+        -- shot_sys_oroboros
+        obj[8] = 2
+    end
+    res[18] = function()
+        -- shot_sys_oroboros
+        obj[8] = 3
+    end
+    res[24] = function()
+        -- shot_sys_oroboros
+        obj[8] = 4
+    end
+    res[30] = function()
+        -- shot_sys_oroboros
+        obj[8] = 5
+    end
+    res[36] = function()
+        -- shot_sys_oroboros
+        obj[8] = 6
+    end
+    res[42] = function()
+        -- shot_sys_oroboros
+        obj[8] = 7
+    end
+    res[48] = function()
+        -- shot_sys_oroboros
+        obj[8] = 8
+    end
+    res[54] = function()
+        -- shot_sys_oroboros
+        obj[8] = 9
+    end
+    res[60] = function()
+        -- shot_sys_oroboros
+        obj[8] = 10
+    end
+    res[66] = function()
+        -- shot_sys_oroboros
+        obj[8] = 11
+    end
+    res[72] = function()
+        -- shot_sys_oroboros
+        obj[8] = 12
+    end
+    res[78] = function()
+        -- shot_sys_oroboros
+        obj[8] = 13
+    end
+    res[84] = function()
+        -- shot_sys_oroboros
+        obj[8] = 14
+    end
+    res[90] = function()
+        -- shot_sys_oroboros
+        obj["f_8"] = 0
+        obj[8] = 0
+    end
+    res[91] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_shot(obj_char)
@@ -2017,16 +9786,73 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_shot(obj_char)
     end
     res["prop_f"] = "shot_sys_oroboros_f"
     res["anim_length"] = 28
-    res[0] = {{"set",{"v",obj_char},{"s","shot_sys_oroboros_aim_r"},{"v",center_r}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_offset_amount"},{"n",75}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"s","sprite_sheet"},{"s","5H_oroboros_shot"}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",0}},{"call",{"g","play_obj_audio"},{{"idx",{"v",move_SFX_table},{"s","5H_oroboros_blast"}}}}}
-    res[1] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",1}},{"call",{"g","insert_VFX_game_scene_char_TRM_oroboros_blast"},{{"v",obj_char},{"s","5H_shot_oroboros_blast_move_VFX"}}},{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",10}}}}
-    res[3] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",2}},{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",10}}}}
-    res[10] = {{"set",{"v",obj_char},{"s","shot_sys_oroboros_offset_amount"},{"bin","/",{"bin","*",{"n",75},{"bin","-",{"n",17},{"n",0}}},{"n",17}}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",3}},{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",10}}}}
-    res[15] = {{"set",{"v",obj_char},{"s","shot_sys_oroboros_offset_amount"},{"bin","/",{"bin","*",{"n",75},{"bin","-",{"n",17},{"n",5}}},{"n",17}}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",4}},{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",15}}}}
-    res[17] = {{"set",{"v",obj_char},{"s","shot_sys_idle_cancel"},{"b",true}},{"if",{"bin","~=",{"idx",{"v",obj_char},{"n",5}},{"idx",{"idx",{"v",obj_char},{"s","basic_prop_cache"}},{"n",5}}},{{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",17}}}},nil}}
-    res[19] = {{"set",{"v",obj_char},{"s","shot_sys_oroboros_offset_amount"},{"bin","/",{"bin","*",{"n",75},{"bin","-",{"n",17},{"n",9}}},{"n",17}}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",5}},{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",19}}}}
-    res[23] = {{"set",{"v",obj_char},{"s","shot_sys_oroboros_offset_amount"},{"bin","/",{"bin","*",{"n",75},{"bin","-",{"n",17},{"n",13}}},{"n",17}}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",6}},{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",23}}}}
-    res[27] = {{"set",{"v",obj_char},{"s","shot_sys_oroboros_aim_r"},{"n",0.42}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_offset_amount"},{"n",0}}}
-    res[28] = {}
+    res[0] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_aim_r"] = center_r
+        obj_char["shot_sys_oroboros_offset_amount"] = 75
+        obj_char["shot_sys_oroboros_mid"]["sprite_sheet"] = "5H_oroboros_shot"
+        obj_char["shot_sys_oroboros_mid"][8] = 0
+        -- play_SFX
+        play_obj_audio(move_SFX_table["5H_oroboros_blast"])
+    end
+    res[1] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_mid"][8] = 1
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_oroboros_blast(obj_char,"5H_shot_oroboros_blast_move_VFX")
+        -- update
+        update_oroboros_r(obj_char,10)
+    end
+    res[3] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_mid"][8] = 2
+        -- update
+        update_oroboros_r(obj_char,10)
+    end
+    res[10] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_offset_amount"] = 75*(17 - 0)/17
+        obj_char["shot_sys_oroboros_mid"][8] = 3
+        -- update
+        update_oroboros_r(obj_char,10)
+    end
+    res[15] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_offset_amount"] = 75*(17 - 5)/17
+        obj_char["shot_sys_oroboros_mid"][8] = 4
+        -- update
+        update_oroboros_r(obj_char,15)
+    end
+    res[17] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_idle_cancel"] = true
+        -- update
+        if obj_char[5] ~= obj_char["basic_prop_cache"][5] then
+            update_oroboros_r(obj_char,17)
+        end
+    end
+    res[19] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_offset_amount"] = 75*(17 - 9)/17
+        obj_char["shot_sys_oroboros_mid"][8] = 5
+        -- update
+        update_oroboros_r(obj_char,19)
+    end
+    res[23] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_offset_amount"] = 75*(17 - 13)/17
+        obj_char["shot_sys_oroboros_mid"][8] = 6
+        -- update
+        update_oroboros_r(obj_char,23)
+    end
+    res[27] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_aim_r"] = 0.42
+        obj_char["shot_sys_oroboros_offset_amount"] = 0
+    end
+    res[28] = function()
+        -- animation_end
+    end
     return res
 end
 -- shot_sys_reticle
@@ -2043,12 +9869,33 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in(obj_char)
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "shot_sys_reticle_f_4"
     res["anim_length"] = 12
-    res[0] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",0.2}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_reticle_sprite_sheet"},{"s","5H_reticle_unlocked"}},{"call",{"g","play_obj_audio"},{{"idx",{"v",move_SFX_table},{"s","5H_reticle_ease_in"}}}}}
-    res[1] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",0.4}}}
-    res[2] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",0.6}}}
-    res[3] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",0.8}}}
-    res[4] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",1}}}
-    res[12] = {}
+    res[0] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][4] = 0.2
+        obj_char["shot_sys_reticle"][8] = 0
+        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
+        -- play_SFX
+        play_obj_audio(move_SFX_table["5H_reticle_ease_in"])
+    end
+    res[1] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][4] = 0.4
+    end
+    res[2] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][4] = 0.6
+    end
+    res[3] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][4] = 0.8
+    end
+    res[4] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][4] = 1
+    end
+    res[12] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_out(obj_char)
@@ -2057,10 +9904,25 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_out(obj_char
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "shot_sys_reticle_f_8"
     res["anim_length"] = 7
-    res[0] = {{"set",{"v",obj_char},{"s","shot_sys_reticle_sprite_sheet"},{"s","5H_reticle_ease_out"}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",1}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",0}},{"call",{"g","play_obj_audio"},{{"idx",{"v",move_SFX_table},{"s","5H_reticle_ease_out"}}}}}
-    res[2] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",1}}}
-    res[4] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",2}}}
-    res[7] = {}
+    res[0] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_ease_out"
+        obj_char["shot_sys_reticle"][4] = 1
+        obj_char["shot_sys_reticle"][8] = 0
+        -- play_SFX
+        play_obj_audio(move_SFX_table["5H_reticle_ease_out"])
+    end
+    res[2] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 1
+    end
+    res[4] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 2
+    end
+    res[7] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unlocking(
@@ -2071,12 +9933,35 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unloc
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "shot_sys_reticle_f_8"
     res["anim_length"] = 10
-    res[0] = {{"set",{"v",obj_char},{"s","shot_sys_reticle_sprite_sheet"},{"v",sprite_sheet}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",1}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",0}},{"if",{"bin","==",{"v",sprite_sheet},{"s","5H_reticle_locking"}},{{"call",{"g","play_obj_audio"},{{"idx",{"v",move_SFX_table},{"s","5H_reticle_locking"}}}}},nil}}
-    res[1] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",1}}}
-    res[3] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",2}}}
-    res[5] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",3}}}
-    res[7] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",4}}}
-    res[10] = {}
+    res[0] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle_sprite_sheet"] = sprite_sheet
+        obj_char["shot_sys_reticle"][4] = 1
+        obj_char["shot_sys_reticle"][8] = 0
+        -- play_SFX
+        if sprite_sheet == "5H_reticle_locking" then
+            play_obj_audio(move_SFX_table["5H_reticle_locking"])
+        end
+    end
+    res[1] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 1
+    end
+    res[3] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 2
+    end
+    res[5] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 3
+    end
+    res[7] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 4
+    end
+    res[10] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locked(obj_char)
@@ -2084,22 +9969,52 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locked(obj_char)
     res["prop_f"] = "shot_sys_reticle_f_8"
     res["anim_length"] = 41
     for i = 1,19 do
-        res[i*2] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"v",i}}}
+        res[i*2] = function()
+            -- shot_sys
+            obj_char["shot_sys_reticle"][8] = i
+        end
     end
-    res[0] = {{"set",{"v",obj_char},{"s","shot_sys_reticle_sprite_sheet"},{"s","5H_reticle_locked"}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",1}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",0}}}
-    res[40] = {{"set",{"v",obj_char},{"s","shot_sys_reticle_f_8"},{"n",0}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",0}}}
-    res[41] = {}
+    res[0] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_locked"
+        obj_char["shot_sys_reticle"][4] = 1
+        obj_char["shot_sys_reticle"][8] = 0
+    end
+    res[40] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle_f_8"] = 0
+        obj_char["shot_sys_reticle"][8] = 0
+    end
+    res[41] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_shot(obj_char)
     local res = {}
     res["prop_f"] = "shot_sys_reticle_f_8"
     res["anim_length"] = 7
-    res[0] = {{"set",{"v",obj_char},{"s","shot_sys_reticle_sprite_sheet"},{"s","5H_reticle_shot"}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",1}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",0}}}
-    res[1] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",1}}}
-    res[2] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",2}}}
-    res[4] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",3}}}
-    res[7] = {}
+    res[0] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_shot"
+        obj_char["shot_sys_reticle"][4] = 1
+        obj_char["shot_sys_reticle"][8] = 0
+    end
+    res[1] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 1
+    end
+    res[2] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 2
+    end
+    res[4] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 3
+    end
+    res[7] = function()
+        -- animation_end
+    end
     return res
 end
 -- 4SP_S
@@ -2119,9 +10034,31 @@ function load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock(
     local quick_aim_cache = quick_clean_hit_cache or self_side_obj_char["shot_sys_curse"]
     res["prop_f"] = "shot_sys_f"
     res["anim_length"] = 27
-    res[0] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_at_the_steady_aim"},{"b",false}},{"set",{"v",self_side_obj_char},{"s","shot_sys_at_the_steady_clean_hit"},{"b",false}},{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",false}},{"if",{"v",quick_aim_cache},{{"set",{"v",self_side_obj_char},{"s","shot_sys_at_the_steady_aim"},{"b",true}},{"set",{"idx",{"v",self_side_obj_char},{"s","shot_sys_aim_process"}},{"n",1},{"idx",{"idx",{"v",self_side_obj_char},{"s","shot_sys_aim_process"}},{"n",4}}}},nil},{"if",{"v",quick_clean_hit_cache},{{"set",{"v",self_side_obj_char},{"s","shot_sys_at_the_steady_clean_hit"},{"b",true}}},nil},{"call",{"g","insert_VFX_game_scene_char_TRM_oroboros_switch"},{{"v",self_side_obj_char},{"s","4SP_S_switch_move_VFX"}}}}
-    res[18] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",true}}}
-    res[27] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_at_the_steady_aim"},{"b",true}},{"set",{"v",self_side_obj_char},{"s","shot_sys_at_the_steady_clean_hit"},{"b",true}},{"set",{"idx",{"v",self_side_obj_char},{"s","shot_sys_aim_process"}},{"n",1},{"idx",{"idx",{"v",self_side_obj_char},{"s","shot_sys_aim_process"}},{"n",4}}}}
+    res[0] = function()
+        -- shot_sys
+        self_side_obj_char["shot_sys_at_the_steady_aim"] = false
+        self_side_obj_char["shot_sys_at_the_steady_clean_hit"] = false
+        self_side_obj_char["shot_sys_fire_cancel"] = false
+        if quick_aim_cache then
+            self_side_obj_char["shot_sys_at_the_steady_aim"] = true
+            self_side_obj_char["shot_sys_aim_process"][1] = self_side_obj_char["shot_sys_aim_process"][4]
+        end
+        if quick_clean_hit_cache then
+            self_side_obj_char["shot_sys_at_the_steady_clean_hit"] = true
+        end
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_oroboros_switch(self_side_obj_char,"4SP_S_switch_move_VFX")
+    end
+    res[18] = function()
+        -- shot_sys
+        self_side_obj_char["shot_sys_fire_cancel"] = true
+    end
+    res[27] = function()
+        self_side_obj_char["shot_sys_at_the_steady_aim"] = true
+        self_side_obj_char["shot_sys_at_the_steady_clean_hit"] = true
+        self_side_obj_char["shot_sys_aim_process"][1] = self_side_obj_char["shot_sys_aim_process"][4]
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock_to_off(
@@ -2130,8 +10067,12 @@ function load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock_to_off(
     local res = {}
     res["prop_f"] = "shot_sys_f"
     res["anim_length"] = 1
-    res[0] = {}
-    res[1] = {}
+    res[0] = function()
+        -- no_anything_need_todo_but_anim_lenght_could_not_be_0
+    end
+    res[1] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock_to_ready(
@@ -2140,9 +10081,18 @@ function load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_lock_to_read
     local res = {}
     res["prop_f"] = "shot_sys_f"
     res["anim_length"] = 16
-    res[0] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",false}},{"set",{"v",self_side_obj_char},{"s","shot_sys_idle_cancel"},{"b",true}}}
-    res[3] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",true}}}
-    res[16] = {}
+    res[0] = function()
+        -- shot_sys
+        self_side_obj_char["shot_sys_fire_cancel"] = false
+        self_side_obj_char["shot_sys_idle_cancel"] = true
+    end
+    res[3] = function()
+        -- shot_sys
+        self_side_obj_char["shot_sys_fire_cancel"] = true
+    end
+    res[16] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_shot(
@@ -2151,9 +10101,23 @@ function load_game_scene_anim_char_TRM_4SP_S_shot_sys_at_the_steady_shot(
     local res = {}
     res["prop_f"] = "shot_sys_f"
     res["anim_length"] = 45
-    res[0] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",false}},{"set",{"v",self_side_obj_char},{"s","shot_sys_idle_cancel"},{"b",false}},{"call",{"g","insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot"},{{"v",self_side_obj_char},{"v",opponent_side_obj_char}}}}
-    res[2] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_idle_cancel"},{"b",true}}}
-    res[45] = {{"set",{"v",self_side_obj_char},{"s","shot_sys_fire_cancel"},{"b",true}},{"set",{"v",self_side_obj_char},{"s","shot_sys_at_the_steady_aim"},{"b",true}},{"set",{"v",self_side_obj_char},{"s","shot_sys_at_the_steady_clean_hit"},{"b",true}}}
+    res[0] = function()
+        -- shot_sys
+        self_side_obj_char["shot_sys_fire_cancel"] = false
+        self_side_obj_char["shot_sys_idle_cancel"] = false
+        -- insert_projectile
+        insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(self_side_obj_char,opponent_side_obj_char)
+    end
+    res[2] = function()
+        -- shot_sys
+        self_side_obj_char["shot_sys_idle_cancel"] = true
+    end
+    res[45] = function()
+        self_side_obj_char["shot_sys_fire_cancel"] = true
+        self_side_obj_char["shot_sys_at_the_steady_aim"] = true
+        self_side_obj_char["shot_sys_at_the_steady_clean_hit"] = true
+        -- animation_end
+    end
     return res
 end
 -- shot_sys_oroboros
@@ -2177,16 +10141,73 @@ function load_game_scene_anim_char_TRM_4SP_S_oroboros_at_the_steady_shot(obj_cha
     end
     res["prop_f"] = "shot_sys_oroboros_f"
     res["anim_length"] = 28
-    res[0] = {{"set",{"v",obj_char},{"s","shot_sys_oroboros_aim_r"},{"v",center_r}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_offset_amount"},{"n",75}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"s","sprite_sheet"},{"s","5H_oroboros_shot"}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",1}},{"call",{"g","insert_VFX_game_scene_char_TRM_oroboros_blast"},{{"v",obj_char},{"s","4SP_S_H_shot_oroboros_blast_move_VFX"}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",move_SFX_table},{"s","5H_oroboros_blast"}}}}}
-    res[1] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",1}},{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",10}}}}
-    res[3] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",2}},{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",10}}}}
-    res[10] = {{"set",{"v",obj_char},{"s","shot_sys_oroboros_offset_amount"},{"bin","/",{"bin","*",{"n",75},{"bin","-",{"n",17},{"n",0}}},{"n",17}}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",3}},{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",10}}}}
-    res[15] = {{"set",{"v",obj_char},{"s","shot_sys_oroboros_offset_amount"},{"bin","/",{"bin","*",{"n",75},{"bin","-",{"n",17},{"n",5}}},{"n",17}}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",4}},{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",15}}}}
-    res[17] = {{"set",{"v",obj_char},{"s","shot_sys_idle_cancel"},{"b",true}},{"if",{"bin","~=",{"idx",{"v",obj_char},{"n",5}},{"idx",{"idx",{"v",obj_char},{"s","basic_prop_cache"}},{"n",5}}},{{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",17}}}},nil}}
-    res[19] = {{"set",{"v",obj_char},{"s","shot_sys_oroboros_offset_amount"},{"bin","/",{"bin","*",{"n",75},{"bin","-",{"n",17},{"n",9}}},{"n",17}}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",5}},{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",19}}}}
-    res[23] = {{"set",{"v",obj_char},{"s","shot_sys_oroboros_offset_amount"},{"bin","/",{"bin","*",{"n",75},{"bin","-",{"n",17},{"n",13}}},{"n",17}}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_oroboros_mid"}},{"n",8},{"n",6}},{"call",{"v",update_oroboros_r},{{"v",obj_char},{"n",23}}}}
-    res[27] = {{"set",{"v",obj_char},{"s","shot_sys_oroboros_aim_r"},{"n",0.42}},{"set",{"v",obj_char},{"s","shot_sys_oroboros_offset_amount"},{"n",0}}}
-    res[28] = {}
+    res[0] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_aim_r"] = center_r
+        obj_char["shot_sys_oroboros_offset_amount"] = 75
+        obj_char["shot_sys_oroboros_mid"]["sprite_sheet"] = "5H_oroboros_shot"
+        obj_char["shot_sys_oroboros_mid"][8] = 1
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_oroboros_blast(obj_char,"4SP_S_H_shot_oroboros_blast_move_VFX")
+        -- play_SFX
+        play_obj_audio(move_SFX_table["5H_oroboros_blast"])
+    end
+    res[1] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_mid"][8] = 1
+        -- update
+        update_oroboros_r(obj_char,10)
+    end
+    res[3] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_mid"][8] = 2
+        -- update
+        update_oroboros_r(obj_char,10)
+    end
+    res[10] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_offset_amount"] = 75*(17 - 0)/17
+        obj_char["shot_sys_oroboros_mid"][8] = 3
+        -- update
+        update_oroboros_r(obj_char,10)
+    end
+    res[15] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_offset_amount"] = 75*(17 - 5)/17
+        obj_char["shot_sys_oroboros_mid"][8] = 4
+        -- update
+        update_oroboros_r(obj_char,15)
+    end
+    res[17] = function()
+        -- shot_sys
+        obj_char["shot_sys_idle_cancel"] = true
+        -- update
+        if obj_char[5] ~= obj_char["basic_prop_cache"][5] then
+            update_oroboros_r(obj_char,17)
+        end
+    end
+    res[19] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_offset_amount"] = 75*(17 - 9)/17
+        obj_char["shot_sys_oroboros_mid"][8] = 5
+        -- update
+        update_oroboros_r(obj_char,19)
+    end
+    res[23] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_offset_amount"] = 75*(17 - 13)/17
+        obj_char["shot_sys_oroboros_mid"][8] = 6
+        -- update
+        update_oroboros_r(obj_char,23)
+    end
+    res[27] = function()
+        -- shot_sys_oroboros
+        obj_char["shot_sys_oroboros_aim_r"] = 0.42
+        obj_char["shot_sys_oroboros_offset_amount"] = 0
+    end
+    res[28] = function()
+        -- animation_end
+    end
     return res
 end
 -- shot_sys_reticle
@@ -2200,20 +10221,71 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock(obj_char
     end
     res["prop_f"] = "shot_sys_reticle_f"
     res["anim_length"] = 27
-    res[0] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_reticle_sprite_sheet"},{"s","4SP_S_reticle_lock"}},{"call",{"g","play_obj_audio"},{{"idx",{"v",move_SFX_table},{"s","4SP_S_reticle_lock"}}}},{"call",{"v",opacity_update},{{"n",0}}}}
-    res[1] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",1}},{"call",{"v",opacity_update},{{"n",1}}}}
-    res[2] = {{"call",{"v",opacity_update},{{"n",2}}}}
-    res[3] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",2}},{"call",{"v",opacity_update},{{"n",3}}}}
-    res[4] = {{"call",{"v",opacity_update},{{"n",4}}}}
-    res[5] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",1}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",3}}}
-    res[7] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",4}}}
-    res[9] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",5}}}
-    res[12] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",6}}}
-    res[15] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",7}}}
-    res[18] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",8}}}
-    res[21] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",9}}}
-    res[24] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",10}}}
-    res[27] = {}
+    res[0] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 0
+        obj_char["shot_sys_reticle_sprite_sheet"] = "4SP_S_reticle_lock"
+        -- play_SFX
+        play_obj_audio(move_SFX_table["4SP_S_reticle_lock"])
+        -- update
+        opacity_update(0)
+    end
+    res[1] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 1
+        -- update
+        opacity_update(1)
+    end
+    res[2] = function()
+        -- update
+        opacity_update(2)
+    end
+    res[3] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 2
+        -- update
+        opacity_update(3)
+    end
+    res[4] = function()
+        -- update
+        opacity_update(4)
+    end
+    res[5] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][4] = 1
+        obj_char["shot_sys_reticle"][8] = 3
+    end
+    res[7] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 4
+    end
+    res[9] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 5
+    end
+    res[12] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 6
+    end
+    res[15] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 7
+    end
+    res[18] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 8
+    end
+    res[21] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 9
+    end
+    res[24] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 10
+    end
+    res[27] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_off(obj_char)
@@ -2222,10 +10294,26 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_off(o
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "shot_sys_reticle_f_8"
     res["anim_length"] = 7
-    res[0] = {{"set",{"v",obj_char},{"s","shot_sys_reticle_sprite_sheet"},{"s","4SP_S_reticle_lock_to_off"}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",0}},{"call",{"g","insert_VFX_game_scene_char_TRM_oroboros_switch"},{{"v",obj_char},{"s","4SP_S_switch_move_VFX"}}},{"call",{"g","play_obj_audio"},{{"idx",{"v",move_SFX_table},{"s","4SP_S_reticle_unlock"}}}}}
-    res[2] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",1}}}
-    res[4] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",2}}}
-    res[7] = {}
+    res[0] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle_sprite_sheet"] = "4SP_S_reticle_lock_to_off"
+        obj_char["shot_sys_reticle"][8] = 0
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,"4SP_S_switch_move_VFX")
+        -- play_SFX
+        play_obj_audio(move_SFX_table["4SP_S_reticle_unlock"])
+    end
+    res[2] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 1
+    end
+    res[4] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 2
+    end
+    res[7] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_ready(obj_char)
@@ -2235,10 +10323,23 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_ready
     local opacity_cache = obj_char["shot_sys_reticle"][4]
     res["prop_f"] = "shot_sys_reticle_f"
     res["anim_length"] = 7
-    res[0] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",1}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_reticle_sprite_sheet"},{"s","4SP_S_reticle_lock_to_ready"}}}
-    res[2] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",1}}}
-    res[4] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",2}}}
-    res[7] = {}
+    res[0] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][4] = 1
+        obj_char["shot_sys_reticle"][8] = 0
+        obj_char["shot_sys_reticle_sprite_sheet"] = "4SP_S_reticle_lock_to_ready"
+    end
+    res[2] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 1
+    end
+    res[4] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 2
+    end
+    res[7] = function()
+        -- animation_end
+    end
     return res
 end
 function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_shot(obj_char)
@@ -2248,22 +10349,76 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_shot(obj_char
     local opacity_cache = obj_char["shot_sys_reticle"][4]
     res["prop_f"] = "shot_sys_reticle_f"
     res["anim_length"] = 45
-    res[0] = {{"set",{"v",obj_char},{"s","shot_sys_reticle_sprite_sheet"},{"s","5H_reticle_shot"}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",1}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",0}}}
-    res[1] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",1}}}
-    res[2] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",2}}}
-    res[4] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",3}}}
-    res[7] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",0}}}
-    res[23] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",4},{"n",1}},{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",0}},{"set",{"v",obj_char},{"s","shot_sys_reticle_sprite_sheet"},{"s","4SP_S_reticle_lock"}}}
-    res[24] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",1}}}
-    res[26] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",2}}}
-    res[28] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",3}}}
-    res[30] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",4}}}
-    res[32] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",5}}}
-    res[34] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",6}}}
-    res[36] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",7}}}
-    res[38] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",8}}}
-    res[40] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",9}}}
-    res[43] = {{"set",{"idx",{"v",obj_char},{"s","shot_sys_reticle"}},{"n",8},{"n",10}}}
-    res[45] = {}
+    res[0] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_shot"
+        obj_char["shot_sys_reticle"][4] = 1
+        obj_char["shot_sys_reticle"][8] = 0
+    end
+    res[1] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 1
+    end
+    res[2] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 2
+    end
+    res[4] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 3
+    end
+    res[7] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][4] = 0
+    end
+    res[23] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][4] = 1
+        obj_char["shot_sys_reticle"][8] = 0
+        obj_char["shot_sys_reticle_sprite_sheet"] = "4SP_S_reticle_lock"
+    end
+    res[24] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 1
+    end
+    res[26] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 2
+    end
+    res[28] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 3
+    end
+    res[30] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 4
+    end
+    res[32] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 5
+    end
+    res[34] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 6
+    end
+    res[36] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 7
+    end
+    res[38] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 8
+    end
+    res[40] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 9
+    end
+    res[43] = function()
+        -- shot_sys
+        obj_char["shot_sys_reticle"][8] = 10
+    end
+    res[45] = function()
+        -- animation_end
+    end
     return res
 end
