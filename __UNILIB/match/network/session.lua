@@ -5,6 +5,16 @@ local protocol = require("__UNILIB.match.network.protocol")
 local S = {}
 S.__index = S
 
+local function fuzz_rand(self)
+    self.fuzz_state = (self.fuzz_state * 1664525 + 1013904223) % 4294967296
+    return self.fuzz_state / 4294967296
+end
+
+local function fuzz_rand(self)
+    self.fuzz_state = (self.fuzz_state * 1664525 + 1013904223) % 4294967296
+    return self.fuzz_state / 4294967296
+end
+
 function S.new(sock, opts)
     opts = opts or {}
     local self = setmetatable({}, S)
@@ -40,6 +50,26 @@ function S.new(sock, opts)
     -- 开发者断线注入: 联机 N 秒后丢掉 M 毫秒的收包(只影响本进程)
     self.drop_after = tonumber(os.getenv("NETWORK_UDP_DROP_AFTER") or "")
     self.drop_ms = tonumber(os.getenv("NETWORK_UDP_DROP_MS") or "")
+    self.fuzz_loss = tonumber(os.getenv("NETWORK_UDP_LOSS") or "") or 0
+    self.fuzz_dup = tonumber(os.getenv("NETWORK_UDP_DUP") or "") or 0
+    self.fuzz_jitter = (tonumber(os.getenv("NETWORK_UDP_JITTER_MS") or "") or 0) / 1000
+    self.fuzz_reorder = tonumber(os.getenv("NETWORK_UDP_REORDER") or "") or 0
+    local default_seed = (self.local_side == "L") and 0x13572468 or 0x24681357
+    self.fuzz_state = math.floor(tonumber(os.getenv("NETWORK_UDP_FUZZ_SEED") or "") or default_seed) % 4294967296
+    if self.fuzz_state == 0 then self.fuzz_state = 1 end
+    self.fuzz_dropped = 0
+    self.fuzz_duplicated = 0
+    self.out_queue = self.out_queue or {}
+    self.fuzz_loss = tonumber(os.getenv("NETWORK_UDP_LOSS") or "") or 0
+    self.fuzz_dup = tonumber(os.getenv("NETWORK_UDP_DUP") or "") or 0
+    self.fuzz_jitter = (tonumber(os.getenv("NETWORK_UDP_JITTER_MS") or "") or 0) / 1000
+    self.fuzz_reorder = tonumber(os.getenv("NETWORK_UDP_REORDER") or "") or 0
+    local default_seed = (self.local_side == "L") and 0x13572468 or 0x24681357
+    self.fuzz_state = math.floor(tonumber(os.getenv("NETWORK_UDP_FUZZ_SEED") or "") or default_seed) % 4294967296
+    if self.fuzz_state == 0 then self.fuzz_state = 1 end
+    self.fuzz_dropped = 0
+    self.fuzz_duplicated = 0
+    self.out_queue = self.out_queue or {}
     self.stats = {sent = 0, recv = 0, bad = 0, rollbacks = 0, predicted = 0}
     return self
 end
@@ -70,10 +100,27 @@ function S:set_latency(ms)
     self.out_queue = self.out_queue or {}
 end
 function S:send_raw(data)
-    if self.latency and self.latency > 0 then
-        self.out_queue[#self.out_queue + 1] = {at = (self.now or 0) + self.latency, data = data}
-    else
-        self.sock:send_to(self.remote_ip, self.remote_port, data)
+    if self.fuzz_loss > 0 and fuzz_rand(self) < self.fuzz_loss then
+        self.fuzz_dropped = self.fuzz_dropped + 1
+        return
+    end
+    local delay = self.latency or 0
+    if self.fuzz_jitter > 0 then delay = delay + fuzz_rand(self) * self.fuzz_jitter end
+    if self.fuzz_reorder > 0 and fuzz_rand(self) < self.fuzz_reorder then
+        delay = delay + 0.005 + fuzz_rand(self) * 0.03
+    end
+    local copies = 1
+    if self.fuzz_dup > 0 and fuzz_rand(self) < self.fuzz_dup then
+        copies = 2
+        self.fuzz_duplicated = self.fuzz_duplicated + 1
+    end
+    for i = 1,copies do
+        local at = (self.now or 0) + delay + (i - 1) * 0.001
+        if delay > 0 then
+            self.out_queue[#self.out_queue + 1] = {at = at, data = data}
+        else
+            self.sock:send_to(self.remote_ip, self.remote_port, data)
+        end
     end
 end
 function S:flush_out()
