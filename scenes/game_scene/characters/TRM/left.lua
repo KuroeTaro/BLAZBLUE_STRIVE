@@ -10327,12 +10327,19 @@ function draw_game_scene_char_LP_attachment_front()
     -- shot_sys_reticle
     local obj_char = obj_char_game_scene_char_LP
     local obj_camera = obj_stage_game_scene_camera
-    local image_sprite_sheet =
-    image_sprite_sheet_table_char_game_scene_LP[obj_char["shot_sys_reticle_sprite_sheet"]]
+    local reticle = obj_char["shot_sys_reticle"]
+    local sheet_name = obj_char["shot_sys_reticle_sprite_sheet"]
+    local image_sprite_sheet = image_sprite_sheet_table_char_game_scene_LP[sheet_name]
+    if reticle == nil or reticle[8] == nil or image_sprite_sheet == nil
+    or image_sprite_sheet["frames"] == nil
+    or image_sprite_sheet["frames"][reticle[8]] == nil then
+        print("[draw] reticle invalid sheet=" .. tostring(sheet_name) .. " quad=" .. tostring(reticle and reticle[8]))
+        return
+    end
     image_sprite_sheet["sprite_batch"]:clear()
     draw_3d_image_sprite_batch(
-        obj_camera,obj_char["shot_sys_reticle"],image_sprite_sheet,
-        obj_char["shot_sys_reticle"][8]
+        obj_camera,reticle,image_sprite_sheet,
+        reticle[8]
     )
     love.graphics.draw(image_sprite_sheet["sprite_batch"])
 end
