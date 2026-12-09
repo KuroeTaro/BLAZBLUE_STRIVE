@@ -72,6 +72,7 @@ G.init_match = function()
 		hashcheck = os.getenv("NETWORK_UDP_HASHCHECK") == "1",
 		fuzz = os.getenv("NETWORK_UDP_FUZZ") == "1",
 		fuzz_seed = tonumber(os.getenv("NETWORK_UDP_FUZZ_SEED") or "") or 0,
+		fuzz_frames = tonumber(os.getenv("NETWORK_UDP_FUZZ_FRAMES") or "") or 0,
 		no_catchup = os.getenv("NETWORK_NO_CATCHUP") == "1",
 	}
 	G.MATCH.NETWORK_PRESENTATION_PREFIX = {

@@ -532,6 +532,20 @@ function network_step()
     network_stamp_vfx(frame)
     if DEV_enabled() then
         dev_diag.after_step(frame)
+    if UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz and UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz_frames > 0
+    and frame >= UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz_frames then
+        local side = UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?"
+        if UNILIB._global.NETWORK.framehash ~= nil then
+            love.filesystem.write("framehash_" .. tostring(side) .. ".txt",
+                table.concat(UNILIB._global.NETWORK.framehash,"\n"))
+        end
+        local st = UNILIB._global.NETWORK.net and UNILIB._global.NETWORK.net.stats or {}
+        print(string.format("[fuzz] side=%s frames=%d sent=%d recv=%d bad=%d rollbacks=%d dropped=%d dup=%d",
+            tostring(side), frame, st.sent or 0, st.recv or 0, st.bad or 0,
+            st.rollbacks or 0, UNILIB._global.NETWORK.net and UNILIB._global.NETWORK.net.fuzz_dropped or 0,
+            UNILIB._global.NETWORK.net and UNILIB._global.NETWORK.net.fuzz_duplicated or 0))
+        love.event.quit(0)
+    end
     end
     UNILIB._global.NETWORK.last_event_count = SIM.events.count(frame)
     UNILIB._global.NETWORK.hash[frame] = network_hash_world()
