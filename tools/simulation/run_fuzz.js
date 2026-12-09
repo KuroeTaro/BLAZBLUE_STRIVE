@@ -6,7 +6,9 @@ const root = "H:/_love/BLAZBLUE_STRIVE";
 const lovec = "H:/_love/_11.5/lovec.exe";
 const saveDir = path.join(process.env.APPDATA || "", "LOVE", "BLAZBLUE_STRIVE");
 const scratch = path.join(root, "tools", "_scratch");
-const frames = Number(process.env.NETWORK_UDP_FUZZ_FRAMES || 600);
+const target = Number(process.env.NETWORK_UDP_FUZZ_TARGET || process.env.NETWORK_UDP_FUZZ_FRAMES || 600);
+const confirm = Number(process.env.NETWORK_UDP_FUZZ_CONFIRM || 600);
+const frames = target + confirm;
 const basePort = Number(process.env.NETWORK_FUZZ_PORT || 32100);
 const timeoutMs = Number(process.env.NETWORK_FUZZ_TIMEOUT || 240000);
 
@@ -75,7 +77,7 @@ function wait(p) {
   }
   const framesL = [...l.keys()].sort((a,b)=>a-b);
   const framesR = [...r.keys()].sort((a,b)=>a-b);
-  const common = framesL.filter(f => r.has(f));
+  const common = framesL.filter(f => r.has(f) && f <= target);
   let bad = 0;
   let first = null;
   for (const f of common) {
@@ -84,7 +86,7 @@ function wait(p) {
       if (!first) first = { f, L: l.get(f), R: r.get(f) };
     }
   }
-  console.log(`frames L=${framesL.length} R=${framesR.length} common=${common.length} mismatch=${bad}`);
+  console.log(`target=${target} confirm=${confirm} frames L=${framesL.length} R=${framesR.length} compared<=${target} common=${common.length} mismatch=${bad}`);
   if (first) console.log("first mismatch:", JSON.stringify(first));
   else console.log("hash match:", common.length > 0);
   process.exit(first ? 1 : (common.length > 0 ? 0 : 2));
