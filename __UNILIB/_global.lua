@@ -162,6 +162,6 @@ G.init_match = function()
 	G.MATCH.NETWORK_LINK = {state = "connected", since = 0, timeout_at = nil}
 end
 G.init_simulation()
-G.init_network()
 G.init_match()
+G.init_network()
 UNILIB._global = G
