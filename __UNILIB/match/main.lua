@@ -1082,7 +1082,7 @@ function network_net_start_from_env()
     return true
 end
 -- 接口
--- 之后需要改写成create_update_block_network/poll
+-- 之后需要改写成new_update_block_network/poll
 function new_update_block_network()
     local res = function()
         if UNILIB._global.NETWORK.net == nil or UNILIB._global.NETWORK.net.state ~= "ready" then
