@@ -518,6 +518,8 @@ function network_step()
     network_sync_vfx_spawn()
     if DEV_enabled() then
         dev_diag.after_step(frame)
+    end
+    -- fuzz 测试跑满帧数就退出(不依赖诊断开关; 以前嵌在 DEV_enabled() 里, 没开 FRAMEHASH 等开关就永远不退出)
     if UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz and UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz_frames > 0
     and frame >= UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz_frames then
         local side = UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?"
@@ -534,8 +536,11 @@ function network_step()
             tostring(side), frame, st.sent or 0, st.recv or 0, st.bad or 0,
             st.rollbacks or 0, UNILIB._global.NETWORK.net and UNILIB._global.NETWORK.net.fuzz_dropped or 0,
             UNILIB._global.NETWORK.net and UNILIB._global.NETWORK.net.fuzz_duplicated or 0))
-        love.event.quit(0)
-    end
+        print(string.format("[fuzz] rollbacks=%d fail=%d desync=%d maxdist=%d",
+            UNILIB._global.NETWORK.rollback_count or 0, UNILIB._global.NETWORK.rollback_fail or 0,
+            UNILIB._global.NETWORK.desync_count or 0, UNILIB._global.NETWORK.max_rb_dist or 0))
+        local bad = (UNILIB._global.NETWORK.rollback_fail or 0) + (UNILIB._global.NETWORK.desync_count or 0)
+        love.event.quit(bad > 0 and 1 or 0)
     end
     UNILIB._global.NETWORK.last_event_count = SIM.events.count(frame)
     if frame == 1 then
@@ -1088,6 +1093,12 @@ function new_update_block_network()
         -- 断线中: 冻结仿真, 只收包
         network_poll_only()
         if link.state == "timeout" then
+            if UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
+                -- 自动测试: 对方已经退出或断太久, 不要一直挂着
+                print(string.format("[fuzz] link timeout at frame %d, exit", UNILIB._global.SIMULATION.frame))
+                love.event.quit(2)
+                return
+            end
             -- 断连提示显示完再开始计时(之后由 main_online 决定何时离开场景)
             if link.timeout_at == nil and not network_hud_log_is_animating() then
                 link.timeout_at = now

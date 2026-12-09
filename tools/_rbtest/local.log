@@ -123,3 +123,19 @@
     INPUT_SYS_CURRENT_COMMAND.L                                      tables=1 fields=20
     obj_char_game_scene_char_LP.input_sys_cache                      tables=1 fields=20
     INPUT_SYS_CURRENT_COMMAND.R                                      tables=1 fields=20
+[frame] loop 24.49ms update 23.49ms(gc 1.01ms) draw 0.66ms present 0.34ms
+[frame] loop 16.39ms update 15.45ms(gc 1.00ms) draw 0.59ms present 0.35ms
+[rollback test] frame=600 verified=597 fail=0
+[frame] loop 17.21ms update 16.17ms(gc 1.02ms) draw 0.73ms present 0.32ms
+[frame] loop 20.75ms update 19.84ms(gc 1.00ms) draw 0.60ms present 0.31ms
+[frame] loop 16.35ms update 15.40ms(gc 1.00ms) draw 0.63ms present 0.32ms
+[frame] loop 17.78ms update 16.79ms(gc 1.00ms) draw 0.69ms present 0.30ms
+[frame] loop 19.27ms update 18.34ms(gc 1.00ms) draw 0.59ms present 0.34ms
+[rollback test] frame=1200 verified=1197 fail=0
+[frame] loop 16.46ms update 15.55ms(gc 1.01ms) draw 0.58ms present 0.33ms
+[frame] loop 17.98ms update 17.13ms(gc 1.01ms) draw 0.56ms present 0.30ms
+[rollback test] frame=1800 verified=1797 fail=0
+[frame] loop 16.38ms update 15.03ms(gc 1.01ms) draw 0.64ms present 0.71ms
+[frame] loop 16.69ms update 15.75ms(gc 1.00ms) draw 0.62ms present 0.32ms
+[frame] loop 21.35ms update 20.50ms(gc 1.01ms) draw 0.54ms present 0.30ms
+[rollback test] frame=2400 verified=2397 fail=0

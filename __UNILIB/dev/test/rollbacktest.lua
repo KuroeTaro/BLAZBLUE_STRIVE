@@ -3,17 +3,55 @@
 -- 触发: DEV_MODE=1 NETWORK_ROLLBACK_TEST=1
 --   可选: NETWORK_VERIFY_ROLLBACK=3(回滚深度) NETWORK_UDP_FUZZ_FRAMES=3000(帧数)
 --         NETWORK_UDP_FUZZ_SEED=0
+--         NETWORK_WALLBREAK_EVERY=300(每 300 帧强制碎一次墙, 0 = 不碎)
 -- 退出码: 0 = 全部一致, 1 = 有不一致, 2 = 运行时错误
 local boot
 local orig_core = nil
 local in_step = false
 local done = false
+local wallbreak_every = tonumber(os.getenv("NETWORK_WALLBREAK_EVERY") or "") or 0
+local wallbreak_count = 0
+-- 强制碎墙: 在仿真帧内部按帧号触发(原始推进和回滚重算都会走到这里, 结果确定)
+-- 奇数次 L 打 R 碎右墙, 偶数次 R 打 L 碎左墙
+local function maybe_wallbreak()
+    if wallbreak_every <= 0 then
+        return
+    end
+    local frame = UNILIB._global.SIMULATION.frame
+    if frame < wallbreak_every or frame % wallbreak_every ~= 0 then
+        return
+    end
+    local stage = obj_stage_game_scene_main
+    if stage == nil or stage["state"] == "wallbreak"
+    or #stage["wallbreak_active_application_table"] > 0 then
+        return
+    end
+    local k = frame / wallbreak_every
+    local L = obj_char_game_scene_char_LP
+    local R = obj_char_game_scene_char_RP
+    if k % 2 == 1 then
+        common_game_scene_apply_wallbreak(L,R,1)
+    else
+        common_game_scene_apply_wallbreak(R,L,-1)
+    end
+    if not UNILIB._global.SIMULATION.resimulating then
+        wallbreak_count = wallbreak_count + 1
+        print(string.format("[rollback test] wallbreak #%d at frame %d (%s)",
+            wallbreak_count, frame, (k % 2 == 1) and "L->R right wall" or "R->L left wall"))
+    end
+end
 local function finish(code)
     if done then
         return
     end
     done = true
     local fail = UNI_LIB.match.verify_summary()
+    if wallbreak_every > 0 then
+        print(string.format("[rollback test] wallbreaks=%d", wallbreak_count))
+        if wallbreak_count == 0 and code == nil then
+            code = 1
+        end
+    end
     if code == nil then
         code = (fail > 0) and 1 or 0
     end
@@ -60,6 +98,7 @@ function boot()
         -- network_step / 重算内部再调用时(in_step)直接走原函数
         update_game_scene_core = function()
             if in_step then
+                maybe_wallbreak()
                 return orig_core()
             end
             if done then
@@ -74,7 +113,7 @@ function boot()
             end
         end
     end
-    print(string.format("[rollback test] boot ok depth=%d frames=%d seed=%d",
-        opts.verify_rollback, opts.fuzz_frames, opts.fuzz_seed or 0))
+    print(string.format("[rollback test] boot ok depth=%d frames=%d seed=%d wallbreak_every=%d",
+        opts.verify_rollback, opts.fuzz_frames, opts.fuzz_seed or 0, wallbreak_every))
 end
 return { boot = boot }
