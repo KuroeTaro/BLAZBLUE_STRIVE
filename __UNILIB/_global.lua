@@ -58,6 +58,7 @@ end
 -- 模拟和网络
 G.SIMULATION = {}
 G.NETWORK = {}
+G.MATCH = {}
 G.init_simulation = function()
 	G.SIMULATION.frame = 0
 	G.SIMULATION.input = {L = {}, R = {}}
@@ -89,5 +90,75 @@ G.init_network = function()
 	G.NETWORK.root_object_names = {}
 	G.NETWORK.root_scalar_names = {"SCENE_TIMER","obj_stage_game_scene_mid_collision_anchor"}
 	G.NETWORK.ready = false
+end
+G.init_match = function()
+	G.MATCH.NETWORK_OPTIONS = {
+		side = os.getenv("NETWORK_UDP_SIDE") or "L",
+		bind = os.getenv("NETWORK_UDP_BIND") or "0.0.0.0:28961",
+		peer = os.getenv("NETWORK_UDP_PEER"),
+		log = os.getenv("NETWORK_UDP_LOG") == "1",
+		latency_ms = tonumber(os.getenv("NETWORK_UDP_LATENCY_MS") or "0") or 0,
+		bot = os.getenv("NETWORK_UDP_BOT") == "1",
+		session_id = tonumber(os.getenv("NETWORK_UDP_SESSION") or "0") or 0,
+		snap_window = tonumber(os.getenv("NETWORK_SNAP_WINDOW") or "") or 10,
+		hashcheck = os.getenv("NETWORK_UDP_HASHCHECK") == "1",
+		no_catchup = os.getenv("NETWORK_NO_CATCHUP") == "1",
+	}
+	G.MATCH.NETWORK_PRESENTATION_PREFIX = {
+		"obj_HUD_game_scene_",
+		"obj_annoucer_game_scene_",
+		"obj_UI_game_scene_"
+	}
+	G.MATCH.NETWORK_PROJECTILE_TABLES = {
+		"projectile_front_table",
+		"projectile_back_table",
+		"projectile_burst_RC_table"
+	}
+	G.MATCH.NETWORK_VFX_TABLES =  {
+		"VFX_HUD_table",
+		"VFX_hit_front_table",
+		"VFX_hit_back_table",
+		"VFX_status_front_table",
+		"VFX_status_back_table",
+		"VFX_common_front_table",
+		"VFX_common_back_table",
+		"VFX_black_overlay_table"
+	}
+	G.MATCH.NETWORK_CONTAINER_KEYS = {
+		projectile_front_table = true,
+		projectile_back_table = true,
+		projectile_burst_RC_table = true,
+		VFX_HUD_table = true,
+		VFX_status_front_table = true,
+		VFX_status_back_table = true,
+		VFX_common_front_table = true,
+		VFX_common_back_table = true,
+		VFX_hit_front_table = true,
+		VFX_hit_back_table = true,
+		VFX_black_overlay_table = true
+	}
+	G.MATCH.NETWORK_REF_LIST_KEYS = {
+		-- 应用队列现在是纯数据命令(见 network/commands.lua), 不再按引用数组处理
+	}
+	G.MATCH.NETWORK_HASH_IGNORE = {
+		-- 目前只是测试阶段之后要改 要从根据双方角色从文件获取 获取哪个字段不用参与修正
+		-- 纯视觉字段: 只影响绘制, 不参与判定, 不进 hash(否则两边绘制参数不同会误报 desync)
+		shot_sys_oroboros_aim_r = true, -- oroboros 旋转角度
+		shot_sys_reticle = true,        -- 准星随机初始位置
+		basic_prop_cache = true,        -- 绘制用的插值坐标缓存(非判定状态)
+		-- oroboros 链条锚点: 由准星(随机初始位置)算出的绘制坐标
+		shot_sys_oroboros_front = true,
+		shot_sys_oroboros_mid = true,
+		shot_sys_oroboros_back = true,
+		-- 动画引用表(名字不以 _animation 结尾, 之前没被 behavior 规则排除)
+		shot_sys_oroboros_animation_table = true,
+		shot_sys_reticle_animation_table = true,
+		-- VFX 生成位置(视觉), 由 VFX 随机/位置推导, 不参与判定
+		hit_VFX_dynamic_spawn_pos = true,
+	}
+	G.MATCH.NETWORK_LINK_RECONNECT_AFTER = 1.0   -- 秒: 超过这么久没收到包 -> 判定对方掉线
+	G.MATCH.NETWORK_LINK_TIMEOUT_AFTER = 7.0     -- 秒: 尝试重连 7s 仍没恢复 -> 判定超时断连
+	G.MATCH.NETWORK_LINK_TIMEOUT_HOLD = 2.0      -- 秒: 超时提示(已断连)显示 2s -> 自动离开场景
+	G.MATCH.NETWORK_LINK = {state = "connected", since = 0, timeout_at = nil}
 end
 UNILIB._global = G

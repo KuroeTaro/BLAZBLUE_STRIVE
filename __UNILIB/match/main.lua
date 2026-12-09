@@ -1319,7 +1319,7 @@ function update_game_scene_network_poll()
     UNILIB._global.NETWORK.net:apply_to(UNILIB._global.SIMULATION.input, UNILIB._global.NETWORK.net.remote_side)
 end
 -- 装配: session 是编排层, 允许单向依赖 simulation/replay/state
-local S = {
+local M = {
     scene_preset = network_scene_preset,
     update = network_update,
     poll = network_poll,
@@ -1333,4 +1333,4 @@ local S = {
     audit_world = network_audit_world,
     side_char = network_side_char,
 }
-return S
+return M

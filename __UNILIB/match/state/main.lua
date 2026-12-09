@@ -9,7 +9,7 @@ local M = {}
 --   应用队列(装闭包)                 -> 浅拷贝数组(元素按引用)
 local state_bit = require("bit")
 local HASH_SEED = 2166136261
-local NETWORK_CONTAINER_KEYS = {
+NETWORK_CONTAINER_KEYS = {
     projectile_front_table = true,
     projectile_back_table = true,
     projectile_burst_RC_table = true,
@@ -22,10 +22,10 @@ local NETWORK_CONTAINER_KEYS = {
     VFX_hit_back_table = true,
     VFX_black_overlay_table = true
 }
-local NETWORK_REF_LIST_KEYS = {
+NETWORK_REF_LIST_KEYS = {
     -- 应用队列现在是纯数据命令(见 network/commands.lua), 不再按引用数组处理
 }
-local NETWORK_HASH_IGNORE = {
+NETWORK_HASH_IGNORE = {
     -- 目前只是测试阶段之后要改 要从根据双方角色从文件获取 获取哪个字段不用参与修正
     -- 纯视觉字段: 只影响绘制, 不参与判定, 不进 hash(否则两边绘制参数不同会误报 desync)
     shot_sys_oroboros_aim_r = true, -- oroboros 旋转角度
