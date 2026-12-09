@@ -180,6 +180,7 @@ function love.update()
 	end
 end
 function love.draw()
+	if UNILIB._global.MATCH and UNILIB._global.MATCH.NETWORK_OPTIONS and UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then return end
 	love.graphics.clear(7/255,19/255,31/255,1)
 	current_draw_block()
 	if UNILIB._global.DEV_MODE and DEV_DEBUG_INFO_SHOWS then

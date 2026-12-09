@@ -539,6 +539,10 @@ function network_step()
             love.filesystem.write("framehash_" .. tostring(side) .. ".txt",
                 table.concat(UNILIB._global.NETWORK.framehash,"\n"))
         end
+        local cov = UNILIB.match.simulation.input.fuzz_coverage and UNILIB.match.simulation.input.fuzz_coverage[side] or {}
+        local cov_n = 0
+        for _ in pairs(cov) do cov_n = cov_n + 1 end
+        print("[fuzz] coverage=" .. tostring(cov_n))
         local st = UNILIB._global.NETWORK.net and UNILIB._global.NETWORK.net.stats or {}
         print(string.format("[fuzz] side=%s frames=%d sent=%d recv=%d bad=%d rollbacks=%d dropped=%d dup=%d",
             tostring(side), frame, st.sent or 0, st.recv or 0, st.bad or 0,

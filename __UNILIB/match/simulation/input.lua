@@ -19,6 +19,78 @@ local function input_fuzz_bits(side,frame)
 end
 
 local input_table_to_bits
+local FUZZ_PATTERNS = {
+    {"idle", {{8,"n"}}}, {"walk_f", {{12,"f"}}}, {"walk_b", {{12,"b"}}},
+    {"crouch", {{8,"d"}}}, {"jump", {{12,"u"}}},
+    {"P", {{5,"n",{"P"}}}}, {"S", {{5,"n",{"S"}}}}, {"H", {{6,"n",{"H"}}}},
+    {"K", {{6,"n",{"K"}}}}, {"SP", {{8,"n",{"SP"}}}},
+    {"Launcher", {{7,"n",{"Launcher"}}}}, {"throw", {{6,"b",{"P"}}}},
+    {"dash", {{8,"f",{"dash"}}}}, {"RC", {{6,"n",{"RC"}}}},
+    {"burst", {{6,"n",{"burst"}}}}, {"UA", {{6,"n",{"UA"}}}},
+    {"236P", {{3,"d"},{2,"df"},{2,"f"},{4,"f",{"P"}}}},
+    {"214P", {{3,"d"},{2,"db"},{2,"b"},{4,"b",{"P"}}}},
+    {"623P", {{3,"f"},{2,"df"},{2,"d"},{4,"d",{"P"}}}},
+    {"236S", {{3,"d"},{2,"df"},{2,"f"},{4,"f",{"S"}}}},
+    {"236H", {{3,"d"},{2,"df"},{2,"f"},{4,"f",{"H"}}}},
+    {"214S", {{3,"d"},{2,"db"},{2,"b"},{4,"b",{"S"}}}},
+    {"214H", {{3,"d"},{2,"db"},{2,"b"},{4,"b",{"H"}}}},
+    {"22P", {{3,"d"},{2,"n"},{4,"d",{"P"}}}},
+    {"jump_P", {{8,"u"},{4,"n",{"P"}}}},
+    {"air_dash", {{8,"u"},{4,"f",{"dash"}}}},
+}
+local FUZZ_DIR = {u = 1, d = 2, l = 4, r = 8}
+local FUZZ_BTN = {P = 16, S = 32, H = 64, K = 128, SP = 256, Launcher = 512,
+    back = 1024, RC = 4096, dash = 8192, burst = 16384, UA = 32768}
+local FUZZ_BAG = {L = {}, R = {}}
+local FUZZ_PLAN = {}
+local FUZZ_RNG = {}
+local FUZZ_COVERAGE = {L = {}, R = {}}
+local function fuzz_rand(side)
+    local v = FUZZ_RNG[side] or ((side == "L") and 0x13572468 or 0x24681357)
+    v = (v * 1103515245 + 12345) % 2147483648
+    FUZZ_RNG[side] = v
+    return v / 2147483648
+end
+local function fuzz_dir_bits(side,dir)
+    if dir == "f" then return (side == "L") and 8 or 4 end
+    if dir == "b" then return (side == "L") and 4 or 8 end
+    local bits = 0
+    for c in dir:gmatch(".") do
+        if c == "f" then bits = bits + ((side == "L") and 8 or 4)
+        elseif c == "b" then bits = bits + ((side == "L") and 4 or 8)
+        else bits = bits + (FUZZ_DIR[c] or 0) end
+    end
+    return bits
+end
+local function fuzz_next_plan(side)
+    if #FUZZ_BAG[side] == 0 then
+        for i = 1,#FUZZ_PATTERNS do FUZZ_BAG[side][i] = i end
+        for i = #FUZZ_BAG[side],2,-1 do
+            local j = 1 + math.floor(fuzz_rand(side) * i)
+            FUZZ_BAG[side][i],FUZZ_BAG[side][j] = FUZZ_BAG[side][j],FUZZ_BAG[side][i]
+        end
+    end
+    local idx = table.remove(FUZZ_BAG[side])
+    local pat = FUZZ_PATTERNS[idx]
+    FUZZ_COVERAGE[side][pat[1]] = true
+    return {steps = pat[2], step = 1, left = pat[2][1][1]}
+end
+local function input_fuzz_pattern_bits(side,frame)
+    local plan = FUZZ_PLAN[side]
+    if plan == nil or plan.step > #plan.steps then
+        plan = fuzz_next_plan(side)
+        FUZZ_PLAN[side] = plan
+    end
+    local st = plan.steps[plan.step]
+    local bits = fuzz_dir_bits(side,st[2])
+    if st[3] then for _,b in ipairs(st[3]) do bits = bits + (FUZZ_BTN[b] or 0) end end
+    plan.left = plan.left - 1
+    if plan.left <= 0 then
+        plan.step = plan.step + 1
+        if plan.step <= #plan.steps then plan.left = plan.steps[plan.step][1] end
+    end
+    return bits
+end
 local input_bits_to_table
 local input_bot_bits
 local input_trace_push
@@ -116,6 +188,11 @@ function input_current_bits(side)
     return input_table_to_bits(INPUT_SYS_CURRENT_COMMAND[side])
 end
 function input_sample_local(side,frame)
+    if UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
+        local bits = input_fuzz_pattern_bits(side,frame)
+        UNILIB._global.SIMULATION.input[side][frame] = bits
+        return bits
+    end
     if UNILIB._global.MATCH.NETWORK_OPTIONS.bot ~= nil then
         local bits = input_bot_bits(side,frame)
         UNILIB._global.SIMULATION.input[side][frame] = bits
@@ -183,6 +260,7 @@ function dump_input_trace()
     return true
 end
 local I = {
+    fuzz_coverage = FUZZ_COVERAGE,
     clear = input_clear,
     set = input_set,
     get = input_get,
