@@ -348,6 +348,15 @@ function update_game_scene_round_annoucer_ease_out()
         update_game_scene_round_annoucer_ease_out_online()
     end
 end
+-- network_update
+-- 要warp一层的原因
+-- update_game_scene_network会被清除
+function update_game_scene_network()
+    return new_update_block_network()
+end
+function update_game_scene_network_poll()
+    return new_update_block_network_poll()
+end
 -- main_update
 -- 本地对战录制: 首帧启动 replay, 之后把本帧输入交给 replay
 function game_scene_replay_match_update()

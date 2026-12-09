@@ -83,6 +83,8 @@ local network_hash_roots
 local network_scene_preset
 local network_audit_world
 local network_net_start_from_env
+local create_update_block_network
+local create_update_block_network_poll
 function network_build_roots()
     local names = {}
     local function add(name)
@@ -1081,200 +1083,198 @@ function network_net_start_from_env()
 end
 -- 接口
 -- 之后需要改写成create_update_block_network/poll
-function update_game_scene_network()
-    if UNILIB._global.NETWORK.net == nil or UNILIB._global.NETWORK.net.state ~= "ready" then
-        network_step()
-        return
-    end
-    -- 断线状态机只对真实联机生效(自检/回放没有真实对端)
-    if not UNILIB._global.NETWORK.online then
-        network_step_with_catchup()
-        return
-    end
-    local now = love.timer.getTime()
-    local link = UNILIB._global.MATCH.NETWORK_LINK
-
-    -- HUD ease_in 播完再冻结仿真; ease_out 播完再恢复推进
-    if link.pending_freeze then
-        if UNILIB._global.NETWORK.net:silent_time(now) <= UNILIB._global.MATCH.NETWORK_LINK_RECONNECT_AFTER then
-            -- 动画还没播完对方就回来了: 取消冻结, 走恢复流程
-            link.pending_freeze = false
-            link.state = "connected"
-            link.since = 0
-            link.pending_resume = true
+function new_update_block_network()
+    local res = function()
+        if UNILIB._global.NETWORK.net == nil or UNILIB._global.NETWORK.net.state ~= "ready" then
+            network_step()
             return
         end
-        if (now - link.since) > UNILIB._global.MATCH.NETWORK_LINK_TIMEOUT_AFTER then
-            link.pending_freeze = false
+        -- 断线状态机只对真实联机生效(自检/回放没有真实对端)
+        if not UNILIB._global.NETWORK.online then
+            network_step_with_catchup()
+            return
+        end
+        local now = love.timer.getTime()
+        local link = UNILIB._global.MATCH.NETWORK_LINK
+        -- HUD ease_in 播完再冻结仿真; ease_out 播完再恢复推进
+        if link.pending_freeze then
+            if UNILIB._global.NETWORK.net:silent_time(now) <= UNILIB._global.MATCH.NETWORK_LINK_RECONNECT_AFTER then
+                -- 动画还没播完对方就回来了: 取消冻结, 走恢复流程
+                link.pending_freeze = false
+                link.state = "connected"
+                link.since = 0
+                link.pending_resume = true
+                return
+            end
+            if (now - link.since) > UNILIB._global.MATCH.NETWORK_LINK_TIMEOUT_AFTER then
+                link.pending_freeze = false
+                link.state = "timeout"
+                link.timeout_at = nil
+                return
+            end
+            network_step_with_catchup()
+            if not network_hud_log_is_animating() then
+                link.pending_freeze = false
+                if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
+                    print("[net] HUD ease_in 完成, 冻结仿真")
+                end
+            end
+            return
+        end
+        if link.pending_resume then
+            network_poll_only()
+            if not network_hud_log_is_animating() then
+                link.pending_resume = false
+                if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
+                    print("[net] HUD ease_out 完成, 恢复仿真")
+                end
+            end
+            return
+        end
+        -- 重同步期间对方彻底没声了就不能一直黑屏等: 按超时断连处理
+        if network_link_is_resyncing()
+        and UNILIB._global.NETWORK.net:silent_time(now) > UNILIB._global.MATCH.NETWORK_LINK_TIMEOUT_AFTER then
             link.state = "timeout"
             link.timeout_at = nil
+            if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
+                print("[net] 重同步超时: 对方无响应")
+            end
             return
         end
-        network_step_with_catchup()
-        if not network_hud_log_is_animating() then
-            link.pending_freeze = false
-            if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
-                print("[net] HUD ease_in 完成, 冻结仿真")
+        -- 全量重同步: 不停地向对方要输入日志
+        if link.state == "requesting_full" then
+            network_poll_only()
+            if link.last_req == nil or (now - link.last_req) > 0.3 then
+                link.last_req = now
+                network_resync_send_reset_req()
             end
+            return
         end
-        return
-    end
-    if link.pending_resume then
-        network_poll_only()
-        if not network_hud_log_is_animating() then
-            link.pending_resume = false
-            if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
-                print("[net] HUD ease_out 完成, 恢复仿真")
-            end
-        end
-        return
-    end
-
-    -- 重同步期间对方彻底没声了就不能一直黑屏等: 按超时断连处理
-    if network_link_is_resyncing()
-    and UNILIB._global.NETWORK.net:silent_time(now) > UNILIB._global.MATCH.NETWORK_LINK_TIMEOUT_AFTER then
-        link.state = "timeout"
-        link.timeout_at = nil
-        if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
-            print("[net] 重同步超时: 对方无响应")
-        end
-        return
-    end
-
-    -- 全量重同步: 不停地向对方要输入日志
-    if link.state == "requesting_full" then
-        network_poll_only()
-        if link.last_req == nil or (now - link.last_req) > 0.3 then
-            link.last_req = now
-            network_resync_send_reset_req()
-        end
-        return
-    end
-
-    -- 全量重同步: 我方作为发送方, 冻结并把输入日志发过去
-    if link.state == "serving_full" then
-        network_poll_only()
-        if link.last_full_send == nil or (now - link.last_full_send) > 0.4 then
-            link.last_full_send = now
-            local to = link.full_to or 0
-            local f = 1
-            while f <= to do
-                local last = math.min(to, f + RESYNC_FULL_BATCH - 1)
-                local entries = {}
-                for k = f,last do
-                    entries[#entries + 1] = UNILIB._global.NETWORK.used_bits[k] or {0,0}
+        -- 全量重同步: 我方作为发送方, 冻结并把输入日志发过去
+        if link.state == "serving_full" then
+            network_poll_only()
+            if link.last_full_send == nil or (now - link.last_full_send) > 0.4 then
+                link.last_full_send = now
+                local to = link.full_to or 0
+                local f = 1
+                while f <= to do
+                    local last = math.min(to, f + RESYNC_FULL_BATCH - 1)
+                    local entries = {}
+                    for k = f,last do
+                        entries[#entries + 1] = UNILIB._global.NETWORK.used_bits[k] or {0,0}
+                    end
+                    local pkt = protocol.pkt_resync_reset(UNILIB._global.NETWORK.net:next_seq(), f - 1, to, entries)
+                    network_send_pkt(pkt)
+                    network_send_pkt(pkt)
+                    f = last + 1
                 end
-                local pkt = protocol.pkt_resync_reset(UNILIB._global.NETWORK.net:next_seq(), f - 1, to, entries)
-                network_send_pkt(pkt)
-                network_send_pkt(pkt)
-                f = last + 1
             end
+            return
         end
-        return
-    end
-
-    -- 全量重同步: 从第 0 帧用对方输入重算
-    if link.state == "replaying_full" then
-        network_poll_only()
-        local target = link.full_to or UNILIB._global.SIMULATION.frame
-        local n = 0
-        while UNILIB._global.SIMULATION.frame < target do
-            local nf = UNILIB._global.SIMULATION.frame + 1
-            local b = link.full_log and link.full_log[nf]
-            if b == nil then
-                break
+        -- 全量重同步: 从第 0 帧用对方输入重算
+        if link.state == "replaying_full" then
+            network_poll_only()
+            local target = link.full_to or UNILIB._global.SIMULATION.frame
+            local n = 0
+            while UNILIB._global.SIMULATION.frame < target do
+                local nf = UNILIB._global.SIMULATION.frame + 1
+                local b = link.full_log and link.full_log[nf]
+                if b == nil then
+                    break
+                end
+                UNILIB._global.SIMULATION.input["L"][nf] = b[1]
+                UNILIB._global.SIMULATION.input["R"][nf] = b[2]
+                network_step()
+                n = n + 1
             end
-            UNILIB._global.SIMULATION.input["L"][nf] = b[1]
-            UNILIB._global.SIMULATION.input["R"][nf] = b[2]
-            network_step()
-            n = n + 1
+            if UNILIB._global.SIMULATION.frame >= target then
+                link.state = "connected"
+                link.since = 0
+                link.pending_resume = true
+                link.full_log = nil
+                link.replay_started = nil
+                -- 对齐后清掉网络层遗留的帧号/回滚请求, 避免立刻又触发回滚
+                UNILIB._global.NETWORK.net:set_frame(UNILIB._global.SIMULATION.frame)
+                UNILIB._global.NETWORK.net.remote_max = UNILIB._global.SIMULATION.frame
+                UNILIB._global.NETWORK.net.rollback_frame = nil
+                network_send_pkt(protocol.pkt_resync_ack(UNILIB._global.NETWORK.net:next_seq(), UNILIB._global.SIMULATION.frame))
+                print(string.format("[net] 全量重同步完成: 帧 %d", UNILIB._global.SIMULATION.frame))
+            end
+            return
         end
-        if UNILIB._global.SIMULATION.frame >= target then
-            link.state = "connected"
-            link.since = 0
-            link.pending_resume = true
-            link.full_log = nil
-            link.replay_started = nil
-            -- 对齐后清掉网络层遗留的帧号/回滚请求, 避免立刻又触发回滚
-            UNILIB._global.NETWORK.net:set_frame(UNILIB._global.SIMULATION.frame)
-            UNILIB._global.NETWORK.net.remote_max = UNILIB._global.SIMULATION.frame
-            UNILIB._global.NETWORK.net.rollback_frame = nil
-            network_send_pkt(protocol.pkt_resync_ack(UNILIB._global.NETWORK.net:next_seq(), UNILIB._global.SIMULATION.frame))
-            print(string.format("[net] 全量重同步完成: 帧 %d", UNILIB._global.SIMULATION.frame))
+        -- 重同步中: 用收到的输入逐帧重算, 追平后恢复
+        if link.state == "resyncing" then
+            network_poll_only()
+            local target = link.target or UNILIB._global.SIMULATION.frame
+            local n = 0
+            while UNILIB._global.SIMULATION.frame < target do
+                network_step()
+                n = n + 1
+            end
+            if UNILIB._global.SIMULATION.frame >= target then
+                link.state = "connected"
+                link.since = 0
+                link.pending_resume = true
+                link.serve = nil
+                network_send_pkt(protocol.pkt_resync_ack(UNILIB._global.NETWORK.net:next_seq(), UNILIB._global.SIMULATION.frame))
+                print(string.format("[net] resync 完成: 追到帧 %d", UNILIB._global.SIMULATION.frame))
+            end
+            return
         end
-        return
-    end
-
-    -- 重同步中: 用收到的输入逐帧重算, 追平后恢复
-    if link.state == "resyncing" then
+        if link.state == "connected" then
+            if UNILIB._global.NETWORK.net:silent_time(now) > UNILIB._global.MATCH.NETWORK_LINK_RECONNECT_AFTER then
+                link.state = "reconnecting"
+                link.since = now
+                link.last_req = nil
+                link.pending_freeze = true
+                if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
+                    print("[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结")
+                end
+                return
+            end
+            -- 预测超过 9 帧就停住等真实包(收到后走回滚), 不再继续预测
+            if UNILIB._global.SIMULATION.frame - (UNILIB._global.NETWORK.net.remote_max or 0) > 9 then
+                return
+            end
+            network_step_with_catchup()
+            return
+        end
+        -- 断线中: 冻结仿真, 只收包
         network_poll_only()
-        local target = link.target or UNILIB._global.SIMULATION.frame
-        local n = 0
-        while UNILIB._global.SIMULATION.frame < target do
-            network_step()
-            n = n + 1
+        if link.state == "timeout" then
+            -- 断连提示显示完再开始计时(之后由 main_online 决定何时离开场景)
+            if link.timeout_at == nil and not network_hud_log_is_animating() then
+                link.timeout_at = now
+            end
+            return
         end
-        if UNILIB._global.SIMULATION.frame >= target then
-            link.state = "connected"
-            link.since = 0
-            link.pending_resume = true
-            link.serve = nil
-            network_send_pkt(protocol.pkt_resync_ack(UNILIB._global.NETWORK.net:next_seq(), UNILIB._global.SIMULATION.frame))
-            print(string.format("[net] resync 完成: 追到帧 %d", UNILIB._global.SIMULATION.frame))
+        -- 对方回来了: 立刻发对齐请求(同帧会直接 ACK 回到 connected)
+        if link.last_req == nil or (now - link.last_req) > 0.25 then
+            link.last_req = now
+            network_resync_send_req()
         end
-        return
-    end
-
-    if link.state == "connected" then
-        if UNILIB._global.NETWORK.net:silent_time(now) > UNILIB._global.MATCH.NETWORK_LINK_RECONNECT_AFTER then
-            link.state = "reconnecting"
-            link.since = now
-            link.last_req = nil
-            link.pending_freeze = true
+        network_resync_pump_serve()
+        if (now - link.since) > UNILIB._global.MATCH.NETWORK_LINK_TIMEOUT_AFTER then
+            link.state = "timeout"
+            link.timeout_at = nil
             if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
-                print("[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结")
+                print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))
             end
-            return
-        end
-        -- 预测超过 9 帧就停住等真实包(收到后走回滚), 不再继续预测
-        if UNILIB._global.SIMULATION.frame - (UNILIB._global.NETWORK.net.remote_max or 0) > 9 then
-            return
-        end
-        network_step_with_catchup()
-        return
-    end
-
-    -- 断线中: 冻结仿真, 只收包
-    network_poll_only()
-    if link.state == "timeout" then
-        -- 断连提示显示完再开始计时(之后由 main_online 决定何时离开场景)
-        if link.timeout_at == nil and not network_hud_log_is_animating() then
-            link.timeout_at = now
-        end
-        return
-    end
-    -- 对方回来了: 立刻发对齐请求(同帧会直接 ACK 回到 connected)
-    if link.last_req == nil or (now - link.last_req) > 0.25 then
-        link.last_req = now
-        network_resync_send_req()
-    end
-    network_resync_pump_serve()
-    if (now - link.since) > UNILIB._global.MATCH.NETWORK_LINK_TIMEOUT_AFTER then
-        link.state = "timeout"
-        link.timeout_at = nil
-        if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
-            print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))
         end
     end
+    return res
 end
-function update_game_scene_network_poll()
-    -- 只收包/推进握手, 不推进仿真(黑屏/暂停阶段用)
-    if UNILIB._global.NETWORK.net == nil then
-        return
+function new_update_block_network_poll()
+    local res = function()
+        -- 只收包/推进握手, 不推进仿真(黑屏/暂停阶段用)
+        if UNILIB._global.NETWORK.net == nil then
+            return
+        end
+        local now = love.timer.getTime()
+        UNILIB._global.NETWORK.net:update(now)
+        UNILIB._global.NETWORK.net:apply_to(UNILIB._global.SIMULATION.input, UNILIB._global.NETWORK.net.remote_side)
     end
-    local now = love.timer.getTime()
-    UNILIB._global.NETWORK.net:update(now)
-    UNILIB._global.NETWORK.net:apply_to(UNILIB._global.SIMULATION.input, UNILIB._global.NETWORK.net.remote_side)
+    return res
 end
 -- 装配: session 是编排层, 允许单向依赖 simulation/replay/state
 local M = {
@@ -1290,5 +1290,7 @@ local M = {
     count_vfx = network_count_vfx,
     audit_world = network_audit_world,
     side_char = network_side_char,
+    new_update_block_network = new_update_block_network,
+    new_update_block_network_poll = new_update_block_network_poll
 }
 return M

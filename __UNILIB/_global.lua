@@ -161,6 +161,7 @@ G.init_match = function()
 	G.MATCH.NETWORK_LINK_TIMEOUT_HOLD = 2.0      -- 秒: 超时提示(已断连)显示 2s -> 自动离开场景
 	G.MATCH.NETWORK_LINK = {state = "connected", since = 0, timeout_at = nil}
 end
+G.init_simulation()
+G.init_network()
 G.init_match()
-
 UNILIB._global = G
