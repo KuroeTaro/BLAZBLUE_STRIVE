@@ -347,6 +347,23 @@ function network_hash_snapshot(world)
     if world.rng ~= nil and world.rng.sim ~= nil then
         h = STATE.hash_mix(h,world.rng.sim)
     end
+    if world.rng ~= nil and world.rng.fx ~= nil then
+        h = STATE.hash_mix(h,world.rng.fx)
+    end
+    if world.side_rng ~= nil then
+        for _,side in ipairs({"L","R"}) do
+            local rng = world.side_rng[side]
+            if rng ~= nil then
+                local keys = {}
+                for k in pairs(rng) do keys[#keys + 1] = k end
+                table.sort(keys)
+                for _,k in ipairs(keys) do
+                    h = STATE.hash_string(h,tostring(k))
+                    h = STATE.hash_number(h,rng[k])
+                end
+            end
+        end
+    end
     return h
 end
 function network_hash_world()
