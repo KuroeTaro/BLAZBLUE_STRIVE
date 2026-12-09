@@ -5,6 +5,19 @@ end
 -- 按帧号索引的输入缓冲: 20 条指令压成 20 bit
 -- 输入只允许从 UNILIB._global.SIMULATION.input[side][frame] 读, 仿真内部不再读键盘
 local input_bit = require("bit")
+local function input_fuzz_bits(side,frame)
+    local cfg = UNILIB._global.MATCH.NETWORK_OPTIONS
+    local seed = (cfg and cfg.fuzz_seed or 0) + ((side == "L") and 0x13572468 or 0x24681357)
+    local h = (frame * 1103515245 + seed) % 2147483648
+    if h < 0 then h = -h end
+    local r = h / 2147483648
+    if r < 0.55 then return 0 end
+    if r < 0.68 then return (side == "L") and 8 or 4 end
+    if r < 0.76 then return (side == "L") and 4 or 8 end
+    if r < 0.90 then return ({16,32,64,128,256})[(h % 5) + 1] end
+    return ((side == "L") and 8 or 4) + ({16,32,64,128,256})[(h % 5) + 1]
+end
+
 local input_table_to_bits
 local input_bits_to_table
 local input_bot_bits

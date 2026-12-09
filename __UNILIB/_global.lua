@@ -70,6 +70,8 @@ G.init_match = function()
 		session_id = tonumber(os.getenv("NETWORK_UDP_SESSION") or "0") or 0,
 		snap_window = tonumber(os.getenv("NETWORK_SNAP_WINDOW") or "") or 10,
 		hashcheck = os.getenv("NETWORK_UDP_HASHCHECK") == "1",
+		fuzz = os.getenv("NETWORK_UDP_FUZZ") == "1",
+		fuzz_seed = tonumber(os.getenv("NETWORK_UDP_FUZZ_SEED") or "") or 0,
 		no_catchup = os.getenv("NETWORK_NO_CATCHUP") == "1",
 	}
 	G.MATCH.NETWORK_PRESENTATION_PREFIX = {
