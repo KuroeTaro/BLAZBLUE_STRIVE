@@ -56,41 +56,9 @@ G.game_mode_dev_training_active = function()
     return G.DEV_MODE and G.GAME_MODE == G.GAME_MODE_OFFLINE_TRAINING
 end
 -- 模拟和网络
+G.MATCH = {}
 G.SIMULATION = {}
 G.NETWORK = {}
-G.MATCH = {}
-G.init_simulation = function()
-	G.SIMULATION.frame = 0
-	G.SIMULATION.input = {L = {}, R = {}}
-	G.SIMULATION.input_trace = {}
-	G.SIMULATION.input_use = {}
-	G.SIMULATION.resimulating = false
-	G.SIMULATION.capture_events = false
-	G.SIMULATION.sfx_play_count = 0
-	G.SIMULATION.events_confirmed = 0
-	G.SIMULATION.local_side = "L"
-	G.SIMULATION.remote_side = "R"
-	G.SIMULATION.rng_mode = "fx"
-	G.SIMULATION.sim_rng = nil
-	G.SIMULATION.fx_rng = nil
-end
-G.init_network = function()
-	G.NETWORK.enabled = false
-	G.NETWORK.online = false
-	G.NETWORK.confirmed_frame = 0
-	G.NETWORK.max_snapshot = G.MATCH.NETWORK_OPTIONS.snap_window
-	G.NETWORK.max_rollback = 30
-	G.NETWORK.snapshot = {}
-	G.NETWORK.hash = {}
-	G.NETWORK.root_hash = {}
-	G.NETWORK.used_bits = {}
-	G.NETWORK.initial_snapshot = nil
-	G.NETWORK.rollback_count = 0
-	G.NETWORK.resim_frame_count = 0
-	G.NETWORK.root_object_names = {}
-	G.NETWORK.root_scalar_names = {"SCENE_TIMER","obj_stage_game_scene_mid_collision_anchor"}
-	G.NETWORK.ready = false
-end
 G.init_match = function()
 	G.MATCH.NETWORK_OPTIONS = {
 		side = os.getenv("NETWORK_UDP_SIDE") or "L",
@@ -161,7 +129,39 @@ G.init_match = function()
 	G.MATCH.NETWORK_LINK_TIMEOUT_HOLD = 2.0      -- 秒: 超时提示(已断连)显示 2s -> 自动离开场景
 	G.MATCH.NETWORK_LINK = {state = "connected", since = 0, timeout_at = nil}
 end
-G.init_simulation()
+G.init_simulation = function()
+	G.SIMULATION.frame = 0
+	G.SIMULATION.input = {L = {}, R = {}}
+	G.SIMULATION.input_trace = {}
+	G.SIMULATION.input_use = {}
+	G.SIMULATION.resimulating = false
+	G.SIMULATION.capture_events = false
+	G.SIMULATION.sfx_play_count = 0
+	G.SIMULATION.events_confirmed = 0
+	G.SIMULATION.local_side = "L"
+	G.SIMULATION.remote_side = "R"
+	G.SIMULATION.rng_mode = "fx"
+	G.SIMULATION.sim_rng = nil
+	G.SIMULATION.fx_rng = nil
+end
+G.init_network = function()
+	G.NETWORK.enabled = false
+	G.NETWORK.online = false
+	G.NETWORK.confirmed_frame = 0
+	G.NETWORK.max_snapshot = G.MATCH.NETWORK_OPTIONS.snap_window
+	G.NETWORK.max_rollback = 30
+	G.NETWORK.snapshot = {}
+	G.NETWORK.hash = {}
+	G.NETWORK.root_hash = {}
+	G.NETWORK.used_bits = {}
+	G.NETWORK.initial_snapshot = nil
+	G.NETWORK.rollback_count = 0
+	G.NETWORK.resim_frame_count = 0
+	G.NETWORK.root_object_names = {}
+	G.NETWORK.root_scalar_names = {"SCENE_TIMER","obj_stage_game_scene_mid_collision_anchor"}
+	G.NETWORK.ready = false
+end
 G.init_match()
+G.init_simulation()
 G.init_network()
 UNILIB._global = G
