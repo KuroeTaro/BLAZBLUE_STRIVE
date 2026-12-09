@@ -9,5 +9,6 @@ dev.test = {
     udptest = require("__UNILIB.dev.test.udptest"),
     vfxtest = require("__UNILIB.dev.test.vfxtest"),
     overdrivetest = require("__UNILIB.dev.test.overdrivetest"),
+    rollbacktest = require("__UNILIB.dev.test.rollbacktest"),
 }
 UNI_LIB.dev = dev

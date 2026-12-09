@@ -74,6 +74,13 @@ G.init_match = function()
 		fuzz_seed = tonumber(os.getenv("NETWORK_UDP_FUZZ_SEED") or "") or 0,
 		fuzz_frames = tonumber(os.getenv("NETWORK_UDP_FUZZ_FRAMES") or "") or 0,
 		no_catchup = os.getenv("NETWORK_NO_CATCHUP") == "1",
+		-- 快照方式: "graph"(默认, 身份保持的图快照) / "legacy"(旧的逐字段规则, 留作对照)
+		-- 两端必须用同一种(hash 里 userdata 字段的处理不同)
+		snapshot_mode = os.getenv("NETWORK_SNAPSHOT_MODE") or "graph",
+		-- 开发者校验: >0 时每帧回滚这么多帧再用同样输入重算, 比较前后的全量状态(只在 DEV_MODE 生效)
+		verify_rollback = tonumber(os.getenv("NETWORK_VERIFY_ROLLBACK") or "") or 0,
+		-- VFX 的 draw_sync 在仿真帧末尾执行一次(锁定生成位置, 见 match/main.lua network_sync_vfx_spawn)
+		vfx_sim_sync = os.getenv("NETWORK_VFX_SIM_SYNC") ~= "0",
 	}
 	G.MATCH.NETWORK_PRESENTATION_PREFIX = {
 		"obj_HUD_game_scene_",
@@ -110,6 +117,31 @@ G.init_match = function()
 	}
 	G.MATCH.NETWORK_REF_LIST_KEYS = {
 		-- 应用队列现在是纯数据命令(见 network/commands.lua), 不再按引用数组处理
+	}
+	-- 图快照不进入的 key: 只按引用保存, 不还原内容
+	-- 默认已经排除 behavior key / 冻结表(动画) / 有元表的表;
+	-- 体量很大且运行期不变的资源表可以登记在这里提速(DEV_MODE 第 1 帧会打印各子树体量)
+	G.MATCH.NETWORK_GRAPH_OPAQUE_KEYS = {
+	}
+	-- 回滚校验(NETWORK_VERIFY_ROLLBACK)忽略的 key
+	-- 只放"确实不由仿真决定"的字段, 否则会把真问题藏起来
+	G.MATCH.NETWORK_VERIFY_IGNORE = {
+		-- 仿真里每帧拷贝 obj[1..8], 其中 [1][2] 来自绘制阶段的 logic_graphic_pos_sync,
+		-- 重算期间不跑绘制, 所以这里必然和原始运行不同(纯视觉, 也在 HASH_IGNORE 里)
+		basic_prop_cache = true,
+	}
+	-- 回滚校验比较前先调用的"逻辑 -> 绘制坐标"同步函数(只从仿真状态计算绘制字段, 不改仿真)
+	-- 绘制阶段写的 obj[1][2][3][7] 等字段由它们统一重新计算, 比较时就不会因为"上一次绘制"不同而误报
+	G.MATCH.NETWORK_VERIFY_PRESYNC = {
+		"draw_game_scene_char_LP_logic_graphic_pos_sync",
+		"draw_game_scene_char_RP_logic_graphic_pos_sync",
+	}
+	-- 回滚校验期间统计这些状态字段出现过的值(确认测试真的覆盖到了要测的状态)
+	G.MATCH.NETWORK_VERIFY_TRACE_KEYS = {
+		"state",
+		"shot_sys_state",
+		"shot_sys_reticle_state",
+		"shot_sys_oroboros_state",
 	}
 	G.MATCH.NETWORK_HASH_IGNORE = {
 		-- 目前只是测试阶段之后要改 要从根据双方角色从文件获取 获取哪个字段不用参与修正

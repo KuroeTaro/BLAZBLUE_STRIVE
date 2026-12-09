@@ -85,6 +85,12 @@ local network_audit_world
 local network_net_start_from_env
 local create_update_block_network
 local create_update_block_network_poll
+local network_snapshot_is_graph
+local network_snapshot_world_graph
+local network_wrap_anim_freeze
+local network_verify_rollback
+local network_verify_summary
+local network_sync_vfx_spawn
 function network_build_roots()
     local names = {}
     local function add(name)
@@ -275,6 +281,9 @@ function network_restore_side_rng(side,snap)
     end
 end
 function network_snapshot_world(frame)
+    if network_snapshot_is_graph() then
+        return network_snapshot_world_graph(frame,false)
+    end
     local world = {
         frame = frame,
         objs = {},
@@ -300,6 +309,25 @@ function network_snapshot_world(frame)
     return world
 end
 function network_restore_world(world)
+    if world.mode == "graph" then
+        -- 根对象本身也按身份还原(根被整表替换过也能回来)
+        local names = UNILIB._global.NETWORK.root_object_names
+        for i = 1,#names do
+            local ref = world.root_refs[i]
+            if ref ~= nil then
+                _G[names[i]] = ref
+            end
+        end
+        for name,value in pairs(world.scalars) do
+            _G[name] = value
+        end
+        STATE.graph_restore(world.graph)
+        SIM.rng.restore(world.rng)
+        network_restore_side_rng("L",world.side_rng.L)
+        network_restore_side_rng("R",world.side_rng.R)
+        UNILIB._global.SIMULATION.frame = world.frame
+        return
+    end
     for i = 1,#UNILIB._global.NETWORK.root_object_names do
         local name = UNILIB._global.NETWORK.root_object_names[i]
         local obj = _G[name]
@@ -318,13 +346,75 @@ function network_restore_world(world)
     network_restore_side_rng("R",world.side_rng.R)
     UNILIB._global.SIMULATION.frame = world.frame
 end
+-- 图快照(默认): 根对象 + 所有可达的可变表, 按表身份各存一份浅拷贝(规则见 state/main.lua)
+-- 投物/VFX 容器只是普通的可达表, 不再需要单独的 proj/vfx 快照
+function network_snapshot_is_graph()
+    return UNILIB._global.MATCH.NETWORK_OPTIONS.snapshot_mode ~= "legacy"
+end
+function network_snapshot_world_graph(frame,hash_only)
+    local names = UNILIB._global.NETWORK.root_object_names
+    local world = {
+        frame = frame,
+        mode = "graph",
+        objs = {},
+        objs_hash = {},
+        root_refs = {},
+        scalars = {},
+        proj = {L = {},R = {}}, -- 只为兼容旧 hash/诊断读到的字段形状
+        rng = SIM.rng.snapshot(),
+        side_rng = {}
+    }
+    local roots = {}
+    for i = 1,#names do
+        local obj = _G[names[i]]
+        if type(obj) == "table" then
+            world.root_refs[i] = obj
+            -- 判定 hash 在抓取当时就算好(只反映那一刻的内容), 规则和旧快照一致
+            world.objs_hash[i] = STATE.hash_obj(obj)
+            roots[#roots + 1] = obj
+        end
+    end
+    for i = 1,#UNILIB._global.NETWORK.root_scalar_names do
+        local name = UNILIB._global.NETWORK.root_scalar_names[i]
+        local value = _G[name]
+        world.scalars[name] = value
+        if type(value) == "table" then
+            roots[#roots + 1] = value
+        end
+    end
+    world.side_rng.L = network_snapshot_side_rng("L")
+    world.side_rng.R = network_snapshot_side_rng("R")
+    if hash_only then
+        return world
+    end
+    world.graph = STATE.graph_capture(roots)
+    -- 诊断/旧代码读 world.objs[i] 时才展开成深拷贝视图(只读; 恢复不走这里)
+    setmetatable(world.objs,{__index = function(t,i)
+        local ref = world.root_refs[i]
+        if ref == nil then
+            return nil
+        end
+        local view = STATE.graph_materialize(world.graph,ref)
+        rawset(t,i,view)
+        return view
+    end})
+    return world
+end
 -- 只对快照内容做 hash(不读活对象), 相同内容必然相同 hash
 function network_hash_snapshot(world)
     local h = 2166136261
     for i = 1,#UNILIB._global.NETWORK.root_object_names do
-        local snap = world.objs[i]
-        if snap ~= nil then
-            h = session_bit.tobit(h + STATE.hash_obj(snap) + i)
+        local obj_hash = nil
+        if world.objs_hash ~= nil then
+            obj_hash = world.objs_hash[i]
+        else
+            local snap = world.objs[i]
+            if snap ~= nil then
+                obj_hash = STATE.hash_obj(snap)
+            end
+        end
+        if obj_hash ~= nil then
+            h = session_bit.tobit(h + obj_hash + i)
         end
     end
     -- 必须按固定顺序混合: pairs 顺序在不同进程可能不同, 两个及以上标量时
@@ -367,6 +457,9 @@ function network_hash_snapshot(world)
     return h
 end
 function network_hash_world()
+    if network_snapshot_is_graph() then
+        return network_hash_snapshot(network_snapshot_world_graph(UNILIB._global.SIMULATION.frame,true))
+    end
     return network_hash_snapshot(network_snapshot_world(UNILIB._global.SIMULATION.frame))
 end
 -- VFX: 记录生成帧, 回滚时删掉预测出来的对象
@@ -383,6 +476,32 @@ function network_stamp_vfx(frame)
             end
         end
     end
+end
+-- VFX "首次绘制时锁定位置": 很多 VFX 的 draw_sync 在第一次 draw 时读角色位置, 然后把自己换成空函数.
+-- 这让 VFX 的世界坐标取决于"哪一帧被画到", 而不是"哪一帧生成":
+--   回滚重算 / 追帧(一次 draw 前推进多帧) 时, 生成帧根本没被画, 等到画的时候角色已经走远,
+--   VFX 就锁在了错误的位置(看起来像残留在别处), 快照里也存着"未同步"的半成品状态.
+-- 统一处理: 每个仿真帧结束时在仿真里调用一次 draw_sync(只做位置计算, 不画),
+-- 锁定发生在生成帧本身; 每帧跟随型 draw_sync 照常在 draw 时再刷新. VFX 不进判定 hash, 不影响同步.
+function network_sync_vfx_spawn()
+    if UNILIB._global.MATCH.NETWORK_OPTIONS.vfx_sim_sync == false then
+        return
+    end
+    local prev = UNILIB._global.SIMULATION.rng_mode
+    UNILIB._global.SIMULATION.rng_mode = "fx"
+    for _,side in ipairs({"L","R"}) do
+        local char = network_side_char(side)
+        for _,table_name in ipairs(UNILIB._global.MATCH.NETWORK_VFX_TABLES) do
+            local list = char[table_name]
+            for i = 1,#list do
+                local fn = list[i]["draw_sync"]
+                if type(fn) == "function" then
+                    fn()
+                end
+            end
+        end
+    end
+    UNILIB._global.SIMULATION.rng_mode = prev
 end
 function network_remove_vfx_after(frame)
     for _,side in ipairs({"L","R"}) do
@@ -441,6 +560,27 @@ function network_wrap_fx_functions()
         end
     end
 end
+-- 动画表创建后只被 character_animator / stage_animator 读, 播放进度存在对象的 prop_f 上:
+-- init 时冻结, 图快照按引用保存(不拷贝 op 树); "槽位里装的是哪一个"由槽位表本身还原
+function network_wrap_anim_freeze()
+    if NETWORK_ANIM_FREEZE_WRAPPED then
+        return
+    end
+    NETWORK_ANIM_FREEZE_WRAPPED = true
+    local names = {
+        "init_character_anim_with","init_character_anim_without",
+        "init_stage_anim_with","init_stage_anim_without"
+    }
+    for _,name in ipairs(names) do
+        local fn = _G[name]
+        if type(fn) == "function" then
+            _G[name] = function(obj,anim)
+                STATE.freeze(anim)
+                return fn(obj,anim)
+            end
+        end
+    end
+end
 function network_init()
     UNILIB._global.init_network()
     SIM.input.clear()
@@ -452,6 +592,16 @@ function network_init()
         print("[network] shared data aliases: " .. tostring(STATE.assert_no_shared_data()))
     end
     network_wrap_fx_functions()
+    network_wrap_anim_freeze()
+    -- 框架自身的表永远不进图快照(万一被某个对象引用到, 也不会被"回滚")
+    STATE.mark_opaque(_G)
+    STATE.mark_opaque(UNILIB)
+    STATE.mark_opaque(UNILIB._global)
+    STATE.mark_opaque(UNILIB._global.MATCH)
+    STATE.mark_opaque(UNILIB._global.SIMULATION)
+    STATE.mark_opaque(UNILIB._global.NETWORK)
+    STATE.mark_opaque(UNI_LIB)
+    STATE.mark_opaque(package.loaded)
     UNILIB._global.NETWORK.ready = true
 end
 function network_enable(online)
@@ -547,6 +697,7 @@ function network_step()
     update_game_scene_core()
     UNILIB._global.SIMULATION.capture_events = false
     network_stamp_vfx(frame)
+    network_sync_vfx_spawn()
     if DEV_enabled() then
         dev_diag.after_step(frame)
     if UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz and UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz_frames > 0
@@ -587,6 +738,20 @@ function network_step()
         UNILIB._global.NETWORK.snap_hash[frame] = network_hash_snapshot(UNILIB._global.NETWORK.snapshot[frame])
         if DEV_enabled() then
             UNILIB._global.NETWORK.root_hash[frame] = dev_diag.hash_roots_live()
+        end
+    end
+    if UNILIB._global.DEV_MODE then
+        if frame == 1 and network_snapshot_is_graph() then
+            local tables,fields = STATE.graph_count(UNILIB._global.NETWORK.snapshot[frame].graph)
+            print(string.format("[network] graph snapshot: tables=%d fields=%d", tables, fields))
+            local rows = STATE.graph_profile(UNILIB._global.NETWORK.root_object_names)
+            for i = 1,math.min(#rows,10) do
+                print(string.format("    %-64s tables=%d fields=%d", rows[i][1], rows[i][2], rows[i][3]))
+            end
+        end
+        local verify_k = UNILIB._global.MATCH.NETWORK_OPTIONS.verify_rollback or 0
+        if verify_k > 0 and frame > verify_k and UNILIB._global.NETWORK.snapshot[frame - verify_k] ~= nil then
+            network_verify_rollback(frame,verify_k)
         end
     end
     -- 本端确认帧(纯本地回滚时等于当前帧; 联网时由传输层推进)
@@ -922,6 +1087,7 @@ function network_resim_frames(from,to)
         update_game_scene_core()
         UNILIB._global.SIMULATION.capture_events = false
         network_stamp_vfx(frame)
+        network_sync_vfx_spawn()
         UNILIB._global.NETWORK.last_event_count = SIM.events.count(frame)
         UNILIB._global.NETWORK.hash[frame] = network_hash_world()
         UNILIB._global.NETWORK.snapshot[frame] = network_snapshot_world(frame)
@@ -943,6 +1109,120 @@ function network_rollback_to(target)
     UNILIB._global.NETWORK.rollback_count = UNILIB._global.NETWORK.rollback_count + 1
     network_resim_frames(target,last)
     return true
+end
+-- 开发者校验: 把刚跑完的帧回滚 k 帧, 用同样的输入重算回来, 比较前后的全量状态图
+-- 覆盖所有字段(包括不进判定 hash 的视觉字段), 定位到 根.key.子key
+-- 用法: DEV_MODE=1 NETWORK_VERIFY_ROLLBACK=3   (对照旧方式再加 NETWORK_SNAPSHOT_MODE=legacy)
+local function network_verify_presync()
+    local list = UNILIB._global.MATCH.NETWORK_VERIFY_PRESYNC
+    if list == nil then
+        return
+    end
+    for i = 1,#list do
+        local fn = _G[list[i]]
+        if type(fn) == "function" then
+            fn()
+        end
+    end
+end
+local function network_verify_trace()
+    local keys = UNILIB._global.MATCH.NETWORK_VERIFY_TRACE_KEYS
+    if keys == nil then
+        return
+    end
+    local N = UNILIB._global.NETWORK
+    N.verify_trace = N.verify_trace or {}
+    for _,root in ipairs({"obj_char_game_scene_char_LP","obj_char_game_scene_char_RP"}) do
+        local obj = _G[root]
+        if type(obj) == "table" then
+            for _,k in ipairs(keys) do
+                local v = obj[k]
+                if v ~= nil then
+                    local label = root:sub(-2) .. "." .. k
+                    local seen = N.verify_trace[label]
+                    if seen == nil then
+                        seen = {}
+                        N.verify_trace[label] = seen
+                    end
+                    seen[tostring(v)] = (seen[tostring(v)] or 0) + 1
+                end
+            end
+        end
+    end
+end
+function network_verify_rollback(frame,k)
+    local N = UNILIB._global.NETWORK
+    local names = N.root_object_names
+    local ignore = UNILIB._global.MATCH.NETWORK_VERIFY_IGNORE
+    network_verify_trace()
+    network_verify_presync()
+    local before = STATE.graph_digest_roots(names,ignore)
+    local rollback_count = N.rollback_count
+    local resim_count = N.resim_frame_count
+    if not network_rollback_to(frame - k) then
+        N.verify_skip = (N.verify_skip or 0) + 1
+        return
+    end
+    -- 校验产生的回滚不计入统计
+    N.rollback_count = rollback_count
+    N.resim_frame_count = resim_count
+    network_verify_presync()
+    local after = STATE.graph_digest_roots(names,ignore)
+    local diff = STATE.graph_digest_diff(before,after)
+    N.verify_count = (N.verify_count or 0) + 1
+    if #diff == 0 then
+        return
+    end
+    N.verify_fail = (N.verify_fail or 0) + 1
+    N.verify_diff_keys = N.verify_diff_keys or {}
+    for i = 1,#diff do
+        local first = N.verify_diff_keys[diff[i]]
+        if first == nil then
+            N.verify_diff_keys[diff[i]] = {frame = frame,count = 1}
+        else
+            first.count = first.count + 1
+        end
+    end
+    if N.verify_fail <= 20 then
+        print(string.format("[verify] f=%d 回滚 %d 帧重算后不一致 %d 处 (snapshot_mode=%s):",
+            frame, k, #diff, tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.snapshot_mode)))
+        for i = 1,math.min(#diff,12) do
+            print("    " .. diff[i])
+        end
+    elseif N.verify_fail == 21 then
+        print("[verify] 后续不一致不再逐条打印(结束时有汇总)")
+    end
+end
+-- 校验汇总: 返回失败帧数
+function network_verify_summary()
+    local N = UNILIB._global.NETWORK
+    print(string.format("[verify] 汇总 snapshot_mode=%s frames=%d verified=%d fail=%d skip=%d",
+        tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.snapshot_mode),
+        UNILIB._global.SIMULATION.frame, N.verify_count or 0, N.verify_fail or 0, N.verify_skip or 0))
+    if N.verify_diff_keys ~= nil then
+        local rows = {}
+        for key,info in pairs(N.verify_diff_keys) do
+            rows[#rows + 1] = {key,info.count,info.frame}
+        end
+        table.sort(rows,function(a,b) return a[2] > b[2] end)
+        print("[verify] 不一致字段(次数 首次帧):")
+        for i = 1,math.min(#rows,40) do
+            print(string.format("    %-72s %6d  f=%d", rows[i][1], rows[i][2], rows[i][3]))
+        end
+    end
+    if N.verify_trace ~= nil then
+        local labels = {}
+        for label in pairs(N.verify_trace) do labels[#labels + 1] = label end
+        table.sort(labels)
+        print("[verify] 覆盖到的状态:")
+        for _,label in ipairs(labels) do
+            local vals = {}
+            for v,c in pairs(N.verify_trace[label]) do vals[#vals + 1] = v .. "=" .. c end
+            table.sort(vals)
+            print("    " .. label .. ": " .. table.concat(vals,", "))
+        end
+    end
+    return N.verify_fail or 0
 end
 -- 每个根对象单独哈希(调试/定位 desync 用)
 function network_hash_roots()
@@ -971,6 +1251,9 @@ function network_scene_preset()
         end
         if NETWORK_OVERDRIVE_TEST_MODE then
             UNI_LIB.dev.test.overdrivetest.boot()
+        end
+        if NETWORK_ROLLBACK_TEST_MODE then
+            UNI_LIB.dev.test.rollbacktest.boot()
         end
     end   
     if UNILIB._global.MATCH.NETWORK_OPTIONS.peer ~= nil then
@@ -1326,6 +1609,8 @@ local M = {
     audit_world = network_audit_world,
     side_char = network_side_char,
     new_update_block_network = new_update_block_network,
-    new_update_block_network_poll = new_update_block_network_poll
+    new_update_block_network_poll = new_update_block_network_poll,
+    step = network_step,
+    verify_summary = network_verify_summary
 }
 return M

@@ -1,0 +1,3 @@
+legacy exit=1
+graph exit=1
+done

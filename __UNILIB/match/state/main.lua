@@ -341,6 +341,338 @@ end
 function M.hash_projectile(obj)
     return UNI_LIB.match.state.hash_obj(obj)
 end
+-- ===== 图快照: 身份保持的统一同步 =====
+-- 旧规则(按 key 名 / 是否纯表 决定 深拷贝 or 存引用)的问题:
+--   同一张表"纯不纯"会随内容变化(动画槽位表装进带闭包的动画就从深拷贝变成存引用);
+--   存引用时快照和活对象共用一张表, 之后被原地改写, 快照也跟着变;
+--   深拷贝时快照里的子表换了身份, 动画 op 里 {"v",obj} 捕获的还是旧身份;
+--   子对象被整表替换(obj[k] = {...})后, 恢复写进新表, 动画还在写旧表.
+-- 图快照只有一条规则: 从根出发, 每张可达的可变表各自浅拷贝一份, 以"表身份"为键;
+-- 恢复时把每张表原地还原成当时的内容. "谁指向谁"和"每张表里是什么"同时回到那一帧,
+-- 动画捕获的对象 / 槽位里装的是哪个动画 / 闭包捕获的 self 天然一致, 不再需要逐字段写规则.
+-- 不进图(只按引用保存, 不还原内容):
+--   冻结表: 创建后不再修改的数据. 动画表在 init_*_anim_* 时自动冻结(见 match/main.lua)
+--   不透明表: 运行框架自身的表(_G / UNILIB._global ...), 由 mark_opaque 登记
+--   有元表的表
+--   behavior key(audio / sprite_batch / state_machine / texture / *_SFX / *_animation / *_function)
+--   NETWORK_GRAPH_OPAQUE_KEYS 里登记的 key
+-- 约束:
+--   冻结表冻结后不能再改
+--   闭包的可变状态必须放在可达的表里(例如 __boxes), 不能放在 upvalue
+local graph_frozen = setmetatable({},{__mode = "k"})
+local graph_opaque = setmetatable({},{__mode = "k"})
+function M.freeze(t)
+    if type(t) == "table" then
+        graph_frozen[t] = true
+    end
+    return t
+end
+function M.is_frozen(t)
+    return graph_frozen[t] == true
+end
+function M.mark_opaque(t)
+    if type(t) == "table" then
+        graph_opaque[t] = true
+    end
+    return t
+end
+local function graph_key_is_opaque(k)
+    if type(k) ~= "string" then
+        return false
+    end
+    local opaque_keys = UNILIB._global.MATCH.NETWORK_GRAPH_OPAQUE_KEYS
+    if opaque_keys ~= nil and opaque_keys[k] then
+        return true
+    end
+    return UNI_LIB.match.state.key_is_behavior(k)
+end
+local function graph_skip(k,v)
+    if graph_frozen[v] or graph_opaque[v] then
+        return true
+    end
+    if getmetatable(v) ~= nil then
+        return true
+    end
+    return graph_key_is_opaque(k)
+end
+-- 抓取: 返回 index[表] = 该表的浅拷贝
+function M.graph_capture(roots)
+    local index = {}
+    local stack = {}
+    local n = 0
+    for i = 1,#roots do
+        local r = roots[i]
+        if type(r) == "table" and index[r] == nil then
+            index[r] = false
+            n = n + 1
+            stack[n] = r
+        end
+    end
+    while n > 0 do
+        local t = stack[n]
+        stack[n] = nil
+        n = n - 1
+        local copy = {}
+        for k,v in next,t do
+            copy[k] = v
+            if type(v) == "table" and index[v] == nil and not graph_skip(k,v) then
+                index[v] = false
+                n = n + 1
+                stack[n] = v
+            end
+        end
+        index[t] = copy
+    end
+    return index
+end
+-- 恢复: 每张表原地还原(表身份不变, 新建的表自然变成垃圾)
+function M.graph_restore(index)
+    for t,copy in next,index do
+        if copy then
+            for k in next,t do
+                if copy[k] == nil then
+                    rawset(t,k,nil)
+                end
+            end
+            for k,v in next,copy do
+                if rawget(t,k) ~= v then
+                    rawset(t,k,v)
+                end
+            end
+        end
+    end
+end
+-- 只读视图: 把某个根在快照里的内容展开成深拷贝(诊断/旧代码读 world.objs[i] 用)
+function M.graph_materialize(index,t,memo)
+    if type(t) ~= "table" then
+        return t
+    end
+    local copy = index[t]
+    if not copy then
+        return t
+    end
+    memo = memo or {}
+    if memo[t] ~= nil then
+        return memo[t]
+    end
+    local res = {}
+    memo[t] = res
+    for k,v in next,copy do
+        res[k] = UNI_LIB.match.state.graph_materialize(index,v,memo)
+    end
+    return res
+end
+function M.graph_count(index)
+    local tables,fields = 0,0
+    for _,copy in next,index do
+        if copy then
+            tables = tables + 1
+            for _ in next,copy do
+                fields = fields + 1
+            end
+        end
+    end
+    return tables,fields
+end
+-- 开发期: 按 根.key 统计图快照里各子树的体量(决定要不要登记 NETWORK_GRAPH_OPAQUE_KEYS)
+function M.graph_profile(names)
+    local seen = {}
+    local rows = {}
+    for i = 1,#names do
+        local obj = _G[names[i]]
+        if type(obj) == "table" then
+            seen[obj] = true
+        end
+    end
+    for i = 1,#names do
+        local name = names[i]
+        local obj = _G[name]
+        if type(obj) == "table" then
+            local keys = {}
+            for k in next,obj do
+                keys[#keys + 1] = k
+            end
+            table.sort(keys,function(a,b) return tostring(a) < tostring(b) end)
+            for _,k in ipairs(keys) do
+                local v = obj[k]
+                if type(v) == "table" and not seen[v] and not graph_skip(k,v) then
+                    local tables,fields = 0,0
+                    local stack = {v}
+                    seen[v] = true
+                    while #stack > 0 do
+                        local t = table.remove(stack)
+                        tables = tables + 1
+                        for k2,x in next,t do
+                            fields = fields + 1
+                            if type(x) == "table" and not seen[x] and not graph_skip(k2,x) then
+                                seen[x] = true
+                                stack[#stack + 1] = x
+                            end
+                        end
+                    end
+                    rows[#rows + 1] = {name .. "." .. tostring(k),tables,fields}
+                end
+            end
+        end
+    end
+    table.sort(rows,function(a,b) return a[3] > b[3] end)
+    return rows
+end
+-- 开发期校验用的全量摘要: 覆盖所有字段(包括不进判定 hash 的视觉字段)
+--   数值按 %.17g 精确比较; 函数不比较(闭包每次重建身份都会变)
+--   冻结表比较结构签名, 其中 {"v",obj} 捕获的对象按身份比较(能抓出"动画写旧表"这类错位)
+local function graph_digest_scalar(v)
+    local t = type(v)
+    if t == "number" then
+        return M.hash_string(HASH_SEED,string.format("%.17g",v))
+    elseif t == "string" then
+        return M.hash_string(HASH_SEED,"s" .. v)
+    elseif t == "boolean" then
+        return v and 11 or 13
+    elseif t == "nil" then
+        return 17
+    elseif t == "function" then
+        return 19
+    end
+    return M.hash_string(HASH_SEED,tostring(v))
+end
+local function graph_key_digest(k)
+    return M.hash_string(HASH_SEED,type(k) .. ":" .. tostring(k))
+end
+-- 校验摘要时的上下文(每次 graph_digest_roots 重建):
+--   root_set : 根对象. 递归中遇到别的根对象只比身份, 内容由它自己那一行负责
+--   reach    : 当前从根可达的可变表. 冻结动画里 {"v",x} 捕获的 x 若可达 -> 比身份(抓"动画写旧表");
+--              不可达(创建动画时的临时局部表) -> 比内容(每次重建身份都会变, 比身份是误报)
+--   sig_memo : 本次调用内的冻结表签名缓存
+local graph_digest_root_set = nil
+local graph_digest_reach = nil
+local graph_digest_sig_memo = nil
+local graph_digest_value
+local function graph_frozen_signature(t,depth)
+    if depth == 0 and graph_digest_sig_memo ~= nil and graph_digest_sig_memo[t] ~= nil then
+        return graph_digest_sig_memo[t]
+    end
+    if depth > 32 then
+        return 29
+    end
+    local is_capture = t[1] == "v"
+    local acc = 0
+    for k,x in next,t do
+        local hv
+        if type(x) == "table" then
+            if is_capture and k == 2 and not graph_frozen[x] then
+                if (graph_digest_reach ~= nil and graph_digest_reach[x] ~= nil)
+                or (graph_digest_root_set ~= nil and graph_digest_root_set[x]) then
+                    hv = M.hash_string(HASH_SEED,"ref:" .. tostring(x))
+                else
+                    hv = graph_digest_value(x,6,{})
+                end
+            else
+                hv = graph_frozen_signature(x,depth + 1)
+            end
+        else
+            hv = graph_digest_scalar(x)
+        end
+        acc = state_bit.tobit(acc + M.hash_mix(graph_key_digest(k),hv))
+    end
+    if depth == 0 and graph_digest_sig_memo ~= nil then
+        graph_digest_sig_memo[t] = acc
+    end
+    return acc
+end
+function graph_digest_value(v,depth,path)
+    if type(v) ~= "table" then
+        return graph_digest_scalar(v)
+    end
+    if graph_frozen[v] then
+        return graph_frozen_signature(v,0)
+    end
+    if graph_opaque[v] or getmetatable(v) ~= nil then
+        return M.hash_string(HASH_SEED,tostring(v))
+    end
+    if graph_digest_root_set ~= nil and graph_digest_root_set[v] then
+        return M.hash_string(HASH_SEED,"root:" .. tostring(v))
+    end
+    if depth > 12 or path[v] then
+        return 23
+    end
+    path[v] = true
+    local acc = 0
+    for k,x in next,v do
+        acc = state_bit.tobit(acc + M.hash_mix(graph_key_digest(k),graph_digest_value(x,depth + 1,path)))
+    end
+    path[v] = nil
+    return acc
+end
+-- 返回 { ["根.key"] = h, ["根.key.子key"] = h }; 容器(投物/VFX 列表)再展开一层到 根.key.i.字段
+function M.graph_digest_roots(names,ignore)
+    local res = {}
+    local roots = {}
+    graph_digest_root_set = {}
+    graph_digest_sig_memo = {}
+    for i = 1,#names do
+        local obj = _G[names[i]]
+        if type(obj) == "table" then
+            graph_digest_root_set[obj] = true
+            roots[#roots + 1] = obj
+        end
+    end
+    graph_digest_reach = M.graph_capture(roots)
+    local function plain(v)
+        return type(v) == "table" and not graph_frozen[v] and not graph_opaque[v]
+            and getmetatable(v) == nil and not graph_digest_root_set[v]
+    end
+    for i = 1,#names do
+        local name = names[i]
+        local obj = _G[name]
+        if type(obj) == "table" then
+            for k,v in next,obj do
+                if not (ignore ~= nil and type(k) == "string" and ignore[k]) then
+                    local label = name .. "." .. tostring(k)
+                    if plain(v) then
+                        res[label] = 31
+                        local container = M.key_is_container(k)
+                        for k2,x in next,v do
+                            local label2 = label .. "." .. tostring(k2)
+                            if container and plain(x) then
+                                res[label2] = 37
+                                for k3,y in next,x do
+                                    if not (ignore ~= nil and type(k3) == "string" and ignore[k3]) then
+                                        res[label2 .. "." .. tostring(k3)] =
+                                            graph_digest_value(y,3,{[obj] = true,[v] = true,[x] = true})
+                                    end
+                                end
+                            else
+                                res[label2] = graph_digest_value(x,2,{[obj] = true,[v] = true})
+                            end
+                        end
+                    else
+                        res[label] = graph_digest_value(v,1,{[obj] = true})
+                    end
+                end
+            end
+        end
+    end
+    graph_digest_root_set = nil
+    graph_digest_reach = nil
+    graph_digest_sig_memo = nil
+    return res
+end
+function M.graph_digest_diff(a,b)
+    local res = {}
+    for k,v in next,a do
+        if b[k] ~= v then
+            res[#res + 1] = k
+        end
+    end
+    for k in next,b do
+        if a[k] == nil then
+            res[#res + 1] = k
+        end
+    end
+    table.sort(res)
+    return res
+end
 -- 组件注册
 UNI_LIB = UNI_LIB or {}
 UNI_LIB.match = UNI_LIB.match or {}
