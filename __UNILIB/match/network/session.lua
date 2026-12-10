@@ -173,12 +173,13 @@ function S:handle(pkt)
         local info = protocol.read_hello(pkt)
         if info then
             if pkt.type == T.HELLO then
-                -- 被连接方: 回一个带对方 session 的 ACK
+                -- 被连接方: 回一个带对方 session 的 ACK.
+                -- 每收到一次 HELLO 都回: 对方还在发 HELLO 就说明它没收到 ACK(丢包).
+                -- 以前只回第一次, ACK 一丢, 对方就永远停在握手, 这边已经 ready 并起跑,
+                -- 卡在预测上限反复"断线重连"(批量测试 net 种子 1801377651, 900s 超时)
                 self.remote_session = info.session
-                if self.acked_session ~= info.session then
-                    self.acked_session = info.session
-                    self:send_ack(info.session)
-                end
+                self.acked_session = info.session
+                self:send_ack(info.session)
                 if self.state ~= "ready" then
                     self.state = "ready"
                 end

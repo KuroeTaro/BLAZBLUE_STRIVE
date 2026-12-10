@@ -9863,15 +9863,19 @@ end
     -- staedy_aim
     -- shot
     -- ease_out
+-- shot_sys_reticle 动画约定:
+--   这里只推进 shot_sys_reticle[8](帧号) / [4](透明度) / 音效 / VFX,
+--   shot_sys_reticle_sprite_sheet(图集) 一律在 _character_function.lua 里切换
+--   (character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet, 同时把 [8] 归零).
+--   动画第 0 帧可能晚一帧执行(init_character_anim_without / hitstop), 图集放在动画里切会和另一槽位错开
 function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in(obj_char)
     local res = {}
     local side = obj_char["player_side"]
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "shot_sys_reticle_f_4"
     res["anim_length"] = 12
-    -- 这个动画放在槽位 [1], 只管淡入(透明度)和音效; 图集和帧号由槽位 [2] 的动画 / 切换处设置.
-    -- 不能在这里写 sprite_sheet / [8]: 同一帧里切到 locking 时, 下一帧这里的第 0 帧才执行,
-    -- 会把 locking 的图集盖回 unlocked(只有 1 帧), [8] 继续涨就越界(批量测试 wallbreak 种子 1799488247)
+    -- 这个动画放在槽位 [1], 只管淡入(透明度)和音效, 不写 [8].
+    -- 同一帧里切到 locking 时, 下一帧这里的第 0 帧才执行, 写 [8] 会和槽位 [2] 打架
     res[0] = function()
         -- shot_sys
         obj_char["shot_sys_reticle"][4] = 0.2
@@ -9907,7 +9911,6 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_out(obj_char
     res["anim_length"] = 7
     res[0] = function()
         -- shot_sys
-        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_ease_out"
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
         -- play_SFX
@@ -9936,7 +9939,6 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unloc
     res["anim_length"] = 10
     res[0] = function()
         -- shot_sys
-        obj_char["shot_sys_reticle_sprite_sheet"] = sprite_sheet
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
         -- play_SFX
@@ -9977,7 +9979,6 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locked(obj_char)
     end
     res[0] = function()
         -- shot_sys
-        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_locked"
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
     end
@@ -9997,7 +9998,6 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_shot(obj_char)
     res["anim_length"] = 7
     res[0] = function()
         -- shot_sys
-        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_shot"
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
     end
@@ -10225,7 +10225,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock(obj_char
     res[0] = function()
         -- shot_sys
         obj_char["shot_sys_reticle"][8] = 0
-        obj_char["shot_sys_reticle_sprite_sheet"] = "4SP_S_reticle_lock"
         -- play_SFX
         play_obj_audio(move_SFX_table["4SP_S_reticle_lock"])
         -- update
@@ -10297,7 +10296,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_off(o
     res["anim_length"] = 7
     res[0] = function()
         -- shot_sys
-        obj_char["shot_sys_reticle_sprite_sheet"] = "4SP_S_reticle_lock_to_off"
         obj_char["shot_sys_reticle"][8] = 0
         -- insert_VFX
         insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,"4SP_S_switch_move_VFX")
@@ -10328,7 +10326,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_ready
         -- shot_sys
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
-        obj_char["shot_sys_reticle_sprite_sheet"] = "4SP_S_reticle_lock_to_ready"
     end
     res[2] = function()
         -- shot_sys
@@ -10352,7 +10349,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_shot(obj_char
     res["anim_length"] = 45
     res[0] = function()
         -- shot_sys
-        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_shot"
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
     end
@@ -10376,7 +10372,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_shot(obj_char
         -- shot_sys
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
-        obj_char["shot_sys_reticle_sprite_sheet"] = "4SP_S_reticle_lock"
     end
     res[24] = function()
         -- shot_sys

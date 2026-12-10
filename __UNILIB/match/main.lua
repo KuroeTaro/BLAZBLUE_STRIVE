@@ -577,6 +577,22 @@ function network_enable(online)
     UNILIB._global.SIMULATION.sim_rng = SIM.rng.new(0x13572468)
     UNILIB._global.SIMULATION.fx_rng = SIM.rng.new(0x24681357)
 end
+-- 自动联机测试(fuzz)专用: 握手 20s 还没完成就打印并退出(退出码 4), 不要干等到批量脚本的 900s 超时
+local NETWORK_TEST_HANDSHAKE_TIMEOUT = 20
+function network_handshake_timeout_check(now)
+    if not UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
+        return
+    end
+    UNILIB._global.NETWORK.handshake_t0 = UNILIB._global.NETWORK.handshake_t0 or now
+    if now - UNILIB._global.NETWORK.handshake_t0 < NETWORK_TEST_HANDSHAKE_TIMEOUT then
+        return
+    end
+    local net = UNILIB._global.NETWORK.net
+    print(string.format("[net] handshake timeout %ds state=%s sent=%d recv=%d dropped=%d",
+        NETWORK_TEST_HANDSHAKE_TIMEOUT, tostring(net.state), net.stats.sent or 0, net.stats.recv or 0,
+        net.fuzz_dropped or 0))
+    love.event.quit(4)
+end
 -- 推进一帧(唯一入口)
 function network_step()
     if UNILIB._global.NETWORK.net ~= nil then
@@ -585,6 +601,7 @@ function network_step()
         UNILIB._global.NETWORK.net:update(now)
         UNILIB._global.NETWORK.net:apply_to(UNILIB._global.SIMULATION.input, UNILIB._global.NETWORK.net.remote_side)
         if not UNILIB._global.NETWORK.net:started(now) then
+            network_handshake_timeout_check(now)
             return
         end
         local rb = UNILIB._global.NETWORK.net:take_rollback()

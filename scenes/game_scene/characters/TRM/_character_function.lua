@@ -415,6 +415,77 @@ function character_function_game_scene_TRM_shot_sys_off_update(obj_char)
     obj_char["hurt_state"] = obj_char["hurt_state_target"]
     return
 end
+-- shot_sys_reticle 图集切换
+-- 约定: shot_sys_reticle_sprite_sheet 只在本文件里改(_anim.lua 的准星动画只推进 [8] / [4]),
+-- 换图集必须同时把 [8] 归零 —— 图集和帧号分两处写时, 两个槽位的动画执行先后一错开,
+-- 帧号就会超出新图集的帧数, 绘制时越界崩溃(批量测试 wallbreak 种子 1799488247)
+function character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,sprite_sheet)
+    self_side_obj_char["shot_sys_reticle_sprite_sheet"] = sprite_sheet
+    self_side_obj_char["shot_sys_reticle"][8] = 0
+end
+-- 准星整体复位到 off(ease_out / lock_to_off 播完, 碰墙中段重置)
+function character_function_game_scene_TRM_shot_sys_reticle_reset(self_side_obj_char)
+    self_side_obj_char["shot_sys_reticle"] = {0,0,0,0,1,1,0,0}
+    self_side_obj_char["shot_sys_reticle_f"] = 0
+    self_side_obj_char["shot_sys_reticle_f_4"] = 0
+    self_side_obj_char["shot_sys_reticle_f_8"] = 0
+    self_side_obj_char["shot_sys_reticle_state"] = "off"
+    self_side_obj_char["shot_sys_reticle_animation_table"] = {}
+    self_side_obj_char["shot_sys_reticle_stage_pos_current"] = {0,0}
+    self_side_obj_char["shot_sys_reticle_stage_pos_target"] = {0,0}
+    character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,"5H_reticle_unlocked")
+end
+-- 以下由 state_machine_char_game_scene_char_LP/RP_shot_sys_reticle 调用
+-- 5H: -> locking / unlocking(槽位 [2])
+function character_function_game_scene_TRM_shot_sys_reticle_to_locking_or_unlocking(self_side_obj_char,sprite_sheet)
+    character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,sprite_sheet)
+    self_side_obj_char["shot_sys_reticle_animation_table"][2] =
+    load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unlocking(
+        self_side_obj_char,sprite_sheet
+    )
+    init_character_anim_with(
+        self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
+    )
+    if sprite_sheet == "5H_reticle_locking" then
+        self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_locking"
+    else
+        self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_unlocking"
+    end
+end
+-- 5H: locking 播完 -> locked(槽位 [2])
+function character_function_game_scene_TRM_shot_sys_reticle_to_locked(self_side_obj_char)
+    character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,"5H_reticle_locked")
+    self_side_obj_char["shot_sys_reticle_animation_table"][2] =
+    load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locked(self_side_obj_char)
+    init_character_anim_with(
+        self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
+    )
+    self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_locked"
+end
+-- 5H: ease_in / unlocking 播完 -> unlocked(静止, 没有动画)
+function character_function_game_scene_TRM_shot_sys_reticle_to_unlocked(self_side_obj_char)
+    character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,"5H_reticle_unlocked")
+    self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_unlocked"
+end
+-- 5H: shot 播完且未锁定 -> 重新淡入(槽位 [1])
+function character_function_game_scene_TRM_shot_sys_reticle_shot_to_ease_in(self_side_obj_char)
+    self_side_obj_char["shot_sys_reticle"][4] = 0
+    character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,"5H_reticle_unlocked")
+    self_side_obj_char["shot_sys_reticle_animation_table"][1] =
+    load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in(self_side_obj_char)
+    init_character_anim_without(
+        self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][1]
+    )
+    self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_ease_in"
+end
+-- 4SP_S shot: 动画(4SP_S_reticle_at_the_steady_shot)第 23 帧从射击图集换回锁定图集.
+-- 在 character_animator 之后调用; hitstop 中不推进, 计数器停在 23 也不会重复归零 [8](只在推进时调用)
+local SHOT_SYS_RETICLE_AT_THE_STEADY_SHOT_RELOCK_FRAME = 23
+function character_function_game_scene_TRM_shot_sys_reticle_at_the_steady_shot_sprite_sheet_update(self_side_obj_char)
+    if self_side_obj_char["shot_sys_reticle_f"] == SHOT_SYS_RETICLE_AT_THE_STEADY_SHOT_RELOCK_FRAME then
+        character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,"4SP_S_reticle_lock")
+    end
+end
 -- at_the_ready
 function character_function_game_scene_TRM_shot_sys_at_the_ready_ease_in_init(
     self_side_obj_char,opponent_side_obj_char
@@ -478,8 +549,7 @@ function character_function_game_scene_TRM_shot_sys_at_the_ready_ease_in_init(
     self_side_obj_char["shot_sys_oroboros_state"] = "ease_in"
     -- shot_sys_reticle
     self_side_obj_char["shot_sys_reticle"][4] = 0
-    self_side_obj_char["shot_sys_reticle"][8] = 0
-    self_side_obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
+    character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,"5H_reticle_unlocked")
     self_side_obj_char["shot_sys_reticle_animation_table"][1] =
     load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in(self_side_obj_char)
     init_character_anim_without(
@@ -553,6 +623,7 @@ function character_function_game_scene_TRM_shot_sys_at_the_ready_ease_out_init(
     character_function_game_scene_TRM_shot_sys_at_the_ready_oroboros_pos_update(self_side_obj_char)
     self_side_obj_char["shot_sys_oroboros_state"] = "ease_out"
     -- shot_sys_reticle
+    character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,"5H_reticle_ease_out")
     self_side_obj_char["shot_sys_reticle_animation_table"][2] =
     load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_out(self_side_obj_char)
     init_character_anim_without(
@@ -629,6 +700,7 @@ function character_function_game_scene_TRM_shot_sys_at_the_ready_shot_init(
     character_function_game_scene_TRM_shot_sys_at_the_ready_oroboros_pos_update(self_side_obj_char)
     self_side_obj_char["shot_sys_oroboros_state"] = "shot"
     -- shot_sys_reticle
+    character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,"5H_reticle_shot")
     self_side_obj_char["shot_sys_reticle_animation_table"][2] =
     load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_shot(self_side_obj_char)
     init_character_anim_with(
@@ -714,6 +786,7 @@ function character_function_game_scene_TRM_shot_sys_at_the_steady_lock_init(
         self_side_obj_char["shot_sys_oroboros_state"] = "ease_in"
     end
     -- shot_sys_reticle
+    character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,"4SP_S_reticle_lock")
     self_side_obj_char["shot_sys_reticle_animation_table"][1] =
     load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock(self_side_obj_char)
     init_character_anim_without(
@@ -790,6 +863,7 @@ function character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_off_in
     character_function_game_scene_TRM_shot_sys_at_the_ready_oroboros_pos_update(self_side_obj_char)
     self_side_obj_char["shot_sys_oroboros_state"] = "ease_out"
     -- shot_sys_reticle
+    character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,"4SP_S_reticle_lock_to_off")
     self_side_obj_char["shot_sys_reticle_animation_table"][1] =
     load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_off(self_side_obj_char)
     init_character_anim_without(
@@ -835,7 +909,7 @@ function character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_ready_
     self_side_obj_char["shot_sys_state"] = "at_the_steady_lock_to_ready"
     -- shot_sys_reticle
     self_side_obj_char["shot_sys_reticle"][4] = 1
-    self_side_obj_char["shot_sys_reticle"][8] = 0
+    character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,"4SP_S_reticle_lock_to_ready")
     self_side_obj_char["shot_sys_reticle_animation_table"][1] =
         load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in(self_side_obj_char)
     self_side_obj_char["shot_sys_reticle_animation_table"][2] =
@@ -898,6 +972,7 @@ function character_function_game_scene_TRM_shot_sys_at_the_steady_shot_init(
     character_function_game_scene_TRM_shot_sys_at_the_ready_oroboros_pos_update(self_side_obj_char)
     self_side_obj_char["shot_sys_oroboros_state"] = "shot"
     -- shot_sys_reticle
+    character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(self_side_obj_char,"5H_reticle_shot")
     self_side_obj_char["shot_sys_reticle_animation_table"][2] =
     load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_shot(self_side_obj_char)
     init_character_anim_with(

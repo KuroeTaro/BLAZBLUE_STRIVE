@@ -63,7 +63,7 @@ function Parse-Log([object[]]$lines) {
     $r = [ordered]@{
         VerifyFail = $null; Mismatch = @(); FirstVerifyFrame = $null; Errors = @(); Wallbreaks = $null
         Result = $null; Fuzz = $null; FuzzDone = $false; Link = $null; Desync = @(); DesyncConfirm = $null
-        Reports = @(); Diag = @(); Beyond = 0; Reconnect = 0; BeyondAt = $null; RbFail = @(); Build = $false; HSkip = 0; CSkip = 0; LastLine = ''
+        Reports = @(); Diag = @(); Beyond = 0; Reconnect = 0; BeyondAt = $null; RbFail = @(); Build = $false; Matched = $false; Handshake = $null; HSkip = 0; CSkip = 0; LastLine = ''
     }
     $inTable = $false
     $seenErr = @{}
@@ -121,6 +121,8 @@ function Parse-Log([object[]]$lines) {
         if ($l -match '^\[net\] rollback fail target=(-?\d+)') { $r.RbFail += [int]$matches[1]; continue }
         if ($l -match '^\[diag\] (.+)$') { $r.Diag += $matches[1]; continue }
         if ($l -match 'BUILD MISMATCH') { $r.Build = $true; continue }
+        if ($l -match '^\[network\] input match=') { $r.Matched = $true; continue }
+        if ($l -match '^\[net\] handshake timeout (.+)$') { $r.Handshake = $matches[1]; continue }
         if ($l -match '^\[net\] conf=\d+ .*hskip=(\d+) cskip=(\d+)') { $r.HSkip = [int]$matches[1]; $r.CSkip = [int]$matches[2]; continue }
     }
     return [pscustomobject]$r
@@ -224,7 +226,12 @@ foreach ($row in $rows) {
                 Add-Issue $row 'hash_skip' 'hash 校验被跳过' ('hskip={0} cskip={1}' -f $p.HSkip,$p.CSkip) $null ($p.HSkip + $p.CSkip) '' $side
             }
             if ($p.Build) { Add-Issue $row 'build_mismatch' '两端 BUILD 不一致' '' $null 1 '' $side }
-            if (-not $p.FuzzDone -and $null -eq $p.Link -and $null -eq $p.DesyncConfirm -and
+            if ($null -ne $p.Handshake) {
+                Add-Issue $row 'handshake' '握手超时' '' $null 1 $p.Handshake $side
+            } elseif (-not $p.Matched -and $p.Errors.Count -eq 0) {
+                Add-Issue $row 'handshake' '没有进入对局(握手未完成)' '' $null 1 ('最后一行: ' + $p.LastLine) $side
+            }
+            if (-not $p.FuzzDone -and $null -eq $p.Link -and $null -eq $p.DesyncConfirm -and $p.Matched -and $null -eq $p.Handshake -and
                 $row.Status -ne 'killed_timeout' -and $p.Errors.Count -eq 0) {
                 Add-Issue $row 'not_finished' '联机测试没有跑到结束' '' $null 1 ('最后一行: ' + $p.LastLine) $side
             }

@@ -3,6 +3,7 @@
 > 基线提交：`before source switch`（切回人类可读源之前手动提交的那一次）。
 > 本文件之后的所有改动都还**没有提交**，读完确认没问题后记得 commit。
 > **12-10 上午追加**：飞行道具进判定 hash、真 desync 兜底（停止对局 + 报告）、fuzz 出招改成本作的必杀技输入，以及 fuzz 打出必杀技后暴露的几个 bug（6SP_P 光环随机数没回滚、6SP_K 替身相杀卡死、RC / burst 冲击波朝向只在 draw 里更新）。见第 9 节。
+> **12-10 下午追加**：批量测试（`run_batch.ps1`）跑出来的 4 个问题：预测上限按错了帧、5H 准星图集被淡入动画覆盖导致崩溃、准星图集的修改统一收进 `_character_function.lua`（BUILD 20 → 21）、握手 ACK 只回一次导致卡在握手；另加了自动测试的崩溃诊断和握手超时。见第 10 节。
 
 ---
 
@@ -130,7 +131,7 @@ char.velocity = {9,9} -- 换成新表 W, 副本里记的仍是 V
 ### 3.4 `__UNILIB/match/network/session.lua` / `protocol.lua`
 - 删除所有 RESYNC 包处理（类型 9–14：RESYNC_REQ / RESYNC_INPUT / RESYNC_ACK / SNAP_CHUNK / RESYNC_RESET_REQ / RESYNC_RESET）及其编解码函数，以及因此没人用的 `u16` / `r16`。编号 9–14 留空，新类型从 15 开始。
 - 删除 `S.new` 里重复定义的 `fuzz_rand` 和重复的 fuzz 初始化。
-- **`protocol.BUILD` 17 → 18**（上午又升到 19、20，见第 9 节），两台机器都要用新代码。
+- **`protocol.BUILD` 17 → 18**（上午又升到 19、20，见第 9 节；下午升到 21，见 10.3），两台机器都要用新代码。
 
 ### 3.5 `__UNILIB/match/simulation/`
 - 删除 `anim.lua`（op 解释器），`simulation/main.lua` 不再导出 `anim`。
@@ -209,7 +210,7 @@ pwsh 里设环境变量用 `$env:NAME = 值`（不是 `%env:`）。
 | 脚本 | 内容 |
 |---|---|
 | `run_batch.ps1` | 每种测试跑 N 次（默认 local / wallbreak / net 各 10 次），种子由系统时间派生、整批不重复，同时最多 `-Parallel` 个（默认 3，联机一组算 1 个）。结果在 `tools/_rbtest/runs/<时间>/`：每次测试的 `*.out.log` / `*.err.log`、`manifest.csv`（类型 / 种子 / 退出码 / 用时）、`batch.json`（参数）。跑完自动调用分析脚本 |
-| `analyze_batch.ps1` | 读一批结果，识别 Lua 错误、回滚不一致、DESYNC、回滚失败 / 超窗、联机超时、卡住、异常退出等，按问题归类，记录位置（文件:行 / 字段路径 / 帧）、种子、测试类型和复现命令。输出 `report.md`、`issues.csv`，并把 desync 报告复制到 `reports/` |
+| `analyze_batch.ps1` | 读一批结果，识别 Lua 错误（带 `[diag]` 准星 / 状态诊断）、回滚不一致、DESYNC、回滚失败 / 超窗（带位置和回滚距离）、联机超时、握手未完成 / 握手超时、卡住、异常退出等，按问题归类，记录位置（文件:行 / 字段路径 / 帧）、种子、测试类型和复现命令。输出 `report.md`、`issues.csv`，并把 desync 报告复制到 `reports/` |
 
 ```powershell
 .\tools\_rbtest\run_batch.ps1                                  # 默认
@@ -218,6 +219,8 @@ pwsh 里设环境变量用 `$env:NAME = 值`（不是 `%env:`）。
 .\tools\_rbtest\analyze_batch.ps1 -RunDir .\tools\_rbtest\runs\<时间>   # 单独重新分析
 ```
 其他参数：`-Frames`、`-NetFrames`、`-NetLoss`（默认 0.02）、`-NetLatency`、`-Refill`、`-TimeoutSec`（默认 900，超时强制结束并记为卡住）、`-BasePort`、`-NoAnalyze`。
+每组联机的统计里有 `reconnect=`（"1s 无包"次数）。批量多开时 CPU 被抢，联机每组会有几十次重连，强度比单跑高；想看正常网络下的表现可以用 `-Parallel 1` 或 `-Types net -Parallel 2`。
+自动测试的退出码：0 通过 / 1 不一致或 desync / 2 运行时错误（本地脚本）/ **3 Lua 崩溃**（自定义错误处理，不再停在 LOVE 错误画面）/ **4 握手 20 秒未完成**（只在 fuzz 模式）。
 联机 desync 报告文件名现在带 session（`desync_<帧>_<侧>_s<session>.txt`），多组联机同时跑不会互相覆盖。
 
 相关环境变量：`DEV_MODE=1`、`NETWORK_ROLLBACK_TEST=1`、`NETWORK_VERIFY_ROLLBACK`、`NETWORK_UDP_FUZZ_FRAMES`、`NETWORK_UDP_FUZZ_SEED`、`NETWORK_WALLBREAK_EVERY`、`NETWORK_VFX_SIM_SYNC`、`NETWORK_UDP_DROP_AFTER`、`NETWORK_UDP_DROP_MS`、`NETWORK_DESYNC_INJECT`、`NETWORK_REFILL_EVERY`。
@@ -238,6 +241,8 @@ pwsh 里设过的环境变量会一直留在这个窗口里，测完记得清掉
 | 碎墙 12 次 + 必杀技 + 资源加满，深度 6（上午，修完后） | 0 处不一致，exit=0 |
 | 联机 + 必杀技（上午） | 断线后在帧 690/683 恢复，2400 帧自动退出，回滚 321/446 次，`desync=0` `fail=0` |
 
+| 批量（下午，4 处修复全部完成后） | local / wallbreak / net 各 20 次，全部通过 |
+
 两侧 5H 准星（ease_in / locking / locked / unlocking / shot / ease_out）、oroboros 各状态、OD、击倒起身、防御都覆盖到了。
 
 ---
@@ -257,6 +262,9 @@ pwsh 里设过的环境变量会一直留在这个窗口里，测完记得清掉
 - [ ] 做好了但没接上的 16 个功能（保留）：`_common/_anim.lua` 11 个受击 / 防御动画，`_common/_VFX.lua` 4 个 VFX，`collision.lua` 的 `collision_projectile_clash_test`。
 - [ ] tools 和根目录杂项、已经没用的编译脚本（`build_game_scene_ops.js` 等）、`tools/_rbtest/` 里的 `_luatool.py` / `gen.diff` / `run_rb.bat` / 旧日志：先不动。
 - [ ] `tools/simulation/syntax_check.js` 不检查 `__UNILIB`。
+- [ ] 准星图集只在 `_character_function.lua` 里切换（10.3）；以后加新的 shot_sys 动画也要遵守：动画只推进 `[8]` / `[4]`，换图集用 `character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet`。`left/right.lua` 第 281 行创建角色时的初始值仍是直接赋值。
+- [ ] 准星图集改动后，`init_without` 加载和 hitstop 中切换时新图集会提前一帧出现（从第 0 帧开始），手动训练模式里还可以再看一下 5H / 4SP_S 的锁定、射击、收回。
+- [ ] 崩溃诊断 `[diag]` 只打印准星和角色状态，别的系统崩溃时需要按需扩充 `dev/mode.lua` 的 `test_reticle_line`。
 - [ ] 加新角色时确认遵守 2.3 的约束，跑一遍 `run_local.bat` 和 `run_wallbreak.bat`。
 
 ---
@@ -321,3 +329,53 @@ pwsh 里设过的环境变量会一直留在这个窗口里，测完记得清掉
 - RC 冲击波（红 / 蓝 / 紫 / 黄）和 burst 冲击波这 5 种飞行道具，朝向 `[5]` 只在 draw 里跟随释放方。但 `[5]` 参与碰撞（`collision_box_to_real_world_box` 用 `box[1]*obj[5]` 换算 hitbox）。释放方在冲击波存在期间转身时：回滚重算不跑 draw → hitbox 朝向不对；联机时两端画的帧不同，可能真的 desync。
 - 碎墙测试（深度 6）抓到：`LP.projectile_burst_RC_table.1.5`，47 帧。
 - 改法（`_common/_projectile.lua`）：这 5 种飞行道具在 `update` 和 `update_sub_frame` 的第一行同步 `[5]`（在所有提前返回之前），删掉 draw 里的赋值，生成时的赋值保留。画面效果不变。
+
+---
+
+## 10. 12-10 下午追加（批量测试抓到的问题）
+
+### 10.1 预测上限按错了帧（`match/main.lua`）
+- **现象**：net 种子 1799381946，`rollback beyond window target=1048 cur=1060`，回滚 12 帧，超过快照窗口 10 帧。这次 `fail=0`（未确认帧的快照不会被回收），但违背了"领先 9 帧就停"的设计。
+- **原因**：`network_step_capped` 按 `remote_max`（收到过的最远帧）判断。丢了 1048 帧的包、1049–1051 先到时，`remote_max` 已经跳到 1051，于是继续预测到 1060；1048 补到时就要回滚 12 帧。
+- **改法**：改用 `net:confirmed_frame()`（连续确认到的帧）；`network_step_with_catchup` 的追帧循环加同样的上限。两端对称、不影响 hash，不升 BUILD。
+
+### 10.2 5H 准星图集被淡入动画覆盖（崩溃）
+- **现象**：wallbreak 种子 1799488247，约第 3568 帧 `draw_3d_image_sprite_batch: attempt to index local 'frame' (a nil value)`（RP 准星）。回滚校验一直是 0 处不一致，是游戏逻辑 bug。LOVE 停在错误画面，批量脚本里表现成"卡住 900s"。
+- **原因**：hitstop 中进入 5H，`ease_in_init` 用 `init_without` 把淡入动画装进槽位 [1]（第 0 帧还没执行）；同一帧满足瞬间瞄准，切到 locking（槽位 [2]，图集 `locking`）。下一帧淡入动画才执行它的第 0 帧，把图集写回 `5H_reticle_unlocked`（只有 1 帧），然后 locking 写 `[8] = 1` → 越界。
+- 先在动画里删掉这一处，之后按 10.3 推广到全部准星。
+
+### 10.3 准星图集统一在 `_character_function.lua` 里切换（BUILD 20 → 21）
+- **规则**：`shot_sys_reticle_sprite_sheet` 只在 `_character_function.lua` 里改；`_anim.lua` 的准星动画只推进 `[8]`（帧号）/ `[4]`（透明度）/ 音效 / VFX（文件里有注释说明）。
+- `character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet(obj, sheet)`：换图集的同时把 `[8]` 归零，换了图集帧号一定从 0 开始。
+- `_anim.lua`：删掉 9 处图集赋值。
+- `_character_function.lua`：7 个 init（ease_in / ease_out / shot / steady_lock / lock_to_off / lock_to_ready / steady_shot）先设图集再装动画；新增从状态机搬过来的切换函数：
+
+| 函数 | 原来在哪 |
+|---|---|
+| `shot_sys_reticle_reset` | 准星回 off 的两段 + 碎墙中段重置 |
+| `shot_sys_reticle_to_locking_or_unlocking(obj, sheet)` | 状态机 7 处 |
+| `shot_sys_reticle_to_locked` | 2 处 |
+| `shot_sys_reticle_to_unlocked` | 2 处 |
+| `shot_sys_reticle_shot_to_ease_in` | 1 处 |
+| `shot_sys_reticle_at_the_steady_shot_sprite_sheet_update` | 4SP_S 射击动画第 23 帧换回锁定图集（改成 `character_animator` 之后检查计数器 == 23，常量 `SHOT_SYS_RETICLE_AT_THE_STEADY_SHOT_RELOCK_FRAME`） |
+
+- `left.lua` / `right.lua`：状态机改为调用上面的函数（两边对称）；碎墙中段重置改用 `reset`。只保留创建角色时的初始值直接赋值（第 281 行）。
+- **画面差异**：`init_without` 加载和 hitstop 中的切换，新图集提前一帧出现（从第 0 帧开始）；其他时序不变。因为个别帧状态不同，`protocol.BUILD` 20 → 21。
+
+### 10.4 握手 ACK 只回一次（`match/network/session.lua`）
+- **现象**：net 种子 1801377651，L 一直没进对局（日志停在 `udp bind`），R 进了对局、推进到第 10 帧后被预测上限挡住，反复"1s 无包 / 对方恢复: 帧 10, 对方最远输入 0"，900s 超时。
+- **原因**：被连接方收到 HELLO 就 ready 并回 ACK，但只对同一个 session 回**一次**（`acked_session` 判断）。这个 ACK 被 2% 丢包丢掉后，对方每 0.25 秒重发 HELLO 也不会再收到 ACK，永远停在握手。真实网络里玩家也可能碰到。
+- **改法**：每收到一次 HELLO 都回 ACK（对方还在发 HELLO 就说明没收到）。包格式不变，不升 BUILD。
+
+### 10.5 自动测试的辅助改动
+- **崩溃诊断**（`dev/mode.lua`）：本地回滚测试和联机 fuzz 装自定义 `love.errorhandler`，崩溃后打印 `[diag]`（出错帧、两侧状态 / shot_sys / 准星状态 / 图集 / `[8]` / `f`·`f_4`·`f_8` / 两个槽位动画的 `prop_f` 和长度）和最近 40 帧的 `[diag-trace]`（只记原始推进），然后以退出码 3 退出。`match/main.lua` 在 fuzz 模式下每帧调用 `test_trace_push`。
+- **握手超时**（`match/main.lua` 的 `network_handshake_timeout_check`）：只在 fuzz 模式，握手 20 秒未完成打印 `[net] handshake timeout ...`（状态 / 收发包数 / 丢包数）并以退出码 4 退出。
+- **分析脚本**：回滚超窗带位置和距离；联机统计带 `reconnect=`；Lua 错误带 `[diag]` 内容和出错帧；新增"握手"类（握手超时 / 没有进入对局），不再算作"没跑完"。
+
+### 10.6 批量测试记录
+| 批次 | 结果 | 问题 |
+|---|---|---|
+| `20261210_100730`（各 10 次） | net 9/10 | 回滚超窗（10.1） |
+| `20261210_103342`（各 20 次） | wallbreak 19/20 | 准星越界崩溃 + 卡住（10.2） |
+| `20261210_114504`（各 20 次） | net 19/20 | 握手卡死（10.4）；准星重构后 local / wallbreak 全过，1799488247 通过 |
+| 最新一批 | 全部通过 | — |

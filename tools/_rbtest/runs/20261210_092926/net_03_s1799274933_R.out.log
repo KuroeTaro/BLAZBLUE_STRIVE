@@ -1,7 +1,0 @@
-[require] dkjson                                                   108.75ms
-[require] socket.core                                              6.08ms
-[require] socket                                                   569.68ms
-[require] lovebird                                                 928.15ms
-[frame] loop 1359.30ms update 1357.39ms(gc 1.04ms) draw 0.17ms present 1.73ms
-[require_queue] path scenes/game_scene/_common/_anim.lua                       5.54ms
-[frame] loop 815.31ms update 814.93ms(gc 1.01ms) draw 0.10ms present 0.26ms | 最近一步 require_queue path scenes/game_scene/_common/_anim.lua 5.54ms
