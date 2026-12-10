@@ -1,7 +1,8 @@
 -- overdrive 测试: 让角色使用一次 burst_overdrive 动画
-NETWORK_OVERDRIVE_TEST = NETWORK_OVERDRIVE_TEST or {}
-local boot, should_takeover, update
-
+local NETWORK_OVERDRIVE_TEST
+local boot
+local should_takeover
+local update
 function boot()
     NETWORK_OVERDRIVE_TEST.frame = 0
     NETWORK_OVERDRIVE_TEST.dir = love.filesystem.getSaveDirectory()
@@ -15,14 +16,13 @@ function boot()
         UNILIB.match.simulation.input.set("R",frame,0)
     end
 end
-
+NETWORK_OVERDRIVE_TEST = {}
 function should_takeover()
     if not NETWORK_OVERDRIVE_TEST.dir then return false end
     if obj_char_game_scene_char_LP == nil then return false end
     if current_update_block ~= update_game_scene_main then return false end
     return SCENE_TIMER >= 20
 end
-
 function update()
     local st = NETWORK_OVERDRIVE_TEST
     st.frame = st.frame + 1
@@ -63,5 +63,8 @@ function update()
         love.event.quit(0)
     end
 end
-
-return { boot = boot, should_takeover = should_takeover, update = update }
+return {
+    boot = boot,
+    should_takeover = should_takeover,
+    update = update,
+}

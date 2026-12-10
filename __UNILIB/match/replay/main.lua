@@ -3,11 +3,47 @@
 --   # BBSTRIVE replay v1
 --   # mode=.. build=.. side=.. chars=L,R stage=..
 --   frame bitsL bitsR
-local M = {}
-local VERSION = 1
-local MAX_REPLAYS = 100
+local finish
+local flush
+local is_active
+local MAX_REPLAYS
+local prune_old_replays
+local rec
+local record
+local record_current
+local record_frame
+local start
+local update_game_scene_match_replay
+local VERSION
+function finish()
+    if not rec.active then
+        return
+    end
+    flush()
+    print(string.format("[replay] 已保存 %s (%d 帧)", rec.path, (rec.frame or 0) + 1))
+    rec.active = false
+end
+function flush()
+    if not rec.active then
+        return
+    end
+    local out = {
+        "# BBSTRIVE replay v" .. VERSION,
+        string.format("# mode=%s build=%s side=%s chars=%s,%s stage=%s",
+            tostring(rec.meta.mode), tostring(rec.meta.build), tostring(rec.meta.side),
+            tostring(rec.meta.char_l), tostring(rec.meta.char_r), tostring(rec.meta.stage)),
+    }
+    for i = 1,#rec.lines do
+        out[#out + 1] = rec.lines[i]
+    end
+    love.filesystem.write(rec.path, table.concat(out,"\n") .. "\n")
+end
+function is_active()
+    return rec.active == true
+end
+MAX_REPLAYS = 100
 -- 只保留最近 MAX_REPLAYS 场: 文件名按时间排序, 超出删最旧的
-local function prune_old_replays()
+function prune_old_replays()
     local names = {}
     for _,name in ipairs(love.filesystem.getDirectoryItems("replay")) do
         if name:match("^%d%d%d%d%d%d%d%d_%d%d%d%d%d%d%.txt$") then
@@ -20,74 +56,49 @@ local function prune_old_replays()
         love.filesystem.remove("replay/" .. names[i])
     end
 end
-function M.start(meta)
-    M.active = false
+rec = {}
+function record(frame, bits_l, bits_r)
+    if not rec.active then
+        return
+    end
+    rec.lines[#rec.lines + 1] = string.format("%d %d %d", frame, bits_l or 0, bits_r or 0)
+    rec.frame = frame
+    if frame % 120 == 0 then
+        flush()
+    end
+end
+-- 记录一帧(由调用方提供最终输入; replay 不关心来源)
+function record_frame(bits_l, bits_r)
+    if not rec.active then
+        return
+    end
+    rec.frame = rec.frame + 1
+    rec.lines[#rec.lines + 1] = string.format("%d %d %d", rec.frame, bits_l or 0, bits_r or 0)
+    if rec.frame % 120 == 0 then
+        flush()
+    end
+end
+function start(meta)
+    rec.active = false
     -- 只在 match 模式录制(离线对战/联机对战), 训练/回放/开发者模式不录
     if not UNILIB._global.game_mode_is_match() then
         return
     end
-    M.meta = meta or {}
-    M.lines = {}
-    M.frame = -1
-    M.path = string.format("replay/%s.txt", os.date("%Y%m%d_%H%M%S"))
+    rec.meta = meta or {}
+    rec.lines = {}
+    rec.frame = -1
+    rec.path = string.format("replay/%s.txt", os.date("%Y%m%d_%H%M%S"))
     love.filesystem.createDirectory("replay")
     prune_old_replays()
-    M.active = true
-end
--- 记录一帧(由调用方提供最终输入; replay 不关心来源)
-function M.record_frame(bits_l, bits_r)
-    if not M.active then
-        return
-    end
-    M.frame = M.frame + 1
-    M.lines[#M.lines + 1] = string.format("%d %d %d", M.frame, bits_l or 0, bits_r or 0)
-    if M.frame % 120 == 0 then
-        M.flush()
-    end
-end
-function M.is_active()
-    return M.active == true
-end
-function M.record(frame, bits_l, bits_r)
-    if not M.active then
-        return
-    end
-    M.lines[#M.lines + 1] = string.format("%d %d %d", frame, bits_l or 0, bits_r or 0)
-    M.frame = frame
-    if frame % 120 == 0 then
-        M.flush()
-    end
-end
-function M.flush()
-    if not M.active then
-        return
-    end
-    local out = {
-        "# BBSTRIVE replay v" .. VERSION,
-        string.format("# mode=%s build=%s side=%s chars=%s,%s stage=%s",
-            tostring(M.meta.mode), tostring(M.meta.build), tostring(M.meta.side),
-            tostring(M.meta.char_l), tostring(M.meta.char_r), tostring(M.meta.stage)),
-    }
-    for i = 1,#M.lines do
-        out[#out + 1] = M.lines[i]
-    end
-    love.filesystem.write(M.path, table.concat(out,"\n") .. "\n")
-end
-function M.finish()
-    if not M.active then
-        return
-    end
-    M.flush()
-    print(string.format("[replay] 已保存 %s (%d 帧)", M.path, (M.frame or 0) + 1))
-    M.active = false
+    rec.active = true
 end
 -- 本地对战主循环调用: match 模式才录, 首次自动开始
 function update_game_scene_match_replay()
     if not UNILIB._global.game_mode_is_match() then
         return
     end
-    if not M.active then
-        M.start({
+    if not rec.active then
+        start({
             mode = UNILIB._global.GAME_MODE,
             build = nil,
             side = UNILIB._global.SIMULATION.local_side,
@@ -95,12 +106,20 @@ function update_game_scene_match_replay()
             char_r = UNILIB._global.CHAR_SELECT_LR["R"],
             stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
         })
-        if not M.active then
+        if not rec.active then
             return
         end
     end
-    M.record_current()
+    -- 注意: record_current 从来没有定义过(本地对战录制走到这里会报错), 重构前后行为相同, 待补
+    record_current()
 end
-UNILIB = UNILIB or {}
-UNILIB.replay = M
-return M
+VERSION = 1
+return {
+    finish = finish,
+    flush = flush,
+    is_active = is_active,
+    record = record,
+    record_frame = record_frame,
+    start = start,
+    update_game_scene_match_replay = update_game_scene_match_replay,
+}

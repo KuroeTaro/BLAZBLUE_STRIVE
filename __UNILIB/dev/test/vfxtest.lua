@@ -1,12 +1,13 @@
 -- 视觉测试: 自动打几下 + 截图, 用来确认 VFX 出现位置和是否残留
 -- 触发: NETWORK_VFX_TEST=1, 进训练场景主循环后接管 update
-NETWORK_VFX_TEST = NETWORK_VFX_TEST or {}
+local NETWORK_VFX_TEST
 local test_network_vfxtes_boot
-local test_network_vfxtes_should_takeover
 local test_network_vfxtes_dump
-local test_network_vfxtes_shot
 local test_network_vfxtes_mem_test
+local test_network_vfxtes_shot
+local test_network_vfxtes_should_takeover
 local test_network_vfxtes_update
+NETWORK_VFX_TEST = {}
 function test_network_vfxtes_boot()
     NETWORK_VFX_TEST.active = false
     NETWORK_VFX_TEST.frame = 0
@@ -24,15 +25,6 @@ function test_network_vfxtes_boot()
         UNILIB.match.simulation.input.set("L",frame,0)
         UNILIB.match.simulation.input.set("R",frame,0)
     end
-end
-function test_network_vfxtes_should_takeover()
-    if not NETWORK_VFX_TEST or not NETWORK_VFX_TEST.dir then
-        return false
-    end
-    if current_update_block ~= update_game_scene_main then
-        return false
-    end
-    return SCENE_TIMER >= 20
 end
 function test_network_vfxtes_dump(tag)
     for _,side in ipairs({"L","R"}) do
@@ -61,14 +53,6 @@ function test_network_vfxtes_dump(tag)
         end
     end
 end
-function test_network_vfxtes_shot(name,frame)
-    test_network_vfxtes_dump(name)
-    local file = "vfx_" .. name .. ".png"
-    love.graphics.captureScreenshot(file)
-    NETWORK_VFX_TEST.shots = NETWORK_VFX_TEST.shots + 1
-    print(string.format("[vfx test] frame=%d shot=%s vfx=%d",
-        frame,file,UNILIB.match.count_vfx()))
-end
 function test_network_vfxtes_mem_test()
     local char = obj_char_game_scene_char_LP
     collectgarbage("collect")
@@ -94,6 +78,23 @@ function test_network_vfxtes_mem_test()
     char["VFX_common_front_table"] = {}
     collectgarbage("collect")
     print(string.format("[mem] heap after tests=%.1fMB", collectgarbage("count") / 1024))
+end
+function test_network_vfxtes_shot(name,frame)
+    test_network_vfxtes_dump(name)
+    local file = "vfx_" .. name .. ".png"
+    love.graphics.captureScreenshot(file)
+    NETWORK_VFX_TEST.shots = NETWORK_VFX_TEST.shots + 1
+    print(string.format("[vfx test] frame=%d shot=%s vfx=%d",
+        frame,file,UNILIB.match.count_vfx()))
+end
+function test_network_vfxtes_should_takeover()
+    if not NETWORK_VFX_TEST or not NETWORK_VFX_TEST.dir then
+        return false
+    end
+    if current_update_block ~= update_game_scene_main then
+        return false
+    end
+    return SCENE_TIMER >= 20
 end
 function test_network_vfxtes_update()
     local st = NETWORK_VFX_TEST

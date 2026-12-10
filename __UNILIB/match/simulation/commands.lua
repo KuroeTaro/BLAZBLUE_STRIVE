@@ -1,16 +1,36 @@
 -- 应用队列命令(替代闭包队列, 让队列本身是可快照的纯数据)
 -- 队列里的每一项是 {kind = "...", ...}; 执行入口 cmd_execute
-local cmd_execute
 local cmd_camera
-local cmd_wallstick_camera
-local cmd_wallstick_visual
-local cmd_wallstick_enter
+local cmd_execute
 local cmd_wallbreak
-local function command_side_char(side)
-    if side == "L" then
-        return obj_char_game_scene_char_LP
+local cmd_wallstick_camera
+local cmd_wallstick_enter
+local cmd_wallstick_visual
+local command_side_char
+-- 压入相机命令(从角色/投物上取已经算好的 point_linear 动画)
+function cmd_camera(source,with_enclose)
+    local x = source["camera_x_shake_anim"]
+    local y = source["camera_y_shake_anim"]
+    if type(x) ~= "table" or x["prop"] == nil
+    or type(y) ~= "table" or y["prop"] == nil then
+        -- 防御: 没有有效抖动动画时用空动画, 避免相机 state=active 却拿到 {}
+        x,y = common_game_scene_nil_load_camear_shake_anim()
     end
-    return obj_char_game_scene_char_RP
+    local cmd = {
+        kind = "camera",
+        x = x,
+        y = y
+    }
+    if with_enclose then
+        local enclosing = source["camera_enclosing_anim"]
+        if type(enclosing) == "table" and enclosing["prop"] ~= nil then
+            cmd.enclosing = enclosing
+            cmd.offset = source["enclose_position_offset"]
+        end
+    end
+    table.insert(
+        obj_stage_game_scene_main["camera_active_application_table"],cmd
+    )
 end
 function cmd_execute(cmd)
     if type(cmd) == "function" then
@@ -101,29 +121,11 @@ function cmd_execute(cmd)
         )
     end
 end
--- 压入相机命令(从角色/投物上取已经算好的 point_linear 动画)
-function cmd_camera(source,with_enclose)
-    local x = source["camera_x_shake_anim"]
-    local y = source["camera_y_shake_anim"]
-    if type(x) ~= "table" or x["prop"] == nil
-    or type(y) ~= "table" or y["prop"] == nil then
-        -- 防御: 没有有效抖动动画时用空动画, 避免相机 state=active 却拿到 {}
-        x,y = common_game_scene_nil_load_camear_shake_anim()
-    end
-    local cmd = {
-        kind = "camera",
-        x = x,
-        y = y
-    }
-    if with_enclose then
-        local enclosing = source["camera_enclosing_anim"]
-        if type(enclosing) == "table" and enclosing["prop"] ~= nil then
-            cmd.enclosing = enclosing
-            cmd.offset = source["enclose_position_offset"]
-        end
-    end
+function cmd_wallbreak(hit_side,hurt_side,wallbreak_side)
     table.insert(
-        obj_stage_game_scene_main["camera_active_application_table"],cmd
+        obj_stage_game_scene_main["wallbreak_active_application_table"],
+        {kind = "wallbreak",hit_side = hit_side,hurt_side = hurt_side,
+            wallbreak_side = wallbreak_side}
     )
 end
 function cmd_wallstick_camera(multiplier)
@@ -132,31 +134,30 @@ function cmd_wallstick_camera(multiplier)
         {kind = "wallstick_camera",multiplier = multiplier}
     )
 end
-function cmd_wallstick_visual(sprite_sheet,pause)
-    table.insert(
-        obj_stage_game_scene_main["wallstick_stage_obj_active_application_table"],
-        {kind = "wallstick_visual",sprite_sheet = sprite_sheet,pause = pause}
-    )
-end
 function cmd_wallstick_enter(side,collision_side)
     table.insert(
         obj_stage_game_scene_main["wallstick_char_obj_active_application_table"],
         {kind = "wallstick_enter",side = side,collision_side = collision_side}
     )
 end
-function cmd_wallbreak(hit_side,hurt_side,wallbreak_side)
+function cmd_wallstick_visual(sprite_sheet,pause)
     table.insert(
-        obj_stage_game_scene_main["wallbreak_active_application_table"],
-        {kind = "wallbreak",hit_side = hit_side,hurt_side = hurt_side,
-            wallbreak_side = wallbreak_side}
+        obj_stage_game_scene_main["wallstick_stage_obj_active_application_table"],
+        {kind = "wallstick_visual",sprite_sheet = sprite_sheet,pause = pause}
     )
 end
+function command_side_char(side)
+    if side == "L" then
+        return obj_char_game_scene_char_LP
+    end
+    return obj_char_game_scene_char_RP
+end
 local C = {
-    cmd_execute = cmd_execute,
     cmd_camera = cmd_camera,
-    cmd_wallstick_camera = cmd_wallstick_camera,
-    cmd_wallstick_visual = cmd_wallstick_visual,
-    cmd_wallstick_enter = cmd_wallstick_enter,
+    cmd_execute = cmd_execute,
     cmd_wallbreak = cmd_wallbreak,
+    cmd_wallstick_camera = cmd_wallstick_camera,
+    cmd_wallstick_enter = cmd_wallstick_enter,
+    cmd_wallstick_visual = cmd_wallstick_visual,
 }
 return C

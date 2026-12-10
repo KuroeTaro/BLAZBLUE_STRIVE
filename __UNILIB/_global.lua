@@ -1,4 +1,3 @@
-UNILIB = UNILIB or {}
 local G = {}
 -- global
 -- ===== 模式变量(启动时定好, 运行期只读) =====
@@ -12,6 +11,9 @@ end
 --           并且只调用以 DEV_ 开头的入口函数(调用点全部在 DEV_MODE 判定内)
 --   false : 发行模式. dev 模块不会被 require, 所有开发者逻辑都不存在
 -- 由 main.lua 在加载本配置之前读环境变量 DEV_MODE 决定, 这里只是兜底默认值
+-- DEV_TEST: 开发者测试开关(只在 DEV_MODE 下由 dev/mode.lua 按环境变量设置, 发行模式恒为 false)
+--   key 和 UNILIB.dev.test 下的模块同名
+G.DEV_TEST = {overdrivetest = false, rollbacktest = false, selftest = false, vfxtest = false}
 G.GAME_MODE = -1
 -- GAME_MODE: game_scene 的唯一模式变量(由 start_scene 或开发者启动流程设置)
 --  -1 not_game_scene   不处于GAME_SCENE
@@ -36,9 +38,18 @@ G.CHAR_SELECT_LR["R"] = 5
 G.CONTROL_METHOD = {}
 G.CONTROL_METHOD["L"] = 1
 G.CONTROL_METHOD["R"] = 1
+-- 模拟和网络
+G.MATCH = {}
+G.SIMULATION = {}
+G.NETWORK = {}
 -- 模式判定: 代码里只认这几个, 不要再自己写 GAME_MODE == x
-G.game_mode_is_training = function()
-    return G.GAME_MODE == G.GAME_MODE_OFFLINE_TRAINING or G.GAME_MODE == G.GAME_MODE_ONLINE_TRAINING
+-- 开发者训练用的假人/挂机控制是否生效:
+-- "开发者手动测试"不是独立模式, 而是 本地训练 + DEV_MODE
+G.game_mode_dev_training_active = function()
+    return G.DEV_MODE and G.GAME_MODE == G.GAME_MODE_OFFLINE_TRAINING
+end
+G.game_mode_is_dev = function()
+    return G.GAME_MODE == G.GAME_MODE_DEV_CASE
 end
 G.game_mode_is_match = function()
     return G.GAME_MODE == G.GAME_MODE_OFFLINE_MATCH or G.GAME_MODE == G.GAME_MODE_ONLINE_MATCH
@@ -46,18 +57,9 @@ end
 G.game_mode_is_online = function()
     return G.GAME_MODE == G.GAME_MODE_ONLINE_MATCH or G.GAME_MODE == G.GAME_MODE_ONLINE_TRAINING
 end
-G.game_mode_is_dev = function()
-    return G.GAME_MODE == G.GAME_MODE_DEV_CASE
+G.game_mode_is_training = function()
+    return G.GAME_MODE == G.GAME_MODE_OFFLINE_TRAINING or G.GAME_MODE == G.GAME_MODE_ONLINE_TRAINING
 end
--- 开发者训练用的假人/挂机控制是否生效:
--- "开发者手动测试"不是独立模式, 而是 本地训练 + DEV_MODE
-G.game_mode_dev_training_active = function()
-    return G.DEV_MODE and G.GAME_MODE == G.GAME_MODE_OFFLINE_TRAINING
-end
--- 模拟和网络
-G.MATCH = {}
-G.SIMULATION = {}
-G.NETWORK = {}
 G.init_match = function()
 	G.MATCH.NETWORK_OPTIONS = {
 		side = os.getenv("NETWORK_UDP_SIDE") or "L",
@@ -160,21 +162,6 @@ G.init_match = function()
 	G.MATCH.NETWORK_LINK_TIMEOUT_HOLD = 2.0      -- 秒: 超时提示(已断连)显示 2s -> 自动离开场景
 	G.MATCH.NETWORK_LINK = {state = "connected", since = 0, timeout_at = nil}
 end
-G.init_simulation = function()
-	G.SIMULATION.frame = 0
-	G.SIMULATION.input = {L = {}, R = {}}
-	G.SIMULATION.input_trace = {}
-	G.SIMULATION.input_use = {}
-	G.SIMULATION.resimulating = false
-	G.SIMULATION.capture_events = false
-	G.SIMULATION.sfx_play_count = 0
-	G.SIMULATION.events_confirmed = 0
-	G.SIMULATION.local_side = "L"
-	G.SIMULATION.remote_side = "R"
-	G.SIMULATION.rng_mode = "fx"
-	G.SIMULATION.sim_rng = nil
-	G.SIMULATION.fx_rng = nil
-end
 G.init_network = function()
 	G.NETWORK.enabled = false
 	G.NETWORK.online = false
@@ -192,7 +179,22 @@ G.init_network = function()
 	G.NETWORK.root_ref_scalars = {}
 	G.NETWORK.ready = false
 end
+G.init_simulation = function()
+	G.SIMULATION.frame = 0
+	G.SIMULATION.input = {L = {}, R = {}}
+	G.SIMULATION.input_trace = {}
+	G.SIMULATION.input_use = {}
+	G.SIMULATION.resimulating = false
+	G.SIMULATION.capture_events = false
+	G.SIMULATION.sfx_play_count = 0
+	G.SIMULATION.events_confirmed = 0
+	G.SIMULATION.local_side = "L"
+	G.SIMULATION.remote_side = "R"
+	G.SIMULATION.rng_mode = "fx"
+	G.SIMULATION.sim_rng = nil
+	G.SIMULATION.fx_rng = nil
+end
 G.init_match()
 G.init_simulation()
 G.init_network()
-UNILIB._global = G
+return G

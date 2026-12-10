@@ -2,39 +2,17 @@
 -- 规则:
 --   音频: 只在本端"确认帧"播放一次, 回滚丢弃未确认帧的事件 -> 不会重复播放
 --   VFX : 在仿真帧当场生成, 属于回滚状态的一部分(恢复快照时预测出来的对象自然消失)
-local SIMULATION_EVENT_LIST = {}
-local events_reset
 local events_begin
-local events_emit
-local events_play_sfx
 local events_confirm
+local events_count
 local events_discard_after
 local events_drop_until
-local events_count
-function events_reset()
-    SIMULATION_EVENT_LIST = {}
-end
+local events_emit
+local events_play_sfx
+local events_reset
+local SIMULATION_EVENT_LIST
 function events_begin(frame)
     SIMULATION_EVENT_LIST[frame] = {}
-end
-function events_emit(event)
-    if not UNILIB._global.SIMULATION.capture_events then
-        return
-    end
-    local list = SIMULATION_EVENT_LIST[UNILIB._global.SIMULATION.frame]
-    if not list then
-        list = {}
-        SIMULATION_EVENT_LIST[UNILIB._global.SIMULATION.frame] = list
-    end
-    list[#list + 1] = event
-end
-function events_play_sfx(sfx_obj)
-    if not sfx_obj or not sfx_obj["audio"] then
-        return
-    end
-    UNILIB._global.SIMULATION.sfx_play_count = (UNILIB._global.SIMULATION.sfx_play_count or 0) + 1
-    love.audio.stop(sfx_obj["audio"])
-    love.audio.play(sfx_obj["audio"])
 end
 -- 确认到 frame: 播放 <= frame 的事件, 然后释放
 function events_confirm(frame)
@@ -59,6 +37,13 @@ function events_confirm(frame)
     end
     UNILIB._global.SIMULATION.events_confirmed = frame
 end
+function events_count(frame)
+    local list = SIMULATION_EVENT_LIST[frame]
+    if not list then
+        return 0
+    end
+    return #list
+end
 function events_discard_after(frame)
     for f in pairs(SIMULATION_EVENT_LIST) do
         if f > frame then
@@ -74,20 +59,36 @@ function events_drop_until(frame)
         end
     end
 end
-function events_count(frame)
-    local list = SIMULATION_EVENT_LIST[frame]
-    if not list then
-        return 0
+function events_emit(event)
+    if not UNILIB._global.SIMULATION.capture_events then
+        return
     end
-    return #list
+    local list = SIMULATION_EVENT_LIST[UNILIB._global.SIMULATION.frame]
+    if not list then
+        list = {}
+        SIMULATION_EVENT_LIST[UNILIB._global.SIMULATION.frame] = list
+    end
+    list[#list + 1] = event
 end
+function events_play_sfx(sfx_obj)
+    if not sfx_obj or not sfx_obj["audio"] then
+        return
+    end
+    UNILIB._global.SIMULATION.sfx_play_count = (UNILIB._global.SIMULATION.sfx_play_count or 0) + 1
+    love.audio.stop(sfx_obj["audio"])
+    love.audio.play(sfx_obj["audio"])
+end
+function events_reset()
+    SIMULATION_EVENT_LIST = {}
+end
+SIMULATION_EVENT_LIST = {}
 local E = {
-    reset = events_reset,
     begin = events_begin,
-    emit = events_emit,
     confirm = events_confirm,
+    count = events_count,
     discard_after = events_discard_after,
     drop_until = events_drop_until,
-    count = events_count,
+    emit = events_emit,
+    reset = events_reset,
 }
 return E

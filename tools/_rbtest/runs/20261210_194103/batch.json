@@ -1,0 +1,16 @@
+{
+  "BaseSeed": 1796902863,
+  "Count": 5,
+  "Parallel": 4,
+  "Types": [
+    "local",
+    "wallbreak"
+  ],
+  "Frames": 3600,
+  "NetFrames": 2400,
+  "NetLoss": "0.02",
+  "NetLatency": 40,
+  "Refill": 120,
+  "TimeoutSec": 900,
+  "Started": "2026-12-10 19:41:03"
+}

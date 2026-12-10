@@ -6,7 +6,137 @@
 --   s:send_to("100.107.251.49", 28960, data)
 --   local list = s:poll()
 local ffi = require("ffi")
-
+local available
+local ensure_started
+local FIONBIO
+local make_addr
+local new
+local Socket = {}
+local started
+local ws2
+local WSAEWOULDBLOCK
+function available()
+    return ensure_started()
+end
+function ensure_started()
+    if started then
+        return true
+    end
+    local wsa = ffi.new("WSAData")
+    local r = ws2.WSAStartup(0x0202, wsa)
+    if r ~= 0 then
+        return false, "WSAStartup " .. tostring(r)
+    end
+    started = true
+    return true
+end
+FIONBIO = 0x8004667E
+function make_addr(ip, port)
+    local addr = ffi.new("sockaddr_in")
+    addr.sin_family = 2
+    addr.sin_port = ws2.htons(port)
+    addr.sin_addr.s_addr = ws2.inet_addr(ip)
+    if addr.sin_addr.s_addr == 0xFFFFFFFF then
+        return nil, "bad ip " .. tostring(ip)
+    end
+    return addr
+end
+function new()
+    local ok, err = ensure_started()
+    if not ok then
+        return nil, err
+    end
+    local self = setmetatable({}, Socket)
+    self.buf = ffi.new("char[2048]")
+    self.from = ffi.new("sockaddr_in")
+    self.from_len = ffi.new("int[1]")
+    self.set = ffi.new("fd_set")
+    self.tv = ffi.new("timeval", 0, 0)
+    self.recv_error = nil
+    return self
+end
+function Socket:_readable()
+    self.set.fd_count = 1
+    self.set.fd_array[0] = self.sock
+    return ws2.select(0, self.set, nil, nil, self.tv) > 0
+end
+function Socket:close()
+    if self.sock ~= nil then
+        ws2.closesocket(self.sock)
+        self.sock = nil
+        self.addr = nil
+    end
+end
+function Socket:is_open()
+    return self.sock ~= nil
+end
+function Socket:open(bind_ip, bind_port)
+    local addr, err = make_addr(bind_ip, bind_port)
+    if not addr then
+        return false, err
+    end
+    self:close()
+    local s = ws2.socket(2, 2, 0)
+    if s == 0 or s == 0xFFFFFFFFFFFFFFFFULL then
+        return false, "socket " .. tostring(ws2.WSAGetLastError())
+    end
+    local br = ws2.bind(s, ffi.cast("struct sockaddr*", addr), ffi.sizeof("sockaddr_in"))
+    if br ~= 0 then
+        local e = ws2.WSAGetLastError()
+        ws2.closesocket(s)
+        return false, "bind " .. tostring(e)
+    end
+    self.sock = s
+    self.addr = addr
+    self.port = bind_port
+    return true
+end
+function Socket:poll(max_packets)
+    local out = {}
+    if self.sock == nil then
+        return out
+    end
+    max_packets = max_packets or 128
+    for _ = 1,max_packets do
+        if not self:_readable() then
+            break
+        end
+        self.from_len[0] = ffi.sizeof("sockaddr_in")
+        local n = ws2.recvfrom(self.sock, self.buf, 2048, 0,
+            ffi.cast("struct sockaddr*", self.from), self.from_len)
+        if n <= 0 then
+            local e = ws2.WSAGetLastError()
+            if e ~= WSAEWOULDBLOCK then
+                self.recv_error = e
+            end
+            break
+        end
+        out[#out + 1] = {
+            data = ffi.string(self.buf, n),
+            ip = ffi.string(ws2.inet_ntoa(self.from.sin_addr)),
+            port = tonumber(ws2.ntohs(self.from.sin_port))
+        }
+    end
+    return out
+end
+function Socket:send_to(ip, port, data)
+    if self.sock == nil then
+        return false, "not open"
+    end
+    local addr, err = make_addr(ip, port)
+    if not addr then
+        return false, err
+    end
+    local n = ws2.sendto(self.sock, data, #data, 0,
+        ffi.cast("struct sockaddr*", addr), ffi.sizeof("sockaddr_in"))
+    if n < 0 then
+        return false, "sendto " .. tostring(ws2.WSAGetLastError())
+    end
+    return true
+end
+started = false
+ws2 = ffi.load("ws2_32")
+WSAEWOULDBLOCK = 10035
 pcall(ffi.cdef, [[
 typedef unsigned short u_short;
 typedef unsigned int u_int;
@@ -45,132 +175,8 @@ int __stdcall select(int nfds, fd_set* readfds, fd_set* writefds, fd_set* except
 int __stdcall ioctlsocket(uint64_t s, long cmd, u_long* argp);
 int __stdcall closesocket(uint64_t s);
 ]])
-
-local ws2 = ffi.load("ws2_32")
-local started = false
-local WSAEWOULDBLOCK = 10035
-local FIONBIO = 0x8004667E
-local M = {}
-local Socket = {}
-local function ensure_started()
-    if started then
-        return true
-    end
-    local wsa = ffi.new("WSAData")
-    local r = ws2.WSAStartup(0x0202, wsa)
-    if r ~= 0 then
-        return false, "WSAStartup " .. tostring(r)
-    end
-    started = true
-    return true
-end
-local function make_addr(ip, port)
-    local addr = ffi.new("sockaddr_in")
-    addr.sin_family = 2
-    addr.sin_port = ws2.htons(port)
-    addr.sin_addr.s_addr = ws2.inet_addr(ip)
-    if addr.sin_addr.s_addr == 0xFFFFFFFF then
-        return nil, "bad ip " .. tostring(ip)
-    end
-    return addr
-end
-
 Socket.__index = Socket
-
-function M.available()
-    return ensure_started()
-end
-function M.new()
-    local ok, err = ensure_started()
-    if not ok then
-        return nil, err
-    end
-    local self = setmetatable({}, Socket)
-    self.buf = ffi.new("char[2048]")
-    self.from = ffi.new("sockaddr_in")
-    self.from_len = ffi.new("int[1]")
-    self.set = ffi.new("fd_set")
-    self.tv = ffi.new("timeval", 0, 0)
-    self.recv_error = nil
-    return self
-end
-function Socket:open(bind_ip, bind_port)
-    local addr, err = make_addr(bind_ip, bind_port)
-    if not addr then
-        return false, err
-    end
-    self:close()
-    local s = ws2.socket(2, 2, 0)
-    if s == 0 or s == 0xFFFFFFFFFFFFFFFFULL then
-        return false, "socket " .. tostring(ws2.WSAGetLastError())
-    end
-    local br = ws2.bind(s, ffi.cast("struct sockaddr*", addr), ffi.sizeof("sockaddr_in"))
-    if br ~= 0 then
-        local e = ws2.WSAGetLastError()
-        ws2.closesocket(s)
-        return false, "bind " .. tostring(e)
-    end
-    self.sock = s
-    self.addr = addr
-    self.port = bind_port
-    return true
-end
-function Socket:send_to(ip, port, data)
-    if self.sock == nil then
-        return false, "not open"
-    end
-    local addr, err = make_addr(ip, port)
-    if not addr then
-        return false, err
-    end
-    local n = ws2.sendto(self.sock, data, #data, 0,
-        ffi.cast("struct sockaddr*", addr), ffi.sizeof("sockaddr_in"))
-    if n < 0 then
-        return false, "sendto " .. tostring(ws2.WSAGetLastError())
-    end
-    return true
-end
-function Socket:_readable()
-    self.set.fd_count = 1
-    self.set.fd_array[0] = self.sock
-    return ws2.select(0, self.set, nil, nil, self.tv) > 0
-end
-function Socket:poll(max_packets)
-    local out = {}
-    if self.sock == nil then
-        return out
-    end
-    max_packets = max_packets or 128
-    for _ = 1,max_packets do
-        if not self:_readable() then
-            break
-        end
-        self.from_len[0] = ffi.sizeof("sockaddr_in")
-        local n = ws2.recvfrom(self.sock, self.buf, 2048, 0,
-            ffi.cast("struct sockaddr*", self.from), self.from_len)
-        if n <= 0 then
-            local e = ws2.WSAGetLastError()
-            if e ~= WSAEWOULDBLOCK then
-                self.recv_error = e
-            end
-            break
-        end
-        out[#out + 1] = {
-            data = ffi.string(self.buf, n),
-            ip = ffi.string(ws2.inet_ntoa(self.from.sin_addr)),
-            port = tonumber(ws2.ntohs(self.from.sin_port))
-        }
-    end
-    return out
-end
-function Socket:close()
-    if self.sock ~= nil then
-        ws2.closesocket(self.sock)
-        self.sock = nil
-        self.addr = nil
-    end
-end
-function Socket:is_open()
-    return self.sock ~= nil
-end
-return M
+return {
+    available = available,
+    new = new,
+}

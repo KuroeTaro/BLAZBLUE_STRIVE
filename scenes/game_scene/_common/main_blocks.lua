@@ -330,7 +330,7 @@ update_game_scene_network_poll = UNILIB.match.new_update_block_network_poll()
 local function update_game_scene_main_offline()
     update_game_scene_core()
     update_game_scene_presentation()
-    update_game_scene_match_replay()
+    UNILIB.match.replay.update_game_scene_match_replay()
 end
 local function update_game_scene_main_online()
     update_game_scene_network()

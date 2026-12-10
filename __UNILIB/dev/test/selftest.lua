@@ -1,11 +1,11 @@
 -- 回滚自检: 同步跑一段仿真, 回滚后重算, 比较逐帧 hash / VFX 数 / 音效数
 -- 触发: 环境变量 NETWORK_SELFTEST=1, 进入 game_scene 训练模式后自动运行并退出
 local test_network_selftest_boot
-local test_network_selftest_should_takeover
-local test_network_selftest_log
-local test_network_selftest_hash_text
 local test_network_selftest_diff_roots
+local test_network_selftest_hash_text
+local test_network_selftest_log
 local test_network_selftest_run
+local test_network_selftest_should_takeover
 local test_network_selftest_update
 function test_network_selftest_boot()
     UNILIB.match.enable(false)
@@ -22,32 +22,6 @@ function test_network_selftest_boot()
     end
     print("[network selftest] boot ok, roots=" .. tostring(#UNILIB._global.NETWORK.root_object_names))
 end
-function test_network_selftest_should_takeover()
-    if not UNILIB._global.NETWORK or not UNILIB._global.NETWORK.selftest then
-        return false
-    end
-    if UNILIB._global.NETWORK.selftest.done then
-        return true
-    end
-    if not UNILIB._global.NETWORK.ready then
-        return false
-    end
-    if current_update_block ~= update_game_scene_main then
-        return false
-    end
-    if SCENE_TIMER < 20 then
-        return false
-    end
-    return true
-end
-function test_network_selftest_log(line)
-    local st = UNILIB._global.NETWORK.selftest
-    st.report[#st.report + 1] = line
-    print("[network selftest] " .. line)
-end
-function test_network_selftest_hash_text(h)
-    return string.format("%08X",(h or 0) % 4294967296)
-end
 function test_network_selftest_diff_roots(saved)
     local now = UNILIB.match.hash_roots()
     local count = 0
@@ -62,6 +36,14 @@ function test_network_selftest_diff_roots(saved)
         end
     end
     test_network_selftest_log("  diff root count=" .. count)
+end
+function test_network_selftest_hash_text(h)
+    return string.format("%08X",(h or 0) % 4294967296)
+end
+function test_network_selftest_log(line)
+    local st = UNILIB._global.NETWORK.selftest
+    st.report[#st.report + 1] = line
+    print("[network selftest] " .. line)
 end
 function test_network_selftest_run()
     local pass = 0
@@ -305,6 +287,24 @@ function test_network_selftest_run()
     else
         print("[network selftest] ALL PASS")
     end
+end
+function test_network_selftest_should_takeover()
+    if not UNILIB._global.NETWORK or not UNILIB._global.NETWORK.selftest then
+        return false
+    end
+    if UNILIB._global.NETWORK.selftest.done then
+        return true
+    end
+    if not UNILIB._global.NETWORK.ready then
+        return false
+    end
+    if current_update_block ~= update_game_scene_main then
+        return false
+    end
+    if SCENE_TIMER < 20 then
+        return false
+    end
+    return true
 end
 function test_network_selftest_update()
     local st = UNILIB._global.NETWORK.selftest
