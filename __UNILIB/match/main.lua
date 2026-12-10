@@ -1,6 +1,4 @@
 -- 回滚会话: 帧推进 / 快照 / 回滚重算 / 哈希
-UNI_LIB = UNI_LIB or {}
-UNI_LIB.match = UNI_LIB.match or {}
 local dev_diag = nil
 local session_bit = require("bit")
 local R = require("__UNILIB.match.replay.main")
@@ -22,7 +20,7 @@ if UNILIB._global.DEV_MODE then
     end
 end
 local function DEV_enabled()
-    return dev_diag ~= nil and UNI_LIB.dev.options.enabled()
+    return dev_diag ~= nil and UNILIB.dev.options.enabled()
 end
 -- 联机运行参数: 启动时从环境变量读一次, 功能函数只读这张表
 -- ===== 断线重连 =====
@@ -124,7 +122,7 @@ function network_build_roots()
     UNILIB._global.NETWORK.root_scalar_names = scalars
     UNILIB._global.NETWORK.root_ref_scalars = ref_scalars
     -- dev/options 只在 UNILIB._global.DEV_MODE 加载; 发行模式下这里是 nil
-    if UNI_LIB.dev.options ~= nil and UNI_LIB.dev.options.assert_roots then
+    if UNILIB.dev.options ~= nil and UNILIB.dev.options.assert_roots then
         network_assert_roots_complete()
     end
 end
@@ -558,7 +556,7 @@ function network_init()
     STATE.mark_opaque(UNILIB._global.MATCH)
     STATE.mark_opaque(UNILIB._global.SIMULATION)
     STATE.mark_opaque(UNILIB._global.NETWORK)
-    STATE.mark_opaque(UNI_LIB)
+    STATE.mark_opaque(UNILIB)
     STATE.mark_opaque(package.loaded)
     UNILIB._global.NETWORK.ready = true
 end
@@ -668,9 +666,9 @@ function network_step()
     update_game_scene_core()
     UNILIB._global.SIMULATION.capture_events = false
     network_sync_vfx_spawn()
-    if UNILIB._global.DEV_MODE and UNI_LIB.dev ~= nil and UNI_LIB.dev.mode ~= nil
+    if UNILIB._global.DEV_MODE and UNILIB.dev ~= nil and UNILIB.dev.mode ~= nil
     and UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
-        UNI_LIB.dev.mode.test_trace_push()
+        UNILIB.dev.mode.test_trace_push()
     end
     if DEV_enabled() then
         dev_diag.after_step(frame)
@@ -1099,16 +1097,16 @@ function network_scene_preset()
     network_link_reset()
     if UNILIB._global.DEV_MODE then
         if NETWORK_SELF_TEST_MODE then
-            UNI_LIB.dev.test.selftest.boot()
+            UNILIB.dev.test.selftest.boot()
         end
         if NETWORK_VFX_TEST_MODE then
-            UNI_LIB.dev.test.vfxtest.boot()
+            UNILIB.dev.test.vfxtest.boot()
         end
         if NETWORK_OVERDRIVE_TEST_MODE then
-            UNI_LIB.dev.test.overdrivetest.boot()
+            UNILIB.dev.test.overdrivetest.boot()
         end
         if NETWORK_ROLLBACK_TEST_MODE then
-            UNI_LIB.dev.test.rollbacktest.boot()
+            UNILIB.dev.test.rollbacktest.boot()
         end
     end   
     if UNILIB._global.MATCH.NETWORK_OPTIONS.peer ~= nil then

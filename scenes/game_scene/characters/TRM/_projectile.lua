@@ -1185,7 +1185,7 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
             -- hit_hurt_blockstop_countdown
             obj_projectile["hit_hurt_blockstop_countdown"] = passive_op_side_obj_char["hit_hurt_blockstop_countdown"]
             -- camera_shake_enclose
-            UNI_LIB.match.simulation.commands.cmd_camera(passive_op_side_obj_char,false)
+            UNILIB.match.simulation.commands.cmd_camera(passive_op_side_obj_char,false)
             -- character_shake
             obj_projectile["hurtstop_wiggle_x_animation"] =
             common_game_scene_create_hurtstop_wiggle_animation(

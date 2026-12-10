@@ -18,11 +18,11 @@ function test_network_vfxtes_boot()
     UNILIB._global.SIMULATION.local_side = "L"
     UNILIB._global.NETWORK.online = false
     if not UNILIB._global.NETWORK.enabled then
-        UNI_LIB.match.enable(false)
+        UNILIB.match.enable(false)
     end
     for frame = 0,600 do
-        UNI_LIB.match.simulation.input.set("L",frame,0)
-        UNI_LIB.match.simulation.input.set("R",frame,0)
+        UNILIB.match.simulation.input.set("L",frame,0)
+        UNILIB.match.simulation.input.set("R",frame,0)
     end
 end
 function test_network_vfxtes_should_takeover()
@@ -38,14 +38,14 @@ function test_network_vfxtes_dump(tag)
     for _,side in ipairs({"L","R"}) do
         local counts = {}
         for _,tn in ipairs(UNILIB._global.MATCH.NETWORK_VFX_TABLES) do
-            counts[#counts + 1] = tn .. "=" .. #UNI_LIB.match.side_char(side)[tn]
+            counts[#counts + 1] = tn .. "=" .. #UNILIB.match.side_char(side)[tn]
         end
         print("[vfx count] " .. tag .. " " .. side .. " " .. table.concat(counts, " "))
-        local ch = UNI_LIB.match.side_char(side)
+        local ch = UNILIB.match.side_char(side)
         print(string.format("[hp] %s %s hp=%.2f/%0.2f state=%s hitfn=%s",
             tag, side, ch["health_gauge"][1], ch["health_gauge"][2], tostring(ch["state"]),
             tostring(ch["hit_VFX_insert_function"] ~= nil)))
-        local char = UNI_LIB.match.side_char(side)
+        local char = UNILIB.match.side_char(side)
         for _,tn in ipairs(UNILIB._global.MATCH.NETWORK_VFX_TABLES) do
             for i = 1,#char[tn] do
                 local o = char[tn][i]
@@ -67,7 +67,7 @@ function test_network_vfxtes_shot(name,frame)
     love.graphics.captureScreenshot(file)
     NETWORK_VFX_TEST.shots = NETWORK_VFX_TEST.shots + 1
     print(string.format("[vfx test] frame=%d shot=%s vfx=%d",
-        frame,file,UNI_LIB.match.count_vfx()))
+        frame,file,UNILIB.match.count_vfx()))
 end
 function test_network_vfxtes_mem_test()
     local char = obj_char_game_scene_char_LP
@@ -112,15 +112,15 @@ function test_network_vfxtes_update()
     end
     -- 5P: 两边同时出招(测互相命中)
     if f >= 40 and f <= 44 then
-        UNI_LIB.match.simulation.input.set("L",UNILIB._global.SIMULATION.frame + 1,16)
-        UNI_LIB.match.simulation.input.set("R",UNILIB._global.SIMULATION.frame + 1,16)
+        UNILIB.match.simulation.input.set("L",UNILIB._global.SIMULATION.frame + 1,16)
+        UNILIB.match.simulation.input.set("R",UNILIB._global.SIMULATION.frame + 1,16)
     end
     -- 5S / 5H
     if f >= 70 and f <= 74 then
-        UNI_LIB.match.simulation.input.set("L",UNILIB._global.SIMULATION.frame + 1,32)
+        UNILIB.match.simulation.input.set("L",UNILIB._global.SIMULATION.frame + 1,32)
     end
     if f >= 100 and f <= 104 then
-        UNI_LIB.match.simulation.input.set("L",UNILIB._global.SIMULATION.frame + 1,128)
+        UNILIB.match.simulation.input.set("L",UNILIB._global.SIMULATION.frame + 1,128)
     end
     local prof_enabled = os.getenv("NETWORK_PROFILE") == "1"
     local t0 = prof_enabled and love.timer.getTime() or 0

@@ -11,7 +11,7 @@ local function dump_value(lines,prefix,v,depth)
     elseif t == "boolean" then
         lines[#lines + 1] = prefix .. "=(b)" .. tostring(v)
     elseif t == "table" and depth <= 8
-    and (depth == 0 or UNI_LIB.match.state.table_is_pure(v)) then
+    and (depth == 0 or UNILIB.match.state.table_is_pure(v)) then
         for k,x in pairs(v) do
             local kt = (type(k) == "number") and "k" or "s"
             dump_value(lines,prefix .. "." .. kt .. tostring(k),x,depth + 1)
@@ -42,10 +42,10 @@ local function dump_snapshot(frame,side)
     local lines = snapshot_lines(world)
     for i,name in ipairs(UNILIB._global.NETWORK.root_object_names) do
         lines[#lines + 1] = string.format("HASHROOT.%s=%d", name,
-            UNI_LIB.match.state.hash_obj(world.objs[i] or {}))
+            UNILIB.match.state.hash_obj(world.objs[i] or {}))
         if O.pairhash then
             for k,v in pairs(world.objs[i] or {}) do
-                local ph = UNI_LIB.match.state.hash_pair(k,v)
+                local ph = UNILIB.match.state.hash_pair(k,v)
                 if ph ~= nil then
                     lines[#lines + 1] = string.format("PAIR.%s.%s=%d", name,
                         tostring(k), ph)
@@ -53,7 +53,7 @@ local function dump_snapshot(frame,side)
             end
         end
     end
-    lines[#lines + 1] = "HASHWORLD=" .. tostring(UNI_LIB.match.hash_snapshot(world))
+    lines[#lines + 1] = "HASHWORLD=" .. tostring(UNILIB.match.hash_snapshot(world))
     table.sort(lines)
     love.filesystem.write("snap_" .. frame .. "_" .. side .. ".txt",table.concat(lines,"\n"))
     print(string.format("[net] snapshot dump frame=%d side=%s lines=%d",frame,side,#lines))
@@ -73,7 +73,7 @@ local function state_dump(frame,side)
         lines[#lines + 1] = nm .. "=" .. tostring(_G[nm])
     end
     for _,sd in ipairs({"L","R"}) do
-        local char = UNI_LIB.match.side_char(sd)
+        local char = UNILIB.match.side_char(sd)
         for _,tn in ipairs(UNILIB._global.MATCH.NETWORK_PROJECTILE_TABLES) do
             for pi = 1,#char[tn] do
                 dump_value(lines,sd .. "." .. tn .. "." .. pi,char[tn][pi],0)
@@ -99,7 +99,7 @@ local function hash_roots_live()
         local name = UNILIB._global.NETWORK.root_object_names[i]
         local obj = _G[name]
         if obj ~= nil then
-            res[name] = UNI_LIB.match.state.hash_obj(obj)
+            res[name] = UNILIB.match.state.hash_obj(obj)
         end
     end
     for i = 1,#UNILIB._global.NETWORK.root_scalar_names do
@@ -113,12 +113,12 @@ local function hash_roots_live()
         res["sim_rng"] = UNILIB._global.SIMULATION.sim_rng.s
     end
     for _,side in ipairs({"L","R"}) do
-        local char = UNI_LIB.match.side_char(side)
+        local char = UNILIB.match.side_char(side)
         for _,table_name in ipairs(UNILIB._global.MATCH.NETWORK_PROJECTILE_TABLES) do
             local list = char[table_name] or {}
             for j = 1,#list do
                 res[side .. "." .. table_name .. "[" .. j .. "]"] =
-                    UNI_LIB.match.state.hash_projectile(list[j])
+                    UNILIB.match.state.hash_projectile(list[j])
             end
         end
     end
@@ -165,7 +165,7 @@ function before_snapshot(frame)
                         if t == "number" or t == "string" or t == "boolean" then
                             out[#out + 1] = string.format("%s.%s=%s", side,
                                 tostring(k), tostring(v))
-                        elseif t == "table" and UNI_LIB.match.state.table_is_pure(v) then
+                        elseif t == "table" and UNILIB.match.state.table_is_pure(v) then
                             for k2,v2 in pairs(v) do
                                 local t2 = type(v2)
                                 if t2 == "number" or t2 == "string" or t2 == "boolean" then
@@ -193,7 +193,7 @@ function gc_per60(f)
         local out = {}
         for i,name in ipairs(UNILIB._global.NETWORK.root_object_names) do
             out[#out + 1] = string.format("%s=%08X", name,
-                UNI_LIB.match.state.hash_obj(world.objs[i] or {}) % 4294967296)
+                UNILIB.match.state.hash_obj(world.objs[i] or {}) % 4294967296)
         end
         out[#out + 1] = "rng.sim=" .. tostring(world.rng.sim)
         table.sort(out)
@@ -214,7 +214,7 @@ function gc(f)
     if O.framehash then
         UNILIB._global.NETWORK.framehash = UNILIB._global.NETWORK.framehash or {}
         UNILIB._global.NETWORK.framehash[#UNILIB._global.NETWORK.framehash + 1] = string.format("%d %d", f,
-            math.floor(UNI_LIB.match.hash_snapshot(UNILIB._global.NETWORK.snapshot[f])) % 4294967296)
+            math.floor(UNILIB.match.hash_snapshot(UNILIB._global.NETWORK.snapshot[f])) % 4294967296)
         if #UNILIB._global.NETWORK.framehash % 200 == 0 then
             love.filesystem.write("framehash_" ..
                 tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt",

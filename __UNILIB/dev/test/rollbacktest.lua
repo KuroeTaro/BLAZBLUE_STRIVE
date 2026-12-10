@@ -63,7 +63,7 @@ local function finish(code)
         return
     end
     done = true
-    local fail = UNI_LIB.match.verify_summary()
+    local fail = UNILIB.match.verify_summary()
     if wallbreak_every > 0 then
         print(string.format("[rollback test] wallbreaks=%d", wallbreak_count))
         if wallbreak_count == 0 and code == nil then
@@ -80,8 +80,8 @@ local function step()
     local opts = UNILIB._global.MATCH.NETWORK_OPTIONS
     local f = UNILIB._global.SIMULATION.frame + 1
     -- 对手同样用 fuzz(本地这一侧由 network_step 自己采样)
-    UNI_LIB.match.simulation.input.sample_local("R",f)
-    UNI_LIB.match.step()
+    UNILIB.match.simulation.input.sample_local("R",f)
+    UNILIB.match.step()
     if UNILIB._global.SIMULATION.frame % 600 == 0 then
         print(string.format("[rollback test] frame=%d verified=%d fail=%d",
             UNILIB._global.SIMULATION.frame,
@@ -100,7 +100,7 @@ function boot()
     if (opts.fuzz_frames or 0) <= 0 then
         opts.fuzz_frames = 3000
     end
-    UNI_LIB.match.enable(false)
+    UNILIB.match.enable(false)
     UNILIB._global.NETWORK.online = false
     UNILIB._global.SIMULATION.local_side = "L"
     UNILIB._global.NETWORK.max_snapshot = math.max(UNILIB._global.NETWORK.max_snapshot or 10,opts.verify_rollback + 4)

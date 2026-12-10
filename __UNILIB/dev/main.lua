@@ -1,5 +1,5 @@
 -- dev 组件入口: 按文件夹/文件名组织模块
-UNI_LIB = UNI_LIB or {}
+UNILIB = UNILIB or {}
 local dev = {}
 dev.options = require("__UNILIB.dev.options")
 dev.mode = require("__UNILIB.dev.mode")
@@ -11,4 +11,4 @@ dev.test = {
     overdrivetest = require("__UNILIB.dev.test.overdrivetest"),
     rollbacktest = require("__UNILIB.dev.test.rollbacktest"),
 }
-UNI_LIB.dev = dev
+UNILIB.dev = dev

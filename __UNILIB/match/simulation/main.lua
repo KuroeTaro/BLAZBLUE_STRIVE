@@ -9,7 +9,7 @@ local M = {
     events = EVENTS,
     commands = COMMANDS,
 }
-UNI_LIB = UNI_LIB or {}
-UNI_LIB.match = UNI_LIB.match or {}
-UNI_LIB.match.simulation = M
+UNILIB = UNILIB or {}
+UNILIB.match = UNILIB.match or {}
+UNILIB.match.simulation = M
 return M

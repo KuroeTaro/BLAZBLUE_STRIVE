@@ -125,11 +125,11 @@ function love.load()
 	current_update_block = update_load_scene_load_pre_timer
 	current_draw_block = function() end
 	-- 用例测试: NETWORK_UDP_TEST=1 时跑 UDP 传输/会话自检并退出
-	if UNILIB._global.DEV_MODE and UNI_LIB.dev.mode.udp_case_run() then
+	if UNILIB._global.DEV_MODE and UNILIB.dev.mode.udp_case_run() then
 		return
 	end
 	-- 模式启动流程: 测试环境变量 -> UNILIB._global.GAME_MODE(见 __UNILIB/dev/mode.lua)
-	if UNILIB._global.DEV_MODE and UNI_LIB.dev.mode.boot_select()then
+	if UNILIB._global.DEV_MODE and UNILIB.dev.mode.boot_select()then
 		load_game_scene_prep()
 		load_scene_prep_routine()
 	end
@@ -147,16 +147,16 @@ function love.update()
 	DEBUG_GC_TIME = love.timer.getTime() - gc_time
 	-- 各模式的开发者逻辑: 统一在 __UNILIB/dev/mode.lua 里按 UNILIB._global.GAME_MODE 分发
 	-- (返回 true 表示该模式请求退出本帧, 例如 dev_case 的小键盘 0)
-	if UNILIB._global.DEV_MODE and UNI_LIB.dev.mode.update() then
+	if UNILIB._global.DEV_MODE and UNILIB.dev.mode.update() then
 		return
 	end
 	-- 回滚自检接管: 进入 game_scene 主循环后由 selftest 自己推进仿真
 	local selftest_takeover = NETWORK_SELF_TEST_MODE
-		and UNI_LIB.dev.test.selftest.should_takeover()
+		and UNILIB.dev.test.selftest.should_takeover()
 	local vfxtest_takeover = NETWORK_VFX_TEST_MODE
-		and UNI_LIB.dev.test.vfxtest.should_takeover()
+		and UNILIB.dev.test.vfxtest.should_takeover()
 	local overdrive_takeover = NETWORK_OVERDRIVE_TEST_MODE
-		and UNI_LIB.dev.test.overdrivetest.should_takeover()
+		and UNILIB.dev.test.overdrivetest.should_takeover()
 	-- input
 	-- 本地回滚测试: 输入全部来自 fuzz, 不能再在仿真外读键盘/推进输入状态机(回滚重算时不会重放这一步)
 	if not selftest_takeover and not vfxtest_takeover and not overdrive_takeover
@@ -166,11 +166,11 @@ function love.update()
 	if (not UNILIB._global.DEV_MODE) or (not DEV_DEBUG_PAUSE) then
 		update_game_record_duration()
 		if selftest_takeover then
-			UNI_LIB.dev.test.selftest.update()
+			UNILIB.dev.test.selftest.update()
 		elseif vfxtest_takeover then
-			UNI_LIB.dev.test.vfxtest.update()
+			UNILIB.dev.test.vfxtest.update()
 		elseif overdrive_takeover then
-			UNI_LIB.dev.test.overdrivetest.update()
+			UNILIB.dev.test.overdrivetest.update()
 		else
 			current_update_block()
 		end

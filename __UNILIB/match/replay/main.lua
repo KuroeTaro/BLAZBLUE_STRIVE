@@ -101,6 +101,6 @@ function update_game_scene_match_replay()
     end
     M.record_current()
 end
-UNI_LIB = UNI_LIB or {}
-UNI_LIB.replay = M
+UNILIB = UNILIB or {}
+UNILIB.replay = M
 return M

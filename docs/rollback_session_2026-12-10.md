@@ -76,7 +76,7 @@ char.velocity = {9,9} -- 换成新表 W, 副本里记的仍是 V
 ### 2.2 不进图的东西（只按引用保存，不还原内容）
 
 - **冻结表**：动画表在 `init_character_anim_with/without`、`init_stage_anim_with/without` 时自动冻结（`network_wrap_anim_freeze`）。动画播放进度存在对象的 `prop_f` 上，动画表本身只读。
-- **不透明表**：`_G`、`UNILIB`、`UNILIB._global` 及其 MATCH/SIMULATION/NETWORK、`UNI_LIB`、`package.loaded`（`STATE.mark_opaque`）。
+- **不透明表**：`_G`、`UNILIB`、`UNILIB._global` 及其 MATCH/SIMULATION/NETWORK、`UNILIB`、`package.loaded`（`STATE.mark_opaque`）。
 - 有元表的表。
 - behavior key：`audio` / `sprite_batch` / `state_machine` / `texture` / `*_SFX` / `*_animation` / `*_function`。
 - `NETWORK_GRAPH_OPAQUE_KEYS` 里登记的 key（目前为空）。
@@ -169,9 +169,9 @@ connected --1s 无包--> reconnecting(pending_freeze, HUD ease_in 期间仍推�
 
 ## 5. 动画 / VFX / 投物切回人类可读源
 
-- 旧 `diff` 确认：`_source` 编译出来的结果和实际运行的生成物之间，去掉函数名差异（`simulation_game_scene_*` vs `UNI_LIB.match.simulation.*`）和文件头注释之后，差异为 0。
+- 旧 `diff` 确认：`_source` 编译出来的结果和实际运行的生成物之间，去掉函数名差异（`simulation_game_scene_*` vs `UNILIB.match.simulation.*`）和文件头注释之后，差异为 0。
 - 6 个 `_source` 文件已原地替换掉生成物（加载路径不变），`scenes/game_scene/_source/` 目录已删除。
-- 搬过来时去掉了顶部"人类可读源"说明，并把 7 处 `table.insert(...["camera_active_application_table"], function() ... end)` 改成 `UNI_LIB.match.simulation.commands.cmd_camera(source, with_enclose)`，和原来编译后的行为一致。`TRM/_anim.lua` 里有 1 处找不到 source 的保持原样（`cmd_execute` 本来就支持直接执行函数）。
+- 搬过来时去掉了顶部"人类可读源"说明，并把 7 处 `table.insert(...["camera_active_application_table"], function() ... end)` 改成 `UNILIB.match.simulation.commands.cmd_camera(source, with_enclose)`，和原来编译后的行为一致。`TRM/_anim.lua` 里有 1 处找不到 source 的保持原样（`cmd_execute` 本来就支持直接执行函数）。
 - 以后改动画直接改 `scenes/game_scene/**/_anim.lua` 等文件即可，**不用再跑 `build_game_scene_ops.js`**（编译脚本还在 `tools/simulation/` 里，但已经没用了）。
 - 换回闭包后 LuaJIT 直接执行，开着回滚校验时 update 从中位数约 55ms 降到基本 ≤16ms。
 

@@ -1,5 +1,4 @@
 UNILIB = UNILIB or {}
-UNI_LIB = UNILIB
 local G = {}
 -- global
 -- ===== 模式变量(启动时定好, 运行期只读) =====

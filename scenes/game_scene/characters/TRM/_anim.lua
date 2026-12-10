@@ -5421,7 +5421,7 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
             -295 - obj_camera["3d_pos_y_target"],
             120
         }
-        UNI_LIB.match.simulation.commands.cmd_camera(hit_side_obj_char,true)
+        UNILIB.match.simulation.commands.cmd_camera(hit_side_obj_char,true)
         -- visual_front
         CHARACTER_VISUAL_FRONT = hit_side
     end
@@ -7290,7 +7290,7 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success(
         hit_side_obj_char[8] = 0
         hit_side_obj_char["anchor_pos"] = {335,435}
         -- camera_animation_application
-        UNI_LIB.match.simulation.commands.cmd_camera(hit_side_obj_char,false)
+        UNILIB.match.simulation.commands.cmd_camera(hit_side_obj_char,false)
         -- visual_front
         CHARACTER_VISUAL_FRONT = hit_side
     end

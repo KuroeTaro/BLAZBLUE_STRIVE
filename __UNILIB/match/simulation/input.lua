@@ -232,7 +232,7 @@ function input_apply(frame)
             UNILIB._global.NETWORK.net:note_used(side,frame,bits)
         end
         if UNILIB._global.DEV_MODE then
-            local dev_o = UNI_LIB.dev.options
+            local dev_o = UNILIB.dev.options
             if dev_o ~= nil and dev_o.inputlog
             and frame >= dev_o.inputlog_from
             and frame <= dev_o.inputlog_to then
@@ -248,7 +248,7 @@ function input_apply(frame)
     end
     input_trace_push(frame,trace_l or 0,trace_r or 0)
     if UNILIB._global.DEV_MODE then
-        if UNI_LIB.dev.options ~= nil and UNI_LIB.dev.options.inputdump then
+        if UNILIB.dev.options ~= nil and UNILIB.dev.options.inputdump then
             UNILIB._global.SIMULATION.input_use = UNILIB._global.SIMULATION.input_use or {}
             UNILIB._global.SIMULATION.input_use[#UNILIB._global.SIMULATION.input_use + 1] =
                 string.format("%d %s %s", frame, tostring(trace_l or 0), tostring(trace_r or 0))

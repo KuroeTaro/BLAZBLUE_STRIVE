@@ -1,0 +1,3 @@
+"Category","Signature","Location","Frame","Count","Type","Seed","Side","Run","Detail"
+"not_finished","联机测试没有跑到结束","",,"1","net","1796998185","L","net_01_s1796998185","最后一行: [net] HUD ease_in 完成, 冻结仿真"
+"not_finished","联机测试没有跑到结束","",,"1","net","1796998185","R","net_01_s1796998185","最后一行: [net] conf=1206 rb=226 fail=0 desync=0 maxdist=10 hskip=0 cskip=0"

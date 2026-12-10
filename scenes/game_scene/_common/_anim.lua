@@ -4941,7 +4941,7 @@ function load_game_scene_anim_char_common_burst_burst(
         common_game_scene_overdrive_load_camera_shake_anim(2.0)
         self_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
         -- camera_animation_application
-        UNI_LIB.match.simulation.commands.cmd_camera(self_side_obj_char,true)
+        UNILIB.match.simulation.commands.cmd_camera(self_side_obj_char,true)
         -- insert_projectile
         insert_projectile_game_scene_char_common_burst_shockwave(
             self_side_obj_char,opponent_side_obj_char
@@ -5184,7 +5184,7 @@ function load_game_scene_anim_char_common_burst_overdrive(
         --     self_side_obj_char[3] - obj_camera["3d_pos_z"] - 700
         -- }
         -- camera_animation_application
-        UNI_LIB.match.simulation.commands.cmd_camera(self_side_obj_char,true)
+        UNILIB.match.simulation.commands.cmd_camera(self_side_obj_char,true)
         -- insert_VFX
         self_side_obj_char["VFX_common_front_table"] = {}
         self_side_obj_char["VFX_common_back_table"] = {}
@@ -5715,7 +5715,7 @@ function load_game_scene_anim_char_common_burst_RC_blue(
         common_game_scene_overdrive_load_camera_shake_anim(0.0)
         self_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
         -- camera_animation_application
-        UNI_LIB.match.simulation.commands.cmd_camera(self_side_obj_char,true)
+        UNILIB.match.simulation.commands.cmd_camera(self_side_obj_char,true)
         -- insert_VFX
         self_side_obj_char["VFX_hit_front_table"] = {}
         opponent_side_obj_char["VFX_hit_front_table"] = {}
@@ -5965,7 +5965,7 @@ function load_game_scene_anim_char_common_burst_RC_purple(
         common_game_scene_overdrive_load_camera_shake_anim(0.0)
         self_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
         -- camera_animation_application
-        UNI_LIB.match.simulation.commands.cmd_camera(self_side_obj_char,true)
+        UNILIB.match.simulation.commands.cmd_camera(self_side_obj_char,true)
         -- update
         update_state()
         update_heat_gauge_0_9f()

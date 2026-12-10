@@ -11,8 +11,8 @@ function boot()
     UNILIB._global.NETWORK.online = false
     if UNILIB._global.init_simulation ~= nil then UNILIB._global.init_simulation() end
     for frame = 0,600 do
-        UNI_LIB.match.simulation.input.set("L",frame,0)
-        UNI_LIB.match.simulation.input.set("R",frame,0)
+        UNILIB.match.simulation.input.set("L",frame,0)
+        UNILIB.match.simulation.input.set("R",frame,0)
     end
 end
 
