@@ -267,6 +267,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
     obj_projectile["enclose_position_offset"] = {0,0,0}
     -- update
     obj_projectile["update"] = function()
+        -- 朝向跟随释放方(参与 hitbox 换算, 必须在仿真里更新, 不能只在 draw 里写)
+        obj_projectile[5] = hit_side_obj_char[5]
         if hit_side_obj_char["height"] == "air" then
             obj_projectile["y_offset"] = 150
         else
@@ -281,6 +283,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
     end
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
+        -- 朝向跟随释放方(参与 hitbox 换算, 必须在仿真里更新, 不能只在 draw 里写)
+        obj_projectile[5] = hit_side_obj_char[5]
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
     end
@@ -288,7 +292,6 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
     obj_projectile["draw"] = function()
         obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
         obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
@@ -803,6 +806,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
     )
     -- update
     obj_projectile["update"] = function()
+        -- 朝向跟随释放方(参与 hitbox 换算, 必须在仿真里更新, 不能只在 draw 里写)
+        obj_projectile[5] = hit_side_obj_char[5]
         if hit_side_obj_char["height"] == "air" then
             obj_projectile["y_offset"] = 150
         else
@@ -817,6 +822,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
     end
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
+        -- 朝向跟随释放方(参与 hitbox 换算, 必须在仿真里更新, 不能只在 draw 里写)
+        obj_projectile[5] = hit_side_obj_char[5]
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
     end
@@ -824,7 +831,6 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
     obj_projectile["draw"] = function()
         obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
         obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
@@ -896,6 +902,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
     )
     -- update
     obj_projectile["update"] = function()
+        -- 朝向跟随释放方(参与 hitbox 换算, 必须在仿真里更新, 不能只在 draw 里写)
+        obj_projectile[5] = hit_side_obj_char[5]
         if hit_side_obj_char["height"] == "air" then
             obj_projectile["y_offset"] = 150
         else
@@ -910,6 +918,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
     end
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
+        -- 朝向跟随释放方(参与 hitbox 换算, 必须在仿真里更新, 不能只在 draw 里写)
+        obj_projectile[5] = hit_side_obj_char[5]
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
     end
@@ -917,7 +927,6 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
     obj_projectile["draw"] = function()
         obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
         obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
@@ -1110,6 +1119,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
     obj_projectile["enclose_position_offset"] = {0,0,0}
     -- update
     obj_projectile["update"] = function()
+        -- 朝向跟随释放方(参与 hitbox 换算, 必须在仿真里更新, 不能只在 draw 里写)
+        obj_projectile[5] = hit_side_obj_char[5]
         if hit_side_obj_char["height"] == "air" then
             obj_projectile["y_offset"] = 150
         else
@@ -1124,6 +1135,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
     end
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
+        -- 朝向跟随释放方(参与 hitbox 换算, 必须在仿真里更新, 不能只在 draw 里写)
+        obj_projectile[5] = hit_side_obj_char[5]
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
     end
@@ -1131,7 +1144,6 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
     obj_projectile["draw"] = function()
         obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
         obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
@@ -1783,6 +1795,8 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
     obj_projectile["enclose_position_offset"] = {0,0,0}
     -- update
     obj_projectile["update"] = function()
+        -- 朝向跟随释放方(参与 hitbox 换算, 必须在仿真里更新, 不能只在 draw 里写)
+        obj_projectile[5] = hit_side_obj_char[5]
         if hit_side_obj_char["height"] == "air" then
             obj_projectile["y_offset"] = 150
         else
@@ -1797,6 +1811,8 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
     end
     -- update_sub_frame
     obj_projectile["update_sub_frame"] = function()
+        -- 朝向跟随释放方(参与 hitbox 换算, 必须在仿真里更新, 不能只在 draw 里写)
+        obj_projectile[5] = hit_side_obj_char[5]
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
     end
@@ -1805,7 +1821,6 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
         -- [1][2] 直接放世界坐标:shader 自己按 center 求值,不需要序列帧的锚点偏移
         obj_projectile[1] = obj_projectile["x"]
         obj_projectile[2] = obj_projectile["y"]
-        obj_projectile[5] = hit_side_obj_char[5]
         -- 画角色阴影时 projectile["draw"] 也会被调用一次(画进 DRAW_CHARACTER_CANVAS),
         -- 全屏 shader 会把那张 canvas 的 alpha 填满 -> 只在主画布(getCanvas() == nil)上画
         if love.graphics.getCanvas() == nil then

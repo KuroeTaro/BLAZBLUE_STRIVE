@@ -78,6 +78,8 @@ G.init_match = function()
 		verify_rollback = tonumber(os.getenv("NETWORK_VERIFY_ROLLBACK") or "") or 0,
 		-- VFX 的 draw_sync 在仿真帧末尾执行一次(锁定生成位置, 见 match/main.lua network_sync_vfx_spawn)
 		vfx_sim_sync = os.getenv("NETWORK_VFX_SIM_SYNC") ~= "0",
+		-- 开发者 desync 注入(只在 DEV_MODE 生效): L 侧在这一帧扣 1 点血, 用来测试 desync 处理
+		desync_inject = tonumber(os.getenv("NETWORK_DESYNC_INJECT") or ""),
 	}
 	G.MATCH.NETWORK_PRESENTATION_PREFIX = {
 		"obj_HUD_game_scene_",
@@ -120,6 +122,10 @@ G.init_match = function()
 	G.MATCH.NETWORK_VERIFY_CONTAINER_IGNORE = {
 		[1] = true,
 		[2] = true,
+		-- 6SP_P 诅咒光环 draw 里复用的投影 / shader 参数表(只在绘制时写)
+		corner_point = true,
+		area_origin = true,
+		area_size = true,
 	}
 	-- 回滚校验比较前先调用的"逻辑 -> 绘制坐标"同步函数(只从仿真状态计算绘制字段, 不改仿真)
 	-- 绘制阶段写的 obj[1][2][3][7] 等字段由它们统一重新计算, 比较时就不会因为"上一次绘制"不同而误报

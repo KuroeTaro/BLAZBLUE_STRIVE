@@ -1207,41 +1207,51 @@ function common_update_game_scene_char_throw_clash()
     obj_char_game_scene_char_LP["throw_active"] = false
     obj_char_game_scene_char_RP["throw_active"] = false
 end
+-- 一方(激活中的)hitbox 是否碰到另一方的 clash_box
+local function common_game_scene_projectile_hitbox_touch_clash_box(hit_projectile,clash_projectile)
+    if not hit_projectile["projectile_active"] then
+        return false
+    end
+    local hitbox_table = hit_projectile["hitbox_table"]
+    local clash_box_table = clash_projectile["projectile_clash_box_table"]
+    if hitbox_table == nil or clash_box_table == nil then
+        return false
+    end
+    for i = 1,#hitbox_table do
+        local current_hitbox = collision_box_to_real_world_box(hit_projectile,hitbox_table[i])
+        for j = 1,#clash_box_table do
+            local current_clash_box = collision_box_to_real_world_box(clash_projectile,clash_box_table[j])
+            if collision_box_aabb_detection(current_hitbox,current_clash_box) then
+                return true
+            end
+        end
+    end
+    return false
+end
 function common_update_game_scene_projetile_clash(projectile_LP,projectile_RP)
     if projectile_LP["projectile_clash_type"] == 0 or projectile_RP["projectile_clash_type"] == 0 then
         return
     end
-    -- 逐对对比双方的 projectile_clash_box_table（可能不止一个box），任一box接触即触发相杀
-    for i = 1,#projectile_LP["projectile_clash_box_table"] do
-        local current_clash_box_LP = collision_box_to_real_world_box(
-            projectile_LP,projectile_LP["projectile_clash_box_table"][i]
-        )
-        for j = 1,#projectile_RP["projectile_clash_box_table"] do
-            local current_clash_box_RP = collision_box_to_real_world_box(
-                projectile_RP,projectile_RP["projectile_clash_box_table"][j]
-            )
-            if collision_box_aabb_detection(current_clash_box_LP,current_clash_box_RP) then
-                if projectile_LP["projectile_clash_type"] == -1 or projectile_RP["projectile_clash_type"] == -1 then
-                    projectile_LP["projectile_clashed_function"]()
-                    projectile_RP["projectile_clashed_function"]()
-                    return
-                end
-                if projectile_LP["projectile_clash_type"] == projectile_RP["projectile_clash_type"] then
-                    projectile_LP["projectile_clashed_function"]()
-                    projectile_RP["projectile_clashed_function"]()
-                    return
-                end
-                if projectile_LP["projectile_clash_type"] > projectile_RP["projectile_clash_type"] then
-                    projectile_RP["projectile_clashed_function"]()
-                    return
-                end
-                if projectile_RP["projectile_clash_type"] > projectile_LP["projectile_clash_type"] then
-                    projectile_LP["projectile_clashed_function"]()
-                    return
-                end
-            end
-        end
+    -- 相杀触发: 一方的 hitbox 命中另一方的 clash_box(任一方向成立即可)
+    if not common_game_scene_projectile_hitbox_touch_clash_box(projectile_LP,projectile_RP)
+    and not common_game_scene_projectile_hitbox_touch_clash_box(projectile_RP,projectile_LP) then
+        return
     end
+    if projectile_LP["projectile_clash_type"] == -1 or projectile_RP["projectile_clash_type"] == -1 then
+        projectile_LP["projectile_clashed_function"]()
+        projectile_RP["projectile_clashed_function"]()
+        return
+    end
+    if projectile_LP["projectile_clash_type"] == projectile_RP["projectile_clash_type"] then
+        projectile_LP["projectile_clashed_function"]()
+        projectile_RP["projectile_clashed_function"]()
+        return
+    end
+    if projectile_LP["projectile_clash_type"] > projectile_RP["projectile_clash_type"] then
+        projectile_RP["projectile_clashed_function"]()
+        return
+    end
+    projectile_LP["projectile_clashed_function"]()
 end
 -- 遍历某一方的飞行道具表列表（前表+后表），按顺序应用函数
 function common_game_scene_projectile_table_apply(

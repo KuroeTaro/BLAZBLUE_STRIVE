@@ -34,6 +34,57 @@ local MODE_UPDATE = {
         end
     end,
 }
+-- 自动测试(本地回滚测试 / 联机 fuzz)的崩溃处理:
+--   默认的 LOVE 错误画面会一直等人关窗口, 批量测试里表现成"卡住 900s 被强制结束".
+--   这里打印准星 / 角色状态和最近几十帧的轨迹, 然后直接退出(退出码 3).
+local function test_reticle_line(tag,obj)
+    if type(obj) ~= "table" then
+        return tag .. " nil"
+    end
+    local slots = {}
+    local tbl = obj["shot_sys_reticle_animation_table"] or {}
+    for i = 1,2 do
+        local a = tbl[i]
+        if type(a) == "table" then
+            slots[#slots + 1] = string.format("[%d]=%s/len%s",i,tostring(a["prop_f"]),tostring(a["anim_length"]))
+        else
+            slots[#slots + 1] = string.format("[%d]=nil",i)
+        end
+    end
+    local r = obj["shot_sys_reticle"] or {}
+    return string.format("%s state=%s shot=%s reticle=%s sheet=%s [8]=%s f=%s f_4=%s f_8=%s %s",
+        tag,tostring(obj["state"]),tostring(obj["shot_sys_state"]),tostring(obj["shot_sys_reticle_state"]),
+        tostring(obj["shot_sys_reticle_sprite_sheet"]),tostring(r[8]),tostring(obj["shot_sys_reticle_f"]),
+        tostring(obj["shot_sys_reticle_f_4"]),tostring(obj["shot_sys_reticle_f_8"]),table.concat(slots," "))
+end
+local TEST_TRACE = {}
+local TEST_TRACE_MAX = 40
+-- 每个仿真帧调用一次(只记原始推进, 重算不记)
+function M.test_trace_push()
+    if UNILIB._global.SIMULATION.resimulating then
+        return
+    end
+    local f = UNILIB._global.SIMULATION.frame
+    TEST_TRACE[#TEST_TRACE + 1] = string.format("f=%d | %s | %s",f,
+        test_reticle_line("LP",obj_char_game_scene_char_LP),test_reticle_line("RP",obj_char_game_scene_char_RP))
+    while #TEST_TRACE > TEST_TRACE_MAX do
+        table.remove(TEST_TRACE,1)
+    end
+end
+function M.install_test_errorhandler()
+    love.errorhandler = function(msg)
+        -- LOVE 自己已经打印过 "Error: ..." 和调用栈
+        print("[diag] frame=" .. tostring(UNILIB._global.SIMULATION and UNILIB._global.SIMULATION.frame)
+            .. " resimulating=" .. tostring(UNILIB._global.SIMULATION and UNILIB._global.SIMULATION.resimulating))
+        print("[diag] " .. test_reticle_line("LP",obj_char_game_scene_char_LP))
+        print("[diag] " .. test_reticle_line("RP",obj_char_game_scene_char_RP))
+        for i = 1,#TEST_TRACE do
+            print("[diag-trace] " .. TEST_TRACE[i])
+        end
+        io.stdout:flush()
+        os.exit(3)
+    end
+end
 function M.boot_select()
     local selected = nil
     for _,item in ipairs(TEST_ENV) do
@@ -47,6 +98,9 @@ function M.boot_select()
         return false
     end
     UNILIB._global.GAME_MODE = selected.mode
+    if NETWORK_ROLLBACK_TEST_MODE or os.getenv("NETWORK_UDP_FUZZ") == "1" then
+        M.install_test_errorhandler()
+    end
     UNILIB._global.CHAR_SELECT_LR["L"] = 4
     UNILIB._global.CHAR_SELECT_LR["R"] = 4
     DEV_DEBUG_TRAINNING_TOGGLE = false

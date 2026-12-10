@@ -3,7 +3,7 @@
 local M = {}
 M.VERSION = 1
 -- 构建号: 只要改动了会影响仿真的东西就 +1, 握手时对不上会直接报错
-M.BUILD = 18
+M.BUILD = 20
 M.MAGIC_1 = 78 -- N
 M.MAGIC_2 = 80 -- P
 M.TYPE = {
@@ -16,6 +16,7 @@ M.TYPE = {
     HASH = 7,
     ACK = 8,
     -- 9..14 曾用于重连帧对齐/全量重同步(已删除), 新类型从 15 开始编号
+    DESYNC = 15,        -- frame(u32): 我确认了这一帧 desync, 对局停止
 }
 local function u8(n) return string.char(n % 256) end
 local function u32(n)
@@ -87,6 +88,13 @@ end
 -- 返回 ack, build
 function M.read_ack(pkt)
     return r32(pkt.payload, 1), r32(pkt.payload, 5)
+end
+-- DESYNC: frame(u32)
+function M.pkt_desync(seq, frame)
+    return M.encode(M.TYPE.DESYNC, seq, u32(frame))
+end
+function M.read_desync(pkt)
+    return r32(pkt.payload, 1)
 end
 -- HASH: frame(u32) hash(u32)
 function M.pkt_hash(seq, frame, hash)

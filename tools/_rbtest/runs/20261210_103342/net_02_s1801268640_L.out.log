@@ -1,0 +1,1408 @@
+[require_queue] module scenes.game_scene.characters.TRM.left                   5.84ms
+[frame] loop 610.42ms update 609.12ms(gc 1.01ms) draw 0.13ms present 1.16ms | 最近一步 require_queue module scenes.game_scene.characters.TRM.left 5.84ms
+[require_queue] module scenes.game_scene.characters.TRM.right                  4.69ms
+[frame] loop 364.21ms update 363.37ms(gc 1.00ms) draw 0.09ms present 0.74ms | 最近一步 require_queue module scenes.game_scene.characters.TRM.right 4.69ms
+[require_queue] module scenes.game_scene.characters.TRM._anim                  8.04ms
+[thread]  2 threads/game_scene/UI_global.lua                         0.12s
+[frame] loop 110.41ms update 109.28ms(gc 1.02ms) draw 0.09ms present 1.04ms | 最近一步 warm_up order_load_game_scene_common[6] texture 2 0.55ms
+[order_load] order_load_game_scene_common[8] 5.40ms
+[order_load] order_load_game_scene_UI_global[1] 14.82ms
+[frame] loop 26.41ms update 25.62ms(gc 1.02ms) draw 0.25ms present 0.55ms | 最近一步 order_load_game_scene_UI_global[1] 14.82ms
+[thread]  3 threads/game_scene/UI_act.lua                            0.38s
+[order_load] order_load_game_scene_UI_act[1] 47.79ms
+[frame] loop 54.67ms update 53.11ms(gc 1.01ms) draw 0.37ms present 1.19ms | 最近一步 order_load_game_scene_UI_act[1] 47.79ms
+[thread]  4 threads/game_scene/UI_HUD.lua                            0.33s
+[order_load] order_load_game_scene_UI_act[2] 5.70ms
+[order_load] order_load_game_scene_UI_act[4] 4.10ms
+[order_load] order_load_game_scene_UI_HUD[3] 24.02ms
+[frame] loop 28.93ms update 27.45ms(gc 1.02ms) draw 0.32ms present 1.16ms | 最近一步 order_load_game_scene_UI_HUD[3] 24.02ms
+[thread]  6 threads/game_scene/projectile.lua                        0.21s
+[thread]  7 threads/game_scene/VFX_HUD.lua                           0.01s
+[order_load] order_load_game_scene_projectile[1] 18.52ms
+[frame] loop 23.81ms update 22.17ms(gc 1.19ms) draw 0.35ms present 1.28ms | 最近一步 order_load_game_scene_projectile[1] 18.52ms
+[thread]  5 threads/game_scene/UI_lets_dance.lua                     0.77s
+[order_load] order_load_game_scene_UI_lets_dance[1] 37.98ms
+[frame] loop 44.39ms update 43.59ms(gc 1.03ms) draw 0.12ms present 0.68ms | 最近一步 order_load_game_scene_UI_lets_dance[1] 37.98ms
+[thread]  8 threads/game_scene/VFX_move.lua                          0.68s
+[order_load] order_load_game_scene_VFX_move[1] 19.37ms
+[frame] loop 33.33ms update 31.92ms(gc 1.10ms) draw 0.24ms present 1.16ms | 最近一步 order_load_game_scene_VFX_move[1] 19.37ms
+[thread] 10 threads/game_scene/audio.lua                             0.04s
+[thread] 11 threads/game_scene/shader.lua                            0.01s
+[order_load] order_load_game_scene_VFX_move[2] 9.44ms
+[frame] loop 16.88ms update 15.47ms(gc 1.02ms) draw 0.35ms present 1.04ms | 最近一步 order_load_game_scene_VFX_move[2] 9.44ms
+[order_load] order_load_game_scene_VFX_move[3] 15.85ms
+[frame] loop 39.73ms update 36.88ms(gc 1.01ms) draw 0.60ms present 2.24ms | 最近一步 order_load_game_scene_VFX_move[3] 15.85ms
+[order_load] order_load_game_scene_VFX_move[4] 11.97ms
+[frame] loop 17.32ms update 15.61ms(gc 1.01ms) draw 0.31ms present 1.38ms | 最近一步 order_load_game_scene_VFX_move[4] 11.97ms
+[order_load] order_load_game_scene_shader[1] 7.89ms
+[frame] loop 19.04ms update 18.60ms(gc 1.03ms) draw 0.10ms present 0.33ms | 最近一步 order_load_game_scene_shader[1] 7.89ms
+[order_load] order_load_game_scene_shader[3] 5.64ms
+[order_load] order_load_game_scene_shader[6] 5.22ms
+[order_load] order_load_game_scene_shader[7] 5.31ms
+[thread] 12 threads/game_scene/characters/TRM_left_audio.lua         0.73s
+[order_load] order_load_game_scene_char_LP_audio[1] 7.63ms
+[frame] loop 17.92ms update 16.65ms(gc 1.03ms) draw 0.35ms present 0.92ms | 最近一步 order_load_game_scene_char_LP_audio[1] 7.63ms
+[order_load] order_load_game_scene_char_LP_audio[2] 5.79ms
+[order_load] order_load_game_scene_char_LP_audio[3] 6.55ms
+[order_load] order_load_game_scene_char_LP_audio[5] 4.03ms
+[order_load] order_load_game_scene_char_LP_audio[7] 5.42ms
+[order_load] order_load_game_scene_char_LP_audio[8] 6.99ms
+[frame] loop 34.15ms update 33.21ms(gc 1.01ms) draw 0.21ms present 0.73ms | 最近一步 order_load_game_scene_char_LP_audio[8] 6.99ms
+[order_load] order_load_game_scene_char_LP_audio[10] 8.73ms
+[frame] loop 22.32ms update 21.39ms(gc 1.00ms) draw 0.20ms present 0.72ms | 最近一步 order_load_game_scene_char_LP_audio[10] 8.73ms
+[thread]  9 threads/game_scene/VFX_burst_overdrive_RC_UA.lua         1.92s
+[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[1] 43.31ms
+[frame] loop 62.86ms update 61.87ms(gc 1.10ms) draw 0.17ms present 0.80ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[1] 43.31ms
+[thread] 14 threads/game_scene/characters/TRM_left_shader.lua        0.07s
+[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[2] 87.48ms
+[frame] loop 93.20ms update 91.84ms(gc 1.07ms) draw 0.24ms present 1.12ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[2] 87.48ms
+[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[3] 48.54ms
+[frame] loop 66.64ms update 65.00ms(gc 1.05ms) draw 0.22ms present 1.40ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[3] 48.54ms
+[order_load] order_load_game_scene_char_LP_shader[2] 7.24ms
+[order_load] order_load_game_scene_char_LP_shader[3] 8.74ms
+[thread] 15 threads/game_scene/characters/TRM_right_audio.lua        0.69s
+[order_load] order_load_game_scene_char_RP_audio[2] 8.51ms
+[frame] loop 26.20ms update 25.57ms(gc 1.01ms) draw 0.14ms present 0.49ms | 最近一步 order_load_game_scene_char_RP_audio[2] 8.51ms
+[order_load] order_load_game_scene_char_RP_audio[3] 6.51ms
+[order_load] order_load_game_scene_char_RP_audio[4] 6.87ms
+[frame] loop 17.87ms update 16.25ms(gc 1.07ms) draw 0.27ms present 1.34ms | 最近一步 order_load_game_scene_char_RP_audio[4] 6.87ms
+[order_load] order_load_game_scene_char_RP_audio[5] 8.00ms
+[frame] loop 38.09ms update 36.92ms(gc 1.01ms) draw 0.37ms present 0.79ms | 最近一步 order_load_game_scene_char_RP_audio[5] 8.00ms
+[order_load] order_load_game_scene_char_RP_audio[6] 9.37ms
+[frame] loop 25.90ms update 24.07ms(gc 1.08ms) draw 0.43ms present 1.39ms | 最近一步 order_load_game_scene_char_RP_audio[6] 9.37ms
+[order_load] order_load_game_scene_char_RP_audio[7] 6.82ms
+[frame] loop 25.75ms update 24.36ms(gc 1.05ms) draw 0.21ms present 1.18ms | 最近一步 order_load_game_scene_char_RP_audio[7] 6.82ms
+[order_load] order_load_game_scene_char_RP_audio[8] 6.99ms
+[order_load] order_load_game_scene_char_RP_audio[9] 4.03ms
+[frame] loop 30.61ms update 29.46ms(gc 1.02ms) draw 0.25ms present 0.89ms | 最近一步 order_load_game_scene_char_RP_audio[9] 4.03ms
+[order_load] order_load_game_scene_char_RP_audio[10] 5.78ms
+[frame] loop 16.87ms update 15.02ms(gc 1.00ms) draw 0.50ms present 1.34ms | 最近一步 order_load_game_scene_char_RP_audio[10] 5.78ms
+[thread] 13 threads/game_scene/characters/TRM_left_texture.lua       2.20s
+[order_load] order_load_game_scene_char_LP_frames[1] 6.95ms
+[thread] 17 threads/game_scene/characters/TRM_right_shader.lua       0.02s
+[order_load] order_load_game_scene_char_LP_frames[3] 6.60ms
+[frame] loop 22.98ms update 22.28ms(gc 1.01ms) draw 0.17ms present 0.51ms | 最近一步 order_load_game_scene_char_LP_frames[3] 6.60ms
+[order_load] order_load_game_scene_char_LP_frames[4] 5.58ms
+[frame] loop 17.20ms update 15.61ms(gc 1.01ms) draw 0.48ms present 1.11ms | 最近一步 order_load_game_scene_char_LP_frames[4] 5.58ms
+[order_load] order_load_game_scene_char_LP_frames[5] 8.84ms
+[frame] loop 24.93ms update 24.39ms(gc 1.06ms) draw 0.10ms present 0.43ms | 最近一步 order_load_game_scene_char_LP_frames[5] 8.84ms
+[order_load] order_load_game_scene_char_LP_frames[8] 10.80ms
+[order_load] order_load_game_scene_char_LP_frames[10] 8.40ms
+[order_load] order_load_game_scene_char_LP_frames[11] 6.40ms
+[frame] loop 21.76ms update 20.62ms(gc 1.09ms) draw 0.37ms present 0.76ms | 最近一步 order_load_game_scene_char_LP_frames[11] 6.40ms
+[order_load] order_load_game_scene_char_LP_frames[13] 6.40ms
+[thread] 18 threads/game_scene/stage/alpha_audio.lua                 0.44s
+[order_load] order_load_game_scene_char_LP_frames[14] 13.17ms
+[frame] loop 38.21ms update 37.35ms(gc 1.01ms) draw 0.14ms present 0.72ms | 最近一步 order_load_game_scene_char_LP_frames[14] 13.17ms
+[order_load] order_load_game_scene_char_LP_frames[15] 5.31ms
+[order_load] order_load_game_scene_char_LP_frames[16] 5.18ms
+[order_load] order_load_game_scene_char_LP_frames[17] 6.59ms
+[frame] loop 23.58ms update 22.42ms(gc 1.01ms) draw 0.18ms present 0.98ms | 最近一步 order_load_game_scene_char_LP_frames[17] 6.59ms
+[order_load] order_load_game_scene_char_LP_frames[18] 10.73ms
+[order_load] order_load_game_scene_char_LP_frames[21] 5.03ms
+[order_load] order_load_game_scene_char_LP_frames[22] 16.47ms
+[frame] loop 29.81ms update 27.82ms(gc 1.00ms) draw 0.34ms present 1.64ms | 最近一步 order_load_game_scene_char_LP_frames[22] 16.47ms
+[order_load] order_load_game_scene_char_LP_frames[23] 15.45ms
+[frame] loop 21.84ms update 21.11ms(gc 1.02ms) draw 0.09ms present 0.64ms | 最近一步 order_load_game_scene_char_LP_frames[23] 15.45ms
+[order_load] order_load_game_scene_char_LP_frames[24] 17.74ms
+[frame] loop 33.76ms update 32.99ms(gc 1.35ms) draw 0.27ms present 0.50ms | 最近一步 order_load_game_scene_char_LP_frames[24] 17.74ms
+[order_load] order_load_game_scene_char_LP_frames[27] 8.27ms
+[order_load] order_load_game_scene_char_LP_frames[28] 17.44ms
+[frame] loop 40.54ms update 39.78ms(gc 1.51ms) draw 0.16ms present 0.59ms | 最近一步 order_load_game_scene_char_LP_frames[28] 17.44ms
+[order_load] order_load_game_scene_char_LP_frames[30] 26.29ms
+[frame] loop 30.57ms update 30.04ms(gc 1.03ms) draw 0.11ms present 0.42ms | 最近一步 order_load_game_scene_char_LP_frames[30] 26.29ms
+[order_load] order_load_game_scene_char_LP_frames[33] 15.62ms
+[frame] loop 20.54ms update 19.52ms(gc 1.02ms) draw 0.16ms present 0.86ms | 最近一步 order_load_game_scene_char_LP_frames[33] 15.62ms
+[order_load] order_load_game_scene_char_LP_frames[34] 7.83ms
+[frame] loop 33.91ms update 33.08ms(gc 1.01ms) draw 0.20ms present 0.63ms | 最近一步 order_load_game_scene_char_LP_frames[34] 7.83ms
+[order_load] order_load_game_scene_char_LP_frames[36] 12.74ms
+[frame] loop 18.94ms update 17.29ms(gc 1.04ms) draw 0.24ms present 1.40ms | 最近一步 order_load_game_scene_char_LP_frames[36] 12.74ms
+[thread] 16 threads/game_scene/characters/TRM_right_texture.lua      1.98s
+[order_load] order_load_game_scene_char_RP_frames[1] 7.04ms
+[frame] loop 17.80ms update 17.45ms(gc 1.03ms) draw 0.09ms present 0.25ms | 最近一步 order_load_game_scene_char_RP_frames[1] 7.04ms
+[thread] 19 threads/game_scene/stage/alpha.lua                       1.05s
+[order_load] order_load_game_scene_char_RP_frames[2] 4.10ms
+[order_load] order_load_game_scene_char_RP_frames[3] 5.39ms
+[order_load] order_load_game_scene_char_RP_frames[4] 5.83ms
+[frame] loop 20.25ms update 19.50ms(gc 1.01ms) draw 0.21ms present 0.54ms | 最近一步 order_load_game_scene_char_RP_frames[4] 5.83ms
+[order_load] order_load_game_scene_char_RP_frames[5] 5.30ms
+[frame] loop 28.81ms update 28.17ms(gc 1.06ms) draw 0.09ms present 0.55ms | 最近一步 order_load_game_scene_char_RP_frames[5] 5.30ms
+[order_load] order_load_game_scene_char_RP_frames[6] 5.41ms
+[frame] loop 24.92ms update 23.98ms(gc 1.35ms) draw 0.15ms present 0.79ms | 最近一步 order_load_game_scene_char_RP_frames[6] 5.41ms
+[order_load] order_load_game_scene_char_RP_frames[7] 4.36ms
+[frame] loop 19.46ms update 19.13ms(gc 1.01ms) draw 0.06ms present 0.26ms | 最近一步 order_load_game_scene_char_RP_frames[7] 4.36ms
+[order_load] order_load_game_scene_char_RP_frames[8] 7.97ms
+[order_load] order_load_game_scene_char_RP_frames[10] 4.21ms
+[order_load] order_load_game_scene_char_RP_frames[14] 4.55ms
+[order_load] order_load_game_scene_char_RP_frames[18] 4.28ms
+[order_load] order_load_game_scene_char_RP_frames[22] 8.91ms
+[frame] loop 29.23ms update 28.94ms(gc 1.00ms) draw 0.06ms present 0.23ms | 最近一步 order_load_game_scene_char_RP_frames[22] 8.91ms
+[order_load] order_load_game_scene_char_RP_frames[23] 7.65ms
+[frame] loop 25.68ms update 24.74ms(gc 1.00ms) draw 0.08ms present 0.86ms | 最近一步 order_load_game_scene_char_RP_frames[23] 7.65ms
+[order_load] order_load_game_scene_char_RP_frames[24] 6.02ms
+[frame] loop 18.70ms update 18.20ms(gc 1.00ms) draw 0.06ms present 0.43ms | 最近一步 order_load_game_scene_char_RP_frames[24] 6.02ms
+[order_load] order_load_game_scene_char_RP_frames[28] 10.40ms
+[order_load] order_load_game_scene_char_RP_frames[30] 7.73ms
+[order_load] order_load_game_scene_char_RP_frames[33] 6.62ms
+[order_load] order_load_game_scene_char_RP_frames[36] 4.84ms
+[frame] loop 19.11ms update 18.76ms(gc 1.00ms) draw 0.06ms present 0.28ms | 最近一步 order_load_game_scene_char_RP_frames[36] 4.84ms
+[order_load] order_load_game_scene_stage_audio[3] 9.22ms
+[order_load] order_load_game_scene_stage_frames[1] 35.16ms
+[frame] loop 38.23ms update 37.91ms(gc 1.00ms) draw 0.06ms present 0.27ms | 最近一步 order_load_game_scene_stage_frames[1] 35.16ms
+[order_load] order_load_game_scene_stage_frames[2] 7.81ms
+[order_load] 全部加载完成,order_load 合计 1084.09ms
+[order_load]   order_load_game_scene_char_LP_frames               278.96ms  39 步
+[order_load]   order_load_game_scene_VFX_burst_overdrive_RC_UA    179.33ms  3 步
+[order_load]   order_load_game_scene_char_RP_frames               149.62ms  39 步
+[order_load]   order_load_game_scene_char_RP_audio                 65.72ms  12 步
+[order_load]   order_load_game_scene_UI_act                        60.55ms  4 步
+[order_load]   order_load_game_scene_VFX_move                      56.62ms  4 步
+[order_load]   order_load_game_scene_char_LP_audio                 53.63ms  12 步
+[order_load]   order_load_game_scene_stage_frames                  46.65ms  4 步
+[order_load]   order_load_game_scene_shader                        40.10ms  9 步
+[order_load]   order_load_game_scene_UI_lets_dance                 37.98ms  1 步
+[order_load]   order_load_game_scene_UI_HUD                        28.16ms  4 步
+[order_load]   order_load_game_scene_char_LP_shader                19.04ms  3 步
+[order_load]   order_load_game_scene_projectile                    18.52ms  1 步
+[order_load]   order_load_game_scene_UI_global                     14.82ms  1 步
+[order_load]   order_load_game_scene_stage_audio                   14.58ms  3 步
+[order_load]   order_load_game_scene_common                        11.32ms  8 步
+[order_load]   order_load_game_scene_char_RP_shader                 5.65ms  3 步
+[order_load]   order_load_game_scene_audio                          2.09ms  1 步
+[order_load]   order_load_game_scene_VFX_HUD                        0.73ms  1 步
+[order_load]   order_load_game_scene_stage_shader                   0.02ms  1 步
+[frame] loop 59.38ms update 58.83ms(gc 1.00ms) draw 0.12ms present 0.43ms | 最近一步 order_load_game_scene_stage_frames[4] 0.06ms
+[scene] UNILIB._global.GAME_MODE=3
+[network] udp bind=127.0.0.1:30102 peer=127.0.0.1:30103 side=L session=00004E4A
+[network] input match=L local=L controllerL=nil controllerR=network
+[network] graph snapshot: tables=181 fields=1433 anim_globals=28
+    obj_char_game_scene_char_LP.VFX_common_back_table                tables=6 fields=60
+    obj_char_game_scene_char_RP.shot_sys_at_the_ready_ban_state      tables=1 fields=30
+    obj_char_game_scene_char_LP.shot_sys_at_the_ready_ban_state      tables=1 fields=30
+    obj_char_game_scene_char_LP.input_sys_cache_negative_edge        tables=1 fields=20
+    INPUT_SYS_CURRENT_COMMAND.R                                      tables=1 fields=20
+    obj_char_game_scene_char_RP.input_sys_cache_negative_edge        tables=1 fields=20
+    INPUT_SYS_CURRENT_COMMAND.L                                      tables=1 fields=20
+    INPUT_SYS_CURRENT_COMMAND_STATE.L                                tables=1 fields=20
+    obj_char_game_scene_char_LP.input_sys_cache                      tables=1 fields=20
+    obj_char_game_scene_char_RP.input_sys_cache                      tables=1 fields=20
+[frame] loop 35.21ms update 34.19ms(gc 1.01ms) draw 0.69ms present 0.33ms
+[frame] loop 18.29ms update 2.28ms(gc 1.00ms) draw 0.65ms present 15.36ms
+[frame] loop 16.56ms update 8.79ms(gc 1.00ms) draw 0.70ms present 7.06ms
+[frame] loop 29.76ms update 2.15ms(gc 1.01ms) draw 0.59ms present 27.03ms
+[frame] loop 38.89ms update 2.19ms(gc 1.00ms) draw 0.63ms present 36.07ms
+[frame] loop 17.58ms update 2.34ms(gc 1.00ms) draw 0.62ms present 14.61ms
+[frame] loop 22.97ms update 2.28ms(gc 1.01ms) draw 0.58ms present 20.11ms
+[frame] loop 17.99ms update 0.00ms(gc 0.00ms) draw 0.60ms present 17.38ms
+[frame] loop 23.69ms update 4.24ms(gc 1.00ms) draw 0.72ms present 18.73ms
+[frame] loop 16.97ms update 0.00ms(gc 0.00ms) draw 0.65ms present 16.32ms
+[frame] loop 18.65ms update 2.10ms(gc 1.02ms) draw 0.79ms present 15.72ms
+[net] conf=130 rb=23 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=190 rb=24 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[frame] loop 16.82ms update 2.57ms(gc 1.01ms) draw 0.69ms present 13.56ms
+[net] conf=250 rb=25 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=310 rb=25 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[frame] loop 20.15ms update 0.00ms(gc 0.00ms) draw 0.90ms present 19.25ms
+[frame] loop 19.27ms update 0.00ms(gc 0.00ms) draw 0.68ms present 18.59ms
+[frame] loop 21.80ms update 2.15ms(gc 1.00ms) draw 0.70ms present 18.94ms
+[frame] loop 21.61ms update 0.00ms(gc 0.00ms) draw 0.57ms present 21.05ms
+[frame] loop 17.13ms update 2.13ms(gc 1.00ms) draw 0.71ms present 14.29ms
+[frame] loop 23.04ms update 1.08ms(gc 1.01ms) draw 0.73ms present 21.22ms
+[frame] loop 19.85ms update 1.09ms(gc 1.00ms) draw 0.93ms present 17.82ms
+[frame] loop 16.57ms update 1.06ms(gc 1.01ms) draw 0.66ms present 14.85ms
+[frame] loop 21.87ms update 0.00ms(gc 0.00ms) draw 0.65ms present 21.22ms
+[frame] loop 31.07ms update 0.00ms(gc 0.00ms) draw 0.63ms present 30.44ms
+[frame] loop 25.24ms update 1.06ms(gc 1.00ms) draw 0.65ms present 23.53ms
+[frame] loop 16.29ms update 1.05ms(gc 1.00ms) draw 0.67ms present 14.57ms
+[frame] loop 21.58ms update 0.00ms(gc 0.00ms) draw 0.58ms present 21.00ms
+[frame] loop 21.91ms update 0.00ms(gc 0.00ms) draw 0.57ms present 21.34ms
+[frame] loop 22.24ms update 0.00ms(gc 0.00ms) draw 0.71ms present 21.53ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 21.15ms update 20.02ms(gc 1.00ms) draw 0.78ms present 0.35ms
+[net] 对方恢复: 帧 341, 对方最远输入 334, 恢复后回滚修正
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 23.05ms update 21.74ms(gc 1.00ms) draw 1.00ms present 0.31ms
+[frame] loop 30.21ms update 7.76ms(gc 1.00ms) draw 0.76ms present 21.69ms
+[frame] loop 31.98ms update 2.21ms(gc 1.00ms) draw 0.76ms present 29.02ms
+[frame] loop 19.54ms update 2.80ms(gc 1.03ms) draw 0.69ms present 16.04ms
+[frame] loop 27.65ms update 0.00ms(gc 0.00ms) draw 0.69ms present 26.96ms
+[frame] loop 17.64ms update 2.41ms(gc 1.00ms) draw 0.84ms present 14.39ms
+[net] conf=370 rb=31 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[frame] loop 31.22ms update 0.00ms(gc 0.00ms) draw 0.74ms present 30.48ms
+[frame] loop 19.71ms update 2.05ms(gc 1.00ms) draw 0.71ms present 16.95ms
+[frame] loop 19.75ms update 0.00ms(gc 0.00ms) draw 0.70ms present 19.04ms
+[frame] loop 27.67ms update 2.33ms(gc 1.00ms) draw 0.68ms present 24.66ms
+[frame] loop 36.63ms update 0.00ms(gc 0.00ms) draw 0.93ms present 35.69ms
+[frame] loop 20.15ms update 0.00ms(gc 0.00ms) draw 0.68ms present 19.47ms
+[frame] loop 27.35ms update 1.06ms(gc 1.01ms) draw 0.66ms present 25.63ms
+[frame] loop 40.19ms update 1.08ms(gc 1.00ms) draw 0.58ms present 38.53ms
+[frame] loop 20.38ms update 0.00ms(gc 0.00ms) draw 0.71ms present 19.67ms
+[frame] loop 30.08ms update 1.10ms(gc 1.02ms) draw 0.58ms present 28.40ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 397, 对方最远输入 390, 恢复后回滚修正
+[frame] loop 26.71ms update 1.12ms(gc 1.01ms) draw 0.60ms present 24.98ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 17.13ms update 0.00ms(gc 0.00ms) draw 0.62ms present 16.51ms
+[frame] loop 18.46ms update 2.65ms(gc 1.00ms) draw 0.73ms present 15.07ms
+[frame] loop 24.54ms update 2.19ms(gc 1.09ms) draw 0.71ms present 21.63ms
+[frame] loop 23.64ms update 0.00ms(gc 0.00ms) draw 0.80ms present 22.84ms
+[frame] loop 27.48ms update 0.00ms(gc 0.00ms) draw 0.74ms present 26.74ms
+[frame] loop 28.85ms update 2.07ms(gc 1.00ms) draw 0.61ms present 26.17ms
+[frame] loop 26.35ms update 0.00ms(gc 0.00ms) draw 0.75ms present 25.59ms
+[frame] loop 19.43ms update 2.45ms(gc 1.04ms) draw 1.46ms present 15.52ms
+[frame] loop 20.78ms update 0.00ms(gc 0.00ms) draw 0.54ms present 20.24ms
+[frame] loop 21.45ms update 0.00ms(gc 0.00ms) draw 0.68ms present 20.77ms
+[frame] loop 21.08ms update 1.06ms(gc 1.00ms) draw 0.64ms present 19.37ms
+[frame] loop 38.63ms update 1.07ms(gc 1.00ms) draw 0.62ms present 36.93ms
+[frame] loop 31.04ms update 0.00ms(gc 0.00ms) draw 0.68ms present 30.36ms
+[frame] loop 20.91ms update 1.06ms(gc 1.01ms) draw 0.68ms present 19.16ms
+[frame] loop 30.95ms update 0.00ms(gc 0.00ms) draw 0.69ms present 30.26ms
+[frame] loop 28.59ms update 0.00ms(gc 0.00ms) draw 0.54ms present 28.05ms
+[frame] loop 21.23ms update 0.00ms(gc 0.00ms) draw 0.55ms present 20.69ms
+[frame] loop 21.77ms update 1.16ms(gc 1.05ms) draw 0.95ms present 19.65ms
+[frame] loop 21.60ms update 1.04ms(gc 1.00ms) draw 0.57ms present 19.99ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 21.56ms update 0.00ms(gc 0.00ms) draw 0.59ms present 20.97ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 423, 对方最远输入 416, 恢复后回滚修正
+[frame] loop 30.83ms update 29.89ms(gc 1.00ms) draw 0.73ms present 0.21ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 20.74ms update 2.15ms(gc 1.00ms) draw 0.83ms present 17.76ms
+[net] conf=427 rb=35 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[frame] loop 16.57ms update 2.55ms(gc 1.00ms) draw 0.75ms present 13.26ms
+[frame] loop 22.88ms update 0.00ms(gc 0.00ms) draw 0.60ms present 22.28ms
+[frame] loop 21.51ms update 0.00ms(gc 0.00ms) draw 0.59ms present 20.92ms
+[frame] loop 33.56ms update 0.00ms(gc 0.00ms) draw 0.52ms present 33.04ms
+[frame] loop 20.98ms update 2.25ms(gc 1.01ms) draw 0.65ms present 18.07ms
+[frame] loop 26.42ms update 0.00ms(gc 0.00ms) draw 0.76ms present 25.66ms
+[frame] loop 19.31ms update 2.10ms(gc 1.00ms) draw 0.82ms present 16.38ms
+[frame] loop 45.16ms update 1.06ms(gc 1.00ms) draw 0.68ms present 43.42ms
+[frame] loop 24.45ms update 1.05ms(gc 1.00ms) draw 0.63ms present 22.77ms
+[frame] loop 20.40ms update 1.06ms(gc 1.01ms) draw 0.71ms present 18.62ms
+[frame] loop 21.58ms update 0.00ms(gc 0.00ms) draw 0.69ms present 20.88ms
+[frame] loop 18.21ms update 1.06ms(gc 1.00ms) draw 0.67ms present 16.48ms
+[frame] loop 18.08ms update 1.10ms(gc 1.04ms) draw 0.80ms present 16.18ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 30.19ms update 0.00ms(gc 0.00ms) draw 0.70ms present 29.49ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 开发者断线注入: 3.00s
+[frame] loop 23.10ms update 1.18ms(gc 1.01ms) draw 0.66ms present 21.25ms
+[frame] loop 19.49ms update 1.26ms(gc 1.00ms) draw 1.02ms present 17.21ms
+[frame] loop 16.32ms update 0.00ms(gc 0.00ms) draw 0.65ms present 15.66ms
+[frame] loop 23.31ms update 0.00ms(gc 0.00ms) draw 0.90ms present 22.40ms
+[frame] loop 19.60ms update 1.08ms(gc 1.00ms) draw 0.60ms present 17.91ms
+[frame] loop 26.00ms update 1.23ms(gc 1.00ms) draw 0.71ms present 24.06ms
+[frame] loop 21.75ms update 0.00ms(gc 0.00ms) draw 0.64ms present 21.11ms
+[frame] loop 20.51ms update 1.17ms(gc 1.00ms) draw 0.64ms present 18.70ms
+[frame] loop 22.09ms update 0.00ms(gc 0.00ms) draw 0.57ms present 21.51ms
+[frame] loop 20.53ms update 1.17ms(gc 1.00ms) draw 0.71ms present 18.64ms
+[frame] loop 28.35ms update 1.11ms(gc 1.00ms) draw 0.74ms present 26.50ms
+[frame] loop 19.75ms update 1.18ms(gc 1.00ms) draw 0.68ms present 17.90ms
+[frame] loop 22.23ms update 0.00ms(gc 0.00ms) draw 0.94ms present 21.29ms
+[frame] loop 28.76ms update 0.00ms(gc 0.00ms) draw 0.92ms present 27.84ms
+[frame] loop 16.52ms update 1.21ms(gc 1.01ms) draw 0.74ms present 14.56ms
+[frame] loop 20.52ms update 0.00ms(gc 0.00ms) draw 0.65ms present 19.87ms
+[frame] loop 39.16ms update 0.00ms(gc 0.00ms) draw 0.85ms present 38.31ms
+[frame] loop 22.16ms update 0.00ms(gc 0.00ms) draw 0.56ms present 21.60ms
+[frame] loop 35.23ms update 1.15ms(gc 1.01ms) draw 0.73ms present 33.36ms
+[frame] loop 21.58ms update 1.09ms(gc 1.00ms) draw 0.79ms present 19.70ms
+[frame] loop 32.07ms update 1.27ms(gc 1.02ms) draw 0.72ms present 30.08ms
+[frame] loop 23.27ms update 0.00ms(gc 0.00ms) draw 0.59ms present 22.67ms
+[frame] loop 24.22ms update 1.06ms(gc 1.00ms) draw 0.62ms present 22.54ms
+[frame] loop 23.33ms update 1.25ms(gc 1.00ms) draw 0.65ms present 21.44ms
+[frame] loop 37.00ms update 1.21ms(gc 1.00ms) draw 0.76ms present 35.03ms
+[net] 对方恢复: 帧 461, 对方最远输入 454, 恢复后回滚修正
+[frame] loop 25.69ms update 2.15ms(gc 1.00ms) draw 0.95ms present 22.58ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 24.90ms update 0.00ms(gc 0.00ms) draw 0.63ms present 24.27ms
+[frame] loop 19.43ms update 1.06ms(gc 1.00ms) draw 0.63ms present 17.73ms
+[frame] loop 19.15ms update 0.00ms(gc 0.00ms) draw 0.64ms present 18.51ms
+[frame] loop 20.85ms update 1.06ms(gc 1.00ms) draw 0.79ms present 19.00ms
+[frame] loop 21.12ms update 0.00ms(gc 0.00ms) draw 0.56ms present 20.56ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 464, 对方最远输入 454, 恢复后回滚修正
+[frame] loop 29.45ms update 28.36ms(gc 1.00ms) draw 0.81ms present 0.28ms
+[frame] loop 23.10ms update 0.00ms(gc 0.00ms) draw 0.61ms present 22.49ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 21.66ms update 1.06ms(gc 1.00ms) draw 0.70ms present 19.91ms
+[frame] loop 16.41ms update 0.00ms(gc 0.00ms) draw 0.56ms present 15.85ms
+[frame] loop 16.17ms update 0.00ms(gc 0.00ms) draw 0.70ms present 15.47ms
+[frame] loop 17.60ms update 0.00ms(gc 0.00ms) draw 0.71ms present 16.88ms
+[frame] loop 22.42ms update 1.06ms(gc 1.00ms) draw 0.60ms present 20.76ms
+[frame] loop 17.52ms update 1.10ms(gc 1.01ms) draw 0.83ms present 15.58ms
+[frame] loop 21.34ms update 1.06ms(gc 1.00ms) draw 0.66ms present 19.62ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 79.68ms update 78.73ms(gc 1.00ms) draw 0.74ms present 0.21ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 28.44ms update 27.13ms(gc 1.02ms) draw 0.86ms present 0.44ms
+[net] 对方恢复: 帧 481, 对方最远输入 474, 恢复后回滚修正
+[frame] loop 23.80ms update 1.24ms(gc 1.02ms) draw 0.78ms present 21.77ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 20.14ms update 0.00ms(gc 0.00ms) draw 0.65ms present 19.49ms
+[frame] loop 28.77ms update 2.11ms(gc 1.00ms) draw 0.57ms present 26.09ms
+[net] conf=490 rb=36 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[frame] loop 20.34ms update 0.00ms(gc 0.00ms) draw 0.69ms present 19.65ms
+[frame] loop 36.36ms update 2.53ms(gc 1.01ms) draw 0.88ms present 32.96ms
+[frame] loop 20.19ms update 2.26ms(gc 1.02ms) draw 0.70ms present 17.23ms
+[frame] loop 30.30ms update 2.30ms(gc 1.03ms) draw 0.69ms present 27.31ms
+[frame] loop 28.72ms update 2.37ms(gc 1.00ms) draw 0.75ms present 25.59ms
+[frame] loop 19.95ms update 2.27ms(gc 1.01ms) draw 0.66ms present 17.02ms
+[frame] loop 23.06ms update 0.00ms(gc 0.00ms) draw 0.78ms present 22.28ms
+[frame] loop 23.63ms update 1.06ms(gc 1.00ms) draw 0.70ms present 21.87ms
+[frame] loop 27.39ms update 0.00ms(gc 0.00ms) draw 0.67ms present 26.71ms
+[frame] loop 29.53ms update 1.07ms(gc 1.00ms) draw 0.71ms present 27.75ms
+[frame] loop 27.55ms update 1.05ms(gc 1.00ms) draw 0.59ms present 25.91ms
+[frame] loop 28.58ms update 1.05ms(gc 1.00ms) draw 0.59ms present 26.94ms
+[frame] loop 22.19ms update 0.00ms(gc 0.00ms) draw 0.75ms present 21.44ms
+[frame] loop 20.62ms update 0.00ms(gc 0.00ms) draw 0.62ms present 19.99ms
+[frame] loop 39.79ms update 0.00ms(gc 0.00ms) draw 0.66ms present 39.13ms
+[frame] loop 24.15ms update 1.05ms(gc 1.00ms) draw 0.54ms present 22.55ms
+[frame] loop 25.03ms update 1.06ms(gc 1.00ms) draw 0.66ms present 23.31ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 32.74ms update 0.00ms(gc 0.00ms) draw 0.72ms present 32.02ms
+[frame] loop 19.97ms update 1.07ms(gc 1.00ms) draw 0.65ms present 18.25ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 19.25ms update 0.00ms(gc 0.00ms) draw 0.69ms present 18.56ms
+[net] 对方恢复: 帧 505, 对方最远输入 498, 恢复后回滚修正
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 27.71ms update 26.75ms(gc 1.00ms) draw 0.74ms present 0.22ms
+[frame] loop 16.72ms update 2.40ms(gc 1.00ms) draw 0.71ms present 13.62ms
+[frame] loop 27.25ms update 0.00ms(gc 0.00ms) draw 0.78ms present 26.46ms
+[frame] loop 19.31ms update 2.17ms(gc 1.01ms) draw 0.60ms present 16.54ms
+[frame] loop 18.81ms update 0.00ms(gc 0.00ms) draw 0.68ms present 18.12ms
+[frame] loop 18.46ms update 0.00ms(gc 0.00ms) draw 0.63ms present 17.82ms
+[frame] loop 38.51ms update 2.19ms(gc 1.00ms) draw 0.66ms present 35.66ms
+[frame] loop 20.60ms update 0.00ms(gc 0.00ms) draw 0.63ms present 19.97ms
+[frame] loop 23.33ms update 1.11ms(gc 1.01ms) draw 0.65ms present 21.57ms
+[frame] loop 20.43ms update 1.11ms(gc 1.06ms) draw 0.60ms present 18.71ms
+[frame] loop 19.68ms update 1.05ms(gc 1.00ms) draw 0.67ms present 17.96ms
+[frame] loop 22.26ms update 1.08ms(gc 1.02ms) draw 0.96ms present 20.22ms
+[frame] loop 28.46ms update 0.00ms(gc 0.00ms) draw 0.60ms present 27.86ms
+[frame] loop 36.09ms update 1.05ms(gc 1.00ms) draw 0.55ms present 34.49ms
+[frame] loop 38.16ms update 1.05ms(gc 1.01ms) draw 0.60ms present 36.51ms
+[frame] loop 20.33ms update 1.05ms(gc 1.00ms) draw 0.70ms present 18.58ms
+[frame] loop 19.07ms update 1.10ms(gc 1.01ms) draw 0.71ms present 17.27ms
+[frame] loop 21.35ms update 0.00ms(gc 0.00ms) draw 0.61ms present 20.74ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 21.32ms update 0.00ms(gc 0.00ms) draw 0.70ms present 20.61ms
+[frame] loop 23.33ms update 1.08ms(gc 1.01ms) draw 0.67ms present 21.57ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 524, 对方最远输入 517, 恢复后回滚修正
+[frame] loop 30.92ms update 1.10ms(gc 1.01ms) draw 0.56ms present 29.26ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 23.95ms update 2.28ms(gc 1.00ms) draw 0.66ms present 21.01ms
+[frame] loop 20.50ms update 2.33ms(gc 1.00ms) draw 0.68ms present 17.48ms
+[frame] loop 27.54ms update 2.02ms(gc 1.00ms) draw 0.58ms present 24.94ms
+[frame] loop 16.73ms update 2.05ms(gc 1.01ms) draw 0.61ms present 14.06ms
+[frame] loop 19.31ms update 2.02ms(gc 1.00ms) draw 0.67ms present 16.63ms
+[frame] loop 29.22ms update 2.09ms(gc 1.00ms) draw 0.67ms present 26.46ms
+[frame] loop 26.61ms update 0.00ms(gc 0.00ms) draw 0.64ms present 25.97ms
+[frame] loop 29.23ms update 2.11ms(gc 1.00ms) draw 0.72ms present 26.40ms
+[frame] loop 25.13ms update 1.06ms(gc 1.00ms) draw 0.57ms present 23.50ms
+[frame] loop 16.41ms update 1.04ms(gc 1.00ms) draw 0.55ms present 14.81ms
+[frame] loop 16.69ms update 1.06ms(gc 1.01ms) draw 0.62ms present 15.01ms
+[frame] loop 38.14ms update 1.07ms(gc 1.00ms) draw 0.71ms present 36.36ms
+[frame] loop 19.04ms update 1.07ms(gc 1.00ms) draw 0.63ms present 17.34ms
+[frame] loop 22.09ms update 0.00ms(gc 0.00ms) draw 0.60ms present 21.49ms
+[frame] loop 22.19ms update 0.00ms(gc 0.00ms) draw 0.53ms present 21.66ms
+[frame] loop 30.61ms update 0.00ms(gc 0.00ms) draw 0.59ms present 30.02ms
+[frame] loop 16.28ms update 1.04ms(gc 1.00ms) draw 0.52ms present 14.72ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 548, 对方最远输入 541, 恢复后回滚修正
+[frame] loop 31.32ms update 1.22ms(gc 1.02ms) draw 0.86ms present 29.24ms
+[net] HUD ease_out 完成, 恢复仿真
+[net] conf=548 rb=39 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 19.54ms update 0.00ms(gc 0.00ms) draw 1.04ms present 18.50ms
+[frame] loop 21.88ms update 0.00ms(gc 0.00ms) draw 0.62ms present 21.26ms
+[frame] loop 16.32ms update 2.25ms(gc 1.00ms) draw 0.78ms present 13.29ms
+[frame] loop 18.63ms update 0.00ms(gc 0.00ms) draw 0.61ms present 18.01ms
+[frame] loop 18.84ms update 0.00ms(gc 0.00ms) draw 0.73ms present 18.11ms
+[frame] loop 18.08ms update 0.00ms(gc 0.00ms) draw 0.65ms present 17.42ms
+[frame] loop 36.44ms update 0.00ms(gc 0.00ms) draw 0.56ms present 35.88ms
+[frame] loop 20.86ms update 0.00ms(gc 0.00ms) draw 0.51ms present 20.35ms
+[frame] loop 19.10ms update 0.00ms(gc 0.00ms) draw 0.78ms present 18.32ms
+[frame] loop 22.27ms update 2.10ms(gc 1.01ms) draw 0.83ms present 19.34ms
+[frame] loop 22.79ms update 1.06ms(gc 1.00ms) draw 0.54ms present 21.19ms
+[frame] loop 21.10ms update 0.00ms(gc 0.00ms) draw 0.79ms present 20.31ms
+[frame] loop 22.24ms update 0.00ms(gc 0.00ms) draw 0.74ms present 21.50ms
+[frame] loop 21.62ms update 0.00ms(gc 0.00ms) draw 0.53ms present 21.09ms
+[frame] loop 20.12ms update 0.00ms(gc 0.00ms) draw 0.60ms present 19.52ms
+[frame] loop 28.84ms update 0.00ms(gc 0.00ms) draw 0.51ms present 28.33ms
+[frame] loop 40.88ms update 1.04ms(gc 1.00ms) draw 0.50ms present 39.34ms
+[frame] loop 23.64ms update 0.00ms(gc 0.00ms) draw 0.59ms present 23.05ms
+[frame] loop 44.54ms update 0.00ms(gc 0.00ms) draw 0.56ms present 43.98ms
+[frame] loop 19.69ms update 1.06ms(gc 1.01ms) draw 0.57ms present 18.06ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 27.16ms update 0.00ms(gc 0.00ms) draw 0.62ms present 26.54ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 583, 对方最远输入 576, 恢复后回滚修正
+[frame] loop 19.22ms update 0.00ms(gc 0.00ms) draw 0.57ms present 18.64ms
+[frame] loop 16.78ms update 0.00ms(gc 0.00ms) draw 0.64ms present 16.14ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 22.08ms update 0.00ms(gc 0.00ms) draw 0.69ms present 21.39ms
+[frame] loop 24.10ms update 2.24ms(gc 1.02ms) draw 0.61ms present 21.25ms
+[frame] loop 21.99ms update 2.10ms(gc 1.00ms) draw 0.59ms present 19.30ms
+[frame] loop 16.89ms update 2.05ms(gc 1.00ms) draw 0.67ms present 14.17ms
+[frame] loop 20.63ms update 1.93ms(gc 1.00ms) draw 0.56ms present 18.14ms
+[frame] loop 30.83ms update 0.00ms(gc 0.00ms) draw 0.60ms present 30.22ms
+[frame] loop 19.08ms update 2.10ms(gc 1.00ms) draw 0.78ms present 16.19ms
+[frame] loop 20.64ms update 1.05ms(gc 1.00ms) draw 0.58ms present 19.01ms
+[frame] loop 19.13ms update 0.00ms(gc 0.00ms) draw 0.61ms present 18.52ms
+[frame] loop 22.13ms update 0.00ms(gc 0.00ms) draw 0.63ms present 21.50ms
+[frame] loop 29.75ms update 1.08ms(gc 1.00ms) draw 0.67ms present 27.99ms
+[frame] loop 24.48ms update 0.00ms(gc 0.00ms) draw 0.56ms present 23.92ms
+[frame] loop 17.75ms update 1.08ms(gc 1.00ms) draw 0.73ms present 15.93ms
+[frame] loop 22.98ms update 1.06ms(gc 1.00ms) draw 0.69ms present 21.23ms
+[frame] loop 20.15ms update 0.00ms(gc 0.00ms) draw 0.50ms present 19.65ms
+[frame] loop 39.80ms update 1.05ms(gc 1.00ms) draw 0.62ms present 38.13ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 19.36ms update 1.08ms(gc 1.01ms) draw 0.57ms present 17.71ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 609, 对方最远输入 602, 恢复后回滚修正
+[frame] loop 29.36ms update 1.13ms(gc 1.02ms) draw 0.72ms present 27.51ms
+[frame] loop 22.68ms update 1.10ms(gc 1.00ms) draw 0.61ms present 20.96ms
+[net] HUD ease_out 完成, 恢复仿真
+[net] conf=609 rb=44 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 17.22ms update 16.01ms(gc 1.01ms) draw 0.86ms present 0.34ms
+[frame] loop 21.87ms update 0.00ms(gc 0.00ms) draw 0.74ms present 21.13ms
+[frame] loop 17.01ms update 2.17ms(gc 1.00ms) draw 0.58ms present 14.25ms
+[frame] loop 30.19ms update 2.28ms(gc 1.00ms) draw 0.61ms present 27.30ms
+[frame] loop 22.41ms update 2.36ms(gc 1.01ms) draw 0.66ms present 19.38ms
+[frame] loop 23.86ms update 0.00ms(gc 0.00ms) draw 0.55ms present 23.31ms
+[frame] loop 23.38ms update 2.22ms(gc 1.01ms) draw 0.64ms present 20.51ms
+[frame] loop 24.59ms update 2.23ms(gc 1.00ms) draw 0.66ms present 21.70ms
+[frame] loop 31.27ms update 0.00ms(gc 0.00ms) draw 0.60ms present 30.67ms
+[frame] loop 43.38ms update 0.00ms(gc 0.00ms) draw 0.62ms present 42.76ms
+[frame] loop 24.73ms update 1.05ms(gc 1.00ms) draw 0.60ms present 23.08ms
+[frame] loop 39.11ms update 1.07ms(gc 1.00ms) draw 0.73ms present 37.32ms
+[frame] loop 20.74ms update 0.00ms(gc 0.00ms) draw 0.63ms present 20.11ms
+[frame] loop 21.99ms update 0.00ms(gc 0.00ms) draw 0.57ms present 21.42ms
+[frame] loop 27.69ms update 1.05ms(gc 1.00ms) draw 0.99ms present 25.64ms
+[frame] loop 19.97ms update 1.06ms(gc 1.00ms) draw 0.69ms present 18.22ms
+[frame] loop 32.65ms update 1.06ms(gc 1.01ms) draw 0.60ms present 30.99ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 27.51ms update 1.07ms(gc 1.00ms) draw 0.71ms present 25.72ms
+[frame] loop 30.03ms update 0.00ms(gc 0.00ms) draw 0.66ms present 29.37ms
+[frame] loop 20.34ms update 0.00ms(gc 0.00ms) draw 0.66ms present 19.68ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 645, 对方最远输入 638, 恢复后回滚修正
+[frame] loop 16.96ms update 1.19ms(gc 1.01ms) draw 0.75ms present 15.01ms
+[frame] loop 21.17ms update 1.10ms(gc 1.02ms) draw 0.63ms present 19.44ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 28.91ms update 10.47ms(gc 1.01ms) draw 0.98ms present 17.46ms
+[frame] loop 27.44ms update 0.00ms(gc 0.00ms) draw 0.74ms present 26.70ms
+[frame] loop 32.36ms update 2.34ms(gc 1.04ms) draw 0.65ms present 29.37ms
+[frame] loop 29.08ms update 0.00ms(gc 0.00ms) draw 0.57ms present 28.50ms
+[frame] loop 26.60ms update 2.54ms(gc 1.02ms) draw 1.31ms present 22.74ms
+[frame] loop 28.70ms update 0.00ms(gc 0.00ms) draw 0.69ms present 28.01ms
+[frame] loop 27.15ms update 2.08ms(gc 1.01ms) draw 0.62ms present 24.45ms
+[frame] loop 19.74ms update 2.11ms(gc 1.00ms) draw 0.61ms present 17.02ms
+[frame] loop 27.78ms update 1.06ms(gc 1.00ms) draw 0.59ms present 26.13ms
+[frame] loop 30.07ms update 0.00ms(gc 0.00ms) draw 0.61ms present 29.46ms
+[frame] loop 17.14ms update 1.11ms(gc 1.03ms) draw 0.74ms present 15.30ms
+[frame] loop 19.99ms update 0.00ms(gc 0.00ms) draw 0.63ms present 19.36ms
+[frame] loop 23.76ms update 0.00ms(gc 0.00ms) draw 0.56ms present 23.20ms
+[frame] loop 23.03ms update 1.09ms(gc 1.01ms) draw 0.67ms present 21.27ms
+[frame] loop 23.23ms update 0.00ms(gc 0.00ms) draw 0.89ms present 22.34ms
+[frame] loop 24.04ms update 1.06ms(gc 1.01ms) draw 0.68ms present 22.29ms
+[frame] loop 21.34ms update 1.06ms(gc 1.00ms) draw 0.66ms present 19.61ms
+[frame] loop 43.14ms update 1.05ms(gc 1.01ms) draw 0.64ms present 41.45ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 39.78ms update 1.04ms(gc 1.00ms) draw 0.57ms present 38.16ms
+[frame] loop 16.62ms update 1.07ms(gc 1.00ms) draw 0.67ms present 14.88ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 663, 对方最远输入 656, 恢复后回滚修正
+[frame] loop 21.42ms update 20.39ms(gc 1.00ms) draw 0.77ms present 0.26ms
+[frame] loop 26.22ms update 0.00ms(gc 0.00ms) draw 0.79ms present 25.42ms
+[frame] loop 31.64ms update 1.07ms(gc 1.00ms) draw 0.63ms present 29.94ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 19.68ms update 2.43ms(gc 1.00ms) draw 0.76ms present 16.49ms
+[frame] loop 36.64ms update 2.14ms(gc 1.16ms) draw 0.63ms present 33.86ms
+[frame] loop 22.88ms update 2.07ms(gc 1.01ms) draw 0.62ms present 20.18ms
+[net] conf=670 rb=47 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 37.06ms update 2.06ms(gc 1.01ms) draw 0.66ms present 34.35ms
+[frame] loop 35.69ms update 1.99ms(gc 1.00ms) draw 0.63ms present 33.07ms
+[frame] loop 39.24ms update 0.00ms(gc 0.00ms) draw 0.56ms present 38.67ms
+[frame] loop 20.90ms update 1.17ms(gc 1.06ms) draw 0.72ms present 19.01ms
+[frame] loop 18.29ms update 1.07ms(gc 1.01ms) draw 0.67ms present 16.55ms
+[frame] loop 48.83ms update 1.11ms(gc 1.01ms) draw 0.77ms present 46.95ms
+[frame] loop 47.07ms update 1.05ms(gc 1.01ms) draw 0.57ms present 45.45ms
+[frame] loop 30.13ms update 0.00ms(gc 0.00ms) draw 0.67ms present 29.46ms
+[frame] loop 24.67ms update 1.07ms(gc 1.01ms) draw 0.65ms present 22.95ms
+[frame] loop 36.17ms update 1.14ms(gc 1.00ms) draw 0.75ms present 34.28ms
+[frame] loop 23.12ms update 1.08ms(gc 1.02ms) draw 0.60ms present 21.44ms
+[frame] loop 20.08ms update 1.06ms(gc 1.00ms) draw 0.68ms present 18.34ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 18.89ms update 0.00ms(gc 0.00ms) draw 0.68ms present 18.20ms
+[frame] loop 22.09ms update 0.00ms(gc 0.00ms) draw 0.71ms present 21.38ms
+[frame] loop 21.95ms update 1.08ms(gc 1.00ms) draw 0.66ms present 20.21ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 680, 对方最远输入 673, 恢复后回滚修正
+[frame] loop 36.62ms update 1.10ms(gc 1.00ms) draw 0.59ms present 34.93ms
+[frame] loop 25.32ms update 0.00ms(gc 0.00ms) draw 0.70ms present 24.61ms
+[frame] loop 23.59ms update 1.40ms(gc 1.00ms) draw 0.61ms present 21.58ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 32.24ms update 23.61ms(gc 1.10ms) draw 0.87ms present 7.77ms
+[frame] loop 22.18ms update 1.99ms(gc 1.00ms) draw 0.69ms present 19.50ms
+[frame] loop 43.07ms update 0.00ms(gc 0.00ms) draw 0.85ms present 42.22ms
+[frame] loop 25.79ms update 2.62ms(gc 1.02ms) draw 0.67ms present 22.50ms
+[frame] loop 37.12ms update 2.12ms(gc 1.00ms) draw 0.61ms present 34.38ms
+[frame] loop 18.51ms update 2.21ms(gc 1.00ms) draw 0.72ms present 15.58ms
+[frame] loop 49.02ms update 1.98ms(gc 1.01ms) draw 0.57ms present 46.47ms
+[frame] loop 28.03ms update 2.42ms(gc 1.02ms) draw 0.66ms present 24.95ms
+[frame] loop 21.45ms update 1.06ms(gc 1.00ms) draw 0.85ms present 19.55ms
+[frame] loop 40.53ms update 1.05ms(gc 1.02ms) draw 0.50ms present 38.97ms
+[frame] loop 21.07ms update 0.00ms(gc 0.00ms) draw 0.70ms present 20.37ms
+[frame] loop 38.30ms update 0.00ms(gc 0.00ms) draw 0.84ms present 37.45ms
+[frame] loop 37.57ms update 1.06ms(gc 1.00ms) draw 0.65ms present 35.86ms
+[frame] loop 25.79ms update 1.13ms(gc 1.06ms) draw 0.59ms present 24.07ms
+[frame] loop 24.32ms update 0.00ms(gc 0.00ms) draw 0.51ms present 23.81ms
+[frame] loop 27.86ms update 1.06ms(gc 1.00ms) draw 0.59ms present 26.21ms
+[frame] loop 30.23ms update 0.00ms(gc 0.00ms) draw 0.53ms present 29.70ms
+[frame] loop 17.66ms update 1.06ms(gc 1.00ms) draw 0.64ms present 15.95ms
+[frame] loop 19.49ms update 0.00ms(gc 0.00ms) draw 1.15ms present 18.34ms
+[frame] loop 43.60ms update 0.00ms(gc 0.00ms) draw 0.59ms present 43.01ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 20.45ms update 0.00ms(gc 0.00ms) draw 0.65ms present 19.80ms
+[frame] loop 37.50ms update 0.00ms(gc 0.00ms) draw 0.79ms present 36.71ms
+[frame] loop 24.64ms update 1.11ms(gc 1.01ms) draw 1.06ms present 22.46ms
+[frame] loop 22.27ms update 0.00ms(gc 0.00ms) draw 0.58ms present 21.69ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 697, 对方最远输入 690, 恢复后回滚修正
+[frame] loop 18.69ms update 0.00ms(gc 0.00ms) draw 0.59ms present 18.10ms
+[frame] loop 24.96ms update 0.00ms(gc 0.00ms) draw 0.61ms present 24.35ms
+[frame] loop 20.18ms update 0.00ms(gc 0.00ms) draw 0.60ms present 19.59ms
+[frame] loop 39.96ms update 0.00ms(gc 0.00ms) draw 0.66ms present 39.30ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 29.05ms update 2.02ms(gc 1.00ms) draw 0.62ms present 26.41ms
+[frame] loop 40.76ms update 2.14ms(gc 1.01ms) draw 0.63ms present 37.99ms
+[frame] loop 32.37ms update 2.01ms(gc 1.00ms) draw 0.70ms present 29.65ms
+[frame] loop 46.95ms update 0.00ms(gc 0.00ms) draw 0.64ms present 46.31ms
+[frame] loop 24.06ms update 2.36ms(gc 1.04ms) draw 0.65ms present 21.06ms
+[frame] loop 36.98ms update 0.00ms(gc 0.00ms) draw 0.65ms present 36.33ms
+[frame] loop 26.03ms update 2.18ms(gc 1.00ms) draw 0.68ms present 23.17ms
+[frame] loop 19.16ms update 1.08ms(gc 1.01ms) draw 0.69ms present 17.38ms
+[frame] loop 22.94ms update 0.00ms(gc 0.00ms) draw 0.62ms present 22.32ms
+[frame] loop 18.02ms update 1.07ms(gc 1.01ms) draw 0.64ms present 16.32ms
+[frame] loop 21.26ms update 1.05ms(gc 1.00ms) draw 0.57ms present 19.64ms
+[frame] loop 22.12ms update 1.12ms(gc 1.06ms) draw 0.72ms present 20.28ms
+[frame] loop 23.55ms update 1.07ms(gc 1.01ms) draw 0.66ms present 21.82ms
+[frame] loop 31.81ms update 1.12ms(gc 1.00ms) draw 1.19ms present 29.50ms
+[frame] loop 30.23ms update 1.05ms(gc 1.00ms) draw 0.73ms present 28.45ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 34.44ms update 0.00ms(gc 0.00ms) draw 0.55ms present 33.89ms
+[frame] loop 26.06ms update 0.00ms(gc 0.00ms) draw 0.63ms present 25.43ms
+[frame] loop 23.82ms update 1.13ms(gc 1.00ms) draw 0.93ms present 21.76ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 41.08ms update 18.61ms(gc 1.01ms) draw 0.73ms present 21.73ms
+[net] 对方恢复: 帧 714, 对方最远输入 707, 恢复后回滚修正
+[frame] loop 23.95ms update 1.15ms(gc 1.00ms) draw 0.68ms present 22.12ms
+[frame] loop 30.64ms update 1.17ms(gc 1.09ms) draw 0.62ms present 28.85ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 23.87ms update 4.32ms(gc 1.04ms) draw 1.10ms present 18.45ms
+[frame] loop 32.47ms update 2.17ms(gc 1.00ms) draw 0.64ms present 29.66ms
+[frame] loop 28.55ms update 2.06ms(gc 1.00ms) draw 0.70ms present 25.79ms
+[frame] loop 21.20ms update 0.00ms(gc 0.00ms) draw 0.54ms present 20.66ms
+[frame] loop 16.61ms update 0.00ms(gc 0.00ms) draw 0.64ms present 15.97ms
+[frame] loop 39.60ms update 1.91ms(gc 1.00ms) draw 0.50ms present 37.19ms
+[net] conf=721 rb=50 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 20.98ms update 4.34ms(gc 1.03ms) draw 0.59ms present 16.05ms
+[frame] loop 20.08ms update 1.07ms(gc 1.00ms) draw 0.62ms present 18.39ms
+[frame] loop 20.68ms update 1.04ms(gc 1.00ms) draw 0.61ms present 19.03ms
+[frame] loop 25.60ms update 1.06ms(gc 1.00ms) draw 0.64ms present 23.90ms
+[frame] loop 22.37ms update 0.00ms(gc 0.00ms) draw 0.63ms present 21.74ms
+[frame] loop 20.55ms update 0.00ms(gc 0.00ms) draw 0.54ms present 20.01ms
+[frame] loop 31.88ms update 0.00ms(gc 0.00ms) draw 0.51ms present 31.37ms
+[frame] loop 18.67ms update 0.00ms(gc 0.00ms) draw 0.62ms present 18.06ms
+[frame] loop 18.79ms update 0.00ms(gc 0.00ms) draw 0.67ms present 18.12ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 23.64ms update 22.71ms(gc 1.01ms) draw 0.72ms present 0.21ms
+[frame] loop 16.51ms update 1.10ms(gc 1.01ms) draw 0.71ms present 14.70ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 731, 对方最远输入 724, 恢复后回滚修正
+[frame] loop 29.56ms update 0.00ms(gc 0.00ms) draw 0.64ms present 28.93ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 28.74ms update 3.43ms(gc 1.01ms) draw 0.70ms present 24.61ms
+[frame] loop 20.26ms update 0.00ms(gc 0.00ms) draw 0.62ms present 19.64ms
+[frame] loop 30.33ms update 2.24ms(gc 1.01ms) draw 0.50ms present 27.59ms
+[frame] loop 16.50ms update 1.09ms(gc 1.02ms) draw 0.62ms present 14.79ms
+[frame] loop 19.50ms update 1.07ms(gc 1.00ms) draw 0.55ms present 17.88ms
+[frame] loop 17.19ms update 0.00ms(gc 0.00ms) draw 0.56ms present 16.63ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 772, 对方最远输入 765, 恢复后回滚修正
+[frame] loop 21.07ms update 19.49ms(gc 1.01ms) draw 1.28ms present 0.30ms
+[frame] loop 18.99ms update 0.00ms(gc 0.00ms) draw 0.54ms present 18.46ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 25.38ms update 0.00ms(gc 0.00ms) draw 0.53ms present 24.85ms
+[net] conf=788 rb=56 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 17.82ms update 0.00ms(gc 0.00ms) draw 0.60ms present 17.22ms
+[frame] loop 39.01ms update 3.31ms(gc 1.11ms) draw 0.59ms present 35.10ms
+[frame] loop 25.42ms update 0.00ms(gc 0.00ms) draw 0.63ms present 24.78ms
+[frame] loop 29.54ms update 2.13ms(gc 1.01ms) draw 0.53ms present 26.88ms
+[frame] loop 20.15ms update 1.09ms(gc 1.02ms) draw 0.66ms present 18.40ms
+[frame] loop 16.18ms update 1.07ms(gc 1.01ms) draw 0.66ms present 14.44ms
+[frame] loop 20.46ms update 1.14ms(gc 1.01ms) draw 0.76ms present 18.56ms
+[frame] loop 17.01ms update 1.08ms(gc 1.01ms) draw 0.59ms present 15.33ms
+[frame] loop 27.18ms update 0.00ms(gc 0.00ms) draw 0.82ms present 26.36ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 826, 对方最远输入 819, 恢复后回滚修正
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 19.17ms update 2.49ms(gc 1.00ms) draw 1.00ms present 15.67ms
+[frame] loop 21.97ms update 2.41ms(gc 1.02ms) draw 0.84ms present 18.73ms
+[frame] loop 17.19ms update 2.05ms(gc 1.00ms) draw 0.74ms present 14.40ms
+[frame] loop 17.88ms update 2.42ms(gc 1.01ms) draw 0.62ms present 14.84ms
+[net] conf=849 rb=66 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 16.75ms update 2.02ms(gc 1.00ms) draw 0.60ms present 14.13ms
+[frame] loop 21.17ms update 0.00ms(gc 0.00ms) draw 0.64ms present 20.52ms
+[frame] loop 17.95ms update 0.00ms(gc 0.00ms) draw 0.63ms present 17.32ms
+[frame] loop 21.34ms update 2.41ms(gc 1.01ms) draw 0.69ms present 18.24ms
+[frame] loop 17.95ms update 0.00ms(gc 0.00ms) draw 0.58ms present 17.37ms
+[frame] loop 18.95ms update 2.35ms(gc 1.01ms) draw 0.57ms present 16.03ms
+[frame] loop 27.47ms update 0.00ms(gc 0.00ms) draw 0.62ms present 26.85ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 18.27ms update 0.00ms(gc 0.00ms) draw 0.59ms present 17.67ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 903, 对方最远输入 896, 恢复后回滚修正
+[frame] loop 16.60ms update 1.25ms(gc 1.01ms) draw 0.60ms present 14.74ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 29.76ms update 28.71ms(gc 1.00ms) draw 0.77ms present 0.27ms
+[frame] loop 21.10ms update 2.19ms(gc 1.00ms) draw 0.58ms present 18.33ms
+[net] conf=907 rb=71 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 17.81ms update 2.06ms(gc 1.01ms) draw 0.49ms present 15.26ms
+[frame] loop 23.22ms update 2.48ms(gc 1.01ms) draw 0.60ms present 20.14ms
+[net] conf=967 rb=83 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[net] conf=1027 rb=93 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 18.29ms update 0.00ms(gc 0.00ms) draw 0.73ms present 17.56ms
+[frame] loop 19.20ms update 3.75ms(gc 1.00ms) draw 0.55ms present 14.90ms
+[frame] loop 27.32ms update 2.43ms(gc 1.01ms) draw 0.59ms present 24.30ms
+[frame] loop 16.29ms update 2.41ms(gc 1.07ms) draw 0.59ms present 13.29ms
+[net] conf=1090 rb=101 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 26.04ms update 25.12ms(gc 1.00ms) draw 0.62ms present 0.29ms
+[net] conf=1150 rb=101 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 21.59ms update 2.37ms(gc 1.00ms) draw 0.61ms present 18.61ms
+[frame] loop 22.19ms update 0.00ms(gc 0.00ms) draw 0.66ms present 21.53ms
+[frame] loop 16.50ms update 2.30ms(gc 1.01ms) draw 0.73ms present 13.47ms
+[frame] loop 20.53ms update 0.00ms(gc 0.00ms) draw 0.73ms present 19.80ms
+[frame] loop 18.82ms update 0.00ms(gc 0.00ms) draw 0.78ms present 18.04ms
+[frame] loop 28.02ms update 0.00ms(gc 0.00ms) draw 0.57ms present 27.45ms
+[frame] loop 27.10ms update 0.00ms(gc 0.00ms) draw 0.66ms present 26.44ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 1196, 对方最远输入 1189, 恢复后回滚修正
+[frame] loop 25.51ms update 24.59ms(gc 1.00ms) draw 0.64ms present 0.28ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 22.99ms update 22.03ms(gc 1.00ms) draw 0.67ms present 0.27ms
+[frame] loop 28.11ms update 0.00ms(gc 0.00ms) draw 0.63ms present 27.48ms
+[frame] loop 24.55ms update 1.07ms(gc 1.01ms) draw 0.67ms present 22.81ms
+[frame] loop 20.37ms update 1.09ms(gc 1.00ms) draw 0.75ms present 18.53ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 17.83ms update 16.82ms(gc 1.01ms) draw 0.76ms present 0.25ms
+[net] 对方恢复: 帧 1199, 对方最远输入 1199, 恢复后回滚修正
+[net] HUD ease_out 完成, 恢复仿真
+[net] conf=1206 rb=102 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 22.07ms update 0.00ms(gc 0.00ms) draw 1.21ms present 20.86ms
+[frame] loop 20.33ms update 0.00ms(gc 0.00ms) draw 0.61ms present 19.72ms
+[frame] loop 23.74ms update 2.39ms(gc 1.01ms) draw 0.88ms present 20.47ms
+[frame] loop 23.73ms update 2.40ms(gc 1.01ms) draw 0.82ms present 20.51ms
+[frame] loop 16.10ms update 0.00ms(gc 0.00ms) draw 0.74ms present 15.36ms
+[frame] loop 31.23ms update 0.00ms(gc 0.00ms) draw 0.63ms present 30.60ms
+[frame] loop 28.69ms update 0.00ms(gc 0.00ms) draw 0.72ms present 27.96ms
+[frame] loop 20.05ms update 2.14ms(gc 1.00ms) draw 0.70ms present 17.21ms
+[frame] loop 24.40ms update 2.07ms(gc 1.00ms) draw 0.65ms present 21.67ms
+[frame] loop 27.52ms update 0.00ms(gc 0.00ms) draw 0.65ms present 26.87ms
+[frame] loop 21.71ms update 0.00ms(gc 0.00ms) draw 0.70ms present 21.02ms
+[frame] loop 16.33ms update 2.38ms(gc 1.01ms) draw 0.80ms present 13.14ms
+[net] conf=1266 rb=110 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 37.35ms update 7.88ms(gc 1.00ms) draw 0.92ms present 28.55ms
+[frame] loop 35.44ms update 0.00ms(gc 0.00ms) draw 0.88ms present 34.56ms
+[frame] loop 32.63ms update 2.27ms(gc 1.00ms) draw 0.72ms present 29.64ms
+[frame] loop 20.02ms update 0.00ms(gc 0.00ms) draw 0.68ms present 19.34ms
+[frame] loop 19.53ms update 1.06ms(gc 1.00ms) draw 0.67ms present 17.79ms
+[frame] loop 36.44ms update 0.00ms(gc 0.00ms) draw 0.61ms present 35.82ms
+[frame] loop 27.27ms update 0.00ms(gc 0.00ms) draw 0.63ms present 26.63ms
+[frame] loop 16.10ms update 1.05ms(gc 1.01ms) draw 0.59ms present 14.46ms
+[frame] loop 20.43ms update 1.08ms(gc 1.02ms) draw 0.68ms present 18.67ms
+[frame] loop 20.05ms update 1.05ms(gc 1.00ms) draw 0.60ms present 18.40ms
+[frame] loop 22.84ms update 0.00ms(gc 0.00ms) draw 0.67ms present 22.17ms
+[frame] loop 24.96ms update 0.00ms(gc 0.00ms) draw 0.64ms present 24.31ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 31.39ms update 0.00ms(gc 0.00ms) draw 0.72ms present 30.67ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 1276, 对方最远输入 1269, 恢复后回滚修正
+[frame] loop 23.84ms update 1.10ms(gc 1.00ms) draw 0.67ms present 22.06ms
+[frame] loop 30.50ms update 1.27ms(gc 1.05ms) draw 0.69ms present 28.55ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 20.35ms update 0.00ms(gc 0.00ms) draw 0.66ms present 19.69ms
+[frame] loop 28.25ms update 0.00ms(gc 0.00ms) draw 0.79ms present 27.45ms
+[frame] loop 34.15ms update 2.14ms(gc 1.00ms) draw 0.59ms present 31.41ms
+[frame] loop 27.77ms update 0.00ms(gc 0.00ms) draw 0.75ms present 27.02ms
+[frame] loop 22.73ms update 2.23ms(gc 1.03ms) draw 0.68ms present 19.82ms
+[frame] loop 28.04ms update 0.00ms(gc 0.00ms) draw 0.85ms present 27.19ms
+[frame] loop 19.68ms update 2.23ms(gc 1.00ms) draw 0.78ms present 16.67ms
+[frame] loop 18.55ms update 0.00ms(gc 0.00ms) draw 0.53ms present 18.02ms
+[frame] loop 29.61ms update 1.07ms(gc 1.00ms) draw 0.83ms present 27.71ms
+[frame] loop 45.55ms update 0.00ms(gc 0.00ms) draw 0.66ms present 44.89ms
+[frame] loop 37.60ms update 1.06ms(gc 1.01ms) draw 0.58ms present 35.96ms
+[frame] loop 20.08ms update 0.00ms(gc 0.00ms) draw 0.72ms present 19.36ms
+[frame] loop 22.25ms update 0.00ms(gc 0.00ms) draw 0.63ms present 21.62ms
+[frame] loop 29.63ms update 1.05ms(gc 1.00ms) draw 0.60ms present 27.98ms
+[frame] loop 20.70ms update 1.06ms(gc 1.00ms) draw 0.62ms present 19.02ms
+[frame] loop 19.41ms update 1.05ms(gc 1.00ms) draw 0.60ms present 17.75ms
+[frame] loop 30.14ms update 1.06ms(gc 1.00ms) draw 0.62ms present 28.46ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 20.35ms update 16.68ms(gc 1.00ms) draw 0.74ms present 2.92ms
+[frame] loop 30.06ms update 0.00ms(gc 0.00ms) draw 0.61ms present 29.44ms
+[frame] loop 24.21ms update 1.05ms(gc 1.00ms) draw 0.57ms present 22.59ms
+[frame] loop 34.02ms update 1.09ms(gc 1.00ms) draw 0.79ms present 32.15ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 1298, 对方最远输入 1291, 恢复后回滚修正
+[frame] loop 31.40ms update 0.00ms(gc 0.00ms) draw 0.73ms present 30.67ms
+[frame] loop 33.24ms update 1.46ms(gc 1.00ms) draw 0.60ms present 31.17ms
+[frame] loop 20.32ms update 1.09ms(gc 1.00ms) draw 0.62ms present 18.58ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 17.69ms update 16.81ms(gc 1.00ms) draw 0.68ms present 0.20ms
+[frame] loop 20.00ms update 0.00ms(gc 0.00ms) draw 0.54ms present 19.46ms
+[frame] loop 18.77ms update 0.00ms(gc 0.00ms) draw 0.55ms present 18.21ms
+[frame] loop 36.06ms update 0.00ms(gc 0.00ms) draw 0.58ms present 35.47ms
+[frame] loop 19.50ms update 2.21ms(gc 1.01ms) draw 0.70ms present 16.58ms
+[frame] loop 18.44ms update 2.42ms(gc 1.02ms) draw 0.97ms present 15.04ms
+[frame] loop 20.46ms update 1.06ms(gc 1.00ms) draw 0.58ms present 18.82ms
+[frame] loop 38.13ms update 1.09ms(gc 1.01ms) draw 0.56ms present 36.48ms
+[frame] loop 26.39ms update 1.06ms(gc 1.00ms) draw 0.68ms present 24.65ms
+[frame] loop 19.74ms update 0.00ms(gc 0.00ms) draw 0.58ms present 19.16ms
+[frame] loop 26.72ms update 1.05ms(gc 1.00ms) draw 0.54ms present 25.13ms
+[frame] loop 30.09ms update 1.05ms(gc 1.01ms) draw 0.53ms present 28.51ms
+[frame] loop 20.35ms update 0.00ms(gc 0.00ms) draw 0.61ms present 19.74ms
+[frame] loop 28.91ms update 0.00ms(gc 0.00ms) draw 0.50ms present 28.41ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 19.63ms update 1.07ms(gc 1.00ms) draw 0.64ms present 17.92ms
+[frame] loop 30.00ms update 1.14ms(gc 1.03ms) draw 0.67ms present 28.19ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 1315, 对方最远输入 1308, 恢复后回滚修正
+[frame] loop 21.56ms update 0.00ms(gc 0.00ms) draw 0.56ms present 21.00ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 33.21ms update 2.15ms(gc 1.00ms) draw 0.62ms present 30.43ms
+[frame] loop 28.58ms update 0.00ms(gc 0.00ms) draw 0.61ms present 27.97ms
+[frame] loop 20.96ms update 2.00ms(gc 1.00ms) draw 0.55ms present 18.40ms
+[frame] loop 26.24ms update 1.91ms(gc 1.01ms) draw 0.49ms present 23.84ms
+[net] conf=1327 rb=114 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 88.60ms update 87.64ms(gc 1.00ms) draw 0.75ms present 0.21ms
+[frame] loop 22.12ms update 0.00ms(gc 0.00ms) draw 0.57ms present 21.55ms
+[frame] loop 39.48ms update 0.00ms(gc 0.00ms) draw 0.55ms present 38.93ms
+[frame] loop 22.60ms update 1.20ms(gc 1.06ms) draw 0.83ms present 20.57ms
+[frame] loop 20.95ms update 0.00ms(gc 0.00ms) draw 0.60ms present 20.34ms
+[frame] loop 28.80ms update 0.00ms(gc 0.00ms) draw 0.49ms present 28.31ms
+[frame] loop 27.88ms update 1.07ms(gc 1.00ms) draw 0.47ms present 26.34ms
+[frame] loop 20.05ms update 1.04ms(gc 1.00ms) draw 0.50ms present 18.50ms
+[frame] loop 26.94ms update 0.00ms(gc 0.00ms) draw 0.49ms present 26.46ms
+[frame] loop 20.60ms update 0.00ms(gc 0.00ms) draw 0.52ms present 20.08ms
+[frame] loop 20.80ms update 0.00ms(gc 0.00ms) draw 0.55ms present 20.24ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 22.80ms update 0.00ms(gc 0.00ms) draw 0.54ms present 22.26ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 19.22ms update 0.00ms(gc 0.00ms) draw 0.48ms present 18.74ms
+[net] 对方恢复: 帧 1337, 对方最远输入 1330, 恢复后回滚修正
+[frame] loop 20.63ms update 0.00ms(gc 0.00ms) draw 0.72ms present 19.91ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 16.59ms update 0.00ms(gc 0.00ms) draw 0.54ms present 16.04ms
+[frame] loop 28.80ms update 0.00ms(gc 0.00ms) draw 0.45ms present 28.35ms
+[frame] loop 20.09ms update 0.00ms(gc 0.00ms) draw 0.62ms present 19.47ms
+[frame] loop 28.00ms update 0.00ms(gc 0.00ms) draw 0.61ms present 27.39ms
+[frame] loop 18.41ms update 1.96ms(gc 1.00ms) draw 0.64ms present 15.81ms
+[frame] loop 20.33ms update 2.00ms(gc 1.00ms) draw 0.58ms present 17.74ms
+[frame] loop 18.95ms update 0.00ms(gc 0.00ms) draw 0.80ms present 18.16ms
+[frame] loop 42.07ms update 2.32ms(gc 1.01ms) draw 0.73ms present 39.02ms
+[frame] loop 30.08ms update 2.41ms(gc 1.00ms) draw 1.06ms present 26.60ms
+[frame] loop 20.53ms update 2.07ms(gc 1.01ms) draw 0.60ms present 17.86ms
+[frame] loop 16.38ms update 1.09ms(gc 1.03ms) draw 0.62ms present 14.67ms
+[frame] loop 18.75ms update 1.06ms(gc 1.00ms) draw 0.64ms present 17.05ms
+[frame] loop 29.83ms update 1.11ms(gc 1.03ms) draw 0.68ms present 28.04ms
+[frame] loop 32.64ms update 1.08ms(gc 1.00ms) draw 0.85ms present 30.70ms
+[frame] loop 31.16ms update 1.06ms(gc 1.00ms) draw 0.58ms present 29.52ms
+[frame] loop 36.46ms update 1.07ms(gc 1.00ms) draw 0.62ms present 34.76ms
+[frame] loop 20.09ms update 1.06ms(gc 1.01ms) draw 0.62ms present 18.41ms
+[frame] loop 28.01ms update 0.00ms(gc 0.00ms) draw 0.68ms present 27.33ms
+[frame] loop 31.45ms update 1.05ms(gc 1.00ms) draw 0.67ms present 29.73ms
+[frame] loop 16.56ms update 1.06ms(gc 1.00ms) draw 0.68ms present 14.82ms
+[frame] loop 31.47ms update 1.05ms(gc 1.00ms) draw 0.61ms present 29.81ms
+[frame] loop 29.11ms update 1.07ms(gc 1.01ms) draw 0.59ms present 27.46ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 18.13ms update 0.00ms(gc 0.00ms) draw 0.53ms present 17.60ms
+[frame] loop 22.63ms update 1.14ms(gc 1.01ms) draw 0.69ms present 20.79ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 1359, 对方最远输入 1352, 恢复后回滚修正
+[frame] loop 32.45ms update 1.27ms(gc 1.05ms) draw 0.73ms present 30.45ms
+[frame] loop 25.81ms update 1.53ms(gc 1.12ms) draw 0.98ms present 23.29ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 29.93ms update 0.00ms(gc 0.00ms) draw 0.71ms present 29.22ms
+[frame] loop 29.80ms update 2.23ms(gc 1.01ms) draw 0.71ms present 26.85ms
+[frame] loop 28.12ms update 2.39ms(gc 1.01ms) draw 0.58ms present 25.14ms
+[frame] loop 25.81ms update 0.00ms(gc 0.00ms) draw 0.64ms present 25.16ms
+[frame] loop 20.61ms update 2.21ms(gc 1.01ms) draw 0.70ms present 17.69ms
+[frame] loop 35.96ms update 0.00ms(gc 0.00ms) draw 0.64ms present 35.32ms
+[frame] loop 31.48ms update 2.44ms(gc 1.01ms) draw 0.70ms present 28.33ms
+[frame] loop 23.07ms update 1.10ms(gc 1.04ms) draw 0.63ms present 21.33ms
+[frame] loop 22.42ms update 0.00ms(gc 0.00ms) draw 0.53ms present 21.89ms
+[frame] loop 25.14ms update 1.07ms(gc 1.00ms) draw 0.69ms present 23.38ms
+[frame] loop 46.82ms update 0.00ms(gc 0.00ms) draw 0.66ms present 46.16ms
+[frame] loop 25.75ms update 1.08ms(gc 1.01ms) draw 0.70ms present 23.97ms
+[frame] loop 20.61ms update 1.06ms(gc 1.00ms) draw 0.62ms present 18.93ms
+[frame] loop 20.25ms update 1.09ms(gc 1.02ms) draw 0.65ms present 18.51ms
+[frame] loop 22.32ms update 1.06ms(gc 1.00ms) draw 0.61ms present 20.65ms
+[frame] loop 23.10ms update 0.00ms(gc 0.00ms) draw 0.64ms present 22.46ms
+[frame] loop 41.52ms update 1.09ms(gc 1.02ms) draw 0.66ms present 39.77ms
+[frame] loop 40.53ms update 1.05ms(gc 1.00ms) draw 0.52ms present 38.96ms
+[frame] loop 29.68ms update 0.00ms(gc 0.00ms) draw 0.61ms present 29.06ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 41.74ms update 1.06ms(gc 1.00ms) draw 0.56ms present 40.12ms
+[frame] loop 47.46ms update 1.08ms(gc 1.02ms) draw 0.60ms present 45.78ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 21.57ms update 5.26ms(gc 1.00ms) draw 0.68ms present 15.64ms
+[net] 对方恢复: 帧 1376, 对方最远输入 1369, 恢复后回滚修正
+[frame] loop 29.86ms update 1.08ms(gc 1.00ms) draw 0.66ms present 28.12ms
+[frame] loop 26.15ms update 1.38ms(gc 1.01ms) draw 0.65ms present 24.11ms
+[frame] loop 32.56ms update 1.08ms(gc 1.01ms) draw 0.52ms present 30.96ms
+[frame] loop 22.69ms update 1.36ms(gc 1.00ms) draw 0.64ms present 20.68ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 35.97ms update 12.58ms(gc 1.00ms) draw 0.67ms present 22.72ms
+[frame] loop 22.80ms update 3.18ms(gc 1.00ms) draw 0.59ms present 19.02ms
+[frame] loop 20.49ms update 2.24ms(gc 1.02ms) draw 0.69ms present 17.56ms
+[frame] loop 37.18ms update 0.00ms(gc 0.00ms) draw 0.68ms present 36.50ms
+[frame] loop 33.24ms update 2.41ms(gc 1.02ms) draw 0.70ms present 30.14ms
+[frame] loop 60.82ms update 0.00ms(gc 0.00ms) draw 0.66ms present 60.16ms
+[net] conf=1383 rb=118 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 42.61ms update 13.50ms(gc 1.01ms) draw 0.75ms present 28.35ms
+[frame] loop 19.88ms update 2.76ms(gc 1.00ms) draw 1.82ms present 15.29ms
+[frame] loop 27.83ms update 2.09ms(gc 1.00ms) draw 0.73ms present 25.01ms
+[frame] loop 28.63ms update 0.00ms(gc 0.00ms) draw 0.70ms present 27.94ms
+[frame] loop 17.58ms update 1.07ms(gc 1.01ms) draw 0.64ms present 15.88ms
+[frame] loop 29.43ms update 0.00ms(gc 0.00ms) draw 0.60ms present 28.83ms
+[frame] loop 28.72ms update 1.09ms(gc 1.03ms) draw 0.69ms present 26.94ms
+[frame] loop 39.16ms update 1.06ms(gc 1.01ms) draw 0.61ms present 37.49ms
+[frame] loop 34.91ms update 1.10ms(gc 1.00ms) draw 0.74ms present 33.06ms
+[frame] loop 31.92ms update 1.09ms(gc 1.02ms) draw 0.75ms present 30.08ms
+[frame] loop 30.36ms update 0.00ms(gc 0.00ms) draw 0.77ms present 29.59ms
+[frame] loop 25.14ms update 1.07ms(gc 1.01ms) draw 0.63ms present 23.43ms
+[frame] loop 29.77ms update 1.06ms(gc 1.00ms) draw 0.61ms present 28.10ms
+[frame] loop 27.73ms update 1.07ms(gc 1.01ms) draw 0.70ms present 25.96ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 20.71ms update 3.52ms(gc 1.01ms) draw 0.76ms present 16.43ms
+[frame] loop 25.30ms update 0.00ms(gc 0.00ms) draw 0.66ms present 24.63ms
+[frame] loop 31.76ms update 1.08ms(gc 1.02ms) draw 0.67ms present 30.01ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 1393, 对方最远输入 1386, 恢复后回滚修正
+[frame] loop 18.35ms update 0.00ms(gc 0.00ms) draw 0.78ms present 17.56ms
+[frame] loop 34.66ms update 0.00ms(gc 0.00ms) draw 0.63ms present 34.03ms
+[frame] loop 29.91ms update 1.47ms(gc 1.00ms) draw 0.63ms present 27.81ms
+[frame] loop 50.65ms update 0.00ms(gc 0.00ms) draw 0.50ms present 50.15ms
+[frame] loop 54.66ms update 0.00ms(gc 0.00ms) draw 0.61ms present 54.06ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 40.60ms update 3.64ms(gc 1.03ms) draw 0.64ms present 36.32ms
+[frame] loop 32.59ms update 14.27ms(gc 1.01ms) draw 1.02ms present 17.29ms
+[frame] loop 32.20ms update 2.31ms(gc 1.05ms) draw 0.66ms present 29.23ms
+[frame] loop 21.48ms update 0.00ms(gc 0.00ms) draw 0.63ms present 20.85ms
+[frame] loop 51.65ms update 2.13ms(gc 1.00ms) draw 0.69ms present 48.83ms
+[frame] loop 29.40ms update 2.40ms(gc 1.01ms) draw 0.93ms present 26.08ms
+[frame] loop 30.85ms update 2.23ms(gc 1.04ms) draw 0.75ms present 27.87ms
+[frame] loop 28.92ms update 0.00ms(gc 0.00ms) draw 0.75ms present 28.17ms
+[frame] loop 49.36ms update 2.41ms(gc 1.00ms) draw 0.64ms present 46.31ms
+[frame] loop 40.06ms update 2.49ms(gc 1.17ms) draw 0.63ms present 36.93ms
+[frame] loop 17.92ms update 2.27ms(gc 1.01ms) draw 0.76ms present 14.88ms
+[frame] loop 31.71ms update 0.00ms(gc 0.00ms) draw 0.55ms present 31.16ms
+[frame] loop 48.93ms update 1.06ms(gc 1.00ms) draw 0.65ms present 47.22ms
+[frame] loop 38.30ms update 1.08ms(gc 1.00ms) draw 0.75ms present 36.47ms
+[frame] loop 23.77ms update 1.14ms(gc 1.08ms) draw 0.65ms present 21.98ms
+[frame] loop 40.01ms update 1.09ms(gc 1.02ms) draw 0.64ms present 38.28ms
+[frame] loop 16.62ms update 0.00ms(gc 0.00ms) draw 0.50ms present 16.12ms
+[frame] loop 21.42ms update 0.00ms(gc 0.00ms) draw 0.68ms present 20.73ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 17.82ms update 3.30ms(gc 1.01ms) draw 0.69ms present 13.83ms
+[frame] loop 48.82ms update 0.00ms(gc 0.00ms) draw 0.72ms present 48.09ms
+[frame] loop 23.87ms update 1.07ms(gc 1.00ms) draw 0.66ms present 22.15ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 16.97ms update 6.44ms(gc 1.01ms) draw 0.74ms present 9.79ms
+[net] 对方恢复: 帧 1410, 对方最远输入 1407, 恢复后回滚修正
+[frame] loop 41.14ms update 5.15ms(gc 1.00ms) draw 0.74ms present 35.25ms
+[frame] loop 45.56ms update 1.09ms(gc 1.00ms) draw 0.67ms present 43.80ms
+[frame] loop 41.40ms update 1.31ms(gc 1.01ms) draw 0.73ms present 39.36ms
+[frame] loop 28.75ms update 1.15ms(gc 1.01ms) draw 0.78ms present 26.82ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 21.00ms update 17.30ms(gc 1.00ms) draw 0.79ms present 2.91ms
+[frame] loop 17.35ms update 11.43ms(gc 1.00ms) draw 0.66ms present 5.27ms
+[frame] loop 24.08ms update 2.03ms(gc 1.00ms) draw 0.64ms present 21.41ms
+[frame] loop 27.32ms update 0.00ms(gc 0.00ms) draw 0.62ms present 26.70ms
+[frame] loop 26.46ms update 2.33ms(gc 1.01ms) draw 0.65ms present 23.47ms
+[frame] loop 44.32ms update 0.00ms(gc 0.00ms) draw 0.93ms present 43.39ms
+[frame] loop 34.83ms update 2.23ms(gc 1.00ms) draw 0.73ms present 31.86ms
+[frame] loop 26.72ms update 2.23ms(gc 1.00ms) draw 0.63ms present 23.86ms
+[frame] loop 31.06ms update 2.17ms(gc 1.01ms) draw 0.89ms present 27.99ms
+[frame] loop 42.99ms update 0.00ms(gc 0.00ms) draw 0.69ms present 42.31ms
+[frame] loop 28.61ms update 0.00ms(gc 0.00ms) draw 0.54ms present 28.06ms
+[frame] loop 51.80ms update 1.08ms(gc 1.01ms) draw 0.61ms present 50.11ms
+[frame] loop 45.86ms update 1.09ms(gc 1.00ms) draw 0.77ms present 44.00ms
+[frame] loop 31.22ms update 1.08ms(gc 1.00ms) draw 0.64ms present 29.50ms
+[frame] loop 16.35ms update 1.11ms(gc 1.02ms) draw 0.67ms present 14.58ms
+[frame] loop 39.82ms update 0.00ms(gc 0.00ms) draw 0.64ms present 39.19ms
+[frame] loop 27.27ms update 1.09ms(gc 1.02ms) draw 0.76ms present 25.42ms
+[frame] loop 38.18ms update 1.09ms(gc 1.02ms) draw 0.61ms present 36.48ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 25.27ms update 1.07ms(gc 1.00ms) draw 0.70ms present 23.50ms
+[frame] loop 18.91ms update 1.16ms(gc 1.10ms) draw 0.60ms present 17.15ms
+[frame] loop 25.17ms update 1.10ms(gc 1.02ms) draw 0.70ms present 23.37ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 33.59ms update 0.00ms(gc 0.00ms) draw 0.53ms present 33.06ms
+[net] 对方恢复: 帧 1427, 对方最远输入 1420, 恢复后回滚修正
+[frame] loop 30.28ms update 3.60ms(gc 1.00ms) draw 0.68ms present 26.00ms
+[frame] loop 40.17ms update 1.11ms(gc 1.02ms) draw 0.67ms present 38.39ms
+[frame] loop 54.54ms update 1.23ms(gc 1.00ms) draw 0.63ms present 52.68ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 23.66ms update 22.01ms(gc 1.01ms) draw 0.87ms present 0.78ms
+[frame] loop 20.98ms update 12.57ms(gc 1.01ms) draw 0.66ms present 7.74ms
+[frame] loop 30.18ms update 2.03ms(gc 1.00ms) draw 0.55ms present 27.59ms
+[frame] loop 54.97ms update 2.12ms(gc 1.03ms) draw 0.51ms present 52.34ms
+[frame] loop 45.40ms update 0.00ms(gc 0.00ms) draw 0.53ms present 44.87ms
+[frame] loop 39.50ms update 2.21ms(gc 1.01ms) draw 0.59ms present 36.70ms
+[frame] loop 31.22ms update 0.00ms(gc 0.00ms) draw 0.65ms present 30.58ms
+[frame] loop 21.62ms update 1.06ms(gc 1.00ms) draw 0.84ms present 19.72ms
+[frame] loop 25.94ms update 1.07ms(gc 1.00ms) draw 0.59ms present 24.28ms
+[frame] loop 34.55ms update 1.09ms(gc 1.03ms) draw 0.62ms present 32.83ms
+[frame] loop 20.13ms update 1.08ms(gc 1.01ms) draw 0.67ms present 18.37ms
+[frame] loop 31.74ms update 0.00ms(gc 0.00ms) draw 0.60ms present 31.15ms
+[frame] loop 30.19ms update 0.00ms(gc 0.00ms) draw 0.66ms present 29.52ms
+[frame] loop 23.10ms update 0.00ms(gc 0.00ms) draw 0.59ms present 22.51ms
+[frame] loop 24.86ms update 1.06ms(gc 1.00ms) draw 0.62ms present 23.18ms
+[frame] loop 31.86ms update 1.06ms(gc 1.01ms) draw 0.59ms present 30.21ms
+[frame] loop 23.71ms update 0.00ms(gc 0.00ms) draw 0.59ms present 23.12ms
+[frame] loop 18.60ms update 1.08ms(gc 1.01ms) draw 0.61ms present 16.91ms
+[frame] loop 53.12ms update 0.00ms(gc 0.00ms) draw 0.65ms present 52.46ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 33.82ms update 3.23ms(gc 1.00ms) draw 0.62ms present 29.96ms
+[frame] loop 33.47ms update 1.08ms(gc 1.01ms) draw 0.79ms present 31.59ms
+[frame] loop 34.80ms update 0.00ms(gc 0.00ms) draw 0.69ms present 34.11ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 22.30ms update 2.79ms(gc 1.01ms) draw 0.66ms present 18.85ms
+[net] 对方恢复: 帧 1444, 对方最远输入 1441, 恢复后回滚修正
+[frame] loop 16.01ms update 1.27ms(gc 1.00ms) draw 0.62ms present 14.12ms
+[frame] loop 26.55ms update 1.27ms(gc 1.00ms) draw 0.63ms present 24.65ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 43.21ms update 3.78ms(gc 1.00ms) draw 0.68ms present 38.76ms
+[frame] loop 37.25ms update 11.95ms(gc 1.00ms) draw 0.71ms present 24.59ms
+[net] conf=1450 rb=122 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 28.05ms update 4.45ms(gc 1.01ms) draw 1.10ms present 22.50ms
+[frame] loop 23.01ms update 2.09ms(gc 1.00ms) draw 0.86ms present 20.06ms
+[frame] loop 25.22ms update 2.13ms(gc 1.00ms) draw 0.57ms present 22.51ms
+[frame] loop 19.43ms update 2.16ms(gc 1.03ms) draw 0.70ms present 16.57ms
+[frame] loop 34.78ms update 2.47ms(gc 1.01ms) draw 0.98ms present 31.33ms
+[frame] loop 38.91ms update 2.09ms(gc 1.00ms) draw 0.63ms present 36.18ms
+[frame] loop 37.50ms update 1.06ms(gc 1.00ms) draw 0.64ms present 35.79ms
+[frame] loop 19.22ms update 1.08ms(gc 1.01ms) draw 0.90ms present 17.24ms
+[frame] loop 40.37ms update 0.00ms(gc 0.00ms) draw 0.64ms present 39.73ms
+[frame] loop 17.06ms update 1.10ms(gc 1.02ms) draw 0.77ms present 15.19ms
+[frame] loop 31.58ms update 1.10ms(gc 1.01ms) draw 0.63ms present 29.85ms
+[frame] loop 21.68ms update 0.00ms(gc 0.00ms) draw 0.60ms present 21.08ms
+[frame] loop 17.30ms update 1.08ms(gc 1.00ms) draw 0.65ms present 15.57ms
+[frame] loop 27.61ms update 1.07ms(gc 1.02ms) draw 0.65ms present 25.89ms
+[frame] loop 35.60ms update 0.00ms(gc 0.00ms) draw 0.71ms present 34.89ms
+[frame] loop 47.84ms update 1.06ms(gc 1.00ms) draw 0.63ms present 46.16ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 41.07ms update 1.07ms(gc 1.01ms) draw 0.63ms present 39.36ms
+[frame] loop 46.22ms update 1.05ms(gc 1.01ms) draw 0.55ms present 44.61ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 1461, 对方最远输入 1454, 恢复后回滚修正
+[frame] loop 30.10ms update 3.41ms(gc 1.00ms) draw 0.70ms present 25.99ms
+[frame] loop 24.64ms update 1.10ms(gc 1.03ms) draw 0.63ms present 22.91ms
+[frame] loop 33.84ms update 1.37ms(gc 1.00ms) draw 0.70ms present 31.77ms
+[frame] loop 32.25ms update 1.29ms(gc 1.00ms) draw 0.63ms present 30.33ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 24.55ms update 6.46ms(gc 1.00ms) draw 0.89ms present 17.20ms
+[frame] loop 28.99ms update 2.40ms(gc 1.02ms) draw 0.67ms present 25.92ms
+[frame] loop 25.33ms update 2.60ms(gc 1.00ms) draw 0.65ms present 22.08ms
+[frame] loop 17.48ms update 2.08ms(gc 1.00ms) draw 0.64ms present 14.76ms
+[frame] loop 29.96ms update 2.08ms(gc 1.01ms) draw 0.78ms present 27.10ms
+[frame] loop 27.93ms update 2.47ms(gc 1.00ms) draw 0.80ms present 24.66ms
+[frame] loop 29.82ms update 0.00ms(gc 0.00ms) draw 0.64ms present 29.18ms
+[frame] loop 44.99ms update 1.10ms(gc 1.02ms) draw 0.74ms present 43.15ms
+[frame] loop 35.12ms update 1.06ms(gc 1.00ms) draw 0.63ms present 33.42ms
+[frame] loop 29.44ms update 0.00ms(gc 0.00ms) draw 1.13ms present 28.31ms
+[frame] loop 32.85ms update 1.07ms(gc 1.00ms) draw 0.79ms present 30.99ms
+[frame] loop 32.06ms update 0.00ms(gc 0.00ms) draw 0.61ms present 31.44ms
+[frame] loop 37.33ms update 0.00ms(gc 0.00ms) draw 0.60ms present 36.73ms
+[frame] loop 47.70ms update 1.05ms(gc 1.01ms) draw 0.52ms present 46.13ms
+[frame] loop 41.72ms update 1.06ms(gc 1.00ms) draw 0.63ms present 40.03ms
+[frame] loop 29.29ms update 1.06ms(gc 1.00ms) draw 0.68ms present 27.54ms
+[frame] loop 29.04ms update 1.14ms(gc 1.01ms) draw 0.70ms present 27.19ms
+[frame] loop 49.68ms update 1.06ms(gc 1.01ms) draw 0.58ms present 48.05ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 23.37ms update 3.45ms(gc 1.01ms) draw 0.70ms present 19.21ms
+[frame] loop 23.62ms update 0.00ms(gc 0.00ms) draw 0.69ms present 22.94ms
+[frame] loop 25.38ms update 1.14ms(gc 1.01ms) draw 1.03ms present 23.20ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 22.30ms update 12.41ms(gc 1.00ms) draw 0.72ms present 9.16ms
+[net] 对方恢复: 帧 1478, 对方最远输入 1474, 恢复后回滚修正
+[frame] loop 238.82ms update 237.71ms(gc 1.00ms) draw 0.90ms present 0.21ms
+[frame] loop 46.35ms update 0.00ms(gc 0.00ms) draw 0.67ms present 45.68ms
+[frame] loop 40.87ms update 1.15ms(gc 1.01ms) draw 0.65ms present 39.07ms
+[frame] loop 40.12ms update 0.00ms(gc 0.00ms) draw 0.56ms present 39.56ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 25.41ms update 3.65ms(gc 1.00ms) draw 0.63ms present 21.13ms
+[frame] loop 26.35ms update 0.00ms(gc 0.00ms) draw 0.77ms present 25.58ms
+[frame] loop 31.29ms update 2.00ms(gc 1.00ms) draw 0.54ms present 28.75ms
+[frame] loop 27.88ms update 2.10ms(gc 1.00ms) draw 0.57ms present 25.22ms
+[frame] loop 23.97ms update 2.41ms(gc 1.01ms) draw 0.64ms present 20.92ms
+[frame] loop 18.34ms update 0.00ms(gc 0.00ms) draw 0.59ms present 17.75ms
+[frame] loop 22.72ms update 0.00ms(gc 0.00ms) draw 1.11ms present 21.61ms
+[frame] loop 47.53ms update 0.00ms(gc 0.00ms) draw 0.48ms present 47.06ms
+[frame] loop 40.02ms update 0.00ms(gc 0.00ms) draw 0.66ms present 39.35ms
+[frame] loop 29.18ms update 1.05ms(gc 1.00ms) draw 0.61ms present 27.51ms
+[frame] loop 35.81ms update 0.00ms(gc 0.00ms) draw 0.69ms present 35.12ms
+[frame] loop 31.20ms update 1.09ms(gc 1.00ms) draw 0.74ms present 29.36ms
+[frame] loop 22.43ms update 0.00ms(gc 0.00ms) draw 0.75ms present 21.67ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 24.33ms update 0.00ms(gc 0.00ms) draw 0.65ms present 23.67ms
+[frame] loop 46.95ms update 1.10ms(gc 1.00ms) draw 0.89ms present 44.96ms
+[frame] loop 27.99ms update 1.06ms(gc 1.00ms) draw 0.70ms present 26.23ms
+[frame] loop 36.60ms update 0.00ms(gc 0.00ms) draw 1.19ms present 35.41ms
+[frame] loop 21.29ms update 1.08ms(gc 1.01ms) draw 0.65ms present 19.56ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 27.95ms update 0.00ms(gc 0.00ms) draw 0.52ms present 27.43ms
+[net] 对方恢复: 帧 1495, 对方最远输入 1493, 恢复后回滚修正
+[frame] loop 50.41ms update 1.63ms(gc 1.01ms) draw 0.71ms present 48.07ms
+[frame] loop 30.55ms update 1.32ms(gc 1.03ms) draw 1.00ms present 28.22ms
+[frame] loop 42.10ms update 1.13ms(gc 1.01ms) draw 0.69ms present 40.28ms
+[frame] loop 16.64ms update 0.00ms(gc 0.00ms) draw 0.72ms present 15.92ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 51.65ms update 0.00ms(gc 0.00ms) draw 0.79ms present 50.86ms
+[frame] loop 23.22ms update 2.19ms(gc 1.01ms) draw 0.66ms present 20.37ms
+[frame] loop 35.26ms update 2.64ms(gc 1.01ms) draw 0.89ms present 31.73ms
+[frame] loop 28.05ms update 2.19ms(gc 1.12ms) draw 0.62ms present 25.23ms
+[frame] loop 45.50ms update 0.00ms(gc 0.00ms) draw 0.52ms present 44.98ms
+[frame] loop 38.55ms update 2.14ms(gc 1.00ms) draw 0.73ms present 35.68ms
+[frame] loop 29.96ms update 2.51ms(gc 1.00ms) draw 0.71ms present 26.74ms
+[net] conf=1501 rb=124 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 28.34ms update 20.05ms(gc 1.00ms) draw 0.79ms present 7.50ms
+[frame] loop 35.32ms update 1.06ms(gc 1.00ms) draw 0.77ms present 33.49ms
+[frame] loop 30.11ms update 1.06ms(gc 1.00ms) draw 0.67ms present 28.38ms
+[frame] loop 34.74ms update 1.09ms(gc 1.01ms) draw 0.67ms present 32.98ms
+[frame] loop 29.87ms update 1.05ms(gc 1.00ms) draw 0.60ms present 28.23ms
+[frame] loop 34.19ms update 1.07ms(gc 1.01ms) draw 0.59ms present 32.53ms
+[frame] loop 32.86ms update 1.06ms(gc 1.00ms) draw 0.63ms present 31.16ms
+[frame] loop 25.30ms update 1.08ms(gc 1.03ms) draw 0.61ms present 23.60ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 21.10ms update 1.06ms(gc 1.00ms) draw 0.62ms present 19.41ms
+[frame] loop 29.10ms update 1.05ms(gc 1.00ms) draw 0.57ms present 27.48ms
+[frame] loop 26.78ms update 1.08ms(gc 1.01ms) draw 0.72ms present 24.98ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 36.56ms update 10.53ms(gc 1.00ms) draw 0.71ms present 25.33ms
+[net] 对方恢复: 帧 1511, 对方最远输入 1508, 恢复后回滚修正
+[frame] loop 23.74ms update 1.10ms(gc 1.02ms) draw 0.63ms present 22.01ms
+[frame] loop 38.20ms update 1.16ms(gc 1.00ms) draw 0.68ms present 36.35ms
+[frame] loop 54.50ms update 0.00ms(gc 0.00ms) draw 0.67ms present 53.83ms
+[frame] loop 33.87ms update 1.13ms(gc 1.00ms) draw 0.67ms present 32.07ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 20.68ms update 3.27ms(gc 1.01ms) draw 0.64ms present 16.78ms
+[frame] loop 16.94ms update 2.11ms(gc 1.00ms) draw 0.66ms present 14.17ms
+[frame] loop 30.33ms update 2.06ms(gc 1.00ms) draw 0.59ms present 27.68ms
+[frame] loop 30.53ms update 2.22ms(gc 1.03ms) draw 0.71ms present 27.60ms
+[frame] loop 41.12ms update 2.14ms(gc 1.00ms) draw 0.56ms present 38.42ms
+[frame] loop 23.96ms update 2.40ms(gc 1.00ms) draw 0.73ms present 20.83ms
+[frame] loop 30.78ms update 2.16ms(gc 1.08ms) draw 0.61ms present 28.01ms
+[frame] loop 24.94ms update 2.48ms(gc 1.00ms) draw 0.68ms present 21.78ms
+[frame] loop 62.87ms update 0.00ms(gc 0.00ms) draw 0.65ms present 62.22ms
+[frame] loop 28.15ms update 2.85ms(gc 1.01ms) draw 0.67ms present 24.63ms
+[frame] loop 23.34ms update 2.12ms(gc 1.00ms) draw 0.72ms present 20.50ms
+[frame] loop 49.07ms update 0.00ms(gc 0.00ms) draw 0.60ms present 48.47ms
+[frame] loop 16.01ms update 1.07ms(gc 1.01ms) draw 0.83ms present 14.11ms
+[frame] loop 23.66ms update 1.08ms(gc 1.00ms) draw 0.76ms present 21.82ms
+[frame] loop 25.98ms update 1.08ms(gc 1.00ms) draw 0.89ms present 24.00ms
+[frame] loop 23.77ms update 1.05ms(gc 1.01ms) draw 0.55ms present 22.16ms
+[frame] loop 41.21ms update 1.07ms(gc 1.00ms) draw 0.75ms present 39.38ms
+[frame] loop 30.80ms update 0.00ms(gc 0.00ms) draw 0.64ms present 30.16ms
+[frame] loop 40.64ms update 1.11ms(gc 1.05ms) draw 0.71ms present 38.82ms
+[frame] loop 30.30ms update 1.08ms(gc 1.02ms) draw 0.62ms present 28.60ms
+[frame] loop 39.64ms update 0.00ms(gc 0.00ms) draw 0.49ms present 39.14ms
+[frame] loop 41.00ms update 0.00ms(gc 0.00ms) draw 0.84ms present 40.16ms
+[frame] loop 27.60ms update 1.08ms(gc 1.01ms) draw 0.92ms present 25.60ms
+[frame] loop 29.43ms update 0.00ms(gc 0.00ms) draw 0.71ms present 28.72ms
+[frame] loop 17.21ms update 1.07ms(gc 1.00ms) draw 0.72ms present 15.42ms
+[frame] loop 44.23ms update 0.00ms(gc 0.00ms) draw 0.77ms present 43.46ms
+[frame] loop 39.61ms update 0.00ms(gc 0.00ms) draw 0.71ms present 38.90ms
+[frame] loop 24.86ms update 1.07ms(gc 1.00ms) draw 0.65ms present 23.15ms
+[frame] loop 38.66ms update 1.05ms(gc 1.00ms) draw 0.76ms present 36.84ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 24.73ms update 3.41ms(gc 1.03ms) draw 0.65ms present 20.66ms
+[frame] loop 31.12ms update 0.00ms(gc 0.00ms) draw 0.61ms present 30.51ms
+[frame] loop 26.14ms update 1.07ms(gc 1.00ms) draw 0.68ms present 24.40ms
+[frame] loop 45.97ms update 0.00ms(gc 0.00ms) draw 0.70ms present 45.27ms
+[frame] loop 35.25ms update 1.07ms(gc 1.01ms) draw 0.67ms present 33.50ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 36.13ms update 0.00ms(gc 0.00ms) draw 0.65ms present 35.48ms
+[net] 对方恢复: 帧 1529, 对方最远输入 1528, 恢复后回滚修正
+[frame] loop 43.99ms update 1.40ms(gc 1.02ms) draw 0.66ms present 41.93ms
+[frame] loop 37.58ms update 1.34ms(gc 1.00ms) draw 0.64ms present 35.60ms
+[frame] loop 33.22ms update 1.15ms(gc 1.00ms) draw 0.96ms present 31.11ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 34.16ms update 16.00ms(gc 1.03ms) draw 0.66ms present 17.49ms
+[frame] loop 37.21ms update 4.51ms(gc 1.00ms) draw 1.28ms present 31.43ms
+[frame] loop 45.75ms update 4.01ms(gc 1.00ms) draw 1.32ms present 40.43ms
+[frame] loop 30.42ms update 0.00ms(gc 0.00ms) draw 0.74ms present 29.66ms
+[frame] loop 34.65ms update 2.72ms(gc 1.02ms) draw 0.78ms present 31.16ms
+[frame] loop 30.12ms update 2.38ms(gc 1.00ms) draw 0.73ms present 26.97ms
+[frame] loop 17.09ms update 2.72ms(gc 1.01ms) draw 0.71ms present 13.66ms
+[frame] loop 28.47ms update 2.24ms(gc 1.01ms) draw 0.63ms present 25.60ms
+[frame] loop 45.39ms update 1.14ms(gc 1.02ms) draw 0.93ms present 43.32ms
+[frame] loop 21.25ms update 1.16ms(gc 1.01ms) draw 0.94ms present 19.14ms
+[frame] loop 48.46ms update 0.00ms(gc 0.00ms) draw 0.66ms present 47.80ms
+[frame] loop 24.08ms update 1.10ms(gc 1.01ms) draw 0.64ms present 22.34ms
+[frame] loop 23.83ms update 1.11ms(gc 1.01ms) draw 0.60ms present 22.11ms
+[frame] loop 32.41ms update 1.10ms(gc 1.01ms) draw 0.70ms present 30.61ms
+[frame] loop 31.76ms update 1.10ms(gc 1.00ms) draw 0.82ms present 29.84ms
+[frame] loop 31.26ms update 1.11ms(gc 1.00ms) draw 0.69ms present 29.45ms
+[frame] loop 21.77ms update 1.14ms(gc 1.01ms) draw 0.70ms present 19.93ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 26.55ms update 1.12ms(gc 1.00ms) draw 0.60ms present 24.82ms
+[frame] loop 29.83ms update 0.00ms(gc 0.00ms) draw 0.69ms present 29.14ms
+[frame] loop 34.35ms update 1.12ms(gc 1.01ms) draw 0.77ms present 32.46ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 26.51ms update 2.71ms(gc 1.00ms) draw 0.65ms present 23.14ms
+[net] 对方恢复: 帧 1547, 对方最远输入 1539, 恢复后回滚修正
+[frame] loop 30.49ms update 0.00ms(gc 0.00ms) draw 0.72ms present 29.77ms
+[frame] loop 19.17ms update 1.62ms(gc 1.00ms) draw 0.85ms present 16.70ms
+[frame] loop 23.32ms update 1.18ms(gc 1.01ms) draw 0.69ms present 21.45ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 39.05ms update 17.59ms(gc 1.01ms) draw 0.80ms present 20.65ms
+[frame] loop 18.59ms update 17.58ms(gc 1.00ms) draw 0.77ms present 0.24ms
+[frame] loop 36.91ms update 2.14ms(gc 1.00ms) draw 0.68ms present 34.09ms
+[frame] loop 30.97ms update 2.38ms(gc 1.01ms) draw 0.79ms present 27.79ms
+[frame] loop 21.87ms update 2.48ms(gc 1.01ms) draw 0.72ms present 18.67ms
+[frame] loop 34.90ms update 0.00ms(gc 0.00ms) draw 0.64ms present 34.26ms
+[frame] loop 35.99ms update 2.40ms(gc 1.02ms) draw 0.64ms present 32.94ms
+[frame] loop 42.91ms update 0.00ms(gc 0.00ms) draw 0.70ms present 42.21ms
+[frame] loop 37.03ms update 3.04ms(gc 1.01ms) draw 0.84ms present 33.15ms
+[frame] loop 32.31ms update 2.27ms(gc 1.01ms) draw 0.63ms present 29.41ms
+[frame] loop 34.04ms update 1.08ms(gc 1.01ms) draw 0.87ms present 32.09ms
+[frame] loop 20.87ms update 1.09ms(gc 1.00ms) draw 1.29ms present 18.49ms
+[frame] loop 38.15ms update 1.07ms(gc 1.02ms) draw 0.74ms present 36.34ms
+[frame] loop 48.02ms update 1.10ms(gc 1.02ms) draw 0.67ms present 46.25ms
+[frame] loop 39.42ms update 1.06ms(gc 1.01ms) draw 0.71ms present 37.65ms
+[frame] loop 41.89ms update 1.08ms(gc 1.01ms) draw 0.71ms present 40.10ms
+[frame] loop 30.24ms update 1.06ms(gc 1.00ms) draw 0.63ms present 28.55ms
+[frame] loop 23.81ms update 1.06ms(gc 1.00ms) draw 0.67ms present 22.07ms
+[frame] loop 48.52ms update 1.08ms(gc 1.01ms) draw 0.62ms present 46.82ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 50.30ms update 3.40ms(gc 1.01ms) draw 0.65ms present 46.24ms
+[frame] loop 31.00ms update 1.06ms(gc 1.00ms) draw 0.79ms present 29.14ms
+[frame] loop 40.06ms update 1.07ms(gc 1.00ms) draw 0.79ms present 38.20ms
+[frame] loop 48.97ms update 1.06ms(gc 1.01ms) draw 0.60ms present 47.30ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 39.79ms update 3.08ms(gc 1.02ms) draw 1.04ms present 35.67ms
+[net] 对方恢复: 帧 1564, 对方最远输入 1562, 恢复后回滚修正
+[frame] loop 19.24ms update 4.40ms(gc 1.00ms) draw 0.79ms present 14.05ms
+[frame] loop 40.48ms update 1.33ms(gc 1.00ms) draw 0.71ms present 38.44ms
+[frame] loop 38.50ms update 1.14ms(gc 1.03ms) draw 0.74ms present 36.61ms
+[frame] loop 29.62ms update 1.39ms(gc 1.00ms) draw 0.77ms present 27.46ms
+[frame] loop 42.67ms update 1.23ms(gc 1.04ms) draw 0.63ms present 40.81ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 36.98ms update 14.84ms(gc 1.02ms) draw 0.73ms present 21.41ms
+[net] conf=1570 rb=128 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 48.42ms update 5.30ms(gc 1.00ms) draw 0.70ms present 42.42ms
+[frame] loop 56.75ms update 2.12ms(gc 1.00ms) draw 0.58ms present 54.05ms
+[frame] loop 37.58ms update 2.24ms(gc 1.02ms) draw 0.71ms present 34.62ms
+[frame] loop 48.41ms update 2.29ms(gc 1.04ms) draw 0.66ms present 45.46ms
+[frame] loop 58.18ms update 2.33ms(gc 1.00ms) draw 0.64ms present 55.21ms
+[frame] loop 55.91ms update 2.37ms(gc 1.00ms) draw 0.64ms present 52.90ms
+[frame] loop 35.34ms update 2.18ms(gc 1.00ms) draw 0.78ms present 32.38ms
+[frame] loop 43.99ms update 2.20ms(gc 1.03ms) draw 0.71ms present 41.08ms
+[frame] loop 21.52ms update 2.36ms(gc 1.02ms) draw 0.73ms present 18.42ms
+[frame] loop 50.15ms update 2.04ms(gc 1.00ms) draw 0.59ms present 47.52ms
+[frame] loop 31.11ms update 2.61ms(gc 1.00ms) draw 0.61ms present 27.89ms
+[frame] loop 39.80ms update 1.09ms(gc 1.01ms) draw 1.04ms present 37.66ms
+[frame] loop 47.74ms update 1.07ms(gc 1.00ms) draw 0.58ms present 46.09ms
+[frame] loop 30.72ms update 1.07ms(gc 1.00ms) draw 0.76ms present 28.89ms
+[frame] loop 33.97ms update 1.09ms(gc 1.00ms) draw 0.84ms present 32.04ms
+[frame] loop 38.25ms update 1.06ms(gc 1.01ms) draw 0.64ms present 36.55ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 23.58ms update 3.29ms(gc 1.02ms) draw 0.70ms present 19.59ms
+[frame] loop 55.42ms update 1.06ms(gc 1.00ms) draw 0.79ms present 53.56ms
+[frame] loop 38.29ms update 1.13ms(gc 1.02ms) draw 0.70ms present 36.45ms
+[frame] loop 36.00ms update 1.08ms(gc 1.01ms) draw 0.70ms present 34.22ms
+[frame] loop 55.04ms update 1.07ms(gc 1.00ms) draw 0.68ms present 53.28ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 54.62ms update 0.00ms(gc 0.00ms) draw 0.50ms present 54.12ms
+[net] 对方恢复: 帧 1581, 对方最远输入 1579, 恢复后回滚修正
+[frame] loop 31.69ms update 1.77ms(gc 1.02ms) draw 0.69ms present 29.23ms
+[frame] loop 45.34ms update 1.31ms(gc 1.00ms) draw 0.72ms present 43.31ms
+[frame] loop 61.41ms update 1.17ms(gc 1.00ms) draw 0.64ms present 59.60ms
+[frame] loop 43.24ms update 1.14ms(gc 1.02ms) draw 0.65ms present 41.45ms
+[frame] loop 46.61ms update 1.16ms(gc 1.02ms) draw 0.65ms present 44.80ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 60.23ms update 3.90ms(gc 1.01ms) draw 0.79ms present 55.54ms
+[frame] loop 52.28ms update 13.84ms(gc 1.00ms) draw 0.68ms present 37.76ms
+[frame] loop 24.36ms update 2.51ms(gc 1.17ms) draw 0.70ms present 21.15ms
+[frame] loop 35.70ms update 2.09ms(gc 1.01ms) draw 0.83ms present 32.77ms
+[frame] loop 77.14ms update 2.76ms(gc 1.01ms) draw 0.65ms present 73.72ms
+[frame] loop 20.14ms update 2.21ms(gc 1.00ms) draw 0.60ms present 17.32ms
+[frame] loop 37.45ms update 2.38ms(gc 1.00ms) draw 1.19ms present 33.88ms
+[frame] loop 25.94ms update 2.27ms(gc 1.01ms) draw 0.73ms present 22.94ms
+[frame] loop 29.59ms update 0.00ms(gc 0.00ms) draw 0.53ms present 29.06ms
+[frame] loop 24.66ms update 2.29ms(gc 1.00ms) draw 0.82ms present 21.55ms
+[frame] loop 37.48ms update 2.36ms(gc 1.01ms) draw 0.77ms present 34.35ms
+[frame] loop 25.54ms update 1.21ms(gc 1.08ms) draw 0.64ms present 23.69ms
+[frame] loop 37.76ms update 1.09ms(gc 1.04ms) draw 0.54ms present 36.12ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 18.72ms update 3.77ms(gc 1.06ms) draw 0.64ms present 14.30ms
+[frame] loop 33.46ms update 1.12ms(gc 1.01ms) draw 0.64ms present 31.69ms
+[frame] loop 21.58ms update 0.00ms(gc 0.00ms) draw 0.67ms present 20.91ms
+[frame] loop 50.61ms update 0.00ms(gc 0.00ms) draw 0.57ms present 50.03ms
+[frame] loop 22.77ms update 1.07ms(gc 1.01ms) draw 0.64ms present 21.06ms
+[frame] loop 62.67ms update 1.09ms(gc 1.02ms) draw 0.66ms present 60.92ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 27.14ms update 2.85ms(gc 1.00ms) draw 0.81ms present 23.47ms
+[net] 对方恢复: 帧 1598, 对方最远输入 1595, 恢复后回滚修正
+[frame] loop 30.20ms update 0.00ms(gc 0.00ms) draw 0.52ms present 29.68ms
+[frame] loop 28.29ms update 1.69ms(gc 1.01ms) draw 0.70ms present 25.90ms
+[frame] loop 37.28ms update 1.25ms(gc 1.00ms) draw 0.69ms present 35.34ms
+[frame] loop 42.27ms update 1.23ms(gc 1.00ms) draw 0.83ms present 40.21ms
+[frame] loop 20.94ms update 1.10ms(gc 1.00ms) draw 0.69ms present 19.15ms
+[frame] loop 51.74ms update 1.09ms(gc 1.01ms) draw 0.64ms present 50.01ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 45.12ms update 3.26ms(gc 1.01ms) draw 0.81ms present 41.04ms
+[frame] loop 36.80ms update 9.01ms(gc 1.00ms) draw 0.73ms present 27.06ms
+[frame] loop 16.47ms update 2.14ms(gc 1.02ms) draw 0.63ms present 13.71ms
+[frame] loop 53.20ms update 2.22ms(gc 1.01ms) draw 0.76ms present 50.23ms
+[frame] loop 53.30ms update 1.98ms(gc 1.00ms) draw 0.62ms present 50.69ms
+[frame] loop 16.29ms update 2.33ms(gc 1.01ms) draw 0.76ms present 13.20ms
+[frame] loop 34.20ms update 0.00ms(gc 0.00ms) draw 0.66ms present 33.54ms
+[frame] loop 45.00ms update 2.35ms(gc 1.01ms) draw 0.65ms present 42.00ms
+[frame] loop 34.83ms update 2.42ms(gc 1.00ms) draw 0.84ms present 31.57ms
+[frame] loop 22.38ms update 0.00ms(gc 0.00ms) draw 0.48ms present 21.90ms
+[frame] loop 36.58ms update 1.99ms(gc 1.01ms) draw 0.58ms present 34.01ms
+[frame] loop 31.93ms update 2.27ms(gc 1.01ms) draw 0.65ms present 29.00ms
+[frame] loop 22.26ms update 1.09ms(gc 1.01ms) draw 0.78ms present 20.39ms
+[frame] loop 32.71ms update 1.07ms(gc 1.00ms) draw 0.54ms present 31.10ms
+[frame] loop 45.54ms update 1.07ms(gc 1.01ms) draw 0.61ms present 43.86ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 38.24ms update 3.58ms(gc 1.00ms) draw 0.69ms present 33.98ms
+[frame] loop 47.52ms update 1.07ms(gc 1.01ms) draw 0.59ms present 45.87ms
+[frame] loop 25.54ms update 1.07ms(gc 1.00ms) draw 0.60ms present 23.87ms
+[frame] loop 71.10ms update 1.10ms(gc 1.00ms) draw 0.67ms present 69.33ms
+[net] HUD ease_in 完成, 冻结仿真
+[frame] loop 38.19ms update 3.56ms(gc 1.00ms) draw 1.13ms present 33.51ms
+[net] 对方恢复: 帧 1615, 对方最远输入 1612, 恢复后回滚修正
+[frame] loop 23.20ms update 4.01ms(gc 1.00ms) draw 0.76ms present 18.44ms
+[frame] loop 58.36ms update 1.67ms(gc 1.00ms) draw 0.66ms present 56.03ms
+[frame] loop 25.81ms update 1.24ms(gc 1.01ms) draw 1.10ms present 23.46ms
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 32.13ms update 30.71ms(gc 1.01ms) draw 1.01ms present 0.41ms
+[net] conf=1622 rb=131 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 29.90ms update 0.00ms(gc 0.00ms) draw 2.57ms present 27.32ms
+[frame] loop 24.08ms update 1.36ms(gc 1.06ms) draw 2.64ms present 20.07ms
+[frame] loop 17.91ms update 0.00ms(gc 0.00ms) draw 0.69ms present 17.22ms
+[frame] loop 18.50ms update 1.05ms(gc 1.00ms) draw 0.64ms present 16.80ms
+[frame] loop 22.41ms update 0.00ms(gc 0.00ms) draw 0.66ms present 21.75ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 27.24ms update 26.24ms(gc 1.00ms) draw 0.74ms present 0.25ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 1632, 对方最远输入 1625, 恢复后回滚修正
+[frame] loop 30.92ms update 29.73ms(gc 1.02ms) draw 0.76ms present 0.43ms
+[net] HUD ease_out 完成, 恢复仿真
+[net] conf=1690 rb=133 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 19.90ms update 18.97ms(gc 1.00ms) draw 0.67ms present 0.26ms
+[net] conf=1750 rb=134 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 18.79ms update 16.44ms(gc 1.01ms) draw 1.41ms present 0.94ms
+[frame] loop 18.40ms update 17.54ms(gc 1.05ms) draw 0.57ms present 0.28ms
+[net] conf=1804 rb=143 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 17.13ms update 15.68ms(gc 1.00ms) draw 0.95ms present 0.50ms
+[net] conf=1864 rb=154 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 17.60ms update 15.48ms(gc 1.01ms) draw 1.16ms present 0.96ms
+[frame] loop 20.52ms update 18.17ms(gc 1.12ms) draw 1.76ms present 0.59ms
+[frame] loop 22.70ms update 17.20ms(gc 1.16ms) draw 4.68ms present 0.77ms
+[frame] loop 26.58ms update 22.24ms(gc 1.12ms) draw 3.51ms present 0.83ms
+[net] conf=1926 rb=166 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 16.17ms update 14.03ms(gc 1.09ms) draw 1.69ms present 0.44ms
+[net] conf=1987 rb=177 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 16.81ms update 14.28ms(gc 1.02ms) draw 1.99ms present 0.54ms
+[frame] loop 19.47ms update 16.35ms(gc 1.04ms) draw 2.50ms present 0.61ms
+[frame] loop 22.34ms update 19.02ms(gc 1.07ms) draw 2.29ms present 1.02ms
+[net] conf=2047 rb=188 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[net] conf=2107 rb=200 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 33.73ms update 32.54ms(gc 1.00ms) draw 0.83ms present 0.35ms
+[frame] loop 19.64ms update 0.00ms(gc 0.00ms) draw 0.85ms present 18.79ms
+[frame] loop 20.19ms update 0.00ms(gc 0.00ms) draw 0.53ms present 19.66ms
+[frame] loop 17.08ms update 0.00ms(gc 0.00ms) draw 0.68ms present 16.39ms
+[net] conf=2167 rb=211 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 21.62ms update 2.22ms(gc 1.01ms) draw 0.66ms present 18.74ms
+[frame] loop 16.45ms update 2.16ms(gc 1.01ms) draw 0.74ms present 13.54ms
+[frame] loop 16.80ms update 0.00ms(gc 0.00ms) draw 0.74ms present 16.05ms
+[frame] loop 42.62ms update 2.58ms(gc 1.03ms) draw 1.21ms present 38.83ms
+[frame] loop 22.06ms update 0.00ms(gc 0.00ms) draw 0.80ms present 21.26ms
+[frame] loop 19.99ms update 0.00ms(gc 0.00ms) draw 0.70ms present 19.29ms
+[frame] loop 16.39ms update 0.00ms(gc 0.00ms) draw 0.51ms present 15.88ms
+[net] conf=2224 rb=221 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 17.44ms update 0.00ms(gc 0.00ms) draw 0.79ms present 16.66ms
+[frame] loop 16.94ms update 0.00ms(gc 0.00ms) draw 0.79ms present 16.14ms
+[frame] loop 21.20ms update 2.44ms(gc 1.01ms) draw 0.90ms present 17.86ms
+[frame] loop 31.69ms update 2.14ms(gc 1.00ms) draw 0.58ms present 28.97ms
+[frame] loop 27.43ms update 3.03ms(gc 1.01ms) draw 0.76ms present 23.64ms
+[frame] loop 27.54ms update 0.00ms(gc 0.00ms) draw 0.59ms present 26.95ms
+[frame] loop 23.50ms update 2.11ms(gc 1.00ms) draw 0.68ms present 20.70ms
+[frame] loop 20.87ms update 2.20ms(gc 1.01ms) draw 0.70ms present 17.97ms
+[frame] loop 18.71ms update 2.29ms(gc 1.02ms) draw 0.60ms present 15.81ms
+[frame] loop 31.70ms update 5.17ms(gc 1.00ms) draw 0.73ms present 25.80ms
+[net] conf=2287 rb=232 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 27.99ms update 2.45ms(gc 1.07ms) draw 0.66ms present 24.88ms
+[frame] loop 26.33ms update 0.00ms(gc 0.00ms) draw 0.70ms present 25.62ms
+[frame] loop 24.11ms update 2.16ms(gc 1.02ms) draw 0.77ms present 21.18ms
+[frame] loop 27.63ms update 2.32ms(gc 1.01ms) draw 0.73ms present 24.59ms
+[frame] loop 18.12ms update 2.06ms(gc 1.02ms) draw 0.69ms present 15.36ms
+[frame] loop 21.10ms update 3.41ms(gc 1.00ms) draw 0.84ms present 16.84ms
+[frame] loop 17.84ms update 2.27ms(gc 1.01ms) draw 0.72ms present 14.85ms
+[frame] loop 28.44ms update 6.94ms(gc 1.00ms) draw 0.86ms present 20.63ms
+[frame] loop 21.12ms update 2.11ms(gc 1.02ms) draw 0.60ms present 18.41ms
+[frame] loop 24.42ms update 2.40ms(gc 1.00ms) draw 1.10ms present 20.91ms
+[frame] loop 20.89ms update 2.20ms(gc 1.01ms) draw 0.70ms present 17.99ms
+[frame] loop 16.50ms update 0.00ms(gc 0.00ms) draw 0.69ms present 15.80ms
+[frame] loop 20.43ms update 0.00ms(gc 0.00ms) draw 0.66ms present 19.77ms
+[frame] loop 18.54ms update 0.00ms(gc 0.00ms) draw 0.81ms present 17.73ms
+[frame] loop 18.47ms update 0.00ms(gc 0.00ms) draw 0.82ms present 17.65ms
+[frame] loop 29.83ms update 0.00ms(gc 0.00ms) draw 0.56ms present 29.26ms
+[frame] loop 19.62ms update 0.00ms(gc 0.00ms) draw 1.49ms present 18.13ms
+[frame] loop 17.29ms update 1.09ms(gc 1.00ms) draw 0.73ms present 15.46ms
+[frame] loop 27.23ms update 0.00ms(gc 0.00ms) draw 0.59ms present 26.64ms
+[frame] loop 20.43ms update 1.06ms(gc 1.00ms) draw 1.23ms present 18.14ms
+[frame] loop 17.81ms update 1.04ms(gc 1.00ms) draw 0.61ms present 16.15ms
+[frame] loop 32.11ms update 0.00ms(gc 0.00ms) draw 1.32ms present 30.79ms
+[frame] loop 17.86ms update 1.07ms(gc 1.00ms) draw 0.78ms present 16.00ms
+[frame] loop 16.23ms update 0.00ms(gc 0.00ms) draw 0.69ms present 15.53ms
+[frame] loop 16.80ms update 0.00ms(gc 0.00ms) draw 0.71ms present 16.09ms
+[frame] loop 26.18ms update 0.00ms(gc 0.00ms) draw 0.73ms present 25.44ms
+[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
+[frame] loop 21.61ms update 1.15ms(gc 1.01ms) draw 0.98ms present 19.47ms
+[frame] loop 35.03ms update 0.00ms(gc 0.00ms) draw 0.75ms present 34.27ms
+[net] HUD ease_in 完成, 冻结仿真
+[net] 对方恢复: 帧 2344, 对方最远输入 2343, 恢复后回滚修正
+[net] HUD ease_out 完成, 恢复仿真
+[frame] loop 18.99ms update 17.97ms(gc 1.00ms) draw 0.79ms present 0.22ms
+[net] conf=2350 rb=242 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 21.05ms update 19.91ms(gc 1.00ms) draw 0.79ms present 0.35ms
+[frame] loop 20.88ms update 2.28ms(gc 1.01ms) draw 0.69ms present 17.90ms
+[frame] loop 36.54ms update 2.41ms(gc 1.00ms) draw 0.63ms present 33.50ms
+[frame] loop 20.47ms update 2.68ms(gc 1.00ms) draw 1.05ms present 16.73ms
+[frame] loop 22.46ms update 2.17ms(gc 1.01ms) draw 0.66ms present 19.64ms
+[frame] loop 31.71ms update 0.00ms(gc 0.00ms) draw 0.73ms present 30.97ms
+[frame] loop 30.66ms update 2.40ms(gc 1.00ms) draw 0.70ms present 27.55ms
+[frame] loop 17.74ms update 2.22ms(gc 1.00ms) draw 0.64ms present 14.88ms
+[frame] loop 17.27ms update 2.11ms(gc 1.00ms) draw 0.69ms present 14.47ms
+[frame] loop 20.25ms update 0.00ms(gc 0.00ms) draw 0.58ms present 19.67ms
+[frame] loop 17.61ms update 0.00ms(gc 0.00ms) draw 0.75ms present 16.86ms
+[frame] loop 28.13ms update 2.33ms(gc 1.00ms) draw 1.37ms present 24.42ms
+[fuzz] coverage=27
+[fuzz] side=L frames=2400 sent=2405 recv=37124 bad=0 rollbacks=247 dropped=768 dup=0
+[fuzz] rollbacks=247 fail=0 desync=0 maxdist=10
+[frame] loop 19.22ms update 18.19ms(gc 1.00ms) draw 0.71ms present 0.32ms

@@ -1151,6 +1151,11 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
         obj_projectile["sprite_sheet"] = "6SP_K_scapegoat_hurt_projectile"
         obj_projectile["state"] = "hurt"
         obj_projectile["hurtbox_table"] = {}
+        -- 相杀只触发一次: 不再参与相杀 / 不再能被命中
+        -- (否则两个 scapegoat 重叠时每帧都相杀, hurt 动画每帧从头开始永远播不完, 音效每帧重放)
+        obj_projectile["projectile_clash_type"] = 0
+        obj_projectile["projectile_clash_box_table"] = {}
+        obj_projectile["projectile_active"] = false
         -- play_SFX
         play_obj_audio(obj_projectile["ease_out_SFX"])
         stop_obj_audio(obj_projectile["ease_in_SFX"])

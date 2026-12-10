@@ -479,6 +479,7 @@ function character_function_game_scene_TRM_shot_sys_at_the_ready_ease_in_init(
     -- shot_sys_reticle
     self_side_obj_char["shot_sys_reticle"][4] = 0
     self_side_obj_char["shot_sys_reticle"][8] = 0
+    self_side_obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
     self_side_obj_char["shot_sys_reticle_animation_table"][1] =
     load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in(self_side_obj_char)
     init_character_anim_without(

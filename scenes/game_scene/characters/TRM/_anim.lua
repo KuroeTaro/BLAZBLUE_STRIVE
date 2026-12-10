@@ -9869,11 +9869,12 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in(obj_char)
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "shot_sys_reticle_f_4"
     res["anim_length"] = 12
+    -- 这个动画放在槽位 [1], 只管淡入(透明度)和音效; 图集和帧号由槽位 [2] 的动画 / 切换处设置.
+    -- 不能在这里写 sprite_sheet / [8]: 同一帧里切到 locking 时, 下一帧这里的第 0 帧才执行,
+    -- 会把 locking 的图集盖回 unlocked(只有 1 帧), [8] 继续涨就越界(批量测试 wallbreak 种子 1799488247)
     res[0] = function()
         -- shot_sys
         obj_char["shot_sys_reticle"][4] = 0.2
-        obj_char["shot_sys_reticle"][8] = 0
-        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
         -- play_SFX
         play_obj_audio(move_SFX_table["5H_reticle_ease_in"])
     end

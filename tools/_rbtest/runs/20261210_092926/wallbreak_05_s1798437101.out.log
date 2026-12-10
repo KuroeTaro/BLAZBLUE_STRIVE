@@ -1,0 +1,354 @@
+[frame] loop 18.77ms update 1.85ms(gc 1.02ms) draw 0.12ms present 16.78ms
+[require_queue] path scenes/game_scene/_common/_VFX.lua                        6.90ms
+[frame] loop 576.14ms update 575.06ms(gc 1.05ms) draw 0.29ms present 0.78ms | 最近一步 require_queue path scenes/game_scene/_common/_VFX.lua 6.90ms
+[require_queue] path scenes/game_scene/_common/common_functions.lua            13.55ms
+[frame] loop 369.89ms update 368.13ms(gc 1.01ms) draw 0.47ms present 1.29ms | 最近一步 require_queue path scenes/game_scene/_common/common_functions.lua 13.55ms
+[require_queue] module scenes.game_scene.characters.TRM.left                   11.03ms
+[frame] loop 26.29ms update 23.99ms(gc 1.01ms) draw 0.59ms present 1.71ms | 最近一步 require_queue module scenes.game_scene.characters.TRM.left 11.03ms
+[require_queue] module scenes.game_scene.characters.TRM.right                  9.90ms
+[frame] loop 39.81ms update 38.66ms(gc 1.19ms) draw 0.38ms present 0.76ms | 最近一步 require_queue module scenes.game_scene.characters.TRM.right 9.90ms
+[require_queue] module scenes.game_scene.characters.TRM._anim                  10.31ms
+[frame] loop 92.63ms update 90.96ms(gc 1.08ms) draw 0.38ms present 1.28ms | 最近一步 require_queue module scenes.game_scene.characters.TRM._anim 10.31ms
+[order_load] order_load_game_scene_common[5] 4.50ms
+[frame] loop 74.58ms update 72.14ms(gc 1.01ms) draw 0.78ms present 1.65ms | 最近一步 order_load_game_scene_common[5] 4.50ms
+[thread]  2 threads/game_scene/UI_global.lua                         0.23s
+[order_load] order_load_game_scene_common[8] 5.02ms
+[frame] loop 25.06ms update 23.05ms(gc 1.09ms) draw 0.48ms present 1.52ms | 最近一步 order_load_game_scene_common[8] 5.02ms
+[order_load] order_load_game_scene_UI_global[1] 23.61ms
+[frame] loop 46.96ms update 44.94ms(gc 1.13ms) draw 0.53ms present 1.48ms | 最近一步 order_load_game_scene_UI_global[1] 23.61ms
+[thread]  4 threads/game_scene/UI_HUD.lua                            0.53s
+[frame] loop 55.38ms update 53.70ms(gc 1.11ms) draw 0.56ms present 1.12ms | 最近一步 order_load_game_scene_UI_HUD[1] 1.55ms
+[order_load] order_load_game_scene_UI_HUD[3] 25.74ms
+[frame] loop 53.07ms update 51.33ms(gc 1.03ms) draw 0.25ms present 1.47ms | 最近一步 order_load_game_scene_UI_HUD[3] 25.74ms
+[thread]  3 threads/game_scene/UI_act.lua                            1.02s
+[order_load] order_load_game_scene_UI_act[1] 75.76ms
+[frame] loop 104.63ms update 103.01ms(gc 1.07ms) draw 0.35ms present 1.26ms | 最近一步 order_load_game_scene_UI_act[1] 75.76ms
+[order_load] order_load_game_scene_UI_act[2] 6.74ms
+[order_load] order_load_game_scene_UI_act[3] 5.05ms
+[frame] loop 20.83ms update 19.10ms(gc 1.05ms) draw 0.40ms present 1.32ms | 最近一步 order_load_game_scene_UI_act[3] 5.05ms
+[order_load] order_load_game_scene_UI_act[4] 4.57ms
+[thread]  6 threads/game_scene/projectile.lua                        0.37s
+[order_load] order_load_game_scene_projectile[1] 18.44ms
+[frame] loop 31.59ms update 29.15ms(gc 1.12ms) draw 0.54ms present 1.80ms | 最近一步 order_load_game_scene_projectile[1] 18.44ms
+[thread]  7 threads/game_scene/VFX_HUD.lua                           0.05s
+[frame] loop 28.43ms update 0.00ms(gc 0.00ms) draw 0.34ms present 28.06ms | 最近一步 order_load_game_scene_VFX_HUD[1] 0.67ms
+[frame] loop 17.30ms update 1.37ms(gc 1.02ms) draw 1.33ms present 14.60ms
+[thread]  5 threads/game_scene/UI_lets_dance.lua                     1.47s
+[order_load] order_load_game_scene_UI_lets_dance[1] 65.88ms
+[frame] loop 108.39ms update 105.93ms(gc 1.08ms) draw 0.60ms present 1.86ms | 最近一步 order_load_game_scene_UI_lets_dance[1] 65.88ms
+[thread]  8 threads/game_scene/VFX_move.lua                          1.23s
+[order_load] order_load_game_scene_VFX_move[1] 26.06ms
+[frame] loop 44.82ms update 43.29ms(gc 1.01ms) draw 0.31ms present 1.22ms | 最近一步 order_load_game_scene_VFX_move[1] 26.06ms
+[order_load] order_load_game_scene_VFX_move[2] 11.89ms
+[frame] loop 45.81ms update 43.73ms(gc 1.05ms) draw 0.21ms present 1.86ms | 最近一步 order_load_game_scene_VFX_move[2] 11.89ms
+[thread] 10 threads/game_scene/audio.lua                             0.12s
+[order_load] order_load_game_scene_VFX_move[3] 16.26ms
+[frame] loop 46.58ms update 43.19ms(gc 1.07ms) draw 0.37ms present 3.02ms | 最近一步 order_load_game_scene_VFX_move[3] 16.26ms
+[thread] 11 threads/game_scene/shader.lua                            0.07s
+[order_load] order_load_game_scene_VFX_move[4] 15.62ms
+[frame] loop 20.09ms update 18.75ms(gc 1.06ms) draw 0.26ms present 1.07ms | 最近一步 order_load_game_scene_VFX_move[4] 15.62ms
+[order_load] order_load_game_scene_shader[1] 10.49ms
+[order_load] order_load_game_scene_shader[2] 5.02ms
+[frame] loop 32.29ms update 31.16ms(gc 1.06ms) draw 0.21ms present 0.93ms | 最近一步 order_load_game_scene_shader[2] 5.02ms
+[order_load] order_load_game_scene_shader[3] 4.01ms
+[order_load] order_load_game_scene_shader[5] 6.47ms
+[order_load] order_load_game_scene_shader[6] 8.31ms
+[order_load] order_load_game_scene_shader[7] 11.39ms
+[frame] loop 16.13ms update 14.49ms(gc 1.02ms) draw 0.32ms present 1.31ms | 最近一步 order_load_game_scene_shader[7] 11.39ms
+[order_load] order_load_game_scene_shader[8] 5.91ms
+[frame] loop 31.15ms update 29.30ms(gc 1.07ms) draw 0.38ms present 1.46ms | 最近一步 order_load_game_scene_shader[8] 5.91ms
+[order_load] order_load_game_scene_shader[9] 5.97ms
+[thread] 12 threads/game_scene/characters/TRM_left_audio.lua         1.16s
+[order_load] order_load_game_scene_char_LP_audio[1] 7.36ms
+[order_load] order_load_game_scene_char_LP_audio[2] 5.67ms
+[order_load] order_load_game_scene_char_LP_audio[3] 8.64ms
+[frame] loop 18.61ms update 17.57ms(gc 1.01ms) draw 0.32ms present 0.71ms | 最近一步 order_load_game_scene_char_LP_audio[3] 8.64ms
+[order_load] order_load_game_scene_char_LP_audio[4] 6.56ms
+[order_load] order_load_game_scene_char_LP_audio[5] 9.10ms
+[order_load] order_load_game_scene_char_LP_audio[6] 6.85ms
+[frame] loop 23.51ms update 22.66ms(gc 1.02ms) draw 0.21ms present 0.63ms | 最近一步 order_load_game_scene_char_LP_audio[6] 6.85ms
+[order_load] order_load_game_scene_char_LP_audio[7] 6.48ms
+[order_load] order_load_game_scene_char_LP_audio[8] 10.82ms
+[frame] loop 20.19ms update 19.22ms(gc 1.07ms) draw 0.22ms present 0.75ms | 最近一步 order_load_game_scene_char_LP_audio[8] 10.82ms
+[order_load] order_load_game_scene_char_LP_audio[9] 4.41ms
+[order_load] order_load_game_scene_char_LP_audio[10] 13.86ms
+[frame] loop 42.08ms update 40.39ms(gc 1.13ms) draw 0.42ms present 1.27ms | 最近一步 order_load_game_scene_char_LP_audio[10] 13.86ms
+[frame] loop 71.94ms update 1.20ms(gc 1.01ms) draw 0.24ms present 70.49ms
+[frame] loop 46.53ms update 1.35ms(gc 1.12ms) draw 0.44ms present 44.73ms
+[frame] loop 21.70ms update 17.60ms(gc 17.36ms) draw 0.42ms present 3.65ms
+[frame] loop 19.19ms update 5.80ms(gc 1.01ms) draw 0.46ms present 12.92ms
+[thread]  9 threads/game_scene/VFX_burst_overdrive_RC_UA.lua         4.47s
+[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[1] 111.96ms
+[frame] loop 137.91ms update 135.98ms(gc 1.01ms) draw 0.46ms present 1.46ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[1] 111.96ms
+[thread] 14 threads/game_scene/characters/TRM_left_shader.lua        0.15s
+[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[2] 294.52ms
+[frame] loop 407.37ms update 406.20ms(gc 1.01ms) draw 0.32ms present 0.85ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[2] 294.52ms
+[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[3] 69.36ms
+[frame] loop 243.52ms update 242.18ms(gc 1.02ms) draw 0.48ms present 0.86ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[3] 69.36ms
+[order_load] order_load_game_scene_char_LP_shader[1] 6.17ms
+[frame] loop 21.24ms update 18.95ms(gc 1.14ms) draw 0.44ms present 1.85ms | 最近一步 order_load_game_scene_char_LP_shader[1] 6.17ms
+[order_load] order_load_game_scene_char_LP_shader[2] 9.53ms
+[frame] loop 500.25ms update 499.41ms(gc 1.06ms) draw 0.27ms present 0.57ms | 最近一步 order_load_game_scene_char_LP_shader[2] 9.53ms
+[order_load] order_load_game_scene_char_LP_shader[3] 9.98ms
+[frame] loop 48.98ms update 47.17ms(gc 1.01ms) draw 0.38ms present 1.43ms | 最近一步 order_load_game_scene_char_LP_shader[3] 9.98ms
+[frame] loop 89.08ms update 1.16ms(gc 1.01ms) draw 0.32ms present 87.60ms
+[frame] loop 17.12ms update 1.25ms(gc 1.09ms) draw 0.30ms present 15.56ms
+[frame] loop 109.56ms update 0.00ms(gc 0.00ms) draw 0.15ms present 109.41ms
+[thread] 13 threads/game_scene/characters/TRM_left_texture.lua       5.73s
+[order_load] order_load_game_scene_char_LP_frames[1] 11.19ms
+[frame] loop 30.70ms update 29.91ms(gc 1.01ms) draw 0.21ms present 0.58ms | 最近一步 order_load_game_scene_char_LP_frames[1] 11.19ms
+[frame] loop 150.96ms update 1.32ms(gc 1.01ms) draw 0.03ms present 149.60ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[1] texture 4 0.23ms
+[thread] 15 threads/game_scene/characters/TRM_right_audio.lua        3.26s
+[order_load] order_load_game_scene_char_LP_frames[2] 98.46ms
+[frame] loop 704.32ms update 703.58ms(gc 1.11ms) draw 0.18ms present 0.56ms | 最近一步 order_load_game_scene_char_LP_frames[2] 98.46ms
+[thread] 17 threads/game_scene/characters/TRM_right_shader.lua       0.86s
+[frame] loop 266.08ms update 265.47ms(gc 1.02ms) draw 0.04ms present 0.57ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[2] texture 4 0.21ms
+[order_load] order_load_game_scene_char_LP_frames[3] 15.75ms
+[frame] loop 802.47ms update 532.38ms(gc 1.01ms) draw 0.22ms present 269.86ms | 最近一步 order_load_game_scene_char_LP_frames[3] 15.75ms
+[order_load] order_load_game_scene_char_LP_frames[4] 8.16ms
+[frame] loop 124.75ms update 124.17ms(gc 1.02ms) draw 0.14ms present 0.43ms | 最近一步 order_load_game_scene_char_LP_frames[4] 8.16ms
+[thread] 18 threads/game_scene/stage/alpha_audio.lua                 1.65s
+[frame] loop 66.80ms update 66.39ms(gc 1.07ms) draw 0.03ms present 0.37ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[4] texture 5 0.21ms
+[order_load] order_load_game_scene_char_LP_frames[5] 6.37ms
+[frame] loop 1032.63ms update 1031.97ms(gc 1.00ms) draw 0.10ms present 0.56ms | 最近一步 order_load_game_scene_char_LP_frames[5] 6.37ms
+[order_load] order_load_game_scene_char_LP_frames[6] 5.95ms
+[frame] loop 312.19ms update 310.95ms(gc 1.03ms) draw 0.22ms present 1.02ms | 最近一步 order_load_game_scene_char_LP_frames[6] 5.95ms
+[order_load] order_load_game_scene_char_LP_frames[7] 9.85ms
+[order_load] order_load_game_scene_char_LP_frames[8] 21.88ms
+[frame] loop 26.16ms update 25.17ms(gc 1.07ms) draw 0.20ms present 0.80ms | 最近一步 order_load_game_scene_char_LP_frames[8] 21.88ms
+[order_load] order_load_game_scene_char_LP_frames[10] 11.39ms
+[frame] loop 27.76ms update 26.90ms(gc 1.00ms) draw 0.12ms present 0.74ms | 最近一步 order_load_game_scene_char_LP_frames[10] 11.39ms
+[order_load] order_load_game_scene_char_LP_frames[11] 8.53ms
+[frame] loop 151.12ms update 24.03ms(gc 1.01ms) draw 0.10ms present 126.99ms | 最近一步 order_load_game_scene_char_LP_frames[11] 8.53ms
+[order_load] order_load_game_scene_char_LP_frames[12] 11.12ms
+[frame] loop 24.11ms update 22.65ms(gc 1.59ms) draw 0.45ms present 1.01ms | 最近一步 order_load_game_scene_char_LP_frames[12] 11.12ms
+[order_load] order_load_game_scene_char_LP_frames[13] 13.84ms
+[frame] loop 68.66ms update 66.28ms(gc 1.02ms) draw 0.60ms present 1.77ms | 最近一步 order_load_game_scene_char_LP_frames[13] 13.84ms
+[order_load] order_load_game_scene_char_LP_frames[14] 35.56ms
+[frame] loop 40.63ms update 39.67ms(gc 1.02ms) draw 0.24ms present 0.71ms | 最近一步 order_load_game_scene_char_LP_frames[14] 35.56ms
+[thread] 19 threads/game_scene/stage/alpha.lua                       2.00s
+[order_load] order_load_game_scene_char_LP_frames[15] 22.86ms
+[frame] loop 39.58ms update 38.25ms(gc 1.05ms) draw 0.47ms present 0.85ms | 最近一步 order_load_game_scene_char_LP_frames[15] 22.86ms
+[order_load] order_load_game_scene_char_LP_frames[16] 11.56ms
+[frame] loop 59.22ms update 39.84ms(gc 1.32ms) draw 0.20ms present 19.17ms | 最近一步 order_load_game_scene_char_LP_frames[16] 11.56ms
+[order_load] order_load_game_scene_char_LP_frames[17] 16.13ms
+[frame] loop 21.22ms update 20.42ms(gc 1.03ms) draw 0.15ms present 0.62ms | 最近一步 order_load_game_scene_char_LP_frames[17] 16.13ms
+[order_load] order_load_game_scene_char_LP_frames[18] 18.51ms
+[frame] loop 42.99ms update 42.33ms(gc 1.16ms) draw 0.11ms present 0.55ms | 最近一步 order_load_game_scene_char_LP_frames[18] 18.51ms
+[frame] loop 165.48ms update 1.33ms(gc 1.04ms) draw 0.03ms present 164.12ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[18] texture 4 0.23ms
+[order_load] order_load_game_scene_char_LP_frames[20] 6.05ms
+[order_load] order_load_game_scene_char_LP_frames[21] 329.62ms
+[frame] loop 362.60ms update 362.10ms(gc 1.00ms) draw 0.11ms present 0.39ms | 最近一步 order_load_game_scene_char_LP_frames[21] 329.62ms
+[frame] loop 1047.36ms update 1.31ms(gc 1.03ms) draw 0.04ms present 1046.01ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[21] texture 6 0.20ms
+[thread] 16 threads/game_scene/characters/TRM_right_texture.lua      6.96s
+[order_load] order_load_game_scene_char_LP_frames[22] 54.40ms
+[frame] loop 63.73ms update 62.34ms(gc 1.04ms) draw 0.29ms present 1.10ms | 最近一步 order_load_game_scene_char_LP_frames[22] 54.40ms
+[frame] loop 82.30ms update 1.37ms(gc 1.01ms) draw 0.04ms present 80.88ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[22] texture 4 0.24ms
+[order_load] order_load_game_scene_char_LP_frames[23] 52.81ms
+[frame] loop 1388.99ms update 60.34ms(gc 1.01ms) draw 0.22ms present 1328.43ms | 最近一步 order_load_game_scene_char_LP_frames[23] 52.81ms
+[frame] loop 789.66ms update 2.79ms(gc 1.00ms) draw 0.05ms present 786.81ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[23] texture 7 1.46ms
+[order_load] order_load_game_scene_char_LP_frames[24] 94.62ms
+[frame] loop 1088.08ms update 163.55ms(gc 1.02ms) draw 0.81ms present 923.71ms | 最近一步 order_load_game_scene_char_LP_frames[24] 94.62ms
+[frame] loop 1100.69ms update 1.49ms(gc 1.02ms) draw 0.03ms present 1099.16ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[24] texture 6 0.34ms
+[order_load] order_load_game_scene_char_LP_frames[25] 4.51ms
+[frame] loop 461.17ms update 8.23ms(gc 1.00ms) draw 0.29ms present 452.65ms | 最近一步 order_load_game_scene_char_LP_frames[25] 4.51ms
+[frame] loop 1361.62ms update 4.17ms(gc 1.00ms) draw 0.05ms present 1357.40ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[25] texture 6 3.10ms
+[order_load] order_load_game_scene_char_LP_frames[26] 6.63ms
+[frame] loop 34.84ms update 34.30ms(gc 1.00ms) draw 0.12ms present 0.41ms | 最近一步 order_load_game_scene_char_LP_frames[26] 6.63ms
+[frame] loop 856.46ms update 1.26ms(gc 1.01ms) draw 0.02ms present 855.17ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[26] texture 4 0.21ms
+[order_load] order_load_game_scene_char_LP_frames[27] 12.42ms
+[frame] loop 18.76ms update 18.33ms(gc 1.02ms) draw 0.10ms present 0.33ms | 最近一步 order_load_game_scene_char_LP_frames[27] 12.42ms
+[frame] loop 1213.72ms update 1.21ms(gc 1.00ms) draw 0.03ms present 1212.48ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[27] texture 4 0.17ms
+[order_load] order_load_game_scene_char_LP_frames[28] 21.53ms
+[frame] loop 878.66ms update 26.43ms(gc 1.01ms) draw 0.12ms present 852.10ms | 最近一步 order_load_game_scene_char_LP_frames[28] 21.53ms
+[frame] loop 359.54ms update 1.19ms(gc 1.01ms) draw 0.02ms present 358.34ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[28] texture 7 0.14ms
+[order_load] order_load_game_scene_char_LP_frames[29] 4.16ms
+[frame] loop 4689.74ms update 25.88ms(gc 1.00ms) draw 0.09ms present 4663.78ms | 最近一步 order_load_game_scene_char_LP_frames[29] 4.16ms
+[frame] loop 690.96ms update 1.23ms(gc 1.00ms) draw 0.02ms present 689.70ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[29] texture 1 0.17ms
+[order_load] order_load_game_scene_char_LP_frames[30] 17.07ms
+[frame] loop 42.97ms update 42.44ms(gc 1.01ms) draw 0.10ms present 0.43ms | 最近一步 order_load_game_scene_char_LP_frames[30] 17.07ms
+[frame] loop 125.25ms update 1.35ms(gc 1.08ms) draw 0.03ms present 123.87ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[30] texture 7 0.22ms
+[frame] loop 3132.10ms update 1.05ms(gc 1.00ms) draw 0.09ms present 3130.96ms | 最近一步 order_load_game_scene_char_LP_frames[31] 0.01ms
+[order_load] order_load_game_scene_char_LP_frames[33] 12.13ms
+[frame] loop 35.34ms update 34.75ms(gc 1.00ms) draw 0.15ms present 0.43ms | 最近一步 order_load_game_scene_char_LP_frames[33] 12.13ms
+[frame] loop 1973.68ms update 1.20ms(gc 1.00ms) draw 0.02ms present 1972.45ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[33] texture 9 0.16ms
+[order_load] order_load_game_scene_char_LP_frames[34] 7.47ms
+[frame] loop 1901.77ms update 14.31ms(gc 1.01ms) draw 0.09ms present 1887.37ms | 最近一步 order_load_game_scene_char_LP_frames[34] 7.47ms
+[frame] loop 1408.39ms update 1.34ms(gc 1.01ms) draw 0.03ms present 1407.02ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[34] texture 2 0.26ms
+[frame] loop 1364.40ms update 0.00ms(gc 0.00ms) draw 0.05ms present 1364.35ms | 最近一步 order_load_game_scene_char_LP_frames[35] 1.90ms
+[order_load] order_load_game_scene_char_LP_frames[36] 11.35ms
+[frame] loop 733.86ms update 14.50ms(gc 1.00ms) draw 0.08ms present 719.28ms | 最近一步 order_load_game_scene_char_LP_frames[36] 11.35ms
+[frame] loop 7525.06ms update 1.31ms(gc 1.02ms) draw 0.03ms present 7523.72ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[36] texture 6 0.22ms
+[frame] loop 4248.00ms update 1.17ms(gc 1.05ms) draw 0.22ms present 4246.61ms | 最近一步 order_load_game_scene_char_LP_frames[37] 0.03ms
+[frame] loop 2202.67ms update 0.00ms(gc 0.00ms) draw 0.09ms present 2202.58ms | 最近一步 order_load_game_scene_char_LP_frames[39] 1.85ms
+[frame] loop 152.52ms update 1.43ms(gc 1.01ms) draw 0.03ms present 151.06ms | 最近一步 warm_up order_load_game_scene_char_LP_frames[39] texture 1 0.29ms
+[order_load] order_load_game_scene_char_RP_audio[1] 93.24ms
+[frame] loop 521.77ms update 100.75ms(gc 1.01ms) draw 0.15ms present 420.87ms | 最近一步 order_load_game_scene_char_RP_audio[1] 93.24ms
+[order_load] order_load_game_scene_char_RP_audio[2] 6.56ms
+[frame] loop 29.03ms update 28.34ms(gc 1.00ms) draw 0.13ms present 0.56ms | 最近一步 order_load_game_scene_char_RP_audio[2] 6.56ms
+[order_load] order_load_game_scene_char_RP_audio[3] 9.46ms
+[order_load] order_load_game_scene_char_RP_audio[4] 10.93ms
+[frame] loop 21.59ms update 21.14ms(gc 1.03ms) draw 0.09ms present 0.36ms | 最近一步 order_load_game_scene_char_RP_audio[4] 10.93ms
+[order_load] order_load_game_scene_char_RP_audio[5] 14.38ms
+[frame] loop 19.32ms update 18.48ms(gc 1.00ms) draw 0.22ms present 0.62ms | 最近一步 order_load_game_scene_char_RP_audio[5] 14.38ms
+[order_load] order_load_game_scene_char_RP_audio[6] 8.21ms
+[frame] loop 17.83ms update 17.31ms(gc 1.00ms) draw 0.10ms present 0.42ms | 最近一步 order_load_game_scene_char_RP_audio[6] 8.21ms
+[order_load] order_load_game_scene_char_RP_audio[7] 5.72ms
+[order_load] order_load_game_scene_char_RP_audio[8] 8.05ms
+[frame] loop 27.41ms update 26.98ms(gc 1.04ms) draw 0.09ms present 0.34ms | 最近一步 order_load_game_scene_char_RP_audio[8] 8.05ms
+[order_load] order_load_game_scene_char_RP_audio[10] 8.86ms
+[frame] loop 29.76ms update 29.30ms(gc 1.00ms) draw 0.10ms present 0.36ms | 最近一步 order_load_game_scene_char_RP_audio[10] 8.86ms
+[frame] loop 879.20ms update 1.67ms(gc 1.01ms) draw 0.12ms present 877.40ms | 最近一步 order_load_game_scene_char_RP_audio[12] 0.60ms
+[order_load] order_load_game_scene_char_RP_frames[1] 6.73ms
+[frame] loop 20.06ms update 19.68ms(gc 1.00ms) draw 0.09ms present 0.29ms | 最近一步 order_load_game_scene_char_RP_frames[1] 6.73ms
+[frame] loop 4036.99ms update 1.17ms(gc 1.00ms) draw 0.03ms present 4035.79ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[1] texture 4 0.14ms
+[order_load] order_load_game_scene_char_RP_frames[2] 195.88ms
+[frame] loop 209.41ms update 199.73ms(gc 1.00ms) draw 0.07ms present 9.61ms | 最近一步 order_load_game_scene_char_RP_frames[2] 195.88ms
+[frame] loop 3076.50ms update 1.17ms(gc 1.01ms) draw 0.02ms present 3075.31ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[2] texture 4 0.13ms
+[order_load] order_load_game_scene_char_RP_frames[3] 5.39ms
+[frame] loop 996.16ms update 8.92ms(gc 1.00ms) draw 0.09ms present 987.15ms | 最近一步 order_load_game_scene_char_RP_frames[3] 5.39ms
+[frame] loop 1189.13ms update 0.00ms(gc 0.00ms) draw 0.05ms present 1189.08ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[3] texture 3 0.21ms
+[order_load] order_load_game_scene_char_RP_frames[4] 7.23ms
+[frame] loop 417.38ms update 1.27ms(gc 1.00ms) draw 0.03ms present 416.08ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[4] texture 5 0.21ms
+[order_load] order_load_game_scene_char_RP_frames[5] 4.97ms
+[frame] loop 930.69ms update 8.42ms(gc 1.04ms) draw 0.08ms present 922.20ms | 最近一步 order_load_game_scene_char_RP_frames[5] 4.97ms
+[frame] loop 398.26ms update 0.00ms(gc 0.00ms) draw 0.05ms present 398.22ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[5] texture 4 0.29ms
+[frame] loop 1862.43ms update 0.00ms(gc 0.00ms) draw 0.09ms present 1862.34ms | 最近一步 order_load_game_scene_char_RP_frames[6] 3.36ms
+[frame] loop 16.94ms update 1.33ms(gc 1.00ms) draw 0.04ms present 15.57ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[6] texture 2 0.26ms
+[order_load] order_load_game_scene_char_RP_frames[7] 5.12ms
+[frame] loop 1713.59ms update 1.12ms(gc 1.00ms) draw 0.02ms present 1712.45ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[7] texture 5 0.09ms
+[order_load] order_load_game_scene_char_RP_frames[8] 11.62ms
+[frame] loop 50.20ms update 1.14ms(gc 1.01ms) draw 0.02ms present 49.03ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[8] texture 6 0.10ms
+[frame] loop 683.51ms update 3.32ms(gc 1.00ms) draw 0.06ms present 680.13ms | 最近一步 order_load_game_scene_char_RP_frames[9] 2.29ms
+[frame] loop 803.76ms update 1.34ms(gc 1.01ms) draw 0.02ms present 802.39ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[9] texture 3 0.22ms
+[order_load] order_load_game_scene_char_RP_frames[10] 6.67ms
+[frame] loop 145.57ms update 0.00ms(gc 0.00ms) draw 0.15ms present 145.41ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[10] texture 7 0.16ms
+[order_load] order_load_game_scene_char_RP_frames[11] 4.86ms
+[frame] loop 305.13ms update 1.22ms(gc 1.00ms) draw 0.03ms present 303.88ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[11] texture 4 0.16ms
+[order_load] order_load_game_scene_char_RP_frames[12] 4.18ms
+[frame] loop 26.28ms update 0.00ms(gc 0.00ms) draw 0.17ms present 26.11ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[12] texture 3 0.16ms
+[order_load] order_load_game_scene_char_RP_frames[13] 5.95ms
+[order_load] order_load_game_scene_char_RP_frames[14] 7.76ms
+[frame] loop 18.57ms update 18.28ms(gc 1.00ms) draw 0.06ms present 0.23ms | 最近一步 order_load_game_scene_char_RP_frames[14] 7.76ms
+[order_load] order_load_game_scene_char_RP_frames[15] 8.13ms
+[frame] loop 30.00ms update 1.22ms(gc 1.01ms) draw 0.02ms present 28.75ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[15] texture 3 0.13ms
+[order_load] order_load_game_scene_char_RP_frames[16] 5.89ms
+[frame] loop 29.95ms update 29.46ms(gc 1.04ms) draw 0.15ms present 0.35ms | 最近一步 order_load_game_scene_char_RP_frames[16] 5.89ms
+[order_load] order_load_game_scene_char_RP_frames[17] 10.25ms
+[frame] loop 30.81ms update 29.84ms(gc 1.04ms) draw 0.24ms present 0.72ms | 最近一步 order_load_game_scene_char_RP_frames[17] 10.25ms
+[frame] loop 511.88ms update 1.18ms(gc 1.00ms) draw 0.02ms present 510.68ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[17] texture 3 0.13ms
+[order_load] order_load_game_scene_char_RP_frames[18] 9.50ms
+[frame] loop 375.23ms update 1.18ms(gc 1.01ms) draw 0.02ms present 374.03ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[18] texture 4 0.10ms
+[frame] loop 6954.07ms update 2.67ms(gc 1.01ms) draw 0.06ms present 6951.34ms | 最近一步 order_load_game_scene_char_RP_frames[19] 1.62ms
+[frame] loop 2099.20ms update 1.28ms(gc 1.00ms) draw 0.03ms present 2097.88ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[19] texture 1 0.21ms
+[order_load] order_load_game_scene_char_RP_frames[20] 861.76ms
+[frame] loop 932.04ms update 931.59ms(gc 1.01ms) draw 0.10ms present 0.34ms | 最近一步 order_load_game_scene_char_RP_frames[20] 861.76ms
+[frame] loop 2898.52ms update 1.15ms(gc 1.02ms) draw 0.02ms present 2897.35ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[20] texture 6 0.10ms
+[order_load] order_load_game_scene_char_RP_frames[21] 4.07ms
+[frame] loop 16.35ms update 15.78ms(gc 1.00ms) draw 0.15ms present 0.41ms | 最近一步 order_load_game_scene_char_RP_frames[21] 4.07ms
+[frame] loop 667.98ms update 1.17ms(gc 1.00ms) draw 0.02ms present 666.78ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[21] texture 6 0.09ms
+[order_load] order_load_game_scene_char_RP_frames[22] 10.25ms
+[frame] loop 24.59ms update 24.25ms(gc 1.02ms) draw 0.07ms present 0.27ms | 最近一步 order_load_game_scene_char_RP_frames[22] 10.25ms
+[frame] loop 94.71ms update 1.19ms(gc 1.00ms) draw 0.05ms present 93.47ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[22] texture 4 0.15ms
+[order_load] order_load_game_scene_char_RP_frames[23] 10.62ms
+[frame] loop 272.49ms update 0.00ms(gc 0.00ms) draw 0.09ms present 272.40ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[23] texture 7 0.19ms
+[order_load] order_load_game_scene_char_RP_frames[24] 34.60ms
+[frame] loop 46.26ms update 45.72ms(gc 1.26ms) draw 0.11ms present 0.43ms | 最近一步 order_load_game_scene_char_RP_frames[24] 34.60ms
+[frame] loop 3140.37ms update 1.18ms(gc 1.00ms) draw 0.02ms present 3139.16ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[24] texture 6 0.13ms
+[frame] loop 1073.65ms update 3.82ms(gc 1.00ms) draw 0.05ms present 1069.78ms | 最近一步 order_load_game_scene_char_RP_frames[25] 2.78ms
+[frame] loop 34.77ms update 1.24ms(gc 1.01ms) draw 0.02ms present 33.50ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[25] texture 6 0.18ms
+[frame] loop 82.68ms update 1.18ms(gc 1.00ms) draw 0.02ms present 81.48ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[26] texture 4 0.14ms
+[order_load] order_load_game_scene_char_RP_frames[27] 7.21ms
+[frame] loop 79.81ms update 1.19ms(gc 1.03ms) draw 0.02ms present 78.59ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[27] texture 4 0.10ms
+[order_load] order_load_game_scene_char_RP_frames[28] 22.91ms
+[frame] loop 28.71ms update 27.81ms(gc 1.00ms) draw 0.24ms present 0.66ms | 最近一步 order_load_game_scene_char_RP_frames[28] 22.91ms
+[order_load] order_load_game_scene_char_RP_frames[30] 17.22ms
+[frame] loop 20.97ms update 20.61ms(gc 1.03ms) draw 0.05ms present 0.30ms | 最近一步 order_load_game_scene_char_RP_frames[30] 17.22ms
+[frame] loop 120.70ms update 1.27ms(gc 1.02ms) draw 0.22ms present 119.20ms | 最近一步 order_load_game_scene_char_RP_frames[31] 0.05ms
+[order_load] order_load_game_scene_char_RP_frames[33] 13.41ms
+[frame] loop 38.95ms update 38.41ms(gc 1.00ms) draw 0.13ms present 0.41ms | 最近一步 order_load_game_scene_char_RP_frames[33] 13.41ms
+[order_load] order_load_game_scene_char_RP_frames[34] 7.56ms
+[frame] loop 28.51ms update 28.10ms(gc 1.00ms) draw 0.10ms present 0.31ms | 最近一步 order_load_game_scene_char_RP_frames[34] 7.56ms
+[frame] loop 117.28ms update 1.15ms(gc 1.01ms) draw 0.03ms present 116.10ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[34] texture 2 0.09ms
+[order_load] order_load_game_scene_char_RP_frames[36] 11.70ms
+[frame] loop 16.18ms update 15.80ms(gc 1.00ms) draw 0.08ms present 0.30ms | 最近一步 order_load_game_scene_char_RP_frames[36] 11.70ms
+[frame] loop 79.65ms update 1.24ms(gc 1.05ms) draw 0.02ms present 78.39ms | 最近一步 warm_up order_load_game_scene_char_RP_frames[36] texture 6 0.12ms
+[order_load] order_load_game_scene_char_RP_shader[1] 35.90ms
+[frame] loop 40.01ms update 39.23ms(gc 1.04ms) draw 0.19ms present 0.59ms | 最近一步 order_load_game_scene_char_RP_shader[1] 35.90ms
+[frame] loop 70.85ms update 0.00ms(gc 0.00ms) draw 0.06ms present 70.79ms | 最近一步 warm_up order_load_game_scene_char_RP_shader[1] shader sprite_batch 1.21ms
+[frame] loop 508.42ms update 2.55ms(gc 1.08ms) draw 0.10ms present 505.77ms | 最近一步 order_load_game_scene_char_RP_shader[2] 1.44ms
+[warm_up] order_load_game_scene_char_RP_shader[2] shader texture         582.46ms
+[frame] loop 631.48ms update 630.90ms(gc 1.02ms) draw 0.07ms present 0.51ms | 最近一步 warm_up order_load_game_scene_char_RP_shader[2] shader texture 582.46ms
+[order_load] order_load_game_scene_stage_audio[1] 19.15ms
+[frame] loop 813.05ms update 22.78ms(gc 1.00ms) draw 0.10ms present 790.18ms | 最近一步 order_load_game_scene_stage_audio[1] 19.15ms
+[order_load] order_load_game_scene_stage_audio[2] 4.78ms
+[order_load] order_load_game_scene_stage_audio[3] 20.10ms
+[frame] loop 36.71ms update 36.33ms(gc 1.00ms) draw 0.07ms present 0.31ms | 最近一步 order_load_game_scene_stage_audio[3] 20.10ms
+[order_load] order_load_game_scene_stage_frames[1] 107.70ms
+[frame] loop 111.60ms update 111.28ms(gc 1.00ms) draw 0.07ms present 0.25ms | 最近一步 order_load_game_scene_stage_frames[1] 107.70ms
+[frame] loop 268.07ms update 1.22ms(gc 1.02ms) draw 0.03ms present 266.82ms | 最近一步 warm_up order_load_game_scene_stage_frames[1] texture 6 0.14ms
+[order_load] order_load_game_scene_stage_frames[2] 22.64ms
+[frame] loop 854.27ms update 42.80ms(gc 1.00ms) draw 0.14ms present 811.33ms | 最近一步 order_load_game_scene_stage_frames[2] 22.64ms
+[order_load] order_load_game_scene_stage_frames[3] 7.96ms
+[order_load] 全部加载完成,order_load 合计 3648.45ms
+[order_load]   order_load_game_scene_char_RP_frames              1318.39ms  39 步
+[order_load]   order_load_game_scene_char_LP_frames               973.04ms  39 步
+[order_load]   order_load_game_scene_VFX_burst_overdrive_RC_UA    475.84ms  3 步
+[order_load]   order_load_game_scene_char_RP_audio                170.64ms  12 步
+[order_load]   order_load_game_scene_stage_frames                 138.38ms  4 步
+[order_load]   order_load_game_scene_UI_act                        92.11ms  4 步
+[order_load]   order_load_game_scene_char_LP_audio                 80.93ms  12 步
+[order_load]   order_load_game_scene_VFX_move                      69.82ms  4 步
+[order_load]   order_load_game_scene_UI_lets_dance                 65.88ms  1 步
+[order_load]   order_load_game_scene_shader                        61.14ms  9 步
+[order_load]   order_load_game_scene_stage_audio                   44.03ms  3 步
+[order_load]   order_load_game_scene_char_RP_shader                38.79ms  3 步
+[order_load]   order_load_game_scene_UI_HUD                        32.21ms  4 步
+[order_load]   order_load_game_scene_char_LP_shader                25.67ms  3 步
+[order_load]   order_load_game_scene_UI_global                     23.61ms  1 步
+[order_load]   order_load_game_scene_projectile                    18.44ms  1 步
+[order_load]   order_load_game_scene_common                        16.27ms  8 步
+[order_load]   order_load_game_scene_audio                          2.55ms  1 步
+[order_load]   order_load_game_scene_VFX_HUD                        0.67ms  1 步
+[order_load]   order_load_game_scene_stage_shader                   0.02ms  1 步
+[frame] loop 102.02ms update 101.58ms(gc 1.00ms) draw 0.07ms present 0.36ms | 最近一步 order_load_game_scene_stage_frames[4] 0.08ms
+[scene] UNILIB._global.GAME_MODE=5
+[rollback test] boot ok depth=6 frames=3600 seed=1798437101 wallbreak_every=300 refill_every=120
+[frame] loop 25.77ms update 21.79ms(gc 1.00ms) draw 3.43ms present 0.55ms
+[network] input match=L local=L controllerL=nil controllerR=nil
+[network] graph snapshot: tables=200 fields=1541 anim_globals=28
+    obj_char_game_scene_char_RP.VFX_black_overlay_table              tables=21 fields=93
+    obj_char_game_scene_char_RP.VFX_common_back_table                tables=7 fields=71
+    obj_char_game_scene_char_RP.shot_sys_at_the_ready_ban_state      tables=1 fields=30
+    obj_char_game_scene_char_LP.shot_sys_at_the_ready_ban_state      tables=1 fields=30
+    obj_char_game_scene_char_RP.input_sys_cache_negative_edge        tables=1 fields=20
+    obj_char_game_scene_char_RP.input_sys_cache                      tables=1 fields=20
+    INPUT_SYS_CURRENT_COMMAND_STATE.L                                tables=1 fields=20
+    INPUT_SYS_CURRENT_COMMAND_STATE.R                                tables=1 fields=20
+    obj_char_game_scene_char_LP.input_sys_cache                      tables=1 fields=20
+    obj_char_game_scene_char_LP.input_sys_cache_negative_edge        tables=1 fields=20
+[frame] loop 42.04ms update 40.60ms(gc 1.00ms) draw 1.04ms present 0.39ms
+[frame] loop 672.82ms update 8.71ms(gc 1.01ms) draw 0.88ms present 663.23ms
+[frame] loop 370.58ms update 7.96ms(gc 1.01ms) draw 0.74ms present 361.88ms
+[frame] loop 19.31ms update 7.64ms(gc 1.04ms) draw 0.62ms present 11.05ms
+[frame] loop 35.01ms update 8.47ms(gc 1.00ms) draw 0.76ms present 25.77ms
+[frame] loop 26.47ms update 11.42ms(gc 1.03ms) draw 1.26ms present 13.79ms
+[frame] loop 433.02ms update 0.00ms(gc 0.00ms) draw 0.54ms present 432.48ms
+[frame] loop 258.47ms update 6.69ms(gc 1.01ms) draw 0.65ms present 251.13ms
+[frame] loop 849.75ms update 9.76ms(gc 1.01ms) draw 0.64ms present 839.34ms
+[frame] loop 153.65ms update 7.29ms(gc 1.01ms) draw 0.83ms present 145.53ms
+[frame] loop 23.33ms update 21.64ms(gc 1.01ms) draw 0.98ms present 0.70ms
+[frame] loop 346.30ms update 9.11ms(gc 1.00ms) draw 0.77ms present 336.42ms
+[frame] loop 98.29ms update 7.36ms(gc 1.05ms) draw 0.59ms present 90.34ms
+[frame] loop 334.83ms update 11.23ms(gc 1.02ms) draw 0.91ms present 322.69ms
+[frame] loop 119.01ms update 8.67ms(gc 1.01ms) draw 0.74ms present 109.60ms
+[frame] loop 81.07ms update 9.75ms(gc 1.02ms) draw 0.76ms present 70.56ms
+[frame] loop 1423.43ms update 10.65ms(gc 1.00ms) draw 0.73ms present 1412.05ms
+[frame] loop 76.71ms update 9.15ms(gc 1.01ms) draw 0.85ms present 66.71ms
+[frame] loop 776.00ms update 9.54ms(gc 1.02ms) draw 0.66ms present 765.81ms
+[frame] loop 19.66ms update 12.52ms(gc 1.07ms) draw 0.97ms present 6.17ms
+[frame] loop 16.31ms update 14.23ms(gc 1.01ms) draw 1.43ms present 0.65ms
+[frame] loop 183.47ms update 15.02ms(gc 1.05ms) draw 1.07ms present 167.38ms
+[frame] loop 16.53ms update 15.30ms(gc 1.04ms) draw 0.84ms present 0.39ms
+[frame] loop 47.90ms update 46.23ms(gc 36.33ms) draw 1.32ms present 0.35ms
+[frame] loop 17.66ms update 12.97ms(gc 1.01ms) draw 0.89ms present 3.80ms

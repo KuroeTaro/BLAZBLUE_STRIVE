@@ -1,0 +1,41 @@
+[require] dkjson                                                   12.25ms
+[frame] loop 18.74ms update 7.57ms(gc 1.00ms) draw 0.13ms present 11.04ms
+[require_queue] module scenes.game_scene.characters.TRM.left                   6.19ms
+[frame] loop 1449.82ms update 1448.81ms(gc 1.00ms) draw 0.28ms present 0.72ms | 最近一步 require_queue module scenes.game_scene.characters.TRM.left 6.19ms
+[require_queue] module scenes.game_scene.characters.TRM._anim                  5.83ms
+[frame] loop 643.49ms update 642.65ms(gc 1.01ms) draw 0.17ms present 0.66ms | 最近一步 require_queue module scenes.game_scene.characters.TRM._anim 5.83ms
+[thread]  2 threads/game_scene/UI_global.lua                         0.13s
+[thread]  3 threads/game_scene/UI_act.lua                            0.13s
+[frame] loop 331.40ms update 330.11ms(gc 1.01ms) draw 0.23ms present 1.05ms | 最近一步 order_load_game_scene_common[7] 0.41ms
+[order_load] order_load_game_scene_common[8] 44.51ms
+[frame] loop 68.93ms update 67.08ms(gc 1.02ms) draw 0.17ms present 1.68ms | 最近一步 order_load_game_scene_common[8] 44.51ms
+[draw] 136.38ms SpriteBatch 16000x900 纹理:order_load_game_scene_UI_global[1] shader:默认 blend:alpha 目标:屏幕
+[order_load] order_load_game_scene_UI_global[1] 2574.71ms
+[draw] 4.64ms Image 4x20 纹理:加载流程外建的 shader:默认 blend:alpha 目标:屏幕
+[frame] loop 3055.98ms update 3025.68ms(gc 1.02ms) draw 29.02ms present 1.27ms | 最近一步 order_load_game_scene_UI_global[1] 2574.71ms
+[thread]  4 threads/game_scene/UI_HUD.lua                            3.63s
+[thread]  5 threads/game_scene/UI_lets_dance.lua                     3.63s
+[frame] loop 530.06ms update 527.66ms(gc 1.30ms) draw 0.08ms present 2.32ms | 最近一步 warm_up order_load_game_scene_UI_global[1] texture 1 0.39ms
+[thread]  6 threads/game_scene/projectile.lua                        1.49s
+[thread]  7 threads/game_scene/VFX_HUD.lua                           1.49s
+[order_load] order_load_game_scene_UI_act[1] 146.52ms
+[frame] loop 1376.70ms update 1375.67ms(gc 1.02ms) draw 0.21ms present 0.82ms | 最近一步 order_load_game_scene_UI_act[1] 146.52ms
+[order_load] order_load_game_scene_UI_act[2] 37.57ms
+[frame] loop 412.96ms update 411.51ms(gc 1.09ms) draw 0.41ms present 1.04ms | 最近一步 order_load_game_scene_UI_act[2] 37.57ms
+[order_load] order_load_game_scene_UI_act[3] 14.08ms
+[frame] loop 223.70ms update 222.68ms(gc 1.00ms) draw 0.17ms present 0.84ms | 最近一步 order_load_game_scene_UI_act[3] 14.08ms
+[order_load] order_load_game_scene_UI_act[4] 53.70ms
+[frame] loop 666.36ms update 664.28ms(gc 1.01ms) draw 0.48ms present 1.59ms | 最近一步 order_load_game_scene_UI_act[4] 53.70ms
+[order_load] order_load_game_scene_UI_HUD[1] 20.14ms
+[frame] loop 489.39ms update 487.76ms(gc 1.01ms) draw 0.22ms present 1.41ms | 最近一步 order_load_game_scene_UI_HUD[1] 20.14ms
+[frame] loop 346.27ms update 17.25ms(gc 1.00ms) draw 0.04ms present 328.98ms | 最近一步 warm_up order_load_game_scene_UI_HUD[1] texture 1 0.17ms
+[frame] loop 413.99ms update 0.00ms(gc 0.00ms) draw 0.26ms present 413.73ms | 最近一步 order_load_game_scene_UI_HUD[2] 3.40ms
+[thread]  8 threads/game_scene/VFX_move.lua                          6.53s
+[frame] loop 35.93ms update 35.25ms(gc 1.02ms) draw 0.05ms present 0.63ms | 最近一步 warm_up order_load_game_scene_UI_HUD[2] texture 1 0.24ms
+[order_load] order_load_game_scene_UI_HUD[3] 141.77ms
+[frame] loop 469.02ms update 192.00ms(gc 1.00ms) draw 0.11ms present 276.91ms | 最近一步 order_load_game_scene_UI_HUD[3] 141.77ms
+[thread] 10 threads/game_scene/audio.lua                             1.26s
+[draw] 8139.29ms Image 1600x15300 纹理:order_load_game_scene_UI_HUD[3] shader:默认 blend:replace 目标:canvas
+[warm_up] order_load_game_scene_UI_HUD[3] texture 1                      126449.32ms
+[draw] 255.60ms Image 100x20 纹理:加载流程外建的 shader:默认 blend:alpha 目标:屏幕
+[draw] 535.04ms Image 4x20 纹理:加载流程外建的 shader:默认 blend:alpha 目标:屏幕

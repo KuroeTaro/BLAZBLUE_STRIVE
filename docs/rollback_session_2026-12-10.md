@@ -2,6 +2,7 @@
 
 > 基线提交：`before source switch`（切回人类可读源之前手动提交的那一次）。
 > 本文件之后的所有改动都还**没有提交**，读完确认没问题后记得 commit。
+> **12-10 上午追加**：飞行道具进判定 hash、真 desync 兜底（停止对局 + 报告）、fuzz 出招改成本作的必杀技输入，以及 fuzz 打出必杀技后暴露的几个 bug（6SP_P 光环随机数没回滚、6SP_K 替身相杀卡死、RC / burst 冲击波朝向只在 draw 里更新）。见第 9 节。
 
 ---
 
@@ -100,7 +101,7 @@ char.velocity = {9,9} -- 换成新表 W, 副本里记的仍是 V
 - `network_snapshot_world` 在抓快照那一刻按 `STATE.hash_obj` 算好每个根的 hash（存在 `world.objs_hash`），`network_hash_snapshot` 只读这个值。
 - 以前每帧算两遍（`network_hash_world` 一次、抓快照一次），现在 `network_step` / `network_resim_frames` 都是先抓快照，再从快照算一次 hash。
 - 根标量里只有数字参与 hash，动画指针全局不影响 hash 值。
-- ⚠️ **投物仍然不在判定 hash 里**：`NETWORK_CONTAINER_KEYS`（投物 + VFX 容器）在 `hash_obj` 里被排除。旧代码里那段"把投物加进 hash"的循环实际上 `#list` 恒为 0，从来没生效，这次直接删掉了。要让投物进 hash 需要单独做，而且会改变 hash 值（两端要同时升级）。
+- **投物已经进了判定 hash**（上午追加，见 9.1）。`NETWORK_CONTAINER_KEYS`（投物 + VFX 容器）在 `hash_obj` 里仍被排除，投物由 `network_hash_projectiles()` 单独按固定顺序计算。VFX 不进 hash。
 
 ---
 
@@ -129,7 +130,7 @@ char.velocity = {9,9} -- 换成新表 W, 副本里记的仍是 V
 ### 3.4 `__UNILIB/match/network/session.lua` / `protocol.lua`
 - 删除所有 RESYNC 包处理（类型 9–14：RESYNC_REQ / RESYNC_INPUT / RESYNC_ACK / SNAP_CHUNK / RESYNC_RESET_REQ / RESYNC_RESET）及其编解码函数，以及因此没人用的 `u16` / `r16`。编号 9–14 留空，新类型从 15 开始。
 - 删除 `S.new` 里重复定义的 `fuzz_rand` 和重复的 fuzz 初始化。
-- **`protocol.BUILD` 17 → 18**，两台机器都要用新代码。
+- **`protocol.BUILD` 17 → 18**（上午又升到 19、20，见第 9 节），两台机器都要用新代码。
 
 ### 3.5 `__UNILIB/match/simulation/`
 - 删除 `anim.lua`（op 解释器），`simulation/main.lua` 不再导出 `anim`。
@@ -161,7 +162,7 @@ connected --1s 无包--> reconnecting(pending_freeze, HUD ease_in 期间仍推�
 - 新增 `network_step_capped()`：领先对方最远输入超过 `PREDICT_MAX = 9` 帧就停住等包。正常推进和 pending_freeze 期间都用它，保证任何迟到输入要回滚到的帧都在快照窗口里。
 - 恢复时**不做状态对齐**：冗余发送 / 重传补齐缺的输入，恢复推进后 `network_step` 照常回滚修正，和平时网络抖动的处理完全一样。
 - 删除：增量对齐（`resync_send_req` / `on_req` / `on_input` / `on_ack` / `pump_serve` / `network_hash_u32` / `"resyncing"` 状态）、全量重同步（`requesting_full` / `serving_full` / `replaying_full` 三个状态、`resync_send_reset_req` / `on_reset_req` / `on_reset`、`network_link_is_resyncing`、`RESYNC_FULL_BATCH`、`initial_snapshot`、`network_step` 里的 replaying 特判）。
-- 现在**没有**"真的 desync 了怎么办"的兜底：hashcheck 只会打印 `DESYNC`。以后如果需要，建议做成"检测到真 desync 时由 L 侧作为权威方"的单向重同步，避免两边互相卡死。
+- 真 desync 的处理见 9.2：确认后停止对局并写报告，**不做修复**（状态里有闭包，没法序列化发给对方；从第 0 帧重放的方案决定不做）。
 
 ---
 
@@ -197,13 +198,31 @@ pwsh 里设环境变量用 `$env:NAME = 值`（不是 `%env:`）。
 
 | 脚本 | 内容 | 日志 | 可调参数 |
 |---|---|---|---|
-| `run_local.bat` | 单进程本地回滚校验，双方 fuzz 输入，3600 帧 | `local.log` | `FRAMES` `DEPTH`(默认 3) `SEED` |
-| `run_wallbreak.bat` | 同上，每 N 帧强制碎一次墙（左右轮流） | `wallbreak.log` | `FRAMES` `DEPTH`(默认 6) `SEED` `WB_EVERY`(默认 300) |
-| `run_net.bat` | 本机 L/R 两个进程走 UDP，40ms 延迟，第 12 秒两边同时断 3 秒 | `net_L.log` `net_R.log` | `FRAMES` `SEED` `LATENCY` `DROP_AFTER` `DROP_MS` `LOSS` |
+| `run_local.bat` | 单进程本地回滚校验，双方 fuzz 输入，3600 帧 | `local.log` | `FRAMES` `DEPTH`(默认 3) `SEED` `REFILL`(默认 120) |
+| `run_wallbreak.bat` | 同上，每 N 帧强制碎一次墙（左右轮流） | `wallbreak.log` | `FRAMES` `DEPTH`(默认 6) `SEED` `WB_EVERY`(默认 300) `REFILL`(默认 120) |
+| `run_net.bat` | 本机 L/R 两个进程走 UDP，40ms 延迟，第 12 秒两边同时断 3 秒 | `net_L.log` `net_R.log` | `FRAMES` `SEED` `LATENCY` `DROP_AFTER` `DROP_MS` `LOSS` `DESYNC_AT` |
 
 每个脚本结束后写 `done.txt`（本地脚本里是退出码：0 通过 / 1 有不一致 / 2 运行时错误）。每次运行会覆盖同名日志。
 
-相关环境变量：`DEV_MODE=1`、`NETWORK_ROLLBACK_TEST=1`、`NETWORK_VERIFY_ROLLBACK`、`NETWORK_UDP_FUZZ_FRAMES`、`NETWORK_UDP_FUZZ_SEED`、`NETWORK_WALLBREAK_EVERY`、`NETWORK_VFX_SIM_SYNC`、`NETWORK_UDP_DROP_AFTER`、`NETWORK_UDP_DROP_MS`。
+**批量多开**（12-10 上午追加，pwsh 脚本）：
+
+| 脚本 | 内容 |
+|---|---|
+| `run_batch.ps1` | 每种测试跑 N 次（默认 local / wallbreak / net 各 10 次），种子由系统时间派生、整批不重复，同时最多 `-Parallel` 个（默认 3，联机一组算 1 个）。结果在 `tools/_rbtest/runs/<时间>/`：每次测试的 `*.out.log` / `*.err.log`、`manifest.csv`（类型 / 种子 / 退出码 / 用时）、`batch.json`（参数）。跑完自动调用分析脚本 |
+| `analyze_batch.ps1` | 读一批结果，识别 Lua 错误、回滚不一致、DESYNC、回滚失败 / 超窗、联机超时、卡住、异常退出等，按问题归类，记录位置（文件:行 / 字段路径 / 帧）、种子、测试类型和复现命令。输出 `report.md`、`issues.csv`，并把 desync 报告复制到 `reports/` |
+
+```powershell
+.\tools\_rbtest\run_batch.ps1                                  # 默认
+.\tools\_rbtest\run_batch.ps1 -Count 5 -Parallel 4 -Types local,wallbreak
+.\tools\_rbtest\run_batch.ps1 -BaseSeed 1765334400            # 重跑同一批
+.\tools\_rbtest\analyze_batch.ps1 -RunDir .\tools\_rbtest\runs\<时间>   # 单独重新分析
+```
+其他参数：`-Frames`、`-NetFrames`、`-NetLoss`（默认 0.02）、`-NetLatency`、`-Refill`、`-TimeoutSec`（默认 900，超时强制结束并记为卡住）、`-BasePort`、`-NoAnalyze`。
+联机 desync 报告文件名现在带 session（`desync_<帧>_<侧>_s<session>.txt`），多组联机同时跑不会互相覆盖。
+
+相关环境变量：`DEV_MODE=1`、`NETWORK_ROLLBACK_TEST=1`、`NETWORK_VERIFY_ROLLBACK`、`NETWORK_UDP_FUZZ_FRAMES`、`NETWORK_UDP_FUZZ_SEED`、`NETWORK_WALLBREAK_EVERY`、`NETWORK_VFX_SIM_SYNC`、`NETWORK_UDP_DROP_AFTER`、`NETWORK_UDP_DROP_MS`、`NETWORK_DESYNC_INJECT`、`NETWORK_REFILL_EVERY`。
+
+pwsh 里设过的环境变量会一直留在这个窗口里，测完记得清掉，例如 `Remove-Item Env:DESYNC_AT, Env:DROP_AFTER`。
 
 ### 7.3 最终测试结果
 
@@ -213,6 +232,11 @@ pwsh 里设环境变量用 `$env:NAME = 值`（不是 `%env:`）。
 | 本地回滚 seed=2，3600 帧，深度 3 | 0 处不一致，exit=0 |
 | 本地回滚 + 碎墙 12 次（左右各 6），深度 6，seed=2 | 0 处不一致，exit=0 |
 | 联机断线 3 秒后恢复 | L 帧 687 / R 帧 694 恢复，之后约 16000 帧 `desync=0` `fail=0`，最大回滚距离 9/10 |
+| 联机 + 飞行道具 hash + 丢包（上午） | 2400 帧自动退出，断线后在帧 690/692 恢复，回滚 514/515 次，`desync=0` `fail=0` |
+| 联机 desync 注入（帧 300，上午） | 两边都在帧 900 确认 `DESYNC f=300`，hash 正好互换，各自写出 `desync_300_L/R.txt`，退出码 1 |
+| 本地回滚 + 必杀技 + 资源加满，seed=0（上午，修完后） | 0 处不一致，exit=0；覆盖到全部 4SP/6SP、4SP_S 派生、UA、OD、RC 各色、burst |
+| 碎墙 12 次 + 必杀技 + 资源加满，深度 6（上午，修完后） | 0 处不一致，exit=0 |
+| 联机 + 必杀技（上午） | 断线后在帧 690/683 恢复，2400 帧自动退出，回滚 321/446 次，`desync=0` `fail=0` |
 
 两侧 5H 准星（ease_in / locking / locked / unlocking / shot / ease_out）、oroboros 各状态、OD、击倒起身、防御都覆盖到了。
 
@@ -220,12 +244,80 @@ pwsh 里设环境变量用 `$env:NAME = 值`（不是 `%env:`）。
 
 ## 8. 还没做 / 需要注意的
 
-- [ ] **fuzz 到帧数自动退出**的修复还没跑过（`run_net.bat` 上次是手动关的）。
-- [ ] 投物不在判定 hash 里（见 2.5）。
-- [ ] 没有真 desync 的兜底（见第 4 节）。
+- [x] ~~fuzz 到帧数自动退出~~：已确认正常。
+- [x] ~~投物不在判定 hash 里~~：已完成（9.1）。
+- [x] ~~没有真 desync 的兜底~~：已完成停止对局 + 报告（9.2），不做修复。
+- [x] ~~fuzz 必杀技输入改完还没跑过~~：已验证（9.3）。
+- [ ] 现在没有任何飞行道具会真正触发相杀（只有 6SP_K 替身 `clash_type ≠ 0`，但它没有 hitbox）。要让某个攻击型飞行道具能打掉替身，需要给它设非 0 的 `projectile_clash_type`（9.5）。
+- [ ] 其他飞行道具 / VFX 如果有"只在 draw 里更新、但参与判定"的字段，同样会出问题（9.6）；新写飞行道具时注意 `[5]` 等判定字段要在 update 里写。
+- [ ] desync 通知包（`DESYNC = 15`）这条路径还没被测到：测试里两边是同一帧各自确认的。
+- [ ] desync 时 HUD 显示的是"已断连"图，如果要单独的"同步错误"提示需要新做一张图，接到 `update_game_scene_HUD_log` 的 `want_sprite`。
 - [ ] HUD / 播报 / UI（`obj_HUD_` / `obj_UI_` / `obj_annoucer_`）不参与回滚：预测错的那几帧触发的播报不会被撤回。
-- [ ] 没有用的 local 函数（你说先不动）：`main_blocks.lua` 里 8 个 `update_game_scene_*_ease_in/out_offline/online`，`input.lua` 里的 `input_fuzz_bits`。
+- [ ] 没有用的 local 函数（先不动）：`main_blocks.lua` 里 8 个 `update_game_scene_*_ease_in/out_offline/online`，`input.lua` 里的 `input_fuzz_bits`。
 - [ ] 做好了但没接上的 16 个功能（保留）：`_common/_anim.lua` 11 个受击 / 防御动画，`_common/_VFX.lua` 4 个 VFX，`collision.lua` 的 `collision_projectile_clash_test`。
-- [ ] tools 和根目录杂项没清理（你说先不动）。另外这些已经没用了，可以删：`tools/simulation/build_game_scene_ops.js` / `compile_animations.js` / `compile_behaviors.js` / `patch_camera_*.js`，以及 `tools/_rbtest/` 里的 `_luatool.py`（我做批量编辑用的）、`gen.diff`、`run_rb.bat`（旧的 legacy/graph 对照脚本，现在只剩一种模式）和 `legacy_*.log` / `graph_*.log` / `progress.txt`。
-- [ ] `tools/simulation/syntax_check.js` 目前只检查 `main.lua`、`scenes`、`__update_general_use_functions`，不包括 `__UNILIB`。
-- [ ] 如果以后加新角色，确认它也遵守 2.3 的约束；跑一遍 `run_local.bat` 和 `run_wallbreak.bat` 就能发现大部分问题。
+- [ ] tools 和根目录杂项、已经没用的编译脚本（`build_game_scene_ops.js` 等）、`tools/_rbtest/` 里的 `_luatool.py` / `gen.diff` / `run_rb.bat` / 旧日志：先不动。
+- [ ] `tools/simulation/syntax_check.js` 不检查 `__UNILIB`。
+- [ ] 加新角色时确认遵守 2.3 的约束，跑一遍 `run_local.bat` 和 `run_wallbreak.bat`。
+
+---
+
+## 9. 12-10 上午追加
+
+### 9.1 飞行道具进判定 hash（BUILD 18 → 19）
+- `match/main.lua` 新增 `network_hash_projectiles()`，在 `network_snapshot_world` 里算好存到 `world.proj_hash`，`network_hash_snapshot` 把它混进世界 hash。
+- 顺序固定：L → R，`NETWORK_PROJECTILE_TABLES` 的三张表，列表下标。每张列表的长度也混进去（多一个 / 少一个都能发现），每个元素带表和下标的盐值（互换位置也能发现）。
+- 每个飞行道具用 `hash_obj`，规则和角色一样：只看纯数据字段，数字键只看 `[5][6][8]`（`[1][2]` 是 draw 写的屏幕坐标）。飞行道具 draw 也写 `[5]`，但 update 每帧写同样的值，回滚校验和联机测试都确认一致。
+- 测试：开丢包跑 2400 帧，两边 `desync=0`，说明飞行道具里没有只靠 fx 随机决定的字段。
+
+### 9.2 真 desync 兜底：停止对局 + 报告（BUILD 19 → 20）
+流程：复核确认（分叉帧过了快照窗口后再等 600 帧仍不同）→ 写报告 → 通知对方 → 停止对局 → 走现有的断连提示和超时离场（DEV 进占位场景，正式版停在提示）。fuzz 模式直接以退出码 1 退出。
+
+- `network_desync_abort(f, local_hash, remote_hash, source)`：`link.state = "timeout"`、`link.reason = "desync"`。停住后每 0.25 秒给对方重发一次 DESYNC 包，防止丢包。普通超时现在标记 `link.reason = "timeout"`。
+- `network_write_desync_report`：写到存档目录 `%APPDATA%\LOVE\BLAZBLUE_STRIVE\desync_<帧>_<L|R>.txt`，内容：
+  - 分叉帧之前约 10 次（每 60 帧一次）的 hash 明细：每个根对象一行、飞行道具一行、随机流一行、各数字标量一行；
+  - 双方已确认的输入日志（`帧 L R`），可以用来离线复现。
+
+  两边的报告逐行对比，**第一行不同的根对象就是最先分叉的地方**：
+  ```powershell
+  cd "$env:APPDATA\LOVE\BLAZBLUE_STRIVE"
+  Compare-Object (Get-Content desync_300_L.txt) (Get-Content desync_300_R.txt) | Select-Object -First 20
+  ```
+- `network_record_hash_detail`：每 60 帧记录一份明细，和 `snap_hash` 一起被回收。
+- 删掉了从来没被调用过的 `net.on_hash`（session 收到 HASH 包只会放进 `pending_hash`）。
+- `protocol.lua` 新增 `DESYNC = 15`（`frame u32`），`session.lua` 收到后调用 `on_desync`，对方随之停下。
+- 测试用注入：`NETWORK_DESYNC_INJECT=帧号`（只在 DEV_MODE 生效），只在 L 侧这一帧扣 1 点血，原始推进和回滚重算都会执行，是确定的分叉。`run_net.bat` 用 `DESYNC_AT` 传入：
+  ```powershell
+  $env:DESYNC_AT = 300; $env:DROP_AFTER = 999; .\tools\_rbtest\run_net.bat
+  ```
+
+### 9.3 fuzz 出招改成本作的必杀技输入（未测）
+原来的 fuzz 招式表里只有搓招（236P / 214P / 623P / 22P 等），而本作的必杀技是 **按住 SP + 方向（4/1 或 6）+ 按下 P/S/K**（`state_gate_*_common_ground_to_special_move`），所以 fuzz 从来没出过必杀技。
+
+`match/simulation/input.lua` 的 `FUZZ_PATTERNS`：
+- 删掉 8 个搓招模式。
+- 新增 `4SP_P/S/K`、`6SP_P/S/K`：先单按 SP 两帧，再按住 SP 同时按攻击键（保证攻击键是按下沿）。
+- 新增 `4SP_S_4S`、`4SP_S_H` 两个派生尝试，以及 `4SP_P_6SP_K`（必杀技互相取消）。派生时机靠多次随机覆盖，不保证每次都成功。
+- 每个模式在"招式袋"里出现的概率相同，所以必杀技大约占一半出招。
+- UA 需要热量满（`heat_gauge[1] >= heat_gauge[2]`），OD 需要 OD 槽满并在被打 / 防御状态下按 burst。本地测试用 9.4 的资源加满来覆盖；联机测试没有加满，能不能出现看这局资源。
+- 已验证：两边都打出了 `4SP_P/S/K`、`6SP_P/S/K`、`4SP_S_4S`、`4SP_S_H`，准星的 `at_the_steady_*` 全套也第一次覆盖到。
+
+### 9.4 本地测试的辅助改动
+- **资源加满**：`rollbacktest.lua` 新增 `NETWORK_REFILL_EVERY`（脚本参数 `REFILL`，默认 120），每 N 帧把双方热量和 OD 槽加满（OD 发动中不加）。在仿真帧内部按帧号执行，回滚重算结果一致。`$env:REFILL = 0` 关闭。
+- **退出码**：上次把 fuzz 自动退出移出 `DEV_enabled()` 后，它在本地回滚测试里先 `quit(0)`，把 rollbacktest 的 `FAIL` 退出码盖掉了（日志写 FAIL、`done.txt` 却是 0）。现在 `NETWORK_ROLLBACK_TEST_MODE` 下跳过这一步。
+
+### 9.5 6SP_K 替身相杀（游戏逻辑 bug，不是回滚问题）
+- **现象**：两个 6SP_K 替身被命中后不消失，一直发出命中那一下的音效。
+- **原因**：替身 `projectile_clash_type = -1`。两个替身重叠时双方调用 `projectile_clashed_function`，它把 hurt 动画从头播、播音效，但**没有关掉相杀判定**。下一帧还重叠，又相杀一次，hurt 动画永远播不完，`life` 永远到不了 0。
+- **改法 1**（`TRM/_projectile.lua`）：`projectile_clashed_function` 里加上 `projectile_clash_type = 0`、`projectile_clash_box_table = {}`、`projectile_active = false`，相杀只触发一次。
+- **改法 2**（`_common/common_functions.lua` 的 `common_update_game_scene_projetile_clash`，按你的要求）：相杀的触发条件从"双方 clash_box 重叠"改成"**一方激活中的 hitbox 命中另一方的 clash_box**"（任一方向成立即可），新增局部函数 `common_game_scene_projectile_hitbox_touch_clash_box`。谁消失的规则不变。
+- 按现在的数据，改法 2 之后不会再有任何相杀发生（见第 8 节）。
+
+### 9.6 6SP_P 诅咒光环随机数没回滚
+- 光环粒子出生位置 / `noise_offset` 用的 `config_game_scene_*["6SP_P_arua_RNG"]`（以及 `5UA_100_heat_follow_arua_RNG`）是 `love.math.newRandomGenerator` 建的 **userdata**。快照代码读的是 `rng.s`，对 userdata 永远是 nil，等于从来没回滚过。回滚后粒子长在别的位置，而这些粒子固定在世界坐标，看起来像残留。
+- `network_snapshot_side_rng` / `network_restore_side_rng` 改用 `getState()` / `setState()`。这两个随机数只影响 VFX，明确不进判定 hash（以前实际也没贡献过值，hash 不变，不用升 BUILD）。
+- 光环 draw 里复用的 `corner_point` / `area_origin` / `area_size` 加进了 `NETWORK_VERIFY_CONTAINER_IGNORE`（只在绘制时写）。
+
+### 9.7 RC / burst 冲击波的朝向只在 draw 里更新
+- RC 冲击波（红 / 蓝 / 紫 / 黄）和 burst 冲击波这 5 种飞行道具，朝向 `[5]` 只在 draw 里跟随释放方。但 `[5]` 参与碰撞（`collision_box_to_real_world_box` 用 `box[1]*obj[5]` 换算 hitbox）。释放方在冲击波存在期间转身时：回滚重算不跑 draw → hitbox 朝向不对；联机时两端画的帧不同，可能真的 desync。
+- 碎墙测试（深度 6）抓到：`LP.projectile_burst_RC_table.1.5`，47 帧。
+- 改法（`_common/_projectile.lua`）：这 5 种飞行道具在 `update` 和 `update_sub_frame` 的第一行同步 `[5]`（在所有提前返回之前），删掉 draw 里的赋值，生成时的赋值保留。画面效果不变。

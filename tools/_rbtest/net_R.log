@@ -1,415 +1,255 @@
-[require_queue] path scenes/game_scene/_common/_VFX.lua                        4.10ms
-[require_queue] module scenes.game_scene.characters.TRM.right                  4.65ms
-[require_queue] module scenes.game_scene.characters.TRM._anim                  5.31ms
-[thread]  2 threads/game_scene/UI_global.lua                         0.10s
-[order_load] order_load_game_scene_UI_global[1] 18.58ms
-[frame] loop 21.75ms update 20.30ms(gc 1.10ms) draw 0.27ms present 1.18ms | 最近一步 order_load_game_scene_UI_global[1] 18.58ms
+[frame] loop 16.97ms update 14.30ms(gc 13.03ms) draw 0.44ms present 2.23ms | 最近一步 require_queue folder __UNILIB/match/network 1.01ms
+[require_queue] module scenes.game_scene.characters.TRM.left                   6.73ms
+[require_queue] module scenes.game_scene.characters.TRM.right                  4.82ms
+[require_queue] module scenes.game_scene.characters.TRM._anim                  6.88ms
+[require_queue] module scenes.game_scene.characters.TRM._VFX                   6.24ms
+[thread]  2 threads/game_scene/UI_global.lua                         0.12s
+[order_load] order_load_game_scene_UI_global[1] 11.44ms
 [thread]  4 threads/game_scene/UI_HUD.lua                            0.20s
-[thread]  3 threads/game_scene/UI_act.lua                            0.33s
-[order_load] order_load_game_scene_UI_act[1] 33.55ms
-[frame] loop 37.46ms update 35.93ms(gc 1.01ms) draw 0.31ms present 1.22ms | 最近一步 order_load_game_scene_UI_act[1] 33.55ms
-[order_load] order_load_game_scene_UI_act[2] 5.01ms
-[thread]  6 threads/game_scene/projectile.lua                        0.15s
+[order_load] order_load_game_scene_UI_HUD[2] 4.83ms
+[order_load] order_load_game_scene_UI_HUD[3] 21.56ms
+[frame] loop 24.23ms update 23.20ms(gc 1.04ms) draw 0.19ms present 0.83ms | 最近一步 order_load_game_scene_UI_HUD[3] 21.56ms
+[thread]  3 threads/game_scene/UI_act.lua                            0.43s
+[order_load] order_load_game_scene_UI_act[1] 39.16ms
+[frame] loop 42.42ms update 40.73ms(gc 1.00ms) draw 0.23ms present 1.45ms | 最近一步 order_load_game_scene_UI_act[1] 39.16ms
+[order_load] order_load_game_scene_UI_act[2] 4.55ms
+[order_load] order_load_game_scene_UI_act[3] 4.25ms
+[thread]  6 threads/game_scene/projectile.lua                        0.20s
+[order_load] order_load_game_scene_projectile[1] 11.39ms
 [thread]  7 threads/game_scene/VFX_HUD.lua                           0.02s
-[order_load] order_load_game_scene_UI_HUD[3] 15.51ms
-[frame] loop 17.79ms update 17.17ms(gc 1.27ms) draw 0.08ms present 0.54ms | 最近一步 order_load_game_scene_UI_HUD[3] 15.51ms
-[order_load] order_load_game_scene_projectile[1] 13.13ms
-[thread]  5 threads/game_scene/UI_lets_dance.lua                     0.50s
-[order_load] order_load_game_scene_UI_lets_dance[1] 30.40ms
-[frame] loop 33.24ms update 32.37ms(gc 1.08ms) draw 0.14ms present 0.73ms | 最近一步 order_load_game_scene_UI_lets_dance[1] 30.40ms
-[thread]  8 threads/game_scene/VFX_move.lua                          0.34s
-[order_load] order_load_game_scene_VFX_move[1] 18.65ms
-[frame] loop 20.45ms update 20.01ms(gc 1.01ms) draw 0.06ms present 0.38ms | 最近一步 order_load_game_scene_VFX_move[1] 18.65ms
-[thread] 10 threads/game_scene/audio.lua                             0.04s
-[thread] 11 threads/game_scene/shader.lua                            0.01s
-[order_load] order_load_game_scene_VFX_move[2] 6.70ms
-[order_load] order_load_game_scene_VFX_move[3] 13.51ms
-[order_load] order_load_game_scene_VFX_move[4] 9.96ms
-[order_load] order_load_game_scene_shader[1] 4.33ms
-[order_load] order_load_game_scene_shader[5] 5.81ms
-[order_load] order_load_game_scene_shader[6] 6.50ms
-[order_load] order_load_game_scene_shader[7] 5.13ms
-[thread] 12 threads/game_scene/characters/TRM_left_audio.lua         0.63s
-[order_load] order_load_game_scene_char_LP_audio[1] 6.37ms
-[order_load] order_load_game_scene_char_LP_audio[2] 5.02ms
-[order_load] order_load_game_scene_char_LP_audio[3] 4.72ms
-[order_load] order_load_game_scene_char_LP_audio[4] 4.92ms
-[order_load] order_load_game_scene_char_LP_audio[5] 5.38ms
-[order_load] order_load_game_scene_char_LP_audio[7] 5.30ms
-[order_load] order_load_game_scene_char_LP_audio[8] 8.01ms
-[order_load] order_load_game_scene_char_LP_audio[10] 7.47ms
-[thread]  9 threads/game_scene/VFX_burst_overdrive_RC_UA.lua         1.57s
-[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[1] 36.09ms
-[frame] loop 39.06ms update 38.54ms(gc 1.01ms) draw 0.08ms present 0.44ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[1] 36.09ms
-[thread] 14 threads/game_scene/characters/TRM_left_shader.lua        0.05s
-[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[2] 72.83ms
-[frame] loop 75.42ms update 74.34ms(gc 1.07ms) draw 0.12ms present 0.96ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[2] 72.83ms
-[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[3] 33.53ms
-[frame] loop 35.90ms update 34.99ms(gc 1.03ms) draw 0.17ms present 0.73ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[3] 33.53ms
-[order_load] order_load_game_scene_char_LP_shader[3] 4.12ms
-[thread] 15 threads/game_scene/characters/TRM_right_audio.lua        0.59s
-[order_load] order_load_game_scene_char_RP_audio[2] 5.92ms
-[order_load] order_load_game_scene_char_RP_audio[3] 6.66ms
-[order_load] order_load_game_scene_char_RP_audio[4] 4.61ms
-[order_load] order_load_game_scene_char_RP_audio[5] 5.85ms
-[order_load] order_load_game_scene_char_RP_audio[7] 5.05ms
-[order_load] order_load_game_scene_char_RP_audio[8] 5.54ms
-[order_load] order_load_game_scene_char_RP_audio[10] 9.62ms
-[thread] 13 threads/game_scene/characters/TRM_left_texture.lua       1.80s
-[order_load] order_load_game_scene_char_LP_frames[1] 4.44ms
-[thread] 17 threads/game_scene/characters/TRM_right_shader.lua       0.02s
-[order_load] order_load_game_scene_char_LP_frames[2] 4.41ms
-[order_load] order_load_game_scene_char_LP_frames[3] 4.33ms
-[order_load] order_load_game_scene_char_LP_frames[4] 4.83ms
-[order_load] order_load_game_scene_char_LP_frames[5] 4.18ms
-[order_load] order_load_game_scene_char_LP_frames[8] 9.01ms
-[order_load] order_load_game_scene_char_LP_frames[10] 10.05ms
-[order_load] order_load_game_scene_char_LP_frames[11] 6.01ms
-[order_load] order_load_game_scene_char_LP_frames[13] 4.93ms
-[thread] 18 threads/game_scene/stage/alpha_audio.lua                 0.42s
-[order_load] order_load_game_scene_char_LP_frames[14] 11.92ms
-[order_load] order_load_game_scene_char_LP_frames[15] 5.18ms
-[order_load] order_load_game_scene_char_LP_frames[17] 5.49ms
-[order_load] order_load_game_scene_char_LP_frames[18] 9.56ms
-[order_load] order_load_game_scene_char_LP_frames[22] 17.45ms
-[frame] loop 20.50ms update 19.23ms(gc 1.00ms) draw 0.23ms present 1.04ms | 最近一步 order_load_game_scene_char_LP_frames[22] 17.45ms
-[order_load] order_load_game_scene_char_LP_frames[23] 16.62ms
-[frame] loop 19.99ms update 18.90ms(gc 1.01ms) draw 0.18ms present 0.91ms | 最近一步 order_load_game_scene_char_LP_frames[23] 16.62ms
-[order_load] order_load_game_scene_char_LP_frames[24] 15.11ms
-[frame] loop 18.20ms update 17.14ms(gc 1.01ms) draw 0.27ms present 0.79ms | 最近一步 order_load_game_scene_char_LP_frames[24] 15.11ms
-[order_load] order_load_game_scene_char_LP_frames[27] 6.77ms
-[order_load] order_load_game_scene_char_LP_frames[28] 24.79ms
-[frame] loop 27.50ms update 26.71ms(gc 1.12ms) draw 0.17ms present 0.62ms | 最近一步 order_load_game_scene_char_LP_frames[28] 24.79ms
-[order_load] order_load_game_scene_char_LP_frames[30] 19.93ms
-[frame] loop 22.31ms update 21.59ms(gc 1.00ms) draw 0.09ms present 0.63ms | 最近一步 order_load_game_scene_char_LP_frames[30] 19.93ms
-[order_load] order_load_game_scene_char_LP_frames[33] 12.76ms
-[order_load] order_load_game_scene_char_LP_frames[34] 8.77ms
-[order_load] order_load_game_scene_char_LP_frames[36] 13.31ms
-[frame] loop 16.17ms update 15.49ms(gc 1.07ms) draw 0.13ms present 0.54ms | 最近一步 order_load_game_scene_char_LP_frames[36] 13.31ms
-[order_load] order_load_game_scene_stage_audio[1] 7.68ms
-[order_load] order_load_game_scene_stage_audio[2] 6.93ms
-[order_load] order_load_game_scene_stage_audio[3] 20.19ms
-[frame] loop 23.00ms update 22.04ms(gc 1.01ms) draw 0.27ms present 0.69ms | 最近一步 order_load_game_scene_stage_audio[3] 20.19ms
-[thread] 19 threads/game_scene/stage/alpha.lua                       1.03s
-[order_load] order_load_game_scene_stage_frames[1] 34.89ms
-[frame] loop 37.86ms update 37.10ms(gc 1.00ms) draw 0.11ms present 0.64ms | 最近一步 order_load_game_scene_stage_frames[1] 34.89ms
-[order_load] order_load_game_scene_stage_frames[2] 11.61ms
-[thread] 16 threads/game_scene/characters/TRM_right_texture.lua      1.85s
-[order_load] order_load_game_scene_char_RP_frames[8] 5.22ms
-[order_load] order_load_game_scene_char_RP_frames[10] 5.97ms
-[order_load] order_load_game_scene_char_RP_frames[14] 4.46ms
-[order_load] order_load_game_scene_char_RP_frames[18] 4.76ms
-[order_load] order_load_game_scene_char_RP_frames[22] 5.40ms
-[order_load] order_load_game_scene_char_RP_frames[23] 5.25ms
-[order_load] order_load_game_scene_char_RP_frames[24] 6.24ms
-[order_load] order_load_game_scene_char_RP_frames[27] 6.85ms
-[order_load] order_load_game_scene_char_RP_frames[28] 8.91ms
-[order_load] order_load_game_scene_char_RP_frames[30] 7.21ms
-[order_load] order_load_game_scene_char_RP_frames[33] 7.13ms
-[order_load] order_load_game_scene_char_RP_frames[34] 6.06ms
-[order_load] order_load_game_scene_char_RP_frames[36] 4.48ms
-[order_load] 全部加载完成,order_load 合计 949.90ms
-[order_load]   order_load_game_scene_char_LP_frames               257.96ms  39 步
-[order_load]   order_load_game_scene_VFX_burst_overdrive_RC_UA    142.45ms  3 步
-[order_load]   order_load_game_scene_char_RP_frames               124.13ms  39 步
-[order_load]   order_load_game_scene_char_RP_audio                 54.01ms  12 步
-[order_load]   order_load_game_scene_char_LP_audio                 52.87ms  12 步
-[order_load]   order_load_game_scene_stage_frames                  49.93ms  4 步
-[order_load]   order_load_game_scene_VFX_move                      48.82ms  4 步
-[order_load]   order_load_game_scene_UI_act                        43.49ms  4 步
-[order_load]   order_load_game_scene_shader                        35.80ms  9 步
-[order_load]   order_load_game_scene_stage_audio                   34.79ms  3 步
-[order_load]   order_load_game_scene_UI_lets_dance                 30.40ms  1 步
-[order_load]   order_load_game_scene_UI_global                     18.58ms  1 步
-[order_load]   order_load_game_scene_UI_HUD                        17.85ms  4 步
-[order_load]   order_load_game_scene_projectile                    13.13ms  1 步
-[order_load]   order_load_game_scene_char_LP_shader                10.05ms  3 步
-[order_load]   order_load_game_scene_common                         8.14ms  8 步
-[order_load]   order_load_game_scene_char_RP_shader                 5.64ms  3 步
-[order_load]   order_load_game_scene_audio                          1.46ms  1 步
-[order_load]   order_load_game_scene_VFX_HUD                        0.36ms  1 步
+[thread]  5 threads/game_scene/UI_lets_dance.lua                     0.70s
+[order_load] order_load_game_scene_UI_lets_dance[1] 54.53ms
+[frame] loop 58.58ms update 57.31ms(gc 1.06ms) draw 0.29ms present 0.98ms | 最近一步 order_load_game_scene_UI_lets_dance[1] 54.53ms
+[thread]  8 threads/game_scene/VFX_move.lua                          0.63s
+[order_load] order_load_game_scene_VFX_move[1] 27.60ms
+[frame] loop 32.20ms update 30.43ms(gc 1.22ms) draw 0.39ms present 1.37ms | 最近一步 order_load_game_scene_VFX_move[1] 27.60ms
+[thread] 10 threads/game_scene/audio.lua                             0.05s
+[order_load] order_load_game_scene_VFX_move[2] 11.93ms
+[thread] 11 threads/game_scene/shader.lua                            0.02s
+[order_load] order_load_game_scene_VFX_move[3] 17.18ms
+[frame] loop 19.54ms update 18.59ms(gc 1.02ms) draw 0.14ms present 0.81ms | 最近一步 order_load_game_scene_VFX_move[3] 17.18ms
+[order_load] order_load_game_scene_VFX_move[4] 8.74ms
+[order_load] order_load_game_scene_shader[1] 7.50ms
+[order_load] order_load_game_scene_shader[2] 4.99ms
+[order_load] order_load_game_scene_shader[5] 4.85ms
+[order_load] order_load_game_scene_shader[6] 7.15ms
+[order_load] order_load_game_scene_shader[7] 10.02ms
+[order_load] order_load_game_scene_shader[8] 5.53ms
+[thread] 12 threads/game_scene/characters/TRM_left_audio.lua         0.73s
+[order_load] order_load_game_scene_char_LP_audio[1] 8.55ms
+[order_load] order_load_game_scene_char_LP_audio[2] 4.91ms
+[order_load] order_load_game_scene_char_LP_audio[3] 5.55ms
+[order_load] order_load_game_scene_char_LP_audio[4] 7.68ms
+[order_load] order_load_game_scene_char_LP_audio[5] 11.71ms
+[order_load] order_load_game_scene_char_LP_audio[6] 7.15ms
+[order_load] order_load_game_scene_char_LP_audio[7] 8.11ms
+[order_load] order_load_game_scene_char_LP_audio[8] 8.71ms
+[order_load] order_load_game_scene_char_LP_audio[9] 4.04ms
+[order_load] order_load_game_scene_char_LP_audio[10] 12.32ms
+[thread]  9 threads/game_scene/VFX_burst_overdrive_RC_UA.lua         2.23s
+[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[1] 54.77ms
+[frame] loop 60.27ms update 57.87ms(gc 1.12ms) draw 0.61ms present 1.77ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[1] 54.77ms
+[thread] 14 threads/game_scene/characters/TRM_left_shader.lua        0.07s
+[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[2] 105.75ms
+[frame] loop 111.48ms update 109.47ms(gc 1.03ms) draw 0.31ms present 1.69ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[2] 105.75ms
+[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[3] 58.68ms
+[frame] loop 62.01ms update 60.34ms(gc 1.00ms) draw 0.31ms present 1.35ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[3] 58.68ms
+[order_load] order_load_game_scene_char_LP_shader[1] 5.54ms
+[order_load] order_load_game_scene_char_LP_shader[2] 8.11ms
+[order_load] order_load_game_scene_char_LP_shader[3] 16.14ms
+[frame] loop 21.18ms update 18.57ms(gc 1.03ms) draw 0.57ms present 2.03ms | 最近一步 order_load_game_scene_char_LP_shader[3] 16.14ms
+[thread] 15 threads/game_scene/characters/TRM_right_audio.lua        0.78s
+[order_load] order_load_game_scene_char_RP_audio[1] 6.36ms
+[order_load] order_load_game_scene_char_RP_audio[2] 8.95ms
+[order_load] order_load_game_scene_char_RP_audio[3] 9.45ms
+[order_load] order_load_game_scene_char_RP_audio[4] 9.35ms
+[order_load] order_load_game_scene_char_RP_audio[5] 14.18ms
+[frame] loop 18.22ms update 16.28ms(gc 1.06ms) draw 0.49ms present 1.45ms | 最近一步 order_load_game_scene_char_RP_audio[5] 14.18ms
+[order_load] order_load_game_scene_char_RP_audio[6] 6.83ms
+[order_load] order_load_game_scene_char_RP_audio[7] 12.70ms
+[frame] loop 17.72ms update 15.01ms(gc 1.06ms) draw 0.62ms present 2.08ms | 最近一步 order_load_game_scene_char_RP_audio[7] 12.70ms
+[order_load] order_load_game_scene_char_RP_audio[8] 15.99ms
+[frame] loop 20.20ms update 18.54ms(gc 1.03ms) draw 0.45ms present 1.20ms | 最近一步 order_load_game_scene_char_RP_audio[8] 15.99ms
+[order_load] order_load_game_scene_char_RP_audio[9] 8.84ms
+[order_load] order_load_game_scene_char_RP_audio[10] 19.69ms
+[frame] loop 22.66ms update 21.67ms(gc 1.03ms) draw 0.24ms present 0.74ms | 最近一步 order_load_game_scene_char_RP_audio[10] 19.69ms
+[thread] 13 threads/game_scene/characters/TRM_left_texture.lua       2.90s
+[order_load] order_load_game_scene_char_LP_frames[1] 13.35ms
+[frame] loop 21.81ms update 18.75ms(gc 1.01ms) draw 0.68ms present 2.37ms | 最近一步 order_load_game_scene_char_LP_frames[1] 13.35ms
+[thread] 17 threads/game_scene/characters/TRM_right_shader.lua       0.03s
+[order_load] order_load_game_scene_char_LP_frames[2] 13.57ms
+[frame] loop 17.93ms update 16.03ms(gc 1.02ms) draw 0.41ms present 1.49ms | 最近一步 order_load_game_scene_char_LP_frames[2] 13.57ms
+[order_load] order_load_game_scene_char_LP_frames[3] 12.63ms
+[frame] loop 17.01ms update 15.07ms(gc 1.01ms) draw 0.45ms present 1.48ms | 最近一步 order_load_game_scene_char_LP_frames[3] 12.63ms
+[order_load] order_load_game_scene_char_LP_frames[4] 15.67ms
+[frame] loop 20.32ms update 18.04ms(gc 1.01ms) draw 0.35ms present 1.93ms | 最近一步 order_load_game_scene_char_LP_frames[4] 15.67ms
+[order_load] order_load_game_scene_char_LP_frames[5] 14.60ms
+[frame] loop 19.80ms update 16.91ms(gc 1.13ms) draw 0.57ms present 2.31ms | 最近一步 order_load_game_scene_char_LP_frames[5] 14.60ms
+[order_load] order_load_game_scene_char_LP_frames[6] 8.66ms
+[order_load] order_load_game_scene_char_LP_frames[7] 7.26ms
+[order_load] order_load_game_scene_char_LP_frames[8] 15.27ms
+[frame] loop 18.59ms update 17.35ms(gc 1.01ms) draw 0.28ms present 0.96ms | 最近一步 order_load_game_scene_char_LP_frames[8] 15.27ms
+[order_load] order_load_game_scene_char_LP_frames[9] 4.97ms
+[order_load] order_load_game_scene_char_LP_frames[10] 12.65ms
+[order_load] order_load_game_scene_char_LP_frames[11] 7.16ms
+[order_load] order_load_game_scene_char_LP_frames[13] 6.92ms
+[order_load] order_load_game_scene_char_LP_frames[14] 14.34ms
+[frame] loop 18.05ms update 16.62ms(gc 1.00ms) draw 0.35ms present 1.08ms | 最近一步 order_load_game_scene_char_LP_frames[14] 14.34ms
+[order_load] order_load_game_scene_char_LP_frames[15] 10.02ms
+[order_load] order_load_game_scene_char_LP_frames[16] 7.98ms
+[order_load] order_load_game_scene_char_LP_frames[17] 9.08ms
+[order_load] order_load_game_scene_char_LP_frames[18] 13.73ms
+[frame] loop 16.44ms update 15.41ms(gc 1.01ms) draw 0.16ms present 0.87ms | 最近一步 order_load_game_scene_char_LP_frames[18] 13.73ms
+[order_load] order_load_game_scene_char_LP_frames[20] 7.21ms
+[order_load] order_load_game_scene_char_LP_frames[21] 12.30ms
+[frame] loop 17.24ms update 14.94ms(gc 1.07ms) draw 0.43ms present 1.86ms | 最近一步 order_load_game_scene_char_LP_frames[21] 12.30ms
+[order_load] order_load_game_scene_char_LP_frames[22] 23.56ms
+[frame] loop 27.30ms update 26.10ms(gc 1.09ms) draw 0.23ms present 0.96ms | 最近一步 order_load_game_scene_char_LP_frames[22] 23.56ms
+[thread] 18 threads/game_scene/stage/alpha_audio.lua                 0.70s
+[order_load] order_load_game_scene_char_LP_frames[23] 16.09ms
+[frame] loop 18.35ms update 17.97ms(gc 1.01ms) draw 0.08ms present 0.30ms | 最近一步 order_load_game_scene_char_LP_frames[23] 16.09ms
+[order_load] order_load_game_scene_char_LP_frames[24] 19.67ms
+[frame] loop 23.26ms update 22.13ms(gc 1.02ms) draw 0.32ms present 0.81ms | 最近一步 order_load_game_scene_char_LP_frames[24] 19.67ms
+[order_load] order_load_game_scene_char_LP_frames[25] 7.59ms
+[order_load] order_load_game_scene_char_LP_frames[26] 8.14ms
+[order_load] order_load_game_scene_char_LP_frames[27] 13.48ms
+[frame] loop 17.22ms update 15.84ms(gc 1.07ms) draw 0.41ms present 0.96ms | 最近一步 order_load_game_scene_char_LP_frames[27] 13.48ms
+[order_load] order_load_game_scene_char_LP_frames[28] 22.93ms
+[frame] loop 25.91ms update 25.21ms(gc 1.12ms) draw 0.13ms present 0.56ms | 最近一步 order_load_game_scene_char_LP_frames[28] 22.93ms
+[order_load] order_load_game_scene_char_LP_frames[30] 21.49ms
+[frame] loop 24.95ms update 23.65ms(gc 1.01ms) draw 0.24ms present 1.06ms | 最近一步 order_load_game_scene_char_LP_frames[30] 21.49ms
+[order_load] order_load_game_scene_char_LP_frames[33] 21.35ms
+[frame] loop 24.23ms update 23.30ms(gc 1.07ms) draw 0.15ms present 0.77ms | 最近一步 order_load_game_scene_char_LP_frames[33] 21.35ms
+[order_load] order_load_game_scene_char_LP_frames[34] 10.39ms
+[order_load] order_load_game_scene_char_LP_frames[35] 4.20ms
+[order_load] order_load_game_scene_char_LP_frames[36] 13.07ms
+[frame] loop 16.05ms update 15.04ms(gc 1.04ms) draw 0.20ms present 0.80ms | 最近一步 order_load_game_scene_char_LP_frames[36] 13.07ms
+[order_load] order_load_game_scene_char_RP_shader[2] 4.33ms
+[order_load] order_load_game_scene_stage_audio[1] 8.36ms
+[order_load] order_load_game_scene_stage_audio[2] 7.20ms
+[order_load] order_load_game_scene_stage_audio[3] 25.02ms
+[frame] loop 28.84ms update 27.66ms(gc 1.01ms) draw 0.21ms present 0.96ms | 最近一步 order_load_game_scene_stage_audio[3] 25.02ms
+[thread] 19 threads/game_scene/stage/alpha.lua                       1.39s
+[order_load] order_load_game_scene_stage_frames[1] 74.59ms
+[frame] loop 83.66ms update 79.97ms(gc 1.50ms) draw 0.25ms present 3.43ms | 最近一步 order_load_game_scene_stage_frames[1] 74.59ms
+[order_load] order_load_game_scene_stage_frames[2] 43.71ms
+[frame] loop 52.81ms update 50.34ms(gc 1.02ms) draw 0.96ms present 1.50ms | 最近一步 order_load_game_scene_stage_frames[2] 43.71ms
+[order_load] order_load_game_scene_stage_frames[3] 14.67ms
+[frame] loop 22.69ms update 19.34ms(gc 2.09ms) draw 0.89ms present 2.44ms | 最近一步 order_load_game_scene_stage_frames[3] 14.67ms
+[thread] 16 threads/game_scene/characters/TRM_right_texture.lua      3.33s
+[order_load] order_load_game_scene_char_RP_frames[1] 16.07ms
+[frame] loop 26.51ms update 24.89ms(gc 1.03ms) draw 0.30ms present 1.31ms | 最近一步 order_load_game_scene_char_RP_frames[1] 16.07ms
+[order_load] order_load_game_scene_char_RP_frames[2] 9.20ms
+[order_load] order_load_game_scene_char_RP_frames[3] 8.18ms
+[order_load] order_load_game_scene_char_RP_frames[4] 14.68ms
+[frame] loop 18.67ms update 17.61ms(gc 1.02ms) draw 0.35ms present 0.71ms | 最近一步 order_load_game_scene_char_RP_frames[4] 14.68ms
+[order_load] order_load_game_scene_char_RP_frames[5] 4.07ms
+[order_load] order_load_game_scene_char_RP_frames[7] 4.49ms
+[order_load] order_load_game_scene_char_RP_frames[8] 11.00ms
+[order_load] order_load_game_scene_char_RP_frames[10] 5.29ms
+[order_load] order_load_game_scene_char_RP_frames[12] 4.31ms
+[order_load] order_load_game_scene_char_RP_frames[14] 5.41ms
+[order_load] order_load_game_scene_char_RP_frames[15] 6.27ms
+[order_load] order_load_game_scene_char_RP_frames[16] 5.15ms
+[order_load] order_load_game_scene_char_RP_frames[17] 5.10ms
+[order_load] order_load_game_scene_char_RP_frames[18] 8.40ms
+[order_load] order_load_game_scene_char_RP_frames[22] 8.61ms
+[order_load] order_load_game_scene_char_RP_frames[23] 21.39ms
+[frame] loop 24.74ms update 23.74ms(gc 1.12ms) draw 0.18ms present 0.81ms | 最近一步 order_load_game_scene_char_RP_frames[23] 21.39ms
+[order_load] order_load_game_scene_char_RP_frames[24] 11.84ms
+[order_load] order_load_game_scene_char_RP_frames[27] 5.73ms
+[order_load] order_load_game_scene_char_RP_frames[28] 9.08ms
+[order_load] order_load_game_scene_char_RP_frames[30] 11.76ms
+[order_load] order_load_game_scene_char_RP_frames[33] 7.40ms
+[order_load] order_load_game_scene_char_RP_frames[34] 4.79ms
+[order_load] order_load_game_scene_char_RP_frames[36] 7.94ms
+[order_load] 全部加载完成,order_load 合计 1535.78ms
+[order_load]   order_load_game_scene_char_LP_frames               401.25ms  39 步
+[order_load]   order_load_game_scene_char_RP_frames               225.64ms  39 步
+[order_load]   order_load_game_scene_VFX_burst_overdrive_RC_UA    219.20ms  3 步
+[order_load]   order_load_game_scene_stage_frames                 133.29ms  4 步
+[order_load]   order_load_game_scene_char_RP_audio                113.51ms  12 步
+[order_load]   order_load_game_scene_char_LP_audio                 80.28ms  12 步
+[order_load]   order_load_game_scene_VFX_move                      65.46ms  4 步
+[order_load]   order_load_game_scene_UI_lets_dance                 54.53ms  1 步
+[order_load]   order_load_game_scene_UI_act                        50.99ms  4 步
+[order_load]   order_load_game_scene_shader                        49.53ms  9 步
+[order_load]   order_load_game_scene_stage_audio                   40.58ms  3 步
+[order_load]   order_load_game_scene_char_LP_shader                29.78ms  3 步
+[order_load]   order_load_game_scene_UI_HUD                        28.32ms  4 步
+[order_load]   order_load_game_scene_UI_global                     11.44ms  1 步
+[order_load]   order_load_game_scene_projectile                    11.39ms  1 步
+[order_load]   order_load_game_scene_common                        10.38ms  8 步
+[order_load]   order_load_game_scene_char_RP_shader                 8.57ms  3 步
+[order_load]   order_load_game_scene_audio                          0.93ms  1 步
+[order_load]   order_load_game_scene_VFX_HUD                        0.69ms  1 步
 [order_load]   order_load_game_scene_stage_shader                   0.02ms  1 步
 [scene] UNILIB._global.GAME_MODE=3
 [network] udp bind=127.0.0.1:28962 peer=127.0.0.1:28961 side=R session=00001234
 [network] input match=R local=R controllerL=network controllerR=network
-[network] graph snapshot: tables=176 fields=1366 anim_globals=28
-    obj_char_game_scene_char_LP.shot_sys_at_the_ready_ban_state      tables=1 fields=30
+[network] graph snapshot: tables=200 fields=1541 anim_globals=28
+    obj_char_game_scene_char_RP.VFX_black_overlay_table              tables=21 fields=93
+    obj_char_game_scene_char_RP.VFX_common_back_table                tables=7 fields=71
     obj_char_game_scene_char_RP.shot_sys_at_the_ready_ban_state      tables=1 fields=30
+    obj_char_game_scene_char_LP.shot_sys_at_the_ready_ban_state      tables=1 fields=30
     obj_char_game_scene_char_RP.input_sys_cache_negative_edge        tables=1 fields=20
-    INPUT_SYS_CURRENT_COMMAND_STATE.R                                tables=1 fields=20
     obj_char_game_scene_char_RP.input_sys_cache                      tables=1 fields=20
     INPUT_SYS_CURRENT_COMMAND_STATE.L                                tables=1 fields=20
-    obj_char_game_scene_char_LP.input_sys_cache_negative_edge        tables=1 fields=20
-    INPUT_SYS_CURRENT_COMMAND.L                                      tables=1 fields=20
+    INPUT_SYS_CURRENT_COMMAND_STATE.R                                tables=1 fields=20
     obj_char_game_scene_char_LP.input_sys_cache                      tables=1 fields=20
-    INPUT_SYS_CURRENT_COMMAND.R                                      tables=1 fields=20
-[net] conf=130 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=190 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=250 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=310 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=370 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=430 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=490 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=550 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=610 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=670 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
+    obj_char_game_scene_char_LP.input_sys_cache_negative_edge        tables=1 fields=20
+[frame] loop 16.15ms update 15.01ms(gc 1.00ms) draw 0.69ms present 0.45ms
+[net] conf=123 rb=23 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=183 rb=36 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=243 rb=46 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[frame] loop 17.26ms update 15.92ms(gc 1.14ms) draw 0.88ms present 0.46ms
+[net] conf=303 rb=56 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=363 rb=71 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=422 rb=84 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=483 rb=91 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=543 rb=105 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[draw] 4.55ms SpriteBatch 1800x280 纹理:加载流程外建的 shader:默认 blend:alpha 目标:canvas
+[frame] loop 118.29ms update 2.34ms(gc 1.00ms) draw 115.65ms present 0.30ms
+[net] conf=604 rb=113 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=664 rb=125 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
 [net] 开发者断线注入: 3.00s
 [net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
 [net] HUD ease_in 完成, 冻结仿真
-[net] 对方恢复: 帧 694, 对方最远输入 687, 恢复后回滚修正
+[net] 对方恢复: 帧 683, 对方最远输入 682, 恢复后回滚修正
 [net] HUD ease_out 完成, 恢复仿真
-[net] conf=728 rb=11 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=788 rb=24 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=848 rb=36 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=908 rb=47 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=968 rb=63 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1028 rb=75 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1088 rb=85 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1148 rb=101 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1208 rb=114 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1268 rb=128 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1328 rb=142 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1388 rb=153 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1448 rb=165 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1508 rb=178 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1568 rb=193 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1628 rb=206 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1688 rb=222 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1748 rb=231 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1808 rb=246 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1868 rb=259 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1928 rb=272 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1988 rb=286 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2048 rb=297 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2108 rb=312 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2168 rb=322 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2228 rb=332 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2288 rb=350 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2348 rb=361 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2408 rb=370 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2468 rb=386 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2528 rb=401 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2588 rb=415 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2648 rb=426 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2708 rb=436 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2768 rb=453 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2828 rb=464 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2888 rb=479 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2948 rb=490 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3008 rb=506 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3068 rb=522 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3128 rb=536 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3188 rb=549 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3248 rb=561 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3308 rb=576 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3368 rb=590 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3428 rb=598 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3488 rb=615 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3548 rb=626 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3607 rb=639 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3667 rb=651 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3727 rb=665 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3787 rb=677 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3847 rb=688 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3907 rb=704 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=3967 rb=714 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4027 rb=729 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4087 rb=742 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4147 rb=758 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4207 rb=768 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4267 rb=782 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4327 rb=797 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4387 rb=810 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4447 rb=825 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4507 rb=839 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4567 rb=850 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4627 rb=861 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4687 rb=877 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4747 rb=892 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4807 rb=903 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4867 rb=917 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4927 rb=934 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=4987 rb=945 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5047 rb=952 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5107 rb=967 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5167 rb=985 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5227 rb=997 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5287 rb=1007 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5347 rb=1023 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5407 rb=1037 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5467 rb=1047 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5527 rb=1057 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5587 rb=1072 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5647 rb=1083 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5707 rb=1095 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5767 rb=1110 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5827 rb=1121 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5887 rb=1133 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=5947 rb=1146 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6007 rb=1163 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6067 rb=1175 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6127 rb=1183 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6187 rb=1198 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6247 rb=1213 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6307 rb=1222 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6367 rb=1239 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6427 rb=1250 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6487 rb=1266 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6547 rb=1278 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6607 rb=1294 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6667 rb=1308 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6727 rb=1317 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6787 rb=1330 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6847 rb=1346 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6907 rb=1355 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=6967 rb=1369 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7027 rb=1388 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7087 rb=1399 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7147 rb=1410 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7207 rb=1424 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7267 rb=1436 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7327 rb=1445 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7387 rb=1462 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7447 rb=1476 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7507 rb=1492 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7567 rb=1499 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7627 rb=1514 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7687 rb=1526 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7747 rb=1542 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7807 rb=1554 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7867 rb=1565 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7927 rb=1576 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=7987 rb=1595 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8047 rb=1606 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8107 rb=1620 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8167 rb=1632 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8227 rb=1645 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8287 rb=1660 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8347 rb=1670 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8407 rb=1684 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8467 rb=1696 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8527 rb=1714 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8587 rb=1724 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8647 rb=1742 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8707 rb=1754 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8767 rb=1763 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8827 rb=1775 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8887 rb=1787 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=8947 rb=1807 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9007 rb=1817 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9067 rb=1829 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9127 rb=1844 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9187 rb=1857 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9247 rb=1871 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9306 rb=1887 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9367 rb=1900 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9427 rb=1913 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9487 rb=1923 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9547 rb=1936 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9607 rb=1946 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9667 rb=1959 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9727 rb=1978 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9787 rb=1992 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9847 rb=2001 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9907 rb=2014 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=9967 rb=2031 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10027 rb=2043 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10087 rb=2053 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10147 rb=2067 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10207 rb=2080 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10266 rb=2090 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10327 rb=2104 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10387 rb=2120 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10447 rb=2132 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10507 rb=2149 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10567 rb=2161 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10627 rb=2172 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10687 rb=2179 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10747 rb=2196 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10807 rb=2209 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10867 rb=2223 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10927 rb=2237 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=10987 rb=2248 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11047 rb=2259 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11107 rb=2275 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11167 rb=2287 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11227 rb=2299 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11287 rb=2312 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11347 rb=2330 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11407 rb=2344 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11467 rb=2354 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11527 rb=2366 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11587 rb=2382 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11647 rb=2395 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11707 rb=2408 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11767 rb=2418 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11827 rb=2434 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11887 rb=2447 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=11947 rb=2458 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12007 rb=2471 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12067 rb=2483 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12126 rb=2498 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12187 rb=2511 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12247 rb=2525 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12308 rb=2538 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12368 rb=2550 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12428 rb=2564 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12488 rb=2576 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12548 rb=2586 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12608 rb=2600 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12668 rb=2611 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12728 rb=2629 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12788 rb=2642 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12848 rb=2658 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12908 rb=2670 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=12968 rb=2678 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13028 rb=2690 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13088 rb=2706 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13148 rb=2722 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13208 rb=2732 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13268 rb=2744 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13328 rb=2760 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13388 rb=2774 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13448 rb=2789 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13508 rb=2803 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13568 rb=2811 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13628 rb=2826 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13688 rb=2840 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13748 rb=2853 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13808 rb=2865 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13868 rb=2875 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13928 rb=2886 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=13988 rb=2899 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14048 rb=2912 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14108 rb=2928 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14168 rb=2942 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14228 rb=2954 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14288 rb=2965 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14348 rb=2981 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14408 rb=2996 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14468 rb=3003 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14528 rb=3016 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14588 rb=3031 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14648 rb=3042 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14708 rb=3059 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14768 rb=3074 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14828 rb=3083 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14888 rb=3097 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=14948 rb=3115 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15008 rb=3126 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15068 rb=3138 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15128 rb=3154 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15188 rb=3168 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15248 rb=3178 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15308 rb=3193 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15368 rb=3206 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15428 rb=3217 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15488 rb=3232 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15548 rb=3246 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15608 rb=3261 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15668 rb=3269 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15728 rb=3283 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15788 rb=3297 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15848 rb=3307 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15908 rb=3319 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=15968 rb=3333 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[frame] loop 17.71ms update 16.67ms(gc 1.00ms) draw 0.81ms present 0.23ms
+[net] conf=727 rb=135 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=786 rb=146 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[frame] loop 17.32ms update 14.74ms(gc 1.04ms) draw 1.81ms present 0.76ms
+[net] conf=847 rb=158 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[frame] loop 18.07ms update 14.87ms(gc 1.03ms) draw 2.16ms present 1.04ms
+[net] conf=907 rb=170 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=967 rb=180 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[frame] loop 17.38ms update 13.37ms(gc 1.01ms) draw 1.96ms present 2.04ms
+[frame] loop 19.70ms update 16.00ms(gc 1.10ms) draw 2.54ms present 1.16ms
+[net] conf=1028 rb=192 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1087 rb=202 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1148 rb=215 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1208 rb=225 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1268 rb=236 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1328 rb=247 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1388 rb=256 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1448 rb=270 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1508 rb=280 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1568 rb=294 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1628 rb=302 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1688 rb=313 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1748 rb=326 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1808 rb=336 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1868 rb=347 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1928 rb=360 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=1988 rb=370 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=2048 rb=381 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=2107 rb=392 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=2168 rb=404 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=2228 rb=414 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=2288 rb=426 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=2348 rb=437 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[fuzz] coverage=27
+[fuzz] side=R frames=2400 sent=2403 recv=34964 bad=0 rollbacks=446 dropped=0 dup=0
+[fuzz] rollbacks=446 fail=0 desync=0 maxdist=8

@@ -4,6 +4,7 @@
 --   可选: NETWORK_VERIFY_ROLLBACK=3(回滚深度) NETWORK_UDP_FUZZ_FRAMES=3000(帧数)
 --         NETWORK_UDP_FUZZ_SEED=0
 --         NETWORK_WALLBREAK_EVERY=300(每 300 帧强制碎一次墙, 0 = 不碎)
+--         NETWORK_REFILL_EVERY=120(每 120 帧把双方热量 / OD 槽加满, 让 fuzz 能打出 UA / OD; 0 = 不加)
 -- 退出码: 0 = 全部一致, 1 = 有不一致, 2 = 运行时错误
 local boot
 local orig_core = nil
@@ -11,6 +12,23 @@ local in_step = false
 local done = false
 local wallbreak_every = tonumber(os.getenv("NETWORK_WALLBREAK_EVERY") or "") or 0
 local wallbreak_count = 0
+local refill_every = tonumber(os.getenv("NETWORK_REFILL_EVERY") or "") or 0
+-- 加满资源: 同样在仿真帧内部按帧号执行, 原始推进和回滚重算结果一致
+local function maybe_refill()
+    if refill_every <= 0 then
+        return
+    end
+    local frame = UNILIB._global.SIMULATION.frame
+    if frame % refill_every ~= 0 then
+        return
+    end
+    for _,char in ipairs({obj_char_game_scene_char_LP,obj_char_game_scene_char_RP}) do
+        char["heat_gauge"][1] = char["heat_gauge"][2]
+        if char["overdrive_gauge"][3] ~= "on" then
+            char["overdrive_gauge"][1] = char["overdrive_gauge"][2]
+        end
+    end
+end
 -- 强制碎墙: 在仿真帧内部按帧号触发(原始推进和回滚重算都会走到这里, 结果确定)
 -- 奇数次 L 打 R 碎右墙, 偶数次 R 打 L 碎左墙
 local function maybe_wallbreak()
@@ -98,6 +116,7 @@ function boot()
         -- network_step / 重算内部再调用时(in_step)直接走原函数
         update_game_scene_core = function()
             if in_step then
+                maybe_refill()
                 maybe_wallbreak()
                 return orig_core()
             end
@@ -113,7 +132,7 @@ function boot()
             end
         end
     end
-    print(string.format("[rollback test] boot ok depth=%d frames=%d seed=%d wallbreak_every=%d",
-        opts.verify_rollback, opts.fuzz_frames, opts.fuzz_seed or 0, wallbreak_every))
+    print(string.format("[rollback test] boot ok depth=%d frames=%d seed=%d wallbreak_every=%d refill_every=%d",
+        opts.verify_rollback, opts.fuzz_frames, opts.fuzz_seed or 0, wallbreak_every, refill_every))
 end
 return { boot = boot }

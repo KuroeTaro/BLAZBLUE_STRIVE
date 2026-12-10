@@ -218,6 +218,11 @@ function S:handle(pkt)
         if ack ~= nil and ack > self.peer_ack then
             self.peer_ack = ack
         end
+    elseif pkt.type == T.DESYNC then
+        local frame = protocol.read_desync(pkt)
+        if frame ~= nil and self.on_desync ~= nil then
+            self.on_desync(frame)
+        end
     elseif pkt.type == T.HASH then
         local info = protocol.read_hash(pkt)
         if info then
