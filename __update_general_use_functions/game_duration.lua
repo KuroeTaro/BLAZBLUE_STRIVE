@@ -24,6 +24,8 @@ function read_game_duration()
 end
 function modify_game_reocrd_at_quit()
     function love.quit()
+        -- 回放: 最后不满 120 帧的部分也落盘(没在录制时什么都不做)
+        UNILIB.match.replay.finish()
         write_game_duration_record()
         return false
     end

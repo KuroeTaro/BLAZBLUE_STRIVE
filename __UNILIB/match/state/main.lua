@@ -30,7 +30,6 @@ local HASH_SEED
 local hash_string
 local hash_table
 local hash_value
-local is_frozen
 local key_is_behavior
 local key_is_container
 local mark_opaque
@@ -466,9 +465,6 @@ function hash_value(h,value)
     end
     return hash_mix(h,3)
 end
-function is_frozen(t)
-    return graph_frozen[t] == true
-end
 function key_is_behavior(k)
     if type(k) ~= "string" then
         return false
@@ -529,18 +525,11 @@ return {
     graph_materialize = graph_materialize,
     graph_profile = graph_profile,
     graph_restore = graph_restore,
-    hash_key = hash_key,
     hash_mix = hash_mix,
     hash_number = hash_number,
     hash_obj = hash_obj,
     hash_pair = hash_pair,
     hash_projectile = hash_projectile,
-    hash_string = hash_string,
-    hash_table = hash_table,
-    hash_value = hash_value,
-    is_frozen = is_frozen,
-    key_is_behavior = key_is_behavior,
-    key_is_container = key_is_container,
     mark_opaque = mark_opaque,
     table_is_pure = table_is_pure,
 }

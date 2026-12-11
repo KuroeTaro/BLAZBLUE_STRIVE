@@ -531,7 +531,6 @@ function network_rollback_to(target)
     return true
 end
 -- 场景 preset 时调用: 重建根集/随机流
--- 回放入口(场景 unload 时调用)
 function network_scene_preset()
     network_init()
     network_link_reset()
@@ -732,14 +731,11 @@ function network_step()
     end
     SIM.rng.fx_rng_reseed(frame,0)
     SIM.input.apply(frame)
-    -- 记录本帧实际参与仿真的输入(含预测值): 重连重同步和回放都用这一份
+    -- 记录本帧实际参与仿真的输入(含预测值; 回滚重算时 network_resim_frames 会刷新)
     UNILIB._global.NETWORK.used_bits[frame] = {
         SIM.input.get("L",frame),
         SIM.input.get("R",frame),
     }
-    if R.is_active() then
-        R.record(frame, UNILIB._global.NETWORK.used_bits[frame][1], UNILIB._global.NETWORK.used_bits[frame][2])
-    end
     SIM.events.begin(frame)
     UNILIB._global.SIMULATION.capture_events = true
     network_dev_inject_desync(frame)
@@ -904,6 +900,19 @@ function network_step()
         UNILIB._global.NETWORK.confirmed_frame = frame
         SIM.events.confirm(frame)
         SIM.events.drop_until(frame)
+    end
+    -- 回放只记确认帧: 预测帧之后可能被回滚重算, used_bits 会改写, 提前记下来的是预测值
+    if R.is_active() then
+        local last = UNILIB._global.NETWORK.confirmed_frame or 0
+        for f = UNILIB._global.NETWORK.replay_recorded + 1,last do
+            local used = UNILIB._global.NETWORK.used_bits[f]
+            if used ~= nil then
+                R.record(f,used[1],used[2])
+            end
+        end
+        if last > UNILIB._global.NETWORK.replay_recorded then
+            UNILIB._global.NETWORK.replay_recorded = last
+        end
     end
     network_snapshot_gc()
 end

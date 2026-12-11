@@ -6,18 +6,13 @@
 --   s:send_to("100.107.251.49", 28960, data)
 --   local list = s:poll()
 local ffi = require("ffi")
-local available
 local ensure_started
-local FIONBIO
 local make_addr
 local new
 local Socket = {}
 local started
 local ws2
 local WSAEWOULDBLOCK
-function available()
-    return ensure_started()
-end
 function ensure_started()
     if started then
         return true
@@ -30,7 +25,6 @@ function ensure_started()
     started = true
     return true
 end
-FIONBIO = 0x8004667E
 function make_addr(ip, port)
     local addr = ffi.new("sockaddr_in")
     addr.sin_family = 2
@@ -177,6 +171,5 @@ int __stdcall closesocket(uint64_t s);
 ]])
 Socket.__index = Socket
 return {
-    available = available,
     new = new,
 }

@@ -3,6 +3,7 @@
 --   # BBSTRIVE replay v1
 --   # mode=.. build=.. side=.. chars=L,R stage=..
 --   frame bitsL bitsR
+local input = require("__UNILIB.match.simulation.input")
 local finish
 local flush
 local is_active
@@ -67,6 +68,10 @@ function record(frame, bits_l, bits_r)
         flush()
     end
 end
+-- 离线对战: 把当前帧的输入表(INPUT_SYS_CURRENT_COMMAND, update_input 刚写好)记一帧, 帧号由 replay 自己数
+function record_current()
+    record_frame(input.current_bits("L"),input.current_bits("R"))
+end
 -- 记录一帧(由调用方提供最终输入; replay 不关心来源)
 function record_frame(bits_l, bits_r)
     if not rec.active then
@@ -79,6 +84,10 @@ function record_frame(bits_l, bits_r)
     end
 end
 function start(meta)
+    -- 上一场还没收尾(没走到 finish)就开新的一场: 先把上一场落盘
+    if rec.active then
+        finish()
+    end
     rec.active = false
     -- 只在 match 模式录制(离线对战/联机对战), 训练/回放/开发者模式不录
     if not UNILIB._global.game_mode_is_match() then
@@ -110,7 +119,6 @@ function update_game_scene_match_replay()
             return
         end
     end
-    -- 注意: record_current 从来没有定义过(本地对战录制走到这里会报错), 重构前后行为相同, 待补
     record_current()
 end
 VERSION = 1

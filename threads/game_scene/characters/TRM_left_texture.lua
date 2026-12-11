@@ -173,12 +173,7 @@ local load_projectile_name_table = {
     "5UA_100_heat_follow_all_screen"
 }
 local thread_common = require "threads/thread_common"
-local filesys_module = require "love.filesystem"
-local image_module = require "love.image"
-local auido_module = require "love.sound"
 local compress_module = thread_common.with_sibling_json(thread_common.new_compressed_data,thread_text)
-local non_compress_module = thread_common.with_sibling_json(image_module.newImageData,thread_text)
-local sound_module = auido_module.newSoundData
 -- 通用类
 for i = 1,#load_universal_name_table do
     local v = load_universal_name_table[i]

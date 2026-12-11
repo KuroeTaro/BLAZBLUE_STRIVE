@@ -261,7 +261,7 @@ end
 function input_trace_push(frame,bits_l,bits_r)
     -- 把某一帧的输入写进全局 0/1 表, 并推进输入边沿状态机
     -- 回滚重算时这一步必须重放, 所以 STATE 也在快照根集里
-    -- 输入轨迹环形缓冲(最近 300 帧), 用 kp0 落盘排查 hold 抖动
+    -- 输入轨迹环形缓冲(最近 300 帧), dev_case 模式按小键盘 - 落盘(dump_input_trace), 排查 hold 抖动
     if UNILIB._global.SIMULATION.resimulating then
         return
     end
@@ -283,6 +283,7 @@ local I = {
     apply = input_apply,
     clear = input_clear,
     current_bits = input_current_bits,
+    dump_input_trace = dump_input_trace,
     fuzz_coverage = FUZZ_COVERAGE,
     get = input_get,
     sample_local = input_sample_local,

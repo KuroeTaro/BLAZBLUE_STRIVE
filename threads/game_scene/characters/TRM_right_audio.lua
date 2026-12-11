@@ -60,7 +60,7 @@ local move_SFX_folder_table = {
     {folder = "overdrive",files = {"overdrive"}},
     {folder = "burst",files = {"burst"}}
 }
-local filesys_module = require "love.filesystem"
+require "love.filesystem"
 local thread_common = require "threads/thread_common"
 local sound_module = thread_common.new_sound_data
 -- stage_interactive_SFX

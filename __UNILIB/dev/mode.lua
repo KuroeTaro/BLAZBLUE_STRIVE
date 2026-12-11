@@ -60,9 +60,7 @@ MODE_UPDATE = {
     -- 开发者用例测试: 小键盘 - 手动退出(区分人为关闭/异常退出)
     [UNILIB._global.GAME_MODE_DEV_CASE] = function()
         if love.keyboard.isDown("kp-") then
-            if type(UNILIB.match.simulation.input.dump_input_trace) == "function" then
-                UNILIB.match.simulation.input.dump_input_trace()
-            end
+            UNILIB.match.simulation.input.dump_input_trace()
             love.event.quit()
         end
     end,
@@ -139,7 +137,6 @@ for _,item in ipairs(TEST_ENV) do
 end
 return {
     boot_select = boot_select,
-    install_test_errorhandler = install_test_errorhandler,
     test_trace_push = test_trace_push,
     udp_case_run = udp_case_run,
     update = update,

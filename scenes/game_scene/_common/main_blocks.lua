@@ -6,6 +6,7 @@ function DEV_enter_placeholder_scene()
         require("scenes/placeholder_scene/load_function")
     end
     print("[net] 断线超时, 进入 placeholder_scene")
+    UNILIB.match.replay.finish()
     load_placeholder_scene_prep()
     load_scene_prep_routine()
 end

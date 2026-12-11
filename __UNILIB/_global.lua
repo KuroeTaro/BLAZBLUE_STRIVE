@@ -172,6 +172,7 @@ G.init_network = function()
 	G.NETWORK.hash = {}
 	G.NETWORK.root_hash = {}
 	G.NETWORK.used_bits = {}
+	G.NETWORK.replay_recorded = -1 -- 回放已经记到的确认帧
 	G.NETWORK.rollback_count = 0
 	G.NETWORK.resim_frame_count = 0
 	G.NETWORK.root_object_names = {}

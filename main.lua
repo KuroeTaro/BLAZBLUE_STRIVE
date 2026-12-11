@@ -1,6 +1,6 @@
 -- setup force hot compilation
-require("__UNILIB.main")
 require("jit.opt").start("hotloop=1","hotexit=120")
+require("__UNILIB.main")
 require("advance_require_functions")
 require("draw_general_use_functions")
 require_all_in_folder("__update_general_use_functions")
@@ -62,18 +62,9 @@ function love.run()
 			draw_time = love.timer.getTime()
 			if love.draw then love.draw() end
 			draw_time = love.timer.getTime() - draw_time
-			-- if draw_time > 0.016 then
-			-- 	print(draw_time)
-			-- end
 			present_time = love.timer.getTime()
 			love.graphics.present()
 			present_time = love.timer.getTime() - present_time
-			-- local gc_time = love.timer.getTime()
-			-- collectgarbage()
-			-- gc_time = love.timer.getTime() - gc_time
-			-- if gc_time > 0.016 then
-			-- 	print(gc_time)
-			-- end
 			GFRST = GFRST%(1/DRAW_RATE)
 		end
 		loop_time = love.timer.getTime() - loop_time
@@ -108,8 +99,6 @@ function love.load()
 	THREAD_AMOUNT = 0
 	THREAD_ONCE_TABLE = {}
 	ASSET_DATA = {}
-	LOAD_FUNCTION_TABLE = {}
-	LOAD_ORDER_TABLE = {}
 	ORDER_SIZE_TABLE = {}
 	LOAD_ONCE_TABLE = {}
 	LOADING_FUNCTION_AMOUNT = 0
@@ -135,7 +124,7 @@ function love.load()
 	end
 end
 function love.update()
-		if UNILIB._global.DEV_MODE then
+	if UNILIB._global.DEV_MODE then
 		-- http://127.0.0.1:8000
 		require("lovebird").update()
 		DEV_debug_global_update()
