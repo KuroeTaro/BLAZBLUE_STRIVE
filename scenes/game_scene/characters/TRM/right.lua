@@ -1898,6 +1898,7 @@ function order_load_game_scene_char_RP_frames(load_order)
         -- UA 超必杀
         [30] = function()
             local load_name_table = {
+                "5UA",
                 "5UA_startup",
                 "5UA_50_heat_follow",
                 "5UA_100_heat_follow_0",

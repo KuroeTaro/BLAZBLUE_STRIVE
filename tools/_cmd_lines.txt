@@ -1,8 +1,8 @@
--- 更新动画飞行道具视觉特效为纯数据格式
-node tools/simulation/build_game_scene_ops.js
 -- 更新json文件
 python tools/json_frame_key_to_number.py --fix
 -- 打包dds文件为bin_pack
 python tools/asset_pack.py
 -- 设置角色左右对称
 python h:/_love/BLAZBLUE_STRIVE/scenes/game_scene/characters/TRM/script/__REPLACE_SCRIPT.py
+-- 随机测试
+.\tools\_rbtest\run_batch.ps1 -Count 10 -Parallel 2 -Types local,wallbreak,net

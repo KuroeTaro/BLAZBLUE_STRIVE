@@ -1,0 +1,3 @@
+"Category","Signature","Location","Frame","Count","Type","Seed","Side","Run","Detail"
+"not_finished","联机测试没有跑到结束","",,"1","net","1797171722","L","net_01_s1797171722","最后一行: [net] conf=1690 rb=164 fail=0 desync=0 maxdist=8 hskip=0 cskip=0"
+"link_timeout","联机超时断开","帧 1713","1713","1","net","1797171722","R","net_01_s1797171722","另一侧日志里通常有真正的原因"
