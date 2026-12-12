@@ -1,3 +1,14 @@
+function draw_solid(obj)
+    local w = love.graphics.getWidth()
+    local h = love.graphics.getHeight()
+    local opacity = obj[4]
+    if opacity == 0 then
+        return
+    end
+    love.graphics.setColor(obj["rgb"][1],obj["rgb"][2],obj["rgb"][3],obj[4])
+    love.graphics.rectangle("fill",0,0,w,h)
+    love.graphics.setColor(1,1,1,1)
+end
 function draw_resolution_correction(length)
     local ratio = love.graphics.getWidth()/1600
     local result = length*ratio
@@ -32,16 +43,26 @@ function draw_2d_image_table(obj,image_table)
     love.graphics.draw(image_table[f],x,y,r,sx,sy)
     love.graphics.setColor(1,1,1,1)
 end
-function draw_solid(obj)
-    local w = love.graphics.getWidth()
-    local h = love.graphics.getHeight()
-    local opacity = obj[4]
-    if opacity == 0 then
-        return
+-- 带黑色描边写一段字: 先在上下左右各偏移 o 像素画 4 次黑色(透明度 0.8*opacity), 再画本色
+-- align 为 nil 时用 print 左对齐; 否则用 printf 在 limit 宽度内按 align("left"/"center"/"right") 对齐
+-- x / y / limit / o 都是屏幕像素(调用方自己做 draw_resolution_correction); 颜色会被改掉, 调用方画完自己复位
+function draw_text_outlined(text,x,y,limit,align,o,r,g,b,opacity)
+    love.graphics.setColor(0,0,0,0.8*opacity)
+    if align == nil then
+        love.graphics.print(text,x - o,y)
+        love.graphics.print(text,x + o,y)
+        love.graphics.print(text,x,y - o)
+        love.graphics.print(text,x,y + o)
+        love.graphics.setColor(r,g,b,opacity)
+        love.graphics.print(text,x,y)
+    else
+        love.graphics.printf(text,x - o,y,limit,align)
+        love.graphics.printf(text,x + o,y,limit,align)
+        love.graphics.printf(text,x,y - o,limit,align)
+        love.graphics.printf(text,x,y + o,limit,align)
+        love.graphics.setColor(r,g,b,opacity)
+        love.graphics.printf(text,x,y,limit,align)
     end
-    love.graphics.setColor(obj["rgb"][1],obj["rgb"][2],obj["rgb"][3],obj[4])
-    love.graphics.rectangle("fill",0,0,w,h)
-    love.graphics.setColor(1,1,1,1)
 end
 function draw_3d_image(obj_camera,obj,image)
     local z = obj[3]
@@ -108,9 +129,7 @@ function draw_2d_image_sprite_batch(obj,image_sprite_sheet,quad_name)
     image_sprite_sheet["sprite_batch"]:add(quad,x,y,r,sx,sy)
     image_sprite_sheet["sprite_batch"]:setColor(1,1,1,1)
 end
-function draw_3d_image_sprite_batch(
-    obj_camera,obj,image_sprite_sheet,quad_name
-)
+function draw_3d_image_sprite_batch(obj_camera,obj,image_sprite_sheet,quad_name)
     local z = obj[3]
     local sx = obj[5]
     local sy = obj[6]

@@ -38,6 +38,56 @@ function common_game_scene_HUD_toggle_ease_in(toggle_value)
     obj_HUD_game_scene_ease_in[4] = toggle_value
     obj_annoucer_game_scene_lets_dance[4] = toggle_value
 end
+-- HUD_log(联机状态文字)
+-- 字号跟着窗口宽度走; 分辨率变了才重建 Font(缓存在 obj["font"])
+function common_game_scene_get_HUD_log_font(obj)
+    local px = math.max(8,math.floor(draw_resolution_correction(obj["font_size"]) + 0.5))
+    if obj["font"] == nil or obj["font_px"] ~= px then
+        obj["font"] = love.graphics.newFont(love.font.newRasterizer(font_game_scene_HUD_log,px))
+        obj["font_px"] = px
+    end
+    return obj["font"]
+end
+-- 三栏固定排版: [状态(栏内居中)] [ROLLBACK + 数值] [PING + 数值](缓存在 obj["layout"])
+-- 每栏宽度按"最宽的可能值"预留, 整组在屏幕水平居中;
+-- 数值左对齐从固定位置开始写, 状态/数字变化只影响自己那一栏, 其它栏不会跟着移动
+-- 只在字体(字号)、窗口宽度变化时重算
+function common_game_scene_get_HUD_log_layout(obj,font)
+    local w = love.graphics.getWidth()
+    local layout = obj["layout"]
+    if layout ~= nil and layout.font == font and layout.w == w then
+        return layout
+    end
+    local labels = obj["labels"]
+    local status_keys = obj["status_keys"]
+    local status_w = 0
+    for i = 1,#status_keys do
+        status_w = math.max(status_w,font:getWidth(labels[status_keys[i]]))
+    end
+    local gap = draw_resolution_correction(obj["gap"])
+    local label_gap = draw_resolution_correction(obj["label_gap"])
+    local rb_label_w = font:getWidth(labels.rollback)
+    local rb_w = rb_label_w + label_gap + font:getWidth(labels.rollback_sample)
+    local ping_label_w = font:getWidth(labels.ping)
+    local ping_w = ping_label_w + label_gap + font:getWidth(labels.ping_sample)
+    local total = status_w + gap + rb_w + gap + ping_w
+    local x0 = (w - total)/2
+    local rb_x = x0 + status_w + gap
+    local ping_x = rb_x + rb_w + gap
+    -- 取整到像素, 文字不会发糊
+    layout = {
+        font = font,
+        w = w,
+        status_x = math.floor(x0 + 0.5),
+        status_w = math.floor(status_w + 0.5),
+        rb_x = math.floor(rb_x + 0.5),
+        rb_value_x = math.floor(rb_x + rb_label_w + label_gap + 0.5),
+        ping_x = math.floor(ping_x + 0.5),
+        ping_value_x = math.floor(ping_x + ping_label_w + label_gap + 0.5)
+    }
+    obj["layout"] = layout
+    return layout
+end
 -- wallbreak/wallstick
 function common_game_scene_test_wallbreak(hurt_side_obj_char,wallhurt_wallstick_on_side_cache)
     local collision_side = 0

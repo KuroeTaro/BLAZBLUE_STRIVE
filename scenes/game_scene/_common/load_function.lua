@@ -213,8 +213,8 @@ function order_load_game_scene_UI_HUD(load_order)
             )
         end,
         [4] = function()
-            -- 联机状态 HUD: 不用美术资产, 只读字体文件(思源黑体); 字号按分辨率在绘制时生成
-            load_game_scene_HUD_log_font()
+            -- 联机状态 HUD: 不用美术资产, 只读字体文件; 字号按分辨率在绘制时生成
+            font_game_scene_HUD_log = load_game_scene_HUD_log_font()
         end
     }
     local this_function = switch[load_order]

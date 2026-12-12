@@ -22,6 +22,12 @@ function load_game_scene_common_texture()
     DRAW_SHADOW_CANVAS = warm_up_record_canvas(width,height)
     DRAW_VFX_PARTICAL_3D_CANVAS = warm_up_record_canvas(width,height)
 end
+-- 联机状态 HUD 字体(只画英文): 返回字体文件数据, 由 load_function.lua 存进 font_game_scene_HUD_log
+-- 字号按分辨率在绘制时生成(common_game_scene_get_HUD_log_font)
+-- NotoSansSC-Medium.ttf 是从可变字体固定成 wght=500 的静态版本(LÖVE 读可变字体只会用默认的 Thin)
+function load_game_scene_HUD_log_font()
+    return love.filesystem.newFileData("asset/game_scene/common/font/NotoSansSC-Medium.ttf")
+end
 function load_game_scene_common_config()
     load_game_scene_config_char_LP()
     load_game_scene_config_char_RP()
@@ -134,8 +140,34 @@ function load_game_scene_announcer_HUD_obj()
     obj_HUD_game_scene_ease_in["LCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_ease_in["LCD"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_ease_in["state"] = "default"
-    -- HUD_log(联机状态文字, 水平居中; [2] 是文字顶部 y, 以 1600x900 为基准)
+    -- HUD_log
     obj_HUD_game_scene_log = {800,840,nil,0,1,1,0,0}
+    obj_HUD_game_scene_log["font_size"] = 17
+    obj_HUD_game_scene_log["gap"] = 36           -- 栏与栏之间的间距
+    obj_HUD_game_scene_log["label_gap"] = 6      -- "ROLLBACK"/"PING" 和数值之间的间距
+    obj_HUD_game_scene_log["outline"] = 0.75     -- 描边粗细(1600x900 下约 1px)
+    obj_HUD_game_scene_log["labels"] = {         -- 文案; *_sample 是排版用的"最宽值", 用来预留每一栏的宽度
+        connected = "CONNECTED",
+        reconnecting = "RECONNECTING",
+        timeout = "DISCONNECTED",
+        desync = "DESYNC",
+        rollback = "ROLLBACK",
+        rollback_value = "%dF",
+        rollback_sample = "99F",
+        ping = "PING",
+        ping_value = "%dms",
+        ping_none = "--",
+        ping_sample = "999ms"
+    }
+    obj_HUD_game_scene_log["status_keys"] = {
+        "connected","reconnecting","timeout","desync"
+    }
+    obj_HUD_game_scene_log["status_color"] = {
+        connected = {0.45,1.00,0.55},
+        reconnecting = {1.00,0.85,0.30},
+        timeout = {1.00,0.40,0.40},
+        desync = {1.00,0.40,0.40}
+    }
     -- HUD_timer
     obj_HUD_game_scene_timer = {780,85,nil,0,1,1,0,0}
     obj_HUD_game_scene_timer["FCT"] = {0,0,0,0,0,0,0,0}

@@ -1293,7 +1293,7 @@ function update_game_scene_HUD_overdrive_timer(obj_char,timer_obj)
     if this_function then this_function() end
 end
 -- 联机状态 HUD: 只在联机模式的 main 里显示(没有淡入淡出, 进出 main 直接显示/隐藏)
--- 这里只写三个值: text_status / text_rb / text_ping; 文案、拼字符串、排版都在 draw_functions.lua
+-- 读当前连接状态 / 回滚帧数 / 延迟, 有变化才重新拼字符串(文案在 obj["labels"], 排版/绘制在 draw_functions.lua)
 function update_game_scene_HUD_log(obj)
     if not UNILIB._global.game_mode_is_online() then
         return
@@ -1328,7 +1328,17 @@ function update_game_scene_HUD_log(obj)
     if status == "connected" and N.net ~= nil and N.net.ping_ms ~= nil then
         ping = N.net:ping_ms()
     end
+    if obj["text_status"] == status and obj["text_rb"] == rb and obj["text_ping"] == ping then
+        return
+    end
+    local labels = obj["labels"]
     obj["text_status"] = status
     obj["text_rb"] = rb
     obj["text_ping"] = ping
+    obj["text_rb_str"] = string.format(labels.rollback_value,rb)
+    if ping ~= nil then
+        obj["text_ping_str"] = string.format(labels.ping_value,ping)
+    else
+        obj["text_ping_str"] = labels.ping_none
+    end
 end
