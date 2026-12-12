@@ -1329,8 +1329,8 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
     -- draw
     obj_projectile["draw"] = function()
         local shader = shader_game_scene_brightness_contrast
-        shader:send("contrast",obj_projectile["contrast"])
-        shader:send("brightness",obj_projectile["brightness"])
+        shader:send("contrast",active_op_side_obj_char["contrast"]*1.15)
+        shader:send("brightness",-0.15)
         local switch = {
             ["ease_in"] = function()
                 local image_sprite_sheet = active_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
@@ -1428,9 +1428,6 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
     obj_projectile["hurtstop_wiggle_y"] = 0
     obj_projectile["hurtstop_wiggle_current_x"] = 0
     obj_projectile["hurtstop_wiggle_current_y"] = 0
-    -- compatibility_draw
-    obj_projectile["contrast"] = active_op_side_obj_char["contrast"]
-    obj_projectile["brightness"] = active_op_side_obj_char["brightness_const"]
     -- unique
     obj_projectile["projectile_name"] = "scapegoat"
     obj_projectile["projectile_exist_countdown"] = 240

@@ -23,7 +23,7 @@ local read_t
 local u32
 local u8
 -- 构建号: 只要改动了会影响仿真的东西就 +1, 握手时对不上会直接报错
-BUILD = 21
+BUILD = 22
 function decode(data)
     if type(data) ~= "string" or #data < 8 then
         return nil, "short"
