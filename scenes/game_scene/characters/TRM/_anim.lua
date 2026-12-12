@@ -1334,7 +1334,7 @@ function load_game_scene_anim_char_TRM_4dash_air_backdash(obj_char)
         obj_char[8] = 0
         obj_char["anchor_pos"] = {242,285}
         -- insert_VFX
-        insert_VFX_game_scene_stage_4dash_air_backdash_shockwave(obj_char,150,-400,0.75,-0.75,0.75,0)
+        insert_VFX_game_scene_stage_4dash_air_backdash_shockwave(obj_char,150,-400,0.25,-0.75,0.75,0)
         -- play_SFX
         play_obj_audio(stage_interactive_SFX_table["air_backdash"])
         -- update
@@ -1672,7 +1672,7 @@ function load_game_scene_anim_char_TRM_6dash_air_dash(obj_char)
         -- draw_correction
         obj_char[8] = 3
         -- insert_VFX
-        insert_VFX_game_scene_stage_6dash_air_dash_shockwave(obj_char,50,-430,0.75,0.75,0.75,0)
+        insert_VFX_game_scene_stage_6dash_air_dash_shockwave(obj_char,50,-430,0.25,0.75,0.75,0)
         -- play_SFX
         play_obj_audio(stage_interactive_SFX_table["air_dash"])
         -- update
