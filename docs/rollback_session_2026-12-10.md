@@ -154,13 +154,14 @@ char.velocity = {9,9} -- 换成新表 W, 副本里记的仍是 V
 ## 4. 断线重连（新流程）
 
 ```
-connected --1s 无包--> reconnecting(pending_freeze, HUD ease_in 期间仍推进但受预测上限)
-          --ease_in 播完--> 冻结, 只收包
-          --重新收到包--> connected + pending_resume(HUD ease_out 播完再恢复推进)
+connected --1s 无包--> reconnecting(冻结, 只收包)
+          --重新收到包--> connected(下一帧恢复推进)
           --7s 仍未恢复--> timeout
 ```
 
-- 新增 `network_step_capped()`：领先对方最远输入超过 `PREDICT_MAX = 9` 帧就停住等包。正常推进和 pending_freeze 期间都用它，保证任何迟到输入要回滚到的帧都在快照窗口里。
+> 2026-12-12 更新：联机状态 HUD 改成常驻文字后，去掉了 `pending_freeze` / `pending_resume` 和 `network_hud_log_is_animating`（原来用来等提示图淡入/淡出播完再冻结/恢复）。断线下一帧直接冻结，恢复下一帧直接推进。
+
+- 新增 `network_step_capped()`：领先对方最远输入超过 `PREDICT_MAX = 9` 帧就停住等包。正常推进时用它，保证任何迟到输入要回滚到的帧都在快照窗口里。
 - 恢复时**不做状态对齐**：冗余发送 / 重传补齐缺的输入，恢复推进后 `network_step` 照常回滚修正，和平时网络抖动的处理完全一样。
 - 删除：增量对齐（`resync_send_req` / `on_req` / `on_input` / `on_ack` / `pump_serve` / `network_hash_u32` / `"resyncing"` 状态）、全量重同步（`requesting_full` / `serving_full` / `replaying_full` 三个状态、`resync_send_reset_req` / `on_reset_req` / `on_reset`、`network_link_is_resyncing`、`RESYNC_FULL_BATCH`、`initial_snapshot`、`network_step` 里的 replaying 特判）。
 - 真 desync 的处理见 9.2：确认后停止对局并写报告，**不做修复**（状态里有闭包，没法序列化发给对方；从第 0 帧重放的方案决定不做）。
@@ -256,7 +257,7 @@ pwsh 里设过的环境变量会一直留在这个窗口里，测完记得清掉
 - [ ] 现在没有任何飞行道具会真正触发相杀（只有 6SP_K 替身 `clash_type ≠ 0`，但它没有 hitbox）。要让某个攻击型飞行道具能打掉替身，需要给它设非 0 的 `projectile_clash_type`（9.5）。
 - [ ] 其他飞行道具 / VFX 如果有"只在 draw 里更新、但参与判定"的字段，同样会出问题（9.6）；新写飞行道具时注意 `[5]` 等判定字段要在 update 里写。
 - [ ] desync 通知包（`DESYNC = 15`）这条路径还没被测到：测试里两边是同一帧各自确认的。
-- [ ] desync 时 HUD 显示的是"已断连"图，如果要单独的"同步错误"提示需要新做一张图，接到 `update_game_scene_HUD_log` 的 `want_sprite`。
+- [x] ~~desync 时 HUD 显示的是"已断连"图~~：联机状态 HUD 改成思源黑体（Noto Sans SC）文字绘制（2026-12-12），desync 单独显示"同步错误"，美术资产 `HUD_log.*` 已删除。
 - [ ] HUD / 播报 / UI（`obj_HUD_` / `obj_UI_` / `obj_annoucer_`）不参与回滚：预测错的那几帧触发的播报不会被撤回。
 - [ ] 没有用的 local 函数（先不动）：`main_blocks.lua` 里 8 个 `update_game_scene_*_ease_in/out_offline/online`，`input.lua` 里的 `input_fuzz_bits`。
 - [ ] 做好了但没接上的 16 个功能（保留）：`_common/_anim.lua` 11 个受击 / 防御动画，`_common/_VFX.lua` 4 个 VFX，`collision.lua` 的 `collision_projectile_clash_test`。

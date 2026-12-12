@@ -123,6 +123,13 @@ function S:handle(pkt)
         local t = protocol.read_t(pkt)
         if t and self.ping_sent and self.ping_sent.t == t then
             self.rtt = love.timer.getTime() - self.ping_sent.time
+            -- 平滑一下, HUD 显示不会每次跳
+            if self.rtt_avg == nil then
+                self.rtt_avg = self.rtt
+            else
+                self.rtt_avg = self.rtt_avg * 0.7 + self.rtt * 0.3
+            end
+            self.ping_sent = nil
         end
     end
 end
@@ -156,7 +163,9 @@ function S.new(sock, opts)
     self.peer_ack = 0
     self.last_ack_sent = -1
     self.rtt = nil
+    self.rtt_avg = nil
     self.ping_sent = nil
+    self.last_ping = nil
     self.last_recv = -10        -- 最近一次收到有效包的时间(秒), 用于断线判定
     -- 开发者断线注入: 联机 N 秒后丢掉 M 毫秒的收包(只影响本进程)
     self.drop_after = tonumber(os.getenv("NETWORK_UDP_DROP_AFTER") or "")
@@ -277,6 +286,26 @@ function S:set_latency(ms)
     self.latency = (ms or 0) / 1000
     self.out_queue = self.out_queue or {}
 end
+-- 往返延迟: 每 0.5s 发一个 PING(上一个 2s 没回就放弃重发), 收到 PONG 时更新 rtt
+function S:send_ping(now)
+    if self.ping_sent ~= nil and (now - self.ping_sent.time) < 2.0 then
+        return
+    end
+    if self.last_ping ~= nil and (now - self.last_ping) < 0.5 then
+        return
+    end
+    self.last_ping = now
+    local t = math.floor(now * 1000) % 4294967296
+    self.ping_sent = {t = t, time = now}
+    self:send_raw(protocol.pkt_ping(protocol.TYPE.PING, self:next_seq(), t))
+end
+-- 当前往返延迟(毫秒, 整数); 还没测到时返回 nil
+function S:ping_ms()
+    if self.rtt_avg == nil then
+        return nil
+    end
+    return math.floor(self.rtt_avg * 1000 + 0.5)
+end
 -- 距离最近一次收到对方包过了多久(秒)
 function S:silent_time(now)
     return (now or self.now or 0) - (self.last_recv or -10)
@@ -330,6 +359,7 @@ function S:update(time_now)
     end
     if self.state == "ready" then
         self:retransmit()
+        self:send_ping(time_now)
         local ack = self:confirmed_frame()
         self.ack_tick = (self.ack_tick or 0) + 1
         if ack ~= self.last_ack_sent or self.ack_tick >= 10 then

@@ -448,18 +448,177 @@ function draw_game_scene_act_common(obj,image_sprite_sheet)
     end
     draw_2d_image_sprite_batch(obj,image_sprite_sheet,f)
 end
+-- 联机状态 HUD 字体: 思源黑体 / Noto Sans SC(同一套字形), 按顺序找第一个存在的文件
+-- NotoSansSC-Medium.ttf 是从可变字体固定成 wght=500 的静态版本(LÖVE 读可变字体只会用默认的 Thin)
+GAME_SCENE_HUD_LOG_FONT_PATHS = {
+    "asset/game_scene/common/font/NotoSansSC-Medium.ttf",
+    "asset/game_scene/common/font/SourceHanSansSC-Medium.otf",
+    "asset/game_scene/common/font/SourceHanSansSC-Regular.otf",
+    "asset/game_scene/common/font/SourceHanSansSC-Regular.ttf"
+}
+GAME_SCENE_HUD_LOG_FONT_SIZE = 22 -- 以 1600x900 为基准的字号
+FONT_DATA_GAME_SCENE_HUD_LOG = nil
+FONT_GAME_SCENE_HUD_LOG = nil
+FONT_GAME_SCENE_HUD_LOG_PX = nil
+function load_game_scene_HUD_log_font()
+    if FONT_DATA_GAME_SCENE_HUD_LOG ~= nil then
+        return
+    end
+    for i = 1,#GAME_SCENE_HUD_LOG_FONT_PATHS do
+        local path = GAME_SCENE_HUD_LOG_FONT_PATHS[i]
+        if love.filesystem.getInfo(path) ~= nil then
+            FONT_DATA_GAME_SCENE_HUD_LOG = love.filesystem.newFileData(path)
+            return
+        end
+    end
+    print("[HUD_log] 找不到中文字体, 联机状态 HUD 退回默认字体(英文显示): " .. GAME_SCENE_HUD_LOG_FONT_PATHS[1])
+end
+-- 有中文字体才用中文文案, 否则默认字体画不出中文, 用英文
+function game_scene_HUD_log_has_cjk_font()
+    return FONT_DATA_GAME_SCENE_HUD_LOG ~= nil
+end
+-- 字号跟着窗口宽度走; 分辨率变了才重建
+function get_game_scene_HUD_log_font()
+    local px = math.max(8,math.floor(draw_resolution_correction(GAME_SCENE_HUD_LOG_FONT_SIZE) + 0.5))
+    if FONT_GAME_SCENE_HUD_LOG == nil or FONT_GAME_SCENE_HUD_LOG_PX ~= px then
+        if FONT_DATA_GAME_SCENE_HUD_LOG ~= nil then
+            FONT_GAME_SCENE_HUD_LOG = love.graphics.newFont(love.font.newRasterizer(FONT_DATA_GAME_SCENE_HUD_LOG,px))
+        else
+            FONT_GAME_SCENE_HUD_LOG = love.graphics.newFont(px)
+        end
+        FONT_GAME_SCENE_HUD_LOG_PX = px
+    end
+    return FONT_GAME_SCENE_HUD_LOG
+end
+-- 联机状态 HUD 文案(没有中文字体时用英文)
+-- *_sample 是排版用的"最宽值", 用来预留每一栏的宽度
+GAME_SCENE_HUD_LOG_LABELS_ZH = {
+    connected = "已连接",
+    reconnecting = "正在重连",
+    timeout = "已断连",
+    desync = "同步错误",
+    rollback = "回滚",
+    rollback_value = "%dF",
+    rollback_sample = "99F",
+    ping = "延迟",
+    ping_value = "%dms",
+    ping_none = "--",
+    ping_sample = "999ms"
+}
+GAME_SCENE_HUD_LOG_LABELS_EN = {
+    connected = "CONNECTED",
+    reconnecting = "RECONNECTING",
+    timeout = "DISCONNECTED",
+    desync = "DESYNC",
+    rollback = "ROLLBACK",
+    rollback_value = "%dF",
+    rollback_sample = "99F",
+    ping = "PING",
+    ping_value = "%dms",
+    ping_none = "--",
+    ping_sample = "999ms"
+}
+GAME_SCENE_HUD_LOG_STATUS_KEYS = {"connected","reconnecting","timeout","desync"}
+-- 状态文字颜色: 已连接=绿, 正在重连=黄, 已断连/同步错误=红
+GAME_SCENE_HUD_LOG_STATUS_COLOR = {
+    connected = {0.45,1.00,0.55},
+    reconnecting = {1.00,0.85,0.30},
+    timeout = {1.00,0.40,0.40},
+    desync = {1.00,0.40,0.40}
+}
+GAME_SCENE_HUD_LOG_GAP = 36        -- 栏与栏之间的间距(1600 基准)
+GAME_SCENE_HUD_LOG_LABEL_GAP = 6   -- "回滚"/"延迟" 和数值之间的间距(1600 基准)
+GAME_SCENE_HUD_LOG_OUTLINE = 0.75  -- 描边粗细(1600 基准, 1600x900 下约 1px)
+GAME_SCENE_HUD_LOG_LAYOUT = nil
+function get_game_scene_HUD_log_labels()
+    if game_scene_HUD_log_has_cjk_font() then
+        return GAME_SCENE_HUD_LOG_LABELS_ZH
+    end
+    return GAME_SCENE_HUD_LOG_LABELS_EN
+end
+-- 三栏固定排版: [状态(栏内居中)] [回滚 + 数值] [延迟 + 数值]
+-- 每栏宽度按"最宽的可能值"预留, 整组在屏幕水平居中;
+-- 数值左对齐从固定位置开始写, 状态/数字变化只影响自己那一栏, 其它栏不会跟着移动
+-- 只在字体(字号)、文案语言、窗口宽度变化时重算
+function get_game_scene_HUD_log_layout(font,labels)
+    local w = love.graphics.getWidth()
+    local layout = GAME_SCENE_HUD_LOG_LAYOUT
+    if layout ~= nil and layout.font == font and layout.labels == labels and layout.w == w then
+        return layout
+    end
+    local status_w = 0
+    for i = 1,#GAME_SCENE_HUD_LOG_STATUS_KEYS do
+        status_w = math.max(status_w,font:getWidth(labels[GAME_SCENE_HUD_LOG_STATUS_KEYS[i]]))
+    end
+    local gap = draw_resolution_correction(GAME_SCENE_HUD_LOG_GAP)
+    local label_gap = draw_resolution_correction(GAME_SCENE_HUD_LOG_LABEL_GAP)
+    local rb_label_w = font:getWidth(labels.rollback)
+    local rb_w = rb_label_w + label_gap + font:getWidth(labels.rollback_sample)
+    local ping_label_w = font:getWidth(labels.ping)
+    local ping_w = ping_label_w + label_gap + font:getWidth(labels.ping_sample)
+    local total = status_w + gap + rb_w + gap + ping_w
+    local x0 = (w - total)/2
+    local rb_x = x0 + status_w + gap
+    local ping_x = rb_x + rb_w + gap
+    -- 取整到像素, 文字不会发糊
+    layout = {
+        font = font,
+        labels = labels,
+        w = w,
+        status_x = math.floor(x0 + 0.5),
+        status_w = math.floor(status_w + 0.5),
+        rb_x = math.floor(rb_x + 0.5),
+        rb_value_x = math.floor(rb_x + rb_label_w + label_gap + 0.5),
+        ping_x = math.floor(ping_x + 0.5),
+        ping_value_x = math.floor(ping_x + ping_label_w + label_gap + 0.5)
+    }
+    GAME_SCENE_HUD_LOG_LAYOUT = layout
+    return layout
+end
+-- 带黑色描边写一段字(align 为 nil 时左对齐 print, 否则在 limit 宽度内 printf)
+function draw_game_scene_HUD_log_outlined(text,x,y,limit,align,o,r,g,b,opacity)
+    love.graphics.setColor(0,0,0,0.8*opacity)
+    if align == nil then
+        love.graphics.print(text,x - o,y)
+        love.graphics.print(text,x + o,y)
+        love.graphics.print(text,x,y - o)
+        love.graphics.print(text,x,y + o)
+        love.graphics.setColor(r,g,b,opacity)
+        love.graphics.print(text,x,y)
+    else
+        love.graphics.printf(text,x - o,y,limit,align)
+        love.graphics.printf(text,x + o,y,limit,align)
+        love.graphics.printf(text,x,y - o,limit,align)
+        love.graphics.printf(text,x,y + o,limit,align)
+        love.graphics.setColor(r,g,b,opacity)
+        love.graphics.printf(text,x,y,limit,align)
+    end
+end
+-- 屏幕中央下方: 连接状态 / 回滚帧数 / 延迟 三项分开画(文字由 update_game_scene_HUD_log 生成)
 function draw_game_scene_HUD_log()
     local obj = obj_HUD_game_scene_log
-    if obj == nil or obj[4] == 0 then
+    if obj == nil or obj[4] == 0 or obj["text_status"] == nil then
         return
     end
-    local sheet = image_sprite_sheet_game_scene_HUD_log
-    if sheet == nil then
-        return
-    end
-    sheet["sprite_batch"]:clear()
-    draw_2d_image_sprite_batch(obj,sheet,obj[8])
-    love.graphics.draw(sheet["sprite_batch"])
+    local opacity = obj[4]
+    local labels = obj["text_labels"]
+    local font = get_game_scene_HUD_log_font()
+    local layout = get_game_scene_HUD_log_layout(font,labels)
+    local y = math.floor(draw_resolution_correction(obj[2]) + 0.5)
+    local o = math.max(1,math.floor(draw_resolution_correction(GAME_SCENE_HUD_LOG_OUTLINE) + 0.5))
+    local c = GAME_SCENE_HUD_LOG_STATUS_COLOR[obj["text_status"]]
+    local prev_font = love.graphics.getFont()
+    love.graphics.setFont(font)
+    -- 连接状态(栏内居中)
+    draw_game_scene_HUD_log_outlined(obj["text_status_str"],layout.status_x,y,layout.status_w,"center",o,c[1],c[2],c[3],opacity)
+    -- 回滚帧数
+    draw_game_scene_HUD_log_outlined(labels.rollback,layout.rb_x,y,nil,nil,o,1,1,1,opacity)
+    draw_game_scene_HUD_log_outlined(obj["text_rb_str"],layout.rb_value_x,y,nil,nil,o,1,1,1,opacity)
+    -- 延迟
+    draw_game_scene_HUD_log_outlined(labels.ping,layout.ping_x,y,nil,nil,o,1,1,1,opacity)
+    draw_game_scene_HUD_log_outlined(obj["text_ping_str"],layout.ping_value_x,y,nil,nil,o,1,1,1,opacity)
+    love.graphics.setColor(1,1,1,1)
+    love.graphics.setFont(prev_font)
 end
 -- glsl_draws
 -- VFX

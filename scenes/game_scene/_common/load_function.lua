@@ -213,12 +213,8 @@ function order_load_game_scene_UI_HUD(load_order)
             )
         end,
         [4] = function()
-            -- 断线重连 HUD: sprite_batch 里 0=正在尝试重连, 1=超时断连
-            image_sprite_sheet_game_scene_HUD_log =
-            common_sprite_sheet_load(
-                "asset/game_scene/common/texture/HUD/HUD_log.json",
-                warm_up_record_image(ASSET_DATA[4]["HUD_log_sprite_batch"])
-            )
+            -- 联机状态 HUD: 不用美术资产, 只读字体文件(思源黑体); 字号按分辨率在绘制时生成
+            load_game_scene_HUD_log_font()
         end
     }
     local this_function = switch[load_order]

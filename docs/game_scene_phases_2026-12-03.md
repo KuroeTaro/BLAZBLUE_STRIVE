@@ -99,19 +99,22 @@ scenes/game_scene/dev/
 状态机（`update_game_scene_network` 内）：
 
 ```
-connected --(1s 无包)--> reconnecting --(再 7s)--> timeout --(提示 7s)--> placeholder_scene
+connected --(1s 无包)--> reconnecting --(再 7s)--> timeout --(提示 2s)--> placeholder_scene
      ^                        |
-     +---- 收到包/重同步完成 ---+
+     +--------- 收到包 ---------+
 ```
 
-- 时间参数（`session.lua`）：
+- 时间参数（`__UNILIB/_global.lua`）：
   `NETWORK_LINK_RECONNECT_AFTER = 1.0`、`NETWORK_LINK_TIMEOUT_AFTER = 7.0`、
-  `NETWORK_LINK_TIMEOUT_HOLD = 7.0`
-- `reconnecting`：冻结仿真，只收包，HUD_log 显示 0（正在尝试重连）
-- 增量对齐：`RESYNC_REQ/RESYNC_INPUT/RESYNC_ACK`，用 `used_bits` 补发对方缺失的输入
-- 增量失败：`RESYNC_RESET` 全量重同步——领先方冻结并发送 1..当前帧的输入日志，
-  落后方回到第 0 帧快照重算追平
-- `timeout`：HUD_log 显示 1（超时断连），提示停留 7s 后：
+  `NETWORK_LINK_TIMEOUT_HOLD = 2.0`
+- `reconnecting`：冻结仿真，只收包（`network_poll_only`），联机状态 HUD 显示"正在重连"（黄色）
+- 恢复：**不做状态对齐**。冻结期间两边最多只领先对方 `PREDICT_MAX`（9）帧，这几帧的快照都还在；
+  收包时靠冗余发送 / 重传补齐缺的输入，下一帧恢复推进，`network_step` 照常回滚修正（和平时网络抖动的处理一样）
+- 预测上限：正常推进走 `network_step_capped`，领先连续确认帧超过 `PREDICT_MAX` 就停住不推进，
+  但这一帧照常收发包（2026-12-12 修正：以前直接 return 不收包，两边互等 1s 后被误判成断线）
+- 已删除：增量对齐（`RESYNC_REQ/RESYNC_INPUT/RESYNC_ACK`）和全量重同步（`RESYNC_RESET`），
+  报文类型 9..14 空出不再使用；详见 `rollback_session_2026-12-10.md` 第 4 节
+- `timeout`：联机状态 HUD 显示"已断连"（红色；desync 时显示"同步错误"），提示停留 2s 后：
   - `DEV_MODE`：`update_game_scene_main_online` 调 `DEV_enter_placeholder_scene()` 进占位场景
   - 正式版：停在"已断连"提示（等新的 start_scene 接正式流程；占位场景正常玩家不进）
 
@@ -228,11 +231,15 @@ DEV_MODE=1 NETWORK_ONLINE_TEST=1 + NETWORK_UDP_*   双实例联机
 | 文件 | 作用 |
 |---|---|
 | `main.lua` | 入口；模式变量、DEV 模块加载、love.load/update/draw |
-| `scenes/_scene_config/_scene_global_config.lua` | GAME_MODE/DEV_MODE、模式常量与判定 |
-| `scenes/game_scene/_common/main_blocks.lua` | 状态钩子、仿真/表现、模式分发表 |
-| `scenes/game_scene/network/session.lua` | 帧循环、快照/回滚、哈希、断线重连、回放录制 |
-| `scenes/game_scene/network/session.lua` | 握手、输入缓冲、回滚点、重同步回调 |
-| `scenes/game_scene/network/state.lua` | 根对象登记、快照/恢复、hash |
-| `scenes/game_scene/network/protocol.lua` | 报文编解码（含 RESYNC_*） |
-| `scenes/game_scene/network/replay.lua` | 回放录制 |
+| `__UNILIB/main.lua` | UNILIB 总入口：挂 `_global`，DEV_MODE 下加载 `dev/`，再挂 `match` |
+| `__UNILIB/_global.lua` | GAME_MODE/DEV_MODE、模式常量与判定、联机参数（`NETWORK_OPTIONS`、`NETWORK_LINK_*`） |
+| `__UNILIB/dev/` | 开发者功能：测试环境变量 → GAME_MODE（`mode.lua`）、诊断、自动测试（`test/`） |
+| `scenes/game_scene/_common/main_blocks.lua` | 状态钩子、仿真/表现、模式分发表、联机状态 HUD |
+| `__UNILIB/match/main.lua` | 帧循环、快照/回滚、哈希、断线重连状态机、desync 处理 |
+| `__UNILIB/match/network/session.lua` | 握手、输入缓冲、回滚点、PING/RTT、desync 通知回调 |
+| `__UNILIB/match/network/protocol.lua` | 报文编解码（RESYNC_* 已删除，9..14 号空出） |
+| `__UNILIB/match/network/transport.lua` | UDP 传输层（LuaJIT FFI） |
+| `__UNILIB/match/state/main.lua` | 根对象图快照/恢复、判定 hash |
+| `__UNILIB/match/simulation/` | 确定性仿真：输入（`input.lua`）、事件、随机流、指令 |
+| `__UNILIB/match/replay/main.lua` | 回放录制 |
 | `scenes/placeholder_scene/` | 开发期占位场景：`blocks/` 下是 round_end / match_result 等 update_block 的沙盒 |

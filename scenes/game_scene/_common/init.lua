@@ -134,13 +134,8 @@ function load_game_scene_announcer_HUD_obj()
     obj_HUD_game_scene_ease_in["LCT"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_ease_in["LCD"] = {0,0,0,0,0,0,0,0}
     obj_HUD_game_scene_ease_in["state"] = "default"
-    -- HUD_log
-    obj_HUD_game_scene_log = {550,330,nil,0,1,1,0,0}
-    obj_HUD_game_scene_log["FCT"] = {0,0,0,0,0,0,0,0}
-    obj_HUD_game_scene_log["LCT"] = {0,0,0,0,0,0,0,0}
-    obj_HUD_game_scene_log["LCD"] = {0,0,0,0,0,0,0,0}
-    obj_HUD_game_scene_log["state"] = "off"
-    obj_HUD_game_scene_log["sprite"] = 0
+    -- HUD_log(联机状态文字, 水平居中; [2] 是文字顶部 y, 以 1600x900 为基准)
+    obj_HUD_game_scene_log = {800,840,nil,0,1,1,0,0}
     -- HUD_timer
     obj_HUD_game_scene_timer = {780,85,nil,0,1,1,0,0}
     obj_HUD_game_scene_timer["FCT"] = {0,0,0,0,0,0,0,0}

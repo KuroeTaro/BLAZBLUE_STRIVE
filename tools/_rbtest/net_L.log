@@ -1,244 +1,196 @@
-[require_queue] path __UNILIB/match/network/protocol.lua                       5.42ms
-[frame] loop 18.70ms update 13.44ms(gc 1.01ms) draw 0.35ms present 4.90ms | 最近一步 require_queue path __UNILIB/match/network/protocol.lua 5.42ms
-[require_queue] module scenes.game_scene.characters.TRM.left                   5.19ms
-[require_queue] module scenes.game_scene.characters.TRM.right                  7.17ms
-[require_queue] module scenes.game_scene.characters.TRM._anim                  5.33ms
-[require_queue] module scenes.game_scene.characters.TRM._projectile            6.55ms
-[order_load] order_load_game_scene_common[5] 4.10ms
-[thread]  2 threads/game_scene/UI_global.lua                         0.13s
-[order_load] order_load_game_scene_UI_global[1] 12.69ms
-[thread]  4 threads/game_scene/UI_HUD.lua                            0.22s
-[order_load] order_load_game_scene_UI_HUD[3] 22.88ms
-[frame] loop 25.36ms update 24.40ms(gc 1.02ms) draw 0.19ms present 0.76ms | 最近一步 order_load_game_scene_UI_HUD[3] 22.88ms
-[thread]  3 threads/game_scene/UI_act.lua                            0.48s
-[order_load] order_load_game_scene_UI_act[1] 32.50ms
-[frame] loop 35.38ms update 34.07ms(gc 1.00ms) draw 0.21ms present 1.09ms | 最近一步 order_load_game_scene_UI_act[1] 32.50ms
-[order_load] order_load_game_scene_UI_act[3] 4.25ms
-[thread]  6 threads/game_scene/projectile.lua                        0.17s
-[order_load] order_load_game_scene_projectile[1] 14.69ms
-[frame] loop 18.26ms update 16.98ms(gc 1.06ms) draw 0.26ms present 1.02ms | 最近一步 order_load_game_scene_projectile[1] 14.69ms
-[thread]  7 threads/game_scene/VFX_HUD.lua                           0.03s
-[thread]  5 threads/game_scene/UI_lets_dance.lua                     0.75s
-[order_load] order_load_game_scene_UI_lets_dance[1] 43.99ms
-[frame] loop 48.47ms update 46.34ms(gc 1.01ms) draw 0.32ms present 1.79ms | 最近一步 order_load_game_scene_UI_lets_dance[1] 43.99ms
-[thread]  8 threads/game_scene/VFX_move.lua                          0.66s
-[order_load] order_load_game_scene_VFX_move[1] 25.93ms
-[frame] loop 29.96ms update 28.93ms(gc 1.15ms) draw 0.25ms present 0.77ms | 最近一步 order_load_game_scene_VFX_move[1] 25.93ms
-[thread] 10 threads/game_scene/audio.lua                             0.04s
+[require_queue] module scenes.game_scene.characters.TRM.left                   5.21ms
+[require_queue] module scenes.game_scene.characters.TRM.right                  4.68ms
+[require_queue] module scenes.game_scene.characters.TRM._anim                  5.31ms
+[thread]  2 threads/game_scene/UI_global.lua                         0.08s
+[order_load] order_load_game_scene_UI_global[1] 13.45ms
+[frame] loop 16.84ms update 14.90ms(gc 1.01ms) draw 0.43ms present 1.50ms | 最近一步 order_load_game_scene_UI_global[1] 13.45ms
+[thread]  4 threads/game_scene/UI_HUD.lua                            0.17s
+[thread]  3 threads/game_scene/UI_act.lua                            0.30s
+[order_load] order_load_game_scene_UI_act[1] 29.44ms
+[frame] loop 31.78ms update 31.22ms(gc 1.07ms) draw 0.08ms present 0.49ms | 最近一步 order_load_game_scene_UI_act[1] 29.44ms
+[order_load] order_load_game_scene_UI_act[3] 4.11ms
+[thread]  6 threads/game_scene/projectile.lua                        0.13s
+[order_load] order_load_game_scene_UI_act[4] 4.87ms
+[thread]  7 threads/game_scene/VFX_HUD.lua                           0.02s
+[order_load] order_load_game_scene_UI_HUD[3] 15.45ms
+[frame] loop 17.72ms update 16.81ms(gc 1.01ms) draw 0.16ms present 0.74ms | 最近一步 order_load_game_scene_UI_HUD[3] 15.45ms
+[order_load] order_load_game_scene_UI_HUD[4] 9.19ms
+[order_load] order_load_game_scene_projectile[1] 12.60ms
+[thread]  5 threads/game_scene/UI_lets_dance.lua                     0.52s
+[order_load] order_load_game_scene_UI_lets_dance[1] 33.90ms
+[frame] loop 37.26ms update 35.50ms(gc 1.00ms) draw 0.22ms present 1.53ms | 最近一步 order_load_game_scene_UI_lets_dance[1] 33.90ms
+[thread]  8 threads/game_scene/VFX_move.lua                          0.40s
+[order_load] order_load_game_scene_VFX_move[1] 12.62ms
+[thread] 10 threads/game_scene/audio.lua                             0.02s
 [thread] 11 threads/game_scene/shader.lua                            0.01s
-[order_load] order_load_game_scene_VFX_move[2] 7.23ms
-[order_load] order_load_game_scene_VFX_move[3] 11.49ms
-[order_load] order_load_game_scene_VFX_move[4] 10.19ms
-[order_load] order_load_game_scene_shader[1] 6.30ms
-[order_load] order_load_game_scene_shader[2] 4.38ms
-[order_load] order_load_game_scene_shader[3] 5.29ms
-[order_load] order_load_game_scene_shader[5] 4.30ms
-[order_load] order_load_game_scene_shader[7] 7.22ms
-[thread] 12 threads/game_scene/characters/TRM_left_audio.lua         0.72s
-[order_load] order_load_game_scene_char_LP_audio[1] 10.74ms
-[order_load] order_load_game_scene_char_LP_audio[2] 6.96ms
-[order_load] order_load_game_scene_char_LP_audio[3] 11.06ms
-[order_load] order_load_game_scene_char_LP_audio[4] 7.87ms
-[order_load] order_load_game_scene_char_LP_audio[5] 9.36ms
-[order_load] order_load_game_scene_char_LP_audio[6] 5.40ms
-[order_load] order_load_game_scene_char_LP_audio[7] 7.43ms
-[order_load] order_load_game_scene_char_LP_audio[8] 6.65ms
-[order_load] order_load_game_scene_char_LP_audio[10] 18.34ms
-[frame] loop 23.33ms update 20.80ms(gc 1.11ms) draw 0.73ms present 1.78ms | 最近一步 order_load_game_scene_char_LP_audio[10] 18.34ms
-[thread]  9 threads/game_scene/VFX_burst_overdrive_RC_UA.lua         2.33s
-[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[1] 51.91ms
-[frame] loop 55.23ms update 53.82ms(gc 1.00ms) draw 0.38ms present 1.02ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[1] 51.91ms
-[thread] 14 threads/game_scene/characters/TRM_left_shader.lua        0.06s
-[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[2] 69.45ms
-[frame] loop 71.28ms update 70.89ms(gc 1.05ms) draw 0.05ms present 0.33ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[2] 69.45ms
-[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[3] 47.51ms
-[frame] loop 49.87ms update 49.22ms(gc 1.01ms) draw 0.12ms present 0.53ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[3] 47.51ms
-[order_load] order_load_game_scene_char_LP_shader[2] 5.17ms
-[order_load] order_load_game_scene_char_LP_shader[3] 8.18ms
-[thread] 15 threads/game_scene/characters/TRM_right_audio.lua        0.82s
-[order_load] order_load_game_scene_char_RP_audio[2] 5.60ms
-[order_load] order_load_game_scene_char_RP_audio[3] 6.79ms
-[order_load] order_load_game_scene_char_RP_audio[4] 5.49ms
-[order_load] order_load_game_scene_char_RP_audio[5] 8.62ms
-[order_load] order_load_game_scene_char_RP_audio[6] 6.01ms
-[order_load] order_load_game_scene_char_RP_audio[8] 10.29ms
-[order_load] order_load_game_scene_char_RP_audio[9] 5.11ms
-[order_load] order_load_game_scene_char_RP_audio[10] 8.84ms
-[thread] 13 threads/game_scene/characters/TRM_left_texture.lua       2.97s
-[order_load] order_load_game_scene_char_LP_frames[1] 14.99ms
-[frame] loop 22.39ms update 19.84ms(gc 1.05ms) draw 0.46ms present 2.08ms | 最近一步 order_load_game_scene_char_LP_frames[1] 14.99ms
-[thread] 17 threads/game_scene/characters/TRM_right_shader.lua       0.04s
-[order_load] order_load_game_scene_char_LP_frames[2] 20.74ms
-[frame] loop 23.32ms update 22.54ms(gc 1.01ms) draw 0.17ms present 0.62ms | 最近一步 order_load_game_scene_char_LP_frames[2] 20.74ms
-[order_load] order_load_game_scene_char_LP_frames[3] 6.95ms
-[order_load] order_load_game_scene_char_LP_frames[4] 8.58ms
-[order_load] order_load_game_scene_char_LP_frames[5] 9.03ms
-[order_load] order_load_game_scene_char_LP_frames[6] 5.90ms
-[order_load] order_load_game_scene_char_LP_frames[7] 8.56ms
-[order_load] order_load_game_scene_char_LP_frames[8] 13.01ms
-[order_load] order_load_game_scene_char_LP_frames[9] 4.10ms
-[order_load] order_load_game_scene_char_LP_frames[10] 14.01ms
-[frame] loop 17.18ms update 16.19ms(gc 1.01ms) draw 0.20ms present 0.79ms | 最近一步 order_load_game_scene_char_LP_frames[10] 14.01ms
-[order_load] order_load_game_scene_char_LP_frames[11] 10.72ms
-[order_load] order_load_game_scene_char_LP_frames[12] 5.21ms
-[order_load] order_load_game_scene_char_LP_frames[13] 8.09ms
-[order_load] order_load_game_scene_char_LP_frames[14] 13.20ms
-[frame] loop 16.17ms update 15.16ms(gc 1.01ms) draw 0.14ms present 0.87ms | 最近一步 order_load_game_scene_char_LP_frames[14] 13.20ms
-[order_load] order_load_game_scene_char_LP_frames[15] 9.73ms
-[order_load] order_load_game_scene_char_LP_frames[16] 13.69ms
-[frame] loop 20.35ms update 18.14ms(gc 1.13ms) draw 0.52ms present 1.68ms | 最近一步 order_load_game_scene_char_LP_frames[16] 13.69ms
-[order_load] order_load_game_scene_char_LP_frames[17] 14.85ms
-[frame] loop 24.93ms update 22.42ms(gc 5.44ms) draw 0.44ms present 2.07ms | 最近一步 order_load_game_scene_char_LP_frames[17] 14.85ms
-[order_load] order_load_game_scene_char_LP_frames[18] 14.35ms
-[frame] loop 16.89ms update 16.35ms(gc 1.16ms) draw 0.07ms present 0.46ms | 最近一步 order_load_game_scene_char_LP_frames[18] 14.35ms
-[order_load] order_load_game_scene_char_LP_frames[20] 8.28ms
-[thread] 18 threads/game_scene/stage/alpha_audio.lua                 0.66s
-[order_load] order_load_game_scene_char_LP_frames[21] 9.65ms
-[order_load] order_load_game_scene_char_LP_frames[22] 18.39ms
-[frame] loop 23.01ms update 21.77ms(gc 1.02ms) draw 0.27ms present 0.96ms | 最近一步 order_load_game_scene_char_LP_frames[22] 18.39ms
-[order_load] order_load_game_scene_char_LP_frames[23] 18.28ms
-[frame] loop 20.35ms update 19.83ms(gc 1.00ms) draw 0.10ms present 0.42ms | 最近一步 order_load_game_scene_char_LP_frames[23] 18.28ms
-[order_load] order_load_game_scene_char_LP_frames[24] 21.84ms
-[frame] loop 25.62ms update 24.41ms(gc 1.01ms) draw 0.23ms present 0.98ms | 最近一步 order_load_game_scene_char_LP_frames[24] 21.84ms
-[order_load] order_load_game_scene_char_LP_frames[25] 6.83ms
-[order_load] order_load_game_scene_char_LP_frames[27] 7.01ms
-[order_load] order_load_game_scene_char_LP_frames[28] 22.06ms
-[frame] loop 26.06ms update 24.25ms(gc 1.01ms) draw 0.32ms present 1.49ms | 最近一步 order_load_game_scene_char_LP_frames[28] 22.06ms
-[order_load] order_load_game_scene_char_LP_frames[30] 24.93ms
-[frame] loop 29.81ms update 27.41ms(gc 1.18ms) draw 0.26ms present 2.13ms | 最近一步 order_load_game_scene_char_LP_frames[30] 24.93ms
-[order_load] order_load_game_scene_char_LP_frames[33] 18.36ms
-[frame] loop 21.92ms update 20.74ms(gc 1.02ms) draw 0.26ms present 0.91ms | 最近一步 order_load_game_scene_char_LP_frames[33] 18.36ms
-[order_load] order_load_game_scene_char_LP_frames[34] 7.96ms
-[order_load] order_load_game_scene_char_LP_frames[36] 18.23ms
-[frame] loop 21.40ms update 20.33ms(gc 1.02ms) draw 0.18ms present 0.89ms | 最近一步 order_load_game_scene_char_LP_frames[36] 18.23ms
-[order_load] order_load_game_scene_char_RP_shader[3] 5.48ms
-[order_load] order_load_game_scene_stage_audio[1] 10.04ms
-[order_load] order_load_game_scene_stage_audio[2] 12.42ms
-[frame] loop 17.81ms update 15.59ms(gc 1.23ms) draw 0.42ms present 1.80ms | 最近一步 order_load_game_scene_stage_audio[2] 12.42ms
-[order_load] order_load_game_scene_stage_audio[3] 37.39ms
-[frame] loop 43.36ms update 40.15ms(gc 1.08ms) draw 0.52ms present 2.69ms | 最近一步 order_load_game_scene_stage_audio[3] 37.39ms
-[thread] 19 threads/game_scene/stage/alpha.lua                       1.44s
-[order_load] order_load_game_scene_stage_frames[1] 102.03ms
-[frame] loop 113.64ms update 108.70ms(gc 1.04ms) draw 0.56ms present 4.37ms | 最近一步 order_load_game_scene_stage_frames[1] 102.03ms
-[order_load] order_load_game_scene_stage_frames[2] 28.60ms
-[frame] loop 34.72ms update 31.09ms(gc 1.03ms) draw 0.89ms present 2.73ms | 最近一步 order_load_game_scene_stage_frames[2] 28.60ms
-[order_load] order_load_game_scene_stage_frames[3] 13.23ms
-[frame] loop 17.01ms update 16.04ms(gc 1.24ms) draw 0.31ms present 0.65ms | 最近一步 order_load_game_scene_stage_frames[3] 13.23ms
-[thread] 16 threads/game_scene/characters/TRM_right_texture.lua      3.27s
-[order_load] order_load_game_scene_char_RP_frames[1] 4.27ms
-[order_load] order_load_game_scene_char_RP_frames[2] 6.31ms
-[order_load] order_load_game_scene_char_RP_frames[3] 6.41ms
-[order_load] order_load_game_scene_char_RP_frames[4] 9.05ms
-[order_load] order_load_game_scene_char_RP_frames[5] 4.43ms
-[order_load] order_load_game_scene_char_RP_frames[7] 4.93ms
-[order_load] order_load_game_scene_char_RP_frames[8] 8.77ms
-[order_load] order_load_game_scene_char_RP_frames[10] 7.99ms
-[order_load] order_load_game_scene_char_RP_frames[11] 5.38ms
-[order_load] order_load_game_scene_char_RP_frames[13] 4.84ms
-[order_load] order_load_game_scene_char_RP_frames[14] 5.66ms
-[order_load] order_load_game_scene_char_RP_frames[15] 4.68ms
-[order_load] order_load_game_scene_char_RP_frames[17] 5.68ms
-[order_load] order_load_game_scene_char_RP_frames[18] 14.27ms
-[frame] loop 19.45ms update 17.10ms(gc 1.01ms) draw 0.60ms present 1.75ms | 最近一步 order_load_game_scene_char_RP_frames[18] 14.27ms
-[order_load] order_load_game_scene_char_RP_frames[20] 4.64ms
-[order_load] order_load_game_scene_char_RP_frames[21] 4.44ms
-[order_load] order_load_game_scene_char_RP_frames[22] 6.31ms
-[order_load] order_load_game_scene_char_RP_frames[23] 6.74ms
-[order_load] order_load_game_scene_char_RP_frames[24] 8.82ms
-[order_load] order_load_game_scene_char_RP_frames[27] 4.60ms
-[order_load] order_load_game_scene_char_RP_frames[28] 7.66ms
-[order_load] order_load_game_scene_char_RP_frames[30] 9.07ms
-[order_load] order_load_game_scene_char_RP_frames[33] 5.44ms
-[order_load] order_load_game_scene_char_RP_frames[36] 6.73ms
-[order_load] 全部加载完成,order_load 合计 1378.07ms
-[order_load]   order_load_game_scene_char_LP_frames               394.33ms  39 步
-[order_load]   order_load_game_scene_char_RP_frames               180.46ms  39 步
-[order_load]   order_load_game_scene_VFX_burst_overdrive_RC_UA    168.87ms  3 步
-[order_load]   order_load_game_scene_stage_frames                 144.26ms  4 步
-[order_load]   order_load_game_scene_char_LP_audio                 88.05ms  12 步
-[order_load]   order_load_game_scene_char_RP_audio                 64.48ms  12 步
-[order_load]   order_load_game_scene_stage_audio                   59.85ms  3 步
-[order_load]   order_load_game_scene_VFX_move                      54.84ms  4 步
-[order_load]   order_load_game_scene_UI_lets_dance                 43.99ms  1 步
-[order_load]   order_load_game_scene_UI_act                        43.08ms  4 步
-[order_load]   order_load_game_scene_shader                        41.74ms  9 步
-[order_load]   order_load_game_scene_UI_HUD                        27.93ms  4 步
-[order_load]   order_load_game_scene_char_LP_shader                15.83ms  3 步
-[order_load]   order_load_game_scene_projectile                    14.69ms  1 步
-[order_load]   order_load_game_scene_UI_global                     12.69ms  1 步
-[order_load]   order_load_game_scene_common                        11.06ms  8 步
-[order_load]   order_load_game_scene_char_RP_shader                10.44ms  3 步
-[order_load]   order_load_game_scene_audio                          1.06ms  1 步
-[order_load]   order_load_game_scene_VFX_HUD                        0.36ms  1 步
-[order_load]   order_load_game_scene_stage_shader                   0.06ms  1 步
-[frame] loop 16.06ms update 15.65ms(gc 1.04ms) draw 0.11ms present 0.30ms | 最近一步 order_load_game_scene_char_RP_frames[39] 0.94ms
+[order_load] order_load_game_scene_VFX_move[2] 7.84ms
+[order_load] order_load_game_scene_VFX_move[3] 6.75ms
+[order_load] order_load_game_scene_VFX_move[4] 5.54ms
+[order_load] order_load_game_scene_shader[7] 4.63ms
+[thread] 12 threads/game_scene/characters/TRM_left_audio.lua         0.57s
+[order_load] order_load_game_scene_char_LP_audio[1] 8.09ms
+[order_load] order_load_game_scene_char_LP_audio[2] 4.26ms
+[order_load] order_load_game_scene_char_LP_audio[3] 5.28ms
+[order_load] order_load_game_scene_char_LP_audio[4] 4.94ms
+[order_load] order_load_game_scene_char_LP_audio[5] 9.67ms
+[order_load] order_load_game_scene_char_LP_audio[6] 5.56ms
+[order_load] order_load_game_scene_char_LP_audio[7] 4.84ms
+[order_load] order_load_game_scene_char_LP_audio[8] 7.75ms
+[order_load] order_load_game_scene_char_LP_audio[9] 4.14ms
+[order_load] order_load_game_scene_char_LP_audio[10] 10.55ms
+[thread]  9 threads/game_scene/VFX_burst_overdrive_RC_UA.lua         1.58s
+[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[1] 30.77ms
+[frame] loop 32.73ms update 32.37ms(gc 1.01ms) draw 0.06ms present 0.30ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[1] 30.77ms
+[thread] 14 threads/game_scene/characters/TRM_left_shader.lua        0.04s
+[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[2] 71.48ms
+[frame] loop 74.76ms update 73.47ms(gc 1.01ms) draw 0.27ms present 1.01ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[2] 71.48ms
+[order_load] order_load_game_scene_VFX_burst_overdrive_RC_UA[3] 38.85ms
+[frame] loop 41.02ms update 40.46ms(gc 1.08ms) draw 0.08ms present 0.46ms | 最近一步 order_load_game_scene_VFX_burst_overdrive_RC_UA[3] 38.85ms
+[order_load] order_load_game_scene_char_LP_shader[2] 4.13ms
+[thread] 15 threads/game_scene/characters/TRM_right_audio.lua        0.59s
+[order_load] order_load_game_scene_char_RP_audio[4] 4.73ms
+[order_load] order_load_game_scene_char_RP_audio[5] 6.85ms
+[order_load] order_load_game_scene_char_RP_audio[7] 4.54ms
+[order_load] order_load_game_scene_char_RP_audio[8] 6.82ms
+[order_load] order_load_game_scene_char_RP_audio[10] 8.87ms
+[thread] 13 threads/game_scene/characters/TRM_left_texture.lua       1.83s
+[order_load] order_load_game_scene_char_LP_frames[1] 5.66ms
+[thread] 17 threads/game_scene/characters/TRM_right_shader.lua       0.02s
+[order_load] order_load_game_scene_char_LP_frames[2] 6.07ms
+[order_load] order_load_game_scene_char_LP_frames[3] 6.36ms
+[order_load] order_load_game_scene_char_LP_frames[4] 7.64ms
+[order_load] order_load_game_scene_char_LP_frames[5] 4.90ms
+[order_load] order_load_game_scene_char_LP_frames[6] 4.53ms
+[order_load] order_load_game_scene_char_LP_frames[8] 9.45ms
+[order_load] order_load_game_scene_char_LP_frames[10] 6.91ms
+[order_load] order_load_game_scene_char_LP_frames[11] 6.83ms
+[order_load] order_load_game_scene_char_LP_frames[13] 6.54ms
+[thread] 18 threads/game_scene/stage/alpha_audio.lua                 0.42s
+[order_load] order_load_game_scene_char_LP_frames[14] 11.20ms
+[order_load] order_load_game_scene_char_LP_frames[15] 5.70ms
+[order_load] order_load_game_scene_char_LP_frames[16] 5.95ms
+[order_load] order_load_game_scene_char_LP_frames[17] 12.12ms
+[order_load] order_load_game_scene_char_LP_frames[18] 11.04ms
+[order_load] order_load_game_scene_char_LP_frames[20] 5.74ms
+[order_load] order_load_game_scene_char_LP_frames[21] 5.63ms
+[order_load] order_load_game_scene_char_LP_frames[22] 14.94ms
+[frame] loop 16.99ms update 16.59ms(gc 1.05ms) draw 0.06ms present 0.34ms | 最近一步 order_load_game_scene_char_LP_frames[22] 14.94ms
+[order_load] order_load_game_scene_char_LP_frames[23] 13.09ms
+[order_load] order_load_game_scene_char_LP_frames[24] 11.96ms
+[order_load] order_load_game_scene_char_LP_frames[25] 5.72ms
+[order_load] order_load_game_scene_char_LP_frames[26] 4.32ms
+[order_load] order_load_game_scene_char_LP_frames[27] 9.38ms
+[order_load] order_load_game_scene_char_LP_frames[28] 18.30ms
+[frame] loop 21.45ms update 20.26ms(gc 1.01ms) draw 0.18ms present 0.99ms | 最近一步 order_load_game_scene_char_LP_frames[28] 18.30ms
+[order_load] order_load_game_scene_char_LP_frames[30] 14.96ms
+[frame] loop 17.55ms update 16.79ms(gc 1.01ms) draw 0.09ms present 0.67ms | 最近一步 order_load_game_scene_char_LP_frames[30] 14.96ms
+[order_load] order_load_game_scene_char_LP_frames[33] 11.86ms
+[order_load] order_load_game_scene_char_LP_frames[34] 8.35ms
+[order_load] order_load_game_scene_char_LP_frames[36] 15.46ms
+[frame] loop 18.30ms update 17.52ms(gc 1.02ms) draw 0.11ms present 0.67ms | 最近一步 order_load_game_scene_char_LP_frames[36] 15.46ms
+[order_load] order_load_game_scene_stage_audio[1] 5.48ms
+[order_load] order_load_game_scene_stage_audio[2] 7.56ms
+[order_load] order_load_game_scene_stage_audio[3] 30.04ms
+[frame] loop 34.35ms update 32.42ms(gc 1.00ms) draw 0.43ms present 1.49ms | 最近一步 order_load_game_scene_stage_audio[3] 30.04ms
+[thread] 19 threads/game_scene/stage/alpha.lua                       1.03s
+[order_load] order_load_game_scene_stage_frames[1] 63.84ms
+[frame] loop 68.27ms update 67.29ms(gc 1.06ms) draw 0.17ms present 0.79ms | 最近一步 order_load_game_scene_stage_frames[1] 63.84ms
+[order_load] order_load_game_scene_stage_frames[2] 23.75ms
+[frame] loop 26.43ms update 25.55ms(gc 1.00ms) draw 0.12ms present 0.76ms | 最近一步 order_load_game_scene_stage_frames[2] 23.75ms
+[order_load] order_load_game_scene_stage_frames[3] 7.95ms
+[thread] 16 threads/game_scene/characters/TRM_right_texture.lua      1.92s
+[order_load] order_load_game_scene_char_RP_frames[1] 4.50ms
+[order_load] order_load_game_scene_char_RP_frames[2] 5.22ms
+[order_load] order_load_game_scene_char_RP_frames[4] 4.32ms
+[order_load] order_load_game_scene_char_RP_frames[8] 5.14ms
+[order_load] order_load_game_scene_char_RP_frames[14] 4.38ms
+[order_load] order_load_game_scene_char_RP_frames[18] 4.44ms
+[order_load] order_load_game_scene_char_RP_frames[22] 5.11ms
+[order_load] order_load_game_scene_char_RP_frames[23] 5.87ms
+[order_load] order_load_game_scene_char_RP_frames[24] 6.20ms
+[order_load] order_load_game_scene_char_RP_frames[27] 4.25ms
+[order_load] order_load_game_scene_char_RP_frames[28] 8.05ms
+[order_load] order_load_game_scene_char_RP_frames[30] 7.39ms
+[order_load] order_load_game_scene_char_RP_frames[33] 5.27ms
+[order_load] order_load_game_scene_char_RP_frames[34] 5.39ms
+[order_load] order_load_game_scene_char_RP_frames[36] 5.21ms
+[order_load] 全部加载完成,order_load 合计 994.60ms
+[order_load]   order_load_game_scene_char_LP_frames               265.85ms  39 步
+[order_load]   order_load_game_scene_VFX_burst_overdrive_RC_UA    141.10ms  3 步
+[order_load]   order_load_game_scene_char_RP_frames               124.20ms  39 步
+[order_load]   order_load_game_scene_stage_frames                  95.60ms  4 步
+[order_load]   order_load_game_scene_char_LP_audio                 66.34ms  12 步
+[order_load]   order_load_game_scene_char_RP_audio                 47.50ms  12 步
+[order_load]   order_load_game_scene_stage_audio                   43.09ms  3 步
+[order_load]   order_load_game_scene_UI_act                        40.46ms  4 步
+[order_load]   order_load_game_scene_UI_lets_dance                 33.90ms  1 步
+[order_load]   order_load_game_scene_VFX_move                      32.75ms  4 步
+[order_load]   order_load_game_scene_UI_HUD                        28.06ms  4 步
+[order_load]   order_load_game_scene_shader                        26.09ms  9 步
+[order_load]   order_load_game_scene_UI_global                     13.45ms  1 步
+[order_load]   order_load_game_scene_projectile                    12.60ms  1 步
+[order_load]   order_load_game_scene_char_LP_shader                10.88ms  3 步
+[order_load]   order_load_game_scene_common                         7.08ms  8 步
+[order_load]   order_load_game_scene_char_RP_shader                 4.27ms  3 步
+[order_load]   order_load_game_scene_audio                          0.69ms  1 步
+[order_load]   order_load_game_scene_VFX_HUD                        0.69ms  1 步
+[order_load]   order_load_game_scene_stage_shader                   0.01ms  1 步
 [scene] UNILIB._global.GAME_MODE=3
 [network] udp bind=127.0.0.1:28961 peer=127.0.0.1:28962 side=L session=00001234
 [network] input match=L local=L controllerL=nil controllerR=network
-[network] graph snapshot: tables=200 fields=1541 anim_globals=28
-    obj_char_game_scene_char_RP.VFX_black_overlay_table              tables=21 fields=93
-    obj_char_game_scene_char_RP.VFX_common_back_table                tables=7 fields=71
-    obj_char_game_scene_char_RP.shot_sys_at_the_ready_ban_state      tables=1 fields=30
+[network] graph snapshot: tables=176 fields=1366 anim_globals=28
     obj_char_game_scene_char_LP.shot_sys_at_the_ready_ban_state      tables=1 fields=30
+    obj_char_game_scene_char_RP.shot_sys_at_the_ready_ban_state      tables=1 fields=30
     obj_char_game_scene_char_RP.input_sys_cache_negative_edge        tables=1 fields=20
+    INPUT_SYS_CURRENT_COMMAND_STATE.R                                tables=1 fields=20
     obj_char_game_scene_char_RP.input_sys_cache                      tables=1 fields=20
     INPUT_SYS_CURRENT_COMMAND_STATE.L                                tables=1 fields=20
-    INPUT_SYS_CURRENT_COMMAND_STATE.R                                tables=1 fields=20
-    obj_char_game_scene_char_LP.input_sys_cache                      tables=1 fields=20
     obj_char_game_scene_char_LP.input_sys_cache_negative_edge        tables=1 fields=20
-[frame] loop 16.34ms update 15.16ms(gc 1.00ms) draw 0.72ms present 0.46ms
-[net] conf=130 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=190 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=250 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=310 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=370 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=430 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=490 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[net] conf=550 rb=0 fail=0 desync=0 maxdist=0 hskip=0 cskip=0
-[draw] 4.81ms SpriteBatch 1800x280 纹理:加载流程外建的 shader:默认 blend:alpha 目标:canvas
-[frame] loop 118.56ms update 2.40ms(gc 1.01ms) draw 115.96ms present 0.21ms
-[net] conf=610 rb=1 fail=0 desync=0 maxdist=1 hskip=0 cskip=0
-[net] conf=670 rb=4 fail=0 desync=0 maxdist=1 hskip=0 cskip=0
+    INPUT_SYS_CURRENT_COMMAND.L                                      tables=1 fields=20
+    obj_char_game_scene_char_LP.input_sys_cache                      tables=1 fields=20
+    INPUT_SYS_CURRENT_COMMAND.R                                      tables=1 fields=20
+[net] conf=122 rb=21 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=182 rb=33 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=242 rb=47 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=302 rb=58 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=362 rb=69 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=422 rb=81 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=482 rb=90 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=542 rb=102 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=602 rb=110 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
+[net] conf=662 rb=125 fail=0 desync=0 maxdist=8 hskip=0 cskip=0
 [net] 开发者断线注入: 3.00s
-[net] 1s 无包: 显示 RECONNECTING, 等 ease_in 播完再冻结
-[net] HUD ease_in 完成, 冻结仿真
-[net] 对方恢复: 帧 690, 对方最远输入 683, 恢复后回滚修正
-[net] HUD ease_out 完成, 恢复仿真
-[net] conf=727 rb=10 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=787 rb=20 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=846 rb=31 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[frame] loop 18.24ms update 13.20ms(gc 1.01ms) draw 3.70ms present 1.33ms
-[frame] loop 16.10ms update 8.56ms(gc 3.33ms) draw 6.26ms present 1.27ms
-[net] conf=907 rb=44 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=966 rb=56 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[frame] loop 17.67ms update 13.28ms(gc 1.12ms) draw 2.80ms present 1.57ms
-[frame] loop 18.56ms update 14.35ms(gc 1.01ms) draw 3.02ms present 1.19ms
-[frame] loop 18.97ms update 14.86ms(gc 1.16ms) draw 2.82ms present 1.25ms
-[net] conf=1026 rb=65 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[frame] loop 20.98ms update 16.26ms(gc 1.11ms) draw 3.02ms present 1.68ms
-[frame] loop 22.67ms update 18.44ms(gc 1.01ms) draw 2.98ms present 1.25ms
-[net] conf=1086 rb=77 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1146 rb=89 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1206 rb=101 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1265 rb=113 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1326 rb=125 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1386 rb=135 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1446 rb=145 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1506 rb=157 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1565 rb=170 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1626 rb=181 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1686 rb=190 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1746 rb=201 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1806 rb=212 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1865 rb=224 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1925 rb=234 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=1986 rb=245 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2046 rb=259 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2106 rb=268 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2166 rb=280 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2226 rb=289 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2286 rb=299 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
-[net] conf=2346 rb=313 fail=0 desync=0 maxdist=10 hskip=0 cskip=0
+[net] 1s 无包: 显示 RECONNECTING, 冻结仿真
+[net] 对方恢复: 帧 687, 对方最远输入 685, 下一帧恢复推进并回滚修正
+[frame] loop 22.46ms update 21.06ms(gc 1.00ms) draw 0.96ms present 0.44ms
+[net] conf=728 rb=132 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=788 rb=142 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=848 rb=154 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=908 rb=166 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=968 rb=178 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1028 rb=188 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1088 rb=200 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1148 rb=212 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1208 rb=223 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1268 rb=236 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1328 rb=247 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1388 rb=257 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1448 rb=267 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1508 rb=280 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1568 rb=293 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1628 rb=304 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1688 rb=313 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1748 rb=323 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1808 rb=334 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1868 rb=347 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1928 rb=356 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=1988 rb=368 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=2048 rb=381 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=2108 rb=391 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=2168 rb=402 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=2228 rb=412 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=2288 rb=421 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
+[net] conf=2348 rb=435 fail=0 desync=0 maxdist=9 hskip=0 cskip=0
 [fuzz] coverage=27
-[fuzz] side=L frames=2400 sent=2402 recv=35011 bad=0 rollbacks=321 dropped=0 dup=0
-[fuzz] rollbacks=321 fail=0 desync=0 maxdist=10
+[fuzz] side=L frames=2400 sent=2404 recv=37562 bad=0 rollbacks=443 dropped=0 dup=0
+[fuzz] rollbacks=443 fail=0 desync=0 maxdist=9

@@ -229,7 +229,8 @@ function input_sample_local(side,frame)
         UNILIB._global.SIMULATION.input[side][frame] = bits
         return bits
     end
-    if UNILIB._global.MATCH.NETWORK_OPTIONS.bot ~= nil then
+    -- bot 是布尔值(NETWORK_UDP_BOT=1 才为 true); 以前写成 ~= nil, false 也会进来, 联机时键盘/手柄输入永远不生效
+    if UNILIB._global.MATCH.NETWORK_OPTIONS.bot then
         local bits = input_bot_bits(side,frame)
         UNILIB._global.SIMULATION.input[side][frame] = bits
         return bits

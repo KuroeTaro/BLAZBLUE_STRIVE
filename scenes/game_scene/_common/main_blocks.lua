@@ -86,7 +86,6 @@ local function update_game_scene_round_black_solid_ease_in_offline()
     )
     then
         SCENE_TIMER = 0
-        reset_game_scene_HUD_log_connected()
         current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
@@ -107,7 +106,6 @@ local function update_game_scene_round_black_solid_ease_in_online()
     )
     then
         SCENE_TIMER = 0
-        reset_game_scene_HUD_log_connected()
         current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
@@ -201,7 +199,6 @@ local function update_game_scene_round_annoucer_ease_in_offline()
     elseif SCENE_TIMER == 180 then
         SCENE_TIMER = 0
         -- 改变char_LP RP的状态到可运行
-        reset_game_scene_HUD_log_connected()
         current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
@@ -293,7 +290,6 @@ local function update_game_scene_round_annoucer_ease_in_online()
     elseif SCENE_TIMER == 180 then
         SCENE_TIMER = 0
         -- 改变char_LP RP的状态到可运行
-        reset_game_scene_HUD_log_connected()
         current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
@@ -1296,88 +1292,57 @@ function update_game_scene_HUD_overdrive_timer(obj_char,timer_obj)
     local this_function = switch[timer_obj["state"]]
     if this_function then this_function() end
 end
+-- 联机状态 HUD: 只在联机模式的 main 里显示(没有淡入淡出, 进出 main 直接显示/隐藏)
+-- 读当前连接状态 / 回滚帧数 / 延迟, 有变化才重新拼字符串
+-- 三项分开存, 由 draw_game_scene_HUD_log 各画在固定位置(文案/颜色/排版在 draw_functions.lua)
 function update_game_scene_HUD_log(obj)
     if not UNILIB._global.game_mode_is_online() then
         return
     end
-    -- 目标: 只在 main 显示; connected 隐藏, reconnecting/重同步显示 0, timeout 显示 1
-    local target = "connected"
+    if current_update_block ~= update_game_scene_main then
+        obj[4] = 0
+        return
+    end
+    obj[4] = 1
     local link = UNILIB._global.MATCH.NETWORK_LINK
-    if current_update_block == update_game_scene_main and link ~= nil then
+    local N = UNILIB._global.NETWORK
+    local now = love.timer.getTime()
+    local status = "connected"
+    if link ~= nil then
         if link.state == "timeout" then
-            target = "disconnected"
-        elseif link.state ~= "connected" then
-            target = "connecting"
-        end
-    end
-    local anim_in = anim_UI_point_linear_game_scene_common_ease_in_opacity_0_1
-    local anim_out = anim_UI_point_linear_game_scene_common_ease_out_opacity_1_0
-    local want_sprite = 0
-    if target == "disconnected" then
-        want_sprite = 1
-    end
-    local state = obj["state"]
-    if state == "off" then
-        obj["animating"] = false
-        if target ~= "connected" then
-            obj[8] = want_sprite
-            init_point_linear_anim_with(obj,anim_in)
-            obj["state"] = "ease_in"
-            obj["animating"] = true
-        end
-        return
-    end
-    if state == "ease_in" then
-        point_linear_animator(obj,anim_in)
-        if get_point_linear_anim_end_state(obj,anim_in) then
-            obj[4] = 1
-            obj["animating"] = false
-            if target == "connected" or (target == "disconnected" and obj[8] ~= 1)
-            or (target == "connecting" and obj[8] ~= 0) then
-                init_point_linear_anim_with(obj,anim_out)
-                obj["state"] = "ease_out"
-                obj["animating"] = true
+            if link.reason == "desync" then
+                status = "desync"
             else
-                obj["state"] = "on"
+                status = "timeout"
             end
-        end
-        return
-    end
-    if state == "on" then
-        obj["animating"] = false
-        if target == "connected" or (target == "disconnected" and obj[8] ~= 1)
-        or (target == "connecting" and obj[8] ~= 0) then
-            init_point_linear_anim_with(obj,anim_out)
-            obj["state"] = "ease_out"
-            obj["animating"] = true
-        end
-        return
-    end
-    if state == "ease_out" then
-        point_linear_animator(obj,anim_out)
-        if get_point_linear_anim_end_state(obj,anim_out) then
-            obj[4] = 0
-            obj["animating"] = false
-            obj["state"] = "off"
-            if target ~= "connected" then
-                obj[8] = want_sprite
-                init_point_linear_anim_with(obj,anim_in)
-                obj["state"] = "ease_in"
-                obj["animating"] = true
-            end
+        elseif link.state ~= "connected" then
+            status = "reconnecting"
         end
     end
-end
--- 每次 round 切入 main 之前调用: 强制回到 connected(隐藏)
-function reset_game_scene_HUD_log_connected()
-    local obj = obj_HUD_game_scene_log
-    if obj == nil then
+    -- 回滚帧数: 最近 1s 内的峰值(每帧都在变, 直接显示会闪)
+    local rb = 0
+    if N.rb_peak_at ~= nil and (now - N.rb_peak_at) <= 1.0 then
+        rb = N.rb_peak or 0
+    end
+    -- 延迟: 往返延迟(RTT); 断线时没有意义, 显示 --
+    local ping = nil
+    if status == "connected" and N.net ~= nil and N.net.ping_ms ~= nil then
+        ping = N.net:ping_ms()
+    end
+    local labels = get_game_scene_HUD_log_labels()
+    if obj["text_status"] == status and obj["text_rb"] == rb
+    and obj["text_ping"] == ping and obj["text_labels"] == labels then
         return
     end
-    obj[4] = 0
-    obj[8] = 0
-    obj["state"] = "off"
-    obj["animating"] = false
-    obj["LCT"][4] = -1
-    obj["LCD"][4] = 0
+    obj["text_status"] = status
+    obj["text_rb"] = rb
+    obj["text_ping"] = ping
+    obj["text_labels"] = labels
+    obj["text_status_str"] = labels[status]
+    obj["text_rb_str"] = string.format(labels.rollback_value,rb)
+    if ping ~= nil then
+        obj["text_ping_str"] = string.format(labels.ping_value,ping)
+    else
+        obj["text_ping_str"] = labels.ping_none
+    end
 end
