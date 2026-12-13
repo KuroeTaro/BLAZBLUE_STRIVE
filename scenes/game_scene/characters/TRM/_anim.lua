@@ -9042,6 +9042,170 @@ function load_game_scene_anim_char_TRM_6SP_S(
 end
 -- _4UA
 -- _5UA
+function load_game_scene_anim_char_TRM_5UA(
+    hit_side_obj_char,hurt_side_obj_char,sprite_sheet,anchor_pos
+)
+    local res = {}
+    local hit_side = hit_side_obj_char["player_side"]
+    local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
+    local shooting_loop_frame_offset = 1
+    local shooting_loop_last_frame = 64 + 56 --120
+    local shooting_overdrive = (hit_side_obj_char["overdrive_gauge"][3] == "on")
+    local shooting_100_heat_gauge = (hit_side_obj_char["heat_gauge"][1] == hit_side_obj_char["heat_gauge"][2])
+    local function shooting_loop_anim_apply(i)
+        if i%4 == 0 and i%6 == 0 then
+            res[i+64] = function()
+                -- draw_correction
+                hit_side_obj_char[8] = 9 + shooting_loop_frame_offset
+                -- insert_projectile
+            end
+            shooting_loop_frame_offset = shooting_loop_frame_offset + 1
+            shooting_loop_frame_offset = shooting_loop_frame_offset%3
+        elseif i%4 == 0 then
+            res[i+64] = function()
+                -- draw_correction
+                hit_side_obj_char[8] = 9 + shooting_loop_frame_offset
+            end
+            shooting_loop_frame_offset = shooting_loop_frame_offset + 1
+            shooting_loop_frame_offset = shooting_loop_frame_offset%3
+        elseif i%6 == 0 then
+            -- insert_projectile
+        end
+    end
+    if shooting_overdrive then
+        shooting_loop_last_frame = shooting_loop_last_frame + 60 --180
+    end
+    res["prop_f"] = "f"
+    res["anim_length"] = shooting_loop_last_frame + 55
+    res[0] = function()
+        -- pre_set
+        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
+        -- state
+        hit_side_obj_char["sprite_sheet"] = "5UA"
+        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
+        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
+        hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
+        hit_side_obj_char["idle_cancel"] = false
+        -- state_number
+        hit_side_obj_char["friction"] = 5
+        hit_side_obj_char["gravity"] = 2.5
+        -- enemy_friend_interaction
+        hit_side_obj_char["strike_inv"] = false
+        hit_side_obj_char["strike_inv_countdown"] = 0
+        hit_side_obj_char["throw_inv"] = false
+        hit_side_obj_char["throw_inv_countdown"] = 0
+        hit_side_obj_char["projectile_inv"] = false
+        hit_side_obj_char["projectile_inv_countdown"] = 0
+        hit_side_obj_char["horizontal_velocity_correction"] = 1
+        hit_side_obj_char["gravity_correction"] = 1
+        hit_side_obj_char["damage_correction"] = 1
+        -- frame_data
+        hit_side_obj_char["startup_frame"] = 0
+        hit_side_obj_char["active_frame"] = 0
+        hit_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
+        -- collide
+        hit_side_obj_char["pushbox"] = {0,-185,120,370}
+        hit_side_obj_char["pushbox_opponent_collision_active"] = true
+        hit_side_obj_char["hitbox_table"] = {}
+        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
+        hit_side_obj_char["collision_ground_height_offset"] = 0
+        -- shot_sys_oroboros
+        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+        -- draw_correction
+        hit_side_obj_char[8] = 0
+        hit_side_obj_char["anchor_pos"] = {305,505}
+        -- visual_front
+        CHARACTER_VISUAL_FRONT = hit_side
+    end
+    res[3] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[6] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 2
+    end
+    res[17] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[24] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 4
+    end
+    res[30] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 1
+    end
+    res[35] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 3
+    end
+    res[40] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 5
+    end
+    res[44] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 6
+    end
+    res[49] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 7
+    end
+    res[58] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 8
+    end
+    res[64] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 9 + shooting_loop_frame_offset
+        -- insert_VFX
+        -- insert_projectile
+    end
+    for i = 68,shooting_loop_last_frame do
+        shooting_loop_anim_apply(i-64)
+    end
+    res[shooting_loop_last_frame+4] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 12
+    end
+    res[shooting_loop_last_frame+10] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 13
+    end
+    res[shooting_loop_last_frame+17] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 14
+    end
+    res[shooting_loop_last_frame+25] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 15
+    end
+    res[shooting_loop_last_frame+30] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 16
+    end
+    res[shooting_loop_last_frame+36] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 17
+    end
+    res[shooting_loop_last_frame+42] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 18
+    end
+    res[shooting_loop_last_frame+48] = function()
+        -- draw_correction
+        hit_side_obj_char[8] = 19
+    end
+    res[shooting_loop_last_frame+55] = function()
+        -- animation_end
+    end
+    return res
+end
 function load_game_scene_anim_char_TRM_5UA_startup(
     hit_side_obj_char,hurt_side_obj_char,sprite_sheet,anchor_pos
 )

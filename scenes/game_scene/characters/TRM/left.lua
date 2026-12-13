@@ -10758,7 +10758,11 @@ function update_game_scene_char_LP_overdrive_countdown()
     end
     local t = obj_char["overdrive_timer"]
     -- 归零判定 (逐位判断, 到 00:00 才结束)
-    if t[1] == 0 and t[2] == 0 and t[3] == 0 and t[4] == 0 then
+    if t[1]+t[2]+t[3]+t[4] == 0 
+    and obj_char["state"] ~= "5UA"
+    and obj_char["state"] ~= "4UA" 
+    and obj_char["state"] ~= "4SP_S_6UA" 
+    then
         obj_char["overdrive_timer"] = {0,0,0,0}
         obj_char["overdrive_gauge"][3] = "off"
         return
