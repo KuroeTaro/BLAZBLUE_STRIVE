@@ -170,8 +170,7 @@ local load_projectile_name_table = {
     "6SP_K_scapegoat_ease_in",
     "6SP_K_scapegoat_ease_out",
     "6SP_K_scapegoat_hurt",
-    "6SP_K_scapegoat_idle",
-    "5UA_100_heat_follow_all_screen"
+    "6SP_K_scapegoat_idle"
 }
 local thread_common = require "threads/thread_common"
 local compress_module = thread_common.with_sibling_json(thread_common.new_compressed_data,thread_text)

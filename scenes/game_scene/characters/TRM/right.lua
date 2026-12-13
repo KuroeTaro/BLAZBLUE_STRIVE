@@ -1884,7 +1884,6 @@ function order_load_game_scene_char_RP_frames(load_order)
         end,
         [29] = function()
             local load_name_table = {
-                "5UA_100_heat_follow_all_screen"
             }
             for i = 1,#load_name_table do
                 local v = load_name_table[i]

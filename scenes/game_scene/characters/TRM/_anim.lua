@@ -10027,11 +10027,6 @@ end
     -- staedy_aim
     -- shot
     -- ease_out
--- shot_sys_reticle 动画约定:
---   这里只推进 shot_sys_reticle[8](帧号) / [4](透明度) / 音效 / VFX,
---   shot_sys_reticle_sprite_sheet(图集) 一律在 _character_function.lua 里切换
---   (character_function_game_scene_TRM_shot_sys_reticle_set_sprite_sheet, 同时把 [8] 归零).
---   动画第 0 帧可能晚一帧执行(init_character_anim_without / hitstop), 图集放在动画里切会和另一槽位错开
 function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in(obj_char)
     local res = {}
     local side = obj_char["player_side"]
