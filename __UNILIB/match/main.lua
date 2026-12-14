@@ -1029,7 +1029,7 @@ function new_update_block_network()
             link.reason = "timeout"
             link.timeout_at = nil
             if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
-                print(string.format("[net] link timeout: been %.1f sce since received last pkg", now - link.since))
+                print(string.format("[net] link timeout: been %.1f sec since received last pkg", now - link.since))
             end
         end
     end
