@@ -360,7 +360,7 @@ function S:update(time_now)
     and time_now - self.started_at >= self.drop_after then
         self.drop_done = true
         self.drop_until = time_now + self.drop_ms / 1000
-        print(string.format("[net] 开发者断线注入: %.2fs", self.drop_ms / 1000))
+        print(string.format("[net] developer disconnect insert: %.2fs", self.drop_ms / 1000))
     end
     local dropping = self.drop_until ~= nil and time_now < self.drop_until
     local packets = dropping and {} or self.sock:poll()

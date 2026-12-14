@@ -67,7 +67,7 @@ function before_core(frame)
     local char = obj_char_game_scene_char_LP
     char["health_gauge"][1] = char["health_gauge"][1] - 1
     if not UNILIB._global.SIMULATION.resimulating then
-        print(string.format("[net] 开发者 desync 注入: 帧 %d", frame))
+        print(string.format("[net] developer desync insert: frame%d", frame))
     end
 end
 -- fuzz 跑满帧数: 写 framehash / 打印覆盖率和联机统计, 有回滚失败或 desync 就退出码 1

@@ -160,7 +160,7 @@ function network_desync_abort(f,local_hash,remote_hash,source)
     if link.reason == "desync" then
         return
     end
-    print(string.format("[net] DESYNC 确认: 帧 %d (%s), 停止对局", f, source))
+    print(string.format("[net] DESYNC confirmed: frame %d (%s), 停止对局", f, source))
     network_write_desync_report(f,local_hash,remote_hash,source)
     link.state = "timeout"
     link.reason = "desync"
@@ -981,7 +981,7 @@ function new_update_block_network()
                 link.since = now
                 link.last_req = nil
                 if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
-                    print("[net] 1s 无包: 显示 RECONNECTING, 冻结仿真")
+                    print("[net] 1s no_pkg: shows RECONNECTING, freeze sim")
                 end
                 return
             end
@@ -1019,7 +1019,7 @@ function new_update_block_network()
             link.state = "connected"
             link.since = 0
             if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
-                print(string.format("[net] 对方恢复: 帧 %d, 对方最远输入 %d, 下一帧恢复推进并回滚修正",
+                print(string.format("[net] other_side reconnected: frame%d, other_side newest frame %d, advance step and rollback in next frame",
                     UNILIB._global.SIMULATION.frame, UNILIB._global.NETWORK.net.remote_max))
             end
             return
@@ -1029,7 +1029,7 @@ function new_update_block_network()
             link.reason = "timeout"
             link.timeout_at = nil
             if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
-                print(string.format("[net] link timeout: 已 %.1f 秒没有收到对方数据", now - link.since))
+                print(string.format("[net] link timeout: been %.1f sce since reviced last pkg", now - link.since))
             end
         end
     end
