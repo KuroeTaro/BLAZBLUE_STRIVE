@@ -12,3 +12,15 @@ python h:/_love/BLAZBLUE_STRIVE/scenes/game_scene/characters/TRM/script/__REPLAC
     -Frames 3600 -NetFrames 2400 -NetLoss 0.02 -NetLatency 40 `
     -Refill 120 -TimeoutSec 900 -BasePort 30100 `
     -LP 4 -RP 4 -Stage alpha
+-- UDP_test
+$env:DEV_MODE = '1'; $env:NETWORK_UDP_TEST = '1'
+& 'H:\_love\_11.5\lovec.exe' .
+$LASTEXITCODE
+Remove-Item env:NETWORK_UDP_TEST
+-- VFX_test
+$env:DEV_MODE = '1'; $env:NETWORK_VFX_TEST = '1'
+& 'H:\_love\_11.5\lovec.exe' .
+$LASTEXITCODE
+Remove-Item env:NETWORK_VFX_TEST
+-- 联网测试
+powershell -NoProfile -ExecutionPolicy Bypass -File "H:\_love\BLAZBLUE_STRIVE\tools\_rbtest\run_online.ps1" -IpL 100.64.35.24 -IpR 100.107.251.49
