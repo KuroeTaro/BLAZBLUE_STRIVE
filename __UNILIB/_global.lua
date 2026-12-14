@@ -62,26 +62,69 @@ G.game_mode_is_training = function()
 end
 G.init_match = function()
 	G.MATCH.NETWORK_OPTIONS = {
+		-- 联机总开关: 这一局要不要建立 UDP 会话
+		--   由设置 GAME_MODE 的地方一起设置(start_scene / dev/mode.lua 的 boot_select / 占位场景),
+		--   preset_game_scene 会检查它和 game_mode_is_online() 一致, 不一致直接报错
+		enabled = false,
+		-- 联机参数: 只在 enabled = true 时使用(network_net_start_from_env), 缺 peer 直接报错
 		side = os.getenv("NETWORK_UDP_SIDE") or "L",
 		bind = os.getenv("NETWORK_UDP_BIND") or "0.0.0.0:28961",
 		peer = os.getenv("NETWORK_UDP_PEER"),
-		log = os.getenv("NETWORK_UDP_LOG") == "1",
-		latency_ms = tonumber(os.getenv("NETWORK_UDP_LATENCY_MS") or "0") or 0,
-		bot = os.getenv("NETWORK_UDP_BOT") == "1",
 		session_id = tonumber(os.getenv("NETWORK_UDP_SESSION") or "0") or 0,
-		snap_window = tonumber(os.getenv("NETWORK_SNAP_WINDOW") or "") or 10,
-		hashcheck = os.getenv("NETWORK_UDP_HASHCHECK") == "1",
-		fuzz = os.getenv("NETWORK_UDP_FUZZ") == "1",
-		fuzz_seed = tonumber(os.getenv("NETWORK_UDP_FUZZ_SEED") or "") or 0,
-		fuzz_frames = tonumber(os.getenv("NETWORK_UDP_FUZZ_FRAMES") or "") or 0,
-		no_catchup = os.getenv("NETWORK_NO_CATCHUP") == "1",
-		-- 开发者校验: >0 时每帧回滚这么多帧再用同样输入重算, 比较前后的全量状态(只在 DEV_MODE 生效)
-		verify_rollback = tonumber(os.getenv("NETWORK_VERIFY_ROLLBACK") or "") or 0,
+		-- 以下是开发者测试开关: 正式版固定为这里的值, 只有 DEV_MODE 才从环境变量读(见下面的 if G.DEV_MODE)
+		log = false,
+		latency_ms = 0,
+		bot = false,
+		snap_window = 10,
+		hashcheck = false,
+		fuzz = false,
+		fuzz_seed = 0,
+		fuzz_frames = 0,
+		no_catchup = false,
+		-- 开发者校验: >0 时每帧回滚这么多帧再用同样输入重算, 比较前后的全量状态
+		verify_rollback = 0,
 		-- VFX 的 draw_sync 在仿真帧末尾执行一次(锁定生成位置, 见 match/main.lua network_sync_vfx_spawn)
-		vfx_sim_sync = os.getenv("NETWORK_VFX_SIM_SYNC") ~= "0",
-		-- 开发者 desync 注入(只在 DEV_MODE 生效): L 侧在这一帧扣 1 点血, 用来测试 desync 处理
-		desync_inject = tonumber(os.getenv("NETWORK_DESYNC_INJECT") or ""),
+		vfx_sim_sync = true,
+		-- 开发者 desync 注入: L 侧在这一帧扣 1 点血, 用来测试 desync 处理(nil = 不注入)
+		desync_inject = nil,
+		-- 传输层注入(交给 session.new 的 opts.dev): 丢包 / 重复 / 抖动 / 乱序 / 断线 / 输入修正日志
+		net_dev = {
+			loss = 0,
+			dup = 0,
+			jitter_ms = 0,
+			reorder = 0,
+			drop_after = nil,     -- 联机 N 秒后断线(nil = 不断)
+			drop_ms = nil,        -- 断多久(毫秒)
+			seed = nil,           -- 注入用随机种子(nil = 按 L/R 用默认种子)
+			-- 输入修正日志: 正式版关闭; DEV_MODE 下由 match/main.lua 建会话时从 dev/options.lua 填入
+			inputlog = false,
+			inputlog_from = 55,
+			inputlog_to = 65
+		}
 	}
+	if G.DEV_MODE then
+		local o = G.MATCH.NETWORK_OPTIONS
+		o.log = os.getenv("NETWORK_UDP_LOG") == "1"
+		o.latency_ms = tonumber(os.getenv("NETWORK_UDP_LATENCY_MS") or "0") or 0
+		o.bot = os.getenv("NETWORK_UDP_BOT") == "1"
+		o.snap_window = tonumber(os.getenv("NETWORK_SNAP_WINDOW") or "") or 10
+		o.hashcheck = os.getenv("NETWORK_UDP_HASHCHECK") == "1"
+		o.fuzz = os.getenv("NETWORK_UDP_FUZZ") == "1"
+		o.fuzz_seed = tonumber(os.getenv("NETWORK_UDP_FUZZ_SEED") or "") or 0
+		o.fuzz_frames = tonumber(os.getenv("NETWORK_UDP_FUZZ_FRAMES") or "") or 0
+		o.no_catchup = os.getenv("NETWORK_NO_CATCHUP") == "1"
+		o.verify_rollback = tonumber(os.getenv("NETWORK_VERIFY_ROLLBACK") or "") or 0
+		o.vfx_sim_sync = os.getenv("NETWORK_VFX_SIM_SYNC") ~= "0"
+		o.desync_inject = tonumber(os.getenv("NETWORK_DESYNC_INJECT") or "")
+		local d = o.net_dev
+		d.loss = tonumber(os.getenv("NETWORK_UDP_LOSS") or "") or 0
+		d.dup = tonumber(os.getenv("NETWORK_UDP_DUP") or "") or 0
+		d.jitter_ms = tonumber(os.getenv("NETWORK_UDP_JITTER_MS") or "") or 0
+		d.reorder = tonumber(os.getenv("NETWORK_UDP_REORDER") or "") or 0
+		d.drop_after = tonumber(os.getenv("NETWORK_UDP_DROP_AFTER") or "")
+		d.drop_ms = tonumber(os.getenv("NETWORK_UDP_DROP_MS") or "")
+		d.seed = tonumber(os.getenv("NETWORK_UDP_FUZZ_SEED") or "")
+	end
 	G.MATCH.NETWORK_PRESENTATION_PREFIX = {
 		"obj_HUD_game_scene_",
 		"obj_annoucer_game_scene_",
@@ -163,7 +206,6 @@ G.init_match = function()
 	G.MATCH.NETWORK_LINK = {state = "connected", since = 0, timeout_at = nil}
 end
 G.init_network = function()
-	G.NETWORK.enabled = false
 	G.NETWORK.online = false
 	G.NETWORK.confirmed_frame = 0
 	G.NETWORK.max_snapshot = G.MATCH.NETWORK_OPTIONS.snap_window

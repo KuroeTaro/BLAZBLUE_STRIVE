@@ -10,14 +10,11 @@ end
 function S:apply_to(input, side)
     local table_side = input[side]
     -- 只同步有变化的帧(最新的包是权威值, 迟到的修正要覆盖旧预测)
-    local log_from = tonumber(os.getenv("NETWORK_INPUTLOG_FROM") or "55")
-    local log_to = tonumber(os.getenv("NETWORK_INPUTLOG_TO") or "65")
     for f in pairs(self.dirty_inputs) do
         local bits = self.remote_inputs[f]
         -- 迟到的权威输入必须覆盖旧预测(两边都以收到的包为准)
         if bits ~= nil and table_side[f] ~= bits then
-            if os.getenv("NETWORK_UDP_INPUTLOG") == "1"
-            and f >= log_from and f <= log_to then
+            if self.inputlog and f >= self.inputlog_from and f <= self.inputlog_to then
                 print(string.format("[fix] side=%s f=%d old=%s new=%s",
                     tostring(side), f, tostring(table_side[f]), tostring(bits)))
             end
@@ -167,18 +164,25 @@ function S.new(sock, opts)
     self.ping_sent = nil
     self.last_ping = nil
     self.last_recv = -10        -- 最近一次收到有效包的时间(秒), 用于断线判定
+    -- 开发者注入: 由调用方通过 opts.dev 传入(游戏里是 _global.lua 的 NETWORK_OPTIONS.net_dev,
+    -- 正式版全是关闭值, 只有 DEV_MODE 才读环境变量); 本文件不读环境变量, 没传 opts.dev = 不注入
+    local dev = opts.dev or {}
     -- 开发者断线注入: 联机 N 秒后丢掉 M 毫秒的收包(只影响本进程)
-    self.drop_after = tonumber(os.getenv("NETWORK_UDP_DROP_AFTER") or "")
-    self.drop_ms = tonumber(os.getenv("NETWORK_UDP_DROP_MS") or "")
-    self.fuzz_loss = tonumber(os.getenv("NETWORK_UDP_LOSS") or "") or 0
-    self.fuzz_dup = tonumber(os.getenv("NETWORK_UDP_DUP") or "") or 0
-    self.fuzz_jitter = (tonumber(os.getenv("NETWORK_UDP_JITTER_MS") or "") or 0) / 1000
-    self.fuzz_reorder = tonumber(os.getenv("NETWORK_UDP_REORDER") or "") or 0
+    self.drop_after = dev.drop_after
+    self.drop_ms = dev.drop_ms
+    self.fuzz_loss = dev.loss or 0
+    self.fuzz_dup = dev.dup or 0
+    self.fuzz_jitter = (dev.jitter_ms or 0) / 1000
+    self.fuzz_reorder = dev.reorder or 0
     local default_seed = (self.local_side == "L") and 0x13572468 or 0x24681357
-    self.fuzz_state = math.floor(tonumber(os.getenv("NETWORK_UDP_FUZZ_SEED") or "") or default_seed) % 4294967296
+    self.fuzz_state = math.floor(dev.seed or default_seed) % 4294967296
     if self.fuzz_state == 0 then self.fuzz_state = 1 end
     self.fuzz_dropped = 0
     self.fuzz_duplicated = 0
+    -- 输入修正日志(迟到的远端输入覆盖预测时打印, 只打印 inputlog_from..inputlog_to 帧)
+    self.inputlog = dev.inputlog == true
+    self.inputlog_from = dev.inputlog_from or 55
+    self.inputlog_to = dev.inputlog_to or 65
     self.out_queue = self.out_queue or {}
     self.stats = {sent = 0, recv = 0, bad = 0, rollbacks = 0, predicted = 0}
     return self

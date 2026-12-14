@@ -237,8 +237,12 @@ function snapshot_lines(world)
     end
     lines[#lines + 1] = "rng.sim=" .. tostring(world.rng.sim)
     lines[#lines + 1] = "rng.fx=" .. tostring(world.rng.fx)
-    lines[#lines + 1] = "side_rng.L=" .. tostring(world.side_rng.L and world.side_rng.L.s)
-    lines[#lines + 1] = "side_rng.R=" .. tostring(world.side_rng.R and world.side_rng.R.s)
+    -- side_rng.L / R 是 {RNG 名 = 状态}(见 match/main.lua 的 network_snapshot_side_rng)
+    for _,side in ipairs({"L","R"}) do
+        for name,state in pairs(world.side_rng[side]) do
+            lines[#lines + 1] = "side_rng." .. side .. "." .. tostring(name) .. "=" .. tostring(state)
+        end
+    end
     table.sort(lines)
     return lines
 end

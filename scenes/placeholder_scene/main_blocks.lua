@@ -11,6 +11,9 @@ local GAME_MODE_KEY = {
 
 local function placeholder_scene_enter_game_scene(mode)
     UNILIB._global.GAME_MODE = mode
+    -- kp2 / kp3 进联机模式: 打开联机总开关(没设 NETWORK_UDP_PEER 会在建会话时报错)
+    UNILIB._global.MATCH.NETWORK_OPTIONS.enabled = (mode == UNILIB._global.GAME_MODE_ONLINE_MATCH
+        or mode == UNILIB._global.GAME_MODE_ONLINE_TRAINING)
     UNILIB._global.CHAR_SELECT_LR["L"] = 4
     UNILIB._global.CHAR_SELECT_LR["R"] = 4
     load_game_scene_prep()

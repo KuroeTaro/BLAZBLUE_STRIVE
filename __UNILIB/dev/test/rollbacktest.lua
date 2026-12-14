@@ -27,7 +27,6 @@ function boot()
         opts.fuzz_frames = 3000
     end
     UNILIB.match.enable(false)
-    UNILIB._global.NETWORK.online = false
     UNILIB._global.SIMULATION.local_side = "L"
     UNILIB._global.NETWORK.max_snapshot = math.max(UNILIB._global.NETWORK.max_snapshot or 10,opts.verify_rollback + 4)
     DEV_DEBUG_TRAINNING_TOGGLE = false

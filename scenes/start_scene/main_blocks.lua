@@ -385,6 +385,7 @@ function update_start_scene_ease_out()
                 load_char_select_scene_prep()
                 load_scene_prep_routine()
                 UNILIB._global.GAME_MODE = UNILIB._global.GAME_MODE_OFFLINE_TRAINING
+                UNILIB._global.MATCH.NETWORK_OPTIONS.enabled = false
                 -- 卸载所有资源 包括object anim image audio
                 unload_start_scene_all()
             end,
@@ -392,6 +393,7 @@ function update_start_scene_ease_out()
                 load_char_select_scene_prep()
                 load_scene_prep_routine()
                 UNILIB._global.GAME_MODE = UNILIB._global.GAME_MODE_OFFLINE_MATCH
+                UNILIB._global.MATCH.NETWORK_OPTIONS.enabled = false
                 -- 卸载所有资源 包括object anim image audio
                 unload_start_scene_all()
             end,

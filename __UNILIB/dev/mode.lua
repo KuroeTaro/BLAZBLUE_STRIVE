@@ -29,6 +29,7 @@ function boot_select()
         return false
     end
     UNILIB._global.GAME_MODE = selected.mode
+    UNILIB._global.MATCH.NETWORK_OPTIONS.enabled = (selected.net == true)
     if UNILIB._global.DEV_TEST.rollbacktest or os.getenv("NETWORK_UDP_FUZZ") == "1" then
         install_test_errorhandler()
     end
@@ -70,11 +71,12 @@ MODE_UPDATE = {
 -- 启动时: 测试类环境变量 -> UNILIB._global.GAME_MODE(一次性决定, 之后只读)
 TEST_ENV = {
     -- flag: 写到 UNILIB._global.DEV_TEST 的 key(没有 flag 的只决定 GAME_MODE)
+    -- net: true = 打开联机总开关 NETWORK_OPTIONS.enabled(要同时设置 NETWORK_UDP_PEER / BIND / SIDE)
     { env = "NETWORK_SELFTEST",    mode = 5, flag = "selftest" },
     { env = "NETWORK_VFX_TEST",    mode = 5, flag = "vfxtest" },
     { env = "NETWORK_OVERDRIVE_TEST", mode = 5, flag = "overdrivetest" },
     { env = "NETWORK_ROLLBACK_TEST", mode = 5, flag = "rollbacktest" },
-    { env = "NETWORK_ONLINE_TEST", mode = 3 },
+    { env = "NETWORK_ONLINE_TEST", mode = 3, net = true },
     { env = "NETWORK_OFFLINE_TEST",  mode = 0 },
 }
 -- 自动测试(本地回滚测试 / 联机 fuzz)的崩溃处理:

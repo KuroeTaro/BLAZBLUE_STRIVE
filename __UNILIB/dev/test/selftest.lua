@@ -14,7 +14,6 @@ function test_network_selftest_boot()
     UNILIB._global.NETWORK.selftest = {started = false,done = false,report = {},fail_count = 0}
     UNILIB._global.NETWORK.input_frozen = true
     UNILIB._global.SIMULATION.local_side = "L"
-    UNILIB._global.NETWORK.online = false
     DEV_DEBUG_TRAINNING_TOGGLE = false
     for frame = 0,1200 do
         UNILIB.match.simulation.input.set("L",frame,0)

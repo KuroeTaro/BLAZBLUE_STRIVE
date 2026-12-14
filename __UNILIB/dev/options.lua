@@ -29,11 +29,5 @@ local O = {
     -- 开发期断言
     assert_roots = os.getenv("NETWORK_ASSERT_ROOTS") == "1",
 }
-function O.enabled()
-    local o = O
-    return o.rootdump or o.inputdump or o.framehash or o.pairhash
-        or o.snapdump_frame ~= nil or o.statedump_frame ~= nil
-        or o.snapdump_from ~= nil or o.snapdump_ranges ~= nil
-        or o.chardump_frame ~= nil or o.inputlog
-end
+-- 不需要总开关: diagnostics.lua 的每个钩子自己判断用到的开关(match/main.lua 只在 DEV_MODE 下调用钩子)
 return O

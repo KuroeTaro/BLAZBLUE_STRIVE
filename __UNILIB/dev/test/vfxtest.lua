@@ -17,10 +17,7 @@ function test_network_vfxtes_boot()
     DEV_DEBUG_TRAINNING_TOGGLE = false
     UNILIB._global.NETWORK.input_frozen = true
     UNILIB._global.SIMULATION.local_side = "L"
-    UNILIB._global.NETWORK.online = false
-    if not UNILIB._global.NETWORK.enabled then
-        UNILIB.match.enable(false)
-    end
+    UNILIB.match.enable(false)
     for frame = 0,600 do
         UNILIB.match.simulation.input.set("L",frame,0)
         UNILIB.match.simulation.input.set("R",frame,0)

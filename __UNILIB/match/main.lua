@@ -13,7 +13,6 @@ local SIM = require("__UNILIB.match.simulation.main")
 local STATE = require("__UNILIB.match.state.main")
 local REPLAY = require("__UNILIB.match.replay.main")
 local protocol = require("__UNILIB.match.network.protocol")
-local DEV_enabled
 local NETWORK_ANIM_FREEZE_WRAPPED
 local NETWORK_FX_WRAPPED
 local NETWORK_TEST_HANDSHAKE_TIMEOUT
@@ -60,9 +59,6 @@ local network_write_desync_report
 local new_update_block_network
 local new_update_block_network_poll
 local dev_diag = nil
-function DEV_enabled()
-    return dev_diag ~= nil and UNILIB.dev.options.enabled()
-end
 NETWORK_ANIM_FREEZE_WRAPPED = false
 function network_assert_roots_complete()
     local registered = {}
@@ -151,8 +147,8 @@ function network_build_roots()
     end
     UNILIB._global.NETWORK.root_scalar_names = scalars
     UNILIB._global.NETWORK.root_ref_scalars = ref_scalars
-    -- dev/options 只在 UNILIB._global.DEV_MODE 加载; 发行模式下这里是 nil
-    if UNILIB.dev.options ~= nil and UNILIB.dev.options.assert_roots then
+    -- UNILIB.dev 只在 UNILIB._global.DEV_MODE 加载(发行模式下 UNILIB.dev 本身是 nil, 必须先判 DEV_MODE)
+    if UNILIB._global.DEV_MODE and UNILIB.dev.options.assert_roots then
         network_assert_roots_complete()
     end
 end
@@ -197,14 +193,14 @@ function network_dev_inject_desync(frame)
 end
 function network_enable(online)
     -- UNILIB._global.NETWORK 已在 network_scene_preset 的 network_init 里建好
-    UNILIB._global.NETWORK.enabled = true
+    -- NETWORK.online(有没有真实对端)只在这里设置
     UNILIB._global.NETWORK.online = online and true or false
-    UNILIB._global.SIMULATION.frame = 0
     UNILIB._global.NETWORK.confirmed_frame = 0
-    UNILIB._global.SIMULATION.events_confirmed = 0
     UNILIB._global.NETWORK.snapshot = {}
     UNILIB._global.NETWORK.hash = {}
     UNILIB._global.NETWORK.snap_hash = {}
+    UNILIB._global.SIMULATION.frame = 0
+    UNILIB._global.SIMULATION.events_confirmed = 0
     SIM.input.clear()
     SIM.events.reset()
     UNILIB._global.SIMULATION.sim_rng = SIM.rng.new(0x13572468)
@@ -333,44 +329,52 @@ function network_link_reset()
 end
 -- 联机: 从环境变量读配置并开会话
 --   NETWORK_UDP_PEER=ip:port   NETWORK_UDP_BIND=ip:port   NETWORK_UDP_SIDE=L|R   NETWORK_UDP_DELAY=2
+-- 只在 NETWORK_OPTIONS.enabled = true 时调用(network_scene_preset).
+-- 打开了联机却缺配置 / 会话起不来就直接报错, 不能静默跳过:
+-- 跳过后 GAME_MODE 是联机但 NETWORK.net == nil, 后面会崩在 net:started / net:note_used 上
 function network_net_start_from_env()
     local peer = UNILIB._global.MATCH.NETWORK_OPTIONS.peer
     if peer == nil then
-        return false
+        error("[network] NETWORK_OPTIONS.enabled = true 但没有设置 NETWORK_UDP_PEER")
     end
     local peer_ip, peer_port = peer:match("^([^:]+):(%d+)$")
     local bind = UNILIB._global.MATCH.NETWORK_OPTIONS.bind
     local bind_ip, bind_port = bind:match("^([^:]+):(%d+)$")
     local side = UNILIB._global.MATCH.NETWORK_OPTIONS.side
     if peer_ip == nil or bind_ip == nil then
-        print("[network] bad NETWORK_UDP_PEER/BIND")
-        return false
+        error(string.format("[network] NETWORK_UDP_PEER / BIND 格式不对(要 ip:port): peer=%s bind=%s",
+            tostring(peer), tostring(bind)))
     end
     local transport = require("__UNILIB.match.network.transport")
     local session = require("__UNILIB.match.network.session")
     local sock, err = transport.new()
     if sock == nil then
-        print("[network] transport unavailable: " .. tostring(err))
-        return false
+        error("[network] transport unavailable: " .. tostring(err))
     end
     local ok, oerr = sock:open(bind_ip, tonumber(bind_port))
     if not ok then
-        print("[network] bind failed: " .. tostring(oerr))
-        return false
+        error("[network] bind failed: " .. tostring(oerr))
     end
     local session_id = UNILIB._global.MATCH.NETWORK_OPTIONS.session_id
     if session_id == 0 then
         session_id = 0x40000000 + (os.time() % 0x3FFFFFFF)
     end
+    -- 输入修正日志([fix])的开关和其他诊断开关一样只在 dev/options.lua 读环境变量, 建会话时交给 session
+    local net_dev = UNILIB._global.MATCH.NETWORK_OPTIONS.net_dev
+    if UNILIB._global.DEV_MODE then
+        net_dev.inputlog = UNILIB.dev.options.inputlog
+        net_dev.inputlog_from = UNILIB.dev.options.inputlog_from
+        net_dev.inputlog_to = UNILIB.dev.options.inputlog_to
+    end
     local net = session.new(sock, {
         remote_ip = peer_ip,
         remote_port = tonumber(peer_port),
         local_side = side,
-
         session = session_id,
         char_l = 4,
         char_r = 4,
-        name = side
+        name = side,
+        dev = net_dev
     })
     -- 对方确认了 desync: 我方也停下(两边都留诊断文件)
     net.on_desync = function(frame)
@@ -378,7 +382,6 @@ function network_net_start_from_env()
     end
     net:set_latency(UNILIB._global.MATCH.NETWORK_OPTIONS.latency_ms)
     UNILIB._global.NETWORK.net = net
-    UNILIB._global.NETWORK.online = true
     -- 关键: 游戏自己的控制器分配用的是 UNILIB._global.SIMULATION.local_side(默认写死 "L"),
     -- 非 L 侧会把键盘分配给对面, 本地这边拿到的是 {"network"} 控制器,
     -- 采样出来就是 0/残值, 表现为 hold 指令一帧按下一帧松开
@@ -474,12 +477,11 @@ function network_restore_frame(target)
     return true
 end
 function network_restore_side_rng(side,snap)
-    local config = config_game_scene_LP
-    if side == "R" then
+    local config = nil
+    if side == "L" then
+        config = config_game_scene_LP
+    elseif side == "R" then
         config = config_game_scene_RP
-    end
-    if not config or not snap then
-        return
     end
     for key,state in pairs(snap) do
         local rng = config[key]
@@ -536,7 +538,8 @@ function network_scene_preset()
             UNILIB.dev.test.rollbacktest.boot()
         end
     end   
-    if UNILIB._global.MATCH.NETWORK_OPTIONS.peer ~= nil then
+    -- 联机: 总开关是 NETWORK_OPTIONS.enabled(和 GAME_MODE 的一致性在 preset_game_scene 里检查)
+    if UNILIB._global.MATCH.NETWORK_OPTIONS.enabled then
         network_enable(true)
         network_net_start_from_env()
     end
@@ -560,14 +563,14 @@ function network_snapshot_gc()
     for f in pairs(UNILIB._global.NETWORK.snapshot) do
         if f < oldest and f < (UNILIB._global.NETWORK.confirmed_frame or 0) - 2 then
             if f % 60 == 0 then
-                if DEV_enabled() then
+                if UNILIB._global.DEV_MODE then
                     dev_diag.gc_per60(f)
                 end
                 -- 这一帧已经不会被回滚重算了, 现在算的 hash 就是最终值
                 -- 必须和创建时用的函数一致, 否则两边/前后会用不同算法比较
                 UNILIB._global.NETWORK.snap_hash[f] = network_hash_snapshot(UNILIB._global.NETWORK.snapshot[f])
             end
-            if DEV_enabled() then
+            if UNILIB._global.DEV_MODE then
                 dev_diag.gc(f)
             end
             UNILIB._global.NETWORK.snapshot[f] = nil
@@ -577,6 +580,7 @@ function network_snapshot_gc()
                 if UNILIB._global.NETWORK.hash_detail ~= nil then
                     UNILIB._global.NETWORK.hash_detail[f] = nil
                 end
+                UNILIB._global.NETWORK.root_hash[f] = nil
             end
         end
     end
@@ -745,10 +749,10 @@ function network_step()
     and UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
         UNILIB.dev.mode.test_trace_push()
     end
-    if DEV_enabled() then
+    if UNILIB._global.DEV_MODE then
         dev_diag.after_step(frame)
     end
-    -- fuzz 测试跑满帧数就退出(不依赖诊断开关; 以前嵌在 DEV_enabled() 里, 没开 FRAMEHASH 等开关就永远不退出)
+    -- fuzz 测试跑满帧数就退出(不依赖诊断开关; 以前嵌在诊断开关判断里, 没开 FRAMEHASH 等开关就永远不退出)
     -- 本地回滚测试由 rollbacktest 自己决定退出码(这里先 quit(0) 会盖掉它的 FAIL)
     if UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz and UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz_frames > 0
     and not UNILIB._global.DEV_TEST.rollbacktest
@@ -783,7 +787,7 @@ function network_step()
             tostring(UNILIB._global.SIMULATION.local_side), tostring(UNILIB._global.SIMULATION.local_side),
             ctrl_name("L"), ctrl_name("R")))
     end
-    if DEV_enabled() then
+    if UNILIB._global.DEV_MODE then
         dev_diag.before_snapshot(frame)
     end
     UNILIB._global.NETWORK.snapshot[frame] = network_snapshot_world(frame)
@@ -791,7 +795,8 @@ function network_step()
     if frame % 60 == 0 then
         UNILIB._global.NETWORK.snap_hash[frame] = UNILIB._global.NETWORK.hash[frame]
         network_record_hash_detail(frame,UNILIB._global.NETWORK.snapshot[frame])
-        if DEV_enabled() then
+        -- desync 诊断(on_desync 的 roothash 用): 只要 DEV_MODE 就记, 不需要另开 dump 开关
+        if UNILIB._global.DEV_MODE then
             UNILIB._global.NETWORK.root_hash[frame] = dev_diag.hash_roots_live()
         end
     end
@@ -874,7 +879,8 @@ function network_step()
                             print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                 f, math.floor(final_hash) % 4294967296, remote))
                         end
-                        if DEV_enabled() then
+                        -- desync 诊断文件(desyncinput / roothash): 只要 DEV_MODE 就写
+                        if UNILIB._global.DEV_MODE then
                             dev_diag.on_desync(f)
                         end
                         network_desync_abort(f,math.floor(final_hash) % 4294967296,remote,"local")

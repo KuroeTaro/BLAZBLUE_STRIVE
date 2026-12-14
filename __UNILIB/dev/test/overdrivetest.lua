@@ -9,7 +9,6 @@ function boot()
     print("[overdrive test] save dir: " .. tostring(NETWORK_OVERDRIVE_TEST.dir))
     UNILIB._global.NETWORK.input_frozen = true
     UNILIB._global.SIMULATION.local_side = "L"
-    UNILIB._global.NETWORK.online = false
     if UNILIB._global.init_simulation ~= nil then UNILIB._global.init_simulation() end
     for frame = 0,600 do
         UNILIB.match.simulation.input.set("L",frame,0)

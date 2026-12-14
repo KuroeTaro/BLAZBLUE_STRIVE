@@ -303,6 +303,11 @@ end
 -- 0 local_training 1 local_match 2 online_match 3 online_training
 -- 4 replay 5 dev_case (开发者手动测试 = 本地训练 + UNILIB._global.DEV_MODE)
 function preset_game_scene()
+    -- 联机总开关必须和 GAME_MODE 一致: 联机模式一定有会话(NETWORK.net), 本地模式一定没有
+    if UNILIB._global.MATCH.NETWORK_OPTIONS.enabled ~= UNILIB._global.game_mode_is_online() then
+        error(string.format("preset_game_scene: NETWORK_OPTIONS.enabled=%s 和 GAME_MODE=%s 不一致",
+            tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.enabled), tostring(UNILIB._global.GAME_MODE)))
+    end
     if UNILIB._global.game_mode_is_online() or UNILIB._global.game_mode_is_dev() then
         preset_game_scene_online()
     else
