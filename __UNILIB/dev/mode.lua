@@ -3,18 +3,18 @@
 --   1. 本文件只在 UNILIB._global.DEV_MODE 为 true 时被 main.lua require
 --   2. 对外入口一律 DEV_ 前缀; main.lua 只在 UNILIB._global.DEV_MODE 判定内调用
 --   3. 具体某个模式要不要跑什么, 由 MODE_UPDATE / TEST_ENV 表决定, main 里不再写 if 链
+local TEST_DEFAULT
+local TEST_ENV
+local TEST_TRACE
+local TEST_TRACE_MAX
+local MODE_UPDATE
 local active_tests
 local boot_select
 local boot_tests
-local TEST_DEFAULT
 local test_char_id
 local test_stage_name
 local install_test_errorhandler
-local MODE_UPDATE
-local TEST_ENV
 local test_reticle_line
-local TEST_TRACE
-local TEST_TRACE_MAX
 local test_owns_exit
 local test_owns_input
 local test_takeover
