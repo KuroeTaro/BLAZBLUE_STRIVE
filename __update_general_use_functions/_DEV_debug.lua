@@ -72,8 +72,31 @@ local function debug_set_show_info()
     local this_function = switch[DEV_DEBUG_INFO_SHOWS_STATE]
     if this_function then this_function() end
 end
+local function debug_set_jump_breakpoint()
+    local switch =
+    {
+        ["Jumping"] = function()
+            DEV_DEBUG_PAUSE = true
+            DEV_DEBUG_JUMPING_BREAKPOINT_STATE = "Holding"
+        end,
+        ["Stop"] = function()
+            if love.keyboard.isDown("f5") and DEV_DEBUG_PAUSE then
+                DEV_DEBUG_PAUSE = false
+                DEV_DEBUG_JUMPING_BREAKPOINT_STATE = "Jumping"
+            end
+        end,
+        ["Holding"] = function()
+            if not love.keyboard.isDown("f5") then
+                DEV_DEBUG_JUMPING_BREAKPOINT_STATE = "Stop"
+            end
+        end
+    }
+    local this_function = switch[DEV_DEBUG_JUMPING_BREAKPOINT_STATE]
+    if this_function then this_function() end
+end
 function DEV_debug_global_update()
     debug_set_pause()
+    debug_set_jump_breakpoint()
     debug_set_show_info()
 end
 -- game_scene

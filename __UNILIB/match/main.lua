@@ -7,13 +7,12 @@
 -- 约定:
 --   UNILIB._global.NETWORK.snapshot[f] 是"第 f 帧跑完"之后的纯状态
 --   回滚到 f = 恢复 snapshot[f], 然后从 f+1 重算到当前帧
-local NETWORK = require("__UNILIB.match.network.main")
-local protocol = require("__UNILIB.match.network.protocol")
-local R = require("__UNILIB.match.replay.main")
 local session_bit = require("bit")
+local NETWORK = require("__UNILIB.match.network.main")
 local SIM = require("__UNILIB.match.simulation.main")
 local STATE = require("__UNILIB.match.state.main")
-local dev_diag
+local REPLAY = require("__UNILIB.match.replay.main")
+local protocol = require("__UNILIB.match.network.protocol")
 local DEV_enabled
 local NETWORK_ANIM_FREEZE_WRAPPED
 local NETWORK_FX_WRAPPED
@@ -60,7 +59,7 @@ local network_wrap_fx_functions
 local network_write_desync_report
 local new_update_block_network
 local new_update_block_network_poll
-dev_diag = nil
+local dev_diag = nil
 function DEV_enabled()
     return dev_diag ~= nil and UNILIB.dev.options.enabled()
 end
@@ -390,7 +389,7 @@ function network_net_start_from_env()
     end
     net:start_handshake()
     -- 回放: 联机开始就录制双方输入, 定期落盘
-    R.start({
+    REPLAY.start({
         mode = UNILIB._global.GAME_MODE,
         build = protocol.BUILD,
         side = side,
@@ -583,18 +582,22 @@ function network_snapshot_gc()
     end
 end
 function network_snapshot_side_rng(side)
-    local config = config_game_scene_LP
-    if side == "R" then
+    local config = nil
+    if side == "L" then
+        config = config_game_scene_LP
+    elseif side == "R" then
         config = config_game_scene_RP
     end
-    if not config then
-        return nil
-    end
     -- 角色配置里的表现用随机数发生器(6SP_P 诅咒光环粒子等)
+    -- 要存哪些 RNG 由各角色自己的 config["RNG_name_table"] 登记, 没有这张表的角色就不存
     -- love.math.newRandomGenerator 是 userdata: 状态只能用 getState()/setState() 读写
     -- (以前读的是 rng.s, 对 userdata 永远是 nil, 等于从来没回滚过)
     local res = {}
-    for _,key in ipairs({"6SP_P_arua_RNG","5UA_100_heat_follow_arua_RNG"}) do
+    local name_table = config["RNG_name_table"]
+    if not name_table then
+        return res
+    end
+    for _,key in ipairs(name_table) do
         local rng = config[key]
         if type(rng) == "userdata" and rng.getState ~= nil then
             res[key] = rng:getState()
@@ -898,12 +901,12 @@ function network_step()
         SIM.events.drop_until(frame)
     end
     -- 回放只记确认帧: 预测帧之后可能被回滚重算, used_bits 会改写, 提前记下来的是预测值
-    if R.is_active() then
+    if REPLAY.is_active() then
         local last = UNILIB._global.NETWORK.confirmed_frame or 0
         for f = UNILIB._global.NETWORK.replay_recorded + 1,last do
             local used = UNILIB._global.NETWORK.used_bits[f]
             if used ~= nil then
-                R.record(f,used[1],used[2])
+                REPLAY.record(f,used[1],used[2])
             end
         end
         if last > UNILIB._global.NETWORK.replay_recorded then
@@ -1294,7 +1297,7 @@ local M = {
     network = NETWORK,
     new_update_block_network = new_update_block_network,
     new_update_block_network_poll = new_update_block_network_poll,
-    replay = R,
+    replay = REPLAY,
     resim_frames = network_resim_frames,
     restore_frame = network_restore_frame,
     scene_preset = network_scene_preset,

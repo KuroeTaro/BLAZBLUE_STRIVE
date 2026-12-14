@@ -39,7 +39,9 @@ function boot_select()
 end
 function install_test_errorhandler()
     love.errorhandler = function(msg)
-        -- LOVE 自己已经打印过 "Error: ..." 和调用栈
+        -- 自定义 errorhandler 之后 LOVE 不会再打印报错, 这里自己打印报错和调用栈
+        print("[diag] Error: " .. tostring(msg))
+        print("[diag] " .. debug.traceback("", 2))
         print("[diag] frame=" .. tostring(UNILIB._global.SIMULATION and UNILIB._global.SIMULATION.frame)
             .. " resimulating=" .. tostring(UNILIB._global.SIMULATION and UNILIB._global.SIMULATION.resimulating))
         print("[diag] " .. test_reticle_line("LP",obj_char_game_scene_char_LP))

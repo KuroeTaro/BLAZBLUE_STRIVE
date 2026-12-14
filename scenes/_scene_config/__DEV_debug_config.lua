@@ -2,6 +2,7 @@
 -- 启动时由 main.lua 的 love.load 调用 require_all_in_folder("scenes/_scene_config") 一次加载
 DEV_DEBUG_PAUSE = false
 DEV_DEBUG_PAUSE_STATE = "Released"
+DEV_DEBUG_JUMPING_BREAKPOINT_STATE = "Stop" -- F5 逐帧(见 _DEV_debug.lua 的 debug_set_jump_breakpoint)
 -- order_load
 DEV_DEBUG_ORDER_LOAD_TIMING_THRESHOLD = 0.004 -- 秒,超过才打印
 DEV_DEBUG_ORDER_LOAD_LAST_STEP = ""           -- 最近执行的一步,例如 "order_load_game_scene_shader[11] 23.40ms"
