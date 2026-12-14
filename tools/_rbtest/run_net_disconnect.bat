@@ -16,6 +16,10 @@ if "%DROP_MS%"=="" set DROP_MS=9000
 if /i "%MODE%"=="close" set DROP_AFTER=
 del /q "%OUT%\disc_*.log" 2>nul
 set DEV_MODE=1
+rem test characters / stage (optional, pwsh: $env:LP / $env:RP / $env:STAGE; empty = 4 / 4 / alpha)
+set NETWORK_TEST_LP=%LP%
+set NETWORK_TEST_RP=%RP%
+set NETWORK_TEST_STAGE=%STAGE%
 set NETWORK_ONLINE_TEST=1
 set NETWORK_UDP_FUZZ=
 set NETWORK_UDP_BOT=1

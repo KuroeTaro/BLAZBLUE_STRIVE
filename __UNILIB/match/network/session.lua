@@ -3,6 +3,8 @@
 local protocol = require("__UNILIB.match.network.protocol")
 local fuzz_rand
 local S = {}
+-- 网络注入(丢包 / 重复 / 抖动 / 乱序)用的随机数: 传输层只依赖 transport + protocol, 不引用 simulation/rng,
+-- 所以这里单独保留一个 LCG; 它只影响本进程收包, 不进仿真也不进快照
 function fuzz_rand(self)
     self.fuzz_state = (self.fuzz_state * 1664525 + 1013904223) % 4294967296
     return self.fuzz_state / 4294967296

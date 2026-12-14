@@ -5,4 +5,10 @@ python tools/asset_pack.py
 -- 设置角色左右对称
 python h:/_love/BLAZBLUE_STRIVE/scenes/game_scene/characters/TRM/script/__REPLACE_SCRIPT.py
 -- 随机测试
-.\tools\_rbtest\run_batch.ps1 -Count 10 -Parallel 2 -Types local,wallbreak,net
+.\tools\_rbtest\run_batch.ps1 -Count 10 -Parallel 2 -Types local,wallbreak,net -LP 4 -RP 4 -Stage alpha
+.\tools\_rbtest\run_batch.ps1 `
+    -Count 10 -Parallel 3 -Types local,wallbreak,net `
+    -BaseSeed 0 `
+    -Frames 3600 -NetFrames 2400 -NetLoss 0.02 -NetLatency 40 `
+    -Refill 120 -TimeoutSec 900 -BasePort 30100 `
+    -LP 4 -RP 4 -Stage alpha

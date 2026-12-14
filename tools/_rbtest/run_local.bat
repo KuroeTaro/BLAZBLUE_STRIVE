@@ -12,6 +12,10 @@ if "%REFILL%"=="" set REFILL=120
 del /q "%OUT%\local*.log" 2>nul
 del /q "%OUT%\done.txt" 2>nul
 set DEV_MODE=1
+rem test characters / stage (optional, pwsh: $env:LP / $env:RP / $env:STAGE; empty = 4 / 4 / alpha)
+set NETWORK_TEST_LP=%LP%
+set NETWORK_TEST_RP=%RP%
+set NETWORK_TEST_STAGE=%STAGE%
 set NETWORK_ROLLBACK_TEST=1
 set NETWORK_UDP_FUZZ_FRAMES=%FRAMES%
 set NETWORK_UDP_FUZZ_SEED=%SEED%

@@ -3,6 +3,8 @@
 local rng_bit = require("bit")
 local BOOT_RNG
 local RNG_DEFAULT_SEED
+local SEED_FX
+local SEED_SIM
 local _random
 local fx_rng_reseed
 local random_active_rng
@@ -38,6 +40,9 @@ function restore_rng(snap)
     UNILIB._global.SIMULATION.fx_rng.s = snap.fx
 end
 RNG_DEFAULT_SEED = 0x1F2E3D4C
+-- 判定流 / 表现流的开局种子(开机随机流也用判定流种子), 所有建流的地方都用这两个
+SEED_SIM = 0x13572468
+SEED_FX = 0x24681357
 function rng_new(seed)
     local s = rng_bit.tobit(seed or RNG_DEFAULT_SEED)
     if s == 0 then
@@ -79,12 +84,16 @@ end
 -- 当前生效的随机流: 判定流 / 表现流
 -- 场景初始化(建角色)发生在 network_init 之前, 那时也必须用确定性随机,
 -- 否则两端初始状态就不同(整局从第 1 帧起全部分叉)
-BOOT_RNG = rng_new(0x13572468)
+BOOT_RNG = rng_new(SEED_SIM)
 -- 将数学设置默认为这套固定种子随机数
 math.random = _random
 local R = {
     fx_rng_reseed = fx_rng_reseed,
     new = rng_new,
+    -- 推进一步, 返回 [0,1)(测试用的确定性随机也用这个, 不要再各写一套 LCG)
+    next = rng_next,
+    SEED_FX = SEED_FX,
+    SEED_SIM = SEED_SIM,
     restore = restore_rng,
     snapshot = snapshot_rng,
 }

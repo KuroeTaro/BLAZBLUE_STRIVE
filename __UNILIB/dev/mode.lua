@@ -3,13 +3,20 @@
 --   1. 本文件只在 UNILIB._global.DEV_MODE 为 true 时被 main.lua require
 --   2. 对外入口一律 DEV_ 前缀; main.lua 只在 UNILIB._global.DEV_MODE 判定内调用
 --   3. 具体某个模式要不要跑什么, 由 MODE_UPDATE / MODE 表决定, main 里不再写 if 链
+local active_tests
 local boot_select
+local boot_tests
+local TEST_DEFAULT
+local test_char_id
+local test_stage_name
 local install_test_errorhandler
 local MODE_UPDATE
 local TEST_ENV
 local test_reticle_line
 local TEST_TRACE
 local TEST_TRACE_MAX
+local test_owns_input
+local test_takeover
 local test_trace_push
 local udp_case_run
 local update
@@ -30,13 +37,48 @@ function boot_select()
     end
     UNILIB._global.GAME_MODE = selected.mode
     UNILIB._global.MATCH.NETWORK_OPTIONS.enabled = (selected.net == true)
-    if UNILIB._global.DEV_TEST.rollbacktest or os.getenv("NETWORK_UDP_FUZZ") == "1" then
+    if UNILIB._global.DEV_TEST.rollbacktest or UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
         install_test_errorhandler()
     end
-    UNILIB._global.CHAR_SELECT_LR["L"] = 4
-    UNILIB._global.CHAR_SELECT_LR["R"] = 4
+    -- 测试用角色 / 关卡: NETWORK_TEST_LP / NETWORK_TEST_RP(角色编号) / NETWORK_TEST_STAGE(关卡名), 不设就用 TEST_DEFAULT
+    UNILIB._global.CHAR_SELECT_LR["L"] = test_char_id("NETWORK_TEST_LP")
+    UNILIB._global.CHAR_SELECT_LR["R"] = test_char_id("NETWORK_TEST_RP")
+    UNILIB._global.STAGE_SELECT = test_stage_name()
+    print(string.format("[test] LP=%d(%s) RP=%d(%s) stage=%s",
+        UNILIB._global.CHAR_SELECT_LR["L"], UNILIB._global.CHAR_ID_TO_NAME[UNILIB._global.CHAR_SELECT_LR["L"]],
+        UNILIB._global.CHAR_SELECT_LR["R"], UNILIB._global.CHAR_ID_TO_NAME[UNILIB._global.CHAR_SELECT_LR["R"]],
+        UNILIB._global.STAGE_SELECT))
     DEV_DEBUG_TRAINNING_TOGGLE = false
     return true
+end
+-- 测试启动时没有设置角色 / 关卡环境变量时用的值
+TEST_DEFAULT = {char_id = 4, stage = "alpha"}
+-- 读测试用角色编号: 不是 1..#CHAR_ID_TO_NAME 的数字, 或者这个角色还没有实现(没有 left.lua), 直接报错
+function test_char_id(env)
+    local raw = os.getenv(env)
+    if raw == nil or raw == "" then
+        return TEST_DEFAULT.char_id
+    end
+    local id = tonumber(raw)
+    local name = id and UNILIB._global.CHAR_ID_TO_NAME[id]
+    if name == nil then
+        error(string.format("[test] %s=%s 不是有效的角色编号(1-%d)", env, raw, #UNILIB._global.CHAR_ID_TO_NAME))
+    end
+    if love.filesystem.getInfo("scenes/game_scene/characters/" .. name .. "/left.lua") == nil then
+        error(string.format("[test] %s=%s(%s) 这个角色还没有实现", env, raw, name))
+    end
+    return id
+end
+-- 读测试用关卡名: 关卡文件不存在直接报错
+function test_stage_name()
+    local name = os.getenv("NETWORK_TEST_STAGE")
+    if name == nil or name == "" then
+        return TEST_DEFAULT.stage
+    end
+    if love.filesystem.getInfo("scenes/game_scene/stage/" .. name .. ".lua") == nil then
+        error(string.format("[test] NETWORK_TEST_STAGE=%s 这个关卡不存在(scenes/game_scene/stage/%s.lua)", name, name))
+    end
+    return name
 end
 function install_test_errorhandler()
     love.errorhandler = function(msg)
@@ -72,9 +114,7 @@ MODE_UPDATE = {
 TEST_ENV = {
     -- flag: 写到 UNILIB._global.DEV_TEST 的 key(没有 flag 的只决定 GAME_MODE)
     -- net: true = 打开联机总开关 NETWORK_OPTIONS.enabled(要同时设置 NETWORK_UDP_PEER / BIND / SIDE)
-    { env = "NETWORK_SELFTEST",    mode = 5, flag = "selftest" },
     { env = "NETWORK_VFX_TEST",    mode = 5, flag = "vfxtest" },
-    { env = "NETWORK_OVERDRIVE_TEST", mode = 5, flag = "overdrivetest" },
     { env = "NETWORK_ROLLBACK_TEST", mode = 5, flag = "rollbacktest" },
     { env = "NETWORK_ONLINE_TEST", mode = 3, net = true },
     { env = "NETWORK_OFFLINE_TEST",  mode = 0 },
@@ -116,6 +156,51 @@ function test_trace_push()
         table.remove(TEST_TRACE,1)
     end
 end
+-- 测试分发: 开着的测试 = TEST_ENV 里有 flag 且 DEV_TEST[flag] 为 true 的项, 模块是 UNILIB.dev.test[flag]
+-- 测试模块的接口约定:
+--   boot()            进 game_scene 时(match/main.lua 的 network_scene_preset)调用, 必须有
+--   should_takeover() 返回 true 时本帧由 update() 推进, 不走 current_update_block(可选)
+--   update()          接管时每帧调用(有 should_takeover 就必须有)
+--   owns_input        true = 输入全部来自 fuzz, 仿真外不读键盘 / 不推进输入状态机(回滚重算时不会重放那一步)(可选)
+function active_tests()
+    local res = {}
+    for _,item in ipairs(TEST_ENV) do
+        if item.flag ~= nil and UNILIB._global.DEV_TEST[item.flag] then
+            local test = UNILIB.dev.test[item.flag]
+            if test == nil then
+                error("[test] DEV_TEST." .. item.flag .. " 打开了, 但 UNILIB.dev.test 里没有这个模块")
+            end
+            res[#res + 1] = test
+        end
+    end
+    return res
+end
+function boot_tests()
+    for _,test in ipairs(active_tests()) do
+        test.boot()
+    end
+end
+-- 本帧要接管 update 的测试(没有就返回 nil)
+function test_takeover()
+    for _,test in ipairs(active_tests()) do
+        if test.should_takeover ~= nil and test.should_takeover() then
+            return test
+        end
+    end
+    return nil
+end
+-- 本帧仿真外要不要跳过键盘输入: 有测试接管, 或者开着的测试自己负责输入
+function test_owns_input(takeover)
+    if takeover ~= nil then
+        return true
+    end
+    for _,test in ipairs(active_tests()) do
+        if test.owns_input then
+            return true
+        end
+    end
+    return false
+end
 function udp_case_run()
     -- 用例测试: NETWORK_UDP_TEST=1 时跑 UDP 传输/会话自检, 跑完直接退出
     if os.getenv("NETWORK_UDP_TEST") ~= "1" then
@@ -134,13 +219,11 @@ function update()
         fn()
     end
 end
-for _,item in ipairs(TEST_ENV) do
-    if item.flag ~= nil then
-        UNILIB._global.DEV_TEST[item.flag] = os.getenv(item.env) == "1"
-    end
-end
 return {
     boot_select = boot_select,
+    boot_tests = boot_tests,
+    test_owns_input = test_owns_input,
+    test_takeover = test_takeover,
     test_trace_push = test_trace_push,
     udp_case_run = udp_case_run,
     update = update,

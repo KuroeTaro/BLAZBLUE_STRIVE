@@ -353,6 +353,8 @@ function load_game_scene_obj_char_RP()
         ["at_the_ready_shot"] = true
     }
     -- shot_sys_table_at_the_steady/uncommon
+    -- 4SP_S 架势(at_the_steady)中进入这些状态: oroboros / 准星收回(shot_sys 状态机 at_the_steady_lock / shot 分支),
+    -- 4SP_S_H 的子弹也会取消(_projectile.lua)
     obj_char_game_scene_char_RP["shot_sys_at_the_steady_ban_state"] = {
         ["before_ease_in"] = true,
         ["active_FD_block"] = true,
@@ -369,7 +371,13 @@ function load_game_scene_obj_char_RP()
         ["wallbreak_hurt"] = true,
         ["knockdown"] = true,
         ["knockdown_recovery"] = true,
-        ["knockout"] = true
+        ["knockout"] = true,
+        ["burst_RC_blue"] = true,
+        ["burst_RC_purple"] = true,
+        ["burst_RC_red"] = true,
+        ["burst_RC_yellow"] = true,
+        ["burst_overdrive"] = true,
+        ["burst_burst"] = true
     }
     obj_char_game_scene_char_RP["shot_sys_at_the_steady_quick_clean_hit_state"] = {
         ["hurt"] = true,
@@ -2790,6 +2798,8 @@ function state_machine_char_game_scene_char_RP_shot_sys()
     local shot_sys_at_the_ready_ban_state =
         self_side_obj_char["shot_sys_at_the_ready_ban_state"][self_side_obj_char["state"]]
         or self_side_obj_char["ability_gauge"][1] <= 0
+    local shot_sys_at_the_steady_ban_state =
+        self_side_obj_char["shot_sys_at_the_steady_ban_state"][self_side_obj_char["state"]]
     local run_at_current_frame = common_game_scene_character_run_at_this_frame(self_side_obj_char)
     -- state_machine
     local switch = {
@@ -2919,6 +2929,13 @@ function state_machine_char_game_scene_char_RP_shot_sys()
                     self_side_obj_char,opponent_side_obj_char
                 )
             end
+            -- 架势中被打 / 防御 / 被投 / PRC / burst: 不会再走派生招式的 lock_to_off / lock_to_ready, 这里主动收回
+            if shot_sys_at_the_steady_ban_state then
+                character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_off_init(
+                    self_side_obj_char,opponent_side_obj_char
+                )
+                return
+            end
         end,
         ["at_the_steady_lock_to_off"] = function()
             if run_at_current_frame then
@@ -2959,6 +2976,13 @@ function state_machine_char_game_scene_char_RP_shot_sys()
                 character_function_game_scene_TRM_shot_sys_at_the_steady_shot_update(
                     self_side_obj_char,opponent_side_obj_char
                 )
+            end
+            -- 4SP_S_H 射击中被打 / PRC 等: 4SP_S_H 动画不会再把 shot_sys 切回 at_the_steady_lock, 这里主动收回
+            if shot_sys_at_the_steady_ban_state then
+                character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_off_init(
+                    self_side_obj_char,opponent_side_obj_char
+                )
+                return
             end
         end
     }

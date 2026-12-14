@@ -1,27 +1,15 @@
 -- game_scene 诊断(保留的常用工具): 快照/hash 对比、输入日志
 -- 一次性排查工具(ytrace/回滚日志/自检对比/命令日志等)已清理
 local O = require("__UNILIB.dev.options")
-local after_step
 local before_snapshot
+local desync_lines
 local dump_snapshot
 local dump_value
 local gc
 local gc_per60
 local hash_roots_live
-local on_desync
 local snapshot_lines
 local state_dump
--- 每帧仿真结束后: 输入日志(受 NETWORK_UDP_INPUTLOG + 区间控制)
-function after_step(frame)
-    if O.inputlog and frame >= O.inputlog_from and frame <= O.inputlog_to then
-        print(string.format("[in] f=%d L=%s R=%s confirmed=%s cmdR_right=%s cmdR_left=%s",
-            frame, tostring(UNILIB._global.SIMULATION.input["L"][frame]),
-            tostring(UNILIB._global.SIMULATION.input["R"][frame]),
-            tostring(UNILIB._global.NETWORK.net and UNILIB._global.NETWORK.net.confirmed),
-            tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"]),
-            tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"])))
-    end
-end
 -- 快照生成前: 指定帧快照/状态转储 + 角色字段快照
 function before_snapshot(frame)
     if O.snapdump_frame ~= nil
@@ -66,7 +54,7 @@ function before_snapshot(frame)
             end
             table.sort(out)
             love.filesystem.write("chardump_" .. O.chardump_frame .. "_" ..
-                (UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
+                UNILIB._global.MATCH.NETWORK_OPTIONS.side .. ".txt", table.concat(out,"\n"))
         end
     end
 end
@@ -122,7 +110,7 @@ function gc(f)
             math.floor(UNILIB.match.hash_snapshot(UNILIB._global.NETWORK.snapshot[f])) % 4294967296)
         if #UNILIB._global.NETWORK.framehash % 200 == 0 then
             love.filesystem.write("framehash_" ..
-                tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt",
+                UNILIB._global.MATCH.NETWORK_OPTIONS.side .. ".txt",
                 table.concat(UNILIB._global.NETWORK.framehash,"\n"))
         end
     end
@@ -143,7 +131,7 @@ function gc(f)
         UNILIB._global.NETWORK.input_final[#UNILIB._global.NETWORK.input_final + 1] = string.format("%d %s %s", f,
             tostring(UNILIB._global.SIMULATION.input["L"][f]), tostring(UNILIB._global.SIMULATION.input["R"][f]))
         love.filesystem.write("inputsf_" ..
-            tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt",
+            UNILIB._global.MATCH.NETWORK_OPTIONS.side .. ".txt",
             table.concat(UNILIB._global.NETWORK.input_final,"\n"))
     end
 end
@@ -162,12 +150,12 @@ function gc_per60(f)
         out[#out + 1] = "rng.sim=" .. tostring(world.rng.sim)
         table.sort(out)
         love.filesystem.write("roots_" .. f .. "_" ..
-            tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
+            UNILIB._global.MATCH.NETWORK_OPTIONS.side .. ".txt", table.concat(out,"\n"))
     end
     if O.snap_autodump then
         local lines = snapshot_lines(world)
         love.filesystem.write("snapf_" .. f .. "_" ..
-            tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(lines,"\n"))
+            UNILIB._global.MATCH.NETWORK_OPTIONS.side .. ".txt", table.concat(lines,"\n"))
     end
 end
 function hash_roots_live()
@@ -201,20 +189,15 @@ function hash_roots_live()
     end
     return res
 end
--- desync 确认时: 落盘该帧 root hash 与输入信息
-function on_desync(f)
-    local lines = {
-        string.format("f=%d", f),
-        "inpL=" .. tostring(UNILIB._global.SIMULATION.input["L"][f]),
-        "inpR=" .. tostring(UNILIB._global.SIMULATION.input["R"][f]),
-        "usedR=" .. tostring(UNILIB._global.NETWORK.net.used and UNILIB._global.NETWORK.net.used[f]),
-        "remR=" .. tostring(UNILIB._global.NETWORK.net.remote_inputs and UNILIB._global.NETWORK.net.remote_inputs[f]),
-        "confirmed=" .. tostring(UNILIB._global.NETWORK.confirmed_frame),
-        "toofar=" .. tostring(UNILIB._global.NETWORK.rollback_too_far or 0),
-        "rbfail=" .. tostring(UNILIB._global.NETWORK.rollback_fail or 0),
-    }
-    love.filesystem.write("desyncinput_" .. f .. "_" ..
-        tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(lines,"\n"))
+-- desync 报告(match/main.lua 的 network_write_desync_report)里追加的开发者明细:
+--   分叉帧的输入 / 远端输入 / 实际用过的输入, 和该帧每个根的实时 hash(每 60 帧记一次, 见 root_hash)
+function desync_lines(f,lines)
+    local net = UNILIB._global.NETWORK.net
+    lines[#lines + 1] = "== dev input"
+    lines[#lines + 1] = "inpL=" .. tostring(UNILIB._global.SIMULATION.input["L"][f])
+    lines[#lines + 1] = "inpR=" .. tostring(UNILIB._global.SIMULATION.input["R"][f])
+    lines[#lines + 1] = "usedR=" .. tostring(net.used[f])
+    lines[#lines + 1] = "remR=" .. tostring(net.remote_inputs[f])
     local rh = UNILIB._global.NETWORK.root_hash[f]
     if rh ~= nil then
         local out = {}
@@ -222,8 +205,10 @@ function on_desync(f)
             out[#out + 1] = tostring(k) .. "=" .. tostring(v)
         end
         table.sort(out)
-        love.filesystem.write("roothash_" .. f .. "_" ..
-            tostring(UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt", table.concat(out,"\n"))
+        lines[#lines + 1] = "== dev roothash"
+        for i = 1,#out do
+            lines[#lines + 1] = out[i]
+        end
     end
 end
 function snapshot_lines(world)
@@ -281,10 +266,9 @@ function state_dump(frame,side)
     print(string.format("[net] state dump frame=%d side=%s lines=%d",frame,side,#lines))
 end
 return {
-    after_step = after_step,
     before_snapshot = before_snapshot,
+    desync_lines = desync_lines,
     gc = gc,
     gc_per60 = gc_per60,
     hash_roots_live = hash_roots_live,
-    on_desync = on_desync,
 }

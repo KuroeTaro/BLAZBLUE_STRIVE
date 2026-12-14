@@ -15,24 +15,19 @@ local REPLAY = require("__UNILIB.match.replay.main")
 local protocol = require("__UNILIB.match.network.protocol")
 local NETWORK_ANIM_FREEZE_WRAPPED
 local NETWORK_FX_WRAPPED
-local NETWORK_TEST_HANDSHAKE_TIMEOUT
 local PREDICT_MAX
 local network_assert_roots_complete
 local network_build_roots
 local network_count_vfx
 local network_desync_abort
-local network_dev_inject_desync
-local network_enable
-local network_handshake_timeout_check
 local network_hash_projectiles
-local network_hash_roots
 local network_hash_snapshot
-local network_hash_world
 local network_init
 local network_is_presentation_name
 local network_link_reset
 local network_net_start_from_env
 local network_poll_only
+local network_pump
 local network_record_hash_detail
 local network_resim_frames
 local network_restore_frame
@@ -49,16 +44,13 @@ local network_step
 local network_step_capped
 local network_step_with_catchup
 local network_sync_vfx_spawn
-local network_verify_presync
-local network_verify_rollback
-local network_verify_summary
-local network_verify_trace
 local network_wrap_anim_freeze
 local network_wrap_fx_functions
 local network_write_desync_report
 local new_update_block_network
 local new_update_block_network_poll
 local dev_diag = nil
+local dev_hooks = nil
 NETWORK_ANIM_FREEZE_WRAPPED = false
 function network_assert_roots_complete()
     local registered = {}
@@ -176,51 +168,7 @@ function network_desync_abort(f,local_hash,remote_hash,source)
     link.timeout_at = nil
     link.last_desync_send = nil
 end
--- 开发者 desync 注入: NETWORK_DESYNC_INJECT=帧号 时, 只在 L 侧这一帧扣 1 点血(原始推进和重算都会执行, 结果确定)
-function network_dev_inject_desync(frame)
-    local f = UNILIB._global.MATCH.NETWORK_OPTIONS.desync_inject
-    if not UNILIB._global.DEV_MODE or f == nil or frame ~= f then
-        return
-    end
-    if UNILIB._global.SIMULATION.local_side ~= "L" then
-        return
-    end
-    local char = obj_char_game_scene_char_LP
-    char["health_gauge"][1] = char["health_gauge"][1] - 1
-    if not UNILIB._global.SIMULATION.resimulating then
-        print(string.format("[net] 开发者 desync 注入: 帧 %d", frame))
-    end
-end
-function network_enable(online)
-    -- UNILIB._global.NETWORK 已在 network_scene_preset 的 network_init 里建好
-    -- NETWORK.online(有没有真实对端)只在这里设置
-    UNILIB._global.NETWORK.online = online and true or false
-    UNILIB._global.NETWORK.confirmed_frame = 0
-    UNILIB._global.NETWORK.snapshot = {}
-    UNILIB._global.NETWORK.hash = {}
-    UNILIB._global.NETWORK.snap_hash = {}
-    UNILIB._global.SIMULATION.frame = 0
-    UNILIB._global.SIMULATION.events_confirmed = 0
-    SIM.input.clear()
-    SIM.events.reset()
-    UNILIB._global.SIMULATION.sim_rng = SIM.rng.new(0x13572468)
-    UNILIB._global.SIMULATION.fx_rng = SIM.rng.new(0x24681357)
-end
 NETWORK_FX_WRAPPED = false
-function network_handshake_timeout_check(now)
-    if not UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
-        return
-    end
-    UNILIB._global.NETWORK.handshake_t0 = UNILIB._global.NETWORK.handshake_t0 or now
-    if now - UNILIB._global.NETWORK.handshake_t0 < NETWORK_TEST_HANDSHAKE_TIMEOUT then
-        return
-    end
-    local net = UNILIB._global.NETWORK.net
-    print(string.format("[net] handshake timeout %ds state=%s sent=%d recv=%d dropped=%d",
-        NETWORK_TEST_HANDSHAKE_TIMEOUT, tostring(net.state), net.stats.sent or 0, net.stats.recv or 0,
-        net.fuzz_dropped or 0))
-    love.event.quit(4)
-end
 -- 投物判定 hash: 投物列表在角色身上, hash_obj 把容器 key 排除了, 这里单独按固定顺序算
 -- 顺序: L/R -> NETWORK_PROJECTILE_TABLES 的顺序 -> 列表下标; 每个投物用 hash_obj(同样只看纯数据字段,
 -- 数字键只看 [5][6][8], [1][2] 是绘制坐标不进 hash). 列表长度也混进去, 多一个/少一个投物都能发现
@@ -245,17 +193,6 @@ function network_hash_projectiles()
     return h
 end
 -- 每个根对象单独哈希(调试/定位 desync 用)
-function network_hash_roots()
-    local res = {}
-    for i = 1,#UNILIB._global.NETWORK.root_object_names do
-        local name = UNILIB._global.NETWORK.root_object_names[i]
-        local obj = _G[name]
-        if obj ~= nil then
-            res[name] = STATE.hash_obj(obj)
-        end
-    end
-    return res
-end
 -- 只对快照内容做 hash(不读活对象), 相同内容必然相同 hash
 function network_hash_snapshot(world)
     local h = 2166136261
@@ -286,15 +223,15 @@ function network_hash_snapshot(world)
     -- side_rng(角色配置里的表现用随机数)只影响 VFX, 不进判定 hash
     return h
 end
-function network_hash_world()
-    return network_hash_snapshot(network_snapshot_world(UNILIB._global.SIMULATION.frame,true))
-end
+-- 初始化分工(preset_game_scene_online 里按这个顺序调用):
+--   UNILIB._global.init_simulation(): 仿真状态(帧号 / 输入缓冲 / 事件确认帧 / 随机流清空)
+--   network_init(): 联机 / 回滚状态(快照 / hash / 根集 / 事件队列 / 判定流和表现流)
+--   NETWORK.online: 在 network_scene_preset 里按联机总开关设置(只在那一处)
 function network_init()
     UNILIB._global.init_network()
-    SIM.input.clear()
     SIM.events.reset()
-    UNILIB._global.SIMULATION.sim_rng = SIM.rng.new(0x13572468)
-    UNILIB._global.SIMULATION.fx_rng = SIM.rng.new(0x24681357)
+    UNILIB._global.SIMULATION.sim_rng = SIM.rng.new(SIM.rng.SEED_SIM)
+    UNILIB._global.SIMULATION.fx_rng = SIM.rng.new(SIM.rng.SEED_FX)
     network_build_roots()
     network_wrap_fx_functions()
     network_wrap_anim_freeze()
@@ -306,7 +243,6 @@ function network_init()
     STATE.mark_opaque(UNILIB._global.SIMULATION)
     STATE.mark_opaque(UNILIB._global.NETWORK)
     STATE.mark_opaque(package.loaded)
-    UNILIB._global.NETWORK.ready = true
 end
 function network_is_presentation_name(name)
     for i = 1,#UNILIB._global.MATCH.NETWORK_PRESENTATION_PREFIX do
@@ -370,8 +306,8 @@ function network_net_start_from_env()
         remote_port = tonumber(peer_port),
         local_side = side,
         session = session_id,
-        char_l = 4,
-        char_r = 4,
+        char_l = UNILIB._global.CHAR_SELECT_LR["L"],
+        char_r = UNILIB._global.CHAR_SELECT_LR["R"],
         name = side,
         dev = net_dev
     })
@@ -397,7 +333,7 @@ function network_net_start_from_env()
         side = side,
         char_l = UNILIB._global.CHAR_SELECT_LR["L"],
         char_r = UNILIB._global.CHAR_SELECT_LR["R"],
-        stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
+        stage = UNILIB._global.STAGE_SELECT,
     })
     print(string.format("[network] udp bind=%s:%s peer=%s:%s side=%s session=%08X",
         bind_ip, bind_port, peer_ip, peer_port, side, session_id))
@@ -408,10 +344,15 @@ function network_poll_only()
     if UNILIB._global.NETWORK.net == nil then
         return
     end
-    local now = love.timer.getTime()
-    UNILIB._global.NETWORK.net:set_frame(UNILIB._global.SIMULATION.frame)
-    UNILIB._global.NETWORK.net:update(now)
-    UNILIB._global.NETWORK.net:apply_to(UNILIB._global.SIMULATION.input, UNILIB._global.NETWORK.net.remote_side)
+    network_pump(love.timer.getTime())
+end
+-- 收发一次包: 同步当前帧号 -> 收包 / 发出排队的包 / ACK / 重传 / PING -> 把收到的远端输入写进输入缓冲
+-- (所有收包的地方都走这里, 调用方保证 NETWORK.net 存在)
+function network_pump(now)
+    local net = UNILIB._global.NETWORK.net
+    net:set_frame(UNILIB._global.SIMULATION.frame)
+    net:update(now)
+    net:apply_to(UNILIB._global.SIMULATION.input, net.remote_side)
 end
 -- 每 60 帧记一份 hash 明细(每个根 / 投物 / 随机流 / 数字标量), desync 时写进报告, 两边对比就能看出哪个根先分叉
 function network_record_hash_detail(frame,world)
@@ -448,7 +389,9 @@ function network_resim_frames(from,to)
         }
         SIM.events.begin(frame)
         UNILIB._global.SIMULATION.capture_events = true
-        network_dev_inject_desync(frame)
+        if UNILIB._global.DEV_MODE then
+            dev_hooks.before_core(frame)
+        end
         update_game_scene_core()
         UNILIB._global.SIMULATION.capture_events = false
         network_sync_vfx_spawn()
@@ -523,23 +466,14 @@ end
 function network_scene_preset()
     network_init()
     network_link_reset()
+    -- 开发者测试的 boot(见 dev/mode.lua 的 boot_tests)
     if UNILIB._global.DEV_MODE then
-        if UNILIB._global.DEV_TEST.selftest then
-            UNILIB.dev.test.selftest.boot()
-        end
-        if UNILIB._global.DEV_TEST.vfxtest then
-            UNILIB.dev.test.vfxtest.boot()
-        end
-        if UNILIB._global.DEV_TEST.overdrivetest then
-            UNILIB.dev.test.overdrivetest.boot()
-        end
-        if UNILIB._global.DEV_TEST.rollbacktest then
-            UNILIB.dev.test.rollbacktest.boot()
-        end
-    end   
+        UNILIB.dev.mode.boot_tests()
+    end
     -- 联机: 总开关是 NETWORK_OPTIONS.enabled(和 GAME_MODE 的一致性在 preset_game_scene 里检查)
-    if UNILIB._global.MATCH.NETWORK_OPTIONS.enabled then
-        network_enable(true)
+    -- NETWORK.online(有没有真实对端)只在这里设置
+    UNILIB._global.NETWORK.online = UNILIB._global.MATCH.NETWORK_OPTIONS.enabled
+    if UNILIB._global.NETWORK.online then
         network_net_start_from_env()
     end
 end
@@ -669,11 +603,11 @@ end
 function network_step()
     if UNILIB._global.NETWORK.net ~= nil then
         local now = love.timer.getTime()
-        UNILIB._global.NETWORK.net:set_frame(UNILIB._global.SIMULATION.frame)
-        UNILIB._global.NETWORK.net:update(now)
-        UNILIB._global.NETWORK.net:apply_to(UNILIB._global.SIMULATION.input, UNILIB._global.NETWORK.net.remote_side)
+        network_pump(now)
         if not UNILIB._global.NETWORK.net:started(now) then
-            network_handshake_timeout_check(now)
+            if UNILIB._global.DEV_MODE then
+                dev_hooks.handshake_wait(now)
+            end
             return
         end
         local rb = UNILIB._global.NETWORK.net:take_rollback()
@@ -712,7 +646,7 @@ function network_step()
     if UNILIB._global.SIMULATION.frame == 0 and UNILIB._global.NETWORK.snapshot[0] == nil then
         -- 开局重置判定随机流: 握手/过场期间任何消耗都不影响第 1 帧
         if UNILIB._global.NETWORK.net ~= nil then
-            UNILIB._global.SIMULATION.sim_rng = SIM.rng.new(0x13572468)
+            UNILIB._global.SIMULATION.sim_rng = SIM.rng.new(SIM.rng.SEED_SIM)
         end
         UNILIB._global.NETWORK.snapshot[0] = network_snapshot_world(0)
     end
@@ -740,51 +674,17 @@ function network_step()
     }
     SIM.events.begin(frame)
     UNILIB._global.SIMULATION.capture_events = true
-    network_dev_inject_desync(frame)
+    if UNILIB._global.DEV_MODE then
+        dev_hooks.before_core(frame)
+    end
     update_game_scene_core()
     UNILIB._global.SIMULATION.capture_events = false
     network_sync_vfx_spawn()
-    if UNILIB._global.DEV_MODE and UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
-        UNILIB.dev.mode.test_trace_push()
-    end
+    -- 开发者: 测试轨迹 / 第 1 帧打印控制器 / fuzz 跑满帧数退出(见 dev/match_hooks.lua)
     if UNILIB._global.DEV_MODE then
-        dev_diag.after_step(frame)
-    end
-    -- fuzz 测试跑满帧数就退出(不依赖诊断开关; 以前嵌在诊断开关判断里, 没开 FRAMEHASH 等开关就永远不退出)
-    -- 本地回滚测试由 rollbacktest 自己决定退出码(这里先 quit(0) 会盖掉它的 FAIL)
-    if UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz and UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz_frames > 0
-    and not UNILIB._global.DEV_TEST.rollbacktest
-    and frame >= UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz_frames then
-        local side = UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?"
-        if UNILIB._global.NETWORK.framehash ~= nil then
-            love.filesystem.write("framehash_" .. tostring(side) .. ".txt",
-                table.concat(UNILIB._global.NETWORK.framehash,"\n"))
-        end
-        local cov = SIM.input.fuzz_coverage and SIM.input.fuzz_coverage[side] or {}
-        local cov_n = 0
-        for _ in pairs(cov) do cov_n = cov_n + 1 end
-        print("[fuzz] coverage=" .. tostring(cov_n))
-        local st = UNILIB._global.NETWORK.net and UNILIB._global.NETWORK.net.stats or {}
-        print(string.format("[fuzz] side=%s frames=%d sent=%d recv=%d bad=%d rollbacks=%d dropped=%d dup=%d",
-            tostring(side), frame, st.sent or 0, st.recv or 0, st.bad or 0,
-            st.rollbacks or 0, UNILIB._global.NETWORK.net and UNILIB._global.NETWORK.net.fuzz_dropped or 0,
-            UNILIB._global.NETWORK.net and UNILIB._global.NETWORK.net.fuzz_duplicated or 0))
-        print(string.format("[fuzz] rollbacks=%d fail=%d desync=%d maxdist=%d",
-            UNILIB._global.NETWORK.rollback_count or 0, UNILIB._global.NETWORK.rollback_fail or 0,
-            UNILIB._global.NETWORK.desync_count or 0, UNILIB._global.NETWORK.max_rb_dist or 0))
-        local bad = (UNILIB._global.NETWORK.rollback_fail or 0) + (UNILIB._global.NETWORK.desync_count or 0)
-        love.event.quit(bad > 0 and 1 or 0)
+        dev_hooks.after_core(frame)
     end
     UNILIB._global.NETWORK.last_event_count = SIM.events.count(frame)
-    if frame == 1 then
-        local function ctrl_name(side)
-            local c = INPUT_SYS_CURRENT_CONTROLLER[side]
-            return c and tostring(c[1]) or "nil"
-        end
-        print(string.format("[network] input match=%s local=%s controllerL=%s controllerR=%s",
-            tostring(UNILIB._global.SIMULATION.local_side), tostring(UNILIB._global.SIMULATION.local_side),
-            ctrl_name("L"), ctrl_name("R")))
-    end
     if UNILIB._global.DEV_MODE then
         dev_diag.before_snapshot(frame)
     end
@@ -793,25 +693,14 @@ function network_step()
     if frame % 60 == 0 then
         UNILIB._global.NETWORK.snap_hash[frame] = UNILIB._global.NETWORK.hash[frame]
         network_record_hash_detail(frame,UNILIB._global.NETWORK.snapshot[frame])
-        -- desync 诊断(on_desync 的 roothash 用): 只要 DEV_MODE 就记, 不需要另开 dump 开关
+        -- desync 报告的 root hash 明细用: 只要 DEV_MODE 就记, 不需要另开 dump 开关
         if UNILIB._global.DEV_MODE then
             UNILIB._global.NETWORK.root_hash[frame] = dev_diag.hash_roots_live()
         end
     end
+    -- 开发者: 第 1 帧打印快照体量 / 回滚校验(见 dev/match_hooks.lua)
     if UNILIB._global.DEV_MODE then
-        if frame == 1 then
-            local tables,fields = STATE.graph_count(UNILIB._global.NETWORK.snapshot[frame].graph)
-            print(string.format("[network] graph snapshot: tables=%d fields=%d anim_globals=%d", tables, fields,
-                #UNILIB._global.NETWORK.root_scalar_names - 2))
-            local rows = STATE.graph_profile(UNILIB._global.NETWORK.root_object_names)
-            for i = 1,math.min(#rows,10) do
-                print(string.format("    %-64s tables=%d fields=%d", rows[i][1], rows[i][2], rows[i][3]))
-            end
-        end
-        local verify_k = UNILIB._global.MATCH.NETWORK_OPTIONS.verify_rollback or 0
-        if verify_k > 0 and frame > verify_k and UNILIB._global.NETWORK.snapshot[frame - verify_k] ~= nil then
-            network_verify_rollback(frame,verify_k)
-        end
+        dev_hooks.after_snapshot(frame)
     end
     -- 本端确认帧(纯本地回滚时等于当前帧; 联网时由传输层推进)
     if UNILIB._global.NETWORK.net ~= nil then
@@ -876,10 +765,6 @@ function network_step()
                         and UNILIB._global.MATCH.NETWORK_OPTIONS.hashcheck then
                             print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
                                 f, math.floor(final_hash) % 4294967296, remote))
-                        end
-                        -- desync 诊断文件(desyncinput / roothash): 只要 DEV_MODE 就写
-                        if UNILIB._global.DEV_MODE then
-                            dev_diag.on_desync(f)
                         end
                         network_desync_abort(f,math.floor(final_hash) % 4294967296,remote,"local")
                     end
@@ -969,120 +854,6 @@ function network_sync_vfx_spawn()
     end
     UNILIB._global.SIMULATION.rng_mode = prev
 end
--- 自动联机测试(fuzz)专用: 握手 20s 还没完成就打印并退出(退出码 4), 不要干等到批量脚本的 900s 超时
-NETWORK_TEST_HANDSHAKE_TIMEOUT = 20
--- 开发者校验: 把刚跑完的帧回滚 k 帧, 用同样的输入重算回来, 比较前后的全量状态图
--- 覆盖所有字段(包括不进判定 hash 的视觉字段), 定位到 根.key.子key
--- 用法: DEV_MODE=1 NETWORK_VERIFY_ROLLBACK=3
-function network_verify_presync()
-    local list = UNILIB._global.MATCH.NETWORK_VERIFY_PRESYNC
-    if list == nil then
-        return
-    end
-    for i = 1,#list do
-        local fn = _G[list[i]]
-        if type(fn) == "function" then
-            fn()
-        end
-    end
-end
-function network_verify_rollback(frame,k)
-    local N = UNILIB._global.NETWORK
-    local names = N.root_object_names
-    local ignore = UNILIB._global.MATCH.NETWORK_VERIFY_IGNORE
-    network_verify_trace()
-    network_verify_presync()
-    local before = STATE.graph_digest_roots(names,ignore)
-    local rollback_count = N.rollback_count
-    local resim_count = N.resim_frame_count
-    if not network_rollback_to(frame - k) then
-        N.verify_skip = (N.verify_skip or 0) + 1
-        return
-    end
-    -- 校验产生的回滚不计入统计
-    N.rollback_count = rollback_count
-    N.resim_frame_count = resim_count
-    network_verify_presync()
-    local after = STATE.graph_digest_roots(names,ignore)
-    local diff = STATE.graph_digest_diff(before,after)
-    N.verify_count = (N.verify_count or 0) + 1
-    if #diff == 0 then
-        return
-    end
-    N.verify_fail = (N.verify_fail or 0) + 1
-    N.verify_diff_keys = N.verify_diff_keys or {}
-    for i = 1,#diff do
-        local first = N.verify_diff_keys[diff[i]]
-        if first == nil then
-            N.verify_diff_keys[diff[i]] = {frame = frame,count = 1}
-        else
-            first.count = first.count + 1
-        end
-    end
-    if N.verify_fail <= 20 then
-        print(string.format("[verify] f=%d 回滚 %d 帧重算后不一致 %d 处:",frame,k,#diff))
-        for i = 1,math.min(#diff,12) do
-            print("    " .. diff[i])
-        end
-    elseif N.verify_fail == 21 then
-        print("[verify] 后续不一致不再逐条打印(结束时有汇总)")
-    end
-end
--- 校验汇总: 返回失败帧数
-function network_verify_summary()
-    local N = UNILIB._global.NETWORK
-    print(string.format("[verify] 汇总 frames=%d verified=%d fail=%d skip=%d",
-        UNILIB._global.SIMULATION.frame, N.verify_count or 0, N.verify_fail or 0, N.verify_skip or 0))
-    if N.verify_diff_keys ~= nil then
-        local rows = {}
-        for key,info in pairs(N.verify_diff_keys) do
-            rows[#rows + 1] = {key,info.count,info.frame}
-        end
-        table.sort(rows,function(a,b) return a[2] > b[2] end)
-        print("[verify] 不一致字段(次数 首次帧):")
-        for i = 1,math.min(#rows,40) do
-            print(string.format("    %-72s %6d  f=%d", rows[i][1], rows[i][2], rows[i][3]))
-        end
-    end
-    if N.verify_trace ~= nil then
-        local labels = {}
-        for label in pairs(N.verify_trace) do labels[#labels + 1] = label end
-        table.sort(labels)
-        print("[verify] 覆盖到的状态:")
-        for _,label in ipairs(labels) do
-            local vals = {}
-            for v,c in pairs(N.verify_trace[label]) do vals[#vals + 1] = v .. "=" .. c end
-            table.sort(vals)
-            print("    " .. label .. ": " .. table.concat(vals,", "))
-        end
-    end
-    return N.verify_fail or 0
-end
-function network_verify_trace()
-    local keys = UNILIB._global.MATCH.NETWORK_VERIFY_TRACE_KEYS
-    if keys == nil then
-        return
-    end
-    local N = UNILIB._global.NETWORK
-    N.verify_trace = N.verify_trace or {}
-    for _,root in ipairs({"obj_char_game_scene_char_LP","obj_char_game_scene_char_RP"}) do
-        local obj = _G[root]
-        if type(obj) == "table" then
-            for _,k in ipairs(keys) do
-                local v = obj[k]
-                if v ~= nil then
-                    local label = root:sub(-2) .. "." .. k
-                    local seen = N.verify_trace[label]
-                    if seen == nil then
-                        seen = {}
-                        N.verify_trace[label] = seen
-                    end
-                    seen[tostring(v)] = (seen[tostring(v)] or 0) + 1
-                end
-            end
-        end
-    end
-end
 -- 动画表创建后只被 character_animator / stage_animator 读, 播放进度存在对象的 prop_f 上:
 -- init 时冻结, 图快照按引用保存(不拷贝 op 树); "槽位里装的是哪一个"由槽位表本身还原
 function network_wrap_anim_freeze()
@@ -1139,7 +910,7 @@ function network_wrap_fx_functions()
 end
 -- desync 报告: 写到存档目录 desync_<帧>_<L|R>.txt, 两边的文件逐行 diff
 function network_write_desync_report(f,local_hash,remote_hash,source)
-    local side = UNILIB._global.SIMULATION.local_side or "?"
+    local side = UNILIB._global.MATCH.NETWORK_OPTIONS.side
     local lines = {
         string.format("desync frame=%d side=%s source=%s build=%s",f,side,source,tostring(protocol.BUILD)),
         string.format("local_hash=%s remote_hash=%s",
@@ -1178,6 +949,10 @@ function network_write_desync_report(f,local_hash,remote_hash,source)
         for _,name in ipairs(names) do
             lines[#lines + 1] = string.format("scalar %s=%.17g",name,d.scalars[name])
         end
+    end
+    -- 开发者: 分叉帧的输入明细 / 每个根(含投物和标量)的实时 hash
+    if UNILIB._global.DEV_MODE then
+        dev_diag.desync_lines(f,lines)
     end
     -- 双方已确认的输入日志(用于离线复现): 帧 L R
     lines[#lines + 1] = "== inputs"
@@ -1272,12 +1047,7 @@ end
 function new_update_block_network_poll()
     local res = function()
         -- 只收包/推进握手, 不推进仿真(黑屏/暂停阶段用)
-        if UNILIB._global.NETWORK.net == nil then
-            return
-        end
-        local now = love.timer.getTime()
-        UNILIB._global.NETWORK.net:update(now)
-        UNILIB._global.NETWORK.net:apply_to(UNILIB._global.SIMULATION.input, UNILIB._global.NETWORK.net.remote_side)
+        network_poll_only()
     end
     return res
 end
@@ -1290,26 +1060,22 @@ PREDICT_MAX = 9
 -- 开发者模块只在 UNILIB._global.DEV_MODE 加载; 发行模式完全不碰 dev 代码
 if UNILIB._global.DEV_MODE then
     dev_diag = UNILIB.dev.diagnostics
+    dev_hooks = UNILIB.dev.match_hooks
 end
 -- 装配: session 是编排层, 允许单向依赖 simulation/replay/state; 子组件在这里挂上, 整个 match 组件挂到 UNILIB.match
 local M = {
     count_vfx = network_count_vfx,
-    enable = network_enable,
-    hash_roots = network_hash_roots,
     hash_snapshot = network_hash_snapshot,
-    hash_world = network_hash_world,
     network = NETWORK,
     new_update_block_network = new_update_block_network,
     new_update_block_network_poll = new_update_block_network_poll,
     replay = REPLAY,
-    resim_frames = network_resim_frames,
-    restore_frame = network_restore_frame,
+    rollback_to = network_rollback_to,
     scene_preset = network_scene_preset,
     side_char = network_side_char,
     simulation = SIM,
     state = STATE,
     step = network_step,
-    verify_summary = network_verify_summary,
 }
 UNILIB.match = M
 return M

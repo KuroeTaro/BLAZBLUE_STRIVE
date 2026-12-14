@@ -1,6 +1,7 @@
 -- 按帧号索引的输入缓冲: 20 条指令压成 20 bit
 -- 输入只允许从 UNILIB._global.SIMULATION.input[side][frame] 读, 仿真内部不再读键盘
 local input_bit = require("bit")
+local input_rng = require("__UNILIB.match.simulation.rng")
 local FUZZ_BAG
 local FUZZ_BTN
 local FUZZ_COVERAGE
@@ -16,7 +17,6 @@ local fuzz_rand
 local input_apply
 local input_bits_to_table
 local input_bot_bits
-local input_clear
 local input_current_bits
 local input_fuzz_pattern_bits
 local input_get
@@ -30,7 +30,7 @@ function dump_input_trace()
     end
     local text = table.concat(UNILIB._global.SIMULATION.input_trace,"\n")
     love.filesystem.write("input_trace_" ..
-        tostring((UNILIB._global.MATCH.NETWORK_OPTIONS and UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?")) .. ".txt",text)
+        UNILIB._global.MATCH.NETWORK_OPTIONS.side .. ".txt",text)
     print("[network] input trace written, lines=" .. tostring(#UNILIB._global.SIMULATION.input_trace))
     return true
 end
@@ -89,16 +89,14 @@ FUZZ_PATTERNS = {
 }
 FUZZ_PLAN = {}
 function fuzz_rand(side)
-    local v = FUZZ_RNG[side]
-    if v == nil then
-        -- NETWORK_UDP_FUZZ_SEED 决定招式序列: 不同种子 -> 不同的出招顺序
-        local cfg = UNILIB._global.MATCH.NETWORK_OPTIONS
-        local seed = math.floor((cfg and cfg.fuzz_seed) or 0)
-        v = (((side == "L") and 0x13572468 or 0x24681357) + seed*7919) % 2147483648
+    local rng = FUZZ_RNG[side]
+    if rng == nil then
+        -- NETWORK_UDP_FUZZ_SEED 决定招式序列: 不同种子 -> 不同的出招顺序(L / R 用不同的基准种子)
+        local base = (side == "L") and input_rng.SEED_SIM or input_rng.SEED_FX
+        rng = input_rng.new(base + math.floor(UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz_seed)*7919)
+        FUZZ_RNG[side] = rng
     end
-    v = (v * 1103515245 + 12345) % 2147483648
-    FUZZ_RNG[side] = v
-    return v / 2147483648
+    return input_rng.next(rng)
 end
 FUZZ_RNG = {}
 function input_apply(frame)
@@ -112,30 +110,32 @@ function input_apply(frame)
         if UNILIB._global.game_mode_is_online() then
             UNILIB._global.NETWORK.net:note_used(side,frame,bits)
         end
-        if UNILIB._global.DEV_MODE then
-            local dev_o = UNILIB.dev.options
-            if dev_o.inputlog
-            and frame >= dev_o.inputlog_from
-            and frame <= dev_o.inputlog_to then
-                print(string.format("[use] side=%s f=%d bits=%s stored=%s",
-                    side, frame, tostring(bits),
-                    tostring(UNILIB._global.SIMULATION.input[side][frame])))
-            end
-        end
         local command = INPUT_SYS_CURRENT_COMMAND[side]
         input_bits_to_table(bits,command)
         state_machine_input(INPUT_SYS_CURRENT_COMMAND_STATE[side],command)
         if side == "L" then trace_l = bits else trace_r = bits end
     end
-    input_trace_push(frame,trace_l or 0,trace_r or 0)
     if UNILIB._global.DEV_MODE then
-        if UNILIB.dev.options.inputdump then
+        -- 输入日志(NETWORK_UDP_INPUTLOG + 区间): 本帧实际用的输入 / 缓冲里存的值 / 确认帧 / R 侧左右键状态
+        local dev_o = UNILIB.dev.options
+        if dev_o.inputlog and frame >= dev_o.inputlog_from and frame <= dev_o.inputlog_to then
+            local net = UNILIB._global.NETWORK.net
+            print(string.format("[in] f=%d L=%s(stored %s) R=%s(stored %s) confirmed=%s cmdR_right=%s cmdR_left=%s",
+                frame, tostring(trace_l), tostring(UNILIB._global.SIMULATION.input["L"][frame]),
+                tostring(trace_r), tostring(UNILIB._global.SIMULATION.input["R"][frame]),
+                tostring(net and net.confirmed),
+                tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"]),
+                tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"])))
+        end
+        -- 输入轨迹只给开发者排查用(dev_case 按小键盘 - 导出), 发行模式不记
+        input_trace_push(frame,trace_l or 0,trace_r or 0)
+        if dev_o.inputdump then
             UNILIB._global.SIMULATION.input_use = UNILIB._global.SIMULATION.input_use or {}
             UNILIB._global.SIMULATION.input_use[#UNILIB._global.SIMULATION.input_use + 1] =
                 string.format("%d %s %s", frame, tostring(trace_l or 0), tostring(trace_r or 0))
             if frame % 600 == 0 then
                 love.filesystem.write("inputs_" ..
-                    tostring(UNILIB._global.MATCH.NETWORK_OPTIONS and UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?") .. ".txt",
+                    UNILIB._global.MATCH.NETWORK_OPTIONS.side .. ".txt",
                     table.concat(UNILIB._global.SIMULATION.input_use,"\n"))
             end
         end
@@ -167,9 +167,6 @@ function input_bot_bits(side,frame)
         return 1
     end
     return 0
-end
-function input_clear()
-    UNILIB._global.SIMULATION.input = {L = {}, R = {}}
 end
 function input_current_bits(side)
     -- 采样本地真实输入(键盘/手柄) -> bit
@@ -257,7 +254,7 @@ function input_trace_push(frame,bits_l,bits_r)
     local t = UNILIB._global.SIMULATION.input_trace
     local st = INPUT_SYS_CURRENT_COMMAND_STATE
     t[#t + 1] = string.format("f=%d side=%s local=%s %s %s L_right=%s L_left=%s R_right=%s R_left=%s prevR=%s",
-        frame, tostring((UNILIB._global.MATCH.NETWORK_OPTIONS and UNILIB._global.MATCH.NETWORK_OPTIONS.side or "?")),
+        frame, UNILIB._global.MATCH.NETWORK_OPTIONS.side,
         tostring(UNILIB._global.SIMULATION.local_side), tostring(bits_l), tostring(bits_r),
         tostring(st["L"]["right"]), tostring(st["L"]["left"]),
         tostring(st["R"]["right"]), tostring(st["R"]["left"]),
@@ -269,7 +266,6 @@ end
 TRACE_MAX = 300
 local I = {
     apply = input_apply,
-    clear = input_clear,
     current_bits = input_current_bits,
     dump_input_trace = dump_input_trace,
     fuzz_coverage = FUZZ_COVERAGE,

@@ -17,7 +17,6 @@ function test_network_vfxtes_boot()
     DEV_DEBUG_TRAINNING_TOGGLE = false
     UNILIB._global.NETWORK.input_frozen = true
     UNILIB._global.SIMULATION.local_side = "L"
-    UNILIB.match.enable(false)
     for frame = 0,600 do
         UNILIB.match.simulation.input.set("L",frame,0)
         UNILIB.match.simulation.input.set("R",frame,0)
@@ -85,7 +84,7 @@ function test_network_vfxtes_shot(name,frame)
         frame,file,UNILIB.match.count_vfx()))
 end
 function test_network_vfxtes_should_takeover()
-    if not NETWORK_VFX_TEST or not NETWORK_VFX_TEST.dir then
+    if not NETWORK_VFX_TEST.dir then
         return false
     end
     if current_update_block ~= update_game_scene_main then

@@ -5,6 +5,7 @@
   .\tools\_rbtest\run_batch.ps1                                   # local / wallbreak / net 各 10 次
   .\tools\_rbtest\run_batch.ps1 -Count 5 -Parallel 4 -Types local,wallbreak
   .\tools\_rbtest\run_batch.ps1 -BaseSeed 1765334400             # 用同一个基准种子重跑同一批
+  .\tools\_rbtest\run_batch.ps1 -LP 4 -RP 4 -Stage alpha           # 测试角色(角色编号)和关卡
 .NOTES
   结果写到 tools\_rbtest\runs\<时间>\:
     <类型>_<序号>_s<种子>[_L|_R].out.log / .err.log   每次测试的输出
@@ -26,6 +27,9 @@ param(
     [int]$Refill = 120,
     [int]$TimeoutSec = 900,
     [int]$BasePort = 30100,
+    [int]$LP = 4,
+    [int]$RP = 4,
+    [string]$Stage = 'alpha',
     [switch]$NoAnalyze
 )
 $ErrorActionPreference = 'Stop'
@@ -44,7 +48,7 @@ $Manifest = Join-Path $RunDir 'manifest.csv'
 [ordered]@{
     BaseSeed = $BaseSeed; Count = $Count; Parallel = $Parallel; Types = $Types
     Frames = $Frames; NetFrames = $NetFrames; NetLoss = $NetLoss.ToString($Inv); NetLatency = $NetLatency
-    Refill = $Refill; TimeoutSec = $TimeoutSec; Started = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
+    Refill = $Refill; TimeoutSec = $TimeoutSec; LP = $LP; RP = $RP; Stage = $Stage; Started = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
 } | ConvertTo-Json | Set-Content -Path (Join-Path $RunDir 'batch.json') -Encoding UTF8
 
 # ---- 环境变量: 每次启动前清空测试相关的变量再按需设置, 子进程启动时继承当时的环境 ----
@@ -57,6 +61,10 @@ function Clear-TestEnv {
 function Start-Love([hashtable]$Vars, [string]$LogBase) {
     Clear-TestEnv
     foreach ($k in $Vars.Keys) { Set-Item -Path ('env:' + $k) -Value ([string]$Vars[$k]) }
+    # 测试角色 / 关卡: 所有类型都一样(dev/mode.lua 的 boot_select 读)
+    $env:NETWORK_TEST_LP = [string]$LP
+    $env:NETWORK_TEST_RP = [string]$RP
+    $env:NETWORK_TEST_STAGE = $Stage
     $p = Start-Process -FilePath $Love -ArgumentList ('"' + $Game + '"') -NoNewWindow -PassThru `
         -RedirectStandardOutput ($LogBase + '.out.log') -RedirectStandardError ($LogBase + '.err.log')
     $null = $p.Handle   # Windows PowerShell 5.1: 先取一次句柄, 否则进程结束后拿不到 ExitCode
@@ -151,6 +159,7 @@ foreach ($j in $jobs) { $queue.Enqueue($j) }
 $running = New-Object System.Collections.ArrayList
 Write-Host ('[batch] {0} 个测试(类型: {1}, 每种 {2} 次), 同时最多 {3} 个, 基准种子 {4}' -f `
     $total,($Types -join ','),$Count,$Parallel,$BaseSeed) -ForegroundColor Cyan
+Write-Host ('[batch] 角色 LP={0} RP={1}, 关卡 {2}' -f $LP,$RP,$Stage)
 Write-Host "[batch] 结果目录: $RunDir"
 $batchStart = Get-Date
 try {

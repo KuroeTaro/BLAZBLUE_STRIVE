@@ -133,11 +133,15 @@ function Normalize-Error([string]$m) { return ($m -replace '0x[0-9a-fA-F]+','0x?
 
 function Get-Repro($type,$seed) {
     $frames = 3600; $netFrames = 2400; $loss = '0.02'; $lat = 40; $refill = 120
+    $lp = 4; $rp = 4; $stage = 'alpha'
     if ($null -ne $batch) { $frames = $batch.Frames; $netFrames = $batch.NetFrames; $loss = $batch.NetLoss; $lat = $batch.NetLatency; $refill = $batch.Refill }
+    # 旧批次的 batch.json 没有角色 / 关卡字段, 按当时写死的 4 / 4 / alpha
+    if ($null -ne $batch -and $null -ne $batch.LP) { $lp = $batch.LP; $rp = $batch.RP; $stage = $batch.Stage }
+    $chars = ('$env:LP = {0}; $env:RP = {1}; $env:STAGE = ''{2}''; ' -f $lp,$rp,$stage)
     switch ($type) {
-        'local'     { return ('$env:SEED = {0}; $env:FRAMES = {1}; $env:DEPTH = 3; $env:REFILL = {2}; .\tools\_rbtest\run_local.bat' -f $seed,$frames,$refill) }
-        'wallbreak' { return ('$env:SEED = {0}; $env:FRAMES = {1}; $env:DEPTH = 6; $env:WB_EVERY = 300; $env:REFILL = {2}; .\tools\_rbtest\run_wallbreak.bat' -f $seed,$frames,$refill) }
-        'net'       { return ('$env:SEED = {0}; $env:FRAMES = {1}; $env:LOSS = {2}; $env:LATENCY = {3}; .\tools\_rbtest\run_net.bat' -f $seed,$netFrames,$loss,$lat) }
+        'local'     { return $chars + ('$env:SEED = {0}; $env:FRAMES = {1}; $env:DEPTH = 3; $env:REFILL = {2}; .\tools\_rbtest\run_local.bat' -f $seed,$frames,$refill) }
+        'wallbreak' { return $chars + ('$env:SEED = {0}; $env:FRAMES = {1}; $env:DEPTH = 6; $env:WB_EVERY = 300; $env:REFILL = {2}; .\tools\_rbtest\run_wallbreak.bat' -f $seed,$frames,$refill) }
+        'net'       { return $chars + ('$env:SEED = {0}; $env:FRAMES = {1}; $env:LOSS = {2}; $env:LATENCY = {3}; .\tools\_rbtest\run_net.bat' -f $seed,$netFrames,$loss,$lat) }
     }
     return ''
 }
@@ -274,6 +278,7 @@ if ($null -ne $batch) {
     $md.Add(('- 开始时间: {0}, 基准种子: `{1}`(用 `-BaseSeed {1}` 可以重跑同一批)' -f $batch.Started,$batch.BaseSeed))
     $md.Add(('- 参数: 每种 {0} 次, 并发 {1}, 本地 {2} 帧, 联机 {3} 帧, 丢包 {4}, 延迟 {5}ms, 资源加满间隔 {6}' -f `
         $batch.Count,$batch.Parallel,$batch.Frames,$batch.NetFrames,$batch.NetLoss,$batch.NetLatency,$batch.Refill))
+    if ($null -ne $batch.LP) { $md.Add(('- 角色: LP={0} RP={1}, 关卡: {2}' -f $batch.LP,$batch.RP,$batch.Stage)) }
 }
 $md.Add('')
 $md.Add('## 总览')
@@ -320,7 +325,7 @@ if ($groups.Count -eq 0) {
         $md.Add('')
     }
     $md.Add('> 本地测试(local / wallbreak)给定种子结果是确定的, 用上面的命令可以原样复现; 联机测试受网络时序影响, 同一个种子不一定每次都出现。')
-    $md.Add('> 复现命令会在当前 pwsh 窗口里留下 $env:SEED 等变量, 用完记得清掉。')
+    $md.Add('> 复现命令会在当前 pwsh 窗口里留下 $env:SEED / $env:LP 等变量, 用完记得清掉。')
 }
 $md.Add('')
 $md.Add('## 每次测试')

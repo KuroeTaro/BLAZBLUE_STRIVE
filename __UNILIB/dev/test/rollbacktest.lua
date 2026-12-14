@@ -26,7 +26,6 @@ function boot()
     if (opts.fuzz_frames or 0) <= 0 then
         opts.fuzz_frames = 3000
     end
-    UNILIB.match.enable(false)
     UNILIB._global.SIMULATION.local_side = "L"
     UNILIB._global.NETWORK.max_snapshot = math.max(UNILIB._global.NETWORK.max_snapshot or 10,opts.verify_rollback + 4)
     DEV_DEBUG_TRAINNING_TOGGLE = false
@@ -66,7 +65,7 @@ function finish(code)
         return
     end
     DONE = true
-    local fail = UNILIB.match.verify_summary()
+    local fail = UNILIB.dev.match_hooks.verify_summary()
     if WALLBREAK_EVERY > 0 then
         print(string.format("[rollback test] wallbreaks=%d", WALLBREAK_COUNT))
         if WALLBREAK_COUNT == 0 and code == nil then
@@ -146,4 +145,6 @@ WALLBREAK_COUNT = 0
 WALLBREAK_EVERY = tonumber(os.getenv("NETWORK_WALLBREAK_EVERY") or "") or 0
 return {
     boot = boot,
+    -- 双方输入都来自 fuzz(在仿真帧内部采样), 仿真外不能再读键盘
+    owns_input = true,
 }

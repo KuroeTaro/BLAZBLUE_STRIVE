@@ -13,7 +13,7 @@ end
 -- 由 main.lua 在加载本配置之前读环境变量 DEV_MODE 决定, 这里只是兜底默认值
 -- DEV_TEST: 开发者测试开关(只在 DEV_MODE 下由 dev/mode.lua 按环境变量设置, 发行模式恒为 false)
 --   key 和 UNILIB.dev.test 下的模块同名
-G.DEV_TEST = {overdrivetest = false, rollbacktest = false, selftest = false, vfxtest = false}
+G.DEV_TEST = {rollbacktest = false, vfxtest = false}
 G.GAME_MODE = -1
 -- GAME_MODE: game_scene 的唯一模式变量(由 start_scene 或开发者启动流程设置)
 --  -1 not_game_scene   不处于GAME_SCENE
@@ -22,7 +22,7 @@ G.GAME_MODE = -1
 --   2 online_match     线上对战
 --   3 online_training  线上训练
 --   4 replay           回放
---   5 dev_case         开发者用例测试(自检/VFX/UDP)
+--   5 dev_case         开发者用例测试(回滚测试/VFX/UDP)
 -- 注: 开发者手动测试不单独占编号, 等于 DEV_MODE + GAME_MODE_OFFLINE_TRAINING
 -- GAME_MODE 取值常量(代码里尽量用这些名字)
 G.GAME_MODE_NOT_GAME_SCENE = -1
@@ -35,6 +35,10 @@ G.GAME_MODE_DEV_CASE = 5
 G.CHAR_SELECT_LR = {}
 G.CHAR_SELECT_LR["L"] = 4
 G.CHAR_SELECT_LR["R"] = 5
+-- 角色编号 -> 角色文件夹名(scenes/game_scene/characters/<名字>/)
+G.CHAR_ID_TO_NAME = {"PLT","AZR","SSN","TRM","RGN","SRK","KGR","TGR"}
+-- 关卡名(scenes/game_scene/stage/<名字>.lua)
+G.STAGE_SELECT = "alpha"
 G.CONTROL_METHOD = {}
 G.CONTROL_METHOD["L"] = 1
 G.CONTROL_METHOD["R"] = 1
@@ -211,6 +215,7 @@ G.init_network = function()
 	G.NETWORK.max_snapshot = G.MATCH.NETWORK_OPTIONS.snap_window
 	G.NETWORK.snapshot = {}
 	G.NETWORK.hash = {}
+	G.NETWORK.snap_hash = {}
 	G.NETWORK.root_hash = {}
 	G.NETWORK.used_bits = {}
 	G.NETWORK.replay_recorded = -1 -- 回放已经记到的确认帧
@@ -221,7 +226,8 @@ G.init_network = function()
 	G.NETWORK.root_object_names = {}
 	G.NETWORK.root_scalar_names = {"SCENE_TIMER","obj_stage_game_scene_mid_collision_anchor"}
 	G.NETWORK.root_ref_scalars = {}
-	G.NETWORK.ready = false
+	-- true = network_step 不采样本地输入(只用预先写进输入缓冲的值, vfxtest 用)
+	G.NETWORK.input_frozen = false
 end
 G.init_simulation = function()
 	G.SIMULATION.frame = 0

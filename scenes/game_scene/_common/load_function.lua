@@ -1,17 +1,7 @@
 function load_game_scene_prep()
-    local char_id_to_name = {
-        "PLT",
-        "AZR",
-        "SSN",
-        "TRM",
-        "RGN",
-        "SRK",
-        "KGR",
-        "TGR"
-    }
-    local LP_name = char_id_to_name[UNILIB._global.CHAR_SELECT_LR["L"]]
-    local RP_name = char_id_to_name[UNILIB._global.CHAR_SELECT_LR["R"]]
-    local stage_name = "alpha"
+    local LP_name = UNILIB._global.CHAR_ID_TO_NAME[UNILIB._global.CHAR_SELECT_LR["L"]]
+    local RP_name = UNILIB._global.CHAR_ID_TO_NAME[UNILIB._global.CHAR_SELECT_LR["R"]]
+    local stage_name = UNILIB._global.STAGE_SELECT
     local thread_LP_name = LP_name .. "_left"
     local thread_RP_name = RP_name .. "_right"
     local thread_stage_name = stage_name

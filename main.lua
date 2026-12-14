@@ -139,27 +139,21 @@ function love.update()
 	if UNILIB._global.DEV_MODE and UNILIB.dev.mode.update() then
 		return
 	end
-	-- 回滚自检接管: 进入 game_scene 主循环后由 selftest 自己推进仿真
-	local selftest_takeover = UNILIB._global.DEV_TEST.selftest
-		and UNILIB.dev.test.selftest.should_takeover()
-	local vfxtest_takeover = UNILIB._global.DEV_TEST.vfxtest
-		and UNILIB.dev.test.vfxtest.should_takeover()
-	local overdrive_takeover = UNILIB._global.DEV_TEST.overdrivetest
-		and UNILIB.dev.test.overdrivetest.should_takeover()
+	-- 开发者测试: 本帧由哪个测试接管 / 测试是否自己负责输入(见 __UNILIB/dev/mode.lua 的测试分发)
+	local test_takeover = nil
+	local test_owns_input = false
+	if UNILIB._global.DEV_MODE then
+		test_takeover = UNILIB.dev.mode.test_takeover()
+		test_owns_input = UNILIB.dev.mode.test_owns_input(test_takeover)
+	end
 	-- input
-	-- 本地回滚测试: 输入全部来自 fuzz, 不能再在仿真外读键盘/推进输入状态机(回滚重算时不会重放这一步)
-	if not selftest_takeover and not vfxtest_takeover and not overdrive_takeover
-	and not UNILIB._global.DEV_TEST.rollbacktest then
+	if not test_owns_input then
 		update_input()
 	end
 	if (not UNILIB._global.DEV_MODE) or (not DEV_DEBUG_PAUSE) then
 		update_game_record_duration()
-		if selftest_takeover then
-			UNILIB.dev.test.selftest.update()
-		elseif vfxtest_takeover then
-			UNILIB.dev.test.vfxtest.update()
-		elseif overdrive_takeover then
-			UNILIB.dev.test.overdrivetest.update()
+		if test_takeover ~= nil then
+			test_takeover.update()
 		else
 			current_update_block()
 		end

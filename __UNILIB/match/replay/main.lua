@@ -72,16 +72,12 @@ end
 function record_current()
     record_frame(input.current_bits("L"),input.current_bits("R"))
 end
--- 记录一帧(由调用方提供最终输入; replay 不关心来源)
+-- 记录一帧, 帧号由 replay 自己数(离线对战用; 联机用 record 传确认帧号)
 function record_frame(bits_l, bits_r)
     if not rec.active then
         return
     end
-    rec.frame = rec.frame + 1
-    rec.lines[#rec.lines + 1] = string.format("%d %d %d", rec.frame, bits_l or 0, bits_r or 0)
-    if rec.frame % 120 == 0 then
-        flush()
-    end
+    record(rec.frame + 1, bits_l, bits_r)
 end
 function start(meta)
     -- 上一场还没收尾(没走到 finish)就开新的一场: 先把上一场落盘
@@ -113,7 +109,7 @@ function update_game_scene_match_replay()
             side = UNILIB._global.SIMULATION.local_side,
             char_l = UNILIB._global.CHAR_SELECT_LR["L"],
             char_r = UNILIB._global.CHAR_SELECT_LR["R"],
-            stage = tostring(rawget(_G,"STAGE_NAME") or "alpha"),
+            stage = UNILIB._global.STAGE_SELECT,
         })
         if not rec.active then
             return
