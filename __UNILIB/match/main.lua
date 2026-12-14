@@ -305,7 +305,6 @@ function network_init()
     STATE.mark_opaque(UNILIB._global.MATCH)
     STATE.mark_opaque(UNILIB._global.SIMULATION)
     STATE.mark_opaque(UNILIB._global.NETWORK)
-    STATE.mark_opaque(UNILIB)
     STATE.mark_opaque(package.loaded)
     UNILIB._global.NETWORK.ready = true
 end
@@ -745,8 +744,7 @@ function network_step()
     update_game_scene_core()
     UNILIB._global.SIMULATION.capture_events = false
     network_sync_vfx_spawn()
-    if UNILIB._global.DEV_MODE and UNILIB.dev ~= nil and UNILIB.dev.mode ~= nil
-    and UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
+    if UNILIB._global.DEV_MODE and UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
         UNILIB.dev.mode.test_trace_push()
     end
     if UNILIB._global.DEV_MODE then

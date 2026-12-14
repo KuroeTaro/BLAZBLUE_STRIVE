@@ -14,14 +14,14 @@ local snapshot_rng
 function _random(a,b)
     return rng_random(random_active_rng(),a,b)
 end
-BOOT_RNG = 0
 function fx_rng_reseed(frame,index)
     -- 表现流用帧号派生, 不推进判定流
     local seed = rng_bit.bxor(rng_bit.tobit(frame*2654435761 + (index or 0)),0x9E3779B9)
     UNILIB._global.SIMULATION.fx_rng = rng_new(seed)
 end
 function random_active_rng()
-    if UNILIB._global.NETWORK == nil or UNILIB._global.SIMULATION.sim_rng == nil or UNILIB._global.SIMULATION.fx_rng == nil then
+    -- network_init 之前(场景初始化建角色时)还没有判定流 / 表现流, 用开机随机流
+    if UNILIB._global.SIMULATION.sim_rng == nil or UNILIB._global.SIMULATION.fx_rng == nil then
         return BOOT_RNG
     end
     -- 默认用表现流: 只有 update_game_scene_core 内部才是判定流.

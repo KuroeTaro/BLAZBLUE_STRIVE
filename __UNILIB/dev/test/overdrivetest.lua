@@ -9,7 +9,7 @@ function boot()
     print("[overdrive test] save dir: " .. tostring(NETWORK_OVERDRIVE_TEST.dir))
     UNILIB._global.NETWORK.input_frozen = true
     UNILIB._global.SIMULATION.local_side = "L"
-    if UNILIB._global.init_simulation ~= nil then UNILIB._global.init_simulation() end
+    UNILIB._global.init_simulation()
     for frame = 0,600 do
         UNILIB.match.simulation.input.set("L",frame,0)
         UNILIB.match.simulation.input.set("R",frame,0)
@@ -46,7 +46,7 @@ function update()
         L["state"] = "burst_overdrive"
         print("[overdrive test] started")
     end
-    if update_game_scene_core ~= nil then update_game_scene_core() end
+    update_game_scene_core()
     if st.anim ~= nil and L["character_animation"] ~= st.anim then
         L["character_animation"] = st.anim
         init_character_anim_with(L,st.anim)

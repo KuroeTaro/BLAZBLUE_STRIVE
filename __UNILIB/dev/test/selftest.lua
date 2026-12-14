@@ -288,7 +288,7 @@ function test_network_selftest_run()
     end
 end
 function test_network_selftest_should_takeover()
-    if not UNILIB._global.NETWORK or not UNILIB._global.NETWORK.selftest then
+    if not UNILIB._global.NETWORK.selftest then
         return false
     end
     if UNILIB._global.NETWORK.selftest.done then

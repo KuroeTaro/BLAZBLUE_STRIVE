@@ -209,7 +209,6 @@ G.init_network = function()
 	G.NETWORK.online = false
 	G.NETWORK.confirmed_frame = 0
 	G.NETWORK.max_snapshot = G.MATCH.NETWORK_OPTIONS.snap_window
-	G.NETWORK.max_rollback = 30
 	G.NETWORK.snapshot = {}
 	G.NETWORK.hash = {}
 	G.NETWORK.root_hash = {}

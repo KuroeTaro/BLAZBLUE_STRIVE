@@ -127,7 +127,6 @@ return {
     flush = flush,
     is_active = is_active,
     record = record,
-    record_frame = record_frame,
     start = start,
     update_game_scene_match_replay = update_game_scene_match_replay,
 }

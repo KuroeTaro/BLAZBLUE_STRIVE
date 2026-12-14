@@ -18,7 +18,6 @@ local input_bits_to_table
 local input_bot_bits
 local input_clear
 local input_current_bits
-local input_fuzz_bits
 local input_fuzz_pattern_bits
 local input_get
 local input_sample_local
@@ -115,7 +114,7 @@ function input_apply(frame)
         end
         if UNILIB._global.DEV_MODE then
             local dev_o = UNILIB.dev.options
-            if dev_o ~= nil and dev_o.inputlog
+            if dev_o.inputlog
             and frame >= dev_o.inputlog_from
             and frame <= dev_o.inputlog_to then
                 print(string.format("[use] side=%s f=%d bits=%s stored=%s",
@@ -130,7 +129,7 @@ function input_apply(frame)
     end
     input_trace_push(frame,trace_l or 0,trace_r or 0)
     if UNILIB._global.DEV_MODE then
-        if UNILIB.dev.options ~= nil and UNILIB.dev.options.inputdump then
+        if UNILIB.dev.options.inputdump then
             UNILIB._global.SIMULATION.input_use = UNILIB._global.SIMULATION.input_use or {}
             UNILIB._global.SIMULATION.input_use[#UNILIB._global.SIMULATION.input_use + 1] =
                 string.format("%d %s %s", frame, tostring(trace_l or 0), tostring(trace_r or 0))
@@ -176,18 +175,6 @@ function input_current_bits(side)
     -- 采样本地真实输入(键盘/手柄) -> bit
     -- 当前输入表 -> bits(离线录制用)
     return input_table_to_bits(INPUT_SYS_CURRENT_COMMAND[side])
-end
-function input_fuzz_bits(side,frame)
-    local cfg = UNILIB._global.MATCH.NETWORK_OPTIONS
-    local seed = (cfg and cfg.fuzz_seed or 0) + ((side == "L") and 0x13572468 or 0x24681357)
-    local h = (frame * 1103515245 + seed) % 2147483648
-    if h < 0 then h = -h end
-    local r = h / 2147483648
-    if r < 0.55 then return 0 end
-    if r < 0.68 then return (side == "L") and 8 or 4 end
-    if r < 0.76 then return (side == "L") and 4 or 8 end
-    if r < 0.90 then return ({16,32,64,128,256})[(h % 5) + 1] end
-    return ((side == "L") and 8 or 4) + ({16,32,64,128,256})[(h % 5) + 1]
 end
 function input_fuzz_pattern_bits(side,frame)
     local plan = FUZZ_PLAN[side]
