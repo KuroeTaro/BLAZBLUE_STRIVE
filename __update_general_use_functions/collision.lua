@@ -32,21 +32,17 @@ end
 function collision_test_cS_distance_check(
     self_side_obj_char,opponent_side_obj_char,max_distance,friction,velocity,startup_frame
 )
-    -- 有效帧(active)命中前的滑动距离
+    -- 预测出招后 startup_frame 帧内的滑动距离(cS 传 12 = 6f 启动 + 6f 有效, 判定到有效帧结束时的位置)
     -- 引擎每帧顺序 = 先按当前速度位移 -> 再按阻力衰减(见 main_blocks.update_game_scene_friction)
     -- 故滑行 startup_frame 帧 = v0 + v1 + ... + v(startup_frame-1)，其中 v(k+1) = v(k) - v(k)/friction
-    -- friction == 0 表示不衰减；参数缺省(旧调用)时滑动距离为 0
+    -- friction == 0 表示不衰减
     -- 切换前 friction==1 的状态(walk/idle)会在新动作 res[0] 被 common_game_scene_reset_velocity_by_ground_friction 清零
-    local hurtbox = {}
-    local hurtbox_front_x = 0
-    local hurtbox_edge_x1 = 0
-    local hurtbox_edge_x2 = 0
-    local hurtbox_table_size = #opponent_side_obj_char["hurtbox_table"]
-    local self_active_frame_x = 0
+    -- 距离判定:
+    --   对手有 hurtbox: 任一 hurtbox 的前 / 后边缘距离 <= max_distance
+    --   对手没有 hurtbox(无敌 / RC / 爆气等): 按双方角色中心的水平距离(所有角色 pushbox 横向大小相同, 不用看 pushbox)
     local self_slide_distance = 0
     local self_slide_velocity = velocity
     -- calculate_slide_distance
-    if hurtbox_table_size == 0 then return true end
     if self_side_obj_char["friction"] == 1 then self_slide_velocity = 0 end
     if self_slide_velocity ~= 0 then
         for i = 1,startup_frame do
@@ -59,14 +55,18 @@ function collision_test_cS_distance_check(
             end
         end
     end
-    self_active_frame_x = self_side_obj_char["x"] + self_slide_distance
+    local self_active_frame_x = self_side_obj_char["x"] + self_slide_distance
     -- compare_distance
-    for i = 1,hurtbox_table_size do
-        hurtbox = opponent_side_obj_char["hurtbox_table"][i]
-        hurtbox_front_x = hurtbox[1]*opponent_side_obj_char[5] + opponent_side_obj_char["x"]
-        -- hurtbox_front_x 是hurtbox中心，加减width/2得到前后边界
-        hurtbox_edge_x1 = hurtbox_front_x + (hurtbox[3]/2)*opponent_side_obj_char[5]
-        hurtbox_edge_x2 = hurtbox_front_x - (hurtbox[3]/2)*opponent_side_obj_char[5]
+    local hurtbox_table = opponent_side_obj_char["hurtbox_table"]
+    if #hurtbox_table == 0 then
+        return math.abs(opponent_side_obj_char["x"] - self_active_frame_x) <= max_distance
+    end
+    for i = 1,#hurtbox_table do
+        local hurtbox = hurtbox_table[i]
+        -- hurtbox 中心, 加减 width/2 得到前后边缘
+        local hurtbox_center_x = hurtbox[1]*opponent_side_obj_char[5] + opponent_side_obj_char["x"]
+        local hurtbox_edge_x1 = hurtbox_center_x + (hurtbox[3]/2)*opponent_side_obj_char[5]
+        local hurtbox_edge_x2 = hurtbox_center_x - (hurtbox[3]/2)*opponent_side_obj_char[5]
         if math.abs(hurtbox_edge_x1 - self_active_frame_x) <= max_distance or
         math.abs(hurtbox_edge_x2 - self_active_frame_x) <= max_distance then
             return true

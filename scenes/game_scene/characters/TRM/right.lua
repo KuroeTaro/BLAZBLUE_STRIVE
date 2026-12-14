@@ -3711,8 +3711,10 @@ function state_gate_game_scene_char_RP_common_ground_to_normal_move(
         return true
     end
     -- _cS
+    -- 距离(对手 hurtbox 边缘; 没有 hurtbox 时按双方中心距离): 对手 knockdown 时 420(覆盖 4_6Launcher 投后 dash cS 捡 hard knockdown), 其他 360
+    -- 滑行预测 12f(6f 启动 + 6f 有效)
     if test_input_sys_press(self_side_input["S"]) and collision_test_cS_distance_check(
-        self_side_obj_char,opponent_side_obj_char,305,10,self_side_obj_char["velocity"][1],10
+        self_side_obj_char,opponent_side_obj_char,305,10,self_side_obj_char["velocity"][1],12
     ) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
             self_side_obj_char[5] = -self_side_obj_char[5]
@@ -3913,8 +3915,10 @@ function state_gate_game_scene_char_RP_common_ground_to_normal_move_hold_ver(
         return true
     end
     -- _cS
+    -- 距离(对手 hurtbox 边缘; 没有 hurtbox 时按双方中心距离): 对手 knockdown 时 420(覆盖 4_6Launcher 投后 dash cS 捡 hard knockdown), 其他 360
+    -- 滑行预测 12f(6f 启动 + 6f 有效)
     if test_input_sys_press_or_hold(self_side_input["S"]) and collision_test_cS_distance_check(
-        self_side_obj_char,opponent_side_obj_char,305,10,self_side_obj_char["velocity"][1],10
+        self_side_obj_char,opponent_side_obj_char,305,10,self_side_obj_char["velocity"][1],12
     ) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
             self_side_obj_char[5] = -self_side_obj_char[5]
