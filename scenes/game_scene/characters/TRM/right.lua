@@ -1780,57 +1780,8 @@ function order_load_game_scene_char_RP_frames(load_order)
                 )
             end
         end,
-        -- projectile 飞行道具
-        [27] = function()
-            image_sprite_sheet_table_projectile_game_scene_RP = {}
-            local load_name_table = {
-                "4SP_S_H_hit",
-                "4SP_S_H_miss",
-                "5H_hit",
-                "5H_miss"
-            }
-            for i = 1,#load_name_table do
-                local v = load_name_table[i]
-                image_sprite_sheet_table_projectile_game_scene_RP[v.."_projectile"] =
-                common_sprite_sheet_load(
-                    "asset/game_scene/characters/TRM/texture/projectile/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_projectile"])
-                )
-            end
-        end,
-        [28] = function()
-            local load_name_table = {
-                "6SP_P_curse_ball_blast",
-                "6SP_P_curse_ball_loop",
-                "6SP_K_scapegoat_buff_flow",
-                "6SP_K_scapegoat_ease_in",
-                "6SP_K_scapegoat_ease_out",
-                "6SP_K_scapegoat_hurt",
-                "6SP_K_scapegoat_idle"
-            }
-            for i = 1,#load_name_table do
-                local v = load_name_table[i]
-                image_sprite_sheet_table_projectile_game_scene_RP[v.."_projectile"] =
-                common_sprite_sheet_load(
-                    "asset/game_scene/characters/TRM/texture/projectile/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_projectile"])
-                )
-            end
-        end,
-        [29] = function()
-            local load_name_table = {
-            }
-            for i = 1,#load_name_table do
-                local v = load_name_table[i]
-                image_sprite_sheet_table_projectile_game_scene_RP[v.."_projectile"] =
-                common_sprite_sheet_load(
-                    "asset/game_scene/characters/TRM/texture/projectile/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_projectile"])
-                )
-            end
-        end,
         -- UA 超必杀
-        [30] = function()
+        [27] = function()
             local load_name_table = {
                 "5UA"
             }
@@ -1843,7 +1794,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 )
             end
         end,
-        [31] = function()
+        [28] = function()
             local load_name_table = {
             }
             for i = 1,#load_name_table do
@@ -1855,7 +1806,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 )
             end
         end,
-        [32] = function()
+        [29] = function()
             local load_name_table = {
             }
             for i = 1,#load_name_table do
@@ -1868,7 +1819,7 @@ function order_load_game_scene_char_RP_frames(load_order)
             end
         end,
         -- move_VFX 招式特效
-        [33] = function()
+        [30] = function()
             image_sprite_sheet_table_VFX_game_scene_RP = {}
             local load_name_table = {
                 "2P",
@@ -1891,7 +1842,7 @@ function order_load_game_scene_char_RP_frames(load_order)
             end
         end,
         -- move_VFX_Launcher
-        [34] = function()
+        [31] = function()
             local load_name_table = {
                 "5Launcher",
                 "5Launcher_glow"
@@ -1906,7 +1857,7 @@ function order_load_game_scene_char_RP_frames(load_order)
             end
         end,
         -- move_VFX_air
-        [35] = function()
+        [32] = function()
             local load_name_table = {
                 "j5S"
             }
@@ -1920,7 +1871,7 @@ function order_load_game_scene_char_RP_frames(load_order)
             end
         end,
         -- move_VFX_special
-        [36] = function()
+        [33] = function()
             local load_name_table = {
                 "6SP_P_curse_ball_spawner",
                 "6SP_P_curse_ball_spawn_halo",
@@ -1938,7 +1889,24 @@ function order_load_game_scene_char_RP_frames(load_order)
                 )
             end
         end,
-        [37] = function()
+        [34] = function()
+            local load_name_table = {
+                "5UA_blast",
+                "5UA_drone",
+                "5UA_halo",
+                "5UA_smoke_burst",
+                "5UA_smoke_loop"
+            }
+            for i = 1,#load_name_table do
+                local v = load_name_table[i]
+                image_sprite_sheet_table_VFX_game_scene_RP[v.."_move_VFX"] =
+                common_sprite_sheet_load(
+                    "asset/game_scene/characters/TRM/texture/move_VFX/".."TRM_"..v..".json",
+                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_move_VFX"])
+                )
+            end
+        end,
+        [35] = function()
             local load_name_table = {
             }
             for i = 1,#load_name_table do
@@ -1950,15 +1918,54 @@ function order_load_game_scene_char_RP_frames(load_order)
                 )
             end
         end,
-        [38] = function()
+        -- projectile 飞行道具
+        [36] = function()
+            image_sprite_sheet_table_projectile_game_scene_RP = {}
             local load_name_table = {
+                "4SP_S_H_hit",
+                "4SP_S_H_miss",
+                "5H_hit",
+                "5H_miss"
             }
             for i = 1,#load_name_table do
                 local v = load_name_table[i]
-                image_sprite_sheet_table_VFX_game_scene_RP[v.."_move_VFX"] =
+                image_sprite_sheet_table_projectile_game_scene_RP[v.."_projectile"] =
                 common_sprite_sheet_load(
-                    "asset/game_scene/characters/TRM/texture/move_VFX/".."TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_move_VFX"])
+                    "asset/game_scene/characters/TRM/texture/projectile/TRM_"..v..".json",
+                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_projectile"])
+                )
+            end
+        end,
+        [37] = function()
+            local load_name_table = {
+                "6SP_P_curse_ball_blast",
+                "6SP_P_curse_ball_loop",
+                "6SP_K_scapegoat_buff_flow",
+                "6SP_K_scapegoat_ease_in",
+                "6SP_K_scapegoat_ease_out",
+                "6SP_K_scapegoat_hurt",
+                "6SP_K_scapegoat_idle"
+            }
+            for i = 1,#load_name_table do
+                local v = load_name_table[i]
+                image_sprite_sheet_table_projectile_game_scene_RP[v.."_projectile"] =
+                common_sprite_sheet_load(
+                    "asset/game_scene/characters/TRM/texture/projectile/TRM_"..v..".json",
+                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_projectile"])
+                )
+            end
+        end,
+        [38] = function()
+            local load_name_table = {
+                "5UA_last_blast",
+                "5UA_last_explosion"
+            }
+            for i = 1,#load_name_table do
+                local v = load_name_table[i]
+                image_sprite_sheet_table_projectile_game_scene_RP[v.."_projectile"] =
+                common_sprite_sheet_load(
+                    "asset/game_scene/characters/TRM/texture/projectile/TRM_"..v..".json",
+                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_projectile"])
                 )
             end
         end,
