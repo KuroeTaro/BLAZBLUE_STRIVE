@@ -1116,6 +1116,8 @@ function insert_VFX_game_scene_char_TRM_6SP_S_move(obj_char)
     end
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
+function insert_VFX_game_scene_char_TRM_5UA_blast(obj_char)
+end
 -- attachment
 function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)
     local obj_VFX = {0,0,0,1,1,1,0,0}

@@ -1,27 +1,27 @@
 ﻿<#
 .SYNOPSIS
-  分析 run_batch.ps1 的结果: 找出问题, 记录 问题类别 / 出现位置 / 种子 / 测试类型
+  Analyze run_batch.ps1 results: find issues and record category / location / seed / test type
 .EXAMPLE
-  .\tools\_rbtest\analyze_batch.ps1                                        # 分析最新一批
+  .\tools\_rbtest\analyze_batch.ps1                                        # analyze the latest batch
   .\tools\_rbtest\analyze_batch.ps1 -RunDir .\tools\_rbtest\runs\20261210_103500
 .NOTES
-  输出到结果目录:
-    report.md   问题汇总(按出现次数排序, 带位置 / 种子 / 复现命令) + 每次测试一行
-    issues.csv  每个问题每次出现一行(类别, 签名, 位置, 帧, 次数, 类型, 种子, 侧, 测试名, 详情)
-    reports\    联机 desync 报告(从 LOVE 存档目录复制过来)
-  能识别的问题:
-    lua_error          Lua 运行时错误(位置 = 报错的 文件:行, 附调用栈)
-    rollback_mismatch  本地回滚校验不一致(位置 = 字段路径, 帧 = 第一次出现的帧)
-    no_wallbreak       碎墙测试一次都没碎成
-    desync             联机确认 desync(帧 = 分叉帧, 附报告文件)
-    rollback_fail      联机回滚失败(目标帧没有快照)
-    rollback_window    联机回滚目标超出快照窗口
-    link_timeout       联机超时断开(通常是对面先崩了)
-    hash_skip          联机 hash 校验被跳过
-    build_mismatch     两端 BUILD 不一致
-    hang               超过时限被强制结束
-    not_finished       日志没有正常结束的标记
-    abnormal_exit      退出码不为 0, 但日志里没找到原因
+  Written to the result dir:
+    report.md   issue summary (sorted by count, with location / seed / repro command) + one line per run
+    issues.csv  one line per issue occurrence (category, signature, location, frame, count, type, seed, side, run, detail)
+    reports\    online desync reports (copied from the LOVE save dir)
+  Recognized issues:
+    lua_error          Lua runtime error (location = file:line, with traceback)
+    rollback_mismatch  local rollback verify mismatch (location = field path, frame = first frame)
+    no_wallbreak       wallbreak test never broke a wall
+    desync             confirmed online desync (frame = divergence frame, with report file)
+    rollback_fail      online rollback failed (no snapshot for target frame)
+    rollback_window    online rollback target beyond the snapshot window
+    link_timeout       online link timeout (usually the other side crashed first)
+    hash_skip          online hash check skipped
+    build_mismatch     BUILD differs between the two sides
+    hang               killed after the time limit
+    not_finished       log has no normal end marker
+    abnormal_exit      non-zero exit code, but no cause found in the log
 #>
 param([string]$RunDir = '')
 $ErrorActionPreference = 'Stop'
@@ -29,22 +29,22 @@ if ($RunDir -eq '') {
     $runsRoot = Join-Path $PSScriptRoot 'runs'
     $latest = $null
     if (Test-Path $runsRoot) { $latest = Get-ChildItem $runsRoot -Directory | Sort-Object Name | Select-Object -Last 1 }
-    if ($null -eq $latest) { throw '没有找到 tools\_rbtest\runs\ 下的测试结果' }
+    if ($null -eq $latest) { throw 'No test results found under tools\_rbtest\runs\' }
     $RunDir = $latest.FullName
 }
 $RunDir = (Resolve-Path $RunDir).Path
 $Manifest = Join-Path $RunDir 'manifest.csv'
-if (-not (Test-Path $Manifest)) { throw "找不到 $Manifest" }
+if (-not (Test-Path $Manifest)) { throw "Not found: $Manifest" }
 $rows = @(Import-Csv $Manifest)
 $batch = $null
 $batchFile = Join-Path $RunDir 'batch.json'
 if (Test-Path $batchFile) { $batch = Get-Content $batchFile -Raw -Encoding UTF8 | ConvertFrom-Json }
 
 $CategoryName = @{
-    lua_error = 'Lua 错误'; rollback_mismatch = '回滚不一致'; no_wallbreak = '没有碎墙'
-    desync = 'DESYNC'; rollback_fail = '回滚失败'; rollback_window = '回滚超出窗口'
-    link_timeout = '联机超时'; hash_skip = 'hash 校验跳过'; build_mismatch = 'BUILD 不一致'
-    hang = '卡住(超时被结束)'; not_finished = '没有正常结束'; abnormal_exit = '异常退出码'
+    lua_error = 'Lua error'; rollback_mismatch = 'rollback mismatch'; no_wallbreak = 'no wallbreak'
+    desync = 'DESYNC'; rollback_fail = 'rollback failed'; rollback_window = 'rollback beyond window'
+    link_timeout = 'link timeout'; hash_skip = 'hash check skipped'; build_mismatch = 'BUILD mismatch'
+    hang = 'hang (killed on timeout)'; not_finished = 'not finished'; abnormal_exit = 'abnormal exit code'
 }
 
 function Read-LogLines([string]$base) {
@@ -52,7 +52,8 @@ function Read-LogLines([string]$base) {
     foreach ($ext in @('.out.log','.err.log')) {
         $p = Join-Path $RunDir ($base + $ext)
         if (Test-Path $p) {
-            $lines += @(Get-Content -Path $p -Encoding UTF8 |
+            # log patterns below that match the game's Chinese output are written as \uXXXX escapes (script stays pure ASCII)
+    $lines += @(Get-Content -Path $p -Encoding UTF8 |
                 Where-Object { $_ -notmatch '^\[(frame|require_queue|thread|order_load|call)\]' })
         }
     }
@@ -77,8 +78,8 @@ function Parse-Log([object[]]$lines) {
             }
             $inTable = $false
         }
-        if ($l -match '^\[verify\] 汇总 frames=(\d+) verified=(\d+) fail=(\d+)') { $r.VerifyFail = [int]$matches[3]; continue }
-        if ($l -match '^\[verify\] 不一致字段') { $inTable = $true; $r.Mismatch = @(); continue }
+        if ($l -match '^\[verify\] \u6C47\u603B frames=(\d+) verified=(\d+) fail=(\d+)') { $r.VerifyFail = [int]$matches[3]; continue }
+        if ($l -match '^\[verify\] \u4E0D\u4E00\u81F4\u5B57\u6BB5') { $inTable = $true; $r.Mismatch = @(); continue }
         if ($null -eq $r.FirstVerifyFrame -and $l -match '^\[verify\] f=(\d+) ') { $r.FirstVerifyFrame = [int]$matches[1]; continue }
         if ($l -match '^\[rollback test\] wallbreaks=(\d+)') { $r.Wallbreaks = [int]$matches[1]; continue }
         if ($l -match '^\[rollback test\] (PASS|FAIL) exit=(\d+)') { $r.Result = $matches[1]; continue }
@@ -110,14 +111,14 @@ function Parse-Log([object[]]$lines) {
             $r.Desync += [pscustomobject]@{ Frame = [int]$matches[1]; Local = $matches[2]; Remote = $matches[3] }
             continue
         }
-        if ($l -match '^\[net\] DESYNC 确认: 帧 (\d+) \((\w+)\)') { $r.DesyncConfirm = [pscustomobject]@{ Frame = [int]$matches[1]; Source = $matches[2] }; continue }
-        if ($l -match '^\[net\] desync 报告: (.+)$') { $r.Reports += $matches[1].Trim(); continue }
+        if ($l -match '^\[net\] DESYNC \u786E\u8BA4: \u5E27 (\d+) \((\w+)\)') { $r.DesyncConfirm = [pscustomobject]@{ Frame = [int]$matches[1]; Source = $matches[2] }; continue }
+        if ($l -match '^\[net\] desync \u62A5\u544A: (.+)$') { $r.Reports += $matches[1].Trim(); continue }
         if ($l -match 'rollback beyond window target=(-?\d+) cur=(-?\d+)') {
             $r.Beyond++
             if ($null -eq $r.BeyondAt) { $r.BeyondAt = [pscustomobject]@{ Target = [int]$matches[1]; Cur = [int]$matches[2] } }
             continue
         }
-        if ($l -match '1s 无包') { $r.Reconnect++; continue }
+        if ($l -match '1s \u65E0\u5305') { $r.Reconnect++; continue }
         if ($l -match '^\[net\] rollback fail target=(-?\d+)') { $r.RbFail += [int]$matches[1]; continue }
         if ($l -match '^\[diag\] (.+)$') { $r.Diag += $matches[1]; continue }
         if ($l -match 'BUILD MISMATCH') { $r.Build = $true; continue }
@@ -135,7 +136,7 @@ function Get-Repro($type,$seed) {
     $frames = 3600; $netFrames = 2400; $loss = '0.02'; $lat = 40; $refill = 120
     $lp = 4; $rp = 4; $stage = 'alpha'
     if ($null -ne $batch) { $frames = $batch.Frames; $netFrames = $batch.NetFrames; $loss = $batch.NetLoss; $lat = $batch.NetLatency; $refill = $batch.Refill }
-    # 旧批次的 batch.json 没有角色 / 关卡字段, 按当时写死的 4 / 4 / alpha
+    # batch.json of old batches has no character / stage fields: use the then-hardcoded 4 / 4 / alpha
     if ($null -ne $batch -and $null -ne $batch.LP) { $lp = $batch.LP; $rp = $batch.RP; $stage = $batch.Stage }
     $chars = ('$env:LP = {0}; $env:RP = {1}; $env:STAGE = ''{2}''; ' -f $lp,$rp,$stage)
     switch ($type) {
@@ -182,13 +183,13 @@ foreach ($row in $rows) {
                 Add-Issue $row 'rollback_mismatch' (Normalize-Field $mm.Field) $mm.Field $mm.Frame $mm.Count '' $side
             }
             if ($p.VerifyFail -gt 0 -and $p.Mismatch.Count -eq 0) {
-                Add-Issue $row 'rollback_mismatch' '(没有字段明细)' '' $p.FirstVerifyFrame $p.VerifyFail '' $side
+                Add-Issue $row 'rollback_mismatch' '(no field details)' '' $p.FirstVerifyFrame $p.VerifyFail '' $side
             }
             if ($row.Type -eq 'wallbreak' -and $p.Wallbreaks -eq 0) {
-                Add-Issue $row 'no_wallbreak' '碎墙一次都没触发' '' $null 1 '' $side
+                Add-Issue $row 'no_wallbreak' 'no wallbreak was triggered' '' $null 1 '' $side
             }
             if ($null -eq $p.Result -and $row.Status -ne 'killed_timeout' -and $p.Errors.Count -eq 0) {
-                Add-Issue $row 'not_finished' '回滚测试没有输出 PASS/FAIL' '' $null 1 ('最后一行: ' + $p.LastLine) $side
+                Add-Issue $row 'not_finished' 'rollback test printed no PASS/FAIL' '' $null 1 ('last line: ' + $p.LastLine) $side
             }
             $s = 'fail=' + $p.VerifyFail
             if ($row.Type -eq 'wallbreak') { $s += ' wallbreaks=' + $p.Wallbreaks }
@@ -204,40 +205,40 @@ foreach ($row in $rows) {
                         New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
                         Copy-Item -LiteralPath $rp -Destination $reportDir -Force
                         $copied += ('reports\' + (Split-Path $rp -Leaf))
-                    } else { $copied += ($rp + '(未找到)') }
+                    } else { $copied += ($rp + ' (not found)') }
                 }
-                Add-Issue $row 'desync' 'DESYNC' ('帧 ' + $p.DesyncConfirm.Frame) $p.DesyncConfirm.Frame 1 `
-                    (('来源 {0}; {1}; 报告 {2}' -f $p.DesyncConfirm.Source,$hashes,($copied -join ', '))) $side
+                Add-Issue $row 'desync' 'DESYNC' ('frame ' + $p.DesyncConfirm.Frame) $p.DesyncConfirm.Frame 1 `
+                    (('source {0}; {1}; report {2}' -f $p.DesyncConfirm.Source,$hashes,($copied -join ', '))) $side
             } elseif ($p.Desync.Count -gt 0) {
-                Add-Issue $row 'desync' 'DESYNC(未确认就结束了)' ('帧 ' + $p.Desync[0].Frame) $p.Desync[0].Frame $p.Desync.Count '' $side
+                Add-Issue $row 'desync' 'DESYNC (ended before confirmation)' ('frame ' + $p.Desync[0].Frame) $p.Desync[0].Frame $p.Desync.Count '' $side
             }
             if ($null -ne $p.Fuzz -and $p.Fuzz.Fail -gt 0) {
-                Add-Issue $row 'rollback_fail' '回滚失败(目标帧没有快照)' ('目标帧 ' + (($p.RbFail | Select-Object -First 5) -join ',')) `
+                Add-Issue $row 'rollback_fail' 'rollback failed (no snapshot for target frame)' ('target frames ' + (($p.RbFail | Select-Object -First 5) -join ',')) `
                     ($p.RbFail | Select-Object -First 1) $p.Fuzz.Fail '' $side
             }
             if ($p.Beyond -gt 0) {
             $loc = ''; $fr = $null; $det = ''
             if ($null -ne $p.BeyondAt) {
-                $loc = ('帧 {0} -> 回滚到 {1}' -f $p.BeyondAt.Cur,$p.BeyondAt.Target); $fr = $p.BeyondAt.Target
-                $det = ('回滚距离 {0} 帧' -f ($p.BeyondAt.Cur - $p.BeyondAt.Target))
+                $loc = ('frame {0} -> rollback to {1}' -f $p.BeyondAt.Cur,$p.BeyondAt.Target); $fr = $p.BeyondAt.Target
+                $det = ('rollback distance {0} frames' -f ($p.BeyondAt.Cur - $p.BeyondAt.Target))
             }
-            Add-Issue $row 'rollback_window' '回滚目标超出快照窗口' $loc $fr $p.Beyond $det $side
+            Add-Issue $row 'rollback_window' 'rollback target beyond the snapshot window' $loc $fr $p.Beyond $det $side
         }
             if ($null -ne $p.Link -and $p.Link.Reason -eq 'timeout') {
-                Add-Issue $row 'link_timeout' '联机超时断开' ('帧 ' + $p.Link.Frame) $p.Link.Frame 1 '另一侧日志里通常有真正的原因' $side
+                Add-Issue $row 'link_timeout' 'link timeout' ('frame ' + $p.Link.Frame) $p.Link.Frame 1 'the real cause is usually in the other side''s log' $side
             }
             if (($p.HSkip + $p.CSkip) -gt 0) {
-                Add-Issue $row 'hash_skip' 'hash 校验被跳过' ('hskip={0} cskip={1}' -f $p.HSkip,$p.CSkip) $null ($p.HSkip + $p.CSkip) '' $side
+                Add-Issue $row 'hash_skip' 'hash check skipped' ('hskip={0} cskip={1}' -f $p.HSkip,$p.CSkip) $null ($p.HSkip + $p.CSkip) '' $side
             }
-            if ($p.Build) { Add-Issue $row 'build_mismatch' '两端 BUILD 不一致' '' $null 1 '' $side }
+            if ($p.Build) { Add-Issue $row 'build_mismatch' 'BUILD differs between the two sides' '' $null 1 '' $side }
             if ($null -ne $p.Handshake) {
-                Add-Issue $row 'handshake' '握手超时' '' $null 1 $p.Handshake $side
+                Add-Issue $row 'handshake' 'handshake timeout' '' $null 1 $p.Handshake $side
             } elseif (-not $p.Matched -and $p.Errors.Count -eq 0) {
-                Add-Issue $row 'handshake' '没有进入对局(握手未完成)' '' $null 1 ('最后一行: ' + $p.LastLine) $side
+                Add-Issue $row 'handshake' 'match never started (handshake not finished)' '' $null 1 ('last line: ' + $p.LastLine) $side
             }
             if (-not $p.FuzzDone -and $null -eq $p.Link -and $null -eq $p.DesyncConfirm -and $p.Matched -and $null -eq $p.Handshake -and
                 $row.Status -ne 'killed_timeout' -and $p.Errors.Count -eq 0) {
-                Add-Issue $row 'not_finished' '联机测试没有跑到结束' '' $null 1 ('最后一行: ' + $p.LastLine) $side
+                Add-Issue $row 'not_finished' 'online test did not run to the end' '' $null 1 ('last line: ' + $p.LastLine) $side
             }
             if ($null -ne $p.Fuzz) {
                 $stats += ('{0}: rb={1} desync={2} maxdist={3} reconnect={4}' -f $side,$p.Fuzz.Rollbacks,$p.Fuzz.Desync,$p.Fuzz.MaxDist,$p.Reconnect)
@@ -246,10 +247,10 @@ foreach ($row in $rows) {
         $code = $null
         if ($codes.ContainsKey($side)) { $code = $codes[$side] }
         if ($row.Status -eq 'exited' -and $null -ne $code -and $code -ne 0 -and $issues.Count -eq $sideBefore) {
-            Add-Issue $row 'abnormal_exit' ('退出码 ' + $code) '' $null 1 ('最后一行: ' + $p.LastLine) $side
+            Add-Issue $row 'abnormal_exit' ('exit code ' + $code) '' $null 1 ('last line: ' + $p.LastLine) $side
         }
         if ($row.Status -eq 'killed_timeout') {
-            Add-Issue $row 'hang' ('超过 {0}s 被强制结束' -f $row.DurationSec) '' $null 1 ('最后一行: ' + $p.LastLine) $side
+            Add-Issue $row 'hang' ('killed after {0}s' -f $row.DurationSec) '' $null 1 ('last line: ' + $p.LastLine) $side
         }
     }
     $n = $issues.Count - $before
@@ -261,7 +262,7 @@ foreach ($row in $rows) {
     })
 }
 
-# ---- 输出 ----
+# ---- Output ----
 $issuesCsv = Join-Path $RunDir 'issues.csv'
 if ($issues.Count -gt 0) {
     $issues | Export-Csv -Path $issuesCsv -NoTypeInformation -Encoding UTF8
@@ -271,26 +272,26 @@ if ($issues.Count -gt 0) {
 function Esc([string]$s) { if ($null -eq $s) { return '' }; return ($s -replace '\|','\|' -replace "`r?`n",' ') }
 
 $md = New-Object System.Collections.Generic.List[string]
-$md.Add('# 批量测试报告')
+$md.Add('# Batch test report')
 $md.Add('')
-$md.Add(('- 结果目录: `{0}`' -f $RunDir))
+$md.Add(('- Result dir: `{0}`' -f $RunDir))
 if ($null -ne $batch) {
-    $md.Add(('- 开始时间: {0}, 基准种子: `{1}`(用 `-BaseSeed {1}` 可以重跑同一批)' -f $batch.Started,$batch.BaseSeed))
-    $md.Add(('- 参数: 每种 {0} 次, 并发 {1}, 本地 {2} 帧, 联机 {3} 帧, 丢包 {4}, 延迟 {5}ms, 资源加满间隔 {6}' -f `
+    $md.Add(('- Started: {0}, base seed: `{1}` (rerun the same batch with `-BaseSeed {1}`)' -f $batch.Started,$batch.BaseSeed))
+    $md.Add(('- Parameters: {0} runs per type, parallel {1}, local {2} frames, net {3} frames, loss {4}, latency {5}ms, refill every {6}' -f `
         $batch.Count,$batch.Parallel,$batch.Frames,$batch.NetFrames,$batch.NetLoss,$batch.NetLatency,$batch.Refill))
-    if ($null -ne $batch.LP) { $md.Add(('- 角色: LP={0} RP={1}, 关卡: {2}' -f $batch.LP,$batch.RP,$batch.Stage)) }
+    if ($null -ne $batch.LP) { $md.Add(('- Characters: LP={0} RP={1}, stage: {2}' -f $batch.LP,$batch.RP,$batch.Stage)) }
 }
 $md.Add('')
-$md.Add('## 总览')
+$md.Add('## Overview')
 $md.Add('')
-$md.Add('| 类型 | 次数 | 通过 | 有问题 |')
+$md.Add('| Type | Runs | Pass | With issues |')
 $md.Add('|---|---|---|---|')
 foreach ($g in ($perRun | Group-Object Type)) {
     $pass = @($g.Group | Where-Object { $_.Result -eq 'PASS' }).Count
     $md.Add(('| {0} | {1} | {2} | {3} |' -f $g.Name,$g.Count,$pass,($g.Count - $pass)))
 }
 $md.Add('')
-$md.Add('## 问题汇总')
+$md.Add('## Issues')
 $md.Add('')
 $groups = @()
 if ($issues.Count -gt 0) {
@@ -298,7 +299,7 @@ if ($issues.Count -gt 0) {
         Sort-Object -Property @{ Expression = { @($_.Group | ForEach-Object { $_.Run } | Select-Object -Unique).Count }; Descending = $true })
 }
 if ($groups.Count -eq 0) {
-    $md.Add('没有发现问题。')
+    $md.Add('No issues found.')
 } else {
     $no = 0
     foreach ($g in $groups) {
@@ -311,26 +312,26 @@ if ($groups.Count -eq 0) {
         $frames = @($g.Group | Where-Object { $null -ne $_.Frame -and [string]$_.Frame -ne '' } | ForEach-Object { [int]$_.Frame })
         $md.Add(('### {0}. [{1}] {2}' -f $no,$CategoryName[$first.Category],(Esc $first.Signature)))
         $md.Add('')
-        if ($locs.Count -gt 0) { $md.Add(('- 位置: `{0}`' -f (($locs | Select-Object -First 3) -join '`, `'))) }
-        $md.Add(('- 出现: {0} 次测试, 类型: {1}' -f $runs.Count,($typesList -join ', ')))
+        if ($locs.Count -gt 0) { $md.Add(('- Location: `{0}`' -f (($locs | Select-Object -First 3) -join '`, `'))) }
+        $md.Add(('- Seen in: {0} runs, types: {1}' -f $runs.Count,($typesList -join ', ')))
         if ($frames.Count -gt 0) {
             $mn = ($frames | Measure-Object -Minimum).Minimum
-            $md.Add(('- 最早出现的帧: {0}' -f $mn))
+            $md.Add(('- Earliest frame: {0}' -f $mn))
         }
-        $md.Add(('- 种子: {0}' -f (($seedList | Select-Object -First 12) -join ', ')))
-        if ($seedList.Count -gt 12) { $md.Add(('  (共 {0} 个, 完整列表见 issues.csv)' -f $seedList.Count)) }
-        $md.Add(('- 复现: `{0}`' -f (Get-Repro $first.Type $first.Seed)))
+        $md.Add(('- Seeds: {0}' -f (($seedList | Select-Object -First 12) -join ', ')))
+        if ($seedList.Count -gt 12) { $md.Add(('  ({0} in total, full list in issues.csv)' -f $seedList.Count)) }
+        $md.Add(('- Repro: `{0}`' -f (Get-Repro $first.Type $first.Seed)))
         $details = @($g.Group | Where-Object { $_.Detail -ne '' } | ForEach-Object { $_.Detail } | Select-Object -Unique)
-        if ($details.Count -gt 0) { $md.Add(('- 详情: {0}' -f (Esc ($details | Select-Object -First 1)))) }
+        if ($details.Count -gt 0) { $md.Add(('- Detail: {0}' -f (Esc ($details | Select-Object -First 1)))) }
         $md.Add('')
     }
-    $md.Add('> 本地测试(local / wallbreak)给定种子结果是确定的, 用上面的命令可以原样复现; 联机测试受网络时序影响, 同一个种子不一定每次都出现。')
-    $md.Add('> 复现命令会在当前 pwsh 窗口里留下 $env:SEED / $env:LP 等变量, 用完记得清掉。')
+    $md.Add('> Local tests (local / wallbreak) are deterministic for a given seed and reproduce exactly with the command above; net tests depend on network timing, so the same seed may not always reproduce.')
+    $md.Add('> Repro commands leave $env:SEED / $env:LP etc. in the current pwsh window; clear them afterwards.')
 }
 $md.Add('')
-$md.Add('## 每次测试')
+$md.Add('## Runs')
 $md.Add('')
-$md.Add('| 类型 | # | 种子 | 结果 | 问题数 | 退出码 | 用时(s) | 统计 |')
+$md.Add('| Type | # | Seed | Result | Issues | Exit code | Time(s) | Stats |')
 $md.Add('|---|---|---|---|---|---|---|---|')
 foreach ($r in ($perRun | Sort-Object Type,Index)) {
     $md.Add(('| {0} | {1} | {2} | {3} | {4} | {5} | {6} | {7} |' -f $r.Type,$r.Index,$r.Seed,$r.Result,$r.Issues,(Esc $r.ExitCodes),$r.DurationSec,(Esc $r.Stats)))
@@ -338,25 +339,25 @@ foreach ($r in ($perRun | Sort-Object Type,Index)) {
 $reportMd = Join-Path $RunDir 'report.md'
 $md | Set-Content -Path $reportMd -Encoding UTF8
 
-# ---- 控制台摘要 ----
+# ---- Console summary ----
 Write-Host ''
-Write-Host '[analyze] 总览' -ForegroundColor Cyan
+Write-Host '[analyze] overview' -ForegroundColor Cyan
 foreach ($g in ($perRun | Group-Object Type)) {
     $pass = @($g.Group | Where-Object { $_.Result -eq 'PASS' }).Count
     $color = 'Green'
     if ($pass -lt $g.Count) { $color = 'Yellow' }
-    Write-Host ('  {0,-10} {1}/{2} 通过' -f $g.Name,$pass,$g.Count) -ForegroundColor $color
+    Write-Host ('  {0,-10} {1}/{2} passed' -f $g.Name,$pass,$g.Count) -ForegroundColor $color
 }
 if ($groups.Count -gt 0) {
-    Write-Host ('[analyze] {0} 类问题:' -f $groups.Count) -ForegroundColor Yellow
+    Write-Host ('[analyze] {0} kinds of issues:' -f $groups.Count) -ForegroundColor Yellow
     foreach ($g in ($groups | Select-Object -First 10)) {
         $first = $g.Group[0]
         $runs = @($g.Group | ForEach-Object { $_.Run } | Select-Object -Unique).Count
-        Write-Host ('  [{0}] {1}  @ {2}  ({3} 次, 例: {4} 种子 {5})' -f `
+        Write-Host ('  [{0}] {1}  @ {2}  ({3} times, e.g. {4} seed {5})' -f `
             $CategoryName[$first.Category],$first.Signature,$first.Location,$runs,$first.Type,$first.Seed)
     }
 } else {
-    Write-Host '[analyze] 没有发现问题' -ForegroundColor Green
+    Write-Host '[analyze] no issues found' -ForegroundColor Green
 }
-Write-Host "[analyze] 报告: $reportMd"
-Write-Host "[analyze] 明细: $issuesCsv"
+Write-Host "[analyze] report: $reportMd"
+Write-Host "[analyze] details: $issuesCsv"
