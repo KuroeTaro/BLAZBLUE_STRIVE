@@ -81,23 +81,6 @@ function draw_3d_image(obj_camera,obj,image)
     love.graphics.draw(image,cood_res[1],cood_res[2],r,sx*scale,sy*scale)
     love.graphics.setColor(1,1,1,1)
 end
-function draw_3d_image_table(obj_camera,obj,image_table)
-    local z = obj[3]
-    local sx = obj[5]
-    local sy = obj[6]
-    local r = obj[7]
-    local f = obj[8]
-    local opacity = obj[4]
-    local camera_z = obj_camera[3]
-    local scale = draw_resolution_correction(800)/(z - camera_z)
-    local cood_res = draw_3d_point_to_2D(obj_camera,obj)
-    if opacity == 0 then
-        return
-    end
-    love.graphics.setColor(1,1,1,opacity)
-    love.graphics.draw(image_table[f],cood_res[1],cood_res[2],r,sx*scale,sy*scale)
-    love.graphics.setColor(1,1,1,1)
-end
 function draw_3d_point_to_2D(obj_camera,obj)
     -- x y z opacity sx sy r f
     local x = obj[1]

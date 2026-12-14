@@ -21,7 +21,7 @@ function finish()
         return
     end
     flush()
-    print(string.format("[replay] 已保存 %s (%d 帧)", rec.path, (rec.frame or 0) + 1))
+    print(string.format("[replay] 已保存 %s (%d 帧)", rec.path, rec.frame + 1))
     rec.active = false
 end
 function flush()
@@ -89,7 +89,7 @@ function start(meta)
     if not UNILIB._global.game_mode_is_match() then
         return
     end
-    rec.meta = meta or {}
+    rec.meta = meta
     rec.lines = {}
     rec.frame = -1
     rec.path = string.format("replay/%s.txt", os.date("%Y%m%d_%H%M%S"))

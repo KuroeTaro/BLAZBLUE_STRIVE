@@ -293,8 +293,6 @@ function collision_throw_air_or_not_test(hit_obj,hurt_obj)
         return false
     end
 end
-function collision_projectile_clash_test(obj_A,obj_B)
-end
 function collision_strike_hit_confirm_test(hit_obj,hurt_obj)
     if hit_obj["hit_type"] ~= "strike" 
     or hurt_obj["strike_inv"] 

@@ -31,9 +31,9 @@ function after_core(frame)
             ctrl_name("L"), ctrl_name("R")))
     end
     -- fuzz 测试跑满帧数就退出(不依赖诊断开关; 以前嵌在诊断开关判断里, 没开 FRAMEHASH 等开关就永远不退出)
-    -- 本地回滚测试由 rollbacktest 自己决定退出码(这里先 quit(0) 会盖掉它的 FAIL)
+    -- 测试自己决定退出码时(owns_exit, 例如 rollbacktest)这里不退出: 先 quit(0) 会盖掉它的 FAIL
     if opts.fuzz and opts.fuzz_frames > 0
-    and not UNILIB._global.DEV_TEST.rollbacktest
+    and not UNILIB.dev.mode.test_owns_exit()
     and frame >= opts.fuzz_frames then
         fuzz_finish(frame)
     end
@@ -86,8 +86,8 @@ function fuzz_finish(frame)
         tostring(side), frame, st.sent or 0, st.recv or 0, st.bad or 0,
         st.rollbacks or 0, net and net.fuzz_dropped or 0, net and net.fuzz_duplicated or 0))
     print(string.format("[fuzz] rollbacks=%d fail=%d desync=%d maxdist=%d",
-        N.rollback_count or 0, N.rollback_fail or 0, N.desync_count or 0, N.max_rb_dist or 0))
-    local bad = (N.rollback_fail or 0) + (N.desync_count or 0)
+        N.rollback_count, N.rollback_fail, N.desync_count, N.max_rb_dist))
+    local bad = N.rollback_fail + N.desync_count
     love.event.quit(bad > 0 and 1 or 0)
 end
 -- 自动联机测试(fuzz)专用: 握手 HANDSHAKE_TIMEOUT 秒还没完成就打印并退出(退出码 4), 不要干等到批量脚本的 900s 超时
@@ -103,8 +103,7 @@ function handshake_wait(now)
     end
     local net = N.net
     print(string.format("[net] handshake timeout %ds state=%s sent=%d recv=%d dropped=%d",
-        HANDSHAKE_TIMEOUT, tostring(net.state), net.stats.sent or 0, net.stats.recv or 0,
-        net.fuzz_dropped or 0))
+        HANDSHAKE_TIMEOUT, tostring(net.state), net.stats.sent, net.stats.recv, net.fuzz_dropped))
     love.event.quit(4)
 end
 -- 回滚校验: 把刚跑完的帧回滚 k 帧, 用同样的输入重算回来, 比较前后的全量状态图
@@ -132,7 +131,7 @@ function verify_rollback(frame,k)
     local rollback_count = N.rollback_count
     local resim_count = N.resim_frame_count
     if not UNILIB.match.rollback_to(frame - k) then
-        N.verify_skip = (N.verify_skip or 0) + 1
+        N.verify_skip = N.verify_skip + 1
         return
     end
     -- 校验产生的回滚不计入统计
@@ -141,12 +140,11 @@ function verify_rollback(frame,k)
     verify_presync()
     local after = UNILIB.match.state.graph_digest_roots(names,ignore)
     local diff = UNILIB.match.state.graph_digest_diff(before,after)
-    N.verify_count = (N.verify_count or 0) + 1
+    N.verify_count = N.verify_count + 1
     if #diff == 0 then
         return
     end
-    N.verify_fail = (N.verify_fail or 0) + 1
-    N.verify_diff_keys = N.verify_diff_keys or {}
+    N.verify_fail = N.verify_fail + 1
     for i = 1,#diff do
         local first = N.verify_diff_keys[diff[i]]
         if first == nil then
@@ -168,8 +166,8 @@ end
 function verify_summary()
     local N = UNILIB._global.NETWORK
     print(string.format("[verify] 汇总 frames=%d verified=%d fail=%d skip=%d",
-        UNILIB._global.SIMULATION.frame, N.verify_count or 0, N.verify_fail or 0, N.verify_skip or 0))
-    if N.verify_diff_keys ~= nil then
+        UNILIB._global.SIMULATION.frame, N.verify_count, N.verify_fail, N.verify_skip))
+    if next(N.verify_diff_keys) ~= nil then
         local rows = {}
         for key,info in pairs(N.verify_diff_keys) do
             rows[#rows + 1] = {key,info.count,info.frame}
@@ -180,7 +178,7 @@ function verify_summary()
             print(string.format("    %-72s %6d  f=%d", rows[i][1], rows[i][2], rows[i][3]))
         end
     end
-    if N.verify_trace ~= nil then
+    if next(N.verify_trace) ~= nil then
         local labels = {}
         for label in pairs(N.verify_trace) do labels[#labels + 1] = label end
         table.sort(labels)
@@ -192,7 +190,7 @@ function verify_summary()
             print("    " .. label .. ": " .. table.concat(vals,", "))
         end
     end
-    return N.verify_fail or 0
+    return N.verify_fail
 end
 function verify_trace()
     local keys = UNILIB._global.MATCH.NETWORK_VERIFY_TRACE_KEYS
@@ -200,7 +198,6 @@ function verify_trace()
         return
     end
     local N = UNILIB._global.NETWORK
-    N.verify_trace = N.verify_trace or {}
     for _,root in ipairs({"obj_char_game_scene_char_LP","obj_char_game_scene_char_RP"}) do
         local obj = _G[root]
         if type(obj) == "table" then

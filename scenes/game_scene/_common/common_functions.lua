@@ -701,31 +701,6 @@ function common_game_scene_strike_hurt_function_common_armor(
     insert_VFX_game_scene_char_armor(hurt_side_obj_char)
 end
 -- projectile
-function common_game_scene_projectile_hit_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
-    -- state
-    obj_projectile["state_cache"] = obj_projectile["state"]
-    obj_projectile["state"] = "hitstop"
-    obj_projectile["physics_lock"] = true
-    -- enemy_friend_interaction
-    obj_projectile["hit_active"] = false
-    -- block_test
-    local block_bool = common_game_scene_test_block(obj_projectile,hurt_side_obj_char)
-    -- counter
-    if hurt_side_obj_char["hurt_state"] == "counter" then -- idle_unblock_punish_counter_GP_parry
-        obj_projectile["hit_damage"] = obj_projectile["hit_damage"]*1.1
-        obj_projectile["hit_counter_VFX_insert_function"](obj_projectile,hurt_side_obj_char)
-        play_obj_audio(obj_projectile["hit_counter_SFX"])
-        stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-    elseif not block_bool then
-        obj_projectile["hit_VFX_insert_function"](obj_projectile,hurt_side_obj_char)
-        play_obj_audio(obj_projectile["hit_SFX"])
-        stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-    elseif block_bool then
-        obj_projectile["hit_block_VFX_insert_function"](obj_projectile,hurt_side_obj_char)
-        play_obj_audio(obj_projectile["hit_block_SFX"])
-        stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-    end
-end
 function common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
     -- idle_unblock_punish_counter_GP_parry
     -- stand_crouch_air_OTG_wallstick
@@ -1647,18 +1622,20 @@ function common_game_scene_projectile_apply_hurt_velocity(
     hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
     fix_direction,velocity_center
 )
-    hurt_horizontal_velocity = (fix_direction and (projectile[5]*hurt_horizontal_velocity))
-    or (velocity_center == "character" and
-            common_game_scene_get_character_hurt_direction(
-                hit_side_obj_char,hurt_side_obj_char,hurt_horizontal_velocity
-            )
+    -- 水平受击速度的方向: fix_direction = 按投射物朝向; 否则按 velocity_center("character" / "projectile")到受击方的方向
+    if fix_direction then
+        hurt_horizontal_velocity = projectile[5]*hurt_horizontal_velocity
+    elseif velocity_center == "character" then
+        hurt_horizontal_velocity = common_game_scene_get_character_hurt_direction(
+            hit_side_obj_char,hurt_side_obj_char,hurt_horizontal_velocity
         )
-    or (velocity_center == "projectile" and
-            common_game_scene_get_character_hurt_direction(
-                projectile,hurt_side_obj_char,hurt_horizontal_velocity
-            )
+    elseif velocity_center == "projectile" then
+        hurt_horizontal_velocity = common_game_scene_get_character_hurt_direction(
+            projectile,hurt_side_obj_char,hurt_horizontal_velocity
         )
-    or 0
+    else
+        error("common_game_scene_projectile_apply_hurt_velocity: 未知的 velocity_center=" .. tostring(velocity_center))
+    end
     hurt_horizontal_velocity = hurt_horizontal_velocity*hurt_side_obj_char["horizontal_velocity_correction"]
     hurt_side_obj_char["friction"] = hurt_horizontal_friction
     hurt_side_obj_char["gravity"] = hurt_vertical_gravity*hurt_side_obj_char["gravity_correction"]

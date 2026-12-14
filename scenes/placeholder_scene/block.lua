@@ -27,7 +27,7 @@ end
 
 -- 下面这些只在占位场景里使用(占位场景本身只有 UNILIB._global.DEV_MODE 能进)
 function DEV_placeholder_block_load(index)
-    placeholder_load(index or 1)
+    placeholder_load(index)
 end
 function DEV_placeholder_block_load_name(name)
     for i,item in ipairs(BLOCKS) do

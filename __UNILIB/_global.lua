@@ -11,9 +11,9 @@ end
 --           并且只调用以 DEV_ 开头的入口函数(调用点全部在 DEV_MODE 判定内)
 --   false : 发行模式. dev 模块不会被 require, 所有开发者逻辑都不存在
 -- 由 main.lua 在加载本配置之前读环境变量 DEV_MODE 决定, 这里只是兜底默认值
--- DEV_TEST: 开发者测试开关(只在 DEV_MODE 下由 dev/mode.lua 按环境变量设置, 发行模式恒为 false)
---   key 和 UNILIB.dev.test 下的模块同名
-G.DEV_TEST = {rollbacktest = false, vfxtest = false}
+-- DEV_TEST: 开发者测试开关. 有哪些测试只由 dev/mode.lua 的 TEST_ENV 决定(flag = UNILIB.dev.test 下的模块名),
+--   DEV_MODE 下 boot_select 按环境变量把每个 flag 写成 true / false; 发行模式保持空表(读到的都是 nil = 关)
+G.DEV_TEST = {}
 G.GAME_MODE = -1
 -- GAME_MODE: game_scene 的唯一模式变量(由 start_scene 或开发者启动流程设置)
 --  -1 not_game_scene   不处于GAME_SCENE
@@ -22,7 +22,7 @@ G.GAME_MODE = -1
 --   2 online_match     线上对战
 --   3 online_training  线上训练
 --   4 replay           回放
---   5 dev_case         开发者用例测试(回滚测试/VFX/UDP)
+--   5 dev_case         开发者用例测试(回滚测试 / VFX 测试; UDP 测试不进 game_scene, 不用这个模式)
 -- 注: 开发者手动测试不单独占编号, 等于 DEV_MODE + GAME_MODE_OFFLINE_TRAINING
 -- GAME_MODE 取值常量(代码里尽量用这些名字)
 G.GAME_MODE_NOT_GAME_SCENE = -1
@@ -98,7 +98,7 @@ G.init_match = function()
 			jitter_ms = 0,
 			reorder = 0,
 			drop_after = nil,     -- 联机 N 秒后断线(nil = 不断)
-			drop_ms = nil,        -- 断多久(毫秒)
+			drop_ms = 3000,       -- 断多久(毫秒)
 			seed = nil,           -- 注入用随机种子(nil = 按 L/R 用默认种子)
 			-- 输入修正日志: 正式版关闭; DEV_MODE 下由 match/main.lua 建会话时从 dev/options.lua 填入
 			inputlog = false,
@@ -126,7 +126,7 @@ G.init_match = function()
 		d.jitter_ms = tonumber(os.getenv("NETWORK_UDP_JITTER_MS") or "") or 0
 		d.reorder = tonumber(os.getenv("NETWORK_UDP_REORDER") or "") or 0
 		d.drop_after = tonumber(os.getenv("NETWORK_UDP_DROP_AFTER") or "")
-		d.drop_ms = tonumber(os.getenv("NETWORK_UDP_DROP_MS") or "")
+		d.drop_ms = tonumber(os.getenv("NETWORK_UDP_DROP_MS") or "") or 3000
 		d.seed = tonumber(os.getenv("NETWORK_UDP_FUZZ_SEED") or "")
 	end
 	G.MATCH.NETWORK_PRESENTATION_PREFIX = {
@@ -220,6 +220,21 @@ G.init_network = function()
 	G.NETWORK.used_bits = {}
 	G.NETWORK.replay_recorded = -1 -- 回放已经记到的确认帧
 	G.NETWORK.rollback_count = 0
+	G.NETWORK.rollback_fail = 0      -- 回滚目标帧的快照不在了(恢复失败)
+	G.NETWORK.rollback_too_far = 0   -- 回滚距离超出快照窗口
+	G.NETWORK.max_rb_dist = 0        -- 最大回滚帧数
+	G.NETWORK.desync_count = 0
+	G.NETWORK.desync_pending = {}    -- 帧 -> 对方 hash(hash 不同, 等 600 帧后复核)
+	G.NETWORK.hash_detail = {}       -- 帧 -> 每 60 帧的 hash 明细(desync 报告用)
+	G.NETWORK.last_hash_sent = 0     -- 最近发给对方校验的稳定帧
+	G.NETWORK.hash_skipped = 0       -- 该发 hash 但本地已经没有 snap_hash
+	G.NETWORK.hash_compare_skipped = 0
+	-- 开发者回滚校验(dev/match_hooks.lua 的 verify_*)
+	G.NETWORK.verify_count = 0
+	G.NETWORK.verify_fail = 0
+	G.NETWORK.verify_skip = 0
+	G.NETWORK.verify_diff_keys = {}
+	G.NETWORK.verify_trace = {}
 	G.NETWORK.resim_frame_count = 0
 	G.NETWORK.rb_peak = 0          -- 联机状态 HUD: 最近 1s 内的最大回滚帧数
 	G.NETWORK.rb_peak_at = nil

@@ -13,16 +13,16 @@ local state_dump
 -- 快照生成前: 指定帧快照/状态转储 + 角色字段快照
 function before_snapshot(frame)
     if O.snapdump_frame ~= nil
-    and frame == O.snapdump_frame + (UNILIB._global.NETWORK.max_snapshot or 10) - 1
+    and frame == O.snapdump_frame + UNILIB._global.NETWORK.max_snapshot - 1
     and UNILIB._global.NETWORK.snap_dumped ~= true then
         UNILIB._global.NETWORK.snap_dumped = dump_snapshot(O.snapdump_frame, UNILIB._global.MATCH.NETWORK_OPTIONS.side)
     end
     if O.statedump_frame ~= nil and frame == O.statedump_frame
-    and (UNILIB._global.NETWORK.net == nil or (UNILIB._global.NETWORK.net.confirmed or 0) >= frame) then
+    and (UNILIB._global.NETWORK.net == nil or UNILIB._global.NETWORK.net.confirmed >= frame) then
         state_dump(frame, UNILIB._global.MATCH.NETWORK_OPTIONS.side)
     end
     if O.chardump_frame ~= nil
-    and frame == O.chardump_frame + (UNILIB._global.NETWORK.max_snapshot or 10) then
+    and frame == O.chardump_frame + UNILIB._global.NETWORK.max_snapshot then
         local world = UNILIB._global.NETWORK.snapshot[O.chardump_frame]
         if world ~= nil then
             local out = {}

@@ -1,3 +1,0 @@
-[probe] load ok
-[probe] renderer OpenGL
-[probe] done 5

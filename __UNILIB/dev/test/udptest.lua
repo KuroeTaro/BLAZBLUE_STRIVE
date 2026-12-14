@@ -171,9 +171,9 @@ function test_network_udptest_session()
         return false
     end
     local A = NS.new(a, {remote_ip = "127.0.0.1", remote_port = port_b,
-        local_side = "L", session = 0x1111, name = "L"})
+        local_side = "L", session = 0x1111, name = "L", char_l = 4, char_r = 4, dev = UNILIB._global.MATCH.NETWORK_OPTIONS.net_dev})
     local B = NS.new(b, {remote_ip = "127.0.0.1", remote_port = port_a,
-        local_side = "R", session = 0x2222, name = "R"})
+        local_side = "R", session = 0x2222, name = "R", char_l = 4, char_r = 4, dev = UNILIB._global.MATCH.NETWORK_OPTIONS.net_dev})
     local now = 0
     local function pump()
         now = now + 0.002

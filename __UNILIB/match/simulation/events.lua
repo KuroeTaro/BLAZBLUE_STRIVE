@@ -16,10 +16,10 @@ function events_begin(frame)
 end
 -- 确认到 frame: 播放 <= frame 的事件, 然后释放
 function events_confirm(frame)
-    if not frame or frame <= (UNILIB._global.SIMULATION.events_confirmed or 0) then
+    if not frame or frame <= UNILIB._global.SIMULATION.events_confirmed then
         return
     end
-    for f = (UNILIB._global.SIMULATION.events_confirmed or 0) + 1,frame do
+    for f = UNILIB._global.SIMULATION.events_confirmed + 1,frame do
         local list = SIMULATION_EVENT_LIST[f]
         if list then
             for i = 1,#list do
@@ -74,7 +74,7 @@ function events_play_sfx(sfx_obj)
     if not sfx_obj or not sfx_obj["audio"] then
         return
     end
-    UNILIB._global.SIMULATION.sfx_play_count = (UNILIB._global.SIMULATION.sfx_play_count or 0) + 1
+    UNILIB._global.SIMULATION.sfx_play_count = UNILIB._global.SIMULATION.sfx_play_count + 1
     love.audio.stop(sfx_obj["audio"])
     love.audio.play(sfx_obj["audio"])
 end

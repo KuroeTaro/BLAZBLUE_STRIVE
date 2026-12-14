@@ -20,14 +20,14 @@ local step
 function boot()
     local opts = UNILIB._global.MATCH.NETWORK_OPTIONS
     opts.fuzz = true
-    if (opts.verify_rollback or 0) <= 0 then
+    if opts.verify_rollback <= 0 then
         opts.verify_rollback = 3
     end
-    if (opts.fuzz_frames or 0) <= 0 then
+    if opts.fuzz_frames <= 0 then
         opts.fuzz_frames = 3000
     end
     UNILIB._global.SIMULATION.local_side = "L"
-    UNILIB._global.NETWORK.max_snapshot = math.max(UNILIB._global.NETWORK.max_snapshot or 10,opts.verify_rollback + 4)
+    UNILIB._global.NETWORK.max_snapshot = math.max(UNILIB._global.NETWORK.max_snapshot,opts.verify_rollback + 4)
     DEV_DEBUG_TRAINNING_TOGGLE = false
     if ORIG_CORE == nil then
         ORIG_CORE = update_game_scene_core
@@ -57,7 +57,7 @@ function boot()
         end
     end
     print(string.format("[rollback test] boot ok depth=%d frames=%d seed=%d WALLBREAK_EVERY=%d REFILL_EVERY=%d",
-        opts.verify_rollback, opts.fuzz_frames, opts.fuzz_seed or 0, WALLBREAK_EVERY, REFILL_EVERY))
+        opts.verify_rollback, opts.fuzz_frames, opts.fuzz_seed, WALLBREAK_EVERY, REFILL_EVERY))
 end
 DONE = false
 function finish(code)
@@ -135,7 +135,7 @@ function step()
     if UNILIB._global.SIMULATION.frame % 600 == 0 then
         print(string.format("[rollback test] frame=%d verified=%d fail=%d",
             UNILIB._global.SIMULATION.frame,
-            UNILIB._global.NETWORK.verify_count or 0, UNILIB._global.NETWORK.verify_fail or 0))
+            UNILIB._global.NETWORK.verify_count, UNILIB._global.NETWORK.verify_fail))
     end
     if UNILIB._global.SIMULATION.frame >= opts.fuzz_frames then
         finish(nil)
@@ -147,4 +147,6 @@ return {
     boot = boot,
     -- 双方输入都来自 fuzz(在仿真帧内部采样), 仿真外不能再读键盘
     owns_input = true,
+    -- 跑满帧数后自己出汇总和 PASS / FAIL 退出码
+    owns_exit = true,
 }

@@ -12,6 +12,9 @@ function test_network_vfxtes_boot()
     NETWORK_VFX_TEST.active = false
     NETWORK_VFX_TEST.frame = 0
     NETWORK_VFX_TEST.shots = 0
+    UNILIB._global.NETWORK.prof_t = 0
+    UNILIB._global.NETWORK.prof_kb = 0
+    UNILIB._global.NETWORK.prof_p = 0
     NETWORK_VFX_TEST.dir = love.filesystem.getSaveDirectory()
     print("[vfx test] save dir: " .. tostring(NETWORK_VFX_TEST.dir))
     DEV_DEBUG_TRAINNING_TOGGLE = false
@@ -43,7 +46,7 @@ function test_network_vfxtes_dump(tag)
             end
         end
     end
-    for name,obj in pairs(obj_stage_game_scene_main or {}) do
+    for name,obj in pairs(obj_stage_game_scene_main) do
         if type(name) == "string" and name:find("VFX",1,true) then
             print("[vfx dump] stage " .. name)
         end
@@ -126,11 +129,11 @@ function test_network_vfxtes_update()
     if prof_enabled then
         local dt = (love.timer.getTime() - t0) * 1000
         local dkb = collectgarbage("count") - kb0
-        UNILIB._global.NETWORK.prof_t = (UNILIB._global.NETWORK.prof_t or 0) + dt
-        UNILIB._global.NETWORK.prof_kb = (UNILIB._global.NETWORK.prof_kb or 0) + dkb
+        UNILIB._global.NETWORK.prof_t = UNILIB._global.NETWORK.prof_t + dt
+        UNILIB._global.NETWORK.prof_kb = UNILIB._global.NETWORK.prof_kb + dkb
         if f % 60 == 0 then
             print(string.format("[prof] f=%d adv=%.2fms pres=%.2fms alloc=%.1fKB/frame heap=%.1fMB",
-                f, UNILIB._global.NETWORK.prof_t / 60, (UNILIB._global.NETWORK.prof_p or 0) / 60, UNILIB._global.NETWORK.prof_kb / 60,
+                f, UNILIB._global.NETWORK.prof_t / 60, UNILIB._global.NETWORK.prof_p / 60, UNILIB._global.NETWORK.prof_kb / 60,
                 collectgarbage("count") / 1024))
             UNILIB._global.NETWORK.prof_p = 0
             UNILIB._global.NETWORK.prof_t = 0
@@ -142,7 +145,7 @@ function test_network_vfxtes_update()
         update_game_scene_presentation()
     end
     if prof_enabled then
-        UNILIB._global.NETWORK.prof_p = (UNILIB._global.NETWORK.prof_p or 0) + (love.timer.getTime() - tp0) * 1000
+        UNILIB._global.NETWORK.prof_p = UNILIB._global.NETWORK.prof_p + (love.timer.getTime() - tp0) * 1000
     end
     if f == 46 then
         test_network_vfxtes_shot("hit",f)

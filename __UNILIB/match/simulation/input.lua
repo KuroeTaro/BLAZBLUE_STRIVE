@@ -38,7 +38,8 @@ FUZZ_BAG = {L = {}, R = {}}
 FUZZ_BTN = {P = 16, S = 32, H = 64, K = 128, SP = 256, Launcher = 512,
     back = 1024, RC = 4096, dash = 8192, burst = 16384, UA = 32768}
 FUZZ_COVERAGE = {L = {}, R = {}}
-FUZZ_DIR = {u = 1, d = 2, l = 4, r = 8}
+-- n = 不按方向(中立)
+FUZZ_DIR = {n = 0, u = 1, d = 2, l = 4, r = 8}
 function fuzz_dir_bits(side,dir)
     if dir == "f" then return (side == "L") and 8 or 4 end
     if dir == "b" then return (side == "L") and 4 or 8 end
@@ -46,7 +47,12 @@ function fuzz_dir_bits(side,dir)
     for c in dir:gmatch(".") do
         if c == "f" then bits = bits + ((side == "L") and 8 or 4)
         elseif c == "b" then bits = bits + ((side == "L") and 4 or 8)
-        else bits = bits + (FUZZ_DIR[c] or 0) end
+        else
+            -- FUZZ_PATTERNS 里写错的方向字母直接报错, 不要静默变成"没按"
+            local v = FUZZ_DIR[c]
+            if v == nil then error("FUZZ_PATTERNS: 未知的方向 '" .. c .. "' (" .. dir .. ")") end
+            bits = bits + v
+        end
     end
     return bits
 end
@@ -128,11 +134,10 @@ function input_apply(frame)
                 tostring(INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"])))
         end
         -- 输入轨迹只给开发者排查用(dev_case 按小键盘 - 导出), 发行模式不记
-        input_trace_push(frame,trace_l or 0,trace_r or 0)
+        input_trace_push(frame,trace_l,trace_r)
         if dev_o.inputdump then
-            UNILIB._global.SIMULATION.input_use = UNILIB._global.SIMULATION.input_use or {}
             UNILIB._global.SIMULATION.input_use[#UNILIB._global.SIMULATION.input_use + 1] =
-                string.format("%d %s %s", frame, tostring(trace_l or 0), tostring(trace_r or 0))
+                string.format("%d %s %s", frame, tostring(trace_l), tostring(trace_r))
             if frame % 600 == 0 then
                 love.filesystem.write("inputs_" ..
                     UNILIB._global.MATCH.NETWORK_OPTIONS.side .. ".txt",
@@ -181,7 +186,13 @@ function input_fuzz_pattern_bits(side,frame)
     end
     local st = plan.steps[plan.step]
     local bits = fuzz_dir_bits(side,st[2])
-    if st[3] then for _,b in ipairs(st[3]) do bits = bits + (FUZZ_BTN[b] or 0) end end
+    if st[3] then
+        for _,b in ipairs(st[3]) do
+            local v = FUZZ_BTN[b]
+            if v == nil then error("FUZZ_PATTERNS: 未知的按键 '" .. tostring(b) .. "'") end
+            bits = bits + v
+        end
+    end
     plan.left = plan.left - 1
     if plan.left <= 0 then
         plan.step = plan.step + 1
@@ -250,7 +261,6 @@ function input_trace_push(frame,bits_l,bits_r)
     if UNILIB._global.SIMULATION.resimulating then
         return
     end
-    UNILIB._global.SIMULATION.input_trace = UNILIB._global.SIMULATION.input_trace or {}
     local t = UNILIB._global.SIMULATION.input_trace
     local st = INPUT_SYS_CURRENT_COMMAND_STATE
     t[#t + 1] = string.format("f=%d side=%s local=%s %s %s L_right=%s L_left=%s R_right=%s R_left=%s prevR=%s",

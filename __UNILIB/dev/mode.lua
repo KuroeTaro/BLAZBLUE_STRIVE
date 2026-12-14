@@ -2,7 +2,7 @@
 -- 约定:
 --   1. 本文件只在 UNILIB._global.DEV_MODE 为 true 时被 main.lua require
 --   2. 对外入口一律 DEV_ 前缀; main.lua 只在 UNILIB._global.DEV_MODE 判定内调用
---   3. 具体某个模式要不要跑什么, 由 MODE_UPDATE / MODE 表决定, main 里不再写 if 链
+--   3. 具体某个模式要不要跑什么, 由 MODE_UPDATE / TEST_ENV 表决定, main 里不再写 if 链
 local active_tests
 local boot_select
 local boot_tests
@@ -15,6 +15,7 @@ local TEST_ENV
 local test_reticle_line
 local TEST_TRACE
 local TEST_TRACE_MAX
+local test_owns_exit
 local test_owns_input
 local test_takeover
 local test_trace_push
@@ -37,7 +38,8 @@ function boot_select()
     end
     UNILIB._global.GAME_MODE = selected.mode
     UNILIB._global.MATCH.NETWORK_OPTIONS.enabled = (selected.net == true)
-    if UNILIB._global.DEV_TEST.rollbacktest or UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
+    -- 自动测试(开着任何测试模块, 或者 fuzz)崩溃时直接退出, 不要停在 LOVE 的错误画面上等人关窗口
+    if #active_tests() > 0 or UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
         install_test_errorhandler()
     end
     -- 测试用角色 / 关卡: NETWORK_TEST_LP / NETWORK_TEST_RP(角色编号) / NETWORK_TEST_STAGE(关卡名), 不设就用 TEST_DEFAULT
@@ -98,7 +100,7 @@ function install_test_errorhandler()
 end
 -- 每帧: 按 UNILIB._global.GAME_MODE 跑对应模式的开发者逻辑
 MODE_UPDATE = {
-    -- 本地训练 + UNILIB._global.DEV_MODE = 开发者手动测试: 挂 manual_test 的全套调试功能
+    -- 本地训练 + UNILIB._global.DEV_MODE = 开发者手动测试: 挂训练模式的全套调试功能(DEV_debug_game_scene_set_update)
     [UNILIB._global.GAME_MODE_OFFLINE_TRAINING] = function()
         DEV_debug_game_scene_set_update()
     end,
@@ -161,6 +163,7 @@ end
 --   boot()            进 game_scene 时(match/main.lua 的 network_scene_preset)调用, 必须有
 --   should_takeover() 返回 true 时本帧由 update() 推进, 不走 current_update_block(可选)
 --   update()          接管时每帧调用(有 should_takeover 就必须有)
+--   owns_exit         true = 测试自己决定什么时候退出和退出码, fuzz 跑满帧数时不替它退出(可选)
 --   owns_input        true = 输入全部来自 fuzz, 仿真外不读键盘 / 不推进输入状态机(回滚重算时不会重放那一步)(可选)
 function active_tests()
     local res = {}
@@ -201,6 +204,15 @@ function test_owns_input(takeover)
     end
     return false
 end
+-- fuzz 跑满帧数时要不要让开着的测试自己退出(见 match_hooks.lua 的 after_core)
+function test_owns_exit()
+    for _,test in ipairs(active_tests()) do
+        if test.owns_exit then
+            return true
+        end
+    end
+    return false
+end
 function udp_case_run()
     -- 用例测试: NETWORK_UDP_TEST=1 时跑 UDP 传输/会话自检, 跑完直接退出
     if os.getenv("NETWORK_UDP_TEST") ~= "1" then
@@ -222,6 +234,7 @@ end
 return {
     boot_select = boot_select,
     boot_tests = boot_tests,
+    test_owns_exit = test_owns_exit,
     test_owns_input = test_owns_input,
     test_takeover = test_takeover,
     test_trace_push = test_trace_push,

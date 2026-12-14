@@ -1321,7 +1321,7 @@ function update_game_scene_HUD_log(obj)
     -- 回滚帧数: 最近 1s 内的峰值(每帧都在变, 直接显示会闪)
     local rb = 0
     if N.rb_peak_at ~= nil and (now - N.rb_peak_at) <= 1.0 then
-        rb = N.rb_peak or 0
+        rb = N.rb_peak
     end
     -- 延迟: 往返延迟(RTT); 断线时没有意义, 显示 --
     local ping = nil

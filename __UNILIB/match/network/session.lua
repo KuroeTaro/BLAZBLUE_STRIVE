@@ -27,7 +27,7 @@ function S:apply_to(input, side)
 end
 -- 连续收到的最远帧(用于确认帧/回收快照)
 function S:confirmed_frame()
-    local f = self.confirmed or 0
+    local f = self.confirmed
     while self.remote_inputs[f + 1] ~= nil do
         f = f + 1
     end
@@ -38,7 +38,7 @@ function S:flush_out()
     if self.out_queue == nil then
         return
     end
-    local now = self.now or 0
+    local now = self.now
     local i = 1
     while i <= #self.out_queue do
         local item = self.out_queue[i]
@@ -132,18 +132,26 @@ function S:handle(pkt)
         end
     end
 end
+-- opts 全部必填(缺了直接报错): remote_ip / remote_port / local_side / session / char_l / char_r / name /
+--   dev(开发者注入, 游戏里是 _global.lua 的 NETWORK_OPTIONS.net_dev; 字段见那里)
+local function need(tbl,key,where)
+    local v = tbl[key]
+    if v == nil then
+        error("session.new: 缺少 " .. where .. "." .. key)
+    end
+    return v
+end
 function S.new(sock, opts)
-    opts = opts or {}
     local self = setmetatable({}, S)
     self.sock = sock
-    self.remote_ip = opts.remote_ip
-    self.remote_port = opts.remote_port
-    self.local_side = opts.local_side or "L"
+    self.remote_ip = need(opts,"remote_ip","opts")
+    self.remote_port = need(opts,"remote_port","opts")
+    self.local_side = need(opts,"local_side","opts")
     self.remote_side = (self.local_side == "L") and "R" or "L"
-    self.session = opts.session or 0x5EED0001
-    self.char_l = opts.char_l or 4
-    self.char_r = opts.char_r or 4
-    self.name = opts.name or "player"
+    self.session = need(opts,"session","opts")
+    self.char_l = need(opts,"char_l","opts")
+    self.char_r = need(opts,"char_r","opts")
+    self.name = need(opts,"name","opts")
     self.state = "idle"          -- idle -> handshaking -> ready
     self.seq = 0
     self.frame = 0               -- 外部每帧同步进来
@@ -166,26 +174,30 @@ function S.new(sock, opts)
     self.ping_sent = nil
     self.last_ping = nil
     self.last_recv = -10        -- 最近一次收到有效包的时间(秒), 用于断线判定
-    -- 开发者注入: 由调用方通过 opts.dev 传入(游戏里是 _global.lua 的 NETWORK_OPTIONS.net_dev,
-    -- 正式版全是关闭值, 只有 DEV_MODE 才读环境变量); 本文件不读环境变量, 没传 opts.dev = 不注入
-    local dev = opts.dev or {}
-    -- 开发者断线注入: 联机 N 秒后丢掉 M 毫秒的收包(只影响本进程)
+    self.now = 0                -- 最近一次 update 的时间(秒)
+    self.confirmed = 0          -- 连续收到的最远帧
+    self.latency = 0            -- 人为延迟(秒, set_latency 设置)
+    self.ack_tick = 0
+    -- 开发者注入: 由调用方通过 opts.dev 传入(正式版全是关闭值, 只有 DEV_MODE 才读环境变量); 本文件不读环境变量
+    local dev = need(opts,"dev","opts")
+    -- 开发者断线注入: 联机 drop_after 秒后丢掉 drop_ms 毫秒的收包(只影响本进程; drop_after = nil 不断)
     self.drop_after = dev.drop_after
-    self.drop_ms = dev.drop_ms
-    self.fuzz_loss = dev.loss or 0
-    self.fuzz_dup = dev.dup or 0
-    self.fuzz_jitter = (dev.jitter_ms or 0) / 1000
-    self.fuzz_reorder = dev.reorder or 0
+    self.drop_ms = need(dev,"drop_ms","opts.dev")
+    self.fuzz_loss = need(dev,"loss","opts.dev")
+    self.fuzz_dup = need(dev,"dup","opts.dev")
+    self.fuzz_jitter = need(dev,"jitter_ms","opts.dev") / 1000
+    self.fuzz_reorder = need(dev,"reorder","opts.dev")
     local default_seed = (self.local_side == "L") and 0x13572468 or 0x24681357
+    -- dev.seed = nil: 按 L / R 用默认种子
     self.fuzz_state = math.floor(dev.seed or default_seed) % 4294967296
     if self.fuzz_state == 0 then self.fuzz_state = 1 end
     self.fuzz_dropped = 0
     self.fuzz_duplicated = 0
     -- 输入修正日志(迟到的远端输入覆盖预测时打印, 只打印 inputlog_from..inputlog_to 帧)
-    self.inputlog = dev.inputlog == true
-    self.inputlog_from = dev.inputlog_from or 55
-    self.inputlog_to = dev.inputlog_to or 65
-    self.out_queue = self.out_queue or {}
+    self.inputlog = need(dev,"inputlog","opts.dev")
+    self.inputlog_from = need(dev,"inputlog_from","opts.dev")
+    self.inputlog_to = need(dev,"inputlog_to","opts.dev")
+    self.out_queue = {}
     self.stats = {sent = 0, recv = 0, bad = 0, rollbacks = 0, predicted = 0}
     return self
 end
@@ -265,7 +277,7 @@ function S:send_raw(data)
         self.fuzz_dropped = self.fuzz_dropped + 1
         return
     end
-    local delay = self.latency or 0
+    local delay = self.latency
     if self.fuzz_jitter > 0 then delay = delay + fuzz_rand(self) * self.fuzz_jitter end
     if self.fuzz_reorder > 0 and fuzz_rand(self) < self.fuzz_reorder then
         delay = delay + 0.005 + fuzz_rand(self) * 0.03
@@ -276,7 +288,7 @@ function S:send_raw(data)
         self.fuzz_duplicated = self.fuzz_duplicated + 1
     end
     for i = 1,copies do
-        local at = (self.now or 0) + delay + (i - 1) * 0.001
+        local at = self.now + delay + (i - 1) * 0.001
         if delay > 0 then
             self.out_queue[#self.out_queue + 1] = {at = at, data = data}
         else
@@ -290,7 +302,6 @@ end
 -- 每帧调用: 收包 + 握手重发
 function S:set_latency(ms)
     self.latency = (ms or 0) / 1000
-    self.out_queue = self.out_queue or {}
 end
 -- 往返延迟: 每 0.5s 发一个 PING(上一个 2s 没回就放弃重发), 收到 PONG 时更新 rtt
 function S:send_ping(now)
@@ -348,8 +359,8 @@ function S:update(time_now)
     if self.started_at ~= nil and self.drop_after ~= nil and not self.drop_done
     and time_now - self.started_at >= self.drop_after then
         self.drop_done = true
-        self.drop_until = time_now + (self.drop_ms or 3000) / 1000
-        print(string.format("[net] 开发者断线注入: %.2fs", (self.drop_ms or 3000) / 1000))
+        self.drop_until = time_now + self.drop_ms / 1000
+        print(string.format("[net] 开发者断线注入: %.2fs", self.drop_ms / 1000))
     end
     local dropping = self.drop_until ~= nil and time_now < self.drop_until
     local packets = dropping and {} or self.sock:poll()
@@ -367,7 +378,7 @@ function S:update(time_now)
         self:retransmit()
         self:send_ping(time_now)
         local ack = self:confirmed_frame()
-        self.ack_tick = (self.ack_tick or 0) + 1
+        self.ack_tick = self.ack_tick + 1
         if ack ~= self.last_ack_sent or self.ack_tick >= 10 then
             self.last_ack_sent = ack
             self.ack_tick = 0

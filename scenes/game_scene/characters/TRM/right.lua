@@ -2639,16 +2639,6 @@ function state_machine_char_game_scene_char_RP()
                 self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
             )
         end,
-        ["j2S"] = function()
-            if run_at_current_frame then
-                character_animator(
-                    self_side_obj_char,self_side_obj_char["character_animation"]
-                )
-            end
-            state_gate_game_scene_char_RP_from_j2S(
-                self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
-            )
-        end,
         ["j4_6Launcher"] = function()
             if run_at_current_frame then
                 character_animator(
@@ -3538,36 +3528,6 @@ function state_gate_game_scene_char_RP_sub_from_FD_block(
 end
 -- to_gate
 -- ground
-function state_gate_game_scene_char_RP_common_ground_to_dash_move_PP(
-    self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
-)
-    -- direction_input
-    if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char)
-    and test_input_sys_press_or_hold(self_side_input["dash"]) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
-    end
-    -- _4dash_backdash
-    if self_side_obj_char["direction_input"] == 4 and test_input_sys_press(self_side_input["dash"]) then
-        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4dash_backdash(self_side_obj_char)
-        init_character_anim_with(
-            self_side_obj_char,self_side_obj_char["character_animation"]
-        )
-        self_side_obj_char["state"] = "4dash_backdash"
-        return true
-    end
-    -- _6dash_dash
-    if (self_side_obj_char["direction_input"] == 5 or self_side_obj_char["direction_input"] == 6)
-    and test_input_sys_press(self_side_input["dash"])
-    and self_side_obj_char["state"] ~= "6dash_dash" then
-        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6dash_dash(self_side_obj_char)
-        init_character_anim_with(
-            self_side_obj_char,self_side_obj_char["character_animation"]
-        )
-        self_side_obj_char["state"] = "6dash_dash"
-        return true
-    end
-    return false
-end
 function state_gate_game_scene_char_RP_common_ground_to_dash_move_PH(
     self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
 )
@@ -3614,27 +3574,6 @@ function state_gate_game_scene_char_RP_common_ground_to_dash_move_HH(
         )
         self_side_obj_char["state"] = "4dash_backdash"
         return true
-    end
-    -- _6dash_dash
-    if (self_side_obj_char["direction_input"] == 5 or self_side_obj_char["direction_input"] == 6)
-    and test_input_sys_press_or_hold(self_side_input["dash"])
-    and self_side_obj_char["state"] ~= "6dash_dash" then
-        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6dash_dash(self_side_obj_char)
-        init_character_anim_with(
-            self_side_obj_char,self_side_obj_char["character_animation"]
-        )
-        self_side_obj_char["state"] = "6dash_dash"
-        return true
-    end
-    return false
-end
-function state_gate_game_scene_char_RP_common_ground_to_dash_move_NH(
-    self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
-)
-    -- direction_input
-    if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char)
-    and test_input_sys_press_or_hold(self_side_input["dash"]) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
     end
     -- _6dash_dash
     if (self_side_obj_char["direction_input"] == 5 or self_side_obj_char["direction_input"] == 6)
@@ -4300,40 +4239,6 @@ function state_gate_game_scene_char_RP_common_ground_to_UA_move_hold_ver(
     end
 end
 -- air
-function state_gate_game_scene_char_RP_common_air_to_dash_move_PP(
-    self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
-)
-    -- _4dash_air_backdash
-    if self_side_obj_char["y"] < -320 and
-    (self_side_obj_char["direction_input"] == 4 or self_side_obj_char["direction_input"] == 1)
-    and test_input_sys_press(self_side_input["dash"]) and self_side_obj_char["air_move"]["air_dash"][1] > 0 then
-        self_side_obj_char["air_move"]["jump"][1] = 0
-        self_side_obj_char["air_move"]["air_dash"][1] = math.max(
-            math.min(self_side_obj_char["air_move"]["air_dash"][1] - 1,self_side_obj_char["air_move"]["air_dash"][2]),0
-        )
-        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4dash_air_backdash(self_side_obj_char)
-        init_character_anim_with(
-            self_side_obj_char,self_side_obj_char["character_animation"]
-        )
-        self_side_obj_char["state"] = "4dash_air_backdash"
-        return true
-    end
-    -- _6dash_air_dash
-    if self_side_obj_char["y"] < -320 and
-    test_input_sys_press(self_side_input["dash"]) and
-    self_side_obj_char["air_move"]["air_dash"][1] > 0 then
-        self_side_obj_char["air_move"]["jump"][1] = 0
-        self_side_obj_char["air_move"]["air_dash"][1] = math.max(
-            math.min(self_side_obj_char["air_move"]["air_dash"][1] - 1,self_side_obj_char["air_move"]["air_dash"][2]),0
-        )
-        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6dash_air_dash(self_side_obj_char)
-        init_character_anim_with(
-            self_side_obj_char,self_side_obj_char["character_animation"]
-        )
-        self_side_obj_char["state"] = "6dash_air_dash"
-        return true
-    end
-end
 function state_gate_game_scene_char_RP_common_air_to_dash_move_HH(
     self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
 )
@@ -4401,99 +4306,6 @@ function state_gate_game_scene_char_RP_common_air_to_dash_move_HP(
         self_side_obj_char["state"] = "6dash_air_dash"
         return true
     end
-end
-function state_gate_game_scene_char_RP_common_air_to_normal_move(
-    self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
-)
-    local direction_input_true_table = {[4] = true,[6] = true,[7] = true,[9] = true}
-    -- _active_FD_block
-    if common_game_scene_test_FD_block(self_side_input,self_side_obj_char,opponent_side_obj_char) then
-        state_gate_game_scene_char_RP_common_to_active_FD_block(
-            self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
-        )
-        return true
-    end
-    -- _j5P
-    if test_input_sys_press(self_side_input["P"]) then
-        if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
-        end
-        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5P(
-            self_side_obj_char,opponent_side_obj_char
-        )
-        init_character_anim_with(
-            self_side_obj_char,self_side_obj_char["character_animation"]
-        )
-        self_side_obj_char["state"] = "j5P"
-        return true
-    end
-    -- _j2K
-    if common_game_scene_check_crouch_direction(self_side_obj_char)
-    and test_input_sys_press(self_side_input["K"]) then
-        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j2K(
-            self_side_obj_char,opponent_side_obj_char
-        )
-        init_character_anim_with(
-            self_side_obj_char,self_side_obj_char["character_animation"]
-        )
-        self_side_obj_char["state"] = "j2K"
-        return true
-    end
-    -- _j5K
-    if test_input_sys_press(self_side_input["K"]) then
-        if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
-        end
-        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5K(
-            self_side_obj_char,opponent_side_obj_char
-        )
-        init_character_anim_with(
-            self_side_obj_char,self_side_obj_char["character_animation"]
-        )
-        self_side_obj_char["state"] = "j5K"
-        return true
-    end
-    -- _j5S
-    if test_input_sys_press(self_side_input["S"]) then
-        if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
-        end
-        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5S(
-            self_side_obj_char,opponent_side_obj_char
-        )
-        init_character_anim_with(
-            self_side_obj_char,self_side_obj_char["character_animation"]
-        )
-        self_side_obj_char["state"] = "j5S"
-        return true
-    end
-    -- _j4_6Launcher
-    if test_input_sys_press(self_side_input["Launcher"]) and
-    direction_input_true_table[self_side_obj_char["direction_input"]] then
-        if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
-        end
-        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j4_6Launcher(
-            self_side_obj_char,opponent_side_obj_char
-        )
-        init_character_anim_with(
-            self_side_obj_char,self_side_obj_char["character_animation"]
-        )
-        self_side_obj_char["state"] = "j4_6Launcher"
-        return true
-    end
-    -- _j5Launcher
-    if test_input_sys_press(self_side_input["Launcher"]) then
-        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5Launcher(
-            self_side_obj_char,opponent_side_obj_char
-        )
-        init_character_anim_with(
-            self_side_obj_char,self_side_obj_char["character_animation"]
-        )
-        self_side_obj_char["state"] = "j5Launcher"
-        return true
-    end
-    return false
 end
 function state_gate_game_scene_char_RP_common_air_to_normal_move_hold_ver(
     self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
@@ -10030,7 +9842,6 @@ function draw_game_scene_char_RP()
         obj_camera,obj,image_sprite_sheet,obj[8]
     )
     love.graphics.draw(image_sprite_sheet["sprite_batch"])
-    -- draw_3d_image_table(obj_camera,obj,character_image_table)
     image_sprite_sheet = image_sprite_sheet_table_char_game_scene_RP[obj_char["sprite_sheet"]]
     image_sprite_sheet["sprite_batch"]:clear()
     draw_3d_image_sprite_batch(

@@ -157,7 +157,7 @@ end
 -- 确认 desync(本地复核确认, 或对方通知): 停止对局, 写报告, 通知对方, 走断连提示 -> 离开场景
 function network_desync_abort(f,local_hash,remote_hash,source)
     local link = UNILIB._global.MATCH.NETWORK_LINK
-    if link == nil or link.reason == "desync" then
+    if link.reason == "desync" then
         return
     end
     print(string.format("[net] DESYNC 确认: 帧 %d (%s), 停止对局", f, source))
@@ -211,15 +211,9 @@ function network_hash_snapshot(world)
             h = STATE.hash_number(h,value)
         end
     end
-    if world.proj_hash ~= nil then
-        h = STATE.hash_mix(h,world.proj_hash)
-    end
-    if world.rng ~= nil and world.rng.sim ~= nil then
-        h = STATE.hash_mix(h,world.rng.sim)
-    end
-    if world.rng ~= nil and world.rng.fx ~= nil then
-        h = STATE.hash_mix(h,world.rng.fx)
-    end
+    h = STATE.hash_mix(h,world.proj_hash)
+    h = STATE.hash_mix(h,world.rng.sim)
+    h = STATE.hash_mix(h,world.rng.fx)
     -- side_rng(角色配置里的表现用随机数)只影响 VFX, 不进判定 hash
     return h
 end
@@ -359,7 +353,6 @@ function network_record_hash_detail(frame,world)
     if world == nil then
         return
     end
-    UNILIB._global.NETWORK.hash_detail = UNILIB._global.NETWORK.hash_detail or {}
     local scalars = {}
     for i = 1,#UNILIB._global.NETWORK.root_scalar_names do
         local name = UNILIB._global.NETWORK.root_scalar_names[i]
@@ -395,7 +388,6 @@ function network_resim_frames(from,to)
         update_game_scene_core()
         UNILIB._global.SIMULATION.capture_events = false
         network_sync_vfx_spawn()
-        UNILIB._global.NETWORK.last_event_count = SIM.events.count(frame)
         UNILIB._global.NETWORK.snapshot[frame] = network_snapshot_world(frame)
         UNILIB._global.NETWORK.hash[frame] = network_hash_snapshot(UNILIB._global.NETWORK.snapshot[frame])
         if frame % 60 == 0 then
@@ -405,7 +397,7 @@ function network_resim_frames(from,to)
         UNILIB._global.NETWORK.resim_frame_count = UNILIB._global.NETWORK.resim_frame_count + 1
     end
     UNILIB._global.SIMULATION.resimulating = false
-    SIM.events.drop_until(UNILIB._global.SIMULATION.events_confirmed or 0)
+    SIM.events.drop_until(UNILIB._global.SIMULATION.events_confirmed)
 end
 -- 恢复单帧(不重算)
 function network_restore_frame(target)
@@ -494,7 +486,7 @@ function network_snapshot_gc()
         return
     end
     for f in pairs(UNILIB._global.NETWORK.snapshot) do
-        if f < oldest and f < (UNILIB._global.NETWORK.confirmed_frame or 0) - 2 then
+        if f < oldest and f < UNILIB._global.NETWORK.confirmed_frame - 2 then
             if f % 60 == 0 then
                 if UNILIB._global.DEV_MODE then
                     dev_diag.gc_per60(f)
@@ -530,9 +522,10 @@ function network_snapshot_side_rng(side)
     -- love.math.newRandomGenerator 是 userdata: 状态只能用 getState()/setState() 读写
     -- (以前读的是 rng.s, 对 userdata 永远是 nil, 等于从来没回滚过)
     local res = {}
+    -- 每个角色的 config 都必须有 RNG_name_table(没有 RNG 的角色写空表 {})
     local name_table = config["RNG_name_table"]
-    if not name_table then
-        return res
+    if name_table == nil then
+        error("config_game_scene_" .. side .. 'P["RNG_name_table"] 没有定义(没有 RNG 的角色写空表 {})')
     end
     for _,key in ipairs(name_table) do
         local rng = config[key]
@@ -618,25 +611,25 @@ function network_step()
         end
         if rb_target ~= nil and rb_target <= UNILIB._global.SIMULATION.frame then
             local dist = UNILIB._global.SIMULATION.frame - rb_target
-            if dist > (UNILIB._global.NETWORK.max_rb_dist or 0) then
+            if dist > UNILIB._global.NETWORK.max_rb_dist then
                 UNILIB._global.NETWORK.max_rb_dist = dist
             end
             -- 联机状态 HUD 用: 最近 1s 内的最大回滚帧数
             if UNILIB._global.NETWORK.rb_peak_at == nil
             or (now - UNILIB._global.NETWORK.rb_peak_at) > 1.0
-            or dist >= (UNILIB._global.NETWORK.rb_peak or 0) then
+            or dist >= UNILIB._global.NETWORK.rb_peak then
                 UNILIB._global.NETWORK.rb_peak = dist
                 UNILIB._global.NETWORK.rb_peak_at = now
             end
-            if rb_target < UNILIB._global.SIMULATION.frame - (UNILIB._global.NETWORK.max_snapshot or 10) - 1 then
-                UNILIB._global.NETWORK.rollback_too_far = (UNILIB._global.NETWORK.rollback_too_far or 0) + 1
+            if rb_target < UNILIB._global.SIMULATION.frame - UNILIB._global.NETWORK.max_snapshot - 1 then
+                UNILIB._global.NETWORK.rollback_too_far = UNILIB._global.NETWORK.rollback_too_far + 1
                 if UNILIB._global.NETWORK.rollback_too_far <= 5 then
                     print(string.format("[net] rollback beyond window target=%d cur=%d",
                         rb_target, UNILIB._global.SIMULATION.frame))
                 end
             end
             if not network_rollback_to(rb_target) then
-                UNILIB._global.NETWORK.rollback_fail = (UNILIB._global.NETWORK.rollback_fail or 0) + 1
+                UNILIB._global.NETWORK.rollback_fail = UNILIB._global.NETWORK.rollback_fail + 1
                 if UNILIB._global.NETWORK.rollback_fail <= 5 then
                     print(string.format("[net] rollback fail target=%d cur=%d", rb, UNILIB._global.SIMULATION.frame))
                 end
@@ -684,7 +677,6 @@ function network_step()
     if UNILIB._global.DEV_MODE then
         dev_hooks.after_core(frame)
     end
-    UNILIB._global.NETWORK.last_event_count = SIM.events.count(frame)
     if UNILIB._global.DEV_MODE then
         dev_diag.before_snapshot(frame)
     end
@@ -713,29 +705,29 @@ function network_step()
         SIM.events.drop_until(confirmed)
         -- 校验边界要取两端的共同确认帧: 只有双方都确认过的帧才算定稿,
         -- 否则一端已 GC 定稿、另一端还在窗口内被重算, 会拿不同版本比较
-        local peer_confirmed = UNILIB._global.NETWORK.net.peer_ack or 0
+        local peer_confirmed = UNILIB._global.NETWORK.net.peer_ack
         local settle = confirmed
         if peer_confirmed > 0 and peer_confirmed < settle then
             settle = peer_confirmed
         end
         -- 只校验"已经稳定"的帧: 距离当前超过 窗口+60 帧, 且向下对齐到 60 的倍数
-        local window = UNILIB._global.NETWORK.max_snapshot or 10
+        local window = UNILIB._global.NETWORK.max_snapshot
         local send_until = settle - window - 120
         local stable = send_until - (send_until % 60)
-        if stable >= 60 and stable > (UNILIB._global.NETWORK.last_hash_sent or 0) then
+        if stable >= 60 and stable > UNILIB._global.NETWORK.last_hash_sent then
             local h = UNILIB._global.NETWORK.snap_hash[stable]
             if h ~= nil then
                 UNILIB._global.NETWORK.last_hash_sent = stable
                 UNILIB._global.NETWORK.net:send_hash(stable, math.floor(h) % 4294967296)
             else
                 -- 不发就永远不校验, 必须计数暴露出来
-                UNILIB._global.NETWORK.hash_skipped = (UNILIB._global.NETWORK.hash_skipped or 0) + 1
+                UNILIB._global.NETWORK.hash_skipped = UNILIB._global.NETWORK.hash_skipped + 1
                 UNILIB._global.NETWORK.last_hash_sent = stable
             end
         end
         -- hash 校验: 帧已经被窗口甩开之后再比(此时 snap_hash 是最终值)
         do
-            local confirmed_now = UNILIB._global.NETWORK.net.confirmed or 0
+            local confirmed_now = UNILIB._global.NETWORK.net.confirmed
             local compare_until = math.min(confirmed_now, peer_confirmed) - window - 120
             for f, remote in pairs(UNILIB._global.NETWORK.net.pending_hash) do
                 if f <= compare_until then
@@ -743,24 +735,23 @@ function network_step()
                     if local_hash ~= nil then
                         local_hash = math.floor(local_hash) % 4294967296
                         if local_hash ~= remote then
-                            UNILIB._global.NETWORK.desync_pending = UNILIB._global.NETWORK.desync_pending or {}
                             UNILIB._global.NETWORK.desync_pending[f] = remote
                         end
                     else
-                        UNILIB._global.NETWORK.hash_compare_skipped = (UNILIB._global.NETWORK.hash_compare_skipped or 0) + 1
+                        UNILIB._global.NETWORK.hash_compare_skipped = UNILIB._global.NETWORK.hash_compare_skipped + 1
                     end
                     UNILIB._global.NETWORK.net.pending_hash[f] = nil
                 end
             end
         end
         -- 复核: 等 600 帧之后再看最终 snap_hash, 仍然不同才算真的 desync
-        if UNILIB._global.NETWORK.desync_pending ~= nil then
+        do
             for f, remote in pairs(UNILIB._global.NETWORK.desync_pending) do
                 if frame >= f + 600 then
                     local final_hash = UNILIB._global.NETWORK.snap_hash[f]
                     if final_hash ~= nil
                     and math.floor(final_hash) % 4294967296 ~= remote then
-                        UNILIB._global.NETWORK.desync_count = (UNILIB._global.NETWORK.desync_count or 0) + 1
+                        UNILIB._global.NETWORK.desync_count = UNILIB._global.NETWORK.desync_count + 1
                         if UNILIB._global.NETWORK.desync_count <= 8
                         and UNILIB._global.MATCH.NETWORK_OPTIONS.hashcheck then
                             print(string.format("[net] DESYNC f=%d local=%08X remote=%08X",
@@ -773,16 +764,16 @@ function network_step()
             end
         end
         -- 只打印已经出了快照窗口的帧, 这种 hash 才是最终值
-        local stable_frame = frame - (UNILIB._global.NETWORK.max_snapshot or 120) - 120
+        local stable_frame = frame - UNILIB._global.NETWORK.max_snapshot - 120
         if UNILIB._global.MATCH.NETWORK_OPTIONS.log
         and stable_frame >= 0 and stable_frame % 60 == 0
         and UNILIB._global.NETWORK.last_stable_log ~= stable_frame then
             UNILIB._global.NETWORK.last_stable_log = stable_frame
             print(string.format("[net] conf=%d rb=%d fail=%d desync=%d maxdist=%d hskip=%d cskip=%d",
                 confirmed, UNILIB._global.NETWORK.rollback_count,
-                UNILIB._global.NETWORK.rollback_fail or 0, UNILIB._global.NETWORK.desync_count or 0,
-                UNILIB._global.NETWORK.max_rb_dist or 0,
-                UNILIB._global.NETWORK.hash_skipped or 0, UNILIB._global.NETWORK.hash_compare_skipped or 0))
+                UNILIB._global.NETWORK.rollback_fail, UNILIB._global.NETWORK.desync_count,
+                UNILIB._global.NETWORK.max_rb_dist,
+                UNILIB._global.NETWORK.hash_skipped, UNILIB._global.NETWORK.hash_compare_skipped))
         end
     elseif not UNILIB._global.NETWORK.online then
         UNILIB._global.NETWORK.confirmed_frame = frame
@@ -791,7 +782,7 @@ function network_step()
     end
     -- 回放只记确认帧: 预测帧之后可能被回滚重算, used_bits 会改写, 提前记下来的是预测值
     if REPLAY.is_active() then
-        local last = UNILIB._global.NETWORK.confirmed_frame or 0
+        local last = UNILIB._global.NETWORK.confirmed_frame
         for f = UNILIB._global.NETWORK.replay_recorded + 1,last do
             local used = UNILIB._global.NETWORK.used_bits[f]
             if used ~= nil then
@@ -822,7 +813,7 @@ function network_step_with_catchup()
     end
     -- 对方输入领先太多时, 一帧内多跑几步追上去(最多 8 步; 追帧同样不能超过预测上限)
     local caught = 0
-    while caught < 8 and (UNILIB._global.NETWORK.net.remote_max or 0) - UNILIB._global.SIMULATION.frame > 2
+    while caught < 8 and UNILIB._global.NETWORK.net.remote_max - UNILIB._global.SIMULATION.frame > 2
     and UNILIB._global.SIMULATION.frame - UNILIB._global.NETWORK.net:confirmed_frame() <= PREDICT_MAX do
         network_step()
         caught = caught + 1
@@ -917,12 +908,12 @@ function network_write_desync_report(f,local_hash,remote_hash,source)
             local_hash and string.format("%08X",local_hash) or "-",
             remote_hash and string.format("%08X",remote_hash) or "-"),
         string.format("current_frame=%d confirmed=%d rollbacks=%d rollback_fail=%d too_far=%d",
-            UNILIB._global.SIMULATION.frame,UNILIB._global.NETWORK.confirmed_frame or 0,
-            UNILIB._global.NETWORK.rollback_count or 0,UNILIB._global.NETWORK.rollback_fail or 0,
-            UNILIB._global.NETWORK.rollback_too_far or 0),
+            UNILIB._global.SIMULATION.frame,UNILIB._global.NETWORK.confirmed_frame,
+            UNILIB._global.NETWORK.rollback_count,UNILIB._global.NETWORK.rollback_fail,
+            UNILIB._global.NETWORK.rollback_too_far),
     }
     -- 分叉之前最近几次明细(第一行不同的那个根就是最先分叉的)
-    local detail = UNILIB._global.NETWORK.hash_detail or {}
+    local detail = UNILIB._global.NETWORK.hash_detail
     local frames = {}
     for g in pairs(detail) do
         if g <= f and g >= f - 600 then
@@ -941,7 +932,7 @@ function network_write_desync_report(f,local_hash,remote_hash,source)
                     UNILIB._global.NETWORK.root_object_names[i],h % 4294967296)
             end
         end
-        lines[#lines + 1] = string.format("proj=%08X",(d.proj or 0) % 4294967296)
+        lines[#lines + 1] = string.format("proj=%08X",d.proj % 4294967296)
         lines[#lines + 1] = "rng.sim=" .. tostring(d.rng and d.rng.sim) .. " rng.fx=" .. tostring(d.rng and d.rng.fx)
         local names = {}
         for name in pairs(d.scalars) do names[#names + 1] = name end
@@ -964,7 +955,7 @@ function network_write_desync_report(f,local_hash,remote_hash,source)
     end
     -- 文件名带 session: 批量多开时多组联机测试同时跑, 不会互相覆盖
     local name = string.format("desync_%d_%s_s%d.txt",f,side,
-        math.floor(UNILIB._global.MATCH.NETWORK_OPTIONS.session_id or 0))
+        math.floor(UNILIB._global.MATCH.NETWORK_OPTIONS.session_id))
     love.filesystem.write(name,table.concat(lines,"\n"))
     print(string.format("[net] desync 报告: %s/%s",love.filesystem.getSaveDirectory(),name))
 end
@@ -976,7 +967,7 @@ function new_update_block_network()
             network_step()
             return
         end
-        -- 断线状态机只对真实联机生效(自检/回放没有真实对端)
+        -- 断线状态机只对真实联机生效(本地测试 / 回放没有真实对端)
         if not UNILIB._global.NETWORK.online then
             network_step_with_catchup()
             return
@@ -1004,7 +995,7 @@ function new_update_block_network()
                 -- 持续通知对方(对方可能丢包), 直到离开场景
                 if link.last_desync_send == nil or (now - link.last_desync_send) > 0.25 then
                     link.last_desync_send = now
-                    network_send_pkt(protocol.pkt_desync(UNILIB._global.NETWORK.net:next_seq(),link.desync_frame or 0))
+                    network_send_pkt(protocol.pkt_desync(UNILIB._global.NETWORK.net:next_seq(),link.desync_frame))
                 end
             end
             if UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz then
@@ -1029,7 +1020,7 @@ function new_update_block_network()
             link.since = 0
             if UNILIB._global.MATCH.NETWORK_OPTIONS.log then
                 print(string.format("[net] 对方恢复: 帧 %d, 对方最远输入 %d, 下一帧恢复推进并回滚修正",
-                    UNILIB._global.SIMULATION.frame, UNILIB._global.NETWORK.net.remote_max or 0))
+                    UNILIB._global.SIMULATION.frame, UNILIB._global.NETWORK.net.remote_max))
             end
             return
         end
