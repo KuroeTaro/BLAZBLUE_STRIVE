@@ -9,6 +9,7 @@
   .\tools\_rbtest\run_online.ps1 -IpL 100.64.35.24 -IpR 100.107.251.49
   .\tools\_rbtest\run_online.ps1 -IpL 100.64.35.24 -IpR 100.107.251.49 -Side R      # 自动判断失败时手动指定本机是哪一侧
   .\tools\_rbtest\run_online.ps1 -IpL 100.64.35.24 -IpR 100.107.251.49 -Latency 60  # 额外加 60ms 人为延迟
+  LOVE 默认用当前目录的 lovec.exe(没有就找 love.exe / PATH), 也可以 -Love <路径> 指定
 .NOTES
   两边必须是同一个版本(protocol.lua 的 BUILD 不同会打印 BUILD MISMATCH), 角色 / 关卡参数也要两边一致.
   两边都要放行 UDP <Port> 入站(Windows 防火墙), 否则握手收不到包.
@@ -25,11 +26,27 @@ param(
     [string]$Stage = 'alpha',
     [int]$Latency = 0,
     [switch]$NoLog,
-    [string]$Love = 'H:\_love\_11.5\lovec.exe'
+    [string]$Love = ''
 )
 $ErrorActionPreference = 'Stop'
 $Game = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-if (-not (Test-Path $Love)) { throw "找不到 LOVE: $Love (用 -Love 指定 lovec.exe 的路径)" }
+# ---- LOVE: 没用 -Love 指定时, 依次找 当前目录的 lovec.exe -> 当前目录的 love.exe -> PATH 里的 lovec.exe ----
+if ($Love -eq '') {
+    $here = (Get-Location).Path
+    foreach ($name in @('lovec.exe','love.exe')) {
+        $candidate = Join-Path $here $name
+        if (Test-Path $candidate) { $Love = $candidate; break }
+    }
+    if ($Love -eq '') {
+        $cmd = Get-Command lovec.exe -ErrorAction SilentlyContinue
+        if ($null -ne $cmd) { $Love = $cmd.Source }
+    }
+    if ($Love -eq '') {
+        throw "当前目录($here)里没有 lovec.exe / love.exe, PATH 里也没有: 先 cd 到 LOVE 所在的文件夹再运行, 或者用 -Love 指定路径"
+    }
+}
+if (-not (Test-Path $Love)) { throw "找不到 LOVE: $Love" }
+Write-Host "[online] LOVE: $Love"
 if ($IpL -eq $IpR) { throw "IpL 和 IpR 不能相同" }
 
 # ---- 本机是哪一侧: 看本机 IPv4 地址里有 IpL 还是 IpR ----
