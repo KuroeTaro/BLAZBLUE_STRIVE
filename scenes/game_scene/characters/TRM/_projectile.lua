@@ -19,8 +19,6 @@
 function insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(hit_side_obj_char,hurt_side_obj_char)
     -- x_y_z_opacity_sx_sy_r_f
     local obj_projectile = {0,0,0,0.75,1,1,0,0}
-    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
-    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     local obj_camera = obj_stage_game_scene_camera
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_projectile_sprite_sheet_table = common_game_scene_get_projectile_sprite_sheet_table(hit_side)
@@ -30,6 +28,8 @@ function insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(hit_side_obj
     obj_projectile["life"] = 40
     obj_projectile["x"] = hurt_side_obj_char["x"]
     obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     obj_projectile["velocity"] = {0,0}
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
@@ -808,8 +808,6 @@ end
 function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side_obj_char)
     -- x_y_z_opacity_sx_sy_r_f
     local obj_projectile = {0,0,0,0.875,1,1,0,0}
-    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
-    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     local obj_camera = obj_stage_game_scene_camera
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_projectile_sprite_sheet_table = common_game_scene_get_projectile_sprite_sheet_table(hit_side)
@@ -819,6 +817,8 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
     obj_projectile["life"] = 42 + 45
     obj_projectile["x"] = hit_side_obj_char["x"]
     obj_projectile["y"] = hit_side_obj_char["y"]
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     obj_projectile["velocity"] = {0,0}
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
@@ -1033,9 +1033,9 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
     -- projectile_init_fix
     obj_projectile["x"] = hit_side_obj_char["x"] + obj_projectile["spawn_offset_x"]*hit_side_obj_char["sx"]
     obj_projectile["y"] = hit_side_obj_char["y"] + obj_projectile["spawn_offset_y"]
-    obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char["sx"]*80
-    obj_projectile[2] = obj_projectile["y"] - 80
     obj_projectile["sx"] = hit_side_obj_char["sx"]
+    obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*80
+    obj_projectile[2] = obj_projectile["y"] - 80
     -- insert_projectile
     table.insert(hit_side_obj_char["projectile_front_table"],obj_projectile)
 end
@@ -1454,9 +1454,9 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
     -- projectile_init_fix
     obj_projectile["x"] = active_op_side_obj_char["x"]
     obj_projectile["y"] = 0
-    obj_projectile[1] = obj_projectile["x"] - active_op_side_obj_char["sx"]*obj_projectile["projectile_anchor_pos"][1]
-    obj_projectile[2] = obj_projectile["y"] - obj_projectile["projectile_anchor_pos"][2]
     obj_projectile["sx"] = active_op_side_obj_char["sx"]
+    obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*obj_projectile["projectile_anchor_pos"][1]
+    obj_projectile[2] = obj_projectile["y"] - obj_projectile["projectile_anchor_pos"][2]
     obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 锚点定位用到 sx/sy
     obj_projectile[6] = obj_projectile["sy"]
     obj_projectile["projectile_buff"][1] =
@@ -1575,8 +1575,6 @@ end
 function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_side_obj_char,hurt_side_obj_char)
     -- x_y_z_opacity_sx_sy_r_f
     local obj_projectile = {0,0,0,0.75,1,1,0,0}
-    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
-    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     local obj_camera = obj_stage_game_scene_camera
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_projectile_sprite_sheet_table = common_game_scene_get_projectile_sprite_sheet_table(hit_side)
@@ -1669,6 +1667,8 @@ function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_si
     obj_projectile["life"] = 40
     obj_projectile["x"] = hurt_side_obj_char["x"]
     obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     obj_projectile["velocity"] = {0,0}
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
@@ -2537,8 +2537,6 @@ end
 function insert_projectile_game_scene_char_TRM_5UA_shoot_loop(hit_side_obj_char,hurt_side_obj_char)
     -- x_y_z_opacity_sx_sy_r_f
     local obj_projectile = {0,0,0,0.75,1,1,0,0}
-    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
-    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     local obj_camera = obj_stage_game_scene_camera
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_projectile_sprite_sheet_table = common_game_scene_get_projectile_sprite_sheet_table(hit_side)
@@ -2548,6 +2546,8 @@ function insert_projectile_game_scene_char_TRM_5UA_shoot_loop(hit_side_obj_char,
     obj_projectile["life"] = 40
     obj_projectile["x"] = hurt_side_obj_char["x"]
     obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     obj_projectile["velocity"] = {0,0}
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
@@ -3333,8 +3333,6 @@ end
 function insert_projectile_game_scene_char_TRM_5UA_last_blast_loop(hit_side_obj_char,hurt_side_obj_char)
     -- x_y_z_opacity_sx_sy_r_f
     local obj_projectile = {0,0,0,0.75,1,1,0,0}
-    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
-    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     local obj_camera = obj_stage_game_scene_camera
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_projectile_sprite_sheet_table = common_game_scene_get_projectile_sprite_sheet_table(hit_side)
@@ -3344,6 +3342,8 @@ function insert_projectile_game_scene_char_TRM_5UA_last_blast_loop(hit_side_obj_
     obj_projectile["life"] = 40
     obj_projectile["x"] = hurt_side_obj_char["x"]
     obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     obj_projectile["velocity"] = {0,0}
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
@@ -4129,8 +4129,6 @@ end
 function insert_projectile_game_scene_char_TRM_5UA_last_explosion_loop(hit_side_obj_char,hurt_side_obj_char)
     -- x_y_z_opacity_sx_sy_r_f
     local obj_projectile = {0,0,0,0.75,1,1,0,0}
-    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
-    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     local obj_camera = obj_stage_game_scene_camera
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_projectile_sprite_sheet_table = common_game_scene_get_projectile_sprite_sheet_table(hit_side)
@@ -4140,6 +4138,8 @@ function insert_projectile_game_scene_char_TRM_5UA_last_explosion_loop(hit_side_
     obj_projectile["life"] = 40
     obj_projectile["x"] = hurt_side_obj_char["x"]
     obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     obj_projectile["velocity"] = {0,0}
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1

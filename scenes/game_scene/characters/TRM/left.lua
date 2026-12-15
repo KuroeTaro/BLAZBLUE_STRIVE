@@ -6,11 +6,11 @@
 function load_game_scene_obj_char_LP()
     -- x_y_z_opacity_sx_sy_r_f
     obj_char_game_scene_char_LP = {0,0,0,1,1,1,0,0} -- obj[1-8]都为图形上的数据 obj[8]为图形上的帧数
-    obj_char_game_scene_char_LP["sx"] = 1 -- 逻辑朝向(1/-1), 与绘制缓存 [5] 分离
-    obj_char_game_scene_char_LP["sy"] = 1 -- 逻辑 y 缩放, 与绘制缓存 [6] 分离
     obj_char_game_scene_char_LP["basic_prop_cache"] = { sx = 1 } -- 逻辑朝向缓存(检测转身用)
     obj_char_game_scene_char_LP["x"] = -320
     obj_char_game_scene_char_LP["y"] = 0
+    obj_char_game_scene_char_LP["sx"] = 1 -- 逻辑朝向(1/-1), 与绘制缓存 [5] 分离
+    obj_char_game_scene_char_LP["sy"] = 1 -- 逻辑 y 缩放, 与绘制缓存 [6] 分离
     obj_char_game_scene_char_LP["f"] = -1 -- obj["f"] 逻辑上的帧数
     obj_char_game_scene_char_LP["FCT"] = {0,0,0,0,0,0,0,0}
     obj_char_game_scene_char_LP["LCT"] = {0,0,0,0,0,0,0,0}
