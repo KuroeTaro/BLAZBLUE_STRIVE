@@ -5,12 +5,12 @@ function insert_VFX_game_scene_char_TRM_2P_move(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["2P_move_VFX"]
     obj_VFX["life"] = 8
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(35)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-230)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(35)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-230)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -39,11 +39,11 @@ function insert_VFX_game_scene_char_TRM_2P_move(obj_char)
         end
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(35)
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(-230)
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(35)
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-230)
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -64,12 +64,12 @@ function insert_VFX_game_scene_char_TRM_6P_move(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["6P_move_VFX"]
     obj_VFX["life"] = 15
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(-294)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-543)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-294)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-543)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -101,11 +101,11 @@ function insert_VFX_game_scene_char_TRM_6P_move(obj_char)
         end
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(-294)
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(-543)
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-294)
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-543)
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -128,12 +128,12 @@ function insert_VFX_game_scene_char_TRM_5P_move(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["5P_move_VFX"]
     obj_VFX["life"] = 8
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(56)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-468)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(56)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-468)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -162,11 +162,11 @@ function insert_VFX_game_scene_char_TRM_5P_move(obj_char)
         end
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(56)
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(-468)
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(56)
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-468)
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -187,12 +187,12 @@ function insert_VFX_game_scene_char_TRM_2S_move(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["2S_move_VFX"]
     obj_VFX["life"] = 6
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(115)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-247)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(115)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-247)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -221,11 +221,11 @@ function insert_VFX_game_scene_char_TRM_2S_move(obj_char)
         end
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(115)
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(-247)
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(115)
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-247)
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -246,12 +246,12 @@ function insert_VFX_game_scene_char_TRM_6S_move(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["6S_move_VFX"]
     obj_VFX["life"] = 36
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(-430)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-510)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-430)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-510)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -285,11 +285,11 @@ function insert_VFX_game_scene_char_TRM_6S_move(obj_char)
         end
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(-430)
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(-510)
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-430)
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-510)
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -312,12 +312,12 @@ function insert_VFX_game_scene_char_TRM_cS_move(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["cS_move_VFX"]
     obj_VFX["life"] = 19
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(140)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-440)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(140)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-440)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 0.25
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -349,11 +349,11 @@ function insert_VFX_game_scene_char_TRM_cS_move(obj_char)
         end
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(140)
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(-440)
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(140)
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-440)
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -450,12 +450,12 @@ function insert_VFX_game_scene_char_TRM_5Launcher_move_slash(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["5Launcher_move_VFX"]
     obj_VFX["life"] = 3
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(-285)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-535)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-285)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-535)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -483,11 +483,11 @@ function insert_VFX_game_scene_char_TRM_5Launcher_move_slash(obj_char)
         end
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(-285)
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(-535)
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-285)
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-535)
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -508,12 +508,12 @@ function insert_VFX_game_scene_char_TRM_5Launcher_move_glow(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["5Launcher_glow_move_VFX"]
     obj_VFX["life"] = 18
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(-380)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-636)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-380)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-636)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 0.65
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -542,11 +542,11 @@ function insert_VFX_game_scene_char_TRM_5Launcher_move_glow(obj_char)
         end
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(-380)
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(-636)
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-380)
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-636)
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -569,12 +569,12 @@ function insert_VFX_game_scene_char_TRM_j5S_move(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["j5S_move_VFX"]
     obj_VFX["life"] = 9
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(-160)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-370)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-160)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-370)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -603,20 +603,20 @@ function insert_VFX_game_scene_char_TRM_j5S_move(obj_char)
     end
     obj_VFX["draw_sync"] = function()
         if obj_VFX["FCT"][8] < 7 and obj_char["state"] == "j5S" then
-            obj_VFX[1] = obj_char["x"] + obj_char[5]*(-120)
-            obj_VFX[2] = obj_char["y"] + obj_char[6]*(-370)
+            obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-120)
+            obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-370)
             obj_VFX[3] = obj_char[3]
             obj_VFX[4] = 1
-            obj_VFX[5] = obj_char[5]
-            obj_VFX[6] = obj_char[6]
+            obj_VFX[5] = obj_char["sx"]
+            obj_VFX[6] = obj_char["sy"]
             obj_VFX[7] = obj_char[7]
         elseif obj_char["state"] == "j5S" then
-            obj_VFX[1] = obj_char["x"] + obj_char[5]*(-120)
-            obj_VFX[2] = obj_char["y"] + obj_char[6]*(-370)
+            obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-120)
+            obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-370)
             obj_VFX[3] = obj_char[3]
             obj_VFX[4] = 0.75
-            obj_VFX[5] = obj_char[5]
-            obj_VFX[6] = obj_char[6]
+            obj_VFX[5] = obj_char["sx"]
+            obj_VFX[6] = obj_char["sy"]
             obj_VFX[7] = obj_char[7]
         end
         -- obj_VFX["draw_sync"] = function() end
@@ -640,12 +640,12 @@ function insert_VFX_game_scene_char_TRM_6SP_P_curse_ball_spawner(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["6SP_P_curse_ball_spawner_move_VFX"]
     obj_VFX["life"] = 9
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(180)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(110)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(180)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(110)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 0
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["x_offset"] = -95
@@ -716,11 +716,11 @@ function insert_VFX_game_scene_char_TRM_6SP_P_curse_ball_spawner(obj_char)
         end
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(obj_VFX["x_offset"])
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(obj_VFX["y_offset"])
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(obj_VFX["x_offset"])
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(obj_VFX["y_offset"])
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -741,12 +741,12 @@ function insert_VFX_game_scene_char_TRM_6SP_P_spawn_halo(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["6SP_P_curse_ball_spawn_halo_move_VFX"]
     obj_VFX["life"] = 5
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(-72.5)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-352.5)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-72.5)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-352.5)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["x_offset"] = -72.5
@@ -806,11 +806,11 @@ function insert_VFX_game_scene_char_TRM_6SP_P_spawn_halo(obj_char)
         end
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(obj_VFX["x_offset"])
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(obj_VFX["y_offset"])
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(obj_VFX["x_offset"])
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(obj_VFX["y_offset"])
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -851,7 +851,7 @@ function insert_VFX_game_scene_char_TRM_6SP_P_arua(hit_side_obj_char,hurt_side_o
     obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
     obj_VFX["life"] = 42
     obj_VFX[1] = hurt_side_obj_char["x"] - 400
-    obj_VFX[2] = math.min(hurt_side_obj_char["y"] - hurt_side_obj_char[6]*obj_VFX["y_offset"],-677.5)
+    obj_VFX[2] = math.min(hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*obj_VFX["y_offset"],-677.5)
     obj_VFX[3] = hurt_side_obj_char[3]
     obj_VFX[4] = 1
     obj_VFX[5] = 1
@@ -950,7 +950,7 @@ function insert_VFX_game_scene_char_TRM_6SP_P_arua(hit_side_obj_char,hurt_side_o
             obj_VFX["y_offset"] = 400
         end
         obj_VFX[1] = hurt_side_obj_char["x"] - 400
-        obj_VFX[2] = math.min(hurt_side_obj_char["y"] - hurt_side_obj_char[6]*obj_VFX["y_offset"],-677.5)
+        obj_VFX[2] = math.min(hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*obj_VFX["y_offset"],-677.5)
         obj_VFX[3] = hurt_side_obj_char[3]
     end
     obj_VFX["draw"] = function()
@@ -1058,12 +1058,12 @@ function insert_VFX_game_scene_char_TRM_6SP_S_move(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["6SP_S_move_VFX"]
     obj_VFX["life"] = 21
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(-63)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-727)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-63)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-727)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1096,11 +1096,11 @@ function insert_VFX_game_scene_char_TRM_6SP_S_move(obj_char)
         end
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(-63)
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(-727)
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-63)
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-727)
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -1124,12 +1124,12 @@ function insert_VFX_game_scene_char_TRM_5UA_blast(obj_char,x,y,sx,sy)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["5UA_blast_move_VFX"]
     obj_VFX["life"] = 18
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]*sx
-    obj_VFX[6] = obj_char[6]*sy
+    obj_VFX[5] = obj_char["sx"]*sx
+    obj_VFX[6] = obj_char["sy"]*sy
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1176,12 +1176,12 @@ function insert_VFX_game_scene_char_TRM_5UA_smoke_burst(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["5UA_smoke_burst_move_VFX"]
     obj_VFX["life"] = 40
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(360)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-300)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(360)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-300)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1231,12 +1231,12 @@ function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)
     local image_sprite_sheet = image_sprite_sheet_table[sprite_sheet]
     obj_VFX["y_offset"] = height_y_offset[obj_char["height"]]
     obj_VFX["life"] = 30
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(-370)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*obj_VFX["y_offset"]
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-370)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*obj_VFX["y_offset"]
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1260,11 +1260,11 @@ function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)
     end
     obj_VFX["draw_sync"] = function()
         obj_VFX["y_offset"] = height_y_offset[obj_char["height"]]
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(-370)
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*obj_VFX["y_offset"]
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-370)
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*obj_VFX["y_offset"]
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         obj_VFX["draw_sync"] = function() end
     end
@@ -1310,8 +1310,8 @@ function insert_VFX_game_scene_char_TRM_oroboros_blast(obj_char,sprite_sheet)
     obj_VFX[2] = obj_char["shot_sys_oroboros_ease_current"][2] + rot_dy
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1357,8 +1357,8 @@ function insert_VFX_game_scene_char_TRM_oroboros_blast(obj_char,sprite_sheet)
         obj_VFX[1] = obj_char["shot_sys_oroboros_ease_current"][1] + rot_dx
         obj_VFX[2] = obj_char["shot_sys_oroboros_ease_current"][2] + rot_dy
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = center_r
         obj_VFX["draw_sync"] = function() end
     end

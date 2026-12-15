@@ -1097,7 +1097,7 @@ function load_game_scene_anim_char_common_0_Launcher_throw_tech(
     local function update_1f_15f_air(i)
         -- state_number
         if hit_side_obj_char["height"] == "air" then
-            hit_side_obj_char["velocity"][1] = -hit_side_obj_char[5]*(32 - 2*i)
+            hit_side_obj_char["velocity"][1] = -hit_side_obj_char["sx"]*(32 - 2*i)
         end
     end
     res["prop_f"] = "f"
@@ -1109,7 +1109,7 @@ function load_game_scene_anim_char_common_0_Launcher_throw_tech(
         elseif teching_or_teched == "teched" then
             sprite_sheet = "0_air_Launcher_teched"
         end
-        velocity = {-hit_side_obj_char[5]*32,-37.5}
+        velocity = {-hit_side_obj_char["sx"]*32,-37.5}
         pushbox = hurt_side_pushbox_data["1_4_7_air_block"][0]
         collision_ground_height_offset = 185
     else
@@ -1119,7 +1119,7 @@ function load_game_scene_anim_char_common_0_Launcher_throw_tech(
         elseif teching_or_teched == "teched" then
             sprite_sheet = "0_ground_Launcher_teched"
         end
-        velocity = {-hit_side_obj_char[5]*60,0}
+        velocity = {-hit_side_obj_char["sx"]*60,0}
         pushbox = hurt_side_pushbox_data["4_stand_block_high"][0]
         collision_ground_height_offset = 0
     end
@@ -2101,7 +2101,7 @@ function load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
         hurt_side_obj_char["air_move"]["jump"][1] = hurt_side_obj_char["air_move"]["jump"][2]
         hurt_side_obj_char["air_move"]["air_dash"][1] = hurt_side_obj_char["air_move"]["air_dash"][2]
         -- state_number
-        hurt_side_obj_char["velocity"] = {-20.0*hurt_side_obj_char[5],0}
+        hurt_side_obj_char["velocity"] = {-20.0*hurt_side_obj_char["sx"],0}
         hurt_side_obj_char["friction"] = 100
         hurt_side_obj_char["gravity"] = 2.5
         -- enemy_friend_interaction
@@ -2216,10 +2216,10 @@ function load_game_scene_anim_char_common_0_general_hurt_soft_recovery_wallstick
         obj_char["friction"] = 4
         obj_char["gravity"] = 2.5
         if obj_char["direction_input"] == 9 then
-            obj_char["velocity"][1] = 17.5*obj_char[5]
+            obj_char["velocity"][1] = 17.5*obj_char["sx"]
             obj_char["velocity"][2] = -45
         elseif common_game_scene_check_forward_direction(obj_char) then
-            obj_char["velocity"][1] = 42.5*obj_char[5]
+            obj_char["velocity"][1] = 42.5*obj_char["sx"]
         elseif common_game_scene_check_jump_direction(obj_char) then
             obj_char["velocity"][2] = -62.5
         end

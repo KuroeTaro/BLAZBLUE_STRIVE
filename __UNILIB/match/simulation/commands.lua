@@ -85,7 +85,7 @@ function cmd_execute(cmd)
         local obj_char_b = command_side_char((cmd.side == "L") and "R" or "L")
         local collision_side = cmd.collision_side
         -- init_wallsitck
-        obj_char_a[5] = -collision_side
+        obj_char_a["sx"] = -collision_side
         obj_char_a["state_cache"] = "wallstick"
         obj_char_a["state"] = "hurtstop"
         obj_char_a["wallhurt_wallstick_on_side"] = collision_side

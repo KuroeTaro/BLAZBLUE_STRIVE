@@ -119,12 +119,20 @@ function graph_digest_roots(names,ignore)
         return type(v) == "table" and not graph_frozen[v] and not graph_opaque[v]
             and getmetatable(v) == nil and not graph_digest_root_set[v]
     end
+    -- 数字键 [1..8] 是绘制缓存(x/y/z/opacity/朝向/y缩放/旋转/帧号), 不参与判定校验
+    local function is_draw_index(k)
+        return type(k) == "number" and k >= 1 and k <= 8
+    end
+    local function root_has_draw_cache(name)
+        return name:sub(1,9) == "obj_char_"
+    end
     for i = 1,#names do
         local name = names[i]
         local obj = _G[name]
         if type(obj) == "table" then
             for k,v in next,obj do
-                if not (ignore ~= nil and type(k) == "string" and ignore[k]) then
+                if not (ignore ~= nil and type(k) == "string" and ignore[k])
+                and not (root_has_draw_cache(name) and is_draw_index(k)) then
                     local label = name .. "." .. tostring(k)
                     if plain(v) then
                         res[label] = 31
@@ -135,6 +143,7 @@ function graph_digest_roots(names,ignore)
                                 res[label2] = 37
                                 for k3,y in next,x do
                                     if not (ignore ~= nil and type(k3) == "string" and ignore[k3])
+                                    and not is_draw_index(k3)
                                     and not (container_ignore ~= nil and container_ignore[k3]) then
                                         res[label2 .. "." .. tostring(k3)] =
                                             graph_digest_value(y,3,{[obj] = true,[v] = true,[x] = true})
@@ -155,7 +164,8 @@ function graph_digest_roots(names,ignore)
     graph_digest_sig_memo = nil
     return res
 end
--- 开发期校验用的全量摘要: 覆盖所有字段(包括不进判定 hash 的视觉字段)
+-- 开发期校验用的全量摘要: 覆盖所有字段(包括不进判定 hash 的视觉字段);
+-- 但 graph_digest_roots 对角色根和投物/VFX 容器对象跳过数字键 [1..8](纯绘制缓存)
 --   数值按 %.17g 精确比较; 函数不比较(闭包每次重建身份都会变)
 --   冻结表(动画)比较结构签名: 帧号和非函数值
 function graph_digest_scalar(v)
@@ -367,10 +377,9 @@ function hash_obj(obj)
         if key_is_container(k) or key_is_behavior(k) then
             include = false
         end
-        -- 顶层数字键 [1..8] 是 x/y/z/opacity/sx/sy/r/f: 只有 5(朝向) 和 6(y 缩放)
-        -- 参与碰撞, 其余都是画坐标, 不进判定 hash
-        -- [5] 朝向 / [6] y 缩放 参与碰撞; [8] 是动画帧号, 会驱动状态, 也必须进 hash
-        if type(k) == "number" and k ~= 5 and k ~= 6 and k ~= 8 then
+        -- 顶层数字键 [1..8] 是绘制缓存(x/y/z/opacity/sx/sy/r/f), 一律不进判定 hash;
+        -- 逻辑字段(朝向/y缩放/逻辑帧号等)统一用字符串键, 由上面的遍历覆盖
+        if type(k) == "number" then
             include = false
         end
         if include then
@@ -402,7 +411,7 @@ function hash_pair(k,v)
     then
         include = false
     end
-    if type(k) == "number" and k ~= 5 and k ~= 6 then
+    if type(k) == "number" then
         include = false
     end
     if not include then

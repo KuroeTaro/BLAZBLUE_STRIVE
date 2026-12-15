@@ -170,8 +170,8 @@ function network_desync_abort(f,local_hash,remote_hash,source)
 end
 NETWORK_FX_WRAPPED = false
 -- 投物判定 hash: 投物列表在角色身上, hash_obj 把容器 key 排除了, 这里单独按固定顺序算
--- 顺序: L/R -> NETWORK_PROJECTILE_TABLES 的顺序 -> 列表下标; 每个投物用 hash_obj(同样只看纯数据字段,
--- 数字键只看 [5][6][8], [1][2] 是绘制坐标不进 hash). 列表长度也混进去, 多一个/少一个投物都能发现
+-- 顺序: L/R -> NETWORK_PROJECTILE_TABLES 的顺序 -> 列表下标; 每个投物用 hash_obj(只看字符串逻辑字段;
+-- 顶层数字键 [1..8] 是绘制缓存, 一律不进 hash). 列表长度也混进去, 多一个/少一个投物都能发现
 function network_hash_projectiles()
     local h = 0
     local tables = UNILIB._global.MATCH.NETWORK_PROJECTILE_TABLES

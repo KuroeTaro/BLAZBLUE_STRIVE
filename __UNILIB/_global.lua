@@ -161,22 +161,18 @@ G.init_match = function()
 	-- 回滚校验(NETWORK_VERIFY_ROLLBACK)忽略的 key
 	-- 只放"确实不由仿真决定"的字段, 否则会把真问题藏起来
 	G.MATCH.NETWORK_VERIFY_IGNORE = {
-		-- 仿真里每帧拷贝 obj[1..8], 其中 [1][2] 来自绘制阶段的 logic_graphic_pos_sync,
-		-- 重算期间不跑绘制, 所以这里必然和原始运行不同(纯视觉, 也在 HASH_IGNORE 里)
-		basic_prop_cache = true,
 	}
 	-- 回滚校验比较投物/VFX 列表里的对象时忽略的字段
-	-- [1][2] 是 draw 函数在绘制时写的屏幕坐标, 重算期间不跑绘制; 也不进判定 hash
+	-- 数字键 [1..8] 是绘制缓存, 由 graph_digest_roots 统一跳过; 这里只放字符串字段
 	G.MATCH.NETWORK_VERIFY_CONTAINER_IGNORE = {
-		[1] = true,
-		[2] = true,
 		-- 6SP_P 诅咒光环 draw 里复用的投影 / shader 参数表(只在绘制时写)
 		corner_point = true,
 		area_origin = true,
 		area_size = true,
 	}
 	-- 回滚校验比较前先调用的"逻辑 -> 绘制坐标"同步函数(只从仿真状态计算绘制字段, 不改仿真)
-	-- 绘制阶段写的 obj[1][2][3][7] 等字段由它们统一重新计算, 比较时就不会因为"上一次绘制"不同而误报
+	-- 角色根和投物/VFX 容器的数字键 [1..8] 已经在校验里跳过; 这里仍负责角色内嵌绘制子对象
+	-- (oroboros 等)的绘制字段, 比较时不会因为"上一次绘制"不同而误报
 	G.MATCH.NETWORK_VERIFY_PRESYNC = {
 		"draw_game_scene_char_LP_logic_graphic_pos_sync",
 		"draw_game_scene_char_RP_logic_graphic_pos_sync",
@@ -193,11 +189,12 @@ G.init_match = function()
 		-- 纯视觉字段: 只影响绘制, 不参与判定, 不进 hash(否则两边绘制参数不同会误报 desync)
 		shot_sys_oroboros_aim_r = true, -- oroboros 旋转角度
 		shot_sys_reticle = true,        -- 准星随机初始位置
-		basic_prop_cache = true,        -- 绘制用的插值坐标缓存(非判定状态)
 		-- oroboros 链条锚点: 由准星(随机初始位置)算出的绘制坐标
 		shot_sys_oroboros_front = true,
 		shot_sys_oroboros_mid = true,
 		shot_sys_oroboros_back = true,
+		-- 投物内嵌的纯绘制对象(只有数字绘制字段 1-8 与动画帧), 不参与判定
+		projectile_buff = true,
 		-- 动画槽位表(视觉)
 		shot_sys_oroboros_animation_table = true,
 		shot_sys_reticle_animation_table = true,
