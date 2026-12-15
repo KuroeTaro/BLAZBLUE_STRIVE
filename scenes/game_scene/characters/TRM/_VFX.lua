@@ -1118,6 +1118,14 @@ function insert_VFX_game_scene_char_TRM_6SP_S_move(obj_char)
 end
 function insert_VFX_game_scene_char_TRM_5UA_blast(obj_char)
 end
+function insert_VFX_game_scene_char_TRM_5UA_drone(obj_char)
+end
+function insert_VFX_game_scene_char_TRM_5UA_halo(obj_char)
+end
+function insert_VFX_game_scene_char_TRM_5UA_smoke_burst(obj_char)
+end
+function insert_VFX_game_scene_char_TRM_5UA_smoke_loop(obj_char)
+end
 -- attachment
 function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)
     local obj_VFX = {0,0,0,1,1,1,0,0}
