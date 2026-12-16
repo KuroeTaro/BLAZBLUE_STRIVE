@@ -3196,7 +3196,25 @@ function load_game_scene_anim_char_common_burst_burst(
         common_game_scene_overdrive_load_camera_shake_anim(2.0)
         self_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
         -- camera_animation_application
-        UNILIB.match.simulation.commands.cmd_camera(self_side_obj_char,true)
+        table.insert(
+            obj_stage_game_scene_main["camera_active_application_table"],
+            function()
+                anim_stage_point_linear_game_scene_camera_enclosing = self_side_obj_char["camera_enclosing_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_x = self_side_obj_char["camera_x_shake_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_y = self_side_obj_char["camera_y_shake_anim"]
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_enclosing
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+                )
+                obj_camera["enclose_position_offset"] = self_side_obj_char["enclose_position_offset"]
+                obj_camera["state"] = "active"
+            end
+        )
         -- insert_projectile
         insert_projectile_game_scene_char_common_burst_shockwave(
             self_side_obj_char,opponent_side_obj_char
@@ -3439,7 +3457,25 @@ function load_game_scene_anim_char_common_burst_overdrive(
         --     self_side_obj_char[3] - obj_camera["3d_pos_z"] - 700
         -- }
         -- camera_animation_application
-        UNILIB.match.simulation.commands.cmd_camera(self_side_obj_char,true)
+        table.insert(
+            obj_stage_game_scene_main["camera_active_application_table"],
+            function()
+                anim_stage_point_linear_game_scene_camera_enclosing = self_side_obj_char["camera_enclosing_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_x = self_side_obj_char["camera_x_shake_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_y = self_side_obj_char["camera_y_shake_anim"]
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_enclosing
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+                )
+                obj_camera["enclose_position_offset"] = self_side_obj_char["enclose_position_offset"]
+                obj_camera["state"] = "active"
+            end
+        )
         -- insert_VFX
         self_side_obj_char["VFX_common_front_table"] = {}
         self_side_obj_char["VFX_common_back_table"] = {}
@@ -3970,7 +4006,24 @@ function load_game_scene_anim_char_common_burst_RC_blue(
         common_game_scene_overdrive_load_camera_shake_anim(0.0)
         self_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
         -- camera_animation_application
-        UNILIB.match.simulation.commands.cmd_camera(self_side_obj_char,true)
+        table.insert(
+            obj_stage_game_scene_main["camera_active_application_table"],
+            function()
+                anim_stage_point_linear_game_scene_camera_enclosing = self_side_obj_char["camera_enclosing_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_x = self_side_obj_char["camera_x_shake_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_y = self_side_obj_char["camera_y_shake_anim"]
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_enclosing
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+                )
+                obj_camera["state"] = "active"
+            end
+        )
         -- insert_VFX
         self_side_obj_char["VFX_hit_front_table"] = {}
         opponent_side_obj_char["VFX_hit_front_table"] = {}
@@ -4220,7 +4273,24 @@ function load_game_scene_anim_char_common_burst_RC_purple(
         common_game_scene_overdrive_load_camera_shake_anim(0.0)
         self_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
         -- camera_animation_application
-        UNILIB.match.simulation.commands.cmd_camera(self_side_obj_char,true)
+        table.insert(
+            obj_stage_game_scene_main["camera_active_application_table"],
+            function()
+                anim_stage_point_linear_game_scene_camera_enclosing = self_side_obj_char["camera_enclosing_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_x = self_side_obj_char["camera_x_shake_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_y = self_side_obj_char["camera_y_shake_anim"]
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_enclosing
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+                )
+                obj_camera["state"] = "active"
+            end
+        )
         -- update
         update_state()
         update_heat_gauge_0_9f()

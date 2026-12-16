@@ -87,6 +87,7 @@ char.velocity = {9,9} -- 换成新表 W, 副本里记的仍是 V
 2. **闭包（动画帧 / VFX / 投物 update）里不要给外层 `local` 重新赋值**：upvalue 不在任何表里，不会被回滚。需要可变状态就放在对象（表）上。
    目前 TRM 的 `6K/6S/fS` 里 `hit_side_velocity_cache` 只在 `res[0]` 钳位、后续帧只读，回滚结果一样，不用改。
 3. **会被回滚的可变状态必须能从根对象走到**，或者登记成根标量。
+4. **application_table 里放闭包**（12-16 起改回 7fdca65 的写法，删除了 `simulation/commands.lua`）：图快照只遍历表的字段，**不遍历闭包的 upvalue**。所以闭包只能捕获从根可达的对象（角色 / 飞行道具 / `obj_camera` / `obj_wallstick` 等）、不可变的值（数字 / 字符串）和冻结的动画表；要读的动画在执行时从对象上取。闭包要在同一帧的 `update_game_scene_application_table` 里执行掉，不要长期留在表里。函数值在回滚校验 / hash 里只按"是函数"计，不比较身份。
 
 ### 2.4 根集
 

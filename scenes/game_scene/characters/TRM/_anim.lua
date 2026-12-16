@@ -5421,7 +5421,25 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
             -295 - obj_camera["3d_pos_y_target"],
             120
         }
-        UNILIB.match.simulation.commands.cmd_camera(hit_side_obj_char,true)
+        table.insert(
+            obj_stage_main["camera_active_application_table"],
+            function()
+                anim_stage_point_linear_game_scene_camera_enclosing = hit_side_obj_char["camera_enclosing_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_x = hit_side_obj_char["camera_x_shake_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_y = hit_side_obj_char["camera_y_shake_anim"]
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_enclosing
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+                )
+                obj_camera["enclose_position_offset"] = hit_side_obj_char["enclose_position_offset"]
+                obj_camera["state"] = "active"
+            end
+        )
         -- visual_front
         CHARACTER_VISUAL_FRONT = hit_side
     end
@@ -7290,7 +7308,20 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success(
         hit_side_obj_char[8] = 0
         hit_side_obj_char["anchor_pos"] = {335,435}
         -- camera_animation_application
-        UNILIB.match.simulation.commands.cmd_camera(hit_side_obj_char,false)
+        table.insert(
+            obj_stage_main["camera_active_application_table"],
+            function()
+                anim_stage_point_linear_game_scene_camera_shake_x = hit_side_obj_char["camera_x_shake_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_y = hit_side_obj_char["camera_y_shake_anim"]
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+                )
+                obj_camera["state"] = "active"
+            end
+        )
         -- visual_front
         CHARACTER_VISUAL_FRONT = hit_side
     end

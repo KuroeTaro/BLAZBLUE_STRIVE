@@ -1143,6 +1143,17 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
         play_obj_audio(projectile["ease_out_SFX"])
         stop_obj_audio(projectile["ease_in_SFX"])
     end
+    local scapegoat_ease_out_state = {
+        ["hurt"] = true,
+        ["throw_hurt_success"] = true,
+        ["throw_tested"] = true,
+        ["hurtstop"] = true,
+        ["wallstick"] = true,
+        ["wallbreak_hurt"] = true,
+        ["knockdown"] = true,
+        ["knockdown_recovery"] = true,
+        ["knockout"] = true
+    }
     -- common
     obj_projectile["type"] = "projectile"
     obj_projectile["life"] = 15
@@ -1195,7 +1206,20 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
             -- hit_hurt_blockstop_countdown
             obj_projectile["hit_hurt_blockstop_countdown"] = passive_op_side_obj_char["hit_hurt_blockstop_countdown"]
             -- camera_shake_enclose
-            UNILIB.match.simulation.commands.cmd_camera(passive_op_side_obj_char,false)
+            table.insert(
+                obj_stage_main["camera_active_application_table"],
+                function()
+                    anim_stage_point_linear_game_scene_camera_shake_x = passive_op_side_obj_char["camera_x_shake_anim"]
+                    anim_stage_point_linear_game_scene_camera_shake_y = passive_op_side_obj_char["camera_y_shake_anim"]
+                    init_point_linear_anim_without(
+                        obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+                    )
+                    init_point_linear_anim_without(
+                        obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+                    )
+                    obj_camera["state"] = "active"
+                end
+            )
             -- character_shake
             obj_projectile["hurtstop_wiggle_x_animation"] =
             common_game_scene_create_hurtstop_wiggle_animation(
@@ -1290,6 +1314,12 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
                 )
                 obj_projectile["projectile_exist_countdown"] = obj_projectile["projectile_exist_countdown"] - 1
                 if obj_projectile["projectile_exist_countdown"] <= 0 then
+                    -- ease_out_transition
+                    scapegoat_projectile_ease_out(obj_projectile)
+                    -- shot_sys_scapegoat
+                    active_op_side_obj_char["shot_sys_scapegoat_exist"] = false
+                end
+                if scapegoat_ease_out_state[active_op_side_obj_char["state"]] then
                     -- ease_out_transition
                     scapegoat_projectile_ease_out(obj_projectile)
                     -- shot_sys_scapegoat
