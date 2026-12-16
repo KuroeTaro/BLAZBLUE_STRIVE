@@ -110,7 +110,7 @@ char.velocity = {9,9} -- 换成新表 W, 副本里记的仍是 V
 ## 3. 改动清单（按文件）
 
 ### 3.1 `__UNILIB/match/state/main.lua`
-- 新增：`freeze` / `is_frozen` / `mark_opaque` / `graph_capture` / `graph_restore` / `graph_materialize` / `graph_count` / `graph_profile`，以及校验用的 `graph_digest_roots` / `graph_digest_diff`。
+- 新增：`freeze` / `is_frozen` / `mark_opaque` / `graph_capture` / `graph_restore` / `graph_materialize`（12-16 挪到 `dev/diagnostics.lua`）/ `graph_count` / `graph_profile`，以及校验用的 `graph_digest_roots` / `graph_digest_diff`。
 - 删除：`snapshot_obj`、`restore_obj`、`restore_pure_table`、`restore_pure_in_place`、`key_is_ref_list`、`assert_no_shared_data`。
 - 保留：`key_is_container`、`key_is_behavior`、`table_is_pure`、各 `hash_*`。
 
@@ -284,7 +284,7 @@ pwsh 里设过的环境变量会一直留在这个窗口里，测完记得清掉
 
 - `network_desync_abort(f, local_hash, remote_hash, source)`：`link.state = "timeout"`、`link.reason = "desync"`。停住后每 0.25 秒给对方重发一次 DESYNC 包，防止丢包。普通超时现在标记 `link.reason = "timeout"`。
 - `network_write_desync_report`：写到存档目录 `%APPDATA%\LOVE\BLAZBLUE_STRIVE\desync_<帧>_<L|R>.txt`，内容：
-  - 分叉帧之前约 10 次（每 60 帧一次）的 hash 明细：每个根对象一行、飞行道具一行、随机流一行、各数字标量一行；
+  - 分叉帧之前约 10 次（每 60 帧一次）的 hash 明细：每个根对象一行、飞行道具一行、各数字标量一行（12-16 起随机流不再进 hash，见 11.2）；
   - 双方已确认的输入日志（`帧 L R`），可以用来离线复现。
 
   两边的报告逐行对比，**第一行不同的根对象就是最先分叉的地方**：
@@ -381,3 +381,25 @@ pwsh 里设过的环境变量会一直留在这个窗口里，测完记得清掉
 | `20261210_103342`（各 20 次） | wallbreak 19/20 | 准星越界崩溃 + 卡住（10.2） |
 | `20261210_114504`（各 20 次） | net 19/20 | 握手卡死（10.4）；准星重构后 local / wallbreak 全过，1799488247 通过 |
 | 最新一批 | 全部通过 | — |
+
+---
+
+## 11. 12-16 追加（回退数据化时代的写法）
+
+### 11.1 application_table 改回闭包（BUILD 22 → 23）
+- 24 处 `UNILIB.match.simulation.commands.cmd_*` 换回 7fdca65 的内联闭包，删除 `__UNILIB/match/simulation/commands.lua`，`main_blocks.lua` 的四个 `update_*_application_table` 改回 `t[1]()`。
+- 按 7fdca65 的设计：动画在闭包**执行时**才从对象上读（循环结束才知道要不要用、多个 application 时回归 nil）；去掉 `cmd_camera` 的空动画兜底（有问题就暴露）；碎墙闭包不调 positive_bonus（在碎墙结束时调）；贴墙写 `["sx"]`。
+- OD 的两处恢复成不设 `enclose_position_offset`。约束见 2.3 第 4 条。
+
+### 11.2 随机流合成一条（BUILD 23 → 24）
+- 原来分判定流 `sim_rng` / 表现流 `fx_rng`，但从来没有地方把 `rng_mode` 设成 `"sim"`，所有 `math.random` 实际一直用 `fx_rng`（每帧开始按帧号重新播种）。
+- 现在只有 `UNILIB._global.SIMULATION.rng`：`rng.start()`（network_init 建流，离线模式整局用这条）、`rng.reseed(frame)`（每个仿真帧开始，种子只由帧号决定，和原 `fx_rng_reseed(frame,0)` 同值）。回滚重算同一帧得到同样的序列；draw / HUD 在帧末消耗的随机数被下一帧 reseed 盖掉。
+- 删除：`rng_mode`、`sim_rng`、`SEED_SIM/SEED_FX`、`rng.snapshot/restore`（快照里的 `world.rng`）、`network_wrap_fx_functions`（包装 `insert_VFX*` 和 VFX update）、`network_sync_vfx_spawn` 里切流、开局重置判定流、`update_game_scene_presentation_online/offline`（合成一个）。判定 hash 不再混入随机流。
+- fuzz 的 L / R 基准种子改成 `input.lua` 里的 `FUZZ_SEED_L/R`（与原值相同，旧种子复现结果不变）。
+- 行为不变（实际用的就是这条流），只有 hash 组成变了。
+
+### 11.3 诊断展开挪进 dev
+- `network_snapshot_world` 不再给 `world.objs` 挂懒展开元表；`state` 的 `graph_materialize` 移到 `dev/diagnostics.lua`（`materialize` + `world_obj(world,i)`），发行版完全不碰。
+
+### 11.4 没有改的
+- `key_is_behavior` / `key_is_container` / `NETWORK_CONTAINER_KEYS` 不是只给 hash 用的：`key_is_behavior` 是**图快照的边界**（`graph_key_is_opaque`，behavior key 不进图），`key_is_container` 是回滚校验 `graph_digest_roots` 展开容器元素用的。hash 沿用同一套规则，正好和"哪些东西会被回滚"一致，所以保留。

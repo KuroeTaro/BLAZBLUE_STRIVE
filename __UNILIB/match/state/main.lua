@@ -15,7 +15,6 @@ local graph_frozen
 local graph_frozen_signature
 local graph_key_digest
 local graph_key_is_opaque
-local graph_materialize
 local graph_opaque
 local graph_profile
 local graph_restore
@@ -256,26 +255,6 @@ function graph_key_is_opaque(k)
         return true
     end
     return key_is_behavior(k)
-end
--- 只读视图: 把某个根在快照里的内容展开成深拷贝(诊断/旧代码读 world.objs[i] 用)
-function graph_materialize(index,t,memo)
-    if type(t) ~= "table" then
-        return t
-    end
-    local copy = index[t]
-    if not copy then
-        return t
-    end
-    memo = memo or {}
-    if memo[t] ~= nil then
-        return memo[t]
-    end
-    local res = {}
-    memo[t] = res
-    for k,v in next,copy do
-        res[k] = graph_materialize(index,v,memo)
-    end
-    return res
 end
 graph_opaque = setmetatable({},{__mode = "k"})
 -- 开发期: 按 根.key 统计图快照里各子树的体量(决定要不要登记 NETWORK_GRAPH_OPAQUE_KEYS)
@@ -531,7 +510,6 @@ return {
     graph_count = graph_count,
     graph_digest_diff = graph_digest_diff,
     graph_digest_roots = graph_digest_roots,
-    graph_materialize = graph_materialize,
     graph_profile = graph_profile,
     graph_restore = graph_restore,
     hash_mix = hash_mix,

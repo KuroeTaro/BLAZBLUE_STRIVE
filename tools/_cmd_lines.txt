@@ -25,3 +25,8 @@ Remove-Item env:NETWORK_VFX_TEST
 -- 联网测试
 powershell -NoProfile -ExecutionPolicy Bypass -File "H:\_love\BLAZBLUE_STRIVE\tools\_rbtest\run_online.ps1" -IpL 100.64.35.24 -IpR 100.107.251.49 -LP 4 -RP 4 -Stage alpha
 powershell -NoProfile -ExecutionPolicy Bypass -File "F:\LOVE\BLAZBLUE_STRIVE\tools\_rbtest\run_online.ps1" -IpL 100.64.35.24 -IpR 100.107.251.49 -LP 4 -RP 4 -Stage alpha
+
+cd H:\_love\BLAZBLUE_STRIVE
+$env:NETWORK_ROOTDUMP = 1
+.\tools\_rbtest\run_net.bat
+Remove-Item Env:NETWORK_ROOTDUMP

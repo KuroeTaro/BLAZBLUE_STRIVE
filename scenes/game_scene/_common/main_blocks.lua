@@ -743,23 +743,9 @@ function update_game_scene_wallbreak()
         )
     end
 end
--- presentation_update
-function update_game_scene_presentation_offline()
-    update_game_scene_HUD()
-end
-function update_game_scene_presentation_online()
-    -- 表现层不允许消耗判定随机流
-    local prev_mode = UNILIB._global.SIMULATION.rng_mode
-    UNILIB._global.SIMULATION.rng_mode = "fx"
-    update_game_scene_HUD()
-    UNILIB._global.SIMULATION.rng_mode = prev_mode
-end
+-- presentation_update(HUD 等表现层, 在仿真外, 不参与回滚; 消耗的随机数会被下一帧的 reseed 盖掉)
 function update_game_scene_presentation()
-    if not UNILIB._global.game_mode_is_online() then
-        update_game_scene_presentation_offline()
-    else
-        update_game_scene_presentation_online()
-    end
+    update_game_scene_HUD()
 end
 -- sub_function
 function update_game_scene_char()

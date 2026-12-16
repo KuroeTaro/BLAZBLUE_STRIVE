@@ -9,6 +9,8 @@ local FUZZ_DIR
 local FUZZ_PATTERNS
 local FUZZ_PLAN
 local FUZZ_RNG
+local FUZZ_SEED_L
+local FUZZ_SEED_R
 local TRACE_MAX
 local dump_input_trace
 local fuzz_dir_bits
@@ -98,13 +100,16 @@ function fuzz_rand(side)
     local rng = FUZZ_RNG[side]
     if rng == nil then
         -- NETWORK_UDP_FUZZ_SEED 决定招式序列: 不同种子 -> 不同的出招顺序(L / R 用不同的基准种子)
-        local base = (side == "L") and input_rng.SEED_SIM or input_rng.SEED_FX
+        local base = (side == "L") and FUZZ_SEED_L or FUZZ_SEED_R
         rng = input_rng.new(base + math.floor(UNILIB._global.MATCH.NETWORK_OPTIONS.fuzz_seed)*7919)
         FUZZ_RNG[side] = rng
     end
     return input_rng.next(rng)
 end
 FUZZ_RNG = {}
+-- L / R 的基准种子(和以前 rng 的 SEED_SIM / SEED_FX 同值, 旧种子复现出的出招序列不变)
+FUZZ_SEED_L = 0x13572468
+FUZZ_SEED_R = 0x24681357
 function input_apply(frame)
     local trace_l, trace_r
     for _,side in ipairs({"L","R"}) do

@@ -1,48 +1,41 @@
--- 确定性随机数(整数状态, 可快照)
+-- 确定性随机数(整数状态)
 -- 用 LuaJIT 的 bit 库做 32 位运算, 结果与平台无关
+-- 只有一条随机流 UNILIB._global.SIMULATION.rng: 每个仿真帧开始时按帧号重新播种(reseed),
+--   回滚重算同一帧得到同样的序列; draw / HUD 在帧末消耗的随机数会被下一帧的 reseed 盖掉, 影响不到仿真.
+--   所以随机流不用快照 / 还原, 也不进判定 hash.
+--   (以前分判定流 / 表现流两条, 但从来没有地方切到判定流, 12-16 合并)
 local rng_bit = require("bit")
 local BOOT_RNG
+local BOOT_SEED
 local RNG_DEFAULT_SEED
-local SEED_FX
-local SEED_SIM
+local START_SEED
 local _random
-local fx_rng_reseed
-local random_active_rng
-local restore_rng
+local active_rng
+local reseed
 local rng_new
 local rng_next
 local rng_random
-local snapshot_rng
+local start
 function _random(a,b)
-    return rng_random(random_active_rng(),a,b)
+    return rng_random(active_rng(),a,b)
 end
-function fx_rng_reseed(frame,index)
-    -- 表现流用帧号派生, 不推进判定流
-    local seed = rng_bit.bxor(rng_bit.tobit(frame*2654435761 + (index or 0)),0x9E3779B9)
-    UNILIB._global.SIMULATION.fx_rng = rng_new(seed)
-end
-function random_active_rng()
-    -- network_init 之前(场景初始化建角色时)还没有判定流 / 表现流, 用开机随机流
-    if UNILIB._global.SIMULATION.sim_rng == nil or UNILIB._global.SIMULATION.fx_rng == nil then
+function active_rng()
+    -- network_init 之前(场景初始化建角色时)还没有随机流, 用开机随机流
+    local rng = UNILIB._global.SIMULATION.rng
+    if rng == nil then
         return BOOT_RNG
     end
-    -- 默认用表现流: 只有 update_game_scene_core 内部才是判定流.
-    if UNILIB._global.SIMULATION.rng_mode == "sim" then
-        return UNILIB._global.SIMULATION.sim_rng
-    end
-    return UNILIB._global.SIMULATION.fx_rng
+    return rng
 end
-function restore_rng(snap)
-    if not snap then
-        return
-    end
-    UNILIB._global.SIMULATION.sim_rng.s = snap.sim
-    UNILIB._global.SIMULATION.fx_rng.s = snap.fx
+-- 开机随机流种子: 场景初始化(建角色)发生在 network_init 之前, 那时也必须用确定性随机,
+-- 否则两端初始状态就不同(整局从第 1 帧起全部分叉)
+BOOT_SEED = 0x13572468
+function reseed(frame)
+    -- 每个仿真帧开始时调用(network_step / network_resim_frames): 种子只由帧号决定
+    local seed = rng_bit.bxor(rng_bit.tobit(frame*2654435761),0x9E3779B9)
+    UNILIB._global.SIMULATION.rng = rng_new(seed)
 end
 RNG_DEFAULT_SEED = 0x1F2E3D4C
--- 判定流 / 表现流的开局种子(开机随机流也用判定流种子), 所有建流的地方都用这两个
-SEED_SIM = 0x13572468
-SEED_FX = 0x24681357
 function rng_new(seed)
     local s = rng_bit.tobit(seed or RNG_DEFAULT_SEED)
     if s == 0 then
@@ -75,26 +68,19 @@ function rng_random(rng,a,b)
     if hi < lo then lo,hi = hi,lo end
     return math.floor(r*(hi - lo + 1)) + lo
 end
-function snapshot_rng()
-    return {
-        sim = UNILIB._global.SIMULATION.sim_rng.s,
-        fx = UNILIB._global.SIMULATION.fx_rng.s
-    }
+-- network_init 时建流(离线模式不走 network_step, 不会按帧重新播种, 整局一直用这条)
+function start()
+    UNILIB._global.SIMULATION.rng = rng_new(START_SEED)
 end
--- 当前生效的随机流: 判定流 / 表现流
--- 场景初始化(建角色)发生在 network_init 之前, 那时也必须用确定性随机,
--- 否则两端初始状态就不同(整局从第 1 帧起全部分叉)
-BOOT_RNG = rng_new(SEED_SIM)
+START_SEED = 0x24681357
+BOOT_RNG = rng_new(BOOT_SEED)
 -- 将数学设置默认为这套固定种子随机数
 math.random = _random
 local R = {
-    fx_rng_reseed = fx_rng_reseed,
     new = rng_new,
     -- 推进一步, 返回 [0,1)(测试用的确定性随机也用这个, 不要再各写一套 LCG)
     next = rng_next,
-    SEED_FX = SEED_FX,
-    SEED_SIM = SEED_SIM,
-    restore = restore_rng,
-    snapshot = snapshot_rng,
+    reseed = reseed,
+    start = start,
 }
 return R

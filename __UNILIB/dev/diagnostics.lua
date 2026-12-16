@@ -8,8 +8,10 @@ local dump_value
 local gc
 local gc_per60
 local hash_roots_live
+local materialize
 local snapshot_lines
 local state_dump
+local world_obj
 -- 快照生成前: 指定帧快照/状态转储 + 角色字段快照
 function before_snapshot(frame)
     if O.snapdump_frame ~= nil
@@ -33,7 +35,7 @@ function before_snapshot(frame)
             for _,side in ipairs({"L","R"}) do
                 local root_name = (side == "L") and "obj_char_game_scene_char_LP"
                     or "obj_char_game_scene_char_RP"
-                local snap = world.objs[index[root_name] or 0]
+                local snap = world_obj(world,index[root_name] or 0)
                 if snap ~= nil then
                     for k,v in pairs(snap) do
                         local t = type(v)
@@ -66,9 +68,9 @@ function dump_snapshot(frame,side)
     local lines = snapshot_lines(world)
     for i,name in ipairs(UNILIB._global.NETWORK.root_object_names) do
         lines[#lines + 1] = string.format("HASHROOT.%s=%d", name,
-            UNILIB.match.state.hash_obj(world.objs[i] or {}))
+            UNILIB.match.state.hash_obj(world_obj(world,i) or {}))
         if O.pairhash then
-            for k,v in pairs(world.objs[i] or {}) do
+            for k,v in pairs(world_obj(world,i) or {}) do
                 local ph = UNILIB.match.state.hash_pair(k,v)
                 if ph ~= nil then
                     lines[#lines + 1] = string.format("PAIR.%s.%s=%d", name,
@@ -145,9 +147,8 @@ function gc_per60(f)
         local out = {}
         for i,name in ipairs(UNILIB._global.NETWORK.root_object_names) do
             out[#out + 1] = string.format("%s=%08X", name,
-                UNILIB.match.state.hash_obj(world.objs[i] or {}) % 4294967296)
+                UNILIB.match.state.hash_obj(world_obj(world,i) or {}) % 4294967296)
         end
-        out[#out + 1] = "rng.sim=" .. tostring(world.rng.sim)
         table.sort(out)
         love.filesystem.write("roots_" .. f .. "_" ..
             UNILIB._global.MATCH.NETWORK_OPTIONS.side .. ".txt", table.concat(out,"\n"))
@@ -173,9 +174,6 @@ function hash_roots_live()
         if type(v) == "number" then
             res[name] = v
         end
-    end
-    if UNILIB._global.SIMULATION.sim_rng ~= nil then
-        res["sim_rng"] = UNILIB._global.SIMULATION.sim_rng.s
     end
     for _,side in ipairs({"L","R"}) do
         local char = UNILIB.match.side_char(side)
@@ -211,17 +209,34 @@ function desync_lines(f,lines)
         end
     end
 end
+-- 把快照图里某张表展开成只读深拷贝(恢复不走这里, 只给诊断看; 原来在 state/main.lua 的 graph_materialize)
+function materialize(index,t,memo)
+    if type(t) ~= "table" then
+        return t
+    end
+    local copy = index[t]
+    if not copy then
+        return t
+    end
+    if memo[t] ~= nil then
+        return memo[t]
+    end
+    local res = {}
+    memo[t] = res
+    for k,v in next,copy do
+        res[k] = materialize(index,v,memo)
+    end
+    return res
+end
 function snapshot_lines(world)
     local lines = {}
     for i,name in ipairs(UNILIB._global.NETWORK.root_object_names) do
-        dump_value(lines,name,world.objs[i] or {},0)
+        dump_value(lines,name,world_obj(world,i) or {},0)
     end
     for i = 1,#UNILIB._global.NETWORK.root_scalar_names do
         local name = UNILIB._global.NETWORK.root_scalar_names[i]
         lines[#lines + 1] = name .. "=" .. tostring(world.scalars[name])
     end
-    lines[#lines + 1] = "rng.sim=" .. tostring(world.rng.sim)
-    lines[#lines + 1] = "rng.fx=" .. tostring(world.rng.fx)
     -- side_rng.L / R 是 {RNG 名 = 状态}(见 match/main.lua 的 network_snapshot_side_rng)
     for _,side in ipairs({"L","R"}) do
         for name,state in pairs(world.side_rng[side]) do
@@ -260,10 +275,23 @@ function state_dump(frame,side)
             lines[#lines + 1] = string.format("remote.%d=%s",f,tostring(UNILIB._global.NETWORK.net.remote_inputs[f]))
         end
     end
-    lines[#lines + 1] = "rng=" .. tostring(UNILIB._global.SIMULATION.sim_rng.s)
     table.sort(lines)
     love.filesystem.write("state_" .. side .. ".txt",table.concat(lines,"\n"))
     print(string.format("[net] state dump frame=%d side=%s lines=%d",frame,side,#lines))
+end
+-- 快照里第 i 个根的只读视图(按需展开, 同一份快照只展开一次); 只算了 hash 没抓图的快照返回 nil
+function world_obj(world,i)
+    local ref = world.root_refs[i]
+    if ref == nil or world.graph == nil then
+        return nil
+    end
+    world.views = world.views or {}
+    local view = world.views[i]
+    if view == nil then
+        view = materialize(world.graph,ref,{})
+        world.views[i] = view
+    end
+    return view
 end
 return {
     before_snapshot = before_snapshot,

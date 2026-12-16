@@ -14,7 +14,6 @@ local STATE = require("__UNILIB.match.state.main")
 local REPLAY = require("__UNILIB.match.replay.main")
 local protocol = require("__UNILIB.match.network.protocol")
 local NETWORK_ANIM_FREEZE_WRAPPED
-local NETWORK_FX_WRAPPED
 local PREDICT_MAX
 local network_assert_roots_complete
 local network_build_roots
@@ -45,7 +44,6 @@ local network_step_capped
 local network_step_with_catchup
 local network_sync_vfx_spawn
 local network_wrap_anim_freeze
-local network_wrap_fx_functions
 local network_write_desync_report
 local new_update_block_network
 local new_update_block_network_poll
@@ -168,7 +166,6 @@ function network_desync_abort(f,local_hash,remote_hash,source)
     link.timeout_at = nil
     link.last_desync_send = nil
 end
-NETWORK_FX_WRAPPED = false
 -- 投物判定 hash: 投物列表在角色身上, hash_obj 把容器 key 排除了, 这里单独按固定顺序算
 -- 顺序: L/R -> NETWORK_PROJECTILE_TABLES 的顺序 -> 列表下标; 每个投物用 hash_obj(只看字符串逻辑字段;
 -- 顶层数字键 [1..8] 是绘制缓存, 一律不进 hash). 列表长度也混进去, 多一个/少一个投物都能发现
@@ -212,22 +209,18 @@ function network_hash_snapshot(world)
         end
     end
     h = STATE.hash_mix(h,world.proj_hash)
-    h = STATE.hash_mix(h,world.rng.sim)
-    h = STATE.hash_mix(h,world.rng.fx)
     -- side_rng(角色配置里的表现用随机数)只影响 VFX, 不进判定 hash
     return h
 end
 -- 初始化分工(preset_game_scene_online 里按这个顺序调用):
 --   UNILIB._global.init_simulation(): 仿真状态(帧号 / 输入缓冲 / 事件确认帧 / 随机流清空)
---   network_init(): 联机 / 回滚状态(快照 / hash / 根集 / 事件队列 / 判定流和表现流)
+--   network_init(): 联机 / 回滚状态(快照 / hash / 根集 / 事件队列 / 随机流)
 --   NETWORK.online: 在 network_scene_preset 里按联机总开关设置(只在那一处)
 function network_init()
     UNILIB._global.init_network()
     SIM.events.reset()
-    UNILIB._global.SIMULATION.sim_rng = SIM.rng.new(SIM.rng.SEED_SIM)
-    UNILIB._global.SIMULATION.fx_rng = SIM.rng.new(SIM.rng.SEED_FX)
+    SIM.rng.start()
     network_build_roots()
-    network_wrap_fx_functions()
     network_wrap_anim_freeze()
     -- 框架自身的表永远不进图快照(万一被某个对象引用到, 也不会被"回滚")
     STATE.mark_opaque(_G)
@@ -363,7 +356,6 @@ function network_record_hash_detail(frame,world)
     UNILIB._global.NETWORK.hash_detail[frame] = {
         objs = world.objs_hash,
         proj = world.proj_hash,
-        rng = world.rng,
         side_rng = world.side_rng,
         scalars = scalars
     }
@@ -373,7 +365,7 @@ function network_resim_frames(from,to)
     UNILIB._global.SIMULATION.resimulating = true
     for frame = from + 1,to do
         UNILIB._global.SIMULATION.frame = frame
-        SIM.rng.fx_rng_reseed(frame,0)
+        SIM.rng.reseed(frame)
         SIM.input.apply(frame)
         -- 重算也要刷新 used_bits: 全量重同步/回放依赖"最终状态用的那一组输入"
         UNILIB._global.NETWORK.used_bits[frame] = {
@@ -439,7 +431,6 @@ function network_restore_world(world)
         _G[name] = value
     end
     STATE.graph_restore(world.graph)
-    SIM.rng.restore(world.rng)
     network_restore_side_rng("L",world.side_rng.L)
     network_restore_side_rng("R",world.side_rng.R)
     UNILIB._global.SIMULATION.frame = world.frame
@@ -544,11 +535,9 @@ function network_snapshot_world(frame,hash_only)
     local names = UNILIB._global.NETWORK.root_object_names
     local world = {
         frame = frame,
-        objs = {},
         objs_hash = {},
         root_refs = {},
         scalars = {},
-        rng = SIM.rng.snapshot(),
         side_rng = {}
     }
     local roots = {}
@@ -580,16 +569,7 @@ function network_snapshot_world(frame,hash_only)
         return world
     end
     world.graph = STATE.graph_capture(roots)
-    -- 诊断读 world.objs[i] 时才展开成深拷贝视图(只读; 恢复不走这里)
-    setmetatable(world.objs,{__index = function(t,i)
-        local ref = world.root_refs[i]
-        if ref == nil then
-            return nil
-        end
-        local view = STATE.graph_materialize(world.graph,ref)
-        rawset(t,i,view)
-        return view
-    end})
+    -- 诊断要看某个根在快照里的内容时, 用 dev/diagnostics.lua 的 world_obj 按需展开
     return world
 end
 -- 推进一帧(唯一入口)
@@ -637,10 +617,6 @@ function network_step()
         end
     end
     if UNILIB._global.SIMULATION.frame == 0 and UNILIB._global.NETWORK.snapshot[0] == nil then
-        -- 开局重置判定随机流: 握手/过场期间任何消耗都不影响第 1 帧
-        if UNILIB._global.NETWORK.net ~= nil then
-            UNILIB._global.SIMULATION.sim_rng = SIM.rng.new(SIM.rng.SEED_SIM)
-        end
         UNILIB._global.NETWORK.snapshot[0] = network_snapshot_world(0)
     end
     local frame = UNILIB._global.SIMULATION.frame + 1
@@ -658,7 +634,7 @@ function network_step()
             end
         end
     end
-    SIM.rng.fx_rng_reseed(frame,0)
+    SIM.rng.reseed(frame)
     SIM.input.apply(frame)
     -- 记录本帧实际参与仿真的输入(含预测值; 回滚重算时 network_resim_frames 会刷新)
     UNILIB._global.NETWORK.used_bits[frame] = {
@@ -829,8 +805,6 @@ function network_sync_vfx_spawn()
     if UNILIB._global.MATCH.NETWORK_OPTIONS.vfx_sim_sync == false then
         return
     end
-    local prev = UNILIB._global.SIMULATION.rng_mode
-    UNILIB._global.SIMULATION.rng_mode = "fx"
     for _,side in ipairs({"L","R"}) do
         local char = network_side_char(side)
         for _,table_name in ipairs(UNILIB._global.MATCH.NETWORK_VFX_TABLES) do
@@ -843,7 +817,6 @@ function network_sync_vfx_spawn()
             end
         end
     end
-    UNILIB._global.SIMULATION.rng_mode = prev
 end
 -- 动画表创建后只被 character_animator / stage_animator 读, 播放进度存在对象的 prop_f 上:
 -- init 时冻结, 图快照按引用保存(不拷贝 op 树); "槽位里装的是哪一个"由槽位表本身还原
@@ -862,39 +835,6 @@ function network_wrap_anim_freeze()
             _G[name] = function(obj,anim)
                 STATE.freeze(anim)
                 return fn(obj,anim)
-            end
-        end
-    end
-end
--- 初始化(场景 preset 时调用)
--- 表现层随机流: insert_VFX_* / VFX update 里的 math.random 不消耗判定流
--- (否则 VFX 数量一有差异, 判定随机数序列就会错位)
-function network_wrap_fx_functions()
-    if NETWORK_FX_WRAPPED then
-        return
-    end
-    NETWORK_FX_WRAPPED = true
-    for name,fn in pairs(_G) do
-        if type(name) == "string" and type(fn) == "function"
-        and name:sub(1,10) == "insert_VFX"
-        then
-            _G[name] = function(...)
-                local prev = UNILIB._global.SIMULATION.rng_mode
-                UNILIB._global.SIMULATION.rng_mode = "fx"
-                local a,b,c,d = fn(...)
-                UNILIB._global.SIMULATION.rng_mode = prev
-                return a,b,c,d
-            end
-        end
-    end
-    for _,name in ipairs({"update_game_scene_char_LP_VFX","update_game_scene_char_RP_VFX"}) do
-        local fn = _G[name]
-        if type(fn) == "function" then
-            _G[name] = function()
-                local prev = UNILIB._global.SIMULATION.rng_mode
-                UNILIB._global.SIMULATION.rng_mode = "fx"
-                fn()
-                UNILIB._global.SIMULATION.rng_mode = prev
             end
         end
     end
@@ -933,7 +873,6 @@ function network_write_desync_report(f,local_hash,remote_hash,source)
             end
         end
         lines[#lines + 1] = string.format("proj=%08X",d.proj % 4294967296)
-        lines[#lines + 1] = "rng.sim=" .. tostring(d.rng and d.rng.sim) .. " rng.fx=" .. tostring(d.rng and d.rng.fx)
         local names = {}
         for name in pairs(d.scalars) do names[#names + 1] = name end
         table.sort(names)

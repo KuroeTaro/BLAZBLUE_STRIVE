@@ -252,9 +252,7 @@ G.init_simulation = function()
 	G.SIMULATION.events_confirmed = 0
 	G.SIMULATION.local_side = "L"
 	G.SIMULATION.remote_side = "R"
-	G.SIMULATION.rng_mode = "fx"
-	G.SIMULATION.sim_rng = nil
-	G.SIMULATION.fx_rng = nil
+	G.SIMULATION.rng = nil
 end
 G.init_match()
 G.init_simulation()
