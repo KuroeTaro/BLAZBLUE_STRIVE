@@ -9,7 +9,7 @@ function load_game_scene_obj_char_RP()
     obj_char_game_scene_char_RP["basic_prop_cache"] = { sx = 1 } -- 逻辑朝向缓存(检测转身用)
     obj_char_game_scene_char_RP["x"] = 320
     obj_char_game_scene_char_RP["y"] = 0
-    obj_char_game_scene_char_RP["sx"] = 1 -- 逻辑朝向(1/-1), 与绘制缓存 [5] 分离
+    obj_char_game_scene_char_RP["sx"] = -1 -- 逻辑朝向(1/-1), 与绘制缓存 [5] 分离
     obj_char_game_scene_char_RP["sy"] = 1 -- 逻辑 y 缩放, 与绘制缓存 [6] 分离
     obj_char_game_scene_char_RP["f"] = -1 -- obj["f"] 逻辑上的帧数
     obj_char_game_scene_char_RP["FCT"] = {0,0,0,0,0,0,0,0}
