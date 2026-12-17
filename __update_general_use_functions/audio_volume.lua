@@ -49,8 +49,6 @@ function play_obj_audio_online(obj)
         UNILIB.match.simulation.events.emit({kind = "sfx",obj = obj})
         return
     end
-    love.audio.stop(obj["audio"])
-    love.audio.play(obj["audio"])
 end
 function stop_obj_audio(obj)
     if not UNILIB._global.game_mode_is_online() then
@@ -67,5 +65,4 @@ function stop_obj_audio_online(obj)
         UNILIB.match.simulation.events.emit({kind = "sfx_stop",obj = obj})
         return
     end
-    love.audio.stop(obj["audio"])
 end

@@ -1123,6 +1123,17 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
     local active_side_projectile_back_table = active_op_side_obj_char["projectile_back_table"]
     local active_side_projectile_sprite_sheet_table = common_game_scene_get_projectile_sprite_sheet_table(active_side)
     local active_side_move_SFX_table = common_game_scene_get_SFX_move(active_side)
+    local scapegoat_ease_out_state = {
+        ["hurt"] = true,
+        ["throw_hurt_success"] = true,
+        ["throw_tested"] = true,
+        ["hurtstop"] = true,
+        ["wallstick"] = true,
+        ["wallbreak_hurt"] = true,
+        ["knockdown"] = true,
+        ["knockdown_recovery"] = true,
+        ["knockout"] = true
+    }
     local function scapegoat_projectile_ease_out(projectile)
         -- state
         projectile["state"] = "ease_out"
@@ -1143,17 +1154,6 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
         play_obj_audio(projectile["ease_out_SFX"])
         stop_obj_audio(projectile["ease_in_SFX"])
     end
-    local scapegoat_ease_out_state = {
-        ["hurt"] = true,
-        ["throw_hurt_success"] = true,
-        ["throw_tested"] = true,
-        ["hurtstop"] = true,
-        ["wallstick"] = true,
-        ["wallbreak_hurt"] = true,
-        ["knockdown"] = true,
-        ["knockdown_recovery"] = true,
-        ["knockout"] = true
-    }
     -- common
     obj_projectile["type"] = "projectile"
     obj_projectile["life"] = 15
