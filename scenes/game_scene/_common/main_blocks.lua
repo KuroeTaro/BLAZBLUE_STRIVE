@@ -1391,7 +1391,7 @@ function update_game_scene_test_and_apply_wallstick_sub(obj_char_a,obj_char_b)
             obj_stage_main["wallstick_char_obj_active_application_table"],
             function()
                 -- init_wallsitck
-                obj_char_a[5] = -collision_side
+                obj_char_a["sx"] = -collision_side
                 obj_char_a["state_cache"] = "wallstick"
                 obj_char_a["state"] = "hurtstop"
                 obj_char_a["wallhurt_wallstick_on_side"] = collision_side

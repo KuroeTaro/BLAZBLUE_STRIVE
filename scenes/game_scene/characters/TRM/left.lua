@@ -6,9 +6,11 @@
 function load_game_scene_obj_char_LP()
     -- x_y_z_opacity_sx_sy_r_f
     obj_char_game_scene_char_LP = {0,0,0,1,1,1,0,0} -- obj[1-8]都为图形上的数据 obj[8]为图形上的帧数
-    obj_char_game_scene_char_LP["basic_prop_cache"] = {0,0,0,1,1,1,0,0}
+    obj_char_game_scene_char_LP["basic_prop_cache"] = { sx = 1 } -- 逻辑朝向缓存(检测转身用)
     obj_char_game_scene_char_LP["x"] = -320
     obj_char_game_scene_char_LP["y"] = 0
+    obj_char_game_scene_char_LP["sx"] = 1 -- 逻辑朝向(1/-1), 与绘制缓存 [5] 分离
+    obj_char_game_scene_char_LP["sy"] = 1 -- 逻辑 y 缩放, 与绘制缓存 [6] 分离
     obj_char_game_scene_char_LP["f"] = -1 -- obj["f"] 逻辑上的帧数
     obj_char_game_scene_char_LP["FCT"] = {0,0,0,0,0,0,0,0}
     obj_char_game_scene_char_LP["LCT"] = {0,0,0,0,0,0,0,0}
@@ -254,20 +256,20 @@ function load_game_scene_obj_char_LP()
     obj_char_game_scene_char_LP["shot_sys_oroboros_offset_amount"] = 0
     obj_char_game_scene_char_LP["shot_sys_oroboros_anchor_pos"] = {-110,-455}
     obj_char_game_scene_char_LP["shot_sys_oroboros_ease_current"] = {
-        obj_char_game_scene_char_LP["x"] + obj_char_game_scene_char_LP[5]*
+        obj_char_game_scene_char_LP["x"] + obj_char_game_scene_char_LP["sx"]*
         obj_char_game_scene_char_LP["shot_sys_oroboros_anchor_pos"][1],
-        obj_char_game_scene_char_LP["y"] + obj_char_game_scene_char_LP[6]*
+        obj_char_game_scene_char_LP["y"] + obj_char_game_scene_char_LP["sy"]*
         obj_char_game_scene_char_LP["shot_sys_oroboros_anchor_pos"][2],
-        obj_char_game_scene_char_LP[5],
-        obj_char_game_scene_char_LP[6]
+        obj_char_game_scene_char_LP["sx"],
+        obj_char_game_scene_char_LP["sy"]
     }
     obj_char_game_scene_char_LP["shot_sys_oroboros_ease_target"] = {
-        obj_char_game_scene_char_LP["x"] + obj_char_game_scene_char_LP[5]*
+        obj_char_game_scene_char_LP["x"] + obj_char_game_scene_char_LP["sx"]*
         obj_char_game_scene_char_LP["shot_sys_oroboros_anchor_pos"][1],
-        obj_char_game_scene_char_LP["y"] + obj_char_game_scene_char_LP[6]*
+        obj_char_game_scene_char_LP["y"] + obj_char_game_scene_char_LP["sy"]*
         obj_char_game_scene_char_LP["shot_sys_oroboros_anchor_pos"][2],
-        obj_char_game_scene_char_LP[5],
-        obj_char_game_scene_char_LP[6]
+        obj_char_game_scene_char_LP["sx"],
+        obj_char_game_scene_char_LP["sy"]
     }
     -- shot_sys_reticle/uncommon
     obj_char_game_scene_char_LP["shot_sys_reticle"] = {0,0,0,0,1,1,0,0}
@@ -970,7 +972,7 @@ end
 function load_game_scene_wallbreak_mid_init_LP()
     -- state
     if not common_game_scene_get_character_facing_currect(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP) then
-        obj_char_game_scene_char_LP[5] = -obj_char_game_scene_char_LP[5]
+        obj_char_game_scene_char_LP["sx"] = -obj_char_game_scene_char_LP["sx"]
     end
     -- sub_obj_table
     obj_char_game_scene_char_LP["projectile_front_table"] = {}
@@ -1010,20 +1012,20 @@ function load_game_scene_wallbreak_mid_init_LP()
     obj_char_game_scene_char_LP["shot_sys_oroboros_offset_amount"] = 0
     obj_char_game_scene_char_LP["shot_sys_oroboros_anchor_pos"] = {-110,-455}
     obj_char_game_scene_char_LP["shot_sys_oroboros_ease_current"] = {
-        obj_char_game_scene_char_LP["x"] + obj_char_game_scene_char_LP[5]*
+        obj_char_game_scene_char_LP["x"] + obj_char_game_scene_char_LP["sx"]*
         obj_char_game_scene_char_LP["shot_sys_oroboros_anchor_pos"][1],
-        obj_char_game_scene_char_LP["y"] + obj_char_game_scene_char_LP[6]*
+        obj_char_game_scene_char_LP["y"] + obj_char_game_scene_char_LP["sy"]*
         obj_char_game_scene_char_LP["shot_sys_oroboros_anchor_pos"][2],
-        obj_char_game_scene_char_LP[5],
-        obj_char_game_scene_char_LP[6]
+        obj_char_game_scene_char_LP["sx"],
+        obj_char_game_scene_char_LP["sy"]
     }
     obj_char_game_scene_char_LP["shot_sys_oroboros_ease_target"] = {
-        obj_char_game_scene_char_LP["x"] + obj_char_game_scene_char_LP[5]*
+        obj_char_game_scene_char_LP["x"] + obj_char_game_scene_char_LP["sx"]*
         obj_char_game_scene_char_LP["shot_sys_oroboros_anchor_pos"][1],
-        obj_char_game_scene_char_LP["y"] + obj_char_game_scene_char_LP[6]*
+        obj_char_game_scene_char_LP["y"] + obj_char_game_scene_char_LP["sy"]*
         obj_char_game_scene_char_LP["shot_sys_oroboros_anchor_pos"][2],
-        obj_char_game_scene_char_LP[5],
-        obj_char_game_scene_char_LP[6]
+        obj_char_game_scene_char_LP["sx"],
+        obj_char_game_scene_char_LP["sy"]
     }
     -- shot_sys_reticle/uncommon
     obj_char_game_scene_char_LP["shot_sys_reticle"] = {0,0,0,0,1,1,0,0}
@@ -1979,20 +1981,14 @@ function order_load_game_scene_char_LP_shader(load_order)
     -- 每一步建一个 shader,暖机由加载流程排到下一帧(warm_up_record_shader 见 update_general_use_functions/warm_up.lua)
     local switch =
     {
-        -- drive_sys 锁链渐变:游戏里是画锁链的 sprite_batch
-        [1] = function()
-            shader_game_scene_LP = {}
-            shader_game_scene_LP["drive_sys_chain_fade"] = warm_up_record_shader(
-                "shaders/characters/TRM/drive_sys_chain_fade.glsl","alpha","sprite_batch"
-            )
-        end,
         -- 6SP_P 诅咒光环(程序化生成)
         -- per_particle_noise 是编译期开关:按 config 传 define_table,warm_up_record_shader 在 #pragma 那行后面插 #define,
         -- shader 里只编译用得到的那条路径(config 在 order_load_game_scene_common 里已经加载)
         -- 游戏里是 1x1 白图拉伸画在屏幕上,混合模式用 config 的;
         -- 暖机前按真实状态送一个粒子(float 数据贴图、循环里真的有粒子),
         -- 粒子数据贴图在 order_load_game_scene_common 里已经建好
-        [2] = function()
+        [1] = function()
+            shader_game_scene_LP = {}
             local config = config_game_scene_LP["6SP_P_arua"]
             local define_table = {}
             if config["per_particle_noise"] == 1 then
@@ -3624,7 +3620,7 @@ function state_gate_game_scene_char_LP_common_ground_to_dash_move_PP(
     -- direction_input
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char)
     and test_input_sys_press_or_hold(self_side_input["dash"]) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
     end
     -- _4dash_backdash
     if self_side_obj_char["direction_input"] == 4 and test_input_sys_press(self_side_input["dash"]) then
@@ -3654,7 +3650,7 @@ function state_gate_game_scene_char_LP_common_ground_to_dash_move_PH(
     -- direction_input
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char)
     and test_input_sys_press_or_hold(self_side_input["dash"]) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
     end
     -- _4dash_backdash
     if self_side_obj_char["direction_input"] == 4 and test_input_sys_press(self_side_input["dash"]) then
@@ -3684,7 +3680,7 @@ function state_gate_game_scene_char_LP_common_ground_to_dash_move_HH(
     -- direction_input
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char)
     and test_input_sys_press_or_hold(self_side_input["dash"]) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
     end
     -- _4dash_backdash
     if self_side_obj_char["direction_input"] == 4 and test_input_sys_press_or_hold(self_side_input["dash"]) then
@@ -3714,7 +3710,7 @@ function state_gate_game_scene_char_LP_common_ground_to_dash_move_NH(
     -- direction_input
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char)
     and test_input_sys_press_or_hold(self_side_input["dash"]) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
     end
     -- _6dash_dash
     if (self_side_obj_char["direction_input"] == 5 or self_side_obj_char["direction_input"] == 6)
@@ -3742,7 +3738,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
     -- _2P
     if common_game_scene_check_crouch_direction(self_side_obj_char) and test_input_sys_press(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2P(
             self_side_obj_char,opponent_side_obj_char
@@ -3756,7 +3752,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
     -- _6P
     if self_side_obj_char["direction_input"] == 6 and test_input_sys_press(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6P(
             self_side_obj_char,opponent_side_obj_char
@@ -3770,7 +3766,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
     -- _5P
     if test_input_sys_press(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5P(
             self_side_obj_char,opponent_side_obj_char
@@ -3784,7 +3780,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
     -- _2K
     if common_game_scene_check_crouch_direction(self_side_obj_char) and test_input_sys_press(self_side_input["K"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2K(
             self_side_obj_char,opponent_side_obj_char
@@ -3798,7 +3794,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
     -- _6K
     if self_side_obj_char["direction_input"] == 6 and test_input_sys_press(self_side_input["K"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6K(
             self_side_obj_char,opponent_side_obj_char
@@ -3812,7 +3808,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
     -- _5K
     if test_input_sys_press(self_side_input["K"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5K(
             self_side_obj_char,opponent_side_obj_char
@@ -3826,7 +3822,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
     -- _2S
     if common_game_scene_check_crouch_direction(self_side_obj_char) and test_input_sys_press(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2S(
             self_side_obj_char,opponent_side_obj_char
@@ -3840,7 +3836,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
     -- _6S
     if self_side_obj_char["direction_input"] == 6 and test_input_sys_press(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6S(
             self_side_obj_char,opponent_side_obj_char
@@ -3856,7 +3852,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
         self_side_obj_char,opponent_side_obj_char,305,10,self_side_obj_char["velocity"][1],10
     ) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_cS(
             self_side_obj_char,opponent_side_obj_char
@@ -3870,7 +3866,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
     -- _fS
     if test_input_sys_press(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_fS(
             self_side_obj_char,opponent_side_obj_char
@@ -3885,7 +3881,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
     if common_game_scene_check_crouch_direction(self_side_obj_char) and
     test_input_sys_press(self_side_input["Launcher"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2Launcher(
             self_side_obj_char,opponent_side_obj_char
@@ -3900,7 +3896,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
     if (self_side_obj_char["direction_input"] == 4 or self_side_obj_char["direction_input"] == 6)
     and test_input_sys_press(self_side_input["Launcher"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4_6Launcher(
             self_side_obj_char,opponent_side_obj_char
@@ -3914,7 +3910,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move(
     -- _5Launcher
     if test_input_sys_press(self_side_input["Launcher"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5Launcher(
             self_side_obj_char,opponent_side_obj_char
@@ -3941,7 +3937,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
     if common_game_scene_check_crouch_direction(self_side_obj_char) and
     test_input_sys_press_or_hold(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2P(
             self_side_obj_char,opponent_side_obj_char
@@ -3955,7 +3951,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
     -- _6P
     if self_side_obj_char["direction_input"] == 6 and test_input_sys_press_or_hold(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6P(
             self_side_obj_char,opponent_side_obj_char
@@ -3969,7 +3965,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
     -- _5P
     if test_input_sys_press_or_hold(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5P(
             self_side_obj_char,opponent_side_obj_char
@@ -3984,7 +3980,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
     if common_game_scene_check_crouch_direction(self_side_obj_char) and
     test_input_sys_press_or_hold(self_side_input["K"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2K(
             self_side_obj_char,opponent_side_obj_char
@@ -3998,7 +3994,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
     -- _6K
     if self_side_obj_char["direction_input"] == 6 and test_input_sys_press_or_hold(self_side_input["K"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6K(
             self_side_obj_char,opponent_side_obj_char
@@ -4012,7 +4008,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
     -- _5K
     if test_input_sys_press_or_hold(self_side_input["K"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5K(
             self_side_obj_char,opponent_side_obj_char
@@ -4028,7 +4024,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
         self_side_input["S"]
     ) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2S(
             self_side_obj_char,opponent_side_obj_char
@@ -4042,7 +4038,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
     -- _6S
     if self_side_obj_char["direction_input"] == 6 and test_input_sys_press_or_hold(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6S(
             self_side_obj_char,opponent_side_obj_char
@@ -4058,7 +4054,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
         self_side_obj_char,opponent_side_obj_char,305,10,self_side_obj_char["velocity"][1],10
     ) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_cS(
             self_side_obj_char,opponent_side_obj_char
@@ -4072,7 +4068,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
     -- _fS
     if test_input_sys_press_or_hold(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_fS(
             self_side_obj_char,opponent_side_obj_char
@@ -4087,7 +4083,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
     if common_game_scene_check_crouch_direction(self_side_obj_char) and
     test_input_sys_press_or_hold(self_side_input["Launcher"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2Launcher(
             self_side_obj_char,opponent_side_obj_char
@@ -4102,7 +4098,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
     if (self_side_obj_char["direction_input"] == 4 or self_side_obj_char["direction_input"] == 6)
     and test_input_sys_press_or_hold(self_side_input["Launcher"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4_6Launcher(
             self_side_obj_char,opponent_side_obj_char
@@ -4116,7 +4112,7 @@ function state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
     -- _5Launcher
     if test_input_sys_press_or_hold(self_side_input["Launcher"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5Launcher(
             self_side_obj_char,opponent_side_obj_char
@@ -4137,7 +4133,7 @@ function state_gate_game_scene_char_LP_common_ground_to_special_move(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4SP_P(
             self_side_obj_char,opponent_side_obj_char,"4SP_P",{190,515}
@@ -4153,7 +4149,7 @@ function state_gate_game_scene_char_LP_common_ground_to_special_move(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6SP_P(
             self_side_obj_char,opponent_side_obj_char
@@ -4169,7 +4165,7 @@ function state_gate_game_scene_char_LP_common_ground_to_special_move(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press(self_side_input["K"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4SP_K(
             self_side_obj_char,opponent_side_obj_char
@@ -4186,7 +4182,7 @@ function state_gate_game_scene_char_LP_common_ground_to_special_move(
     and test_input_sys_press(self_side_input["K"])
     then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6SP_K(
             self_side_obj_char,opponent_side_obj_char
@@ -4202,7 +4198,7 @@ function state_gate_game_scene_char_LP_common_ground_to_special_move(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4SP_S(
             self_side_obj_char,opponent_side_obj_char,"4SP_S",{155,510}
@@ -4221,7 +4217,7 @@ function state_gate_game_scene_char_LP_common_ground_to_special_move(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6SP_S(
             self_side_obj_char,opponent_side_obj_char,"6SP_S",{200,570}
@@ -4241,7 +4237,7 @@ function state_gate_game_scene_char_LP_common_ground_to_special_move_hold_ver(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press_or_hold(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4SP_P(
             self_side_obj_char,opponent_side_obj_char,"4SP_P",{190,515}
@@ -4257,7 +4253,7 @@ function state_gate_game_scene_char_LP_common_ground_to_special_move_hold_ver(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press_or_hold(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6SP_P(
             self_side_obj_char,opponent_side_obj_char
@@ -4273,7 +4269,7 @@ function state_gate_game_scene_char_LP_common_ground_to_special_move_hold_ver(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press_or_hold(self_side_input["K"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4SP_K(
             self_side_obj_char,opponent_side_obj_char
@@ -4290,7 +4286,7 @@ function state_gate_game_scene_char_LP_common_ground_to_special_move_hold_ver(
     and test_input_sys_press_or_hold(self_side_input["K"])
     then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6SP_K(
             self_side_obj_char,opponent_side_obj_char
@@ -4306,7 +4302,7 @@ function state_gate_game_scene_char_LP_common_ground_to_special_move_hold_ver(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press_or_hold(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4SP_S(
             self_side_obj_char,opponent_side_obj_char,"4SP_S",{155,510}
@@ -4325,7 +4321,7 @@ function state_gate_game_scene_char_LP_common_ground_to_special_move_hold_ver(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press_or_hold(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6SP_S(
             self_side_obj_char,opponent_side_obj_char,"6SP_S",{200,570}
@@ -4346,7 +4342,7 @@ function state_gate_game_scene_char_LP_common_ground_to_UA_move(
     and self_side_obj_char["heat_gauge"][1] >= self_side_obj_char["heat_gauge"][2]
     and test_input_sys_press(self_side_input["UA"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5UA(
             self_side_obj_char,opponent_side_obj_char,"5UA",{305,505}
@@ -4367,7 +4363,7 @@ function state_gate_game_scene_char_LP_common_ground_to_UA_move_hold_ver(
     and self_side_obj_char["heat_gauge"][1] >= self_side_obj_char["heat_gauge"][2]
     and test_input_sys_press_or_hold(self_side_input["UA"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5UA(
             self_side_obj_char,opponent_side_obj_char,"5UA",{305,505}
@@ -4496,7 +4492,7 @@ function state_gate_game_scene_char_LP_common_air_to_normal_move(
     -- _j5P
     if test_input_sys_press(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5P(
             self_side_obj_char,opponent_side_obj_char
@@ -4522,7 +4518,7 @@ function state_gate_game_scene_char_LP_common_air_to_normal_move(
     -- _j5K
     if test_input_sys_press(self_side_input["K"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5K(
             self_side_obj_char,opponent_side_obj_char
@@ -4536,7 +4532,7 @@ function state_gate_game_scene_char_LP_common_air_to_normal_move(
     -- _j5S
     if test_input_sys_press(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5S(
             self_side_obj_char,opponent_side_obj_char
@@ -4551,7 +4547,7 @@ function state_gate_game_scene_char_LP_common_air_to_normal_move(
     if test_input_sys_press(self_side_input["Launcher"]) and
     direction_input_true_table[self_side_obj_char["direction_input"]] then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j4_6Launcher(
             self_side_obj_char,opponent_side_obj_char
@@ -4589,7 +4585,7 @@ function state_gate_game_scene_char_LP_common_air_to_normal_move_hold_ver(
     -- _j5P
     if test_input_sys_press_or_hold(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5P(
             self_side_obj_char,opponent_side_obj_char
@@ -4615,7 +4611,7 @@ function state_gate_game_scene_char_LP_common_air_to_normal_move_hold_ver(
     -- _j5K
     if test_input_sys_press_or_hold(self_side_input["K"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5K(
             self_side_obj_char,opponent_side_obj_char
@@ -4629,7 +4625,7 @@ function state_gate_game_scene_char_LP_common_air_to_normal_move_hold_ver(
     -- _j5S
     if test_input_sys_press_or_hold(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5S(
             self_side_obj_char,opponent_side_obj_char
@@ -4644,7 +4640,7 @@ function state_gate_game_scene_char_LP_common_air_to_normal_move_hold_ver(
     if test_input_sys_press_or_hold(self_side_input["Launcher"]) and
     direction_input_true_table[self_side_obj_char["direction_input"]] then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j4_6Launcher(
             self_side_obj_char,opponent_side_obj_char
@@ -4718,7 +4714,7 @@ function state_gate_game_scene_char_LP_common_to_burst_RC_red(
             elseif test_input_sys_press_or_hold(self_side_input["right"]) then
                 self_side_obj_char["velocity"] = {12.5,0}
             else
-                self_side_obj_char["velocity"] = {12.5*self_side_obj_char[5],0}
+                self_side_obj_char["velocity"] = {12.5*self_side_obj_char["sx"],0}
             end
         else
             self_side_obj_char["velocity"] = {0,0}
@@ -4764,8 +4760,8 @@ function state_gate_game_scene_char_LP_common_to_burst_RC_blue(
         }
         local velocity_cache_uncommon_case = {
             ["7_8_9_pre_jump"] = {0,-25},
-            ["6dash_dash_cancel"] = {12.5*self_side_obj_char[5],0},
-            ["4dash_backdash"] = {-12.5*self_side_obj_char[5],-3.25}
+            ["6dash_dash_cancel"] = {12.5*self_side_obj_char["sx"],0},
+            ["4dash_backdash"] = {-12.5*self_side_obj_char["sx"],-3.25}
         }
         self_side_obj_char["velocity_cache"] = self_side_obj_char["velocity"]
         if test_input_sys_press_or_hold(self_side_input["dash"]) then
@@ -4778,10 +4774,10 @@ function state_gate_game_scene_char_LP_common_to_burst_RC_blue(
             elseif test_input_sys_press_or_hold(self_side_input["right"]) then
                 self_side_obj_char["velocity"] = {12.5,0}
             else
-                self_side_obj_char["velocity"] = {12.5*self_side_obj_char[5],0}
+                self_side_obj_char["velocity"] = {12.5*self_side_obj_char["sx"],0}
             end
         elseif forward_dash_state[self_side_obj_char["state"]] then
-            self_side_obj_char["velocity"] = {12.5*self_side_obj_char[5],0}
+            self_side_obj_char["velocity"] = {12.5*self_side_obj_char["sx"],0}
         else
             self_side_obj_char["velocity"] = {0,0}
         end
@@ -4841,7 +4837,7 @@ function state_gate_game_scene_char_LP_common_to_burst_RC_purple(
             elseif test_input_sys_press_or_hold(self_side_input["right"]) then
                 self_side_obj_char["velocity"] = {12.5,0}
             else
-                self_side_obj_char["velocity"] = {12.5*self_side_obj_char[5],0}
+                self_side_obj_char["velocity"] = {12.5*self_side_obj_char["sx"],0}
             end
         else
             self_side_obj_char["velocity"] = {0,0}
@@ -4948,7 +4944,7 @@ function state_gate_game_scene_char_LP_common_to_burst_overdrive(
             self_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
         end
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         if hit_cancel_RC_state_table[opponent_side_obj_char["state"]] then
             self_side_obj_char["character_animation"] =
@@ -5006,7 +5002,7 @@ function state_gate_game_scene_char_LP_4SP_P_to_special(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4SP_P(
             self_side_obj_char,opponent_side_obj_char,"4SP_P_4SP_P",{190,515}
@@ -5022,7 +5018,7 @@ function state_gate_game_scene_char_LP_4SP_P_to_special(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press(self_side_input["P"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6SP_P(
             self_side_obj_char,opponent_side_obj_char
@@ -5038,7 +5034,7 @@ function state_gate_game_scene_char_LP_4SP_P_to_special(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press(self_side_input["K"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4SP_K(
             self_side_obj_char,opponent_side_obj_char
@@ -5055,7 +5051,7 @@ function state_gate_game_scene_char_LP_4SP_P_to_special(
     and test_input_sys_press(self_side_input["K"])
     then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6SP_K(
             self_side_obj_char,opponent_side_obj_char
@@ -5071,7 +5067,7 @@ function state_gate_game_scene_char_LP_4SP_P_to_special(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4SP_S(
             self_side_obj_char,opponent_side_obj_char,"4SP_P_4SP_S",{155,510}
@@ -5089,7 +5085,7 @@ function state_gate_game_scene_char_LP_4SP_P_to_special(
     and test_input_sys_press_or_hold(self_side_input["SP"])
     and test_input_sys_press(self_side_input["S"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6SP_S(
             self_side_obj_char,opponent_side_obj_char,"4SP_P_6SP_S",{200,570}
@@ -5108,7 +5104,7 @@ function state_gate_game_scene_char_LP_4SP_S_to_special(
         if (self_side_obj_char["direction_input"] == 4 or self_side_obj_char["direction_input"] == 1)
         and test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4SP_P(
                 self_side_obj_char,opponent_side_obj_char,"4SP_S_4P",{190,515}
@@ -5123,7 +5119,7 @@ function state_gate_game_scene_char_LP_4SP_S_to_special(
         if self_side_obj_char["direction_input"] == 6
         and test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6SP_P(
                 self_side_obj_char,opponent_side_obj_char
@@ -5138,7 +5134,7 @@ function state_gate_game_scene_char_LP_4SP_S_to_special(
         if self_side_obj_char["direction_input"] == 4
         and test_input_sys_press(self_side_input["K"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4SP_K(
                 self_side_obj_char,opponent_side_obj_char
@@ -5154,7 +5150,7 @@ function state_gate_game_scene_char_LP_4SP_S_to_special(
         and test_input_sys_press(self_side_input["K"])
         then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6SP_K(
                 self_side_obj_char,opponent_side_obj_char
@@ -5170,7 +5166,7 @@ function state_gate_game_scene_char_LP_4SP_S_to_special(
         or (self_side_obj_char["ability_gauge"][1] <= 0)
         then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_4SP_S_4S(
                 self_side_obj_char,opponent_side_obj_char
@@ -5720,7 +5716,7 @@ function state_gate_game_scene_char_LP_from_throw_testing(
         common_game_scene_get_input_sys_cache_state_machine(self_side_obj_char["player_side"])()
         -- continue
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["state"] = "throw_success"
         self_side_obj_char["character_animation"] = self_side_obj_char["throw_success_animation"]
@@ -5754,7 +5750,7 @@ function state_gate_game_scene_char_LP_from_throw_tested(
     elseif self_side_obj_char["f"] > 9 then
         self_side_obj_char["state"] = "throw_hurt_success"
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] = opponent_side_obj_char["throw_hurt_success_animation"]
         init_character_anim_with(
@@ -6021,7 +6017,7 @@ function state_gate_game_scene_char_LP_from_1_2_3_crouch(
 )
     -- _1_2_3_crouch_turn
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_1_2_3_crouch_turn(self_side_obj_char)
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
@@ -6109,7 +6105,7 @@ function state_gate_game_scene_char_LP_from_1_2_3_crouch_turn(
 )
     -- _init_if_changed_again
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_1_2_3_crouch_turn(self_side_obj_char)
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
@@ -6207,7 +6203,7 @@ function state_gate_game_scene_char_LP_from_1_2_3_crouch_to_stand_idle(
 )
     -- _5_stand_turn
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5_stand_turn(self_side_obj_char)
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
@@ -6305,7 +6301,7 @@ function state_gate_game_scene_char_LP_from_5_stand_idle(
 )
     -- _5_stand_turn
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5_stand_turn(self_side_obj_char)
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
@@ -6392,7 +6388,7 @@ function state_gate_game_scene_char_LP_from_5_stand_turn(
 )
     -- _init_if_changed_again
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5_stand_turn(self_side_obj_char)
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
@@ -6548,7 +6544,7 @@ function state_gate_game_scene_char_LP_from_4_walk(
 )
     -- _5_stand_turn
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5_stand_turn(self_side_obj_char)
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
@@ -6596,7 +6592,7 @@ function state_gate_game_scene_char_LP_from_4_walk(
     or state_gate_game_scene_char_LP_common_ground_to_normal_move(
         self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
     ) then
-        if self_side_obj_char["velocity"][1]*self_side_obj_char[5] < 0 then
+        if self_side_obj_char["velocity"][1]*self_side_obj_char["sx"] < 0 then
             self_side_obj_char["velocity"][1] = 0
         end
         return true
@@ -6635,7 +6631,7 @@ function state_gate_game_scene_char_LP_from_4_walk_to_stand_idle(
 )
     -- _5_stand_turn
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5_stand_turn(self_side_obj_char)
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
@@ -6737,7 +6733,7 @@ function state_gate_game_scene_char_LP_from_6_walk(
 )
     -- _5_stand_turn
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5_stand_turn(self_side_obj_char)
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
@@ -6825,7 +6821,7 @@ function state_gate_game_scene_char_LP_from_6_walk_to_stand_idle(
 )
     -- _5_stand_turn
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5_stand_turn(self_side_obj_char)
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
@@ -6998,7 +6994,7 @@ function state_gate_game_scene_char_LP_from_7_8_9_jump_air(
     -- _7_8_9_jump_air_to_stand_idle
     if collision_test_char_on_ground(self_side_obj_char) and self_side_obj_char["velocity"][2] > 0.0 then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air_to_stand_idle(self_side_obj_char)
@@ -7038,7 +7034,7 @@ function state_gate_game_scene_char_LP_from_7_8_9_jump_air(
         local self_side_stage_interactive_SFX_table =
         common_game_scene_get_SFX_stage_interactive(self_side_obj_char["player_side"])
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             common_game_scene_update_input_sys_direction(self_side_obj_char,opponent_side_obj_char)
         end
         -- air_move
@@ -7051,7 +7047,7 @@ function state_gate_game_scene_char_LP_from_7_8_9_jump_air(
             self_side_obj_char["character_animation"] =
             load_game_scene_anim_char_TRM_7_8_9_jump_air(
                 self_side_obj_char,"7_jump",{200,470},
-                self_side_obj_char["velocity"][1]*0.1 - self_side_obj_char[5]*11.5,-45.0,"air_jump"
+                self_side_obj_char["velocity"][1]*0.1 - self_side_obj_char["sx"]*11.5,-45.0,"air_jump"
             )
         elseif self_side_obj_char["direction_input"] == 8 then
             self_side_obj_char["character_animation"] =
@@ -7063,7 +7059,7 @@ function state_gate_game_scene_char_LP_from_7_8_9_jump_air(
             self_side_obj_char["character_animation"] =
             load_game_scene_anim_char_TRM_7_8_9_jump_air(
                 self_side_obj_char,"9_jump",{320,430},
-                self_side_obj_char["velocity"][1]*0.1 + self_side_obj_char[5]*11.5,-45.0,"air_jump"
+                self_side_obj_char["velocity"][1]*0.1 + self_side_obj_char["sx"]*11.5,-45.0,"air_jump"
             )
         end
         init_character_anim_with(
@@ -7106,17 +7102,17 @@ function state_gate_game_scene_char_LP_from_7_8_9_pre_jump(
         end
         -- animation
         if self_side_obj_char["direction_input_cache"] == 7 then
-            if (self_side_obj_char[5]*self_side_obj_char["velocity_cache"][1] <= 0) then
+            if (self_side_obj_char["sx"]*self_side_obj_char["velocity_cache"][1] <= 0) then
                 self_side_obj_char["character_animation"] =
                 load_game_scene_anim_char_TRM_7_8_9_jump_air(
                     self_side_obj_char,"7_jump",{200,470},
-                    (self_side_obj_char["velocity_cache"][1]*0.6 - self_side_obj_char[5]*2.75)*multiplyer,-55.0*multiplyer,SFX_name
+                    (self_side_obj_char["velocity_cache"][1]*0.6 - self_side_obj_char["sx"]*2.75)*multiplyer,-55.0*multiplyer,SFX_name
                 )
             else
                 self_side_obj_char["character_animation"] =
                 load_game_scene_anim_char_TRM_7_8_9_jump_air(
                     self_side_obj_char,"8_jump",{350,430},
-                    (self_side_obj_char["velocity_cache"][1]*0.6 - self_side_obj_char[5]*2.75)*multiplyer,-55.0*multiplyer,SFX_name
+                    (self_side_obj_char["velocity_cache"][1]*0.6 - self_side_obj_char["sx"]*2.75)*multiplyer,-55.0*multiplyer,SFX_name
                 )
             end
         elseif self_side_obj_char["direction_input_cache"] == 8 then
@@ -7128,7 +7124,7 @@ function state_gate_game_scene_char_LP_from_7_8_9_pre_jump(
             self_side_obj_char["character_animation"] =
             load_game_scene_anim_char_TRM_7_8_9_jump_air(
                 self_side_obj_char,"9_jump",{320,430},
-                (self_side_obj_char["velocity_cache"][1]*0.6 + self_side_obj_char[5]*2.75)*multiplyer,-55.0*multiplyer,SFX_name
+                (self_side_obj_char["velocity_cache"][1]*0.6 + self_side_obj_char["sx"]*2.75)*multiplyer,-55.0*multiplyer,SFX_name
             )
         end
         init_character_anim_with(
@@ -7203,7 +7199,7 @@ function state_gate_game_scene_char_LP_from_4dash_air_backdash(
     -- _7_8_9_jump_air_to_stand_idle
     if collision_test_char_on_ground(self_side_obj_char) and self_side_obj_char["velocity"][2] > 0.0 then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air_to_stand_idle(self_side_obj_char)
@@ -7240,7 +7236,7 @@ function state_gate_game_scene_char_LP_from_4dash_air_backdash(
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air(
             self_side_obj_char,"7_jump",{200,470},
-            -9.0*self_side_obj_char[5],self_side_obj_char["velocity"][2],nil
+            -9.0*self_side_obj_char["sx"],self_side_obj_char["velocity"][2],nil
         )
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
@@ -7373,7 +7369,7 @@ function state_gate_game_scene_char_LP_from_6dash_air_dash(
     -- _7_8_9_jump_air_to_stand_idle
     if collision_test_char_on_ground(self_side_obj_char) and self_side_obj_char["velocity"][2] > 0.0 then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air_to_stand_idle(self_side_obj_char)
@@ -7407,7 +7403,7 @@ function state_gate_game_scene_char_LP_from_6dash_air_dash(
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air(
             self_side_obj_char,"9_jump",{320,430},
-            18.0*self_side_obj_char[5],self_side_obj_char["velocity"][2],nil
+            18.0*self_side_obj_char["sx"],self_side_obj_char["velocity"][2],nil
         )
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
@@ -8070,7 +8066,7 @@ function state_gate_game_scene_char_LP_from_2P(
         if common_game_scene_check_crouch_direction(self_side_obj_char) and
         test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2P(
                 self_side_obj_char,opponent_side_obj_char
@@ -8084,7 +8080,7 @@ function state_gate_game_scene_char_LP_from_2P(
         -- _6P
         if self_side_obj_char["direction_input"] == 6 and test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6P(
                 self_side_obj_char,opponent_side_obj_char
@@ -8098,7 +8094,7 @@ function state_gate_game_scene_char_LP_from_2P(
         -- _5P
         if test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5P(
                 self_side_obj_char,opponent_side_obj_char
@@ -8112,7 +8108,7 @@ function state_gate_game_scene_char_LP_from_2P(
         -- _6K
         if self_side_obj_char["direction_input"] == 6 and test_input_sys_press(self_side_input["K"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6K(
                 self_side_obj_char,opponent_side_obj_char
@@ -8126,7 +8122,7 @@ function state_gate_game_scene_char_LP_from_2P(
         -- _6S
         if self_side_obj_char["direction_input"] == 6 and test_input_sys_press(self_side_input["S"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6S(
                 self_side_obj_char,opponent_side_obj_char
@@ -8241,7 +8237,7 @@ function state_gate_game_scene_char_LP_from_5P(
         if common_game_scene_check_crouch_direction(self_side_obj_char) and
         test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2P(
                 self_side_obj_char,opponent_side_obj_char
@@ -8255,7 +8251,7 @@ function state_gate_game_scene_char_LP_from_5P(
         -- _6P
         if self_side_obj_char["direction_input"] == 6 and test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6P(
                 self_side_obj_char,opponent_side_obj_char
@@ -8269,7 +8265,7 @@ function state_gate_game_scene_char_LP_from_5P(
         -- _5P
         if test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5P(
                 self_side_obj_char,opponent_side_obj_char
@@ -8284,7 +8280,7 @@ function state_gate_game_scene_char_LP_from_5P(
         if (self_side_obj_char["direction_input"] == 6 or self_side_obj_char["direction_input"] == 3) and
         test_input_sys_press(self_side_input["K"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6K(
                 self_side_obj_char,opponent_side_obj_char
@@ -8298,7 +8294,7 @@ function state_gate_game_scene_char_LP_from_5P(
         -- _6S
         if self_side_obj_char["direction_input"] == 6 and test_input_sys_press(self_side_input["S"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6S(
                 self_side_obj_char,opponent_side_obj_char
@@ -8360,7 +8356,7 @@ function state_gate_game_scene_char_LP_from_2K(
         -- _6K
         if (self_side_obj_char["direction_input"] == 6) and test_input_sys_press(self_side_input["K"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6K(
                 self_side_obj_char,opponent_side_obj_char
@@ -8374,7 +8370,7 @@ function state_gate_game_scene_char_LP_from_2K(
         -- _6S
         if self_side_obj_char["direction_input"] == 6 and test_input_sys_press(self_side_input["S"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6S(
                 self_side_obj_char,opponent_side_obj_char
@@ -8389,7 +8385,7 @@ function state_gate_game_scene_char_LP_from_2K(
         if common_game_scene_check_crouch_direction(self_side_obj_char) and
         test_input_sys_press(self_side_input["Launcher"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2Launcher(
                 self_side_obj_char,opponent_side_obj_char
@@ -8404,7 +8400,7 @@ function state_gate_game_scene_char_LP_from_2K(
         if (self_side_obj_char["direction_input"] ~= 4 and self_side_obj_char["direction_input"] ~= 6) and
         test_input_sys_press(self_side_input["Launcher"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5Launcher(
                 self_side_obj_char,opponent_side_obj_char
@@ -8506,7 +8502,7 @@ function state_gate_game_scene_char_LP_from_5K(
     -- _2K
     if common_game_scene_check_crouch_direction(self_side_obj_char) and self_side_obj_char["f"] <= 4 then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["velocity"] = self_side_obj_char["velocity_cache"]
         self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2K(
@@ -8535,7 +8531,7 @@ function state_gate_game_scene_char_LP_from_5K(
         if (self_side_obj_char["direction_input"] == 6 or self_side_obj_char["direction_input"] == 3) and
         test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6P(
                 self_side_obj_char,opponent_side_obj_char
@@ -8550,7 +8546,7 @@ function state_gate_game_scene_char_LP_from_5K(
         if (self_side_obj_char["direction_input"] == 6 or self_side_obj_char["direction_input"] == 3) and
         test_input_sys_press(self_side_input["K"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6K(
                 self_side_obj_char,opponent_side_obj_char
@@ -8564,7 +8560,7 @@ function state_gate_game_scene_char_LP_from_5K(
         -- _6S
         if self_side_obj_char["direction_input"] == 6 and test_input_sys_press(self_side_input["S"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6S(
                 self_side_obj_char,opponent_side_obj_char
@@ -8579,7 +8575,7 @@ function state_gate_game_scene_char_LP_from_5K(
         if common_game_scene_check_crouch_direction(self_side_obj_char) and
         test_input_sys_press(self_side_input["Launcher"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2Launcher(
                 self_side_obj_char,opponent_side_obj_char
@@ -8594,7 +8590,7 @@ function state_gate_game_scene_char_LP_from_5K(
         if (self_side_obj_char["direction_input"] ~= 4 and self_side_obj_char["direction_input"] ~= 6) and
         test_input_sys_press(self_side_input["Launcher"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5Launcher(
                 self_side_obj_char,opponent_side_obj_char
@@ -8608,7 +8604,7 @@ function state_gate_game_scene_char_LP_from_5K(
         -- _6dash_dash_cancel
         if test_input_sys_press(self_side_input["dash"]) and self_side_obj_char["f"] < 13 then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] =
             load_game_scene_anim_char_TRM_6dash_dash_cancel(self_side_obj_char)
@@ -8777,7 +8773,7 @@ function state_gate_game_scene_char_LP_from_cS(
         if (self_side_obj_char["direction_input"] == 6 or self_side_obj_char["direction_input"] == 3) and
         test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6P(
                 self_side_obj_char,opponent_side_obj_char
@@ -8792,7 +8788,7 @@ function state_gate_game_scene_char_LP_from_cS(
         if (self_side_obj_char["direction_input"] == 6 or self_side_obj_char["direction_input"] == 3) and
         test_input_sys_press(self_side_input["K"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6K(
                 self_side_obj_char,opponent_side_obj_char
@@ -8808,7 +8804,7 @@ function state_gate_game_scene_char_LP_from_cS(
             self_side_input["S"]
         ) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2S(
                 self_side_obj_char,opponent_side_obj_char
@@ -8822,7 +8818,7 @@ function state_gate_game_scene_char_LP_from_cS(
         -- _6S
         if self_side_obj_char["direction_input"] == 6 and test_input_sys_press(self_side_input["S"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_6S(
                 self_side_obj_char,opponent_side_obj_char
@@ -8836,7 +8832,7 @@ function state_gate_game_scene_char_LP_from_cS(
         -- _fS
         if test_input_sys_press(self_side_input["S"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_fS(
                 self_side_obj_char,opponent_side_obj_char
@@ -8851,7 +8847,7 @@ function state_gate_game_scene_char_LP_from_cS(
         if common_game_scene_check_crouch_direction(self_side_obj_char) and
         test_input_sys_press(self_side_input["Launcher"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_2Launcher(
                 self_side_obj_char,opponent_side_obj_char
@@ -8866,7 +8862,7 @@ function state_gate_game_scene_char_LP_from_cS(
         if (self_side_obj_char["direction_input"] ~= 4 and self_side_obj_char["direction_input"] ~= 6) and 
         test_input_sys_press(self_side_input["Launcher"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5Launcher(
                 self_side_obj_char,opponent_side_obj_char
@@ -8880,7 +8876,7 @@ function state_gate_game_scene_char_LP_from_cS(
         -- _6dash_dash_cancel
         if test_input_sys_press(self_side_input["dash"]) and self_side_obj_char["f"] < 13 then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] =
             load_game_scene_anim_char_TRM_6dash_dash_cancel(self_side_obj_char)
@@ -9123,7 +9119,7 @@ function state_gate_game_scene_char_LP_from_j5P(
     -- _7_8_9_jump_air_to_stand_idle
     if collision_test_char_on_ground(self_side_obj_char) and self_side_obj_char["velocity"][2] > 0.0 then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air_to_stand_idle(self_side_obj_char)
@@ -9143,7 +9139,7 @@ function state_gate_game_scene_char_LP_from_j5P(
         -- _j5P
         if self_side_obj_char["y"] < -240 and test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5P(
                 self_side_obj_char,opponent_side_obj_char
@@ -9172,7 +9168,7 @@ function state_gate_game_scene_char_LP_from_j5P(
         -- _j5K
         if self_side_obj_char["y"] < -240 and test_input_sys_press(self_side_input["K"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5K(
                 self_side_obj_char,opponent_side_obj_char
@@ -9186,7 +9182,7 @@ function state_gate_game_scene_char_LP_from_j5P(
         -- _j5S
         if self_side_obj_char["y"] < -240 and test_input_sys_press(self_side_input["S"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5S(
                 self_side_obj_char,opponent_side_obj_char
@@ -9236,7 +9232,7 @@ function state_gate_game_scene_char_LP_from_j2K(
     -- _7_8_9_jump_air_to_stand_idle
     if collision_test_char_on_ground(self_side_obj_char) and self_side_obj_char["velocity"][2] > 0.0 then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air_to_stand_idle(self_side_obj_char)
@@ -9256,7 +9252,7 @@ function state_gate_game_scene_char_LP_from_j2K(
         -- _j5S
         if test_input_sys_press(self_side_input["S"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5S(
                 self_side_obj_char,opponent_side_obj_char
@@ -9286,7 +9282,7 @@ function state_gate_game_scene_char_LP_from_j2K(
         -- _j5P
         if self_side_obj_char["y"] < -240 and test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5P(
                 self_side_obj_char,opponent_side_obj_char
@@ -9313,7 +9309,7 @@ function state_gate_game_scene_char_LP_from_j2K(
         -- _j5K
         if self_side_obj_char["y"] < -240 and test_input_sys_press(self_side_input["K"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5K(
                 self_side_obj_char,opponent_side_obj_char
@@ -9327,7 +9323,7 @@ function state_gate_game_scene_char_LP_from_j2K(
         -- _j5S
         if self_side_obj_char["y"] < -240 and test_input_sys_press(self_side_input["S"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5S(
                 self_side_obj_char,opponent_side_obj_char
@@ -9377,7 +9373,7 @@ function state_gate_game_scene_char_LP_from_j5K(
     -- _7_8_9_jump_air_to_stand_idle
     if collision_test_char_on_ground(self_side_obj_char) and self_side_obj_char["velocity"][2] > 0.0 then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air_to_stand_idle(self_side_obj_char)
@@ -9397,7 +9393,7 @@ function state_gate_game_scene_char_LP_from_j5K(
         -- _j5S
         if self_side_obj_char["y"] < -240 and test_input_sys_press(self_side_input["S"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5S(
                 self_side_obj_char,opponent_side_obj_char
@@ -9413,7 +9409,7 @@ function state_gate_game_scene_char_LP_from_j5K(
         -- _j5P
         if self_side_obj_char["y"] < -240 and test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5P(
                 self_side_obj_char,opponent_side_obj_char
@@ -9440,7 +9436,7 @@ function state_gate_game_scene_char_LP_from_j5K(
         -- _j5S
         if self_side_obj_char["y"] < -240 and test_input_sys_press(self_side_input["S"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5S(
                 self_side_obj_char,opponent_side_obj_char
@@ -9490,7 +9486,7 @@ function state_gate_game_scene_char_LP_from_j5S(
     -- _7_8_9_jump_air_to_stand_idle
     if collision_test_char_on_ground(self_side_obj_char) and self_side_obj_char["velocity"][2] > 0.0 then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air_to_stand_idle(self_side_obj_char)
@@ -9526,7 +9522,7 @@ function state_gate_game_scene_char_LP_from_j5S(
         -- _j5P
         if self_side_obj_char["y"] < -240 and test_input_sys_press(self_side_input["P"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5P(
                 self_side_obj_char,opponent_side_obj_char
@@ -9553,7 +9549,7 @@ function state_gate_game_scene_char_LP_from_j5S(
         -- _j5K
         if self_side_obj_char["y"] < -240 and test_input_sys_press(self_side_input["K"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-                self_side_obj_char[5] = -self_side_obj_char[5]
+                self_side_obj_char["sx"] = -self_side_obj_char["sx"]
             end
             self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_j5K(
                 self_side_obj_char,opponent_side_obj_char
@@ -9603,7 +9599,7 @@ function state_gate_game_scene_char_LP_from_j4_6Launcher(
     -- _7_8_9_jump_air_to_stand_idle
     if collision_test_char_on_ground(self_side_obj_char) and self_side_obj_char["velocity"][2] > 0.0 then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air_to_stand_idle(self_side_obj_char)
@@ -9669,7 +9665,7 @@ function state_gate_game_scene_char_LP_from_j5Launcher(
     -- _7_8_9_jump_air_to_stand_idle
     if collision_test_char_on_ground(self_side_obj_char) and self_side_obj_char["velocity"][2] > 0.0 then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-            self_side_obj_char[5] = -self_side_obj_char[5]
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
         end
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air_to_stand_idle(self_side_obj_char)
@@ -10058,14 +10054,17 @@ end
 function draw_game_scene_char_LP_logic_graphic_pos_sync()
     local obj = nil
     local obj_char = obj_char_game_scene_char_LP
+    -- 数字字段 [1..8] 只是绘制缓存: [5]/[6] 每帧从逻辑字段派生
+    obj_char[5] = obj_char["sx"]
+    obj_char[6] = obj_char["sy"]
     local oroboros_ease_current = obj_char["shot_sys_oroboros_ease_current"]
     local shot_offset_amount = obj_char["shot_sys_oroboros_offset_amount"]
-    local shot_r = obj_char["shot_sys_oroboros_aim_r"]*obj_char[5]
+    local shot_r = obj_char["shot_sys_oroboros_aim_r"]*obj_char["sx"]
     local dx = -15
     local dy = -50
     local rot_dx = nil
     local rot_dy = nil
-    if obj_char[5] > 0 then
+    if obj_char["sx"] > 0 then
         shot_r = math.min(shot_r,0.42)
         shot_r = math.max(shot_r,-0.8)
     else
@@ -10078,16 +10077,16 @@ function draw_game_scene_char_LP_logic_graphic_pos_sync()
     obj[1] = oroboros_ease_current[1] + oroboros_ease_current[3]*(dx - math.cos(shot_r)*shot_offset_amount*0.5)
     obj[2] = oroboros_ease_current[2] + oroboros_ease_current[4]*(dy - math.sin(shot_r)*shot_offset_amount*0.5)
     obj[3] = obj_char[3]
-    obj[5] = obj_char[5]
-    obj[6] = obj_char[6]
+    obj[5] = obj_char["sx"]
+    obj[6] = obj_char["sy"]
     obj[7] = obj_char[7]
     -- character
     obj_char[1] =
         obj_char["x"] + obj_char["hurtstop_wiggle_current_x"] -
-        obj_char[5]*obj_char["anchor_pos"][1]
+        obj_char["sx"]*obj_char["anchor_pos"][1]
     obj_char[2] =
         obj_char["y"] + obj_char["hurtstop_wiggle_current_y"] -
-        obj_char[6]*obj_char["anchor_pos"][2]
+        obj_char["sy"]*obj_char["anchor_pos"][2]
     -- shot_sys_oroboros_mid
     obj = obj_char["shot_sys_oroboros_mid"]
     dx = -80
@@ -10097,8 +10096,8 @@ function draw_game_scene_char_LP_logic_graphic_pos_sync()
     obj[1] = oroboros_ease_current[1] + rot_dx
     obj[2] = oroboros_ease_current[2] + rot_dy
     obj[3] = obj_char[3]
-    obj[5] = obj_char[5]
-    obj[6] = obj_char[6]
+    obj[5] = obj_char["sx"]
+    obj[6] = obj_char["sy"]
     obj[7] = shot_r
     -- shot_sys_oroboros_front
     obj = obj_char["shot_sys_oroboros_front"]
@@ -10107,8 +10106,8 @@ function draw_game_scene_char_LP_logic_graphic_pos_sync()
     obj[1] = oroboros_ease_current[1] + oroboros_ease_current[3]*(dx - math.cos(shot_r)*shot_offset_amount*0.7)
     obj[2] = oroboros_ease_current[2] + oroboros_ease_current[4]*(dy - math.sin(shot_r)*shot_offset_amount*0.7)
     obj[3] = obj_char[3]
-    obj[5] = obj_char[5]
-    obj[6] = obj_char[6]
+    obj[5] = obj_char["sx"]
+    obj[6] = obj_char["sy"]
     obj[7] = obj_char[7]
 end
 function draw_game_scene_char_LP()
@@ -10232,9 +10231,9 @@ function draw_game_scene_char_LP_pushbox()
     local color = DEBUG_BOX_COLOR_YELLOW
     local draw_box = {
         obj_char["x"] + (obj_char["pushbox"][1] - obj_char["pushbox"][3]/2)*
-        obj_char[5],
+        obj_char["sx"],
         obj_char["y"] + obj_char["pushbox"][2] - obj_char["pushbox"][4]/2,
-        obj_char[3],obj_char[5],1
+        obj_char[3],obj_char["sx"],1
     }
     draw_box["w"] = obj_char["pushbox"][3]
     draw_box["h"] = obj_char["pushbox"][4]
@@ -10244,9 +10243,9 @@ function draw_game_scene_char_LP_pushbox()
         local current_pushbox = current_projectile["pushbox"]
         if current_pushbox then
             local draw_box = {
-                current_projectile["x"] + (current_pushbox[1] - current_pushbox[3]/2)*current_projectile[5],
+                current_projectile["x"] + (current_pushbox[1] - current_pushbox[3]/2)*current_projectile["sx"],
                 current_projectile["y"] + current_pushbox[2] - current_pushbox[4]/2,
-                current_projectile[3],current_projectile[5],1
+                current_projectile[3],current_projectile["sx"],1
             }
             draw_box["w"] = current_hurtbox[3]
             draw_box["h"] = current_hurtbox[4]
@@ -10258,9 +10257,9 @@ function draw_game_scene_char_LP_pushbox()
         local current_pushbox = current_projectile["pushbox"]
         if current_pushbox then
             local draw_box = {
-                current_projectile["x"] + (current_pushbox[1] - current_pushbox[3]/2)*current_projectile[5],
+                current_projectile["x"] + (current_pushbox[1] - current_pushbox[3]/2)*current_projectile["sx"],
                 current_projectile["y"] + current_pushbox[2] - current_pushbox[4]/2,
-                current_projectile[3],current_projectile[5],1
+                current_projectile[3],current_projectile["sx"],1
             }
             draw_box["w"] = current_hurtbox[3]
             draw_box["h"] = current_hurtbox[4]
@@ -10279,9 +10278,9 @@ function draw_game_scene_char_LP_hurtbox()
     for i = 1,#obj_char["hurtbox_table"] do
         local current_hurtbox = obj_char["hurtbox_table"][i]
         local draw_box = {
-            obj_char["x"] + (current_hurtbox[1] - current_hurtbox[3]/2)*obj_char[5],
+            obj_char["x"] + (current_hurtbox[1] - current_hurtbox[3]/2)*obj_char["sx"],
             obj_char["y"] + current_hurtbox[2] - current_hurtbox[4]/2,
-            obj_char[3],obj_char[5],1
+            obj_char[3],obj_char["sx"],1
         }
         draw_box["w"] = current_hurtbox[3]
         draw_box["h"] = current_hurtbox[4]
@@ -10294,9 +10293,9 @@ function draw_game_scene_char_LP_hurtbox()
                 local current_hurtbox = current_projectile["hurtbox_table"][j]
                 if current_hurtbox then
                     local draw_box = {
-                        current_projectile["x"] + (current_hurtbox[1] - current_hurtbox[3]/2)*current_projectile[5],
+                        current_projectile["x"] + (current_hurtbox[1] - current_hurtbox[3]/2)*current_projectile["sx"],
                         current_projectile["y"] + current_hurtbox[2] - current_hurtbox[4]/2,
-                        current_projectile[3],current_projectile[5],1
+                        current_projectile[3],current_projectile["sx"],1
                     }
                     draw_box["w"] = current_hurtbox[3]
                     draw_box["h"] = current_hurtbox[4]
@@ -10312,9 +10311,9 @@ function draw_game_scene_char_LP_hurtbox()
                 local current_hurtbox = current_projectile["hurtbox_table"][j]
                 if current_hurtbox then
                     local draw_box = {
-                        current_projectile["x"] + (current_hurtbox[1] - current_hurtbox[3]/2)*current_projectile[5],
+                        current_projectile["x"] + (current_hurtbox[1] - current_hurtbox[3]/2)*current_projectile["sx"],
                         current_projectile["y"] + current_hurtbox[2] - current_hurtbox[4]/2,
-                        current_projectile[3],current_projectile[5],1
+                        current_projectile[3],current_projectile["sx"],1
                     }
                     draw_box["w"] = current_hurtbox[3]
                     draw_box["h"] = current_hurtbox[4]
@@ -10335,9 +10334,9 @@ function draw_game_scene_char_LP_hitbox()
     for i = 1,#obj_char["hitbox_table"] do
         local current_hitbox = obj_char["hitbox_table"][i]
         local draw_box = {
-            obj_char["x"] + (current_hitbox[1] - current_hitbox[3]/2)*obj_char[5],
+            obj_char["x"] + (current_hitbox[1] - current_hitbox[3]/2)*obj_char["sx"],
             obj_char["y"] + current_hitbox[2] - current_hitbox[4]/2,
-            obj_char[3],obj_char[5],1
+            obj_char[3],obj_char["sx"],1
         }
         draw_box["w"] = current_hitbox[3]
         draw_box["h"] = current_hitbox[4]
@@ -10350,9 +10349,9 @@ function draw_game_scene_char_LP_hitbox()
                 local current_hitbox = current_projectile["hitbox_table"][j]
                 if current_hitbox then
                     local draw_box = {
-                        current_projectile["x"] + (current_hitbox[1] - current_hitbox[3]/2)*current_projectile[5],
+                        current_projectile["x"] + (current_hitbox[1] - current_hitbox[3]/2)*current_projectile["sx"],
                         current_projectile["y"] + current_hitbox[2] - current_hitbox[4]/2,
-                        current_projectile[3],current_projectile[5],1
+                        current_projectile[3],current_projectile["sx"],1
                     }
                     draw_box["w"] = current_hitbox[3]
                     draw_box["h"] = current_hitbox[4]
@@ -10368,9 +10367,9 @@ function draw_game_scene_char_LP_hitbox()
                 local current_hitbox = current_projectile["hitbox_table"][j]
                 if current_hitbox then
                     local draw_box = {
-                        current_projectile["x"] + (current_hitbox[1] - current_hitbox[3]/2)*current_projectile[5],
+                        current_projectile["x"] + (current_hitbox[1] - current_hitbox[3]/2)*current_projectile["sx"],
                         current_projectile["y"] + current_hitbox[2] - current_hitbox[4]/2,
-                        current_projectile[3],current_projectile[5],1
+                        current_projectile[3],current_projectile["sx"],1
                     }
                     draw_box["w"] = current_hitbox[3]
                     draw_box["h"] = current_hitbox[4]
@@ -10385,9 +10384,9 @@ function draw_game_scene_char_LP_hitbox()
             local current_hitbox = current_projectile["hitbox_table"][j]
             if current_hitbox then
                 local draw_box = {
-                    current_projectile["x"] + (current_hitbox[1] - current_hitbox[3]/2)*current_projectile[5],
+                    current_projectile["x"] + (current_hitbox[1] - current_hitbox[3]/2)*current_projectile["sx"],
                     current_projectile["y"] + current_hitbox[2] - current_hitbox[4]/2,
-                    current_projectile[3],current_projectile[5],1
+                    current_projectile[3],current_projectile["sx"],1
                 }
                 draw_box["w"] = current_hitbox[3]
                 draw_box["h"] = current_hitbox[4]
@@ -10804,8 +10803,6 @@ function update_game_scene_char_LP_countdown()
     update_game_scene_char_LP_risk_gauge_update_pause_countdown()
     update_game_scene_char_LP_wallstick_gauge_update_pause_countdown()
     update_game_scene_char_LP_shot_sys_curse_countdown()
-    -- basic_prop_cache
-    for i = 1,8 do
-        obj_char_game_scene_char_LP["basic_prop_cache"][i] = obj_char_game_scene_char_LP[i]
-    end
+    -- basic_prop_cache: 缓存上一帧逻辑朝向, 动画帧用它检测是否转身
+    obj_char_game_scene_char_LP["basic_prop_cache"]["sx"] = obj_char_game_scene_char_LP["sx"]
 end

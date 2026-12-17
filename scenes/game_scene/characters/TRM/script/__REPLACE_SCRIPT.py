@@ -32,6 +32,7 @@ def replace_content(line: str) -> str:
     # 5) 己方定义行的 obj[5] / x 翻转（此时己方已是 obj_char_game_scene_char_RP）
     line = line.replace('obj_char_game_scene_char_RP = {0,0,0,1,1,1,0,0}','obj_char_game_scene_char_RP = {0,0,0,1,-1,1,0,0}')
     line = line.replace('obj_char_game_scene_char_RP["x"] = -320','obj_char_game_scene_char_RP["x"] = 320')
+    line = line.replace('obj_char_game_scene_char_RP["sx"] = 1','obj_char_game_scene_char_RP["sx"] = -1')
     return line
 
 

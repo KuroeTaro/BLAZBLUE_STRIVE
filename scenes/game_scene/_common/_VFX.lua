@@ -5,12 +5,12 @@ function insert_VFX_game_scene_char_burst_front(obj_char)
     local x_offset = 1050
     local y_offset = 1435
     obj_VFX["life"] = 10
-    obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
-    obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
+    obj_VFX[1] = obj_char["x"] - obj_char["sx"]*x_offset
+    obj_VFX[2] = obj_char["y"] - obj_char["sy"]*y_offset
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 0.5
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -35,8 +35,8 @@ function insert_VFX_game_scene_char_burst_front(obj_char)
     end
     -- 每帧跟随角色刷新位置
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
-        obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
+        obj_VFX[1] = obj_char["x"] - obj_char["sx"]*x_offset
+        obj_VFX[2] = obj_char["y"] - obj_char["sy"]*y_offset
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
@@ -63,12 +63,12 @@ function insert_VFX_game_scene_char_burst_back(obj_char)
         y_offset = 820
     end
     obj_VFX["life"] = 32
-    obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
-    obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
+    obj_VFX[1] = obj_char["x"] - obj_char["sx"]*x_offset
+    obj_VFX[2] = obj_char["y"] - obj_char["sy"]*y_offset
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -98,8 +98,8 @@ function insert_VFX_game_scene_char_burst_back(obj_char)
         else
             y_offset = 820
         end
-        obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
-        obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
+        obj_VFX[1] = obj_char["x"] - obj_char["sx"]*x_offset
+        obj_VFX[2] = obj_char["y"] - obj_char["sy"]*y_offset
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
@@ -127,8 +127,8 @@ function insert_VFX_game_scene_char_overdrive_badge(obj_char)
     obj_VFX["life"] = 70
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 0
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX["scale_anim"] = 1
     obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
@@ -149,7 +149,7 @@ function insert_VFX_game_scene_char_overdrive_badge(obj_char)
     -- 之后的镜头推拉由 draw_3d_point_to_2D 每帧重新投影
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"]
-        obj_VFX[2] = obj_char["y"] - obj_char[6]*(obj_VFX["y_offset"] - 500)
+        obj_VFX[2] = obj_char["y"] - obj_char["sy"]*(obj_VFX["y_offset"] - 500)
         obj_VFX[3] = obj_char[3]
         obj_VFX["draw_sync"] = function() end
     end
@@ -185,8 +185,8 @@ function insert_VFX_game_scene_char_overdrive_badge_partical(obj_char)
     obj_VFX["life"] = 70
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
@@ -211,7 +211,7 @@ function insert_VFX_game_scene_char_overdrive_badge_partical(obj_char)
     end
     obj_VFX["draw_sync"] = function()
         obj_VFX[1] = obj_char["x"]
-        obj_VFX[2] = obj_char["y"] - obj_char[6]*(obj_VFX["y_offset"] - 500)
+        obj_VFX[2] = obj_char["y"] - obj_char["sy"]*(obj_VFX["y_offset"] - 500)
         obj_VFX[3] = obj_char[3]
         obj_VFX["draw_sync"] = function() end
     end
@@ -235,12 +235,12 @@ function insert_VFX_game_scene_char_overdrive_airflow(obj_char)
         obj_VFX["y_offset"] = 775
     end
     obj_VFX["life"] = 35
-    obj_VFX[1] = obj_char["x"] - obj_char[5]*(860)
-    obj_VFX[2] = obj_char["y"] - obj_char[6]*obj_VFX["y_offset"]
+    obj_VFX[1] = obj_char["x"] - obj_char["sx"]*(860)
+    obj_VFX[2] = obj_char["y"] - obj_char["sy"]*obj_VFX["y_offset"]
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]*2
-    obj_VFX[6] = obj_char[6]*2
+    obj_VFX[5] = obj_char["sx"]*2
+    obj_VFX[6] = obj_char["sy"]*2
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
@@ -261,11 +261,11 @@ function insert_VFX_game_scene_char_overdrive_airflow(obj_char)
         else
             obj_VFX["y_offset"] = 775
         end
-        obj_VFX[1] = obj_char["x"] - obj_char[5]*(860)
-        obj_VFX[2] = obj_char["y"] - obj_char[6]*obj_VFX["y_offset"]
+        obj_VFX[1] = obj_char["x"] - obj_char["sx"]*(860)
+        obj_VFX[2] = obj_char["y"] - obj_char["sy"]*obj_VFX["y_offset"]
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]*2
-        obj_VFX[6] = obj_char[6]*2
+        obj_VFX[5] = obj_char["sx"]*2
+        obj_VFX[6] = obj_char["sy"]*2
         obj_VFX[7] = obj_char[7]
         obj_VFX["draw_sync"] = function() end
     end
@@ -367,12 +367,12 @@ function insert_VFX_game_scene_char_RC_badge(obj_char,image_sprite_sheet,scale,c
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     obj_VFX["life"] = 30
-    obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
-    obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
+    obj_VFX[1] = obj_char["x"] - obj_char["sx"]*x_offset
+    obj_VFX[2] = obj_char["y"] - obj_char["sy"]*y_offset
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]*scale
-    obj_VFX[6] = obj_char[6]*scale
+    obj_VFX[5] = obj_char["sx"]*scale
+    obj_VFX[6] = obj_char["sy"]*scale
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -400,8 +400,8 @@ function insert_VFX_game_scene_char_RC_badge(obj_char,image_sprite_sheet,scale,c
         else
             y_offset = 600*scale + 280
         end
-        obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
-        obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
+        obj_VFX[1] = obj_char["x"] - obj_char["sx"]*x_offset
+        obj_VFX[2] = obj_char["y"] - obj_char["sy"]*y_offset
         obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
@@ -429,12 +429,12 @@ function insert_VFX_game_scene_char_RC_blast(obj_char,opacity,scale,color)
         y_offset = 540*scale + 280
     end
     obj_VFX["life"] = 32
-    obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
-    obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
+    obj_VFX[1] = obj_char["x"] - obj_char["sx"]*x_offset
+    obj_VFX[2] = obj_char["y"] - obj_char["sy"]*y_offset
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = opacity
-    obj_VFX[5] = obj_char[5]*scale
-    obj_VFX[6] = obj_char[6]*scale
+    obj_VFX[5] = obj_char["sx"]*scale
+    obj_VFX[6] = obj_char["sy"]*scale
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -464,8 +464,8 @@ function insert_VFX_game_scene_char_RC_blast(obj_char,opacity,scale,color)
         else
             y_offset = 540*scale + 280
         end
-        obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
-        obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
+        obj_VFX[1] = obj_char["x"] - obj_char["sx"]*x_offset
+        obj_VFX[2] = obj_char["y"] - obj_char["sy"]*y_offset
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
@@ -492,12 +492,12 @@ function insert_VFX_game_scene_char_RC_partical(obj_char,color)
         obj_VFX["y_offset"] = 850
     end
     obj_VFX["life"] = 40
-    obj_VFX[1] = obj_char["x"] - obj_char[5]*(600)
-    obj_VFX[2] = obj_char["y"] - obj_char[6]*(obj_VFX["y_offset"])
+    obj_VFX[1] = obj_char["x"] - obj_char["sx"]*(600)
+    obj_VFX[2] = obj_char["y"] - obj_char["sy"]*(obj_VFX["y_offset"])
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
@@ -515,11 +515,11 @@ function insert_VFX_game_scene_char_RC_partical(obj_char,color)
         else
             obj_VFX["y_offset"] = 850
         end
-        obj_VFX[1] = obj_char["x"] - obj_char[5]*(600)
-        obj_VFX[2] = obj_char["y"] - obj_char[6]*(obj_VFX["y_offset"])
+        obj_VFX[1] = obj_char["x"] - obj_char["sx"]*(600)
+        obj_VFX[2] = obj_char["y"] - obj_char["sy"]*(obj_VFX["y_offset"])
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         obj_VFX[7] = obj_char[7]
         obj_VFX["draw_sync"] = function() end
     end
@@ -584,12 +584,12 @@ function insert_VFX_game_scene_char_UA(obj_char,layer,x_offset,y_offset)
         VFX_insert_table = "VFX_common_back_table"
     end
     obj_VFX["life"] = 40
-    obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
-    obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
+    obj_VFX[1] = obj_char["x"] - obj_char["sx"]*x_offset
+    obj_VFX[2] = obj_char["y"] - obj_char["sy"]*y_offset
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]*1.5
-    obj_VFX[6] = obj_char[6]*1.5
+    obj_VFX[5] = obj_char["sx"]*1.5
+    obj_VFX[6] = obj_char["sy"]*1.5
     obj_VFX[7] = obj_char[7]
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
@@ -602,11 +602,11 @@ function insert_VFX_game_scene_char_UA(obj_char,layer,x_offset,y_offset)
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] - obj_char[5]*x_offset
-        obj_VFX[2] = obj_char["y"] - obj_char[6]*y_offset
+        obj_VFX[1] = obj_char["x"] - obj_char["sx"]*x_offset
+        obj_VFX[2] = obj_char["y"] - obj_char["sy"]*y_offset
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]*1.5
-        obj_VFX[6] = obj_char[6]*1.5
+        obj_VFX[5] = obj_char["sx"]*1.5
+        obj_VFX[6] = obj_char["sy"]*1.5
         obj_VFX[7] = obj_char[7]
         obj_VFX["draw_sync"] = function() end
     end
@@ -637,7 +637,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver0(active_op_side_obj_
     local active_op_negative_side = active_op_hit_VFX_insert_function_argument[8]
     local active_op_center_x = active_op_x
     local active_op_center_y = active_op_y
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
     local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 220*active_op_sx
     local center_dy = 0
     if not active_op_fix_pos then
@@ -653,12 +653,12 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver0(active_op_side_obj_
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
     passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 11
-    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
-    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
+    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x)
+    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y)
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -688,7 +688,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver0(active_op_side_obj_
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
-        local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+        local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
         local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 220*active_op_sx
         local center_dy = 0
         if not active_op_fix_pos then
@@ -699,11 +699,11 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver0(active_op_side_obj_
             end
         end
         active_op_center_y = active_op_center_y + center_dy
-        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
-        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
+        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x)
+        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y)
         obj_VFX[3] = active_op_side_obj_char[3]
-        obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-        obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+        obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+        obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
         obj_VFX[7] = active_op_center_r
         obj_VFX["draw_sync"] = function() end
     end
@@ -735,7 +735,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
     local active_op_negative_side = active_op_hit_VFX_insert_function_argument[8]
     local active_op_center_x = active_op_x
     local active_op_center_y = active_op_y
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
     local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
     local center_dy = 0
     if not active_op_fix_pos then
@@ -751,12 +751,12 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
     passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 21
-    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
-    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
+    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x)
+    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y)
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity*0.75
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -788,7 +788,7 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
-        local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+        local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
         local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
         local center_dy = 0
         if not active_op_fix_pos then
@@ -799,11 +799,11 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
             end
         end
         active_op_center_y = active_op_center_y + center_dy
-        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
-        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
+        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x)
+        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y)
         obj_VFX[3] = active_op_side_obj_char[3]
-        obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-        obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+        obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+        obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
         obj_VFX[7] = active_op_center_r
         obj_VFX["draw_sync"] = function() end
     end
@@ -823,17 +823,17 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local active_op_center_x = active_op_x
     local active_op_center_y = active_op_y
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
     local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
     local center_dy = 0
     local active_op_sub_dx = -50*active_op_sx
     local active_op_sub_dy = -200*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char[6]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char[6]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
     if not active_op_fix_pos then
         if active_op_negative_side then
             active_op_center_x = math.max(-center_dx,active_op_x)
@@ -843,12 +843,12 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
     end
     active_op_center_y = active_op_center_y + center_dy
     obj_VFX["life"] = 16
-    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x) + active_op_rot_dx
-    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y) + active_op_rot_dy
+    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x) + active_op_rot_dx
+    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y) + active_op_rot_dy
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -884,17 +884,17 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
-        local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+        local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
         local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
         local center_dy = 0
         local active_op_sub_dx = -50*active_op_sx
         local active_op_sub_dy = -200*active_op_sy
         local active_op_rot_dx =
-            active_op_sub_dx*active_op_side_obj_char[5]*math.cos(active_op_center_r) -
-            active_op_sub_dy*active_op_side_obj_char[6]*math.sin(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
         local active_op_rot_dy =
-            active_op_sub_dx*active_op_side_obj_char[5]*math.sin(active_op_center_r) +
-            active_op_sub_dy*active_op_side_obj_char[6]*math.cos(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
         if not active_op_fix_pos then
             if active_op_negative_side then
                 active_op_center_x = math.max(-center_dx,active_op_x)
@@ -903,11 +903,11 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
             end
         end
         active_op_center_y = active_op_center_y + center_dy
-        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x) + active_op_rot_dx
-        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y) + active_op_rot_dy
+        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x) + active_op_rot_dx
+        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y) + active_op_rot_dy
         obj_VFX[3] = active_op_side_obj_char[3]
-        obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-        obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+        obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+        obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
         obj_VFX[7] = active_op_center_r
         obj_VFX["draw_sync"] = function() end
     end
@@ -940,7 +940,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver0(active_op_s
     local active_op_negative_side = active_op_hit_counter_VFX_insert_function_argument[8]
     local active_op_center_x = active_op_x
     local active_op_center_y = active_op_y
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
     local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 185*active_op_sx
     local center_dy = 0
     if not active_op_fix_pos then
@@ -956,12 +956,12 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver0(active_op_s
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
     passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 13
-    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
-    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
+    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x)
+    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y)
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -999,7 +999,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver0(active_op_s
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
-        local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+        local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
         local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 185*active_op_sx
         local center_dy = 0
         if not active_op_fix_pos then
@@ -1010,11 +1010,11 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver0(active_op_s
             end
         end
         active_op_center_y = active_op_center_y + center_dy
-        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
-        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
+        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x)
+        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y)
         obj_VFX[3] = active_op_side_obj_char[3]
-        obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-        obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+        obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+        obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
         obj_VFX[7] = active_op_center_r
         obj_VFX["draw_sync"] = function() end
     end
@@ -1047,7 +1047,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     local active_op_negative_side = active_op_hit_counter_VFX_insert_function_argument[8]
     local active_op_center_x = active_op_x
     local active_op_center_y = active_op_y
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
     local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
     local center_dy = 0
     if not active_op_fix_pos then
@@ -1063,12 +1063,12 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
     passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 21
-    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
-    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
+    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x)
+    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y)
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity*0.85
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1100,7 +1100,7 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
-        local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+        local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
         local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 220*active_op_sx
         local center_dy = 0
         if not active_op_fix_pos then
@@ -1111,11 +1111,11 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
             end
         end
         active_op_center_y = active_op_center_y + center_dy
-        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
-        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
+        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x)
+        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y)
         obj_VFX[3] = active_op_side_obj_char[3]
-        obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-        obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+        obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+        obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
         obj_VFX[7] = active_op_center_r
         obj_VFX["draw_sync"] = function() end
     end
@@ -1135,17 +1135,17 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local active_op_center_x = active_op_x
     local active_op_center_y = active_op_y
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
     local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
     local center_dy = 0
     local active_op_sub_dx = -50*active_op_sx
     local active_op_sub_dy = -200*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char[6]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char[6]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
     if not active_op_fix_pos then
         if active_op_negative_side then
             active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1155,12 +1155,12 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     end
     active_op_center_y = active_op_center_y + center_dy
     obj_VFX["life"] = 16
-    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x) + active_op_rot_dx
-    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y) + active_op_rot_dy
+    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x) + active_op_rot_dx
+    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y) + active_op_rot_dy
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1196,17 +1196,17 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
-        local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+        local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
         local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
         local center_dy = 0
         local active_op_sub_dx = -50*active_op_sx
         local active_op_sub_dy = -200*active_op_sy
         local active_op_rot_dx =
-            active_op_sub_dx*active_op_side_obj_char[5]*math.cos(active_op_center_r) -
-            active_op_sub_dy*active_op_side_obj_char[6]*math.sin(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
         local active_op_rot_dy =
-            active_op_sub_dx*active_op_side_obj_char[5]*math.sin(active_op_center_r) +
-            active_op_sub_dy*active_op_side_obj_char[6]*math.cos(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
         if not active_op_fix_pos then
             if active_op_negative_side then
                 active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1215,11 +1215,11 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
             end
         end
         active_op_center_y = active_op_center_y + center_dy
-        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x) + active_op_rot_dx
-        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y) + active_op_rot_dy
+        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x) + active_op_rot_dx
+        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y) + active_op_rot_dy
         obj_VFX[3] = active_op_side_obj_char[3]
-        obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-        obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+        obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+        obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
         obj_VFX[7] = active_op_center_r
         obj_VFX["draw_sync"] = function() end
     end
@@ -1239,17 +1239,17 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local active_op_center_x = active_op_x
     local active_op_center_y = active_op_y
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
     local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
     local center_dy = 0
     local active_op_sub_dx = 45*active_op_sx
     local active_op_sub_dy = 30*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char[6]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char[6]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
     if not active_op_fix_pos then
         if active_op_negative_side then
             active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1259,12 +1259,12 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     end
     active_op_center_y = active_op_center_y + center_dy
     obj_VFX["life"] = 5
-    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x) + active_op_rot_dx
-    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y) + active_op_rot_dy
+    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x) + active_op_rot_dx
+    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y) + active_op_rot_dy
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity*0.65
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1291,17 +1291,17 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
-        local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+        local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
         local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
         local center_dy = 0
         local active_op_sub_dx = 45*active_op_sx
         local active_op_sub_dy = 30*active_op_sy
         local active_op_rot_dx =
-            active_op_sub_dx*active_op_side_obj_char[5]*math.cos(active_op_center_r) -
-            active_op_sub_dy*active_op_side_obj_char[6]*math.sin(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
         local active_op_rot_dy =
-            active_op_sub_dx*active_op_side_obj_char[5]*math.sin(active_op_center_r) +
-            active_op_sub_dy*active_op_side_obj_char[6]*math.cos(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
         if not active_op_fix_pos then
             if active_op_negative_side then
                 active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1310,11 +1310,11 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
             end
         end
         active_op_center_y = active_op_center_y + center_dy
-        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x) + active_op_rot_dx
-        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y) + active_op_rot_dy
+        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x) + active_op_rot_dx
+        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y) + active_op_rot_dy
         obj_VFX[3] = active_op_side_obj_char[3]
-        obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-        obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+        obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+        obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
         obj_VFX[7] = active_op_center_r
         obj_VFX["draw_sync"] = function() end
     end
@@ -1386,7 +1386,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver0(active_op_sid
     local active_op_negative_side = active_op_hit_block_VFX_insert_function_argument[8]
     local active_op_center_x = active_op_x
     local active_op_center_y = active_op_y
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
     local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 220*active_op_sx
     local center_dy = 0
     if not active_op_fix_pos then
@@ -1402,12 +1402,12 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver0(active_op_sid
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
     passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 11
-    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
-    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
+    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x)
+    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y)
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1437,7 +1437,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver0(active_op_sid
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
-        local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+        local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
         local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 220*active_op_sx
         local center_dy = 0
         if not active_op_fix_pos then
@@ -1448,11 +1448,11 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver0(active_op_sid
             end
         end
         active_op_center_y = active_op_center_y + center_dy
-        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
-        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
+        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x)
+        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y)
         obj_VFX[3] = active_op_side_obj_char[3]
-        obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-        obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+        obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+        obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
         obj_VFX[7] = active_op_center_r
         obj_VFX["draw_sync"] = function() end
     end
@@ -1485,7 +1485,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
     local active_op_negative_side = active_op_hit_block_VFX_insert_function_argument[8]
     local active_op_center_x = active_op_x
     local active_op_center_y = active_op_y
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
     local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
     local center_dy = 0
     if not active_op_fix_pos then
@@ -1501,12 +1501,12 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
     passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 21
-    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
-    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
+    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x)
+    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y)
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity*0.75
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1538,7 +1538,7 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
-        local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+        local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
         local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
         local center_dy = 0
         if not active_op_fix_pos then
@@ -1549,11 +1549,11 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
             end
         end
         active_op_center_y = active_op_center_y + center_dy
-        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x)
-        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y)
+        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x)
+        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y)
         obj_VFX[3] = active_op_side_obj_char[3]
-        obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-        obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+        obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+        obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
         obj_VFX[7] = active_op_center_r
         obj_VFX["draw_sync"] = function() end
     end
@@ -1573,17 +1573,17 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local active_op_center_x = active_op_x
     local active_op_center_y = active_op_y
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
     local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
     local center_dy = 0
     local active_op_sub_dx = -50*active_op_sx
     local active_op_sub_dy = -200*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char[6]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char[6]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
     if not active_op_fix_pos then
         if active_op_negative_side then
             active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1593,12 +1593,12 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
     end
     active_op_center_y = active_op_center_y + center_dy
     obj_VFX["life"] = 16
-    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x) + active_op_rot_dx
-    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y) + active_op_rot_dy
+    obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x) + active_op_rot_dx
+    obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y) + active_op_rot_dy
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1634,17 +1634,17 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
     obj_VFX["draw_sync"] = function()
         local active_op_center_x = active_op_x
         local active_op_center_y = active_op_y
-        local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+        local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
         local center_dx = math.abs(passive_op_side_obj_char["x"] - active_op_side_obj_char["x"]) - 310*active_op_sx
         local center_dy = 0
         local active_op_sub_dx = -50*active_op_sx
         local active_op_sub_dy = -200*active_op_sy
         local active_op_rot_dx =
-            active_op_sub_dx*active_op_side_obj_char[5]*math.cos(active_op_center_r) -
-            active_op_sub_dy*active_op_side_obj_char[6]*math.sin(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
         local active_op_rot_dy =
-            active_op_sub_dx*active_op_side_obj_char[5]*math.sin(active_op_center_r) +
-            active_op_sub_dy*active_op_side_obj_char[6]*math.cos(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
         if not active_op_fix_pos then
             if active_op_negative_side then
                 active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1653,11 +1653,11 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
             end
         end
         active_op_center_y = active_op_center_y + center_dy
-        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(active_op_center_x) + active_op_rot_dx
-        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(active_op_center_y) + active_op_rot_dy
+        obj_VFX[1] = active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(active_op_center_x) + active_op_rot_dx
+        obj_VFX[2] = active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(active_op_center_y) + active_op_rot_dy
         obj_VFX[3] = active_op_side_obj_char[3]
-        obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-        obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+        obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+        obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
         obj_VFX[7] = active_op_center_r
         obj_VFX["draw_sync"] = function() end
     end
@@ -1688,9 +1688,9 @@ function insert_VFX_game_scene_char_blast_dynamic_ver0(active_op_side_obj_char,p
     local active_op_r = active_op_hit_VFX_insert_function_argument[6]
     local active_op_fix_pos = active_op_hit_VFX_insert_function_argument[7]
     local active_op_negative_side = active_op_hit_VFX_insert_function_argument[8]
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
-    active_op_center_x = active_op_center_x - 220*active_op_sx*active_op_side_obj_char[5]
-    active_op_center_y = active_op_center_y - 255*active_op_sy*active_op_side_obj_char[6]
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
+    active_op_center_x = active_op_center_x - 220*active_op_sx*active_op_side_obj_char["sx"]
+    active_op_center_y = active_op_center_y - 255*active_op_sy*active_op_side_obj_char["sy"]
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
@@ -1700,8 +1700,8 @@ function insert_VFX_game_scene_char_blast_dynamic_ver0(active_op_side_obj_char,p
     obj_VFX[2] = active_op_center_y
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1757,9 +1757,9 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
     local active_op_r = active_op_hit_VFX_insert_function_argument[6]
     local active_op_fix_pos = active_op_hit_VFX_insert_function_argument[7]
     local active_op_negative_side = active_op_hit_VFX_insert_function_argument[8]
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
-    active_op_center_x = active_op_center_x - 305*active_op_sx*active_op_side_obj_char[5]
-    active_op_center_y = active_op_center_y - 340*active_op_sy*active_op_side_obj_char[6]
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
+    active_op_center_x = active_op_center_x - 305*active_op_sx*active_op_side_obj_char["sx"]
+    active_op_center_y = active_op_center_y - 340*active_op_sy*active_op_side_obj_char["sy"]
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
@@ -1769,8 +1769,8 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
     obj_VFX[2] = active_op_center_y
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity*0.75
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1817,24 +1817,24 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local active_op_center_x = active_op_hit_VFX_dynamic_spawn_pos[1]
     local active_op_center_y = active_op_hit_VFX_dynamic_spawn_pos[2]
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
     local active_op_sub_dx = -50*active_op_sx
     local active_op_sub_dy = -200*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char[6]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char[6]*math.cos(active_op_center_r)
-    active_op_center_x = active_op_center_x - 300*active_op_sx*active_op_side_obj_char[5]
-    active_op_center_y = active_op_center_y - 300*active_op_sy*active_op_side_obj_char[6]
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+    active_op_center_x = active_op_center_x - 300*active_op_sx*active_op_side_obj_char["sx"]
+    active_op_center_y = active_op_center_y - 300*active_op_sy*active_op_side_obj_char["sy"]
     obj_VFX["life"] = 16
     obj_VFX[1] = active_op_center_x + active_op_rot_dx
     obj_VFX[2] = active_op_center_y + active_op_rot_dy
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1896,9 +1896,9 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver0(active_op_side_ob
     local active_op_r = active_op_hit_VFX_insert_function_argument[6]
     local active_op_fix_pos = active_op_hit_VFX_insert_function_argument[7]
     local active_op_negative_side = active_op_hit_VFX_insert_function_argument[8]
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
-    active_op_center_x = active_op_center_x - 180*active_op_sx*active_op_side_obj_char[5]
-    active_op_center_y = active_op_center_y - 470*active_op_sy*active_op_side_obj_char[6]
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
+    active_op_center_x = active_op_center_x - 180*active_op_sx*active_op_side_obj_char["sx"]
+    active_op_center_y = active_op_center_y - 470*active_op_sy*active_op_side_obj_char["sy"]
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
@@ -1908,8 +1908,8 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver0(active_op_side_ob
     obj_VFX[2] = active_op_center_y
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -1973,9 +1973,9 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     local active_op_r = active_op_hit_VFX_insert_function_argument[6]
     local active_op_fix_pos = active_op_hit_VFX_insert_function_argument[7]
     local active_op_negative_side = active_op_hit_VFX_insert_function_argument[8]
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
-    active_op_center_x = active_op_center_x - 180*active_op_sx*active_op_side_obj_char[5]
-    active_op_center_y = active_op_center_y - 470*active_op_sy*active_op_side_obj_char[6]
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
+    active_op_center_x = active_op_center_x - 180*active_op_sx*active_op_side_obj_char["sx"]
+    active_op_center_y = active_op_center_y - 470*active_op_sy*active_op_side_obj_char["sy"]
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
@@ -1985,8 +1985,8 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     obj_VFX[2] = active_op_center_y
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity*0.85
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -2034,18 +2034,18 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     local active_op_sub_dx = -50*active_op_sx
     local active_op_sub_dy = -200*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char[6]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char[6]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
     obj_VFX["life"] = 16
     obj_VFX[1] = active_op_center_x + active_op_rot_dx
     obj_VFX[2] = active_op_center_y + active_op_rot_dy
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -2097,18 +2097,18 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     local active_op_sub_dx = 45*active_op_sx
     local active_op_sub_dy = 30*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char[6]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char[6]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
     obj_VFX["life"] = 5
     obj_VFX[1] = active_op_center_x + active_op_rot_dx
     obj_VFX[2] = active_op_center_y + active_op_rot_dy
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity*0.65
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -2201,9 +2201,9 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver0(active_op_side_obj_
     local active_op_r = active_op_hit_block_VFX_insert_function_argument[6]
     local active_op_fix_pos = active_op_hit_block_VFX_insert_function_argument[7]
     local active_op_negative_side = active_op_hit_block_VFX_insert_function_argument[8]
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
-    active_op_center_x = active_op_center_x - 220*active_op_sx*active_op_side_obj_char[5]
-    active_op_center_y = active_op_center_y - 255*active_op_sy*active_op_side_obj_char[6]
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
+    active_op_center_x = active_op_center_x - 220*active_op_sx*active_op_side_obj_char["sx"]
+    active_op_center_y = active_op_center_y - 255*active_op_sy*active_op_side_obj_char["sy"]
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
@@ -2213,8 +2213,8 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver0(active_op_side_obj_
     obj_VFX[2] = active_op_center_y
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -2271,9 +2271,9 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
     local active_op_r = active_op_hit_block_VFX_insert_function_argument[6]
     local active_op_fix_pos = active_op_hit_block_VFX_insert_function_argument[7]
     local active_op_negative_side = active_op_hit_block_VFX_insert_function_argument[8]
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
-    active_op_center_x = active_op_center_x - 305*active_op_sx*active_op_side_obj_char[5]
-    active_op_center_y = active_op_center_y - 340*active_op_sy*active_op_side_obj_char[6]
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
+    active_op_center_x = active_op_center_x - 305*active_op_sx*active_op_side_obj_char["sx"]
+    active_op_center_y = active_op_center_y - 340*active_op_sy*active_op_side_obj_char["sy"]
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
@@ -2283,8 +2283,8 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
     obj_VFX[2] = active_op_center_y
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity*0.75
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -2331,24 +2331,24 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local active_op_center_x = active_op_hit_VFX_dynamic_spawn_pos[1]
     local active_op_center_y = active_op_hit_VFX_dynamic_spawn_pos[2]
-    local active_op_center_r = active_op_side_obj_char[5]*active_op_r
+    local active_op_center_r = active_op_side_obj_char["sx"]*active_op_r
     local active_op_sub_dx = -50*active_op_sx
     local active_op_sub_dy = -200*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char[6]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char[5]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char[6]*math.cos(active_op_center_r)
-    active_op_center_x = active_op_center_x - 300*active_op_sx*active_op_side_obj_char[5]
-    active_op_center_y = active_op_center_y - 300*active_op_sy*active_op_side_obj_char[6]
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+    active_op_center_x = active_op_center_x - 300*active_op_sx*active_op_side_obj_char["sx"]
+    active_op_center_y = active_op_center_y - 300*active_op_sy*active_op_side_obj_char["sy"]
     obj_VFX["life"] = 16
     obj_VFX[1] = active_op_center_x + active_op_rot_dx
     obj_VFX[2] = active_op_center_y + active_op_rot_dy
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = active_op_opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*active_op_sx
-    obj_VFX[6] = active_op_side_obj_char[6]*active_op_sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*active_op_sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*active_op_sy
     obj_VFX[7] = active_op_center_r
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -2400,54 +2400,54 @@ function insert_VFX_game_scene_char_blast_special(active_op_side_obj_char,passiv
     -- x_y_z_opacity_sx_sy_r_f
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
-    local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
-    local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
+    local x = -active_op_side_obj_char["sx"]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
+    local y = -active_op_side_obj_char["sy"]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
     local dx = -1410
     local dy = -200
     local center_black_offset = {}
     local center_white_offset = {}
-    local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char[5]
+    local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
     local r_table_cache = {
         active_op_r0,
-        active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-        active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-        active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5]
+        active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
     }
     local rot_x_table_cache = {
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[1]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[1]),
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[2]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[2]),
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[3]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[3]),
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[4]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
     }
     local rot_y_table_cache = {
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[1]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[1]),
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[2]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[2]),
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[3]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[3]),
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[4]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
     }
     local obj_x_table = {
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[1],
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[2],
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[3],
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[4]
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[2],
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[3],
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[4]
     }
     local obj_y_table = {
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[1],
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[2],
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[3],
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[4]
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[1],
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[2],
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[3],
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[4]
     }
     local obj_center = {
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x - 500),
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y - 500)
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x - 500),
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y - 500)
     }
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
@@ -2456,16 +2456,16 @@ function insert_VFX_game_scene_char_blast_special(active_op_side_obj_char,passiv
     obj_VFX["life"] = 26
     -- x_y_z_opacity_sx_sy_r_f
     obj_VFX["sub_obj"] = {
-        [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[1],0},
-        [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[2],0},
-        [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[3],0},
-        [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[4],0},
-        [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],0,0}
+        [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[1],0},
+        [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[2],0},
+        [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[3],0},
+        [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[4],0},
+        [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],0,0}
     }
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
@@ -2491,66 +2491,66 @@ function insert_VFX_game_scene_char_blast_special(active_op_side_obj_char,passiv
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
-        local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
+        local x = -active_op_side_obj_char["sx"]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
+        local y = -active_op_side_obj_char["sy"]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
         local dx = -1410
         local dy = -200
         local center_black_offset = {}
         local center_white_offset = {}
-        local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char[5]
+        local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
         local r_table_cache = {
             active_op_r0,
-            active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-            active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-            active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5]
+            active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
         }
         local rot_x_table_cache = {
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[1]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[1]),
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[2]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[2]),
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[3]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[3]),
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[4]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
         }
         local rot_y_table_cache = {
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[1]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[1]),
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[2]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[2]),
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[3]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[3]),
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[4]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
         }
         local obj_x_table = {
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[1],
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[2],
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[3],
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[4]
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[2],
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[3],
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[4]
         }
         local obj_y_table = {
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[1],
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[2],
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[3],
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[4]
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[1],
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[2],
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[3],
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[4]
         }
         local obj_center = {
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x - 500),
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y - 500)
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x - 500),
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y - 500)
         }
         obj_VFX["sub_obj"] = {
-            [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[1],0},
-            [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[2],0},
-            [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[3],0},
-            [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[4],0},
-            [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],0,0}
+            [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[1],0},
+            [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[2],0},
+            [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[3],0},
+            [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[4],0},
+            [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],0,0}
         }
         obj_VFX["draw_sync"] = function() end
     end
@@ -2589,54 +2589,54 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
     -- x_y_z_opacity_sx_sy_r_f
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
-    local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
-    local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
+    local x = -active_op_side_obj_char["sx"]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
+    local y = -active_op_side_obj_char["sy"]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
     local dx = -1410
     local dy = -200
     local center_black_offset = {}
     local center_white_offset = {}
-    local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char[5]
+    local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
     local r_table_cache = {
         active_op_r0,
-        active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-        active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-        active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5]
+        active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
     }
     local rot_x_table_cache = {
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[1]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[1]),
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[2]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[2]),
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[3]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[3]),
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[4]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
     }
     local rot_y_table_cache = {
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[1]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[1]),
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[2]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[2]),
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[3]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[3]),
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[4]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
     }
     local obj_x_table = {
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[1],
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[2],
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[3],
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[4]
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[2],
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[3],
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[4]
     }
     local obj_y_table = {
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[1],
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[2],
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[3],
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[4]
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[1],
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[2],
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[3],
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[4]
     }
     local obj_center = {
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x - 500),
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y - 500)
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x - 500),
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y - 500)
     }
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
@@ -2645,16 +2645,16 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
     obj_VFX["life"] = 26
     -- x_y_z_opacity_sx_sy_r_f
     obj_VFX["sub_obj"] = {
-        [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[1],0},
-        [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[2],0},
-        [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[3],0},
-        [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[4],0},
-        [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],0,0}
+        [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[1],0},
+        [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[2],0},
+        [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[3],0},
+        [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[4],0},
+        [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],0,0}
     }
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
@@ -2680,66 +2680,66 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
-        local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
+        local x = -active_op_side_obj_char["sx"]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
+        local y = -active_op_side_obj_char["sy"]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
         local dx = -1410
         local dy = -200
         local center_black_offset = {}
         local center_white_offset = {}
-        local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char[5]
+        local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
         local r_table_cache = {
             active_op_r0,
-            active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-            active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-            active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5]
+            active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
         }
         local rot_x_table_cache = {
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[1]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[1]),
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[2]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[2]),
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[3]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[3]),
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[4]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
         }
         local rot_y_table_cache = {
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[1]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[1]),
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[2]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[2]),
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[3]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[3]),
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[4]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
         }
         local obj_x_table = {
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[1],
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[2],
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[3],
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[4]
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[2],
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[3],
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[4]
         }
         local obj_y_table = {
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[1],
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[2],
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[3],
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[4]
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[1],
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[2],
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[3],
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[4]
         }
         local obj_center = {
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x - 500),
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y - 500)
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x - 500),
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y - 500)
         }
         obj_VFX["sub_obj"] = {
-            [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[1],0},
-            [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[2],0},
-            [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[3],0},
-            [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[4],0},
-            [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],0,0}
+            [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[1],0},
+            [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[2],0},
+            [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[3],0},
+            [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[4],0},
+            [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],0,0}
         }
         obj_VFX["draw_sync"] = function() end
     end
@@ -2819,54 +2819,54 @@ function insert_VFX_game_scene_char_blast_special_projectile(active_op_side_obj_
     -- x_y_z_opacity_sx_sy_r_f
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
-    local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
-    local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
+    local x = -active_op_side_obj_char["sx"]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
+    local y = -active_op_side_obj_char["sy"]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
     local dx = -1410
     local dy = -200
     local center_black_offset = {}
     local center_white_offset = {}
-    local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char[5]
+    local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
     local r_table_cache = {
         active_op_r0,
-        active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-        active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-        active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5]
+        active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
     }
     local rot_x_table_cache = {
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[1]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[1]),
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[2]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[2]),
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[3]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[3]),
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[4]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
     }
     local rot_y_table_cache = {
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[1]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[1]),
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[2]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[2]),
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[3]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[3]),
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[4]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
     }
     local obj_x_table = {
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[1],
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[2],
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[3],
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[4]
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[2],
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[3],
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[4]
     }
     local obj_y_table = {
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[1],
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[2],
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[3],
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[4]
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[1],
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[2],
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[3],
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[4]
     }
     local obj_center = {
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x - 500),
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y - 500)
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x - 500),
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y - 500)
     }
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
@@ -2875,16 +2875,16 @@ function insert_VFX_game_scene_char_blast_special_projectile(active_op_side_obj_
     obj_VFX["life"] = 37
     -- x_y_z_opacity_sx_sy_r_f
     obj_VFX["sub_obj"] = {
-        [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[1],0},
-        [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[2],0},
-        [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[3],0},
-        [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[4],0},
-        [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],0,0}
+        [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[1],0},
+        [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[2],0},
+        [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[3],0},
+        [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[4],0},
+        [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],0,0}
     }
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
@@ -2910,66 +2910,66 @@ function insert_VFX_game_scene_char_blast_special_projectile(active_op_side_obj_
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
-        local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
+        local x = -active_op_side_obj_char["sx"]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
+        local y = -active_op_side_obj_char["sy"]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
         local dx = -1410
         local dy = -200
         local center_black_offset = {}
         local center_white_offset = {}
-        local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char[5]
+        local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
         local r_table_cache = {
             active_op_r0,
-            active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-            active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-            active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5]
+            active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
         }
         local rot_x_table_cache = {
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[1]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[1]),
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[2]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[2]),
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[3]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[3]),
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[4]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
         }
         local rot_y_table_cache = {
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[1]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[1]),
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[2]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[2]),
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[3]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[3]),
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[4]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
         }
         local obj_x_table = {
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[1],
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[2],
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[3],
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[4]
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[2],
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[3],
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[4]
         }
         local obj_y_table = {
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[1],
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[2],
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[3],
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[4]
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[1],
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[2],
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[3],
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[4]
         }
         local obj_center = {
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x - 500),
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y - 500)
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x - 500),
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y - 500)
         }
         obj_VFX["sub_obj"] = {
-            [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[1],0},
-            [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[2],0},
-            [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[3],0},
-            [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[4],0},
-            [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],0,0}
+            [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[1],0},
+            [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[2],0},
+            [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[3],0},
+            [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[4],0},
+            [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],0,0}
         }
         obj_VFX["draw_sync"] = function() end
     end
@@ -3008,54 +3008,54 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
     -- x_y_z_opacity_sx_sy_r_f
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
-    local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
-    local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
+    local x = -active_op_side_obj_char["sx"]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
+    local y = -active_op_side_obj_char["sy"]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
     local dx = -1410
     local dy = -200
     local center_black_offset = {}
     local center_white_offset = {}
-    local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char[5]
+    local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
     local r_table_cache = {
         active_op_r0,
-        active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-        active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-        active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5]
+        active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
     }
     local rot_x_table_cache = {
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[1]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[1]),
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[2]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[2]),
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[3]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[3]),
-        dx*active_op_side_obj_char[5]*math.cos(r_table_cache[4]) -
-        dy*active_op_side_obj_char[6]*math.sin(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
+        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
     }
     local rot_y_table_cache = {
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[1]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[1]),
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[2]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[2]),
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[3]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[3]),
-        dx*active_op_side_obj_char[5]*math.sin(r_table_cache[4]) +
-        dy*active_op_side_obj_char[6]*math.cos(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
+        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
     }
     local obj_x_table = {
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[1],
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[2],
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[3],
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[4]
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[2],
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[3],
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[4]
     }
     local obj_y_table = {
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[1],
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[2],
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[3],
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[4]
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[1],
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[2],
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[3],
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[4]
     }
     local obj_center = {
-        active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x - 500),
-        active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y - 500)
+        active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x - 500),
+        active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y - 500)
     }
     active_op_side_obj_char["VFX_hit_front_table"] = {}
     active_op_side_obj_char["VFX_hit_back_table"] = {}
@@ -3064,16 +3064,16 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
     obj_VFX["life"] = 37
     -- x_y_z_opacity_sx_sy_r_f
     obj_VFX["sub_obj"] = {
-        [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[1],0},
-        [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[2],0},
-        [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[3],0},
-        [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],r_table_cache[4],0},
-        [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-            active_op_side_obj_char[6],0,0}
+        [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[1],0},
+        [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[2],0},
+        [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[3],0},
+        [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],r_table_cache[4],0},
+        [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+            active_op_side_obj_char["sy"],0,0}
     }
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
@@ -3099,66 +3099,66 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        local x = -active_op_side_obj_char[5]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
-        local y = -active_op_side_obj_char[6]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
+        local x = -active_op_side_obj_char["sx"]*(active_op_side_obj_char["x"] - passive_op_side_obj_char["x"])
+        local y = -active_op_side_obj_char["sy"]*((active_op_side_obj_char["y"] - passive_op_side_obj_char["y"]) + 100)
         local dx = -1410
         local dy = -200
         local center_black_offset = {}
         local center_white_offset = {}
-        local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char[5]
+        local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
         local r_table_cache = {
             active_op_r0,
-            active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-            active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5],
-            active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char[5]
+            active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
         }
         local rot_x_table_cache = {
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[1]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[1]),
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[2]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[2]),
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[3]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[3]),
-            dx*active_op_side_obj_char[5]*math.cos(r_table_cache[4]) -
-            dy*active_op_side_obj_char[6]*math.sin(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
+            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
         }
         local rot_y_table_cache = {
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[1]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[1]),
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[2]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[2]),
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[3]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[3]),
-            dx*active_op_side_obj_char[5]*math.sin(r_table_cache[4]) +
-            dy*active_op_side_obj_char[6]*math.cos(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
+            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
         }
         local obj_x_table = {
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[1],
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[2],
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[3],
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x) + rot_x_table_cache[4]
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[2],
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[3],
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[4]
         }
         local obj_y_table = {
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[1],
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[2],
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[3],
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y) + rot_y_table_cache[4]
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[1],
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[2],
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[3],
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y) + rot_y_table_cache[4]
         }
         local obj_center = {
-            active_op_side_obj_char["x"] + active_op_side_obj_char[5]*(x - 500),
-            active_op_side_obj_char["y"] + active_op_side_obj_char[6]*(y - 500)
+            active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x - 500),
+            active_op_side_obj_char["y"] + active_op_side_obj_char["sy"]*(y - 500)
         }
         obj_VFX["sub_obj"] = {
-            [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[1],0},
-            [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[2],0},
-            [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[3],0},
-            [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],r_table_cache[4],0},
-            [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char[5],
-                active_op_side_obj_char[6],0,0}
+            [1] = {obj_x_table[1],obj_y_table[1],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[1],0},
+            [2] = {obj_x_table[2],obj_y_table[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[2],0},
+            [3] = {obj_x_table[3],obj_y_table[3],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[3],0},
+            [4] = {obj_x_table[4],obj_y_table[4],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],r_table_cache[4],0},
+            [5] = {obj_center[1],obj_center[2],active_op_side_obj_char[3],1,active_op_side_obj_char["sx"],
+                active_op_side_obj_char["sy"],0,0}
         }
         obj_VFX["draw_sync"] = function() end
     end
@@ -3284,12 +3284,12 @@ function insert_VFX_game_scene_char_FD_block(obj_char)
     obj_VFX["impact_alpha"] = 0.0
     obj_VFX["life"] = 42
     -- position
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(anchor[1])
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(anchor[2])
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(anchor[1])
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(anchor[2])
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = 0
     obj_VFX[8] = 0
     obj_VFX["update"] = function()
@@ -3329,11 +3329,11 @@ function insert_VFX_game_scene_char_FD_block(obj_char)
             return
         end
         anchor = anchor_table[obj_char["height"]] or anchor_table["stand"]
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(anchor[1])
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(anchor[2])
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(anchor[1])
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(anchor[2])
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
     end
     obj_VFX["draw"] = function()
         obj_VFX["draw_sync"]()
@@ -3356,12 +3356,12 @@ function insert_VFX_game_scene_char_block_ver0(obj_char)
     obj_char["VFX_hit_front_table"] = {}
     obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 21
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 0.75
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = 0
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
@@ -3388,10 +3388,10 @@ function insert_VFX_game_scene_char_block_ver0(obj_char)
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
@@ -3416,12 +3416,12 @@ function insert_VFX_game_scene_char_block_ver1(obj_char)
     obj_char["VFX_hit_front_table"] = {}
     obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 31
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 0.75
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = 0
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -3441,7 +3441,7 @@ function insert_VFX_game_scene_char_block_ver1(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
     obj_VFX["update"] = function()
         frame_animator(
             obj_VFX,obj_VFX["animation"]
@@ -3449,17 +3449,17 @@ function insert_VFX_game_scene_char_block_ver1(obj_char)
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_block_ver1
         obj_VFX["draw_sync"]()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
@@ -3479,12 +3479,12 @@ function insert_VFX_game_scene_char_block_burst(obj_char)
     obj_char["VFX_hit_front_table"] = {}
     obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 31
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 0.75
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = 0
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -3504,7 +3504,7 @@ function insert_VFX_game_scene_char_block_burst(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
     obj_VFX["update"] = function()
         frame_animator(
             obj_VFX,obj_VFX["animation"]
@@ -3512,17 +3512,17 @@ function insert_VFX_game_scene_char_block_burst(obj_char)
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_block_ver1
         obj_VFX["draw_sync"]()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
@@ -3542,12 +3542,12 @@ function insert_VFX_game_scene_char_block_RC_red(obj_char)
     obj_char["VFX_hit_front_table"] = {}
     obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 18
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 0.75
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = 0
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -3567,7 +3567,7 @@ function insert_VFX_game_scene_char_block_RC_red(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
     obj_VFX["update"] = function()
         frame_animator(
             obj_VFX,obj_VFX["animation"]
@@ -3575,17 +3575,17 @@ function insert_VFX_game_scene_char_block_RC_red(obj_char)
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_block_ver1
         obj_VFX["draw_sync"]()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
@@ -3605,12 +3605,12 @@ function insert_VFX_game_scene_char_block_RC_yellow(obj_char)
     obj_char["VFX_hit_front_table"] = {}
     obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 31
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 0.75
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
     obj_VFX[7] = 0
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -3630,7 +3630,7 @@ function insert_VFX_game_scene_char_block_RC_yellow(obj_char)
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
     )
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
     obj_VFX["update"] = function()
         frame_animator(
             obj_VFX,obj_VFX["animation"]
@@ -3638,17 +3638,17 @@ function insert_VFX_game_scene_char_block_RC_yellow(obj_char)
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
-        obj_VFX[5] = obj_char[5]
-        obj_VFX[6] = obj_char[6]
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
+        obj_VFX[5] = obj_char["sx"]
+        obj_VFX[6] = obj_char["sy"]
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
         local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_block_ver1
         obj_VFX["draw_sync"]()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(active_op_VFX_spawn_anchor[1])
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(active_op_VFX_spawn_anchor[2])
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(active_op_VFX_spawn_anchor[1])
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(active_op_VFX_spawn_anchor[2])
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
@@ -3668,12 +3668,12 @@ function insert_VFX_game_scene_char_throw_tech(active_op_side_obj_char,passive_o
     passive_op_side_obj_char["VFX_hit_front_table"] = {}
     passive_op_side_obj_char["VFX_hit_back_table"] = {}
     obj_VFX["life"] = 20
-    obj_VFX[1] = (active_op_side_obj_char["x"] + passive_op_side_obj_char["x"])/2 + active_op_side_obj_char[5]*(x)
-    obj_VFX[2] = (active_op_side_obj_char["y"] + passive_op_side_obj_char["y"])/2 + active_op_side_obj_char[6]*(y)
+    obj_VFX[1] = (active_op_side_obj_char["x"] + passive_op_side_obj_char["x"])/2 + active_op_side_obj_char["sx"]*(x)
+    obj_VFX[2] = (active_op_side_obj_char["y"] + passive_op_side_obj_char["y"])/2 + active_op_side_obj_char["sy"]*(y)
     obj_VFX[3] = active_op_side_obj_char[3]
     obj_VFX[4] = opacity
-    obj_VFX[5] = active_op_side_obj_char[5]*sx
-    obj_VFX[6] = active_op_side_obj_char[6]*sy
+    obj_VFX[5] = active_op_side_obj_char["sx"]*sx
+    obj_VFX[6] = active_op_side_obj_char["sy"]*sy
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
@@ -3686,11 +3686,11 @@ function insert_VFX_game_scene_char_throw_tech(active_op_side_obj_char,passive_o
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = (active_op_side_obj_char["x"] + passive_op_side_obj_char["x"])/2 + active_op_side_obj_char[5]*(x)
-        obj_VFX[2] = (active_op_side_obj_char["y"] + passive_op_side_obj_char["y"])/2 + active_op_side_obj_char[6]*(y)
+        obj_VFX[1] = (active_op_side_obj_char["x"] + passive_op_side_obj_char["x"])/2 + active_op_side_obj_char["sx"]*(x)
+        obj_VFX[2] = (active_op_side_obj_char["y"] + passive_op_side_obj_char["y"])/2 + active_op_side_obj_char["sy"]*(y)
         obj_VFX[3] = active_op_side_obj_char[3]
-        obj_VFX[5] = active_op_side_obj_char[5]*sx
-        obj_VFX[6] = active_op_side_obj_char[6]*sy
+        obj_VFX[5] = active_op_side_obj_char["sx"]*sx
+        obj_VFX[6] = active_op_side_obj_char["sy"]*sy
         obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
@@ -3712,12 +3712,12 @@ function insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,x,y,opacity,sx,sy,
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     obj_VFX["life"] = 30
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(x - math.random()*150)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x - math.random()*150)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = opacity
-    obj_VFX[5] = obj_char[5]*sx
-    obj_VFX[6] = obj_char[6]*sy
+    obj_VFX[5] = obj_char["sx"]*sx
+    obj_VFX[6] = obj_char["sy"]*sy
     obj_VFX[7] = r
     obj_VFX[8] = math.random(5)
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
@@ -3748,11 +3748,11 @@ function insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,x,y,opacity,sx,sy,
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x-math.random()*150)
-        -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+        -- obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x-math.random()*150)
+        -- obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
         -- obj_VFX[3] = obj_char[3]
-        -- obj_VFX[5] = obj_char[5]*sx
-        -- obj_VFX[6] = obj_char[6]*sy
+        -- obj_VFX[5] = obj_char["sx"]*sx
+        -- obj_VFX[6] = obj_char["sy"]*sy
         -- obj_VFX[8] = math.random(5)
         -- obj_VFX["draw_sync"] = function() end
     end
@@ -3774,12 +3774,12 @@ function insert_VFX_game_scene_stage_smoke_horizontal_shot(
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     obj_VFX["life"] = 75
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = opacity
-    obj_VFX[5] = obj_char[5]*sx
-    obj_VFX[6] = obj_char[6]*sy
+    obj_VFX[5] = obj_char["sx"]*sx
+    obj_VFX[6] = obj_char["sy"]*sy
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
@@ -3792,11 +3792,11 @@ function insert_VFX_game_scene_stage_smoke_horizontal_shot(
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
-        -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+        -- obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x)
+        -- obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
         -- obj_VFX[3] = obj_char[3]
-        -- obj_VFX[5] = obj_char[5]*sx
-        -- obj_VFX[6] = obj_char[6]*sy
+        -- obj_VFX[5] = obj_char["sx"]*sx
+        -- obj_VFX[6] = obj_char["sy"]*sy
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
@@ -3817,12 +3817,12 @@ function insert_VFX_game_scene_stage_smoke_land_blow(
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     obj_VFX["life"] = 63
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = opacity
-    obj_VFX[5] = obj_char[5]*sx
-    obj_VFX[6] = obj_char[6]*sy
+    obj_VFX[5] = obj_char["sx"]*sx
+    obj_VFX[6] = obj_char["sy"]*sy
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
@@ -3835,11 +3835,11 @@ function insert_VFX_game_scene_stage_smoke_land_blow(
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
-        -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+        -- obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x)
+        -- obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
         -- obj_VFX[3] = obj_char[3]
-        -- obj_VFX[5] = obj_char[5]*sx
-        -- obj_VFX[6] = obj_char[6]*sy
+        -- obj_VFX[5] = obj_char["sx"]*sx
+        -- obj_VFX[6] = obj_char["sy"]*sy
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
@@ -3858,12 +3858,12 @@ function insert_VFX_game_scene_stage_smoke_vertical_shot(obj_char,x,y,opacity,sx
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     obj_VFX["life"] = 72
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = opacity
-    obj_VFX[5] = obj_char[5]*sx
-    obj_VFX[6] = obj_char[6]*sy
+    obj_VFX[5] = obj_char["sx"]*sx
+    obj_VFX[6] = obj_char["sy"]*sy
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
@@ -3876,11 +3876,11 @@ function insert_VFX_game_scene_stage_smoke_vertical_shot(obj_char,x,y,opacity,sx
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
-        -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+        -- obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x)
+        -- obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
         -- obj_VFX[3] = obj_char[3]
-        -- obj_VFX[5] = obj_char[5]*sx
-        -- obj_VFX[6] = obj_char[6]*sy
+        -- obj_VFX[5] = obj_char["sx"]*sx
+        -- obj_VFX[6] = obj_char["sy"]*sy
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
@@ -3900,12 +3900,12 @@ function insert_VFX_game_scene_stage_4dash_air_backdash_shockwave(obj_char,x,y,o
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     obj_VFX["life"] = 26
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = opacity
-    obj_VFX[5] = obj_char[5]*sx
-    obj_VFX[6] = obj_char[6]*sy
+    obj_VFX[5] = obj_char["sx"]*sx
+    obj_VFX[6] = obj_char["sy"]*sy
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
@@ -3921,11 +3921,11 @@ function insert_VFX_game_scene_stage_4dash_air_backdash_shockwave(obj_char,x,y,o
         end
     end
     obj_VFX["draw_sync"] = function()
-        -- obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
-        -- obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+        -- obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x)
+        -- obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
         -- obj_VFX[3] = obj_char[3]
-        -- obj_VFX[5] = obj_char[5]*sx
-        -- obj_VFX[6] = obj_char[6]*sy
+        -- obj_VFX[5] = obj_char["sx"]*sx
+        -- obj_VFX[6] = obj_char["sy"]*sy
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
@@ -3944,12 +3944,12 @@ function insert_VFX_game_scene_stage_6dash_air_dash_shockwave(obj_char,x,y,opaci
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     obj_VFX["life"] = 26
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = opacity
-    obj_VFX[5] = obj_char[5]*sx
-    obj_VFX[6] = obj_char[6]*sy
+    obj_VFX[5] = obj_char["sx"]*sx
+    obj_VFX[6] = obj_char["sy"]*sy
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
@@ -3985,12 +3985,12 @@ function insert_VFX_game_scne_stage_dash_cancel_blow(obj_char,x,y,opacity,sx,sy,
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     obj_VFX["life"] = 36
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = opacity
-    obj_VFX[5] = obj_char[5]*sx
-    obj_VFX[6] = obj_char[6]*sy
+    obj_VFX[5] = obj_char["sx"]*sx
+    obj_VFX[6] = obj_char["sy"]*sy
     obj_VFX[7] = r
     obj_VFX[8] = 0
     obj_VFX["f"] = -1
@@ -4003,11 +4003,11 @@ function insert_VFX_game_scne_stage_dash_cancel_blow(obj_char,x,y,opacity,sx,sy,
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x)
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
         obj_VFX[3] = obj_char[3]
-        obj_VFX[5] = obj_char[5]*sx
-        obj_VFX[6] = obj_char[6]*sy
+        obj_VFX[5] = obj_char["sx"]*sx
+        obj_VFX[6] = obj_char["sy"]*sy
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()

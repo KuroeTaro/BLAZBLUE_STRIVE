@@ -6,12 +6,12 @@ function character_function_game_scene_TRM_j2K_strike_hit_function(
     -- velocity
     hit_side_obj_char["velocity"][2] = -5
     if hit_side_obj_char["direction_input"] == 3 then
-        hit_side_obj_char["velocity"][1] = 20*hit_side_obj_char[5]
+        hit_side_obj_char["velocity"][1] = 20*hit_side_obj_char["sx"]
         hit_side_obj_char["velocity"][2] = -10
     elseif hit_side_obj_char["direction_input"] == 1 then
-        hit_side_obj_char["velocity"][1] = 5*hit_side_obj_char[5]
+        hit_side_obj_char["velocity"][1] = 5*hit_side_obj_char["sx"]
     else
-        hit_side_obj_char["velocity"][1] = 10*hit_side_obj_char[5]
+        hit_side_obj_char["velocity"][1] = 10*hit_side_obj_char["sx"]
     end
 end
 function character_function_game_scene_TRM_j2K_strike_hurt_function(
@@ -46,7 +46,7 @@ function character_function_game_scene_TRM_hitstop_air_jump_cancel(
     local down_cache = self_side_input["down"]
     self_side_input["down"] = false
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
     end
     common_game_scene_update_input_sys_direction(self_side_obj_char,opponent_side_obj_char)
     self_side_input["down"] = down_cache
@@ -60,19 +60,19 @@ function character_function_game_scene_TRM_hitstop_air_jump_cancel(
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air(
             self_side_obj_char,"7_jump",{200,470},
-            self_side_obj_char["velocity"][1]*v1 + self_side_obj_char[5]*v2,v3,"air_jump"
+            self_side_obj_char["velocity"][1]*v1 + self_side_obj_char["sx"]*v2,v3,"air_jump"
         )
     elseif self_side_obj_char["direction_input"] == 8 then
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air(
             self_side_obj_char,"8_jump",{350,430},
-            self_side_obj_char["velocity"][1]*v4 + self_side_obj_char[5]*v5,v6,"air_jump"
+            self_side_obj_char["velocity"][1]*v4 + self_side_obj_char["sx"]*v5,v6,"air_jump"
         )
     elseif self_side_obj_char["direction_input"] == 9 then
         self_side_obj_char["character_animation"] =
         load_game_scene_anim_char_TRM_7_8_9_jump_air(
             self_side_obj_char,"9_jump",{320,430},
-            self_side_obj_char["velocity"][1]*v7 + self_side_obj_char[5]*v8,v9,"air_jump"
+            self_side_obj_char["velocity"][1]*v7 + self_side_obj_char["sx"]*v8,v9,"air_jump"
         )
     end
     common_game_scene_update_input_sys_direction(self_side_obj_char,opponent_side_obj_char)
@@ -91,7 +91,7 @@ function character_function_game_scene_TRM_histop_ground_jump_cancel(
     self_side_obj_char["direction_input_cache"],self_side_obj_char["direction_input"] =
     self_side_obj_char["direction_input"],self_side_obj_char["direction_input_cache"]
     if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
-        self_side_obj_char[5] = -self_side_obj_char[5]
+        self_side_obj_char["sx"] = -self_side_obj_char["sx"]
     end
     self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_7_8_9_pre_jump(self_side_obj_char)
     init_character_anim_with(
@@ -200,7 +200,7 @@ function character_function_game_scene_TRM_shot_sys_at_the_ready_aim_r_calculati
     obj_char,oroboros_pos,reticle_pos
 )
     local center_r = math.atan2((reticle_pos[2] - oroboros_pos[2]),(reticle_pos[1] - oroboros_pos[1]))
-    if obj_char[5] < 0 then
+    if obj_char["sx"] < 0 then
         center_r = center_r + 3.1416
     end
     if center_r > 3.1416 then center_r = center_r - 2*3.1416 end
@@ -264,18 +264,18 @@ end
 -- at_the_ready/shot_sys_oroboros_pos_update
 function character_function_game_scene_TRM_shot_sys_at_the_ready_oroboros_pos_init(obj_char)
     obj_char["shot_sys_oroboros_ease_current"] = {
-        obj_char["x"] + obj_char[5]*obj_char["shot_sys_oroboros_anchor_pos"][1],
-        obj_char["y"] + obj_char[6]*obj_char["shot_sys_oroboros_anchor_pos"][2],
-        obj_char[5],
-        obj_char[6]
+        obj_char["x"] + obj_char["sx"]*obj_char["shot_sys_oroboros_anchor_pos"][1],
+        obj_char["y"] + obj_char["sy"]*obj_char["shot_sys_oroboros_anchor_pos"][2],
+        obj_char["sx"],
+        obj_char["sy"]
     }
 end
 function character_function_game_scene_TRM_shot_sys_at_the_ready_oroboros_pos_update(obj_char)
     obj_char["shot_sys_oroboros_ease_target"] = {
-        obj_char["x"] + obj_char[5]*obj_char["shot_sys_oroboros_anchor_pos"][1],
-        obj_char["y"] + obj_char[6]*obj_char["shot_sys_oroboros_anchor_pos"][2],
-        obj_char[5],
-        obj_char[6]
+        obj_char["x"] + obj_char["sx"]*obj_char["shot_sys_oroboros_anchor_pos"][1],
+        obj_char["y"] + obj_char["sy"]*obj_char["shot_sys_oroboros_anchor_pos"][2],
+        obj_char["sx"],
+        obj_char["sy"]
     }
     obj_char["shot_sys_oroboros_ease_current"] = {
         (obj_char["shot_sys_oroboros_ease_target"][1]*2 + obj_char["shot_sys_oroboros_ease_current"][1])/3,

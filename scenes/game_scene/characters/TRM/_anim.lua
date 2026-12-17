@@ -357,7 +357,7 @@ function load_game_scene_anim_char_TRM_4_walk(obj_char)
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     local walk_speed = -7.0
     local function update_horizontal_velocity()
-        obj_char["velocity"] = {obj_char[5]*walk_speed,0}
+        obj_char["velocity"] = {obj_char["sx"]*walk_speed,0}
     end
     res["prop_f"] = "f"
     res["anim_length"] = 85
@@ -374,7 +374,7 @@ function load_game_scene_anim_char_TRM_4_walk(obj_char)
         obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
         obj_char["move_state"] = "none" -- none_startup_active_recovery
         -- state_number
-        obj_char["velocity"] = {obj_char[5]*walk_speed,0}
+        obj_char["velocity"] = {obj_char["sx"]*walk_speed,0}
         obj_char["friction"] = 1
         obj_char["gravity"] = 2.5
         -- enemy_friend_interaction
@@ -527,7 +527,7 @@ function load_game_scene_anim_char_TRM_6_walk(obj_char)
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     local walk_speed = 9.0
     local function update_horizontal_velocity()
-        obj_char["velocity"] = {obj_char[5]*walk_speed,0}
+        obj_char["velocity"] = {obj_char["sx"]*walk_speed,0}
     end
     res["prop_f"] = "f"
     res["anim_length"] = 85
@@ -544,7 +544,7 @@ function load_game_scene_anim_char_TRM_6_walk(obj_char)
         obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
         obj_char["move_state"] = "none" -- none_startup_active_recovery
         -- state_number
-        obj_char["velocity"] = {obj_char[5]*walk_speed,0}
+        obj_char["velocity"] = {obj_char["sx"]*walk_speed,0}
         obj_char["friction"] = 1
         obj_char["gravity"] = 2.5
         -- enemy_friend_interaction
@@ -1027,14 +1027,14 @@ function load_game_scene_anim_char_TRM_7_8_9_pre_jump(obj_char)
         and obj_char["velocity"][1] <= 1.0
         and obj_char["direction_input"] == 9
         then
-            obj_char["velocity"][1] = 25*obj_char[5]
+            obj_char["velocity"][1] = 25*obj_char["sx"]
         end
         if obj_char["direction_input"] == 7 then
             obj_char["velocity"][1] = math.max(7,math.abs(obj_char["velocity"][1]))
-            obj_char["velocity"][1] = -obj_char["velocity"][1]*obj_char[5]
+            obj_char["velocity"][1] = -obj_char["velocity"][1]*obj_char["sx"]
         elseif obj_char["direction_input"] == 9 then
             obj_char["velocity"][1] = math.max(9,math.abs(obj_char["velocity"][1]))
-            obj_char["velocity"][1] = obj_char["velocity"][1]*obj_char[5]
+            obj_char["velocity"][1] = obj_char["velocity"][1]*obj_char["sx"]
         end
         obj_char["velocity_cache"] = {obj_char["velocity"][1],0}
         obj_char["velocity"] = {0,0}
@@ -1120,7 +1120,7 @@ function load_game_scene_anim_char_TRM_4dash_backdash(obj_char)
     local side = obj_char["player_side"]
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     local function update_horizontal_velocity(i)
-        obj_char["velocity"][1] = (-35.0 + i)*obj_char[5]
+        obj_char["velocity"][1] = (-35.0 + i)*obj_char["sx"]
     end
     res["prop_f"] = "f"
     res["anim_length"] = 30
@@ -1139,7 +1139,7 @@ function load_game_scene_anim_char_TRM_4dash_backdash(obj_char)
         obj_char["move_state"] = "recovery" -- none_startup_active_recovery
         obj_char["idle_cancel"] = false
         -- state_number
-        obj_char["velocity"] = {-32.0*obj_char[5],-7.0}
+        obj_char["velocity"] = {-32.0*obj_char["sx"],-7.0}
         obj_char["friction"] = 0
         obj_char["gravity"] = 1.0
         -- enemy_friend_interaction
@@ -1186,7 +1186,7 @@ function load_game_scene_anim_char_TRM_4dash_backdash(obj_char)
     end
     res[11] = function()
         -- state_number
-        obj_char["velocity"][1] = - 6.0*obj_char[5]
+        obj_char["velocity"][1] = - 6.0*obj_char["sx"]
         -- draw_correction
         obj_char[8] = 1
     end
@@ -1307,7 +1307,7 @@ function load_game_scene_anim_char_TRM_4dash_air_backdash(obj_char)
         obj_char["move_state"] = "recovery" -- none_startup_active_recovery
         obj_char["idle_cancel"] = false
         -- state_number
-        obj_char["velocity"][1] = -25*obj_char[5]
+        obj_char["velocity"][1] = -25*obj_char["sx"]
         obj_char["velocity"][2] = obj_char["velocity"][2]*0.6
         obj_char["friction"] = 0
         obj_char["gravity"] = 2.5
@@ -1360,7 +1360,7 @@ function load_game_scene_anim_char_TRM_4dash_air_backdash(obj_char)
         obj_char["move_state"] = "none" -- none_startup_active_recovery
         obj_char["idle_cancel"] = true
         -- state_number
-        obj_char["velocity"][1] = -25*obj_char[5]
+        obj_char["velocity"][1] = -25*obj_char["sx"]
         obj_char["velocity"][2] = 0
         obj_char["gravity"] = 0
         -- input_sys_cache
@@ -1420,7 +1420,7 @@ function load_game_scene_anim_char_TRM_6dash_dash(obj_char)
     local dash_acceleration = 0.4
     local function update_horizontal_velocity()
         obj_char["velocity"] = {
-            obj_char[5]*dash_acceleration + obj_char["velocity"][1],0
+            obj_char["sx"]*dash_acceleration + obj_char["velocity"][1],0
         }
     end
     res["prop_f"] = "f"
@@ -1438,7 +1438,7 @@ function load_game_scene_anim_char_TRM_6dash_dash(obj_char)
         obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
         obj_char["move_state"] = "none" -- none_startup_active_recovery
         -- state_number
-        obj_char["velocity"] = {19.6*obj_char[5],0}
+        obj_char["velocity"] = {19.6*obj_char["sx"],0}
         obj_char["friction"] = 100
         obj_char["gravity"] = 2.5
         -- enemy_friend_interaction
@@ -1588,10 +1588,10 @@ function load_game_scene_anim_char_TRM_6dash_air_dash(obj_char)
     local side = obj_char["player_side"]
     local stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(side)
     local function update_horizontal_velocity(i)
-        obj_char["velocity"][1] = (90 - (i - 12)*6)*obj_char[5]
+        obj_char["velocity"][1] = (90 - (i - 12)*6)*obj_char["sx"]
     end
     local function update_vertical_velocity(i)
-        obj_char["velocity"][1] = (4 + i*0.5)*obj_char[5]
+        obj_char["velocity"][1] = (4 + i*0.5)*obj_char["sx"]
         if obj_char["velocity"][2] > (-obj_char["gravity"]) then
             obj_char["velocity"][2] = 0
             obj_char["gravity"] = 0
@@ -1619,7 +1619,7 @@ function load_game_scene_anim_char_TRM_6dash_air_dash(obj_char)
         obj_char["move_state"] = "recovery" -- none_startup_active_recovery
         obj_char["idle_cancel"] = false
         -- state_number
-        obj_char["velocity"][1] = 4*obj_char[5]
+        obj_char["velocity"][1] = 4*obj_char["sx"]
         obj_char["velocity"][2] = obj_char["velocity"][2]*0.6
         obj_char["friction"] = 0
         obj_char["gravity"] = 2.5
@@ -1714,7 +1714,7 @@ function load_game_scene_anim_char_TRM_6dash_dash_cancel(obj_char)
     local dash_acceleration = 0.625
     local function update_horizontal_velocity()
         obj_char["velocity"] = {
-            obj_char[5]*dash_acceleration + obj_char["velocity"][1],0
+            obj_char["sx"]*dash_acceleration + obj_char["velocity"][1],0
         }
     end
     res["prop_f"] = "f"
@@ -1733,7 +1733,7 @@ function load_game_scene_anim_char_TRM_6dash_dash_cancel(obj_char)
         obj_char["move_state"] = "recovery" -- none_startup_active_recovery
         obj_char["idle_cancel"] = true
         -- state_number
-        obj_char["velocity"] = {21.25*obj_char[5],0}
+        obj_char["velocity"] = {21.25*obj_char["sx"],0}
         obj_char["friction"] = 100
         obj_char["gravity"] = 2.5
         -- enemy_friend_interaction
@@ -2878,7 +2878,7 @@ function load_game_scene_anim_char_TRM_6K(
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hit_side]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
-    local hit_side_velocity_cache = hit_side_obj_char["velocity"][1]*hit_side_obj_char[5]
+    local hit_side_velocity_cache = hit_side_obj_char["velocity"][1]*hit_side_obj_char["sx"]
     res["prop_f"] = "f"
     res["anim_length"] = 44
     res[0] = function()
@@ -2897,7 +2897,7 @@ function load_game_scene_anim_char_TRM_6K(
         if hit_side_velocity_cache < 0 then
             hit_side_velocity_cache = 0
         end
-        hit_side_obj_char["velocity"] = {(hit_side_velocity_cache + 60)*hit_side_obj_char[5],0}
+        hit_side_obj_char["velocity"] = {(hit_side_velocity_cache + 60)*hit_side_obj_char["sx"],0}
         hit_side_obj_char["friction"] = 1
         hit_side_obj_char["gravity"] = 2.5
         -- enemy_friend_interaction
@@ -3020,7 +3020,7 @@ function load_game_scene_anim_char_TRM_6K(
     end
     res[3] = function()
         -- state_number
-        hit_side_obj_char["velocity"] = {hit_side_obj_char[5]*(120 + hit_side_velocity_cache),0}
+        hit_side_obj_char["velocity"] = {hit_side_obj_char["sx"]*(120 + hit_side_velocity_cache),0}
         hit_side_obj_char["friction"] = 1
         -- collide
         hit_side_obj_char["hurtbox_table"] = {{0,-200,190,400}}
@@ -3029,14 +3029,14 @@ function load_game_scene_anim_char_TRM_6K(
     end
     res[8] = function()
         -- state_number
-        hit_side_obj_char["velocity"] = {hit_side_obj_char[5]*(80 + hit_side_velocity_cache),0}
+        hit_side_obj_char["velocity"] = {hit_side_obj_char["sx"]*(80 + hit_side_velocity_cache),0}
         hit_side_obj_char["friction"] = 1
         -- draw_correction
         hit_side_obj_char[8] = 2
     end
     res[12] = function()
         -- state_number
-        hit_side_obj_char["velocity"] = {hit_side_obj_char[5]*(40 + hit_side_velocity_cache),0}
+        hit_side_obj_char["velocity"] = {hit_side_obj_char["sx"]*(40 + hit_side_velocity_cache),0}
         hit_side_obj_char["friction"] = 1
         -- draw_correction
         hit_side_obj_char[8] = 3
@@ -3049,7 +3049,7 @@ function load_game_scene_anim_char_TRM_6K(
         -- state
         hit_side_obj_char["move_state"] = "active" -- none_startup_active_recovery
         -- state_number
-        hit_side_obj_char["velocity"] = {hit_side_obj_char[5]*(20 + hit_side_velocity_cache),0}
+        hit_side_obj_char["velocity"] = {hit_side_obj_char["sx"]*(20 + hit_side_velocity_cache),0}
         hit_side_obj_char["friction"] = 1
         -- enemy_friend_interaction
         hit_side_obj_char["strike_active"] = true
@@ -3126,7 +3126,7 @@ function load_game_scene_anim_char_TRM_6K(
     end
     res[40] = function()
         -- state_number
-        hit_side_obj_char["velocity"] = {hit_side_obj_char[5]*(5),0}
+        hit_side_obj_char["velocity"] = {hit_side_obj_char["sx"]*(5),0}
         hit_side_obj_char["friction"] = 1
         -- collide
         hit_side_obj_char["hurtbox_table"] = {{-5,-215,170,430},{-15,-455,100,50}}
@@ -3137,7 +3137,7 @@ function load_game_scene_anim_char_TRM_6K(
     end
     res[44] = function()
         -- state_number
-        hit_side_obj_char["velocity"] = {hit_side_obj_char[5]*(25),0}
+        hit_side_obj_char["velocity"] = {hit_side_obj_char["sx"]*(25),0}
         hit_side_obj_char["friction"] = 1
         -- animation_end
     end
@@ -3701,7 +3701,7 @@ function load_game_scene_anim_char_TRM_6S(
 )
     local res = {}
     local hit_side = hit_side_obj_char["player_side"]
-    local hit_side_velocity_cache = hit_side_obj_char["velocity"][1]*hit_side_obj_char[5]
+    local hit_side_velocity_cache = hit_side_obj_char["velocity"][1]*hit_side_obj_char["sx"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 59
@@ -3721,7 +3721,7 @@ function load_game_scene_anim_char_TRM_6S(
         if hit_side_velocity_cache < 0 then
             hit_side_velocity_cache = 0
         end
-        hit_side_obj_char["velocity"] = {(hit_side_velocity_cache + 21.5)*hit_side_obj_char[5],0}
+        hit_side_obj_char["velocity"] = {(hit_side_velocity_cache + 21.5)*hit_side_obj_char["sx"],0}
         hit_side_obj_char["friction"] = 50
         hit_side_obj_char["gravity"] = 2.5
         -- enemy_friend_interaction
@@ -4255,7 +4255,7 @@ function load_game_scene_anim_char_TRM_fS(
 )
     local res = {}
     local hit_side = hit_side_obj_char["player_side"]
-    local hit_side_velocity_cache = hit_side_obj_char["velocity"][1]*hit_side_obj_char[5]
+    local hit_side_velocity_cache = hit_side_obj_char["velocity"][1]*hit_side_obj_char["sx"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 40
@@ -4275,7 +4275,7 @@ function load_game_scene_anim_char_TRM_fS(
         if hit_side_velocity_cache < 0 then
             hit_side_velocity_cache = 0
         end
-        hit_side_obj_char["velocity"] = {(hit_side_velocity_cache + 55)*hit_side_obj_char[5],0}
+        hit_side_obj_char["velocity"] = {(hit_side_velocity_cache + 55)*hit_side_obj_char["sx"],0}
         hit_side_obj_char["friction"] = 12
         hit_side_obj_char["gravity"] = 2.5
         -- enemy_friend_interaction
@@ -5185,9 +5185,9 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success_hurt(
     end
     res[27] = function()
         -- state
-        hurt_side_obj_char["x"] = hit_side_obj_char["x"] + hit_side_obj_char[5]*315
+        hurt_side_obj_char["x"] = hit_side_obj_char["x"] + hit_side_obj_char["sx"]*315
         collision_pushbox_stage_relocate_x(hurt_side_obj_char)
-        hit_side_obj_char["x"] = hurt_side_obj_char["x"] + hurt_side_obj_char[5]*315
+        hit_side_obj_char["x"] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*315
         hurt_side_obj_char["y"] = -160
         hurt_side_obj_char["sprite_sheet"] = "0_general_hurt_launched_high"
         hurt_side_obj_char["height"] = "air"
@@ -5321,7 +5321,7 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
     res[0] = function()
         -- state
         -- throw_relocate_x
-        local hit_side_dx = hit_side_obj_char[5]*200
+        local hit_side_dx = hit_side_obj_char["sx"]*200
         if test_input_sys_press_or_hold(hit_side_input["left"]) then
             hit_side_dx = -200
         elseif test_input_sys_press_or_hold(hit_side_input["right"]) then
@@ -5332,7 +5332,7 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
         hit_side_obj_char["x"] = hurt_side_obj_char["x"] - hit_side_dx
         -- facing_currect
         if not common_game_scene_get_character_facing_currect(hit_side_obj_char,hurt_side_obj_char) then
-            hit_side_obj_char[5] = -hit_side_obj_char[5]
+            hit_side_obj_char["sx"] = -hit_side_obj_char["sx"]
         end
         hit_side_obj_char["default_throw_distance"] = 0
         hit_side_obj_char["sprite_sheet"] = "4_6Launcher_success"
@@ -7102,9 +7102,9 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success_hurt(
     end
     res[12] = function()
         -- state
-        hurt_side_obj_char["x"] = hit_side_obj_char["x"] + hit_side_obj_char[5]*265
+        hurt_side_obj_char["x"] = hit_side_obj_char["x"] + hit_side_obj_char["sx"]*265
         collision_pushbox_stage_relocate_x(hurt_side_obj_char)
-        hit_side_obj_char["x"] = hurt_side_obj_char["x"] + hurt_side_obj_char[5]*265
+        hit_side_obj_char["x"] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*265
         hurt_side_obj_char["sprite_sheet"] = "0_general_hurt_launched_low"
         -- collide
         hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data["0_general_hurt_launched_low"][0]
@@ -7137,7 +7137,7 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success_hurt(
         -- state
         hurt_side_obj_char["physics_lock"] = false
         -- state_number
-        hurt_side_obj_char["velocity"] = {hit_side_obj_char[5]*9.25,0}
+        hurt_side_obj_char["velocity"] = {hit_side_obj_char["sx"]*9.25,0}
         -- collide
         hurt_side_obj_char["pushbox_opponent_collision_active"] = true
         hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data["0_general_hurt_launched_low"][1]
@@ -7228,7 +7228,7 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success(
     res[0] = function()
         -- state
         -- throw_relocate_x
-        local hit_side_dx = hit_side_obj_char[5]*200
+        local hit_side_dx = hit_side_obj_char["sx"]*200
         if test_input_sys_press_or_hold(hit_side_input["left"]) then
             hit_side_dx = -200
         elseif test_input_sys_press_or_hold(hit_side_input["right"]) then
@@ -7239,7 +7239,7 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success(
         hit_side_obj_char["x"] = hurt_side_obj_char["x"] - hit_side_dx
         -- facing_currect
         if not common_game_scene_get_character_facing_currect(hit_side_obj_char,hurt_side_obj_char) then
-            hit_side_obj_char[5] = -hit_side_obj_char[5]
+            hit_side_obj_char["sx"] = -hit_side_obj_char["sx"]
         end
         hit_side_obj_char["default_throw_distance"] = 0
         hit_side_obj_char["sprite_sheet"] = "j4_6Launcher_success"
@@ -7951,7 +7951,7 @@ function load_game_scene_anim_char_TRM_6SP_P(
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     local function update_horizontal_velocity(i)
-        hit_side_obj_char["velocity"][1] = (-49.0 + i)*hit_side_obj_char[5]
+        hit_side_obj_char["velocity"][1] = (-49.0 + i)*hit_side_obj_char["sx"]
     end
     res["prop_f"] = "f"
     res["anim_length"] = 37
@@ -8015,7 +8015,7 @@ function load_game_scene_anim_char_TRM_6SP_P(
         hit_side_obj_char["y"] = -185.75
         hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
         -- state_number
-        hit_side_obj_char["velocity"] = {-44.0*hit_side_obj_char[5],-7.0}
+        hit_side_obj_char["velocity"] = {-44.0*hit_side_obj_char["sx"],-7.0}
         hit_side_obj_char["friction"] = 0
         hit_side_obj_char["gravity"] = 1.0
         -- enemy_friend_interaction
@@ -8055,7 +8055,7 @@ function load_game_scene_anim_char_TRM_6SP_P(
     end
     res[15] = function()
         -- state_number
-        hit_side_obj_char["velocity"][1] = -9.0*hit_side_obj_char[5]
+        hit_side_obj_char["velocity"][1] = -9.0*hit_side_obj_char["sx"]
         -- draw_correction
         hit_side_obj_char[8] = 1
     end
@@ -8120,7 +8120,7 @@ function load_game_scene_anim_char_TRM_4SP_K(
     local res = {}
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hit_side]
-    local hit_side_velocity_cache = hit_side_obj_char["velocity"][1]*hit_side_obj_char[5]
+    local hit_side_velocity_cache = hit_side_obj_char["velocity"][1]*hit_side_obj_char["sx"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     res["prop_f"] = "f"
     res["anim_length"] = 40
@@ -8134,7 +8134,7 @@ function load_game_scene_anim_char_TRM_4SP_K(
         hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
         hit_side_obj_char["idle_cancel"] = false
         -- state_number
-        hit_side_obj_char["velocity"] = {(hit_side_velocity_cache + 82.5)*hit_side_obj_char[5],0}
+        hit_side_obj_char["velocity"] = {(hit_side_velocity_cache + 82.5)*hit_side_obj_char["sx"],0}
         hit_side_obj_char["friction"] = 6
         hit_side_obj_char["gravity"] = 2.5
         -- enemy_friend_interaction
@@ -8247,7 +8247,7 @@ function load_game_scene_anim_char_TRM_6SP_K(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     local hit_side_stage_interactive_SFX_table = common_game_scene_get_SFX_stage_interactive(hit_side)
     local function update_horizontal_velocity(i)
-        hit_side_obj_char["velocity"][1] = (-47.0 + i)*hit_side_obj_char[5]
+        hit_side_obj_char["velocity"][1] = (-47.0 + i)*hit_side_obj_char["sx"]
     end
     res["prop_f"] = "f"
     res["anim_length"] = 47
@@ -8312,7 +8312,7 @@ function load_game_scene_anim_char_TRM_6SP_K(
         hit_side_obj_char["y"] = -200
         hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
         -- state_number
-        hit_side_obj_char["velocity"] = {-38.0*hit_side_obj_char[5],-9.5}
+        hit_side_obj_char["velocity"] = {-38.0*hit_side_obj_char["sx"],-9.5}
         hit_side_obj_char["friction"] = 0
         hit_side_obj_char["gravity"] = 1
         -- enemy_friend_interaction
@@ -8354,7 +8354,7 @@ function load_game_scene_anim_char_TRM_6SP_K(
     end
     res[19] = function()
         -- state_number
-        hit_side_obj_char["velocity"][1] = -11.0*hit_side_obj_char[5]
+        hit_side_obj_char["velocity"][1] = -11.0*hit_side_obj_char["sx"]
     end
     res[22] = function()
         -- draw_correction
@@ -9556,7 +9556,7 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_shot(obj_char)
         obj_char["shot_sys_reticle_stage_pos_current"][1] + 160,
         obj_char["shot_sys_reticle_stage_pos_current"][2] + 160
     }
-    local center_r = obj_char[5]*character_function_game_scene_TRM_shot_sys_at_the_ready_aim_r_calculation(
+    local center_r = obj_char["sx"]*character_function_game_scene_TRM_shot_sys_at_the_ready_aim_r_calculation(
         obj_char,oroboros_pos,reticle_pos
     )
     local side = obj_char["player_side"]
@@ -9607,7 +9607,7 @@ function load_game_scene_anim_char_TRM_5H_oroboros_at_the_ready_shot(obj_char)
         -- shot_sys_oroboros
         obj_char["shot_sys_idle_cancel"] = true
         -- update
-        if obj_char[5] ~= obj_char["basic_prop_cache"][5] then
+        if obj_char["sx"] ~= obj_char["basic_prop_cache"]["sx"] then
             update_oroboros_r(obj_char,17)
         end
     end
@@ -9911,7 +9911,7 @@ function load_game_scene_anim_char_TRM_4SP_S_oroboros_at_the_steady_shot(obj_cha
         obj_char["shot_sys_reticle_stage_pos_current"][1] + 160,
         obj_char["shot_sys_reticle_stage_pos_current"][2] + 160
     }
-    local center_r = obj_char[5]*character_function_game_scene_TRM_shot_sys_at_the_ready_aim_r_calculation(
+    local center_r = obj_char["sx"]*character_function_game_scene_TRM_shot_sys_at_the_ready_aim_r_calculation(
         obj_char,oroboros_pos,reticle_pos
     )
     local side = obj_char["player_side"]
@@ -9962,7 +9962,7 @@ function load_game_scene_anim_char_TRM_4SP_S_oroboros_at_the_steady_shot(obj_cha
         -- shot_sys
         obj_char["shot_sys_idle_cancel"] = true
         -- update
-        if obj_char[5] ~= obj_char["basic_prop_cache"][5] then
+        if obj_char["sx"] ~= obj_char["basic_prop_cache"]["sx"] then
             update_oroboros_r(obj_char,17)
         end
     end

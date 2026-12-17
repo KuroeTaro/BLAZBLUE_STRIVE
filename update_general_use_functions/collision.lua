@@ -2,8 +2,8 @@
 -- 所有pushbox 必须在对象的左右中央 下方锚点在0上
 function collision_box_to_real_world_box(obj,box)
     local res = {
-        box[1]*obj[5] + obj["x"],
-        box[2]*obj[6] + obj["y"],
+        box[1]*obj["sx"] + obj["x"],
+        box[2]*obj["sy"] + obj["y"],
         box[3],
         box[4]
     }
@@ -63,10 +63,10 @@ function collision_test_cS_distance_check(
     -- compare_distance
     for i = 1,hurtbox_table_size do
         hurtbox = opponent_side_obj_char["hurtbox_table"][i]
-        hurtbox_front_x = hurtbox[1]*opponent_side_obj_char[5] + opponent_side_obj_char["x"]
+        hurtbox_front_x = hurtbox[1]*opponent_side_obj_char["sx"] + opponent_side_obj_char["x"]
         -- hurtbox_front_x 是hurtbox中心，加减width/2得到前后边界
-        hurtbox_edge_x1 = hurtbox_front_x + (hurtbox[3]/2)*opponent_side_obj_char[5]
-        hurtbox_edge_x2 = hurtbox_front_x - (hurtbox[3]/2)*opponent_side_obj_char[5]
+        hurtbox_edge_x1 = hurtbox_front_x + (hurtbox[3]/2)*opponent_side_obj_char["sx"]
+        hurtbox_edge_x2 = hurtbox_front_x - (hurtbox[3]/2)*opponent_side_obj_char["sx"]
         if math.abs(hurtbox_edge_x1 - self_active_frame_x) <= max_distance or
         math.abs(hurtbox_edge_x2 - self_active_frame_x) <= max_distance then
             return true
@@ -166,26 +166,26 @@ function collision_pushbox_dynamic_normal_aabb_relocate_x(obj_char_LP,obj_char_R
                     stage_collision_fix_RL()
                     return
                 end
-                if obj_char_LP[5] > 0 and obj_char_RP[5] < 0 then
+                if obj_char_LP["sx"] > 0 and obj_char_RP["sx"] < 0 then
                     local mid = (box_L[1] + box_L[3]/2 + box_R[1] - box_R[3]/2)/2
                     obj_char_LP["x"] = mid - box_L[3]/2
                     obj_char_RP["x"] = mid + box_R[3]/2
                     stage_collision_fix_LR()
                     return
-                elseif obj_char_RP[5] > 0 and obj_char_LP[5] < 0 then
+                elseif obj_char_RP["sx"] > 0 and obj_char_LP["sx"] < 0 then
                     local mid = (box_R[1] + box_R[3]/2 + box_L[1] - box_L[3]/2)/2
                     obj_char_LP["x"] = mid + box_L[3]/2
                     obj_char_RP["x"] = mid - box_R[3]/2
                     stage_collision_fix_RL()
                     return
                 end
-                if obj_char_LP[5] > 0 and obj_char_RP[5] > 0 then
+                if obj_char_LP["sx"] > 0 and obj_char_RP["sx"] > 0 then
                     local mid = (box_L[1] + box_L[3]/2 + box_R[1] - box_R[3]/2)/2
                     obj_char_LP["x"] = mid - box_L[3]/2
                     obj_char_RP["x"] = mid + box_R[3]/2
                     stage_collision_fix_LR()
                     return
-                elseif obj_char_RP[5] < 0 and obj_char_LP[5] < 0 then
+                elseif obj_char_RP["sx"] < 0 and obj_char_LP["sx"] < 0 then
                     local mid = (box_R[1] + box_R[3]/2 + box_L[1] - box_L[3]/2)/2
                     obj_char_LP["x"] = mid + box_L[3]/2
                     obj_char_RP["x"] = mid - box_R[3]/2
@@ -216,10 +216,10 @@ function collision_pushbox_dynamic_normal_aabb_relocate_x(obj_char_LP,obj_char_R
                     obj_char_LP["x"] = box_R[1] + box_R[3]/2 + box_L[3]/2
                     return
                 end
-                if obj_char_LP[5] == -1 and obj_char_RP[5] == 1 then
+                if obj_char_LP["sx"] == -1 and obj_char_RP["sx"] == 1 then
                     obj_char_LP["x"] = box_R[1] + box_R[3]/2 + box_L[3]/2
                     return
-                elseif obj_char_RP[5] == -1 and obj_char_LP[5] == 1 then
+                elseif obj_char_RP["sx"] == -1 and obj_char_LP["sx"] == 1 then
                     obj_char_RP["x"] = box_L[1] + box_L[3]/2 + box_R[3]/2
                     return
                 end
@@ -255,10 +255,10 @@ function collision_pushbox_dynamic_normal_aabb_relocate_x(obj_char_LP,obj_char_R
                     obj_char_LP["x"] = box_R[1] - box_R[3]/2 - box_L[3]/2
                     return
                 end
-                if obj_char_LP[5] == -1 and obj_char_RP[5] == 1 then
+                if obj_char_LP["sx"] == -1 and obj_char_RP["sx"] == 1 then
                     obj_char_RP["x"] = box_L[1] - box_L[3]/2 - box_R[3]/2
                     return
-                elseif obj_char_RP[5] == -1 and obj_char_LP[5] == 1 then
+                elseif obj_char_RP["sx"] == -1 and obj_char_LP["sx"] == 1 then
                     obj_char_LP["x"] = box_R[1] - box_R[3]/2 - box_L[3]/2
                     return
                 end

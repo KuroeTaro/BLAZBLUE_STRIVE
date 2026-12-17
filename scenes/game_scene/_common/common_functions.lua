@@ -256,17 +256,17 @@ function common_game_scene_update_input_sys_direction(self_side_obj_char,opponen
     end
     -- 根据 self 与 opponent 的左右位置关系决定是否翻转左右输入
     -- self 在 opponent 右侧(面向左)时翻转
-    if self_side_obj_char[5] == -1 then
+    if self_side_obj_char["sx"] == -1 then
         left,right = right,left
     end
     self_side_obj_char["direction_input"] = 5 + 3*up - 3*down + right*1 - left*1
 end
 -- character_direction
 function common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char)
-    if self_side_obj_char[5] == -1 and self_side_obj_char["x"] < opponent_side_obj_char["x"] then
+    if self_side_obj_char["sx"] == -1 and self_side_obj_char["x"] < opponent_side_obj_char["x"] then
         return false
     end
-    if self_side_obj_char[5] == 1 and self_side_obj_char["x"] > opponent_side_obj_char["x"] then
+    if self_side_obj_char["sx"] == 1 and self_side_obj_char["x"] > opponent_side_obj_char["x"] then
         return false
     end
     return true
@@ -275,7 +275,7 @@ function common_game_scene_get_character_hurt_direction(
     self_side_obj,opponent_side_obj,hurt_horizontal_velocity
 )
     local dx = opponent_side_obj["x"] - self_side_obj["x"]
-    if dx == 0 then return self_side_obj[5]*hurt_horizontal_velocity end
+    if dx == 0 then return self_side_obj["sx"]*hurt_horizontal_velocity end
     return hurt_horizontal_velocity*(dx)/math.abs(dx)
 end
 function common_game_scene_check_block_direction(obj_char)
@@ -444,7 +444,7 @@ function common_game_scene_strike_hurt_function(hit_side_obj_char,hurt_side_obj_
     CHARACTER_VISUAL_FRONT = hit_side_obj_char["player_side"]
     -- change_character_face
     if not common_game_scene_get_character_facing_currect(hurt_side_obj_char,hit_side_obj_char) then
-        hurt_side_obj_char[5] = -hurt_side_obj_char[5]
+        hurt_side_obj_char["sx"] = -hurt_side_obj_char["sx"]
     end
     -- state
     hurt_side_obj_char["physics_lock"] = true
@@ -751,7 +751,7 @@ function common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_
     CHARACTER_VISUAL_FRONT = hit_side_obj_char["player_side"]
     -- change_character_face
     if not common_game_scene_get_character_facing_currect(hurt_side_obj_char,hit_side_obj_char) then
-        hurt_side_obj_char[5] = -hurt_side_obj_char[5]
+        hurt_side_obj_char["sx"] = -hurt_side_obj_char["sx"]
     end
     -- state
     hurt_side_obj_char["physics_lock"] = true
@@ -1030,7 +1030,7 @@ function common_game_scene_projectile_RC_red_yellow_hurt_function(
     CHARACTER_VISUAL_FRONT = hit_side_obj_char["player_side"]
     -- change_character_face
     if not common_game_scene_get_character_facing_currect(hurt_side_obj_char,hit_side_obj_char) then
-        hurt_side_obj_char[5] = -hurt_side_obj_char[5]
+        hurt_side_obj_char["sx"] = -hurt_side_obj_char["sx"]
     end
     -- state
     hurt_side_obj_char["physics_lock"] = false
@@ -1218,7 +1218,7 @@ function common_game_scene_throw_hit_function(hit_side_obj_char,hurt_side_obj_ch
     CHARACTER_VISUAL_FRONT = hurt_side
     -- change_character_face
     if not common_game_scene_get_character_facing_currect(hit_side_obj_char,hurt_side_obj_char) then
-        hit_side_obj_char[5] = -hit_side_obj_char[5]
+        hit_side_obj_char["sx"] = -hit_side_obj_char["sx"]
     end
     -- state
     hit_side_obj_char["physics_lock"] = true
@@ -1253,7 +1253,7 @@ function common_game_scene_throw_hurt_function(hit_side_obj_char,hurt_side_obj_c
     local collision_ground_height_offset = nil
     -- change_character_face
     if not common_game_scene_get_character_facing_currect(hurt_side_obj_char,hit_side_obj_char) then
-        hurt_side_obj_char[5] = -hurt_side_obj_char[5]
+        hurt_side_obj_char["sx"] = -hurt_side_obj_char["sx"]
     end
     -- state
     hurt_side_obj_char[8] = 4
@@ -1296,9 +1296,9 @@ function common_game_scene_throw_hurt_function(hit_side_obj_char,hurt_side_obj_c
     hurt_side_obj_char["hitbox_table"] = {}
     hurt_side_obj_char["hurtbox_table"] = {}
     hurt_side_obj_char["collision_ground_height_offset"] = collision_ground_height_offset
-    hit_side_obj_char["x"] = hurt_side_obj_char["x"] + hurt_side_obj_char[5]*160
+    hit_side_obj_char["x"] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*160
     collision_pushbox_stage_relocate_x(hit_side_obj_char)
-    hurt_side_obj_char["x"] = hit_side_obj_char["x"] + hit_side_obj_char[5]*160
+    hurt_side_obj_char["x"] = hit_side_obj_char["x"] + hit_side_obj_char["sx"]*160
 end
 function common_game_scene_hurt_animation_oscillator_obj_8(obj_char,option_0,option_1)
     if obj_char[8] == option_0 then
@@ -1649,7 +1649,7 @@ function common_game_scene_char_apply_hurt_velocity(
     fix_direction
 )
     hurt_horizontal_velocity = fix_direction
-    and hit_side_obj_char[5]*hurt_horizontal_velocity*hurt_side_obj_char["horizontal_velocity_correction"]
+    and hit_side_obj_char["sx"]*hurt_horizontal_velocity*hurt_side_obj_char["horizontal_velocity_correction"]
     or common_game_scene_get_character_hurt_direction(
         hit_side_obj_char,hurt_side_obj_char,hurt_horizontal_velocity
     )*hurt_side_obj_char["horizontal_velocity_correction"]
@@ -1674,7 +1674,7 @@ function common_game_scene_char_apply_knockdown_velocity(
     hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction
 )
     hurt_horizontal_velocity =
-    hurt_side_obj_char[5]*hurt_horizontal_velocity*hurt_side_obj_char["horizontal_velocity_correction"]
+    hurt_side_obj_char["sx"]*hurt_horizontal_velocity*hurt_side_obj_char["horizontal_velocity_correction"]
     hurt_side_obj_char["friction"] = hurt_horizontal_friction
     hurt_side_obj_char["gravity"] = hurt_vertical_gravity*hurt_side_obj_char["gravity_correction"]
     hurt_side_obj_char["velocity"] = {hurt_horizontal_velocity,hurt_vertical_velocity}
@@ -2150,9 +2150,9 @@ function common_game_scene_init_chars_trainning()
     DEBUG_TRAINNING_SPAWN_ARRAY[DEBUG_TRAINNING_SPAWN_POS][DEBUG_TRAINNING_SPAWN_SIDE][1]
     obj_char_game_scene_char_RP["x"] =
     DEBUG_TRAINNING_SPAWN_ARRAY[DEBUG_TRAINNING_SPAWN_POS][DEBUG_TRAINNING_SPAWN_SIDE][2]
-    obj_char_game_scene_char_LP[5] =
+    obj_char_game_scene_char_LP["sx"] =
     DEBUG_TRAINNING_SPAWN_ARRAY[DEBUG_TRAINNING_SPAWN_POS][DEBUG_TRAINNING_SPAWN_SIDE][3]
-    obj_char_game_scene_char_RP[5] =
+    obj_char_game_scene_char_RP["sx"] =
     DEBUG_TRAINNING_SPAWN_ARRAY[DEBUG_TRAINNING_SPAWN_POS][DEBUG_TRAINNING_SPAWN_SIDE][4]
     obj_char_game_scene_char_LP["brightness"] = -0.05
     obj_char_game_scene_char_LP["brightness_const"] = -0.05

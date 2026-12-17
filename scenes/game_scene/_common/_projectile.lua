@@ -109,6 +109,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
     obj_projectile["life"] = 30
     obj_projectile["x"] = hit_side_obj_char["x"]
     obj_projectile["y"] = hit_side_obj_char["y"]
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     obj_projectile["velocity"] = {hit_side_obj_char["velocity"][1],hit_side_obj_char["velocity"][2]}
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
@@ -274,6 +276,7 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
         end
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+        obj_projectile["sx"] = hit_side_obj_char["sx"]
         character_animator(
             obj_projectile,obj_projectile["projectile_animation"]
         )
@@ -283,12 +286,14 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
     obj_projectile["update_sub_frame"] = function()
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+        obj_projectile["sx"] = hit_side_obj_char["sx"]
     end
     -- draw
     obj_projectile["draw"] = function()
-        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
+        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+        obj_projectile[6] = obj_projectile["sy"]
+        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char["sx"]*600
         obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
@@ -306,9 +311,9 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
     end
     obj_projectile["x"] = hit_side_obj_char["x"]
     obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
+    obj_projectile["sx"] = hit_side_obj_char["sx"]
+    obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*600
     obj_projectile[2] = obj_projectile["y"] - 600
-    obj_projectile[5] = hit_side_obj_char[5]
     -- insert_projectile
     table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
 end
@@ -775,6 +780,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
     obj_projectile["life"] = 30
     obj_projectile["x"] = hit_side_obj_char["x"]
     obj_projectile["y"] = hit_side_obj_char["y"]
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     obj_projectile["velocity"] = {hit_side_obj_char["velocity"][1],hit_side_obj_char["velocity"][2]}
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
@@ -810,6 +817,7 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
         end
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+        obj_projectile["sx"] = hit_side_obj_char["sx"]
         character_animator(
             obj_projectile,obj_projectile["projectile_animation"]
         )
@@ -819,12 +827,14 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
     obj_projectile["update_sub_frame"] = function()
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+        obj_projectile["sx"] = hit_side_obj_char["sx"]
     end
     -- draw
     obj_projectile["draw"] = function()
-        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
+        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+        obj_projectile[6] = obj_projectile["sy"]
+        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char["sx"]*600
         obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
@@ -842,9 +852,9 @@ function insert_projectile_game_scene_char_common_RC_shockwave_blue(hit_side_obj
     end
     obj_projectile["x"] = hit_side_obj_char["x"]
     obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
+    obj_projectile["sx"] = hit_side_obj_char["sx"]
+    obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*600
     obj_projectile[2] = obj_projectile["y"] - 600
-    obj_projectile[5] = hit_side_obj_char[5]
     -- insert_projectile
     table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
 end
@@ -868,6 +878,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
     obj_projectile["life"] = 30
     obj_projectile["x"] = hit_side_obj_char["x"]
     obj_projectile["y"] = hit_side_obj_char["y"]
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     obj_projectile["velocity"] = {hit_side_obj_char["velocity"][1],hit_side_obj_char["velocity"][2]}
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
@@ -903,6 +915,7 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
         end
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+        obj_projectile["sx"] = hit_side_obj_char["sx"]
         character_animator(
             obj_projectile,obj_projectile["projectile_animation"]
         )
@@ -912,12 +925,14 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
     obj_projectile["update_sub_frame"] = function()
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+        obj_projectile["sx"] = hit_side_obj_char["sx"]
     end
     -- draw
     obj_projectile["draw"] = function()
-        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
+        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+        obj_projectile[6] = obj_projectile["sy"]
+        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char["sx"]*600
         obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
@@ -935,9 +950,9 @@ function insert_projectile_game_scene_char_common_RC_shockwave_purple(hit_side_o
     end
     obj_projectile["x"] = hit_side_obj_char["x"]
     obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
+    obj_projectile["sx"] = hit_side_obj_char["sx"]
+    obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*600
     obj_projectile[2] = obj_projectile["y"] - 600
-    obj_projectile[5] = hit_side_obj_char[5]
     -- insert_projectile
     table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
 end
@@ -972,6 +987,8 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
     obj_projectile["life"] = 30
     obj_projectile["x"] = hit_side_obj_char["x"]
     obj_projectile["y"] = hit_side_obj_char["y"]
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     obj_projectile["velocity"] = {hit_side_obj_char["velocity"][1],hit_side_obj_char["velocity"][2]}
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
@@ -1117,6 +1134,7 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
         end
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+        obj_projectile["sx"] = hit_side_obj_char["sx"]
         character_animator(
             obj_projectile,obj_projectile["projectile_animation"]
         )
@@ -1126,12 +1144,14 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
     obj_projectile["update_sub_frame"] = function()
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+        obj_projectile["sx"] = hit_side_obj_char["sx"]
     end
     -- draw
     obj_projectile["draw"] = function()
-        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
+        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+        obj_projectile[6] = obj_projectile["sy"]
+        obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char["sx"]*600
         obj_projectile[2] = obj_projectile["y"] - 600
-        obj_projectile[5] = hit_side_obj_char[5]
         image_sprite_sheet["sprite_batch"]:clear()
         draw_3d_image_sprite_batch(
             obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
@@ -1149,9 +1169,9 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
     end
     obj_projectile["x"] = hit_side_obj_char["x"]
     obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
-    obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char[5]*600
+    obj_projectile["sx"] = hit_side_obj_char["sx"]
+    obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*600
     obj_projectile[2] = obj_projectile["y"] - 600
-    obj_projectile[5] = hit_side_obj_char[5]
     -- insert_projectile
     table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
 end
@@ -1661,6 +1681,8 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
     obj_projectile["life"] = 24
     obj_projectile["x"] = hit_side_obj_char["x"]
     obj_projectile["y"] = hit_side_obj_char["y"]
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     obj_projectile["velocity"] = {hit_side_obj_char["velocity"][1],hit_side_obj_char["velocity"][2]}
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
@@ -1790,6 +1812,7 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
         end
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+        obj_projectile["sx"] = hit_side_obj_char["sx"]
         character_animator(
             obj_projectile,obj_projectile["projectile_animation"]
         )
@@ -1799,13 +1822,15 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
     obj_projectile["update_sub_frame"] = function()
         obj_projectile["x"] = hit_side_obj_char["x"]
         obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+        obj_projectile["sx"] = hit_side_obj_char["sx"]
     end
     -- draw
     obj_projectile["draw"] = function()
+        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+        obj_projectile[6] = obj_projectile["sy"]
         -- [1][2] 直接放世界坐标:shader 自己按 center 求值,不需要序列帧的锚点偏移
         obj_projectile[1] = obj_projectile["x"]
         obj_projectile[2] = obj_projectile["y"]
-        obj_projectile[5] = hit_side_obj_char[5]
         -- 画角色阴影时 projectile["draw"] 也会被调用一次(画进 DRAW_CHARACTER_CANVAS),
         -- 全屏 shader 会把那张 canvas 的 alpha 填满 -> 只在主画布(getCanvas() == nil)上画
         if love.graphics.getCanvas() == nil then
@@ -1823,9 +1848,9 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
     end
     obj_projectile["x"] = hit_side_obj_char["x"]
     obj_projectile["y"] = hit_side_obj_char["y"] - obj_projectile["y_offset"]
+    obj_projectile["sx"] = hit_side_obj_char["sx"]
     obj_projectile[1] = obj_projectile["x"]
     obj_projectile[2] = obj_projectile["y"]
-    obj_projectile[5] = hit_side_obj_char[5]
     -- insert_projectile
     table.insert(hit_side_obj_char["projectile_burst_RC_table"],obj_projectile)
 end
