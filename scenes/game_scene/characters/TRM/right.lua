@@ -6,7 +6,7 @@
 function load_game_scene_obj_char_RP()
     -- x_y_z_opacity_sx_sy_r_f
     obj_char_game_scene_char_RP = {0,0,0,1,-1,1,0,0} -- obj[1-8]都为图形上的数据 obj[8]为图形上的帧数
-    obj_char_game_scene_char_RP["basic_prop_cache"] = { sx = 1 } -- 逻辑朝向缓存(检测转身用)
+    obj_char_game_scene_char_RP["basic_prop_cache"] = { sx = -1 } -- 逻辑朝向缓存(检测转身用)
     obj_char_game_scene_char_RP["x"] = 320
     obj_char_game_scene_char_RP["y"] = 0
     obj_char_game_scene_char_RP["sx"] = -1 -- 逻辑朝向(1/-1), 与绘制缓存 [5] 分离
@@ -2016,6 +2016,10 @@ function order_load_game_scene_char_RP_shader(load_order)
                     shader:send("noise_offset",{0,0})
                 end,define_table
             )
+        end,
+        [2] = function()
+        end,
+        [3] = function()
         end
     }
     local this_function = switch[load_order]
@@ -10055,8 +10059,6 @@ function draw_game_scene_char_RP_logic_graphic_pos_sync()
     local obj = nil
     local obj_char = obj_char_game_scene_char_RP
     -- 数字字段 [1..8] 只是绘制缓存: [5]/[6] 每帧从逻辑字段派生
-    obj_char[5] = obj_char["sx"]
-    obj_char[6] = obj_char["sy"]
     local oroboros_ease_current = obj_char["shot_sys_oroboros_ease_current"]
     local shot_offset_amount = obj_char["shot_sys_oroboros_offset_amount"]
     local shot_r = obj_char["shot_sys_oroboros_aim_r"]*obj_char["sx"]
@@ -10087,6 +10089,8 @@ function draw_game_scene_char_RP_logic_graphic_pos_sync()
     obj_char[2] =
         obj_char["y"] + obj_char["hurtstop_wiggle_current_y"] -
         obj_char["sy"]*obj_char["anchor_pos"][2]
+    obj_char[5] = obj_char["sx"]
+    obj_char[6] = obj_char["sy"]
     -- shot_sys_oroboros_mid
     obj = obj_char["shot_sys_oroboros_mid"]
     dx = -80
