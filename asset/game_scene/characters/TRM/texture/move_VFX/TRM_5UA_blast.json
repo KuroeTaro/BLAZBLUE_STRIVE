@@ -1,0 +1,84 @@
+{"frames": {
+
+0:
+{
+	"frame": {"x":0,"y":0,"w":840,"h":660},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":660},
+	"sourceSize": {"w":840,"h":660}
+},
+1:
+{
+	"frame": {"x":0,"y":660,"w":840,"h":660},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":660},
+	"sourceSize": {"w":840,"h":660}
+},
+2:
+{
+	"frame": {"x":0,"y":1320,"w":840,"h":660},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":660},
+	"sourceSize": {"w":840,"h":660}
+},
+3:
+{
+	"frame": {"x":0,"y":1980,"w":840,"h":660},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":660},
+	"sourceSize": {"w":840,"h":660}
+},
+4:
+{
+	"frame": {"x":0,"y":2640,"w":840,"h":660},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":660},
+	"sourceSize": {"w":840,"h":660}
+},
+5:
+{
+	"frame": {"x":0,"y":3300,"w":840,"h":660},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":660},
+	"sourceSize": {"w":840,"h":660}
+},
+6:
+{
+	"frame": {"x":0,"y":3960,"w":840,"h":660},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":660},
+	"sourceSize": {"w":840,"h":660}
+},
+7:
+{
+	"frame": {"x":0,"y":4620,"w":840,"h":660},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":660},
+	"sourceSize": {"w":840,"h":660}
+},
+8:
+{
+	"frame": {"x":0,"y":5280,"w":840,"h":660},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":660},
+	"sourceSize": {"w":840,"h":660}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "TRM_5UA_blast.png",
+	"format": "RGBA8888",
+	"size": {"w":840,"h":5940},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:5a10b47f7733c1f60463574cc8de4b28:9bfd55816e4bb0371324317ea51bc3ac:383428b536edeb8c7a2096f0cd87bd66$"
+}
+}

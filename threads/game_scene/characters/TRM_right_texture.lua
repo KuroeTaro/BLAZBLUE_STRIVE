@@ -118,13 +118,7 @@ local load_attack_name_table = {
     "4SP_S_H",
     "6SP_S",
         -- UA 超必杀 5UA
-    "5UA_startup",
-    "5UA_50_heat_follow",
-    "5UA_100_heat_follow_0",
-    "5UA_100_heat_follow_1",
-    "5UA_100_heat_follow_2",
-    "5UA_100_heat_follow_3",
-    "5UA_100_heat_follow_4",
+    "5UA",
 }
 local load_move_VFX_name_table = {
     "2P",
@@ -156,7 +150,12 @@ local load_move_VFX_name_table = {
     "4SP_S_switch",
     "4SP_S_H_hit_blast",
     "4SP_S_H_shot_oroboros_blast",
-    "6SP_S"
+    "6SP_S",
+    "5UA_blast",
+    "5UA_drone",
+    "5UA_halo",
+    "5UA_smoke_burst",
+    "5UA_smoke_loop"
 }
 local load_projectile_name_table = {
     "4SP_S_H_hit",
@@ -170,7 +169,8 @@ local load_projectile_name_table = {
     "6SP_K_scapegoat_ease_out",
     "6SP_K_scapegoat_hurt",
     "6SP_K_scapegoat_idle",
-    "5UA_100_heat_follow_all_screen"
+    "5UA_last_blast",
+    "5UA_last_explosion"
 }
 local thread_common = require "threads/thread_common"
 local filesys_module = require "love.filesystem"

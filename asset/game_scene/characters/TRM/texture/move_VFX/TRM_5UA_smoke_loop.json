@@ -1,0 +1,60 @@
+{"frames": {
+
+0:
+{
+	"frame": {"x":0,"y":0,"w":840,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":400},
+	"sourceSize": {"w":840,"h":400}
+},
+1:
+{
+	"frame": {"x":840,"y":0,"w":840,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":400},
+	"sourceSize": {"w":840,"h":400}
+},
+2:
+{
+	"frame": {"x":0,"y":400,"w":840,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":400},
+	"sourceSize": {"w":840,"h":400}
+},
+3:
+{
+	"frame": {"x":840,"y":400,"w":840,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":400},
+	"sourceSize": {"w":840,"h":400}
+},
+4:
+{
+	"frame": {"x":0,"y":800,"w":840,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":400},
+	"sourceSize": {"w":840,"h":400}
+},
+5:
+{
+	"frame": {"x":840,"y":800,"w":840,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":840,"h":400},
+	"sourceSize": {"w":840,"h":400}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "TRM_5UA_smoke_loop.png",
+	"format": "RGBA8888",
+	"size": {"w":1680,"h":1200},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:2f100fe63405a0e53fe44e1dc6075823:7b2f0131557004f5921398ac32aeb80e:57623a291d9f1214f99262d62e7b3de6$"
+}
+}

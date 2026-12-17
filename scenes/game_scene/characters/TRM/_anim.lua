@@ -9071,19 +9071,46 @@ function load_game_scene_anim_char_TRM_6SP_S(
 end
 -- _4UA
 -- _5UA
-function load_game_scene_anim_char_TRM_5UA_startup(
+function load_game_scene_anim_char_TRM_5UA(
     hit_side_obj_char,hurt_side_obj_char,sprite_sheet,anchor_pos
 )
     local res = {}
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
+    local shooting_loop_last_frame = 64 + 56 --120
+    local shooting_overdrive = (hit_side_obj_char["overdrive_gauge"][3] == "on")
+    local shooting_100_heat_gauge = (hit_side_obj_char["heat_gauge"][1] == hit_side_obj_char["heat_gauge"][2])
+    local function shooting_loop_anim_apply(i)
+        local is_draw_frame = (i%4 == 0)
+        local is_shot_frame = (i%6 == 0)
+        local loop_frame = 9 + (i/4)%3
+        if is_draw_frame and is_shot_frame then
+            res[i+64] = function()
+                -- draw_correction
+                hit_side_obj_char[8] = loop_frame
+                -- insert_projectile
+            end
+        elseif is_draw_frame then
+            res[i+64] = function()
+                -- draw_correction
+                hit_side_obj_char[8] = loop_frame
+            end
+        elseif is_shot_frame then
+            res[i+64] = function()
+                -- insert_projectile
+            end
+        end
+    end
+    if shooting_overdrive then
+        shooting_loop_last_frame = shooting_loop_last_frame + 60 --180
+    end
     res["prop_f"] = "f"
-    res["anim_length"] = 152
+    res["anim_length"] = shooting_loop_last_frame + 55
     res[0] = function()
         -- pre_set
         common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
         -- state
-        hit_side_obj_char["sprite_sheet"] = "5UA_startup"
+        hit_side_obj_char["sprite_sheet"] = "5UA"
         hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
         hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
         hit_side_obj_char["move_state"] = "startup" -- none_startup_active_recovery
@@ -9118,7 +9145,7 @@ function load_game_scene_anim_char_TRM_5UA_startup(
         hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
         -- draw_correction
         hit_side_obj_char[8] = 0
-        hit_side_obj_char["anchor_pos"] = {305,495}
+        hit_side_obj_char["anchor_pos"] = {305,505}
         -- visual_front
         CHARACTER_VISUAL_FRONT = hit_side
     end
@@ -9162,326 +9189,50 @@ function load_game_scene_anim_char_TRM_5UA_startup(
         -- draw_correction
         hit_side_obj_char[8] = 8
     end
-    res[63] = function()
+    -- 射击循环第一帧(i = 0):循环帧 9 + 开始射击的 VFX + 第一个发射点
+    res[64] = function()
         -- draw_correction
         hit_side_obj_char[8] = 9
+        -- insert_VFX
+        -- insert_projectile
     end
-    res[67] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 10
+    for i = 68,shooting_loop_last_frame do
+        shooting_loop_anim_apply(i-64)
     end
-    res[71] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 11
-    end
-    res[75] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 9
-    end
-    res[79] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 10
-    end
-    res[83] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 11
-    end
-    res[87] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 9
-    end
-    res[91] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 10
-    end
-    res[95] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 11
-    end
-    res[99] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 9
-    end
-    res[103] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 10
-    end
-    res[107] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 11
-    end
-    res[111] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 9
-    end
-    res[115] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 10
-    end
-    res[119] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 11
-    end
-    res[123] = function()
+    res[shooting_loop_last_frame+4] = function()
         -- draw_correction
         hit_side_obj_char[8] = 12
     end
-    res[129] = function()
+    res[shooting_loop_last_frame+10] = function()
         -- draw_correction
         hit_side_obj_char[8] = 13
     end
-    res[137] = function()
+    res[shooting_loop_last_frame+17] = function()
         -- draw_correction
         hit_side_obj_char[8] = 14
     end
-    res[145] = function()
+    res[shooting_loop_last_frame+25] = function()
         -- draw_correction
         hit_side_obj_char[8] = 15
     end
-    res[151] = function()
+    res[shooting_loop_last_frame+30] = function()
         -- draw_correction
-        hit_side_obj_char[8] = 15
+        hit_side_obj_char[8] = 16
     end
-    res[152] = function()
-        -- aniamtion_end
-    end
-    return res
-end
-function load_game_scene_anim_char_TRM_5UA_50_heat_follow(
-    hit_side_obj_char,hurt_side_obj_char,sprite_sheet,anchor_pos
-)
-    local res = {}
-    local hit_side = hit_side_obj_char["player_side"]
-    local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
-    res["prop_f"] = "f"
-    res["anim_length"] = 25
-    res[0] = function()
-        -- pre_set
-        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
-        -- state
-        hit_side_obj_char["sprite_sheet"] = "5UA_50_heat_follow"
-        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
-        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
-        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
-        hit_side_obj_char["idle_cancel"] = false
-        -- state_number
-        hit_side_obj_char["friction"] = 5
-        hit_side_obj_char["gravity"] = 2.5
-        -- enemy_friend_interaction
-        hit_side_obj_char["strike_inv"] = false
-        hit_side_obj_char["strike_inv_countdown"] = 0
-        hit_side_obj_char["throw_inv"] = false
-        hit_side_obj_char["throw_inv_countdown"] = 0
-        hit_side_obj_char["projectile_inv"] = false
-        hit_side_obj_char["projectile_inv_countdown"] = 0
-        hit_side_obj_char["horizontal_velocity_correction"] = 1
-        hit_side_obj_char["gravity_correction"] = 1
-        hit_side_obj_char["damage_correction"] = 1
-        -- frame_data
-        hit_side_obj_char["startup_frame"] = 0
-        hit_side_obj_char["active_frame"] = 0
-        hit_side_obj_char["recovery_frame"] = 0
-        -- input_sys_cache
-        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
-        -- collide
-        hit_side_obj_char["pushbox"] = {0,-185,120,370}
-        hit_side_obj_char["pushbox_opponent_collision_active"] = true
-        hit_side_obj_char["hitbox_table"] = {}
-        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
-        hit_side_obj_char["collision_ground_height_offset"] = 0
-        -- shot_sys_oroboros
-        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
+    res[shooting_loop_last_frame+36] = function()
         -- draw_correction
-        hit_side_obj_char[8] = 0
-        hit_side_obj_char["anchor_pos"] = {205,500}
-        -- visual_front
-        CHARACTER_VISUAL_FRONT = hit_side
+        hit_side_obj_char[8] = 17
     end
-    res[6] = function()
+    res[shooting_loop_last_frame+42] = function()
         -- draw_correction
-        hit_side_obj_char[8] = 1
+        hit_side_obj_char[8] = 18
     end
-    res[11] = function()
+    res[shooting_loop_last_frame+48] = function()
         -- draw_correction
-        hit_side_obj_char[8] = 2
+        hit_side_obj_char[8] = 19
     end
-    res[18] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 3
-    end
-    res[25] = function()
-        -- aniamtion_end
-    end
-    return res
-end
-function load_game_scene_anim_char_TRM_5UA_100_heat_follow(
-    hit_side_obj_char,hurt_side_obj_char,sprite_sheet,anchor_pos
-)
-    local res = {}
-    local hit_side = hit_side_obj_char["player_side"]
-    local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
-    res["prop_f"] = "f"
-    res["anim_length"] = 168
-    res[0] = function()
-        -- pre_set
-        common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
-        -- state
-        hit_side_obj_char["sprite_sheet"] = "5UA_100_heat_follow_0"
-        hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
-        hit_side_obj_char["hurt_state_target"] = "counter" -- idle_unblock_punish_counter_GP_parry
-        hit_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
-        hit_side_obj_char["idle_cancel"] = false
-        -- state_number
-        hit_side_obj_char["friction"] = 5
-        hit_side_obj_char["gravity"] = 2.5
-        -- enemy_friend_interaction
-        hit_side_obj_char["strike_inv"] = false
-        hit_side_obj_char["strike_inv_countdown"] = 0
-        hit_side_obj_char["throw_inv"] = false
-        hit_side_obj_char["throw_inv_countdown"] = 0
-        hit_side_obj_char["projectile_inv"] = false
-        hit_side_obj_char["projectile_inv_countdown"] = 0
-        hit_side_obj_char["horizontal_velocity_correction"] = 1
-        hit_side_obj_char["gravity_correction"] = 1
-        hit_side_obj_char["damage_correction"] = 1
-        -- frame_data
-        hit_side_obj_char["startup_frame"] = 0
-        hit_side_obj_char["active_frame"] = 0
-        hit_side_obj_char["recovery_frame"] = 0
-        -- input_sys_cache
-        hit_side_obj_char["input_sys_state"] = "save" -- none_save_load
-        common_game_scene_get_input_sys_cache_init(hit_side)(hit_side_obj_char)
-        -- collide
-        hit_side_obj_char["pushbox"] = {0,-185,120,370}
-        hit_side_obj_char["pushbox_opponent_collision_active"] = true
-        hit_side_obj_char["hitbox_table"] = {}
-        hit_side_obj_char["hurtbox_table"] = {{0,-215,170,430},{0,-445,100,30}}
-        hit_side_obj_char["collision_ground_height_offset"] = 0
-        -- shot_sys_oroboros
-        hit_side_obj_char["shot_sys_oroboros_anchor_pos"] = {-110,-455}
-        -- draw_correction
-        hit_side_obj_char[8] = 0
-        hit_side_obj_char["anchor_pos"] = {665,690}
-        -- visual_front
-        CHARACTER_VISUAL_FRONT = hit_side
-        -- insert_VFX
-        insert_VFX_game_scene_char_TRM_5UA_100_heat_follow_arua(hit_side_obj_char)
-    end
-    res[6] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 1
-    end
-    res[12] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 2
-    end
-    res[18] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 3
-    end
-    res[24] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 4
-    end
-    res[30] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 5
-    end
-    res[36] = function()
-        -- state
-        hit_side_obj_char["sprite_sheet"] = "5UA_100_heat_follow_1"
-        -- draw_correction
-        hit_side_obj_char[8] = 0
-        hit_side_obj_char["anchor_pos"] = {460,625}
-    end
-    res[42] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 1
-    end
-    res[48] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 2
-    end
-    res[54] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 3
-    end
-    res[60] = function()
-        -- state
-        hit_side_obj_char["sprite_sheet"] = "5UA_100_heat_follow_2"
-        -- draw_correction
-        hit_side_obj_char[8] = 0
-        hit_side_obj_char["anchor_pos"] = {755,795}
-    end
-    res[66] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 1
-    end
-    res[72] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 2
-    end
-    res[78] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 3
-    end
-    res[84] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 4
-    end
-    res[90] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 5
-    end
-    res[96] = function()
-        -- state
-        hit_side_obj_char["sprite_sheet"] = "5UA_100_heat_follow_3"
-        -- draw_correction
-        hit_side_obj_char[8] = 0
-        hit_side_obj_char["anchor_pos"] = {740,725}
-    end
-    res[102] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 1
-    end
-    res[108] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 2
-    end
-    res[114] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 3
-    end
-    res[121] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 4
-    end
-    res[128] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 5
-    end
-    res[134] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 6
-    end
-    res[140] = function()
-        -- state
-        hit_side_obj_char["sprite_sheet"] = "5UA_100_heat_follow_4"
-        -- draw_correction
-        hit_side_obj_char[8] = 0
-        hit_side_obj_char["anchor_pos"] = {210,470}
-    end
-    res[158] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 1
-    end
-    res[164] = function()
-        -- draw_correction
-        hit_side_obj_char[8] = 2
-    end
-    res[168] = function()
-        -- aniamtion_end
+    res[shooting_loop_last_frame+55] = function()
+        -- animation_end
     end
     return res
 end

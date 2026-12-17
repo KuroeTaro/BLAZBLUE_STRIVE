@@ -1,0 +1,108 @@
+{"frames": {
+
+0:
+{
+	"frame": {"x":0,"y":0,"w":540,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":540,"h":400},
+	"sourceSize": {"w":540,"h":400}
+},
+1:
+{
+	"frame": {"x":540,"y":0,"w":540,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":540,"h":400},
+	"sourceSize": {"w":540,"h":400}
+},
+2:
+{
+	"frame": {"x":1080,"y":0,"w":540,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":540,"h":400},
+	"sourceSize": {"w":540,"h":400}
+},
+3:
+{
+	"frame": {"x":0,"y":400,"w":540,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":540,"h":400},
+	"sourceSize": {"w":540,"h":400}
+},
+4:
+{
+	"frame": {"x":540,"y":400,"w":540,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":540,"h":400},
+	"sourceSize": {"w":540,"h":400}
+},
+5:
+{
+	"frame": {"x":1080,"y":400,"w":540,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":540,"h":400},
+	"sourceSize": {"w":540,"h":400}
+},
+6:
+{
+	"frame": {"x":0,"y":800,"w":540,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":540,"h":400},
+	"sourceSize": {"w":540,"h":400}
+},
+7:
+{
+	"frame": {"x":540,"y":800,"w":540,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":540,"h":400},
+	"sourceSize": {"w":540,"h":400}
+},
+8:
+{
+	"frame": {"x":1080,"y":800,"w":540,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":540,"h":400},
+	"sourceSize": {"w":540,"h":400}
+},
+9:
+{
+	"frame": {"x":0,"y":1200,"w":540,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":540,"h":400},
+	"sourceSize": {"w":540,"h":400}
+},
+10:
+{
+	"frame": {"x":540,"y":1200,"w":540,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":540,"h":400},
+	"sourceSize": {"w":540,"h":400}
+},
+11:
+{
+	"frame": {"x":1080,"y":1200,"w":540,"h":400},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":540,"h":400},
+	"sourceSize": {"w":540,"h":400}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "TRM_5UA_drone.png",
+	"format": "RGBA8888",
+	"size": {"w":1620,"h":1600},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:f047916dc01f945dd1f4d12724ab599f:9345b0fb725e64584f5f38ad0f9bbaae:5f1a68e092931582e421124de39c3a76$"
+}
+}

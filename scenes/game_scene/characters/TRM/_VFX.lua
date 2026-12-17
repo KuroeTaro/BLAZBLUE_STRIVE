@@ -1116,103 +1116,453 @@ function insert_VFX_game_scene_char_TRM_6SP_S_move(obj_char)
     end
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
-function insert_VFX_game_scene_char_TRM_5UA_100_heat_follow_arua(obj_char)
-    -- 5UA_100_heat_follow 光环(shaders/characters/TRM/5UA_100_heat_follow_arua.glsl)
-    -- 以角色身上一点为圆心、圆形为基底向外扩散的分形噪波,画面全部由 shader 逐像素生成,不用序列帧
-    -- 参考:asset/game_scene/characters/TRM/texture/_IMG/move_VFX/5UA_100_heat_follow_ease_arua
-    -- 参数在 left.lua / right.lua 的 load_game_scene_config_char_LP / RP 里,shader 在 order_load_game_scene_char_LP / RP_shader 里建
+function insert_VFX_game_scene_char_TRM_5UA_blast(obj_char,x,y,sx,sy)
+    -- 一次性 VFX: 9 帧, 每 2 tick 换 1 帧(60fps 下等效 30fps)
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     local side = obj_char["player_side"]
-    local shader = common_game_scene_get_shader(side)["5UA_100_heat_follow_arua"]
-    local side_config = common_game_scene_get_config(side)
-    local config = side_config["5UA_100_heat_follow_arua"]
-    local shader_config = config["shader"]
-    local RNG = side_config["5UA_100_heat_follow_arua_RNG"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
+    local image_sprite_sheet = image_sprite_sheet_table["5UA_blast_move_VFX"]
+    obj_VFX["life"] = 18
+    obj_VFX[1] = obj_char["x"] + obj_char[5]*(x)
+    obj_VFX[2] = obj_char["y"] + obj_char[6]*(y)
+    obj_VFX[3] = obj_char[3]
+    obj_VFX[4] = 1
+    obj_VFX[5] = obj_char[5]*sx
+    obj_VFX[6] = obj_char[6]*sy
+    obj_VFX[7] = obj_char[7]
+    obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
-    obj_VFX["life"] = 1
-    obj_VFX[1] = obj_char["x"] + obj_char[5]*config["center_dx"]
-    obj_VFX[2] = obj_char["y"] + obj_char[6]*config["center_dy"]
-    obj_VFX[3] = obj_char[3]
-    obj_VFX[4] = 1 -- 整体不透明度(被打断 / 动作结束时淡出)
-    obj_VFX[5] = obj_char[5]
-    obj_VFX[6] = obj_char[6]
-    obj_VFX[7] = 0
-    obj_VFX[8] = 0
-    obj_VFX["state"] = "play"
-    obj_VFX["status_name"] = "TRM_5UA_100_heat_follow_arua"
-    -- shader 用的连续时间(单位:tick,参考序列帧 1 张 = 1 tick),只增不跳
-    obj_VFX["shader_time"] = 0
-    -- 每次释放随机一个噪波偏移,图案不重复
-    obj_VFX["noise_offset"] = {RNG:random()*100,RNG:random()*100}
-    -- draw 里复用的表(圆心的屏幕坐标),不每帧新建
-    obj_VFX["center"] = {0,0}
-    -- config 里的 shader 参数在释放时送一次(shader 会一直保留 uniform 的值,不用每帧送)
-    -- shader 子表里的每一项都必须是 shader 里用到的 uniform
-    for name,value in pairs(shader_config) do
-        shader:send(name,value)
+    obj_VFX["animation"] = {}
+    for i = 0,8 do
+        obj_VFX["animation"][i*2] = i
     end
+    obj_VFX["animation"]["prop"] = 8
+    obj_VFX["animation"]["length"] = 18
+    obj_VFX["animation"]["loop"] = false
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["animation"]
+    )
     obj_VFX["update"] = function()
-        local char_state = obj_char["state"]
-        if obj_VFX["state"] == "play" then
-            if char_state == "5UA_follow" then
-                obj_VFX["shader_time"] = obj_VFX["shader_time"] + config["time_step"]
-            elseif char_state == "hitstop" or char_state == "wallbreak_hit" then
-                -- do_nothing
-            else
-                -- 被打断 / 动作结束:接着播,interrupt_fade_time 内淡出
-                obj_VFX["state"] = "end"
-            end
-        end
-        if obj_VFX["state"] == "end" then
-            obj_VFX["shader_time"] = obj_VFX["shader_time"] + config["time_step"]
-            obj_VFX[4] = obj_VFX[4] - 1/config["interrupt_fade_time"]
-            if obj_VFX[4] <= 0 then
-                obj_VFX["life"] = 0
-            end
-        end
-        if obj_VFX["shader_time"] >= shader_config["end_time"] then
-            obj_VFX["life"] = 0
-        end
+        frame_animator(
+            obj_VFX,obj_VFX["animation"]
+        )
+        obj_VFX["life"] = obj_VFX["life"] - 1
+    end
+    obj_VFX["draw_sync"] = function() end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(obj_char["VFX_common_front_table"],obj_VFX)
+end
+function insert_VFX_game_scene_char_TRM_5UA_drone(hit_side_obj_char,opponent_side_obj_char,angle)
+    -- 一次性 VFX: 12 帧, 每 2 tick 换 1 帧(60fps 下等效 30fps)
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local side = hit_side_obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
+    local image_sprite_sheet = image_sprite_sheet_table["5UA_drone_move_VFX"]
+    -- 计算贴图左上角绘制坐标(使用调用时/当前帧结束时的角色状态)
+    local function get_draw_pos()
+        -- 对方角色中心同 reticle(reticle 贴图 320x320, 实际中心在精灵中央)
+        local target_center_x = opponent_side_obj_char["x"]
+        local target_center_y =
+            opponent_side_obj_char["y"] -
+            opponent_side_obj_char["shot_sys_reticle_height_offset"][opponent_side_obj_char["pushbox"][4]]
+        -- 锚点世界位置: 对方中心圆周 660 像素处, 角度 angle 为弧度(0 指向 +x)
+        local orbit_radius = 660
+        local anchor_world_x = target_center_x + orbit_radius*math.cos(angle)
+        local anchor_world_y = target_center_y + orbit_radius*math.sin(angle)
+        -- 贴图锚点 (35,210), 贴图指向方向为 +x; 指向对方中心需旋转 angle + pi
+        local anchor_x = 35
+        local anchor_y = 210
+        local r = angle + math.pi
+        local cos_r = math.cos(r)
+        local sin_r = math.sin(r)
+        local rotated_anchor_x = anchor_x*cos_r - anchor_y*sin_r
+        local rotated_anchor_y = anchor_x*sin_r + anchor_y*cos_r
+        return anchor_world_x - rotated_anchor_x,anchor_world_y - rotated_anchor_y
+    end
+    obj_VFX["life"] = 24
+    obj_VFX[1],obj_VFX[2] = get_draw_pos()
+    obj_VFX[3] = hit_side_obj_char[3]
+    obj_VFX[4] = 1
+    obj_VFX[5] = 1
+    obj_VFX[6] = 1
+    obj_VFX[7] = angle + math.pi
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["animation"] = {}
+    for i = 0,11 do
+        obj_VFX["animation"][i*2] = i
+    end
+    obj_VFX["animation"]["prop"] = 8
+    obj_VFX["animation"]["length"] = 24
+    obj_VFX["animation"]["loop"] = false
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["animation"]
+    )
+    obj_VFX["update"] = function()
+        frame_animator(
+            obj_VFX,obj_VFX["animation"]
+        )
+        obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char[5]*config["center_dx"]
-        obj_VFX[2] = obj_char["y"] + obj_char[6]*config["center_dy"]
-        obj_VFX[3] = obj_char[3]
+        obj_VFX[1],obj_VFX[2] = get_draw_pos()
+        obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()
         obj_VFX["draw_sync"]()
-        if obj_VFX[4] <= 0 then
-            return
-        end
-        -- 圆心投影到屏幕(和 draw_3d_point_to_2D 同一套透视,结果写进复用的表)
-        local scale = draw_resolution_correction(800)/(obj_VFX[3] - obj_camera[3])
-        local center = obj_VFX["center"]
-        center[1] = scale*(obj_VFX[1] - obj_camera[1]) + draw_resolution_correction(800)
-        center[2] = scale*(obj_VFX[2] - obj_camera[2]) + draw_resolution_correction(450)
-        -- 只送每帧会变的(L / R 各自一个 shader,同一侧同时只有一个这个光环)
-        shader:send("time",obj_VFX["shader_time"])
-        shader:send("center",center)
-        shader:send("unit_px",config["unit"]*scale)
-        shader:send("opacity",obj_VFX[4])
-        shader:send("noise_offset",obj_VFX["noise_offset"])
-        local previous_shader = love.graphics.getShader()
-        love.graphics.setShader(shader)
-        love.graphics.setColor(1,1,1,1)
-        -- 中心黑洞要盖住角色,所以默认 alpha 混合(shader 输出 (颜色, alpha))
-        love.graphics.setBlendMode(config["blend_mode"])
-        -- 只画圆的包围盒(外沿最大半径 + 边缘扭曲),包围盒以外的像素不跑 shader
-        local radius = (shader_config["ring_radius_end"]*(1 + shader_config["fog_spread"])
-            + shader_config["edge_distort"])*config["unit"]*scale
-        love.graphics.rectangle("fill",center[1] - radius,center[2] - radius,radius*2,radius*2)
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setBlendMode("alpha")
-        love.graphics.setShader(previous_shader)
     end
-    table.insert(obj_char[config["draw_table"]],obj_VFX)
+    table.insert(hit_side_obj_char["VFX_common_front_table"],obj_VFX)
 end
--- attachment
+function insert_VFX_game_scene_char_TRM_5UA_halo(obj_char,ease_out_countdown)
+    -- 分阶段 VFX: 帧动画 ease_in / loop / ease_out, 每 2 tick 换 1 帧(60fps 下等效 30fps)
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local side = obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
+    local image_sprite_sheet = image_sprite_sheet_table["5UA_halo_move_VFX"]
+    local _5UA_halo_ease_out_state = {
+        ["hurt"] = true,
+        ["throw_hurt_success"] = true,
+        ["throw_tested"] = true,
+        ["hurtstop"] = true,
+        ["wallstick"] = true,
+        ["wallbreak_hurt"] = true,
+        ["knockdown"] = true,
+        ["knockdown_recovery"] = true,
+        ["knockout"] = true
+    }
+    obj_VFX["life"] = ease_out_countdown + 40
+    obj_VFX[1] = obj_char["x"] + obj_char[5]*(20)
+    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-640)
+    obj_VFX[3] = obj_char[3]
+    obj_VFX[4] = 1
+    obj_VFX[5] = obj_char[5]
+    obj_VFX[6] = obj_char[6]
+    obj_VFX[7] = obj_char[7]
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    -- 分三个动画 三个状态 ease_in loop ease_out
+    -- obj_VFX[8] = 0 -> 22为ease_in
+    -- obj_VFX[8] = 23 -> 37为loop
+    -- obj_VFX[8] = 38 -> 57为ease_out
+    -- 写状态机
+        -- ease_in 动画放完转loop
+        -- ease_in ease_out_countdown 结束转 ease_out
+        -- ease_in 如果角色处于_5UA_halo_ease_out_state 转 ease_out
+        -- loop 动画放完回归继续播放
+        -- loop ease_out_countdown 结束转 ease_out
+        -- loop 如果角色处于_5UA_halo_ease_out_state 转 ease_out
+        -- ease_out 动画放完 obj_VFX生命结束删除
+    obj_VFX["ease_in_animation"] = {}
+    for i = 0,22 do
+        obj_VFX["ease_in_animation"][i*2] = i
+    end
+    obj_VFX["ease_in_animation"]["prop"] = 8
+    obj_VFX["ease_in_animation"]["length"] = 46
+    obj_VFX["ease_in_animation"]["loop"] = false
+    obj_VFX["loop_animation"] = {}
+    for i = 0,14 do
+        obj_VFX["loop_animation"][i*2] = 23 + i
+    end
+    obj_VFX["loop_animation"]["prop"] = 8
+    obj_VFX["loop_animation"]["length"] = 30
+    obj_VFX["loop_animation"]["loop"] = true
+    obj_VFX["ease_out_animation"] = {}
+    for i = 0,19 do
+        obj_VFX["ease_out_animation"][i*2] = 38 + i
+    end
+    obj_VFX["ease_out_animation"]["prop"] = 8
+    obj_VFX["ease_out_animation"]["length"] = 40
+    obj_VFX["ease_out_animation"]["loop"] = false
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["ease_in_animation"]
+    )
+    obj_VFX["state"] = "ease_in"
+    obj_VFX["ease_out_countdown"] = ease_out_countdown
+    obj_VFX["update"] = function()
+        -- ease_out 结束由动画完成时手动置 0, 因此 ease_out 阶段不再自然倒计时
+        local state_before_update = obj_VFX["state"]
+        if state_before_update ~= "ease_out" then
+            obj_VFX["life"] = obj_VFX["life"] - 1
+        end
+        local switch = {
+            ["ease_in"] = function()
+                frame_animator(
+                    obj_VFX,obj_VFX["ease_in_animation"]
+                )
+                obj_VFX["ease_out_countdown"] = obj_VFX["ease_out_countdown"] - 1
+                if obj_VFX["ease_out_countdown"] <= 0
+                or _5UA_halo_ease_out_state[obj_char["state"]] then
+                    obj_VFX["state"] = "ease_out"
+                    init_frame_anim_without(
+                        obj_VFX,obj_VFX["ease_out_animation"]
+                    )
+                elseif get_frame_anim_end_state(
+                    obj_VFX,obj_VFX["ease_in_animation"]
+                ) then
+                    obj_VFX["state"] = "loop"
+                    init_frame_anim_without(
+                        obj_VFX,obj_VFX["loop_animation"]
+                    )
+                end
+            end,
+            ["loop"] = function()
+                frame_animator(
+                    obj_VFX,obj_VFX["loop_animation"]
+                )
+                obj_VFX["ease_out_countdown"] = obj_VFX["ease_out_countdown"] - 1
+                if obj_VFX["ease_out_countdown"] <= 0
+                or _5UA_halo_ease_out_state[obj_char["state"]] then
+                    obj_VFX["state"] = "ease_out"
+                    init_frame_anim_without(
+                        obj_VFX,obj_VFX["ease_out_animation"]
+                    )
+                end
+            end,
+            ["ease_out"] = function()
+                frame_animator(
+                    obj_VFX,obj_VFX["ease_out_animation"]
+                )
+                if get_frame_anim_end_state(
+                    obj_VFX,obj_VFX["ease_out_animation"]
+                ) then
+                    obj_VFX["life"] = 0
+                end
+            end
+        }
+        local this_function = switch[obj_VFX["state"]]
+        if this_function then this_function() end
+    end
+    obj_VFX["draw_sync"] = function() end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(obj_char["VFX_common_front_table"],obj_VFX)
+end
+function insert_VFX_game_scene_char_TRM_5UA_smoke_burst(obj_char)
+    -- 一次性 VFX: 20 帧, 每 2 tick 换 1 帧(60fps 下等效 30fps)
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local side = obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
+    local image_sprite_sheet = image_sprite_sheet_table["5UA_smoke_burst_move_VFX"]
+    obj_VFX["life"] = 40
+    obj_VFX[1] = obj_char["x"] + obj_char[5]*(-450)
+    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-200)
+    obj_VFX[3] = obj_char[3]
+    obj_VFX[4] = 1
+    obj_VFX[5] = obj_char[5]
+    obj_VFX[6] = obj_char[6]
+    obj_VFX[7] = obj_char[7]
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["animation"] = {}
+    for i = 0,19 do
+        obj_VFX["animation"][i*2] = i
+    end
+    obj_VFX["animation"]["prop"] = 8
+    obj_VFX["animation"]["length"] = 40
+    obj_VFX["animation"]["loop"] = false
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["animation"]
+    )
+    obj_VFX["update"] = function()
+        frame_animator(
+            obj_VFX,obj_VFX["animation"]
+        )
+        obj_VFX["life"] = obj_VFX["life"] - 1
+    end
+    obj_VFX["draw_sync"] = function()
+        obj_VFX[1] = obj_char["x"] + obj_char[5]*(-450)
+        obj_VFX[2] = obj_char["y"] + obj_char[6]*(-200)
+        obj_VFX[3] = obj_char[3]
+        obj_VFX[4] = 1
+        obj_VFX[5] = obj_char[5]
+        obj_VFX[6] = obj_char[6]
+        obj_VFX["draw_sync"] = function() end
+    end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+    end
+    table.insert(obj_char["VFX_common_front_table"],obj_VFX)
+end
+function insert_VFX_game_scene_char_TRM_5UA_smoke_loop(obj_char,ease_out_countdown)
+    -- 分阶段 VFX: 帧动画循环播放, 透明度用线性动画做 ease_in / ease_out
+    local obj_VFX = {0,0,0,0,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local side = obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
+    local image_sprite_sheet = image_sprite_sheet_table["5UA_smoke_loop_move_VFX"]
+    local _5UA_smoke_loop_ease_out_state = {
+        ["hurt"] = true,
+        ["throw_hurt_success"] = true,
+        ["throw_tested"] = true,
+        ["hurtstop"] = true,
+        ["wallstick"] = true,
+        ["wallbreak_hurt"] = true,
+        ["knockdown"] = true,
+        ["knockdown_recovery"] = true,
+        ["knockout"] = true
+    }
+    obj_VFX["life"] = ease_out_countdown + 10
+    obj_VFX[1] = obj_char["x"] + obj_char[5]*(-650)
+    obj_VFX[2] = obj_char["y"] + obj_char[6]*(-335)
+    obj_VFX[3] = obj_char[3]
+    obj_VFX[4] = 0
+    obj_VFX[5] = obj_char[5]
+    obj_VFX[6] = obj_char[6]
+    obj_VFX[7] = obj_char[7]
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    -- 分三个动画 三个状态 ease_in loop ease_out
+    -- obj_VFX[4] = 0 -> 1为ease_in
+    -- obj_VFX[4] = 1为loop
+    -- obj_VFX[4] = 1 -> 0为ease_out
+    -- 三个阶段 obj_VFX[8] 循环播放 0 1 2 3 4 5
+    -- 写状态机
+        -- ease_in 动画放完转loop
+        -- ease_in ease_out_countdown 结束转 ease_out
+        -- ease_in 如果角色处于_5UA_smoke_loop_ease_out_state 转 ease_out
+        -- loop 动画放完回归继续播放
+        -- loop ease_out_countdown 结束转 ease_out
+        -- loop 如果角色处于_5UA_smoke_loop_ease_out_state 转 ease_out
+        -- ease_out 动画放完 obj_VFX生命结束删除
+    obj_VFX["ease_in_animation"] = {}
+    obj_VFX["ease_in_animation"][0] = {0,10}
+    obj_VFX["ease_in_animation"][10] = {1,10}
+    obj_VFX["ease_in_animation"]["prop"] = 4
+    obj_VFX["ease_in_animation"]["length"] = 10
+    obj_VFX["ease_in_animation"]["loop"] = false
+    init_point_linear_anim_without(
+        obj_VFX,obj_VFX["ease_in_animation"]
+    )
+    obj_VFX["ease_out_animation"] = {}
+    obj_VFX["ease_out_animation"][0] = {1,10}
+    obj_VFX["ease_out_animation"][10] = {0,10}
+    obj_VFX["ease_out_animation"]["prop"] = 4
+    obj_VFX["ease_out_animation"]["length"] = 10
+    obj_VFX["ease_out_animation"]["loop"] = false
+    obj_VFX["frame_loop_animation"] = {}
+    for i = 0,5 do
+        obj_VFX["frame_loop_animation"][i*2] = i
+    end
+    obj_VFX["frame_loop_animation"]["prop"] = 8
+    obj_VFX["frame_loop_animation"]["length"] = 12
+    obj_VFX["frame_loop_animation"]["loop"] = true
+    -- 这里不再使用ease_in 和 ease_out 帧动画, 使用透明度线性动画; loop使用帧动画
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["frame_loop_animation"]
+    )
+    obj_VFX["state"] = "ease_in"
+    obj_VFX["ease_out_countdown"] = ease_out_countdown
+    obj_VFX["update"] = function()
+        -- ease_out 结束由动画完成时手动置 0, 因此 ease_out 阶段不再自然倒计时
+        local state_before_update = obj_VFX["state"]
+        if state_before_update ~= "ease_out" then
+            obj_VFX["life"] = obj_VFX["life"] - 1
+        end
+        frame_animator(
+            obj_VFX,obj_VFX["frame_loop_animation"]
+        )
+        local switch = {
+            ["ease_in"] = function()
+                point_linear_animator(
+                    obj_VFX,obj_VFX["ease_in_animation"]
+                )
+                obj_VFX["ease_out_countdown"] = obj_VFX["ease_out_countdown"] - 1
+                if obj_VFX["ease_out_countdown"] <= 0
+                or _5UA_smoke_loop_ease_out_state[obj_char["state"]] then
+                    obj_VFX["state"] = "ease_out"
+                    obj_VFX[4] = 1
+                    init_point_linear_anim_without(
+                        obj_VFX,obj_VFX["ease_out_animation"]
+                    )
+                elseif get_point_linear_anim_end_state(
+                    obj_VFX,obj_VFX["ease_in_animation"]
+                ) then
+                    obj_VFX["state"] = "loop"
+                    obj_VFX[4] = 1
+                end
+            end,
+            ["loop"] = function()
+                obj_VFX["ease_out_countdown"] = obj_VFX["ease_out_countdown"] - 1
+                if obj_VFX["ease_out_countdown"] <= 0
+                or _5UA_smoke_loop_ease_out_state[obj_char["state"]] then
+                    obj_VFX["state"] = "ease_out"
+                    obj_VFX[4] = 1
+                    init_point_linear_anim_without(
+                        obj_VFX,obj_VFX["ease_out_animation"]
+                    )
+                end
+            end,
+            ["ease_out"] = function()
+                point_linear_animator(
+                    obj_VFX,obj_VFX["ease_out_animation"]
+                )
+                if get_point_linear_anim_end_state(
+                    obj_VFX,obj_VFX["ease_out_animation"]
+                ) then
+                    obj_VFX[4] = 0
+                    obj_VFX["life"] = 0
+                end
+            end
+        }
+        local this_function = switch[obj_VFX["state"]]
+        if this_function then this_function() end
+    end
+    obj_VFX["draw_sync"] = function() end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(obj_char["VFX_common_front_table"],obj_VFX)
+end
 function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
