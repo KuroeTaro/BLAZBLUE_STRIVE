@@ -4,12 +4,6 @@ require("jit.opt").start("hotloop=1","hotexit=120")
 require("advance_require_functions")
 require("draw_general_use_functions")
 require_all_in_folder("update_general_use_functions")
--- 加载计时(调试用,见 update_general_use_functions/thread_load.lua):
--- 之后的 require 超过阈值就打印;单次 draw / rectangle 超过阈值也打印(慢绘制探针)
-if DEBUG_ORDER_LOAD_TIMING then
-	debug_wrap_require()
-	debug_wrap_draw()
-end
 require_all_in_folder("scenes/load_scene")
 require_all_init_load_function()
 -- int main()/mandatory entry point
@@ -22,10 +16,6 @@ function love.run()
 	local dt = 0
 	local LFRST = 1/UPDATE_RATE --logic frame rate stabilization timer
 	local GFRST = 1/DRAW_RATE --graphic frame rate stabilization timer
-	-- global_counter = 0
-	local loop_time = love.timer.getTime()
-	local update_time = love.timer.getTime()
-	local draw_time = love.timer.getTime()
 	-- Main loop time.
 	return function()
 		-- Process events.
@@ -44,50 +34,15 @@ function love.run()
 		dt = love.timer.step()
 		LFRST = LFRST + dt
 		GFRST = GFRST + dt
-		loop_time = love.timer.getTime()
-		-- 每圈清零:没跑 update / draw 的那一圈打印出来就是 0,不会混进上一圈的数
-		update_time = 0
-		draw_time = 0
-		DEBUG_GC_TIME = 0
-		local present_time = 0
 		-- Call update and draw
 		if LFRST >= 1/UPDATE_RATE then
-			update_time = love.timer.getTime()
 			if love.update then love.update() end -- will pass 0 if love.timer is disabled
-			update_time = love.timer.getTime() - update_time
-			-- print(update_time)
 			LFRST = LFRST%(1/UPDATE_RATE)
 		end
 		if GFRST >= 1/DRAW_RATE then
-			draw_time = love.timer.getTime()
 			if love.draw then love.draw() end
-			draw_time = love.timer.getTime() - draw_time
-			-- if draw_time > 0.016 then
-			-- 	print(draw_time)
-			-- end
-			present_time = love.timer.getTime()
 			love.graphics.present()
-			present_time = love.timer.getTime() - present_time
-			-- local gc_time = love.timer.getTime()
-			-- collectgarbage()
-			-- gc_time = love.timer.getTime() - gc_time
-			-- if gc_time > 0.016 then
-			-- 	print(gc_time)
-			-- end
 			GFRST = GFRST%(1/DRAW_RATE)
-		end
-		loop_time = love.timer.getTime() - loop_time
-		if loop_time > 0.016 then
-			-- 加载中(最近 1 个逻辑帧执行过 order_load)把那一步也带上:
-			-- 驱动拖到 present 才做的编译 / 上传会算进这一帧的 present
-			local last_step = ""
-			if DEBUG_UPDATE_COUNT - DEBUG_ORDER_LOAD_LAST_STEP_FRAME <= 1 then
-				last_step = " | 最近一步 " .. DEBUG_ORDER_LOAD_LAST_STEP
-			end
-			print(string.format(
-				"[frame] loop %.2fms update %.2fms(gc %.2fms) draw %.2fms present %.2fms%s",
-				loop_time*1000,update_time*1000,DEBUG_GC_TIME*1000,draw_time*1000,present_time*1000,last_step
-			))
 		end
 		DEBUG_LAST_SLEEP = math.max(0,(1/DRAW_RATE - GFRST))
 		if love.timer then love.timer.sleep(DEBUG_LAST_SLEEP) end
@@ -130,24 +85,21 @@ end
 function love.update()
 	-- http://127.0.0.1:8000
 	require("lovebird").update()
-	-- gc(计时给 love.run 里的帧耗时打印用)
-	local gc_time = love.timer.getTime()
 	set_nuGC(0.001,10,true)
-	DEBUG_GC_TIME = love.timer.getTime() - gc_time
 	-- trainning_mode_debug_low_ver
 	-- change_later
-	set_pause()
-	set_show_info()
-	set_show_hitbox()
-	set_hot_update()
-	set_jump_breakpoint()
-	set_toggle()
-	set_counter()
-	set_height()
-	set_block()
-	set_recovery()
-	set_throw_clash()
-	set_spawn_pos()
+	debug_set_pause()
+	debug_set_show_info()
+	debug_set_show_hitbox()
+	debug_set_hot_update()
+	debug_set_jump_breakpoint()
+	debug_set_toggle()
+	debug_set_counter()
+	debug_set_height()
+	debug_set_block()
+	debug_set_recovery()
+	debug_set_throw_clash()
+	debug_set_spawn_pos()
 	-- input
 	update_input()
 	if not DEBUG_PAUSE then
@@ -156,18 +108,17 @@ function love.update()
 	end
 	FPS = love.timer.getFPS()
 	FRAMES_DRAWN = FRAMES_DRAWN + 1
-	DEBUG_UPDATE_COUNT = DEBUG_UPDATE_COUNT + 1
 end
 function love.draw()
 	love.graphics.clear(7/255,19/255,31/255,1)
 	current_draw_block()
 	if DEBUG_INFO_SHOWS then
 		love.graphics.setColor(0,0,0,0.5)
-		draw_debug_info_all(2,2)
-		draw_debug_info_all(0,2)
-		draw_debug_info_all(2,0)
-		draw_debug_info_all(0,0)
+		debug_draw_debug_info_all(2,2)
+		debug_draw_debug_info_all(0,2)
+		debug_draw_debug_info_all(2,0)
+		debug_draw_debug_info_all(0,0)
 		love.graphics.setColor(1,1,1,1)
-		draw_debug_info_all(1,1)
+		debug_draw_debug_info_all(1,1)
 	end
 end

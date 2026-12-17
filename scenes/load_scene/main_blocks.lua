@@ -61,10 +61,6 @@ function update_load_scene_general()
     -- local loop_time = love.timer.getTime()
     -- 纹理 / shader 建好之后由加载流程统一排进暖机队列,下一帧开始暖机(见 warm_up.lua)
     run_table_order_load()
-    -- loop_time = love.timer.getTime() - loop_time
-    -- if loop_time > 0.1 then
-    --     print("run_table_order_load",loop_time)
-    -- end
     -- 场景出口
     -- 最后一步 order_load 登记的暖机也要做完才出场景
     if LOADING_FUNCTION_AMOUNT == 0 and #WARM_UP_QUEUE == 0 and SCENE_TIMER >= 60 then

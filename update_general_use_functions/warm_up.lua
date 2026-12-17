@@ -33,8 +33,6 @@ end
 --   1. order_load 的一步里只「建」资源,建的时候登记进暖机队列 WARM_UP_QUEUE
 --        纹理:用 warm_up_record_image / warm_up_record_canvas 建,参数和 love.graphics.newImage / newCanvas 一样
 --              (不去替换 love.graphics 自带的函数,order_load 里直接调这两个)
---              加载计时打开时,每一步结束会用 love.graphics.getStats 数一下这一步新建了几张纹理,
---              比登记的多就打印警告(有地方还在直接调 love.graphics.newImage / newCanvas,那几张不会暖机)
 --        shader:用 warm_up_record_shader(path,blend_mode,drawable_kind,prepare,define_table)
 --              读源码 + 建 + 登记游戏里的画法
 --   2. 之后每帧做队列里的一项,队列空了才执行下一步 order_load(建和暖机错开一帧,一帧只做一件重活)
@@ -58,7 +56,6 @@ WARM_UP_QUEUE = {}
 local warm_up_step_name = ""
 local warm_up_texture_list = nil
 local warm_up_shader_list = nil
-local warm_up_texture_count_before = 0  -- 加载计时打开时,这一步开始时的纹理总数(Image + Canvas)
 local warm_up_target_canvas = love.graphics.newCanvas(8,8)   -- 暖机画到这张 8x8 canvas 上
 local warm_up_source_canvas = love.graphics.newCanvas(8,8)   -- "texture" / "sprite_batch" 画的贴图
 local warm_up_sprite_batch = love.graphics.newSpriteBatch(warm_up_source_canvas,1)
@@ -66,13 +63,6 @@ local warm_up_mesh = common_particle_mesh_new(1)
 warm_up_sprite_batch:add(0,0)
 local function warm_up_record_texture(texture)
     warm_up_texture_list[#warm_up_texture_list + 1] = texture
-    if DEBUG_ORDER_LOAD_TIMING then
-        DEBUG_RESOURCE_ORIGIN[texture] = warm_up_step_name
-    end
-end
-local function warm_up_get_texture_count()
-    local stats = love.graphics.getStats()
-    return stats.images + stats.canvases
 end
 local function warm_up_draw(drawable_kind)
     if drawable_kind == "rectangle" then
@@ -90,21 +80,9 @@ function warm_up_record_begin(step_name)
     warm_up_step_name = step_name
     warm_up_texture_list = {}
     warm_up_shader_list = {}
-    if DEBUG_ORDER_LOAD_TIMING then
-        warm_up_texture_count_before = warm_up_get_texture_count()
-    end
 end
 function warm_up_record_end()
     -- order_load 的一步结束:这一步登记的东西排进暖机队列(纹理一项,shader 各一项)
-    if DEBUG_ORDER_LOAD_TIMING then
-        local unrecorded = warm_up_get_texture_count() - warm_up_texture_count_before - #warm_up_texture_list
-        if unrecorded > 0 then
-            print(string.format(
-                "[warm_up] 警告 %s 有 %d 张纹理不是用 warm_up_record_image / warm_up_record_canvas 建的,不会暖机",
-                warm_up_step_name,unrecorded
-            ))
-        end
-    end
     if #warm_up_texture_list > 0 then
         WARM_UP_QUEUE[#WARM_UP_QUEUE + 1] = {"texture",warm_up_step_name,warm_up_texture_list}
     end
@@ -140,16 +118,13 @@ function warm_up_record_shader(path,blend_mode,drawable_kind,prepare,define_tabl
         end
     end
     local shader = love.graphics.newShader(source)
-    if DEBUG_ORDER_LOAD_TIMING then
-        DEBUG_RESOURCE_ORIGIN[shader] = warm_up_step_name
-    end
     warm_up_shader_list[#warm_up_shader_list + 1] = {
         "shader",warm_up_step_name,shader,blend_mode,drawable_kind,prepare
     }
     return shader
 end
 function warm_up_queue_step()
-    -- 做暖机队列里的第一项,返回这一项的说明(给加载计时打印用)
+    -- 做暖机队列里的第一项
     local item = table.remove(WARM_UP_QUEUE,1)
     love.graphics.push("all")
     if item[1] == "texture" then
@@ -164,7 +139,7 @@ function warm_up_queue_step()
             love.graphics.draw(texture,0,0,0,8/width,8/height)
         end
         love.graphics.pop()
-        return string.format("%s texture %d",item[2],#texture_list)
+        return
     end
     local shader = item[3]
     local drawable_kind = item[5]
@@ -183,5 +158,4 @@ function warm_up_queue_step()
     love.graphics.setColor(1,1,1,0)
     warm_up_draw(drawable_kind)
     love.graphics.pop()
-    return string.format("%s shader %s",item[2],drawable_kind)
 end
