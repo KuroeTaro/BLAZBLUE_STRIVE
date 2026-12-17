@@ -16,6 +16,7 @@ function love.run()
 	local dt = 0
 	local LFRST = 1/UPDATE_RATE --logic frame rate stabilization timer
 	local GFRST = 1/DRAW_RATE --graphic frame rate stabilization timer
+	local LAST_SLEEP = 0
 	-- Main loop time.
 	return function()
 		-- Process events.
@@ -44,8 +45,8 @@ function love.run()
 			love.graphics.present()
 			GFRST = GFRST%(1/DRAW_RATE)
 		end
-		DEBUG_LAST_SLEEP = math.max(0,(1/DRAW_RATE - GFRST))
-		if love.timer then love.timer.sleep(DEBUG_LAST_SLEEP) end
+		LAST_SLEEP = math.max(0,(1/DRAW_RATE - GFRST))
+		if love.timer then love.timer.sleep(LAST_SLEEP) end
 	end
 end
 function love.load()

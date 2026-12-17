@@ -529,8 +529,7 @@ function update_game_scene_core()
             common_update_game_scene_char_throw_clash()
         end
         -- 开发者训练模式功能 拆投
-        if (GAME_MODE == 0 and DEBUG_TRAINNING_THROW_CLASH
-        and DEBUG_TRAINNING_TOGGLE) then
+        if (GAME_MODE == 0 and DEBUG_TRAINNING_THROW_CLASH and DEBUG_TRAINNING_TOGGLE) then
             if (char_LP["state"] == "throw_testing" and char_RP["state"] == "throw_tested") then
                 char_LP["state"] = "throw_teched"
                 char_LP["physics_lock"] = false

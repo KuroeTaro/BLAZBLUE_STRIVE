@@ -1,7 +1,5 @@
 -- 调试开关 / 训练模式调试默认值
 -- 启动时由 main.lua 的 love.load 调用 require_all_in_folder("scenes/_scene_config") 一次加载
-DEBUG_GAP_NUM = 0
-DEBUG_LAST_SLEEP = 0
 DEBUG_PAUSE = false
 DEBUG_PAUSE_STATE = "Released"
 DEBUG_JUMPING_BREAKPOINT_STATE = "Stop"
@@ -37,4 +35,3 @@ DEBUG_TRAINNING_SPAWN_STATE = "Released"
 DEBUG_BOX_COLOR_YELLOW = {1,1,0,0.5}
 DEBUG_BOX_COLOR_BLUE = {0,180/255,1,0.5}
 DEBUG_BOX_COLOR_RED = {1,0,0,0.5}
-DEBUG_CACHE_VALUES = {}
