@@ -1,5 +1,6 @@
--- training
-function update_game_scene_training_before_ease_in()
+-- 训练模式(离线)主流程: 与 main 的统一主循环保持一致, 目前只接入训练模式
+
+local function update_game_scene_match_black_solid_pause_offline()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     -- 状态出口
@@ -9,16 +10,21 @@ function update_game_scene_training_before_ease_in()
             obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
         )
         if not TRAINING_MODE_CONFIG["announcer"] then
-            current_update_block = update_game_scene_training_black_solid_ease_in
+            current_update_block = update_game_scene_round_black_solid_ease_in
             common_game_scene_HUD_toggle_dynamic(1)
         else
-            current_update_block = update_game_scene_training_annoucer_ease_in
+            current_update_block = update_game_scene_round_annoucer_ease_in
             common_game_scene_HUD_toggle_ease_in(1)
             play_obj_audio(audio_SFX_game_scene_common["annoucer_ease_in"])
         end
     end
 end
-function update_game_scene_training_black_solid_ease_in()
+
+function update_game_scene_match_black_solid_pause()
+    update_game_scene_match_black_solid_pause_offline()
+end
+
+local function update_game_scene_round_black_solid_ease_in_offline()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
@@ -32,12 +38,17 @@ function update_game_scene_training_black_solid_ease_in()
     )
     then
         SCENE_TIMER = 0
-        current_update_block = update_game_scene_training_main
+        current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
     end
 end
-function update_game_scene_training_annoucer_ease_in()
+
+function update_game_scene_round_black_solid_ease_in()
+    update_game_scene_round_black_solid_ease_in_offline()
+end
+
+local function update_game_scene_round_annoucer_ease_in_offline()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     update_game_scene_char()
@@ -112,14 +123,14 @@ function update_game_scene_training_annoucer_ease_in()
     elseif SCENE_TIMER == 180 then
         SCENE_TIMER = 0
         -- 改变char_LP RP的状态到可运行
-        current_update_block = update_game_scene_training_main
+        current_update_block = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
         obj_char_game_scene_char_LP["input_sys_state"] = "load" -- none_save_load
         obj_char_game_scene_char_RP["input_sys_state"] = "load" -- none_save_load
         obj_char_game_scene_char_LP["input_sys_state_negative_edge"] = "load" -- none_save_load
         obj_char_game_scene_char_RP["input_sys_state_negative_edge"] = "load" -- none_save_load
-        update_game_scene_training_main()
+        update_game_scene_main()
         -- HUD
         common_game_scene_HUD_toggle_dynamic(1)
         common_game_scene_HUD_toggle_ease_in(0)
@@ -127,7 +138,22 @@ function update_game_scene_training_annoucer_ease_in()
         obj_HUD_game_scene_timer["state"] = "off"
     end
 end
-function update_game_scene_training_main()
+
+function update_game_scene_round_annoucer_ease_in()
+    update_game_scene_round_annoucer_ease_in_offline()
+end
+
+local function update_game_scene_main_offline()
+    update_game_scene_core()
+    update_game_scene_presentation()
+end
+
+function update_game_scene_main()
+    -- 目前只接入训练模式(离线); local/online 等后续迁移
+    update_game_scene_main_offline()
+end
+
+function update_game_scene_core()
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
     -- 更新VFX
     -- loop * COLLIDE_TICK
@@ -148,13 +174,19 @@ function update_game_scene_training_main()
     -- 更新场景
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
     SCENE_TIMER = SCENE_TIMER + 1
+    -- wallbreak 是仿真的一个相位, 不再切换 update_block(否则回滚无法撤销)
+    if obj_stage_game_scene_main["state"] == "wallbreak" then
+        update_game_scene_wallbreak()
+        return
+    end
     local char_LP = obj_char_game_scene_char_LP
     local char_RP = obj_char_game_scene_char_RP
-    -- debug_delete_after
-    if DEBUG_TRAINNING_SPAWN_STATE == "Pressing" and DEBUG_TRAINNING_TOGGLE then
+    -- 训练模式功能 用来设置开局位置的快捷按钮
+    if GAME_MODE == 0 and DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
+    and DEBUG_TRAINNING_TOGGLE then
         SCENE_TIMER = 5
         common_game_scene_init_chars_trainning()
-        current_update_block = update_game_scene_training_before_ease_in
+        current_update_block = update_game_scene_match_black_solid_pause
         return
     end
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
@@ -165,8 +197,8 @@ function update_game_scene_training_main()
     state_machine_char_game_scene_char_RP_input_sys_cache_negative_edge()
     common_game_scene_update_input_sys_direction(char_LP,char_RP)
     common_game_scene_update_input_sys_direction(char_RP,char_LP)
-    -- debug_delete_after
-    if DEBUG_TRAINNING_TOGGLE then
+    -- 开发者训练模式功能 设置防御和受身
+    if GAME_MODE == 0 and DEBUG_TRAINNING_TOGGLE then
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["left"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["right"] = "Released"
         INPUT_SYS_CURRENT_COMMAND_STATE["R"]["up"] = "Released"
@@ -190,8 +222,8 @@ function update_game_scene_training_main()
     -- 更新角色
     -- -> uncommon_countdown -> uncommon_state_application(current_frame_by_character_update) -> actual_use(apply_on_objects_intercation)
     update_game_scene_char()
-    -- debug_delete_after
-    if DEBUG_TRAINNING_TOGGLE then
+    -- 开发者训练模式功能 设置防御
+    if GAME_MODE == 0 and DEBUG_TRAINNING_TOGGLE then
         if DEBUG_TRAINNING_BLOCK ~= 0 and obj_char_game_scene_char_RP["hurt_state_target"] == "idle" then
             if DEBUG_TRAINNING_HEIGHT == 2 then
                 obj_char_game_scene_char_RP["direction_input"] = 1
@@ -367,8 +399,9 @@ function update_game_scene_training_main()
         if LP_hurt_throw_accur and RP_hurt_throw_accur then
             common_update_game_scene_char_throw_clash()
         end
-        -- debug_delete_after
-        if (DEBUG_TRAINNING_THROW_CLASH and DEBUG_TRAINNING_TOGGLE) then
+        -- 开发者训练模式功能 拆投
+        if (GAME_MODE == 0 and DEBUG_TRAINNING_THROW_CLASH
+        and DEBUG_TRAINNING_TOGGLE) then
             if (char_LP["state"] == "throw_testing" and char_RP["state"] == "throw_tested") then
                 char_LP["state"] = "throw_teched"
                 char_LP["physics_lock"] = false
@@ -473,45 +506,58 @@ function update_game_scene_training_main()
     update_game_scene_application_table()
     -- 更新场景
     update_game_scene_stage()
-    -- 更新HUD
-    update_game_scene_HUD()
+    -- HUD 是表现层, 在 update_game_scene_presentation 里更新(不参与回滚)
     -- 更新角色DEBUG信息
     update_character_frame_adv_info_init(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     update_character_frame_adv_info_init(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
     update_character_frame_info(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
-    if obj_stage_game_scene_main["state"] == "wallbreak" then
-        current_update_block = update_game_scene_training_wallbreak
-    end
 end
-function update_game_scene_training_wallbreak()
+
+function update_game_scene_wallbreak()
     local obj_stage_main = obj_stage_game_scene_main
-    -- movie_cover_loop
-    state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
-    SCENE_TIMER = SCENE_TIMER + 1
-    if DEBUG_TRAINNING_SPAWN_STATE == "Pressing" and DEBUG_TRAINNING_TOGGLE then
+    if GAME_MODE == 0
+    and DEBUG_TRAINNING_SPAWN_STATE == "Pressing"
+    and DEBUG_TRAINNING_TOGGLE then
         SCENE_TIMER = 5
         common_game_scene_init_chars_trainning()
-        current_update_block = update_game_scene_training_before_ease_in
+        current_update_block = update_game_scene_match_black_solid_pause
         return
     end
-    -- character
-    -- update_game_scene_char_LP_projectile()
-    -- update_game_scene_char_LP_VFX()
-    -- update_game_scene_char_RP_projectile()
-    -- update_game_scene_char_RP_VFX()
-    -- stage
     update_game_scene_stage_wallbreak()
-    -- 场景出口
     if get_stage_anim_end_state(
         obj_stage_main,anim_stage_game_scene_wallbreak_main
     ) then
+        common_game_scene_apply_positive_bonus(
+            obj_stage_main["wallbreak_hit_side_obj_char"]
+        )
         load_game_scene_stage_apply_wallbreak_end_init(
             obj_stage_main["wallbreak_hit_side_obj_char"],
             obj_stage_main["wallbreak_hurt_side_obj_char"]
         )
-        current_update_block = update_game_scene_training_main
     end
+end
+
+-- presentation_update(HUD 等表现层, 在仿真外, 不参与回滚; 消耗的随机数会被下一帧的 reseed 盖掉)
+function update_game_scene_presentation()
+    update_game_scene_HUD()
+end
+
+-- 兼容旧入口: 旧 local/online 代码里还引用了训练模式的旧函数名, 统一接到新流程
+function update_game_scene_training_before_ease_in()
+    update_game_scene_match_black_solid_pause()
+end
+function update_game_scene_training_black_solid_ease_in()
+    update_game_scene_round_black_solid_ease_in()
+end
+function update_game_scene_training_annoucer_ease_in()
+    update_game_scene_round_annoucer_ease_in()
+end
+function update_game_scene_training_main()
+    update_game_scene_main()
+end
+function update_game_scene_training_wallbreak()
+    update_game_scene_wallbreak()
 end
 -- local_match
 function update_game_scene_local_match_before_ease_in()
