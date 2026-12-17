@@ -160,9 +160,14 @@ function get_point_linear_anim_end_state(
         return false
     end
 end
+local function freeze_anim_table(anim)
+    local state = UNI_LIB and UNI_LIB.match and UNI_LIB.match.state
+    if state and state.freeze then state.freeze(anim) end
+end
 function init_character_anim_with(
     obj_char,anim
 )
+    freeze_anim_table(anim)
     obj_char[anim["prop_f"]] = -1
     character_animator(
         obj_char,anim
@@ -171,6 +176,7 @@ end
 function init_character_anim_without(
     obj_char,anim
 )
+    freeze_anim_table(anim)
     obj_char[anim["prop_f"]] = -1
 end
 function character_animator(
@@ -191,6 +197,7 @@ end
 function init_stage_anim_with(
     obj_stage,anim
 )
+    freeze_anim_table(anim)
     obj_stage[anim["prop_f"]] = -1
     character_animator(
         obj_stage,anim
@@ -199,6 +206,7 @@ end
 function init_stage_anim_without(
     obj_stage,anim
 )
+    freeze_anim_table(anim)
     obj_stage[anim["prop_f"]] = -1
 end
 function stage_animator(
