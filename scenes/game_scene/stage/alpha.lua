@@ -608,6 +608,8 @@ function load_game_scene_stage_apply_wallbreak_end_init(
     init_character_anim_with(
         hurt_side_obj_char,hurt_side_obj_char["character_animation"]
     )
+    -- positive_bonus
+    common_game_scene_apply_positive_bonus(hit_side_obj_char)
     -- stage
     obj_stage_game_scene_main["f"] = 0
     obj_stage_game_scene_main["state"] = "main"

@@ -82,8 +82,7 @@ function common_game_scene_apply_wallbreak(hit_side_obj_char,hurt_side_obj_char,
         function()
             -- wallbreak_damage
             common_game_scene_apply_wallbreak_damage(hurt_side_obj_char)
-            -- positive_bonus
-            common_game_scene_apply_positive_bonus(hit_side_obj_char)
+            -- wallbreak
             load_game_scene_stage_apply_wallbreak_start_init(
                 hit_side_obj_char,hurt_side_obj_char
             )
