@@ -19,11 +19,9 @@ local function update_game_scene_match_black_solid_pause_offline()
         end
     end
 end
-
 function update_game_scene_match_black_solid_pause()
     update_game_scene_match_black_solid_pause_offline()
 end
-
 local function update_game_scene_round_black_solid_ease_in_offline()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
@@ -43,11 +41,9 @@ local function update_game_scene_round_black_solid_ease_in_offline()
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
     end
 end
-
 function update_game_scene_round_black_solid_ease_in()
     update_game_scene_round_black_solid_ease_in_offline()
 end
-
 local function update_game_scene_round_annoucer_ease_in_offline()
     SCENE_TIMER = SCENE_TIMER + 1
     state_machine_UI_game_scene_movie_cover_loop(obj_UI_game_scene_movie_cover)
@@ -138,21 +134,17 @@ local function update_game_scene_round_annoucer_ease_in_offline()
         obj_HUD_game_scene_timer["state"] = "off"
     end
 end
-
 function update_game_scene_round_annoucer_ease_in()
     update_game_scene_round_annoucer_ease_in_offline()
 end
-
 local function update_game_scene_main_offline()
     update_game_scene_core()
     update_game_scene_presentation()
 end
-
 function update_game_scene_main()
     -- 目前只接入训练模式(离线); local/online 等后续迁移
     update_game_scene_main_offline()
 end
-
 function update_game_scene_core()
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
     -- 更新VFX
@@ -513,7 +505,6 @@ function update_game_scene_core()
     update_character_frame_info(obj_char_game_scene_char_LP,obj_char_game_scene_char_RP)
     update_character_frame_info(obj_char_game_scene_char_RP,obj_char_game_scene_char_LP)
 end
-
 function update_game_scene_wallbreak()
     local obj_stage_main = obj_stage_game_scene_main
     if GAME_MODE == 0
@@ -537,12 +528,10 @@ function update_game_scene_wallbreak()
         )
     end
 end
-
 -- presentation_update(HUD 等表现层, 在仿真外, 不参与回滚; 消耗的随机数会被下一帧的 reseed 盖掉)
 function update_game_scene_presentation()
     update_game_scene_HUD()
 end
-
 -- 兼容旧入口: 旧 local/online 代码里还引用了训练模式的旧函数名, 统一接到新流程
 function update_game_scene_training_before_ease_in()
     update_game_scene_match_black_solid_pause()
