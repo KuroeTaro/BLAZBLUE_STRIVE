@@ -9203,7 +9203,7 @@ function load_game_scene_anim_char_TRM_5UA(
         -- visual_front
         CHARACTER_VISUAL_FRONT = hit_side
         -- insert_VFX
-        insert_VFX_game_scene_char_TRM_5UA_black_overlay(hit_side_obj_char,time)
+        insert_VFX_game_scene_char_TRM_5UA_black_overlay(hit_side_obj_char,shooting_loop_last_frame + 10)
         -- camera_animation_load
         hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
         common_game_scene_overdrive_load_camera_shake_anim(0.0)

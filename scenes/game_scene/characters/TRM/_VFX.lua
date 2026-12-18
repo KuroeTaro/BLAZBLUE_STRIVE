@@ -1566,14 +1566,15 @@ function insert_VFX_game_scene_char_TRM_5UA_black_overlay(obj_char,time)
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
-    obj_VFX["life"] = 95
+    -- 透明度动画长度为 time+10, life 多留 1 tick, 避免最后淡出帧被提前移除
+    obj_VFX["life"] = time + 11
     obj_VFX["opacity_anim"] = {}
     obj_VFX["opacity_anim"][0] = {0.00,20}
-    obj_VFX["opacity_anim"][20] = {0.625,85}
-    obj_VFX["opacity_anim"][85] = {0.625,95}
-    obj_VFX["opacity_anim"][95] = {0,95}
+    obj_VFX["opacity_anim"][20] = {0.625,time}
+    obj_VFX["opacity_anim"][time] = {0.625,time + 10}
+    obj_VFX["opacity_anim"][time + 10] = {0,time + 10}
     obj_VFX["opacity_anim"]["prop"] = 4
-    obj_VFX["opacity_anim"]["length"] = 95
+    obj_VFX["opacity_anim"]["length"] = time + 10
     obj_VFX["opacity_anim"]["loop"] = false
     obj_VFX["opacity_anim"]["fix_type"] = true
     init_point_linear_anim_without(
