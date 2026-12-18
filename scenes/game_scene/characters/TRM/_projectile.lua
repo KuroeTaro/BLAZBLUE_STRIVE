@@ -1124,6 +1124,17 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
     local active_side_projectile_back_table = active_op_side_obj_char["projectile_back_table"]
     local active_side_projectile_sprite_sheet_table = common_game_scene_get_projectile_sprite_sheet_table(active_side)
     local active_side_move_SFX_table = common_game_scene_get_SFX_move(active_side)
+    local scapegoat_ease_out_state = {
+        ["hurt"] = true,
+        ["throw_hurt_success"] = true,
+        ["throw_tested"] = true,
+        ["hurtstop"] = true,
+        ["wallstick"] = true,
+        ["wallbreak_hurt"] = true,
+        ["knockdown"] = true,
+        ["knockdown_recovery"] = true,
+        ["knockout"] = true
+    }
     local function scapegoat_projectile_ease_out(projectile)
         -- state
         projectile["state"] = "ease_out"
@@ -1164,6 +1175,9 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
         obj_projectile["sprite_sheet"] = "6SP_K_scapegoat_hurt_projectile"
         obj_projectile["state"] = "hurt"
         obj_projectile["hurtbox_table"] = {}
+        obj_projectile["projectile_clash_type"] = 0
+        obj_projectile["projectile_clash_box_table"] = {}
+        obj_projectile["projectile_active"] = false
         -- play_SFX
         play_obj_audio(obj_projectile["ease_out_SFX"])
         stop_obj_audio(obj_projectile["ease_in_SFX"])
@@ -1306,6 +1320,12 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
                     -- shot_sys_scapegoat
                     active_op_side_obj_char["shot_sys_scapegoat_exist"] = false
                 end
+                if scapegoat_ease_out_state[active_op_side_obj_char["state"]] then
+                    -- ease_out_transition
+                    scapegoat_projectile_ease_out(obj_projectile)
+                    -- shot_sys_scapegoat
+                    active_op_side_obj_char["shot_sys_scapegoat_exist"] = false
+                end
             end,
             ["ease_out"] = function()
                 character_animator(
@@ -1352,8 +1372,8 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
     -- draw
     obj_projectile["draw"] = function()
         local shader = shader_game_scene_brightness_contrast
-        shader:send("contrast",obj_projectile["contrast"])
-        shader:send("brightness",obj_projectile["brightness"])
+        shader:send("contrast",active_op_side_obj_char["contrast"]*1.15)
+        shader:send("brightness",-0.15)
         local switch = {
             ["ease_in"] = function()
                 local image_sprite_sheet = active_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
@@ -1451,9 +1471,6 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
     obj_projectile["hurtstop_wiggle_y"] = 0
     obj_projectile["hurtstop_wiggle_current_x"] = 0
     obj_projectile["hurtstop_wiggle_current_y"] = 0
-    -- compatibility_draw
-    obj_projectile["contrast"] = active_op_side_obj_char["contrast"]
-    obj_projectile["brightness"] = active_op_side_obj_char["brightness_const"]
     -- unique
     obj_projectile["projectile_name"] = "scapegoat"
     obj_projectile["projectile_exist_countdown"] = 240
