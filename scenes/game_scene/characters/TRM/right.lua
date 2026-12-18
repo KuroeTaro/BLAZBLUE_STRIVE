@@ -37,7 +37,6 @@ function load_game_scene_obj_char_RP()
     obj_char_game_scene_char_RP["air_move"] = {}
     obj_char_game_scene_char_RP["air_move"]["jump"] = {1,1}
     obj_char_game_scene_char_RP["air_move"]["air_dash"] = {1,1}
-    obj_char_game_scene_char_RP["auto_derive_state_cache"] = "50_heat"
     -- state_number
     obj_char_game_scene_char_RP["velocity"] = {0,0}
     obj_char_game_scene_char_RP["velocity_debug"] = {0,0}
@@ -356,6 +355,8 @@ function load_game_scene_obj_char_RP()
         ["at_the_ready_shot"] = true
     }
     -- shot_sys_table_at_the_steady/uncommon
+    -- 4SP_S 架势(at_the_steady)中进入这些状态: oroboros / 准星收回(shot_sys 状态机 at_the_steady_lock / shot 分支),
+    -- 4SP_S_H 的子弹也会取消(_projectile.lua)
     obj_char_game_scene_char_RP["shot_sys_at_the_steady_ban_state"] = {
         ["before_ease_in"] = true,
         ["active_FD_block"] = true,
@@ -372,7 +373,13 @@ function load_game_scene_obj_char_RP()
         ["wallbreak_hurt"] = true,
         ["knockdown"] = true,
         ["knockdown_recovery"] = true,
-        ["knockout"] = true
+        ["knockout"] = true,
+        ["burst_RC_blue"] = true,
+        ["burst_RC_purple"] = true,
+        ["burst_RC_red"] = true,
+        ["burst_RC_yellow"] = true,
+        ["burst_overdrive"] = true,
+        ["burst_burst"] = true
     }
     obj_char_game_scene_char_RP["shot_sys_at_the_steady_quick_clean_hit_state"] = {
         ["hurt"] = true,
@@ -871,8 +878,12 @@ function load_game_scene_texture_RP()
 end
 function load_game_scene_config_char_RP()
     config_game_scene_RP = {}
+    -- RNG 名单:联机回滚按这张表存 / 恢复 RNG 状态(__UNILIB/match/main.lua 的 network_snapshot_side_rng),新增 RNG 要同时登记在这里
+    config_game_scene_RP["RNG_name_table"] = {
+        "6SP_P_arua_RNG"
+    }
     -- 随机数发生器:只给视觉特效用,不动全局的 love.math.random;每次加载新建一次(L / R 种子不同)
-    config_game_scene_RP["6SP_P_arua_RNG"] = love.math.newRandomGenerator(os.time())
+    config_game_scene_RP["6SP_P_arua_RNG"] = love.math.newRandomGenerator(0x6A09E667)
     -- 6SP_P 诅咒光环(_VFX.lua 的 insert_VFX_game_scene_char_TRM_6SP_P_arua / _character_function.lua 使用)
     -- 长度类参数以 shader.unit 世界单位为 1.0;shader 表里的每一项都会按同名 uniform 送进 shader
     config_game_scene_RP["6SP_P_arua"] = {
@@ -1028,15 +1039,7 @@ function load_game_scene_wallbreak_mid_init_RP()
         obj_char_game_scene_char_RP["sy"]
     }
     -- shot_sys_reticle/uncommon
-    obj_char_game_scene_char_RP["shot_sys_reticle"] = {0,0,0,0,1,1,0,0}
-    obj_char_game_scene_char_RP["shot_sys_reticle_f"] = 0
-    obj_char_game_scene_char_RP["shot_sys_reticle_f_4"] = 0
-    obj_char_game_scene_char_RP["shot_sys_reticle_f_8"] = 0
-    obj_char_game_scene_char_RP["shot_sys_reticle_state"] = "off"
-    obj_char_game_scene_char_RP["shot_sys_reticle_animation_table"] = {}
-    obj_char_game_scene_char_RP["shot_sys_reticle_stage_pos_current"] = {0,0}
-    obj_char_game_scene_char_RP["shot_sys_reticle_stage_pos_target"] = {0,0}
-    obj_char_game_scene_char_RP["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
+    character_function_game_scene_TRM_shot_sys_reticle_reset(obj_char_game_scene_char_RP)
 end
 function load_game_scene_wallbreak_end_init_RP()
     -- state
@@ -2649,16 +2652,6 @@ function state_machine_char_game_scene_char_RP()
                 self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
             )
         end,
-        ["j2S"] = function()
-            if run_at_current_frame then
-                character_animator(
-                    self_side_obj_char,self_side_obj_char["character_animation"]
-                )
-            end
-            state_gate_game_scene_char_RP_from_j2S(
-                self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
-            )
-        end,
         ["j4_6Launcher"] = function()
             if run_at_current_frame then
                 character_animator(
@@ -2808,6 +2801,8 @@ function state_machine_char_game_scene_char_RP_shot_sys()
     local shot_sys_at_the_ready_ban_state =
         self_side_obj_char["shot_sys_at_the_ready_ban_state"][self_side_obj_char["state"]]
         or self_side_obj_char["ability_gauge"][1] <= 0
+    local shot_sys_at_the_steady_ban_state =
+        self_side_obj_char["shot_sys_at_the_steady_ban_state"][self_side_obj_char["state"]]
     local run_at_current_frame = common_game_scene_character_run_at_this_frame(self_side_obj_char)
     -- state_machine
     local switch = {
@@ -2937,6 +2932,13 @@ function state_machine_char_game_scene_char_RP_shot_sys()
                     self_side_obj_char,opponent_side_obj_char
                 )
             end
+            -- 架势中被打 / 防御 / 被投 / PRC / burst: 不会再走派生招式的 lock_to_off / lock_to_ready, 这里主动收回
+            if shot_sys_at_the_steady_ban_state then
+                character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_off_init(
+                    self_side_obj_char,opponent_side_obj_char
+                )
+                return
+            end
         end,
         ["at_the_steady_lock_to_off"] = function()
             if run_at_current_frame then
@@ -2977,6 +2979,13 @@ function state_machine_char_game_scene_char_RP_shot_sys()
                 character_function_game_scene_TRM_shot_sys_at_the_steady_shot_update(
                     self_side_obj_char,opponent_side_obj_char
                 )
+            end
+            -- 4SP_S_H 射击中被打 / PRC 等: 4SP_S_H 动画不会再把 shot_sys 切回 at_the_steady_lock, 这里主动收回
+            if shot_sys_at_the_steady_ban_state then
+                character_function_game_scene_TRM_shot_sys_at_the_steady_lock_to_off_init(
+                    self_side_obj_char,opponent_side_obj_char
+                )
+                return
             end
         end
     }
@@ -3159,22 +3168,13 @@ function state_machine_char_game_scene_char_RP_shot_sys_reticle()
                 )
             end
             if self_side_obj_char["shot_sys_aim_process"][1] >= self_side_obj_char["shot_sys_aim_process"][3] then
-                self_side_obj_char["shot_sys_reticle_animation_table"][2] =
-                load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unlocking(
-                    self_side_obj_char,"5H_reticle_locking"
-                )
-                init_character_anim_with(
-                    self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
-                )
-                self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_locking"
+                character_function_game_scene_TRM_shot_sys_reticle_to_locking_or_unlocking(self_side_obj_char,"5H_reticle_locking")
                 return
             end
             if get_character_anim_end_state(
                 self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][1]
             ) then
-                self_side_obj_char["shot_sys_reticle"][8] = 0
-                self_side_obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
-                self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_unlocked"
+                character_function_game_scene_TRM_shot_sys_reticle_to_unlocked(self_side_obj_char)
                 return
             end
         end,
@@ -3191,25 +3191,13 @@ function state_machine_char_game_scene_char_RP_shot_sys_reticle()
                 )
             end
             if self_side_obj_char["shot_sys_aim_process"][1] < self_side_obj_char["shot_sys_aim_process"][3] then
-                self_side_obj_char["shot_sys_reticle_animation_table"][2] =
-                load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unlocking(
-                    self_side_obj_char,"5H_reticle_unlocking"
-                )
-                init_character_anim_with(
-                    self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
-                )
-                self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_unlocking"
+                character_function_game_scene_TRM_shot_sys_reticle_to_locking_or_unlocking(self_side_obj_char,"5H_reticle_unlocking")
                 return
             end
             if get_character_anim_end_state(
                 self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
             ) then
-                self_side_obj_char["shot_sys_reticle_animation_table"][2] =
-                load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locked(self_side_obj_char)
-                init_character_anim_with(
-                    self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
-                )
-                self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_locked"
+                character_function_game_scene_TRM_shot_sys_reticle_to_locked(self_side_obj_char)
                 return
             end
         end,
@@ -3226,14 +3214,7 @@ function state_machine_char_game_scene_char_RP_shot_sys_reticle()
                 )
             end
             if self_side_obj_char["shot_sys_aim_process"][1] < self_side_obj_char["shot_sys_aim_process"][3] then
-                self_side_obj_char["shot_sys_reticle_animation_table"][2] =
-                load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unlocking(
-                    self_side_obj_char,"5H_reticle_unlocking"
-                )
-                init_character_anim_with(
-                    self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
-                )
-                self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_unlocking"
+                character_function_game_scene_TRM_shot_sys_reticle_to_locking_or_unlocking(self_side_obj_char,"5H_reticle_unlocking")
                 return
             end
         end,
@@ -3250,22 +3231,13 @@ function state_machine_char_game_scene_char_RP_shot_sys_reticle()
                 )
             end
             if self_side_obj_char["shot_sys_aim_process"][1] >= self_side_obj_char["shot_sys_aim_process"][3] then
-                self_side_obj_char["shot_sys_reticle_animation_table"][2] =
-                load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unlocking(
-                    self_side_obj_char,"5H_reticle_locking"
-                )
-                init_character_anim_with(
-                    self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
-                )
-                self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_locking"
+                character_function_game_scene_TRM_shot_sys_reticle_to_locking_or_unlocking(self_side_obj_char,"5H_reticle_locking")
                 return
             end
             if get_character_anim_end_state(
                 self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
             ) then
-                self_side_obj_char["shot_sys_reticle"][8] = 0
-                self_side_obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
-                self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_unlocked"
+                character_function_game_scene_TRM_shot_sys_reticle_to_unlocked(self_side_obj_char)
                 return
             end
         end,
@@ -3276,14 +3248,7 @@ function state_machine_char_game_scene_char_RP_shot_sys_reticle()
                 )
             end
             if self_side_obj_char["shot_sys_aim_process"][1] >= self_side_obj_char["shot_sys_aim_process"][3] then
-                self_side_obj_char["shot_sys_reticle_animation_table"][2] =
-                load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unlocking(
-                    self_side_obj_char,"5H_reticle_locking"
-                )
-                init_character_anim_with(
-                    self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
-                )
-                self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_locking"
+                character_function_game_scene_TRM_shot_sys_reticle_to_locking_or_unlocking(self_side_obj_char,"5H_reticle_locking")
                 return
             end
         end,
@@ -3296,15 +3261,7 @@ function state_machine_char_game_scene_char_RP_shot_sys_reticle()
             if get_character_anim_end_state(
                 self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
             ) then
-                self_side_obj_char["shot_sys_reticle"] = {0,0,0,0,1,1,0,0}
-                self_side_obj_char["shot_sys_reticle_f"] = 0
-                self_side_obj_char["shot_sys_reticle_f_4"] = 0
-                self_side_obj_char["shot_sys_reticle_f_8"] = 0
-                self_side_obj_char["shot_sys_reticle_state"] = "off"
-                self_side_obj_char["shot_sys_reticle_animation_table"] = {}
-                self_side_obj_char["shot_sys_reticle_stage_pos_current"] = {0,0}
-                self_side_obj_char["shot_sys_reticle_stage_pos_target"] = {0,0}
-                self_side_obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
+                character_function_game_scene_TRM_shot_sys_reticle_reset(self_side_obj_char)
                 return
             end
         end,
@@ -3322,28 +3279,13 @@ function state_machine_char_game_scene_char_RP_shot_sys_reticle()
                 character_function_game_scene_TRM_shot_sys_at_the_ready_reticle_pos_update(
                     self_side_obj_char,opponent_side_obj_char
                 )
-                self_side_obj_char["shot_sys_reticle_animation_table"][2] =
-                load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unlocking(
-                    self_side_obj_char,"5H_reticle_locking"
-                )
-                init_character_anim_with(
-                    self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
-                )
-                self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_locking"
+                character_function_game_scene_TRM_shot_sys_reticle_to_locking_or_unlocking(self_side_obj_char,"5H_reticle_locking")
                 return
             end
             if get_character_anim_end_state(
                 self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
             ) then
-                self_side_obj_char["shot_sys_reticle"][4] = 0
-                self_side_obj_char["shot_sys_reticle"][8] = 0
-                self_side_obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
-                self_side_obj_char["shot_sys_reticle_animation_table"][1] =
-                load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in(self_side_obj_char)
-                init_character_anim_without(
-                    self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][1]
-                )
-                self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_ease_in"
+                character_function_game_scene_TRM_shot_sys_reticle_shot_to_ease_in(self_side_obj_char)
                 return
             end
         end,
@@ -3366,15 +3308,7 @@ function state_machine_char_game_scene_char_RP_shot_sys_reticle()
             if get_character_anim_end_state(
                 self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][1]
             ) then
-                self_side_obj_char["shot_sys_reticle"] = {0,0,0,0,1,1,0,0}
-                self_side_obj_char["shot_sys_reticle_f"] = 0
-                self_side_obj_char["shot_sys_reticle_f_4"] = 0
-                self_side_obj_char["shot_sys_reticle_f_8"] = 0
-                self_side_obj_char["shot_sys_reticle_state"] = "off"
-                self_side_obj_char["shot_sys_reticle_animation_table"] = {}
-                self_side_obj_char["shot_sys_reticle_stage_pos_current"] = {0,0}
-                self_side_obj_char["shot_sys_reticle_stage_pos_target"] = {0,0}
-                self_side_obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
+                character_function_game_scene_TRM_shot_sys_reticle_reset(self_side_obj_char)
                 return
             end
         end,
@@ -3391,25 +3325,13 @@ function state_machine_char_game_scene_char_RP_shot_sys_reticle()
                 )
             end
             if self_side_obj_char["shot_sys_aim_process"][1] < self_side_obj_char["shot_sys_aim_process"][3] then
-                self_side_obj_char["shot_sys_reticle_animation_table"][2] =
-                load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unlocking(
-                    self_side_obj_char,"5H_reticle_unlocking"
-                )
-                init_character_anim_with(
-                    self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
-                )
-                self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_unlocking"
+                character_function_game_scene_TRM_shot_sys_reticle_to_locking_or_unlocking(self_side_obj_char,"5H_reticle_unlocking")
                 return
             end
             if get_character_anim_end_state(
                 self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
             ) then
-                self_side_obj_char["shot_sys_reticle_animation_table"][2] =
-                load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locked(self_side_obj_char)
-                init_character_anim_with(
-                    self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
-                )
-                self_side_obj_char["shot_sys_reticle_state"] = "at_the_ready_locked"
+                character_function_game_scene_TRM_shot_sys_reticle_to_locked(self_side_obj_char)
                 return
             end
         end,
@@ -3418,6 +3340,7 @@ function state_machine_char_game_scene_char_RP_shot_sys_reticle()
                 character_animator(
                     self_side_obj_char,self_side_obj_char["shot_sys_reticle_animation_table"][2]
                 )
+                character_function_game_scene_TRM_shot_sys_reticle_at_the_steady_shot_sprite_sheet_update(self_side_obj_char)
                 character_function_game_scene_TRM_shot_sys_at_the_steady_reticle_pos_update_lock(
                     self_side_obj_char,opponent_side_obj_char
                 )
@@ -3852,8 +3775,10 @@ function state_gate_game_scene_char_RP_common_ground_to_normal_move(
         return true
     end
     -- _cS
+    -- 距离(对手 hurtbox 边缘; 没有 hurtbox 时按双方中心距离): 对手 knockdown 时 420(覆盖 4_6Launcher 投后 dash cS 捡 hard knockdown), 其他 360
+    -- 滑行预测 12f(6f 启动 + 6f 有效)
     if test_input_sys_press(self_side_input["S"]) and collision_test_cS_distance_check(
-        self_side_obj_char,opponent_side_obj_char,305,10,self_side_obj_char["velocity"][1],10
+        self_side_obj_char,opponent_side_obj_char,305,10,self_side_obj_char["velocity"][1],12
     ) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
             self_side_obj_char["sx"] = -self_side_obj_char["sx"]
@@ -4054,8 +3979,10 @@ function state_gate_game_scene_char_RP_common_ground_to_normal_move_hold_ver(
         return true
     end
     -- _cS
+    -- 距离(对手 hurtbox 边缘; 没有 hurtbox 时按双方中心距离): 对手 knockdown 时 420(覆盖 4_6Launcher 投后 dash cS 捡 hard knockdown), 其他 360
+    -- 滑行预测 12f(6f 启动 + 6f 有效)
     if test_input_sys_press_or_hold(self_side_input["S"]) and collision_test_cS_distance_check(
-        self_side_obj_char,opponent_side_obj_char,305,10,self_side_obj_char["velocity"][1],10
+        self_side_obj_char,opponent_side_obj_char,305,10,self_side_obj_char["velocity"][1],12
     ) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
             self_side_obj_char["sx"] = -self_side_obj_char["sx"]
@@ -4340,12 +4267,10 @@ end
 function state_gate_game_scene_char_RP_common_ground_to_UA_move(
     self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
 )
-    if self_side_obj_char["heat_gauge"][1] < 100.0 then
-        return
-    end
     -- _4UA
     -- _5UA
     if (self_side_obj_char["direction_input"] == 6 or self_side_obj_char["direction_input"] == 5)
+    and self_side_obj_char["heat_gauge"][1] >= 100.0
     and test_input_sys_press(self_side_input["UA"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
             self_side_obj_char["sx"] = -self_side_obj_char["sx"]
@@ -4363,12 +4288,10 @@ end
 function state_gate_game_scene_char_RP_common_ground_to_UA_move_hold_ver(
     self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
 )
-    if self_side_obj_char["heat_gauge"][1] < 100.0 then
-        return
-    end
     -- _4UA
     -- _5UA
     if (self_side_obj_char["direction_input"] == 6 or self_side_obj_char["direction_input"] == 5)
+    and self_side_obj_char["heat_gauge"][1] >= 100.0
     and test_input_sys_press_or_hold(self_side_input["UA"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
             self_side_obj_char["sx"] = -self_side_obj_char["sx"]
@@ -9913,6 +9836,21 @@ function state_gate_game_scene_char_RP_from_4SP_S(
     end
     -- _4UA
     -- _5UA
+    if (self_side_obj_char["direction_input"] == 6 or self_side_obj_char["direction_input"] == 5)
+    and self_side_obj_char["heat_gauge"][1] >= 100.0
+    and test_input_sys_press(self_side_input["UA"]) then
+        if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
+        end
+        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5UA(
+            self_side_obj_char,opponent_side_obj_char,"5UA",{305,505}
+        )
+        init_character_anim_with(
+            self_side_obj_char,self_side_obj_char["character_animation"]
+        )
+        self_side_obj_char["state"] = "5UA"
+        return true
+    end
     -- _4SP_S_6UA
     -- _派生
     if self_side_obj_char["idle_cancel"] then
@@ -9974,6 +9912,21 @@ function state_gate_game_scene_char_RP_from_4SP_S_H(
     end
     -- _4UA
     -- _5UA
+    if (self_side_obj_char["direction_input"] == 6 or self_side_obj_char["direction_input"] == 5)
+    and self_side_obj_char["heat_gauge"][1] >= 100.0
+    and test_input_sys_press(self_side_input["UA"]) then
+        if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
+            self_side_obj_char["sx"] = -self_side_obj_char["sx"]
+        end
+        self_side_obj_char["character_animation"] = load_game_scene_anim_char_TRM_5UA(
+            self_side_obj_char,opponent_side_obj_char,"5UA",{305,505}
+        )
+        init_character_anim_with(
+            self_side_obj_char,self_side_obj_char["character_animation"]
+        )
+        self_side_obj_char["state"] = "5UA"
+        return true
+    end
     -- _4SP_S_6UA
     -- _派生
     if self_side_obj_char["idle_cancel"] then

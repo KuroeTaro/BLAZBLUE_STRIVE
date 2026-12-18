@@ -1334,7 +1334,7 @@ function load_game_scene_anim_char_TRM_4dash_air_backdash(obj_char)
         obj_char[8] = 0
         obj_char["anchor_pos"] = {242,285}
         -- insert_VFX
-        insert_VFX_game_scene_stage_4dash_air_backdash_shockwave(obj_char,150,-400,0.75,-0.75,0.75,0)
+        insert_VFX_game_scene_stage_4dash_air_backdash_shockwave(obj_char,150,-400,0.25,-0.75,0.75,0)
         -- play_SFX
         play_obj_audio(stage_interactive_SFX_table["air_backdash"])
         -- update
@@ -1672,7 +1672,7 @@ function load_game_scene_anim_char_TRM_6dash_air_dash(obj_char)
         -- draw_correction
         obj_char[8] = 3
         -- insert_VFX
-        insert_VFX_game_scene_stage_6dash_air_dash_shockwave(obj_char,50,-430,0.75,0.75,0.75,0)
+        insert_VFX_game_scene_stage_6dash_air_dash_shockwave(obj_char,50,-430,0.25,0.75,0.75,0)
         -- play_SFX
         play_obj_audio(stage_interactive_SFX_table["air_dash"])
         -- update
@@ -5319,7 +5319,6 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
     res["prop_f"] = "f"
     res["anim_length"] = 129
     res[0] = function()
-        -- state
         -- throw_relocate_x
         local hit_side_dx = hit_side_obj_char["sx"]*200
         if test_input_sys_press_or_hold(hit_side_input["left"]) then
@@ -5334,6 +5333,8 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success(
         if not common_game_scene_get_character_facing_currect(hit_side_obj_char,hurt_side_obj_char) then
             hit_side_obj_char["sx"] = -hit_side_obj_char["sx"]
         end
+        hurt_side_obj_char["sx"] = -hit_side_obj_char["sx"]
+        -- state
         hit_side_obj_char["default_throw_distance"] = 0
         hit_side_obj_char["sprite_sheet"] = "4_6Launcher_success"
         hit_side_obj_char["height"] = "stand" -- stand_crouch_air_OTG_wallstick
@@ -7226,7 +7227,6 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success(
     res["prop_f"] = "f"
     res["anim_length"] = 48
     res[0] = function()
-        -- state
         -- throw_relocate_x
         local hit_side_dx = hit_side_obj_char["sx"]*200
         if test_input_sys_press_or_hold(hit_side_input["left"]) then
@@ -7241,6 +7241,8 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success(
         if not common_game_scene_get_character_facing_currect(hit_side_obj_char,hurt_side_obj_char) then
             hit_side_obj_char["sx"] = -hit_side_obj_char["sx"]
         end
+        hurt_side_obj_char["sx"] = -hit_side_obj_char["sx"]
+        -- state
         hit_side_obj_char["default_throw_distance"] = 0
         hit_side_obj_char["sprite_sheet"] = "j4_6Launcher_success"
         hit_side_obj_char["height"] = "air" -- stand_crouch_air_OTG_wallstick
@@ -9778,11 +9780,11 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_in(obj_char)
     local move_SFX_table = common_game_scene_get_SFX_move(side)
     res["prop_f"] = "shot_sys_reticle_f_4"
     res["anim_length"] = 12
+    -- 这个动画放在槽位 [1], 只管淡入(透明度)和音效, 不写 [8].
+    -- 同一帧里切到 locking 时, 下一帧这里的第 0 帧才执行, 写 [8] 会和槽位 [2] 打架
     res[0] = function()
         -- shot_sys
         obj_char["shot_sys_reticle"][4] = 0.2
-        obj_char["shot_sys_reticle"][8] = 0
-        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
         -- play_SFX
         play_obj_audio(move_SFX_table["5H_reticle_ease_in"])
     end
@@ -9815,7 +9817,6 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_ease_out(obj_char
     res["anim_length"] = 7
     res[0] = function()
         -- shot_sys
-        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_ease_out"
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
         -- play_SFX
@@ -9844,7 +9845,6 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locking_and_unloc
     res["anim_length"] = 10
     res[0] = function()
         -- shot_sys
-        obj_char["shot_sys_reticle_sprite_sheet"] = sprite_sheet
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
         -- play_SFX
@@ -9885,7 +9885,6 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_locked(obj_char)
     end
     res[0] = function()
         -- shot_sys
-        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_locked"
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
     end
@@ -9905,7 +9904,6 @@ function load_game_scene_anim_char_TRM_5H_reticle_at_the_ready_shot(obj_char)
     res["anim_length"] = 7
     res[0] = function()
         -- shot_sys
-        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_shot"
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
     end
@@ -10133,7 +10131,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock(obj_char
     res[0] = function()
         -- shot_sys
         obj_char["shot_sys_reticle"][8] = 0
-        obj_char["shot_sys_reticle_sprite_sheet"] = "4SP_S_reticle_lock"
         -- play_SFX
         play_obj_audio(move_SFX_table["4SP_S_reticle_lock"])
         -- update
@@ -10205,7 +10202,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_off(o
     res["anim_length"] = 7
     res[0] = function()
         -- shot_sys
-        obj_char["shot_sys_reticle_sprite_sheet"] = "4SP_S_reticle_lock_to_off"
         obj_char["shot_sys_reticle"][8] = 0
         -- insert_VFX
         insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,"4SP_S_switch_move_VFX")
@@ -10236,7 +10232,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_lock_to_ready
         -- shot_sys
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
-        obj_char["shot_sys_reticle_sprite_sheet"] = "4SP_S_reticle_lock_to_ready"
     end
     res[2] = function()
         -- shot_sys
@@ -10260,7 +10255,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_shot(obj_char
     res["anim_length"] = 45
     res[0] = function()
         -- shot_sys
-        obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_shot"
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
     end
@@ -10284,7 +10278,6 @@ function load_game_scene_anim_char_TRM_4SP_S_reticle_at_the_steady_shot(obj_char
         -- shot_sys
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
-        obj_char["shot_sys_reticle_sprite_sheet"] = "4SP_S_reticle_lock"
     end
     res[24] = function()
         -- shot_sys

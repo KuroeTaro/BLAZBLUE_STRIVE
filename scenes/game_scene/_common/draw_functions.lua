@@ -480,6 +480,51 @@ function draw_VFX_game_scene_partical_3d_counter_opacity(frame)
     -- (_VFX.lua 里 counter 粒子 VFX 的 life / 帧动画长度也同步改成 36)
     return math.min(1.00,math.max(0.00,(24 - frame)/24))*0.425
 end
+function draw_VFX_game_scene_char_FD_block(shader,obj_VFX,opacity)
+    -- VFX:FD 屏障(FD_bubble 球罩 + block_FD 命中环,同一个 shader 画)
+    -- 半径 / 环位置按设计像素送,和 overdrive / burst shockwave 同一套坐标约定。
+    -- opacity:整体透明度(命中时的包络 / 常驻时的渐入);
+    -- 命中环的半径与峰值由 VFX 每帧从 8 帧表插值好放在 obj_VFX 上,这里直接送。
+    if opacity <= 0.0 then
+        return
+    end
+    local config = FD_BLOCK_VFX_CONFIG
+    local obj_camera = obj_stage_game_scene_camera
+    local width,height = love.graphics.getDimensions()
+    local projection = draw_resolution_correction(800)/(obj_VFX[3] - obj_camera[3])
+    local coords = draw_3d_point_to_2D(obj_camera,obj_VFX)
+    local radius = config.base_radius*projection
+    local center = {coords[1] + obj_VFX[5]*radius,coords[2] + obj_VFX[6]*radius}
+    -- 球罩呼吸用 VFX 自己的帧计数; frame_age / impact_radius / impact_alpha 都在 insert_VFX_game_scene_char_FD_block 里初始化
+    shader:send("time",obj_VFX["frame_age"])
+    shader:send("opacity",opacity)
+    shader:send("center",center)
+    shader:send("radius",radius)
+    shader:send("resolution",{width,height})
+    shader:send("tint",config.color)
+    shader:send("bubble_size",config.bubble_size)
+    shader:send("bubble_edge",config.bubble_edge)
+    shader:send("bubble_power",config.bubble_power)
+    shader:send("bubble_brightness",config.bubble_brightness)
+    shader:send("bubble_inner_size",config.bubble_inner_size)
+    shader:send("bubble_inner_feather",config.bubble_inner_feather)
+    shader:send("bubble_inner_brightness",config.bubble_inner_brightness)
+    shader:send("bubble_highlight",config.bubble_highlight)
+    shader:send("bubble_wobble",config.bubble_wobble)
+    shader:send("bubble_wobble_frequency",config.bubble_wobble_frequency)
+    shader:send("impact_radius",obj_VFX["impact_radius"])
+    shader:send("impact_alpha",obj_VFX["impact_alpha"])
+    shader:send("impact_width",config.impact_width)
+    shader:send("impact_inner_feather",config.impact_inner_feather)
+    shader:send("impact_opacity",config.impact_opacity)
+    -- add 混合:屏障是纯发光
+    love.graphics.setBlendMode("add")
+    love.graphics.setColor(1,1,1,1)
+    love.graphics.setShader(shader)
+    love.graphics.rectangle("fill",0,0,width,height)
+    love.graphics.setShader()
+    love.graphics.setBlendMode("alpha")
+end
 function draw_VFX_game_scene_overdrive_badge_partical(
     obj_VFX,shockwave_shader,particle_shader,frame,opacity
 )
@@ -568,51 +613,6 @@ function draw_projectile_game_scene_burst_shockwave(shader,obj_projectile,frame,
     shader:send("shockwave_flash_size",config.flash_size)
     shader:send("shockwave_fade_power",config.fade_power)
     -- add 混合:冲击波是纯发光,黑的地方叠不脏画面
-    love.graphics.setBlendMode("add")
-    love.graphics.setColor(1,1,1,1)
-    love.graphics.setShader(shader)
-    love.graphics.rectangle("fill",0,0,width,height)
-    love.graphics.setShader()
-    love.graphics.setBlendMode("alpha")
-end
-function draw_VFX_game_scene_char_FD_block(shader,obj_VFX,opacity)
-    -- VFX:FD 屏障(FD_bubble 球罩 + block_FD 命中环,同一个 shader 画)
-    -- 半径 / 环位置按设计像素送,和 overdrive / burst shockwave 同一套坐标约定。
-    -- opacity:整体透明度(命中时的包络 / 常驻时的渐入);
-    -- 命中环的半径与峰值由 VFX 每帧从 8 帧表插值好放在 obj_VFX 上,这里直接送。
-    if opacity <= 0.0 then
-        return
-    end
-    local config = FD_BLOCK_VFX_CONFIG
-    local obj_camera = obj_stage_game_scene_camera
-    local width,height = love.graphics.getDimensions()
-    local projection = draw_resolution_correction(800)/(obj_VFX[3] - obj_camera[3])
-    local coords = draw_3d_point_to_2D(obj_camera,obj_VFX)
-    local radius = config.base_radius*projection
-    local center = {coords[1] + obj_VFX[5]*radius,coords[2] + obj_VFX[6]*radius}
-    -- 球罩呼吸用 VFX 自己的帧计数(obj_VFX 上没有 age 字段,曾经恒为 0 -> 呼吸不动)
-    shader:send("time",obj_VFX["frame_age"] or 0)
-    shader:send("opacity",opacity)
-    shader:send("center",center)
-    shader:send("radius",radius)
-    shader:send("resolution",{width,height})
-    shader:send("tint",config.color)
-    shader:send("bubble_size",config.bubble_size)
-    shader:send("bubble_edge",config.bubble_edge)
-    shader:send("bubble_power",config.bubble_power)
-    shader:send("bubble_brightness",config.bubble_brightness)
-    shader:send("bubble_inner_size",config.bubble_inner_size)
-    shader:send("bubble_inner_feather",config.bubble_inner_feather)
-    shader:send("bubble_inner_brightness",config.bubble_inner_brightness)
-    shader:send("bubble_highlight",config.bubble_highlight)
-    shader:send("bubble_wobble",config.bubble_wobble)
-    shader:send("bubble_wobble_frequency",config.bubble_wobble_frequency)
-    shader:send("impact_radius",obj_VFX["impact_radius"] or 0.0)
-    shader:send("impact_alpha",obj_VFX["impact_alpha"] or 0.0)
-    shader:send("impact_width",config.impact_width)
-    shader:send("impact_inner_feather",config.impact_inner_feather)
-    shader:send("impact_opacity",config.impact_opacity)
-    -- add 混合:屏障是纯发光
     love.graphics.setBlendMode("add")
     love.graphics.setColor(1,1,1,1)
     love.graphics.setShader(shader)
