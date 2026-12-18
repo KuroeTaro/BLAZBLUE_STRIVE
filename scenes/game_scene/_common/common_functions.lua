@@ -2054,6 +2054,28 @@ function common_game_scene_load_camera_enclose_anim_counter_ver3()
     anim["nil_mark"] = false
     return anim
 end
+function common_game_scene_load_camera_enclose_anim_UA()
+    local anim = {}
+    local obj_camera = obj_stage_game_scene_camera
+    anim[0] = {obj_camera["enclose_percentage"],2}
+    anim[2] = {obj_camera["enclose_percentage"]*0.5 + 0.5,4}
+    anim[4] = {obj_camera["enclose_percentage"]*0.25 + 0.75,6}
+    anim[6] = {obj_camera["enclose_percentage"]*0.0625 + 0.9375,10}
+    anim[10] = {obj_camera["enclose_percentage"]*0.0156 + 0.9844,16}
+    anim[16] = {1.00,24}
+    anim[24] = {1.00,32}
+    anim[32] = {0.97,42}
+    anim[42] = {0.69,46}
+    anim[46] = {0.20,48}
+    anim[48] = {0.03,50}
+    anim[50] = {0.00,50}
+    anim["prop"] = "enclose_percentage"
+    anim["length"] = 50
+    anim["loop"] = false
+    anim["fix_type"] = true
+    anim["nil_mark"] = false
+    return anim
+end
 -- countdown
 function common_update_game_scene_char_hitstop_countdown(obj_char)
     if obj_char["hit_hurt_blockstop_countdown"] > 1 then

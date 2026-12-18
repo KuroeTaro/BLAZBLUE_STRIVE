@@ -4340,10 +4340,12 @@ end
 function state_gate_game_scene_char_RP_common_ground_to_UA_move(
     self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
 )
+    if self_side_obj_char["heat_gauge"][1] < 100.0 then
+        return
+    end
     -- _4UA
     -- _5UA
     if (self_side_obj_char["direction_input"] == 6 or self_side_obj_char["direction_input"] == 5)
-    and self_side_obj_char["heat_gauge"][1] >= self_side_obj_char["heat_gauge"][2]
     and test_input_sys_press(self_side_input["UA"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
             self_side_obj_char["sx"] = -self_side_obj_char["sx"]
@@ -4361,10 +4363,12 @@ end
 function state_gate_game_scene_char_RP_common_ground_to_UA_move_hold_ver(
     self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
 )
+    if self_side_obj_char["heat_gauge"][1] < 100.0 then
+        return
+    end
     -- _4UA
     -- _5UA
     if (self_side_obj_char["direction_input"] == 6 or self_side_obj_char["direction_input"] == 5)
-    and self_side_obj_char["heat_gauge"][1] >= self_side_obj_char["heat_gauge"][2]
     and test_input_sys_press_or_hold(self_side_input["UA"]) then
         if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
             self_side_obj_char["sx"] = -self_side_obj_char["sx"]

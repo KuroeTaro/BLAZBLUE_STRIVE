@@ -1,4 +1,5 @@
 function debug_set_pause()
+    if DEBUG_MODE ~= 1 then return end
     local switch =
     {
         ["Released"] = function()
@@ -36,6 +37,7 @@ function debug_set_pause()
     if this_function then this_function() end
 end
 function debug_set_show_info()
+    if DEBUG_MODE ~= 1 then return end
     local switch =
     {
         ["Released"] = function()
@@ -72,6 +74,7 @@ function debug_set_show_info()
     if this_function then this_function() end
 end
 function debug_set_show_hitbox()
+    if DEBUG_MODE ~= 1 then return end
     local switch =
     {
         ["Released"] = function()
@@ -108,11 +111,13 @@ function debug_set_show_hitbox()
     if this_function then this_function() end
 end
 function debug_set_hot_update()
+    if DEBUG_MODE ~= 1 then return end
     if love.keyboard.isDown("f4") then
 		require("lurker").update()
     end
 end
 function debug_set_jump_breakpoint()
+    if DEBUG_MODE ~= 1 then return end
     local switch =
     {
         ["Jumping"] = function()
@@ -135,6 +140,7 @@ function debug_set_jump_breakpoint()
     if this_function then this_function() end
 end
 function debug_set_toggle()
+    if DEBUG_MODE ~= 1 then return end
     local switch =
     {
         ["Released"] = function()
@@ -171,6 +177,7 @@ function debug_set_toggle()
     if this_function then this_function() end
 end
 function debug_set_counter()
+    if DEBUG_MODE ~= 1 then return end
     local switch =
     {
         ["Released"] = function()
@@ -207,6 +214,7 @@ function debug_set_counter()
     if this_function then this_function() end
 end
 function debug_set_height()
+    if DEBUG_MODE ~= 1 then return end
     local switch =
     {
         ["Released"] = function()
@@ -245,6 +253,7 @@ function debug_set_height()
     if this_function then this_function() end
 end
 function debug_set_block()
+    if DEBUG_MODE ~= 1 then return end
     local switch =
     {
         ["Released"] = function()
@@ -283,6 +292,7 @@ function debug_set_block()
     if this_function then this_function() end
 end
 function debug_set_recovery()
+    if DEBUG_MODE ~= 1 then return end
     local switch =
     {
         ["Released"] = function()
@@ -321,6 +331,7 @@ function debug_set_recovery()
     if this_function then this_function() end
 end
 function debug_set_throw_clash()
+    if DEBUG_MODE ~= 1 then return end
     local switch =
     {
         ["Released"] = function()
@@ -357,6 +368,7 @@ function debug_set_throw_clash()
     if this_function then this_function() end
 end
 function debug_set_spawn_pos()
+    if DEBUG_MODE ~= 1 then return end
     local switch =
     {
         ["Released"] = function()
@@ -388,6 +400,7 @@ function debug_set_spawn_pos()
     if this_function then this_function() end
 end
 function debug_update_character_frame_adv_info_init(self_side_obj_char,opponent_side_obj_char)
+    if DEBUG_MODE ~= 1 then return end
     -- none_startup_active_recovery
     if self_side_obj_char["last_move_state"] == "none" and self_side_obj_char["move_state"] ~= "none" then
         if opponent_side_obj_char["move_state"] == "none" then
@@ -398,6 +411,7 @@ function debug_update_character_frame_adv_info_init(self_side_obj_char,opponent_
     self_side_obj_char["last_move_state"] = self_side_obj_char["move_state"]
 end
 function debug_update_character_frame_info(self_side_obj_char,opponent_side_obj_char)
+    if DEBUG_MODE ~= 1 then return end
     local run_at_current_frame = common_game_scene_character_run_at_this_frame(self_side_obj_char)
     if not run_at_current_frame then
         return
@@ -426,6 +440,7 @@ function debug_update_character_frame_info(self_side_obj_char,opponent_side_obj_
     end
 end
 function debug_draw_debug_info_all(x_offset,y_offset)
+    if DEBUG_MODE ~= 1 then return end
     draw_input_sys(x_offset,y_offset)
     love.graphics.print("FRAMES_DRAWN",0 + x_offset,315 + y_offset)
     love.graphics.print("GRAPHICIAL_FPS",0 + x_offset,315 + 15*1 + y_offset)

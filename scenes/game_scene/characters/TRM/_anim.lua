@@ -9077,9 +9077,14 @@ function load_game_scene_anim_char_TRM_5UA(
     local res = {}
     local hit_side = hit_side_obj_char["player_side"]
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
+    local obj_camera = obj_stage_game_scene_camera
+    local obj_stage_main = obj_stage_game_scene_main
     local shooting_loop_last_frame = 64 + 56 --120
     local shooting_overdrive = (hit_side_obj_char["overdrive_gauge"][3] == "on")
     local shooting_100_heat_gauge = (hit_side_obj_char["heat_gauge"][1] == hit_side_obj_char["heat_gauge"][2])
+    local shooting_VFX_pos_x = {-220,-170,-220,-165}
+    local shooting_VFX_pos_y = {-480,-520,-350,-310}
+    local shooting_VFX_pos_r = {0.5235,2.0943,3.6651,5.235}
     local function shooting_loop_anim_apply(i)
         local is_draw_frame = (i%4 == 0)
         local is_shot_frame = (i%6 == 0)
@@ -9089,6 +9094,19 @@ function load_game_scene_anim_char_TRM_5UA(
                 -- draw_correction
                 hit_side_obj_char[8] = loop_frame
                 -- insert_projectile
+                -- insert_VFX
+                insert_VFX_game_scene_char_TRM_5UA_blast(
+                    hit_side_obj_char,
+                    shooting_VFX_pos_x[(i%6/4)%4+1],
+                    shooting_VFX_pos_y[(i%6/4)%4+1],
+                    0.5,
+                    0.5
+                )
+                insert_VFX_game_scene_char_TRM_5UA_drone(
+                    hit_side_obj_char,
+                    hurt_side_obj_char,
+                    shooting_VFX_pos_r[(i%6/4)%4+1]
+                )
             end
         elseif is_draw_frame then
             res[i+64] = function()
@@ -9098,14 +9116,49 @@ function load_game_scene_anim_char_TRM_5UA(
         elseif is_shot_frame then
             res[i+64] = function()
                 -- insert_projectile
+                -- insert_VFX
+                insert_VFX_game_scene_char_TRM_5UA_blast(
+                    hit_side_obj_char,
+                    shooting_VFX_pos_x[(i%6/4)%4+1],
+                    shooting_VFX_pos_y[(i%6/4)%4+1],
+                    0.5,
+                    0.5
+                )
+                insert_VFX_game_scene_char_TRM_5UA_drone(
+                    hit_side_obj_char,
+                    hurt_side_obj_char,
+                    shooting_VFX_pos_r[(i%6/4)%4+1]
+                )
             end
         end
+    end
+    local function update_heat_gauge_0_9f()
+        local f = hit_side_obj_char["f"]
+        local heat_gauge_decrease = (79.5 - f)/10
+        hit_side_obj_char["heat_gauge"][1] = hit_side_obj_char["heat_gauge"][1] - heat_gauge_decrease
+    end
+    local function update_heat_gauge_10_25f()
+        local f = hit_side_obj_char["f"]
+        local heat_gauge_decrease = 3.02734375 - (f - 10)*0.1953125
+        hit_side_obj_char["heat_gauge"][1] = hit_side_obj_char["heat_gauge"][1] - heat_gauge_decrease
     end
     if shooting_overdrive then
         shooting_loop_last_frame = shooting_loop_last_frame + 60 --180
     end
     res["prop_f"] = "f"
     res["anim_length"] = shooting_loop_last_frame + 55
+    for i = 5,9 do
+        res[i] = function()
+            -- update
+            update_heat_gauge_0_9f()
+        end
+    end
+    for i = 10,25 do
+        res[i] = function()
+            -- update
+            update_heat_gauge_10_25f()
+        end
+    end
     res[0] = function()
         -- pre_set
         common_game_scene_reset_velocity_by_ground_friction(hit_side_obj_char)
@@ -9148,22 +9201,72 @@ function load_game_scene_anim_char_TRM_5UA(
         hit_side_obj_char["anchor_pos"] = {305,505}
         -- visual_front
         CHARACTER_VISUAL_FRONT = hit_side
+        -- camera_animation_load
+        hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
+        common_game_scene_overdrive_load_camera_shake_anim(0.0)
+        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_UA()
+        -- update
+        update_heat_gauge_0_9f()
     end
     res[3] = function()
         -- draw_correction
         hit_side_obj_char[8] = 1
+        -- update
+        update_heat_gauge_0_9f()
     end
     res[6] = function()
         -- draw_correction
         hit_side_obj_char[8] = 2
+        -- update
+        update_heat_gauge_0_9f()
+    end
+    res[11] = function()
+        -- update
+        update_heat_gauge_10_25f()
+        -- insert_VFX
+        insert_VFX_game_scene_char_UA(hit_side_obj_char,"front",-900,-1090)
+        insert_VFX_game_scene_char_UA(hit_side_obj_char,"back",-900,-1090)
+        -- camera_animation_application
+        hit_side_obj_char["enclose_position_offset"] = {
+            hit_side_obj_char["x"] - obj_camera["3d_pos_x"],
+            hit_side_obj_char["y"] - obj_camera["3d_pos_y"] - 290,
+            hit_side_obj_char[3] - obj_camera["3d_pos_z"] - 700
+        }
+        table.insert(
+            obj_stage_main["camera_active_application_table"],
+            function()
+                anim_stage_point_linear_game_scene_camera_enclosing = hit_side_obj_char["camera_enclosing_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_x = hit_side_obj_char["camera_x_shake_anim"]
+                anim_stage_point_linear_game_scene_camera_shake_y = hit_side_obj_char["camera_y_shake_anim"]
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_enclosing
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+                )
+                init_point_linear_anim_without(
+                    obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+                )
+                obj_camera["enclose_position_offset"] = hit_side_obj_char["enclose_position_offset"]
+                obj_camera["state"] = "active"
+            end
+        )
+        -- game_speed_application
+        common_game_scene_game_speed_load_application(
+            hurt_side_obj_char,{1,nil,nil,nil,46,nil}
+        )
     end
     res[17] = function()
         -- draw_correction
         hit_side_obj_char[8] = 3
+        -- update
+        update_heat_gauge_10_25f()
     end
     res[24] = function()
         -- draw_correction
         hit_side_obj_char[8] = 4
+        -- update
+        update_heat_gauge_10_25f()
     end
     res[30] = function()
         -- draw_correction
@@ -9194,6 +9297,20 @@ function load_game_scene_anim_char_TRM_5UA(
         -- draw_correction
         hit_side_obj_char[8] = 9
         -- insert_VFX
+        insert_VFX_game_scene_char_TRM_5UA_blast(
+            hit_side_obj_char,
+            shooting_VFX_pos_x[1],
+            shooting_VFX_pos_y[1],
+            0.5,
+            0.5
+        )
+        insert_VFX_game_scene_char_TRM_5UA_drone(
+            hit_side_obj_char,
+            hurt_side_obj_char,
+            shooting_VFX_pos_r[1]
+        )
+        insert_VFX_game_scene_char_TRM_5UA_halo(hit_side_obj_char,shooting_loop_last_frame-64)
+        insert_VFX_game_scene_char_TRM_5UA_smoke_loop(hit_side_obj_char,shooting_loop_last_frame-64)
         -- insert_projectile
     end
     for i = 68,shooting_loop_last_frame do
@@ -9202,6 +9319,8 @@ function load_game_scene_anim_char_TRM_5UA(
     res[shooting_loop_last_frame+4] = function()
         -- draw_correction
         hit_side_obj_char[8] = 12
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_5UA_smoke_burst(hit_side_obj_char)
     end
     res[shooting_loop_last_frame+10] = function()
         -- draw_correction
