@@ -187,8 +187,6 @@ function insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(hit_side_obj
     end
     -- draw
     obj_projectile["draw"] = function()
-        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
-        obj_projectile[6] = obj_projectile["sy"]
         local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
         -- 命中弹绘制位置跟随角色准星; shot_sys 为 off 时准星已失效, 保持当前 obj_projectile[1][2]
         if obj_projectile["sprite_sheet"] == "5H_hit_projectile"
@@ -208,6 +206,8 @@ function insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(hit_side_obj
     -- projectile_init_fix
     obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
     obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
+    obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+    obj_projectile[6] = obj_projectile["sy"]
     if (hit_side_obj_char["shot_sys_aim_process"][1] >= hit_side_obj_char["shot_sys_aim_process"][3]) then
         obj_projectile["sprite_sheet"] = "5H_hit_projectile"
         obj_projectile["hitbox_table"] = {{0,0,200,200}}
@@ -984,13 +984,13 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
     end
     -- draw
     obj_projectile["draw"] = function()
-        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
-        obj_projectile[6] = obj_projectile["sy"]
         local switch = {
             ["spawn"] = function()
                 local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
                 obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char["sx"]*80
                 obj_projectile[2] = obj_projectile["y"] - 80
+                obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+                obj_projectile[6] = obj_projectile["sy"]
                 image_sprite_sheet["sprite_batch"]:clear()
                 draw_3d_image_sprite_batch(
                     obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
@@ -1003,6 +1003,8 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
                 local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
                 obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char["sx"]*80
                 obj_projectile[2] = obj_projectile["y"] - 80
+                obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+                obj_projectile[6] = obj_projectile["sy"]
                 image_sprite_sheet["sprite_batch"]:clear()
                 draw_3d_image_sprite_batch(
                     obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
@@ -1015,6 +1017,8 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
                 local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
                 obj_projectile[1] = obj_projectile["x"] - hit_side_obj_char["sx"]*250
                 obj_projectile[2] = obj_projectile["y"] - 250
+                obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+                obj_projectile[6] = obj_projectile["sy"]
                 image_sprite_sheet["sprite_batch"]:clear()
                 draw_3d_image_sprite_batch(
                     obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
@@ -1034,8 +1038,7 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
     obj_projectile["x"] = hit_side_obj_char["x"] + obj_projectile["spawn_offset_x"]*hit_side_obj_char["sx"]
     obj_projectile["y"] = hit_side_obj_char["y"] + obj_projectile["spawn_offset_y"]
     obj_projectile["sx"] = hit_side_obj_char["sx"]
-    obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*80
-    obj_projectile[2] = obj_projectile["y"] - 80
+    obj_projectile["sy"] = hit_side_obj_char["sy"]
     -- insert_projectile
     table.insert(hit_side_obj_char["projectile_front_table"],obj_projectile)
 end
@@ -1115,8 +1118,6 @@ end
 function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,passive_op_side_obj_char)
     -- x_y_z_opacity_sx_sy_r_f
     local obj_projectile = {0,0,0,1,1,1,0,0}
-    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
-    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     local obj_stage_main = obj_stage_game_scene_main
     local obj_camera = obj_stage_game_scene_camera
     local active_side = active_op_side_obj_char["player_side"]
@@ -1148,6 +1149,8 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
     obj_projectile["life"] = 15
     obj_projectile["x"] = active_op_side_obj_char["x"]
     obj_projectile["y"] = 0
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离, 下面会按角色朝向覆盖)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
     obj_projectile["velocity"] = {0,0}
     obj_projectile["projectile_clash_type"] = -1 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
@@ -1339,17 +1342,15 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
     end
     -- draw_sync
     obj_projectile["draw_sync"] = function()
-        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
-        obj_projectile[6] = obj_projectile["sy"]
         obj_projectile[1] = obj_projectile["x"] + obj_projectile["hurtstop_wiggle_current_x"] -
         obj_projectile["sx"]*obj_projectile["projectile_anchor_pos"][1]
         obj_projectile[2] = obj_projectile["y"] + obj_projectile["hurtstop_wiggle_current_y"] -
         obj_projectile["sy"]*obj_projectile["projectile_anchor_pos"][2]
+        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+        obj_projectile[6] = obj_projectile["sy"]
     end
     -- draw
     obj_projectile["draw"] = function()
-        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
-        obj_projectile[6] = obj_projectile["sy"]
         local shader = shader_game_scene_brightness_contrast
         shader:send("contrast",obj_projectile["contrast"])
         shader:send("brightness",obj_projectile["brightness"])
@@ -1466,6 +1467,7 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
     obj_projectile["x"] = active_op_side_obj_char["x"]
     obj_projectile["y"] = 0
     obj_projectile["sx"] = active_op_side_obj_char["sx"]
+    obj_projectile["sy"] = active_op_side_obj_char["sy"]
     obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*obj_projectile["projectile_anchor_pos"][1]
     obj_projectile[2] = obj_projectile["y"] - obj_projectile["projectile_anchor_pos"][2]
     obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 锚点定位用到 sx/sy
@@ -1797,8 +1799,6 @@ function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_si
     end
     -- draw
     obj_projectile["draw"] = function()
-        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
-        obj_projectile[6] = obj_projectile["sy"]
         local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
         -- 命中弹绘制位置跟随角色准星; shot_sys 为 off 时准星已失效, 保持当前 obj_projectile[1][2]
         if obj_projectile["sprite_sheet"] == "4SP_S_H_hit_projectile"
@@ -1818,6 +1818,8 @@ function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_si
     -- projectile_init_fix
     obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
     obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
+    obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+    obj_projectile[6] = obj_projectile["sy"]
     if (hit_side_obj_char["shot_sys_aim_process"][1] >= hit_side_obj_char["shot_sys_aim_process"][3]) then
         obj_projectile["sprite_sheet"] = "4SP_S_H_hit_projectile"
         obj_projectile["hitbox_table"] = {{0,0,200,200}}
@@ -2716,8 +2718,6 @@ function insert_projectile_game_scene_char_TRM_5UA_shoot_loop(hit_side_obj_char,
     end
     -- draw
     obj_projectile["draw"] = function()
-        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
-        obj_projectile[6] = obj_projectile["sy"]
         local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
         -- 命中弹绘制位置跟随角色准星; shot_sys 为 off 时准星已失效, 保持当前 obj_projectile[1][2]
         if obj_projectile["sprite_sheet"] == "5H_hit_projectile"
@@ -2737,6 +2737,8 @@ function insert_projectile_game_scene_char_TRM_5UA_shoot_loop(hit_side_obj_char,
     -- projectile_init_fix
     obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
     obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
+    obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+    obj_projectile[6] = obj_projectile["sy"]
     if (hit_side_obj_char["shot_sys_aim_process"][1] >= hit_side_obj_char["shot_sys_aim_process"][3]) then
         obj_projectile["sprite_sheet"] = "5H_hit_projectile"
         obj_projectile["hitbox_table"] = {{0,0,200,200}}
@@ -3512,8 +3514,6 @@ function insert_projectile_game_scene_char_TRM_5UA_last_blast_loop(hit_side_obj_
     end
     -- draw
     obj_projectile["draw"] = function()
-        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
-        obj_projectile[6] = obj_projectile["sy"]
         local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
         -- 命中弹绘制位置跟随角色准星; shot_sys 为 off 时准星已失效, 保持当前 obj_projectile[1][2]
         if obj_projectile["sprite_sheet"] == "5H_hit_projectile"
@@ -3533,6 +3533,8 @@ function insert_projectile_game_scene_char_TRM_5UA_last_blast_loop(hit_side_obj_
     -- projectile_init_fix
     obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
     obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
+    obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+    obj_projectile[6] = obj_projectile["sy"]
     if (hit_side_obj_char["shot_sys_aim_process"][1] >= hit_side_obj_char["shot_sys_aim_process"][3]) then
         obj_projectile["sprite_sheet"] = "5H_hit_projectile"
         obj_projectile["hitbox_table"] = {{0,0,200,200}}
@@ -4308,8 +4310,6 @@ function insert_projectile_game_scene_char_TRM_5UA_last_explosion_loop(hit_side_
     end
     -- draw
     obj_projectile["draw"] = function()
-        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
-        obj_projectile[6] = obj_projectile["sy"]
         local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
         -- 命中弹绘制位置跟随角色准星; shot_sys 为 off 时准星已失效, 保持当前 obj_projectile[1][2]
         if obj_projectile["sprite_sheet"] == "5H_hit_projectile"
@@ -4329,6 +4329,8 @@ function insert_projectile_game_scene_char_TRM_5UA_last_explosion_loop(hit_side_
     -- projectile_init_fix
     obj_projectile[1] = hit_side_obj_char["shot_sys_reticle"][1]
     obj_projectile[2] = hit_side_obj_char["shot_sys_reticle"][2]
+    obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+    obj_projectile[6] = obj_projectile["sy"]
     if (hit_side_obj_char["shot_sys_aim_process"][1] >= hit_side_obj_char["shot_sys_aim_process"][3]) then
         obj_projectile["sprite_sheet"] = "5H_hit_projectile"
         obj_projectile["hitbox_table"] = {{0,0,200,200}}
