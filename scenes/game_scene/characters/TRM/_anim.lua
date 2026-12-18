@@ -9089,6 +9089,7 @@ function load_game_scene_anim_char_TRM_5UA(
         local is_draw_frame = (i%4 == 0)
         local is_shot_frame = (i%6 == 0)
         local loop_frame = 9 + (i/4)%3
+        local shooting_VFX_index = (i/6)%4+1
         if is_draw_frame and is_shot_frame then
             res[i+64] = function()
                 -- draw_correction
@@ -9097,15 +9098,15 @@ function load_game_scene_anim_char_TRM_5UA(
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5UA_blast(
                     hit_side_obj_char,
-                    shooting_VFX_pos_x[(i%6/4)%4+1],
-                    shooting_VFX_pos_y[(i%6/4)%4+1],
+                    shooting_VFX_pos_x[shooting_VFX_index],
+                    shooting_VFX_pos_y[shooting_VFX_index],
                     0.5,
                     0.5
                 )
                 insert_VFX_game_scene_char_TRM_5UA_drone(
                     hit_side_obj_char,
                     hurt_side_obj_char,
-                    shooting_VFX_pos_r[(i%6/4)%4+1]
+                    shooting_VFX_pos_r[shooting_VFX_index]
                 )
             end
         elseif is_draw_frame then
@@ -9119,15 +9120,15 @@ function load_game_scene_anim_char_TRM_5UA(
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5UA_blast(
                     hit_side_obj_char,
-                    shooting_VFX_pos_x[(i%6/4)%4+1],
-                    shooting_VFX_pos_y[(i%6/4)%4+1],
+                    shooting_VFX_pos_x[shooting_VFX_index],
+                    shooting_VFX_pos_y[shooting_VFX_index],
                     0.5,
                     0.5
                 )
                 insert_VFX_game_scene_char_TRM_5UA_drone(
                     hit_side_obj_char,
                     hurt_side_obj_char,
-                    shooting_VFX_pos_r[(i%6/4)%4+1]
+                    shooting_VFX_pos_r[shooting_VFX_index]
                 )
             end
         end
@@ -9147,7 +9148,7 @@ function load_game_scene_anim_char_TRM_5UA(
     end
     res["prop_f"] = "f"
     res["anim_length"] = shooting_loop_last_frame + 55
-    for i = 5,9 do
+    for i = 0,9 do
         res[i] = function()
             -- update
             update_heat_gauge_0_9f()
@@ -9201,6 +9202,8 @@ function load_game_scene_anim_char_TRM_5UA(
         hit_side_obj_char["anchor_pos"] = {305,505}
         -- visual_front
         CHARACTER_VISUAL_FRONT = hit_side
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_5UA_black_overlay(hit_side_obj_char,time)
         -- camera_animation_load
         hit_side_obj_char["camera_x_shake_anim"],hit_side_obj_char["camera_y_shake_anim"] =
         common_game_scene_overdrive_load_camera_shake_anim(0.0)
@@ -9224,8 +9227,8 @@ function load_game_scene_anim_char_TRM_5UA(
         -- update
         update_heat_gauge_10_25f()
         -- insert_VFX
-        insert_VFX_game_scene_char_UA(hit_side_obj_char,"front",-900,-1090)
-        insert_VFX_game_scene_char_UA(hit_side_obj_char,"back",-900,-1090)
+        insert_VFX_game_scene_char_UA(hit_side_obj_char,"front",1400,1630)
+        insert_VFX_game_scene_char_UA(hit_side_obj_char,"back",1400,1630)
         -- camera_animation_application
         hit_side_obj_char["enclose_position_offset"] = {
             hit_side_obj_char["x"] - obj_camera["3d_pos_x"],
@@ -9299,8 +9302,8 @@ function load_game_scene_anim_char_TRM_5UA(
         -- insert_VFX
         insert_VFX_game_scene_char_TRM_5UA_blast(
             hit_side_obj_char,
-            shooting_VFX_pos_x[1],
-            shooting_VFX_pos_y[1],
+            -190,
+            -400,
             0.5,
             0.5
         )
@@ -9319,12 +9322,19 @@ function load_game_scene_anim_char_TRM_5UA(
     res[shooting_loop_last_frame+4] = function()
         -- draw_correction
         hit_side_obj_char[8] = 12
-        -- insert_VFX
-        insert_VFX_game_scene_char_TRM_5UA_smoke_burst(hit_side_obj_char)
     end
     res[shooting_loop_last_frame+10] = function()
         -- draw_correction
         hit_side_obj_char[8] = 13
+        -- insert_VFX
+        insert_VFX_game_scene_char_TRM_5UA_smoke_burst(hit_side_obj_char)
+        insert_VFX_game_scene_char_TRM_5UA_blast(
+            hit_side_obj_char,
+            -570,
+            -560,
+            1,
+            1
+        )
     end
     res[shooting_loop_last_frame+17] = function()
         -- draw_correction

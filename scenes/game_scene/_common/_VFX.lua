@@ -282,7 +282,7 @@ function insert_VFX_game_scene_char_overdrive_airflow(obj_char)
     end
     table.insert(obj_char["VFX_common_back_table"],obj_VFX)
 end
-function insert_VFX_game_scene_char_overdrive_black_overlay(active_op_side_obj_char)
+function insert_VFX_game_scene_char_overdrive_black_overlay(obj_char)
     -- 纯全屏 solid overlay:只保留透明度设计
     -- 渐入 0.00 -> 0.825(33 帧),OD 结束后 10 帧线性淡出
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -326,7 +326,7 @@ function insert_VFX_game_scene_char_overdrive_black_overlay(active_op_side_obj_c
                     obj_VFX,obj_VFX["opacity_ease_in_anim"]
                 )
                 obj_VFX["life"] = 42
-                if active_op_side_obj_char["overdrive_gauge"][3] == "off" then
+                if obj_char["overdrive_gauge"][3] == "off" then
                     obj_VFX["state"] = "ease_out"
                     obj_VFX["life"] = 10
                     obj_VFX[4] = 0.825
@@ -353,7 +353,7 @@ function insert_VFX_game_scene_char_overdrive_black_overlay(active_op_side_obj_c
     obj_VFX["draw"] = function()
         draw_solid(obj_VFX)
     end
-    table.insert(active_op_side_obj_char["VFX_black_overlay_table"],obj_VFX)
+    table.insert(obj_char["VFX_black_overlay_table"],obj_VFX)
 end
 -- RC
 function insert_VFX_game_scene_char_RC_badge(obj_char,image_sprite_sheet,scale,color)
@@ -620,7 +620,7 @@ function insert_VFX_game_scene_char_UA(obj_char,layer,x_offset,y_offset)
     end
     table.insert(obj_char[VFX_insert_table],obj_VFX)
 end
--- insert_VFX_game_scene_char_UA(obj_char_game_scene_char_LP,"front",915,1080) insert_VFX_game_scene_char_UA(obj_char_game_scene_char_LP,"back",915,1080)
+-- insert_VFX_game_scene_char_UA(obj_char_game_scene_char_LP,"front",1200,1600) insert_VFX_game_scene_char_UA(obj_char_game_scene_char_LP,"back",1200,1600)
 -- blast_slash_directional_ray_impact
 function insert_VFX_game_scene_char_blast_attack_socket_ver0(active_op_side_obj_char,passive_op_side_obj_char)
     -- active_op_x_active_op_y_z_active_op_opacity_active_op_sx_active_op_sy_active_op_r_f

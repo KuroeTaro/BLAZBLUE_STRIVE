@@ -1178,8 +1178,8 @@ function insert_VFX_game_scene_char_TRM_5UA_drone(hit_side_obj_char,opponent_sid
         local target_center_y =
             opponent_side_obj_char["y"] -
             opponent_side_obj_char["shot_sys_reticle_height_offset"][opponent_side_obj_char["pushbox"][4]]
-        -- 锚点世界位置: 对方中心圆周 660 像素处, 角度 angle 为弧度(0 指向 +x)
-        local orbit_radius = 660
+        -- 锚点世界位置: 对方中心圆周 306 像素处, 角度 angle 为弧度(0 指向 +x)
+        local orbit_radius = 360
         local anchor_world_x = target_center_x + orbit_radius*math.cos(angle)
         local anchor_world_y = target_center_y + orbit_radius*math.sin(angle)
         -- 贴图锚点 (35,210), 贴图指向方向为 +x; 指向对方中心需旋转 angle + pi
@@ -1557,11 +1557,44 @@ function insert_VFX_game_scene_char_TRM_5UA_smoke_loop(obj_char,ease_out_countdo
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
         )
-        love.graphics.setBlendMode("add")
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
-        love.graphics.setBlendMode("alpha")
     end
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
+end
+function insert_VFX_game_scene_char_TRM_5UA_black_overlay(obj_char,time)
+    local obj_VFX = {0,0,0,0,0,0,0,0}
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["life"] = 95
+    obj_VFX["opacity_anim"] = {}
+    obj_VFX["opacity_anim"][0] = {0.00,20}
+    obj_VFX["opacity_anim"][20] = {0.625,85}
+    obj_VFX["opacity_anim"][85] = {0.625,95}
+    obj_VFX["opacity_anim"][95] = {0,95}
+    obj_VFX["opacity_anim"]["prop"] = 4
+    obj_VFX["opacity_anim"]["length"] = 95
+    obj_VFX["opacity_anim"]["loop"] = false
+    obj_VFX["opacity_anim"]["fix_type"] = true
+    init_point_linear_anim_without(
+        obj_VFX,obj_VFX["opacity_anim"]
+    )
+    obj_VFX["update"] = function()
+        point_linear_animator(
+            obj_VFX,obj_VFX["opacity_anim"]
+        )
+        obj_VFX["life"] = obj_VFX["life"] - 1
+    end
+    obj_VFX["draw_sync"] = function()
+        -- obj_VFX["draw_sync"] = function() end
+    end
+    obj_VFX["draw"] = function()
+        -- obj_VFX["draw_sync"]()
+        love.graphics.setColor(0,0,0,obj_VFX[4])
+        love.graphics.rectangle("fill",0,0,love.graphics.getWidth(),love.graphics.getHeight())
+        love.graphics.setColor(1,1,1,1)
+    end
+    table.insert(obj_char["VFX_black_overlay_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)
     local obj_VFX = {0,0,0,1,1,1,0,0}
