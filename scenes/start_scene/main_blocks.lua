@@ -12,8 +12,8 @@ function update_start_scene_ease_in()
         SCENE_TIMER = 0
         -- 初始化此出口所需属性 但是目前没有
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_30f_confirm
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_30f_confirm
     end
 end
 function update_start_scene_30f_confirm()
@@ -46,8 +46,8 @@ function update_start_scene_30f_confirm()
         init_point_linear_anim_with(
             obj_UI_start_scene_main_press_any_key,anim_UI_point_linear_start_scene_general_ease_out_1_0_opacity
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_1s45f_1s50f
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_1s45f_1s50f
     end
 end
 function update_start_scene_1s45f_1s50f()
@@ -85,8 +85,8 @@ function update_start_scene_1s45f_1s50f()
         init_frame_anim_with(
             obj_UI_start_scene_console_type_in_mark,anim_UI_frame_start_scene_console_type_in_mark_blink_opacity
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_main
     end
 end
 function update_start_scene_main()
@@ -129,8 +129,8 @@ function update_start_scene_main()
         init_point_linear_anim_with(
             obj_UI_start_scene_option_text,anim_UI_point_linear_start_scene_option_text_twitch_x
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_option_twitch
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_option_twitch
     -- 场景出口 option twitch right
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["right"] == "Pressing" then
         SCENE_TIMER = 0
@@ -162,8 +162,8 @@ function update_start_scene_main()
         init_point_linear_anim_with(
             obj_UI_start_scene_option_text,anim_UI_point_linear_start_scene_option_text_twitch_x
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_option_twitch
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_option_twitch
     -- 场景出口 option 确认
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["K"] == "Pressing" then
         SCENE_TIMER = 0
@@ -187,8 +187,8 @@ function update_start_scene_main()
                 )
                 -- 音量更新
                 update_audio_bgm_volume(audio_BGM_start_scene_NOC_high)
-                -- 更新 current_update_block
-                current_update_block = update_start_scene_ease_out
+                -- 更新 CURRENT_UPDATE_BLOCK
+                CURRENT_UPDATE_BLOCK = update_start_scene_ease_out
             end,
             [1] = function()
                 SCENE_TIMER = 0
@@ -206,8 +206,8 @@ function update_start_scene_main()
                 )
                 -- 音量更新
                 update_audio_bgm_volume(audio_BGM_start_scene_NOC_high)
-                -- 更新 current_update_block
-                current_update_block = update_start_scene_ease_out
+                -- 更新 CURRENT_UPDATE_BLOCK
+                CURRENT_UPDATE_BLOCK = update_start_scene_ease_out
             end,
             [2] = function()
                 SCENE_TIMER = 0
@@ -239,9 +239,9 @@ function update_start_scene_main()
                 -- 更新音量
                 update_audio_bgm_volume(audio_BGM_start_scene_NOC_high)
                 update_audio_bgm_volume(audio_BGM_start_scene_NOC_low)
-                -- 更新 current_update_block
-                current_update_block = update_start_scene_config_ease_in
-                current_draw_block = draw_start_scene_config_sub_scene
+                -- 更新 CURRENT_UPDATE_BLOCK
+                CURRENT_UPDATE_BLOCK = update_start_scene_config_ease_in
+                CURRENT_DRAW_BLOCK = draw_start_scene_config_sub_scene
             end,
             [3] = function()
                 SCENE_TIMER = 0
@@ -304,9 +304,9 @@ function update_start_scene_main()
                 -- 更新音量
                 update_audio_bgm_volume(audio_BGM_start_scene_NOC_high)
                 update_audio_bgm_volume(audio_BGM_start_scene_NOC_low)
-                -- 更新 current_update_block
-                current_update_block = update_start_scene_record_ease_in
-                current_draw_block = draw_start_scene_record_sub_scene
+                -- 更新 CURRENT_UPDATE_BLOCK
+                CURRENT_UPDATE_BLOCK = update_start_scene_record_ease_in
+                CURRENT_DRAW_BLOCK = draw_start_scene_record_sub_scene
             end,
             [4] = function()
                 SCENE_TIMER = 0
@@ -327,8 +327,8 @@ function update_start_scene_main()
                 -- 更新音量
                 update_audio_bgm_volume(audio_BGM_start_scene_NOC_high)
                 update_audio_sfx_volume(audio_SFX_start_scene_scene_out)
-                -- 更新 current_update_block
-                current_update_block = update_start_scene_ease_out
+                -- 更新 CURRENT_UPDATE_BLOCK
+                CURRENT_UPDATE_BLOCK = update_start_scene_ease_out
             end
         }
         local thisFunction = switch[START_SCENE_OPTION_ID]
@@ -358,8 +358,8 @@ function update_start_scene_main()
         init_point_linear_anim_with(
             obj_UI_start_scene_console_dabo_trig,anim_UI_point_linear_start_scene_general_ease_in_0_1_opacity
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_only_console_twitch
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_only_console_twitch
     end
 end
 function update_start_scene_ease_out()
@@ -436,8 +436,8 @@ function update_start_scene_option_twitch()
         init_frame_anim_with(
             obj_UI_start_scene_console_type_in_mark,anim_UI_frame_start_scene_console_type_in_mark_blink_opacity
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_main
     end
 end
 function update_start_scene_only_console_twitch()
@@ -466,8 +466,8 @@ function update_start_scene_only_console_twitch()
         obj_UI_start_scene_up_console_text[8] = START_SCENE_CONSOLE_TEXT_1_ID
         obj_UI_start_scene_down_console_text[8] = START_SCENE_CONSOLE_TEXT_2_ID
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_main
     end
 end
 -- config
@@ -502,8 +502,8 @@ function update_start_scene_config_ease_in()
         SCENE_TIMER = 0
         -- 初始化此出口所需属性 但是目前没有
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_main
     end
 end
 function update_start_scene_config_main()
@@ -530,8 +530,8 @@ function update_start_scene_config_main()
         init_point_linear_anim_with(
             obj_UI_start_scene_config_menu_dabo_trig,anim_UI_point_linear_start_scene_config_menu_dabo_trig_up_0_y
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_twitch_up
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_twitch_up
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["down"] == "Pressing" then
         SCENE_TIMER = 0
         play_audio_obj(audio_SFX_start_scene_down_0)
@@ -547,7 +547,7 @@ function update_start_scene_config_main()
             obj_UI_start_scene_config_menu_dabo_trig,anim_UI_point_linear_start_scene_config_menu_dabo_trig_down_0_y
         )
         -- 更新 update block
-        current_update_block = update_start_scene_config_twitch_down
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_twitch_down
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["K"] == "Pressing" then
         SCENE_TIMER = 0
         local switch = {
@@ -603,8 +603,8 @@ function update_start_scene_config_main()
                     obj_UI_start_scene_config_menu_text,anim_UI_point_linear_start_scene_general_ease_out_1_0p5_opacity
                 )
                 -- 更新 update block
-                current_update_block = update_start_scene_config_audio_ease_in
-                current_draw_block = draw_start_scene_config_audio_sub_scene
+                CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_ease_in
+                CURRENT_DRAW_BLOCK = draw_start_scene_config_audio_sub_scene
             end,
             [1] = function()
                 -- controller_config
@@ -637,9 +637,9 @@ function update_start_scene_config_main()
                 init_point_linear_anim_with(
                     obj_UI_start_scene_config_menu_text,anim_UI_point_linear_start_scene_general_ease_out_1_0p5_opacity
                 )
-                -- 更新 current_update_block
-                current_update_block = update_start_scene_config_controller_ease_in
-                current_draw_block = draw_start_scene_config_controller_sub_scene
+                -- 更新 CURRENT_UPDATE_BLOCK
+                CURRENT_UPDATE_BLOCK = update_start_scene_config_controller_ease_in
+                CURRENT_DRAW_BLOCK = draw_start_scene_config_controller_sub_scene
             end,
             [2] = function()
                 -- resolution_config
@@ -674,9 +674,9 @@ function update_start_scene_config_main()
                 init_point_linear_anim_with(
                     obj_UI_start_scene_config_menu_text,anim_UI_point_linear_start_scene_general_ease_out_1_0p5_opacity
                 )
-                -- 更新 current_update_block
-                current_update_block = update_start_scene_config_resolution_ease_in
-                current_draw_block = draw_start_scene_config_resolution_sub_scene
+                -- 更新 CURRENT_UPDATE_BLOCK
+                CURRENT_UPDATE_BLOCK = update_start_scene_config_resolution_ease_in
+                CURRENT_DRAW_BLOCK = draw_start_scene_config_resolution_sub_scene
             end,
             [3] = function()
                 -- back_to_config_main
@@ -706,8 +706,8 @@ function update_start_scene_config_main()
                 )
                 update_audio_bgm_volume(audio_BGM_start_scene_NOC_high)
                 update_audio_bgm_volume(audio_BGM_start_scene_NOC_low)
-                -- 更新 current_update_block
-                current_update_block = update_start_scene_config_ease_out
+                -- 更新 CURRENT_UPDATE_BLOCK
+                CURRENT_UPDATE_BLOCK = update_start_scene_config_ease_out
             end
         }
         local thisFunction = switch[START_SCENE_SUB_SCENE_CONIFG_MAIN_DABO_TRIG_ID]
@@ -742,8 +742,8 @@ function update_start_scene_config_main()
         )
         update_audio_bgm_volume(audio_BGM_start_scene_NOC_high)
         update_audio_bgm_volume(audio_BGM_start_scene_NOC_low)
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_ease_out
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_ease_out
     end
 end
 function update_start_scene_config_twitch_up()
@@ -765,8 +765,8 @@ function update_start_scene_config_twitch_up()
         obj_UI_start_scene_config_menu_dabo_trig[2] =
         START_SCENE_DABO_TIRG_CONFIG_SUB_SCENE_Y_POSITION_TABLE[START_SCENE_SUB_SCENE_CONIFG_MAIN_DABO_TRIG_ID + 1]
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_main
     end
 end
 function update_start_scene_config_twitch_down()
@@ -788,8 +788,8 @@ function update_start_scene_config_twitch_down()
         obj_UI_start_scene_config_menu_dabo_trig[2] =
         START_SCENE_DABO_TIRG_CONFIG_SUB_SCENE_Y_POSITION_TABLE[START_SCENE_SUB_SCENE_CONIFG_MAIN_DABO_TRIG_ID + 1]
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_main
     end
 end
 function update_start_scene_config_ease_out()
@@ -826,9 +826,9 @@ function update_start_scene_config_ease_out()
         obj_UI_start_scene_config_menu_dabo_trig[2] =
         START_SCENE_DABO_TIRG_CONFIG_SUB_SCENE_Y_POSITION_TABLE[START_SCENE_SUB_SCENE_CONIFG_MAIN_DABO_TRIG_ID + 1]
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_main
-        current_draw_block = draw_start_scene_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_main
+        CURRENT_DRAW_BLOCK = draw_start_scene_main
     end
 end
     -- config_audio
@@ -870,8 +870,8 @@ function update_start_scene_config_audio_ease_in()
         SCENE_TIMER = 0
         -- 初始化此出口所需属性 但是目前没有
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_audio_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_main
     end
 end
 function update_start_scene_config_audio_main()
@@ -902,8 +902,8 @@ function update_start_scene_config_audio_main()
         init_point_linear_anim_with(
             obj_UI_start_scene_config_audio_bar_mark,anim_UI_point_linear_start_scene_config_audio_bar_mark_up_y
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_audio_bar_mark_twtich_up
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_bar_mark_twtich_up
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["down"] == "Pressing" then
         SCENE_TIMER = 0
         play_audio_obj(audio_SFX_start_scene_down_0)
@@ -922,8 +922,8 @@ function update_start_scene_config_audio_main()
         init_point_linear_anim_with(
             obj_UI_start_scene_config_audio_bar_mark,anim_UI_point_linear_start_scene_config_audio_bar_mark_down_y
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_audio_bar_mark_twtich_down
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_bar_mark_twtich_down
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["left"] == "Pressing" then
         SCENE_TIMER = 0
         play_audio_obj(audio_SFX_start_scene_left_0)
@@ -959,11 +959,11 @@ function update_start_scene_config_audio_main()
             AUDIO_BGM_VOLUME = volume_table[1]
             AUDIO_SFX_VOLUME = volume_table[2]
             update_start_scene_config_audio_main_update_volume()
-            -- 更新 current_update_block
-            current_update_block = update_start_scene_config_audio_bar_mark_twtich_left_with_alpha
+            -- 更新 CURRENT_UPDATE_BLOCK
+            CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_bar_mark_twtich_left_with_alpha
         else
-            -- 更新 current_update_block
-            current_update_block = update_start_scene_config_audio_bar_mark_twtich_left_without_alpha
+            -- 更新 CURRENT_UPDATE_BLOCK
+            CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_bar_mark_twtich_left_without_alpha
         end
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["right"] == "Pressing" then
         SCENE_TIMER = 0
@@ -1000,12 +1000,12 @@ function update_start_scene_config_audio_main()
             AUDIO_BGM_VOLUME = volume_table[1]
             AUDIO_SFX_VOLUME = volume_table[2]
             update_start_scene_config_audio_main_update_volume()
-            -- 更新 current_update_block
-            current_update_block = update_start_scene_config_audio_bar_mark_twtich_right_with_alpha
+            -- 更新 CURRENT_UPDATE_BLOCK
+            CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_bar_mark_twtich_right_with_alpha
         else
             -- 不带alpha
-            -- 更新 current_update_block
-            current_update_block = update_start_scene_config_audio_bar_mark_twtich_right_without_alpha
+            -- 更新 CURRENT_UPDATE_BLOCK
+            CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_bar_mark_twtich_right_without_alpha
         end
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["H"] == "Pressing" or
     INPUT_SYS_CURRENT_COMMAND_STATE["L"]["K"] == "Pressing" then
@@ -1053,8 +1053,8 @@ function update_start_scene_config_audio_main()
         init_point_linear_anim_with(
             obj_UI_start_scene_config_menu_text,anim_UI_point_linear_start_scene_general_ease_in_0p5_1_opacity
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_audio_ease_out
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_ease_out
     end
 end
 function update_start_scene_config_audio_bar_mark_twtich_up()
@@ -1078,8 +1078,8 @@ function update_start_scene_config_audio_bar_mark_twtich_up()
         obj_UI_start_scene_config_audio_bar_mark[2] =
         START_SCENE_BAR_MARK_CONFIG_SUB_SCENE_AUDIO_Y_POSITION_TABLE[START_SCENE_AUDIO_BAR_MARK_ID + 1]
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_audio_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_main
     end
 end
 function update_start_scene_config_audio_bar_mark_twtich_down()
@@ -1103,8 +1103,8 @@ function update_start_scene_config_audio_bar_mark_twtich_down()
         obj_UI_start_scene_config_audio_bar_mark[2] =
         START_SCENE_BAR_MARK_CONFIG_SUB_SCENE_AUDIO_Y_POSITION_TABLE[START_SCENE_AUDIO_BAR_MARK_ID + 1]
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_audio_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_main
     end
 end
 function update_start_scene_config_audio_bar_mark_twtich_left_with_alpha()
@@ -1142,8 +1142,8 @@ function update_start_scene_config_audio_bar_mark_twtich_left_with_alpha()
         }
         alpha_bar_table[START_SCENE_AUDIO_BAR_MARK_ID + 1][1] = volume_table[START_SCENE_AUDIO_BAR_MARK_ID + 1]*23
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_audio_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_main
     end
 end
 function update_start_scene_config_audio_bar_mark_twtich_left_without_alpha()
@@ -1167,8 +1167,8 @@ function update_start_scene_config_audio_bar_mark_twtich_left_without_alpha()
         obj_UI_start_scene_config_audio_bar_mark[2] =
         START_SCENE_BAR_MARK_CONFIG_SUB_SCENE_AUDIO_Y_POSITION_TABLE[START_SCENE_AUDIO_BAR_MARK_ID + 1]
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_audio_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_main
     end
 end
 function update_start_scene_config_audio_bar_mark_twtich_right_with_alpha()
@@ -1206,8 +1206,8 @@ function update_start_scene_config_audio_bar_mark_twtich_right_with_alpha()
             AUDIO_SFX_VOLUME
         }
         alpha_bar_table[START_SCENE_AUDIO_BAR_MARK_ID + 1][1] = volume_table[START_SCENE_AUDIO_BAR_MARK_ID + 1]*23
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_audio_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_main
     end
 end
 function update_start_scene_config_audio_bar_mark_twtich_right_without_alpha()
@@ -1231,8 +1231,8 @@ function update_start_scene_config_audio_bar_mark_twtich_right_without_alpha()
         obj_UI_start_scene_config_audio_bar_mark[2] =
         START_SCENE_BAR_MARK_CONFIG_SUB_SCENE_AUDIO_Y_POSITION_TABLE[START_SCENE_AUDIO_BAR_MARK_ID + 1]
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_audio_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_audio_main
     end
 end
 function update_start_scene_config_audio_ease_out()
@@ -1276,9 +1276,9 @@ function update_start_scene_config_audio_ease_out()
         write_audio_volume_config()
         -- 初始化此出口所需属性 但是目前没有
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_main
-        current_draw_block = draw_start_scene_config_sub_scene
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_main
+        CURRENT_DRAW_BLOCK = draw_start_scene_config_sub_scene
     end
 end
     -- config_controller
@@ -1314,8 +1314,8 @@ function update_start_scene_config_controller_ease_in()
         INPUT_SYS_CURRENT_CONTROLLER["R"] = {nil,nil}
         INPUT_SYS_LAST_JOYSTICK_ID["L"] = nil
         INPUT_SYS_LAST_JOYSTICK_ID["R"] = nil
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_controller_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_controller_main
     end
 end
 function update_start_scene_config_controller_main()
@@ -1356,8 +1356,8 @@ function update_start_scene_config_controller_main()
         init_point_linear_anim_with(
             obj_UI_start_scene_config_menu_text,anim_UI_point_linear_start_scene_general_ease_in_0p5_1_opacity
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_controller_ease_out
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_controller_ease_out
     end
 end
 function update_start_scene_config_controller_ease_out()
@@ -1388,9 +1388,9 @@ function update_start_scene_config_controller_ease_out()
         SCENE_TIMER = 0
         -- 初始化此出口所需属性 但是目前没有
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_main
-        current_draw_block = draw_start_scene_config_sub_scene
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_main
+        CURRENT_DRAW_BLOCK = draw_start_scene_config_sub_scene
     end
 end
     -- config_resolution
@@ -1423,8 +1423,8 @@ function update_start_scene_config_resolution_ease_in()
         SCENE_TIMER = 0
         -- 初始化此出口所需属性 但是目前没有
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_resolution_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_resolution_main
     end
 end
 function update_start_scene_config_resolution_main()
@@ -1451,8 +1451,8 @@ function update_start_scene_config_resolution_main()
             obj_UI_start_scene_config_resolution_bar_mark,
             anim_UI_point_linear_start_scene_config_resolution_bar_mark_left_x
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_resolution_bar_mark_twtich_left
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_resolution_bar_mark_twtich_left
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["right"] == "Pressing" then
         SCENE_TIMER = 0
         play_audio_obj(audio_SFX_start_scene_right_0)
@@ -1468,8 +1468,8 @@ function update_start_scene_config_resolution_main()
             obj_UI_start_scene_config_resolution_bar_mark,
             anim_UI_point_linear_start_scene_config_resolution_bar_mark_right_x
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_resolution_bar_mark_twtich_right
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_resolution_bar_mark_twtich_right
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["K"] == "Pressing" then
         set_current_resolution()
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["H"] == "Pressing" then
@@ -1498,8 +1498,8 @@ function update_start_scene_config_resolution_main()
         init_point_linear_anim_with(
             obj_UI_start_scene_config_menu_text,anim_UI_point_linear_start_scene_general_ease_in_0p5_1_opacity
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_resolution_ease_out
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_resolution_ease_out
     end
 end
 function update_start_scene_config_resolution_bar_mark_twtich_left()
@@ -1518,8 +1518,8 @@ function update_start_scene_config_resolution_bar_mark_twtich_left()
         SCENE_TIMER = 0
         -- 初始化此出口所需属性 但是目前没有
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_resolution_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_resolution_main
     end
 end
 function update_start_scene_config_resolution_bar_mark_twtich_right()
@@ -1539,8 +1539,8 @@ function update_start_scene_config_resolution_bar_mark_twtich_right()
         SCENE_TIMER = 0
         -- 初始化此出口所需属性 但是目前没有
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_resolution_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_resolution_main
     end
 end
 function update_start_scene_config_resolution_ease_out()
@@ -1572,9 +1572,9 @@ function update_start_scene_config_resolution_ease_out()
         SCENE_TIMER = 0
         -- 初始化此出口所需属性 但是目前没有
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_config_main
-        current_draw_block = draw_start_scene_config_sub_scene
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_config_main
+        CURRENT_DRAW_BLOCK = draw_start_scene_config_sub_scene
     end
 end
 -- record
@@ -1630,8 +1630,8 @@ function update_start_scene_record_ease_in()
         SCENE_TIMER = 0
         -- 初始化此出口所需属性 但是目前没有
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_record_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_record_main
     end
 end
 function update_start_scene_record_main()
@@ -1660,8 +1660,8 @@ function update_start_scene_record_main()
         init_point_linear_anim_with(
             obj_UI_start_scene_record_dabo_trig,anim_UI_point_linear_start_scene_config_menu_dabo_trig_up_0_y
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_record_twitch_up
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_record_twitch_up
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["down"] == "Pressing" then
         SCENE_TIMER = 0
         play_audio_obj(audio_SFX_start_scene_down_0)
@@ -1672,8 +1672,8 @@ function update_start_scene_record_main()
         init_point_linear_anim_with(
             obj_UI_start_scene_record_dabo_trig,anim_UI_point_linear_start_scene_config_menu_dabo_trig_down_0_y
         )
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_record_twitch_down
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_record_twitch_down
     elseif INPUT_SYS_CURRENT_COMMAND_STATE["L"]["K"] == "Pressing" or
     INPUT_SYS_CURRENT_COMMAND_STATE["L"]["H"] == "Pressing" then
         SCENE_TIMER = 0
@@ -1732,8 +1732,8 @@ function update_start_scene_record_main()
         )
         update_audio_bgm_volume(audio_BGM_start_scene_NOC_high)
         update_audio_bgm_volume(audio_BGM_start_scene_NOC_low)
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_record_ease_out
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_record_ease_out
     end
 end
 function update_start_scene_record_twitch_up()
@@ -1751,8 +1751,8 @@ function update_start_scene_record_twitch_up()
     -- 场景出口
     if SCENE_TIMER >= 5 then
         SCENE_TIMER = 0
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_record_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_record_main
     end
 end
 function update_start_scene_record_twitch_down()
@@ -1770,8 +1770,8 @@ function update_start_scene_record_twitch_down()
     -- 场景出口
     if SCENE_TIMER >= 5 then
         SCENE_TIMER = 0
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_record_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_record_main
     end
 end
 function update_start_scene_record_ease_out()
@@ -1825,8 +1825,8 @@ function update_start_scene_record_ease_out()
     -- 场景出口
     if SCENE_TIMER >= 5 then
         SCENE_TIMER = 0
-        -- 更新 current_update_block
-        current_update_block = update_start_scene_main
-        current_draw_block = draw_start_scene_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_start_scene_main
+        CURRENT_DRAW_BLOCK = draw_start_scene_main
     end
 end

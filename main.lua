@@ -54,13 +54,14 @@ function love.load()
 	init_warm_up()
 	-- 所有可调配置都在 scenes/_scene_config 下,启动时一次性全部加载
 	require_all_in_folder("scenes/_scene_config")
+	-- init_input_sys
 	init_input_sys()
 	-- read save data
 	read_audio_volume_config()
 	read_game_duration()
 	get_current_resolution()
 	modify_quit_game_reocrd()
-	-- load_scene
+	-- init_load_sys
 	THREAD_TABLE = {}
 	THREAD_AMOUNT = 0
 	THREAD_ONCE_TABLE = {}
@@ -69,6 +70,7 @@ function love.load()
 	ORDER_SIZE_TABLE = {}
 	LOAD_ONCE_TABLE = {}
 	LOADING_FUNCTION_AMOUNT = 0
+	-- load_scene
 	LOAD_SCENE_AUDIO_PLAYED_ONCE = false
 	-- 函数名字符串,由 load_scene 从 _G 取(disclaimer 的 prep 也会再设一次)
 	NEXT_UPDATE_BLOCK = "update_disclaimer_and_logos_scene_main"
@@ -78,8 +80,8 @@ function love.load()
 	FRAMES_DRAWN = 0
 	SCENE_TIMER = 0
 ---------------------------------------------------
-	current_update_block = update_load_scene_load_pre_timer
-	current_draw_block = function() end
+	CURRENT_UPDATE_BLOCK = update_load_scene_load_pre_timer
+	CURRENT_DRAW_BLOCK = function() end
 end
 function love.update()
 	-- http://127.0.0.1:8000
@@ -103,14 +105,14 @@ function love.update()
 	update_input_sys()
 	if not DEBUG_PAUSE then
 		update_record_game_duration()
-		current_update_block()
+		CURRENT_UPDATE_BLOCK()
 	end
 	FPS = love.timer.getFPS()
 	FRAMES_DRAWN = FRAMES_DRAWN + 1
 end
 function love.draw()
 	love.graphics.clear(7/255,19/255,31/255,1)
-	current_draw_block()
+	CURRENT_DRAW_BLOCK()
 	if DEBUG_INFO_SHOWS then
 		love.graphics.setColor(0,0,0,0.5)
 		debug_draw_debug_info_all(2,2)

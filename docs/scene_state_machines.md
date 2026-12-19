@@ -9,7 +9,7 @@
 
 仓库**没有** `SCENE`/`scene_state` 之类的全局枚举, 场景切换由 **函数指针 block swap** 完成:
 
-- `current_update_block()` / `current_draw_block()` —— 每帧唯一活动的 update/draw 入口(`main.lua` 的 `love.update/draw` 只调这两个)。
+- `CURRENT_UPDATE_BLOCK()` / `CURRENT_DRAW_BLOCK()` —— 每帧唯一活动的 update/draw 入口(`main.lua` 的 `love.update/draw` 只调这两个)。
 - `NEXT_UPDATE_BLOCK` / `NEXT_DRAW_BLOCK` / `NEXT_PRESET` —— 目标场景的入口/出场函数指针, 由 `load_<场景>_prep()` 预置。
 - `SCENE_TIMER` —— 全局帧计数, 每个子块退出时清零(场景时钟)。
 - `load_scene` 不是「一关」, 而是**每次切场景都经过的全屏加载过渡**。
@@ -24,7 +24,7 @@
 
 ```mermaid
 graph TD
-    BOOT[main.lua love.load<br/>current_update_block = update_load_scene_load_pre_timer]
+    BOOT[main.lua love.load<br/>CURRENT_UPDATE_BLOCK = update_load_scene_load_pre_timer]
     LS["load_scene 全屏加载过渡"]
     DL["disclaimer_and_logos_scene 免责/Logo"]
     SS["start_scene 标题菜单"]

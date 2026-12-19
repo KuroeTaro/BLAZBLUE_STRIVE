@@ -9,10 +9,10 @@ local function update_game_scene_match_black_solid_pause_offline()
             obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
         )
         if not GAME_SCENE_TRAINING_MODE_CONFIG["announcer"] then
-            current_update_block = update_game_scene_round_black_solid_ease_in
+            CURRENT_UPDATE_BLOCK = update_game_scene_round_black_solid_ease_in
             common_game_scene_HUD_toggle_dynamic(1)
         else
-            current_update_block = update_game_scene_round_annoucer_ease_in
+            CURRENT_UPDATE_BLOCK = update_game_scene_round_annoucer_ease_in
             common_game_scene_HUD_toggle_ease_in(1)
             play_audio_obj(audio_SFX_game_scene_common["annoucer_ease_in"])
         end
@@ -48,7 +48,7 @@ local function update_game_scene_round_black_solid_ease_in_offline()
     )
     then
         SCENE_TIMER = 0
-        current_update_block = update_game_scene_main
+        CURRENT_UPDATE_BLOCK = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
     end
@@ -67,7 +67,7 @@ local function update_game_scene_round_black_solid_ease_in_online()
     )
     then
         SCENE_TIMER = 0
-        current_update_block = update_game_scene_main
+        CURRENT_UPDATE_BLOCK = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
     end
@@ -156,7 +156,7 @@ local function update_game_scene_round_annoucer_ease_in_offline()
     elseif SCENE_TIMER == 180 then
         SCENE_TIMER = 0
         -- 改变char_LP RP的状态到可运行
-        current_update_block = update_game_scene_main
+        CURRENT_UPDATE_BLOCK = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
         obj_char_game_scene_char_LP["input_sys_state"] = "load" -- none_save_load
@@ -246,7 +246,7 @@ local function update_game_scene_round_annoucer_ease_in_online()
     elseif SCENE_TIMER == 180 then
         SCENE_TIMER = 0
         -- 改变char_LP RP的状态到可运行
-        current_update_block = update_game_scene_main
+        CURRENT_UPDATE_BLOCK = update_game_scene_main
         obj_char_game_scene_char_LP["state"] = "5_stand_idle"
         obj_char_game_scene_char_RP["state"] = "5_stand_idle"
         obj_char_game_scene_char_LP["input_sys_state"] = "load" -- none_save_load
@@ -315,7 +315,7 @@ function update_game_scene_core()
     and DEBUG_TRAINNING_TOGGLE then
         SCENE_TIMER = 5
         common_game_scene_init_chars_trainning()
-        current_update_block = update_game_scene_match_black_solid_pause
+        CURRENT_UPDATE_BLOCK = update_game_scene_match_black_solid_pause
         return
     end
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
@@ -648,7 +648,7 @@ function update_game_scene_wallbreak()
     and DEBUG_TRAINNING_TOGGLE then
         SCENE_TIMER = 5
         common_game_scene_init_chars_trainning()
-        current_update_block = update_game_scene_match_black_solid_pause
+        CURRENT_UPDATE_BLOCK = update_game_scene_match_black_solid_pause
         return
     end
     update_game_scene_stage_wallbreak()

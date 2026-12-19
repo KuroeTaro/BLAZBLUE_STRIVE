@@ -10,9 +10,9 @@ function update_char_select_scene_ease_in_0f_36f()
         -- 初始化此出口所需属性
         obj_UI_char_select_scene_black_solid[4] = 0
         -- 初始化此出口所需要的动画机 但是目前没有
-        -- 更新 current_update_block
-        current_update_block = update_char_select_scene_ease_in_36f_40f
-        current_draw_block = draw_char_select_scene_ease_in_36f_40f
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_char_select_scene_ease_in_36f_40f
+        CURRENT_DRAW_BLOCK = draw_char_select_scene_ease_in_36f_40f
     end
 end
 function update_char_select_scene_ease_in_36f_40f()
@@ -41,9 +41,9 @@ function update_char_select_scene_ease_in_36f_40f()
         init_point_linear_anim_with(
             obj_UI_char_select_scene_glow["alpha_points"],anim_UI_point_linear_char_select_scene_glow_alpha_pt5_x
         )
-        -- 更新 current_update_block
-        current_update_block = update_char_select_scene_ease_in_40f_130f
-        current_draw_block = draw_char_select_scene_ease_in_40f_130f
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_char_select_scene_ease_in_40f_130f
+        CURRENT_DRAW_BLOCK = draw_char_select_scene_ease_in_40f_130f
     end
 end
 function update_char_select_scene_ease_in_40f_130f()
@@ -415,9 +415,9 @@ function update_char_select_scene_ease_in_40f_130f()
         -- 初始化此出口所需属性
         SCENE_TIMER = 0
         -- 初始化此出口所需要的动画机 nil
-        -- 更新 current_update_block
-        current_update_block = update_char_select_scene_main
-        current_draw_block = draw_char_select_scene_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_char_select_scene_main
+        CURRENT_DRAW_BLOCK = draw_char_select_scene_main
     end
 end
 function update_char_select_scene_main()
@@ -453,8 +453,8 @@ function update_char_select_scene_main()
             obj_UI_char_select_scene_char_select_text_right,
             anim_UI_point_linear_char_select_scene_char_select_text_ease_in_x
         )
-        -- 更新 current_update_block
-        current_update_block = update_char_select_scene_train_dummy_select
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_char_select_scene_train_dummy_select
     elseif GAME_MODE ~= 0
     and obj_UI_char_select_scene_char_select_left["select_state"] == "locked"
     and obj_UI_char_select_scene_char_select_right["select_state"] == "locked"
@@ -472,8 +472,8 @@ function update_char_select_scene_main()
             anim_UI_point_linear_char_select_scene_audio_ease_out_1_0_volume_1
         )
         update_audio_bgm_volume(audio_BGM_char_select_scene_moonlight_re_edit)
-        -- 更新 current_update_block
-        current_update_block = update_char_select_scene_ease_out
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_char_select_scene_ease_out
     end
 end
 function update_char_select_scene_train_dummy_select()
@@ -511,8 +511,8 @@ function update_char_select_scene_train_dummy_select()
             anim_UI_point_linear_char_select_scene_audio_ease_out_1_0_volume_1
         )
         update_audio_bgm_volume(audio_BGM_char_select_scene_moonlight_re_edit)
-        -- 更新 current_update_block
-        current_update_block = update_char_select_scene_ease_out
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_char_select_scene_ease_out
     end
     if (
         obj_UI_char_select_scene_char_select_left["select_state"] == "locked"
@@ -548,8 +548,8 @@ function update_char_select_scene_train_dummy_select()
             anim_UI_point_linear_char_select_scene_control_method_bar_mark_unlocking_ease_in_opacity_0_1
         )
         play_audio_obj(audio_SFX_char_select_scene_exit_1)
-        -- 更新 current_update_block
-        current_update_block = update_char_select_scene_main
+        -- 更新 CURRENT_UPDATE_BLOCK
+        CURRENT_UPDATE_BLOCK = update_char_select_scene_main
     end
 end
 function update_char_select_scene_ease_out()

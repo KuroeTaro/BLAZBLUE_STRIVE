@@ -48,7 +48,7 @@ function update_load_scene_ease_in()
             obj_UI_load_scene_type_in_mark,anim_UI_frame_load_scene_type_in_mark_blink_opacity
         )
         -- 下一个场景为 update_load_scene_general
-        current_update_block = update_load_scene_general
+        CURRENT_UPDATE_BLOCK = update_load_scene_general
     end
 end
 function update_load_scene_general()
@@ -87,7 +87,7 @@ function update_load_scene_general()
             obj_UI_load_scene_loading_text,anim_UI_frame_load_scene_loading_text_ease_out_opacity
         )
         -- 下一个场景为 update_load_scene_ease_out
-        current_update_block = update_load_scene_ease_out
+        CURRENT_UPDATE_BLOCK = update_load_scene_ease_out
     end
 end
 function update_load_scene_ease_out()
@@ -131,8 +131,8 @@ function update_load_scene_ease_out()
         -- NEXT_* 是 prep 里存的函数名(prep 的时候下一个场景的模块还没 require),这里再从 _G 取
         _G[NEXT_PRESET]()
         -- 下一个场景为 在prep预存的下一场景指针
-        current_update_block = _G[NEXT_UPDATE_BLOCK]
-        current_draw_block = _G[NEXT_DRAW_BLOCK]
+        CURRENT_UPDATE_BLOCK = _G[NEXT_UPDATE_BLOCK]
+        CURRENT_DRAW_BLOCK = _G[NEXT_DRAW_BLOCK]
         -- 初始化线程加载用function的输入
         -- 如果是一般的scene 需要使用 unload
         init_order_load_table()
@@ -166,6 +166,6 @@ function load_scene_prep_routine()
     )
     play_audio_obj(audio_UI_SFX_load_scene_general_start_load)
     -- 下一个场景为 update_load_scene_ease_in
-    current_update_block = update_load_scene_ease_in
-    current_draw_block = draw_load_scene_general
+    CURRENT_UPDATE_BLOCK = update_load_scene_ease_in
+    CURRENT_DRAW_BLOCK = draw_load_scene_general
 end
