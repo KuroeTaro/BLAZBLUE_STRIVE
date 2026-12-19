@@ -26,7 +26,7 @@ function load_disclaimer_and_logos_scene_anim()
 end
 function unload_disclaimer_and_logos_scene_all()
     for key in pairs(_G) do
-        if string.find(key,"disclaimer_and_logos_scene") or string.find(key,"CANVAS")
+        if string.find(key,"disclaimer_and_logos_scene")
         then -- 检查变量名是否以 "prefix_" 开头
             _G[key] = nil -- 删除该变量
         end

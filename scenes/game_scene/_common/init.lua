@@ -17,10 +17,10 @@ end
 function load_game_scene_common_texture()
     local width = love.graphics.getWidth()
     local height = love.graphics.getHeight()
-    CANVAS_CHARACTER_MAIN = warm_up_record_canvas(width,height)
-    CANVAS_CHARACTER_PRE_COMP = warm_up_record_canvas(width,height)
-    CANVAS_CHARACTER_SHADOW = warm_up_record_canvas(width,height)
-    CANVAS_VFX_PARTICAL = warm_up_record_canvas(width,height)
+    canvas_game_scene_character_main = warm_up_record_canvas(width,height)
+    canvas_game_scene_character_pre_comp = warm_up_record_canvas(width,height)
+    canvas_game_scene_character_shadow = warm_up_record_canvas(width,height)
+    canvas_game_scene_vfx_partical = warm_up_record_canvas(width,height)
 end
 function load_game_scene_common_config()
     load_game_scene_config_char_LP()
@@ -64,7 +64,7 @@ function load_game_scene_common_shader(i)
         [2] = function() shader_game_scene_radial_blur = warm_up_record_shader(
             "shaders/radial_blur.glsl","alpha","texture"
         ) end,
-        -- 角色阴影:把 CANVAS_CHARACTER_PRE_COMP 画进 CANVAS_CHARACTER_SHADOW
+        -- 角色阴影:把 canvas_game_scene_character_pre_comp 画进 canvas_game_scene_character_shadow
         [3] = function() shader_game_scene_shadow_radial_blur = warm_up_record_shader(
             "shaders/shadow_radial_blur.glsl","alpha","texture"
         ) end,
@@ -72,7 +72,7 @@ function load_game_scene_common_shader(i)
         [4] = function() shader_game_scene_brightness_contrast = warm_up_record_shader(
             "shaders/brightness_contrast.glsl","alpha","sprite_batch"
         ) end,
-        -- counter 粒子:全屏 rectangle 画进 CANVAS_VFX_PARTICAL
+        -- counter 粒子:全屏 rectangle 画进 canvas_game_scene_vfx_partical
         [5] = function() shader_game_scene_counter_partical_3d = warm_up_record_shader(
             "shaders/counter_partical_3d.glsl","alpha","rectangle"
         ) end,
@@ -267,7 +267,7 @@ function load_game_scene_announcer_HUD_anim()
 end
 function unload_game_scene_all()
     for key in pairs(_G) do
-        if string.find(key,"game_scene") or string.find(key,"CANVAS")
+        if string.find(key,"game_scene")
         then -- 检查变量名是否以 "prefix_" 开头
             _G[key] = nil -- 删除该变量
         end

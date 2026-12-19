@@ -25,7 +25,7 @@ function draw_game_scene_main()
     draw_game_scene_char_LP_attachment_back()
     draw_game_scene_char_RP_attachment_back()
     -- 绘制角色
-    love.graphics.setCanvas(CANVAS_CHARACTER_MAIN)
+    love.graphics.setCanvas(canvas_game_scene_character_main)
     love.graphics.clear()
     local side_table = {
         ["L"] = function()
@@ -39,7 +39,7 @@ function draw_game_scene_main()
     }
     side_table[GAME_SCENE_CHARACTER_VISUAL_FRONT]()
     love.graphics.setCanvas()
-    love.graphics.draw(CANVAS_CHARACTER_MAIN)
+    love.graphics.draw(canvas_game_scene_character_main)
     -- 绘制上帝光
     draw_game_scene_stage_glow() -- 5 draw calls 10
     -- 绘制静态HUD
@@ -154,7 +154,7 @@ function draw_game_scene_main()
     draw_game_scene_char_RP_VFX_HUD()
     -- 透过上帝光和HUD
     love.graphics.setColor(1,1,1,0.5)
-    love.graphics.draw(CANVAS_CHARACTER_MAIN) -- 1 draw call 13
+    love.graphics.draw(canvas_game_scene_character_main) -- 1 draw call 13
     love.graphics.setColor(1,1,1,1)
     -- 绘制前侧挂件
     draw_game_scene_char_LP_attachment_front()
@@ -447,7 +447,7 @@ function draw_game_scene_act_common(obj,image_sprite_sheet)
 end
 -- glsl_draws
 function draw_VFX_game_scene_partical_3d_canvas(obj_VFX,shader,time,opacity)
-    -- CANVAS_VFX_PARTICAL 固定贴在 (0,0),不随摄像机移动。
+    -- canvas_game_scene_vfx_partical 固定贴在 (0,0),不随摄像机移动。
     -- 每次绘制都把摄像机位置与特效平面 z 送进 shader,由 shader 重建世界空间粒子场,
     -- 因此摄像机横移/推拉时粒子会产生真实视差,而画面四周永远是满的。
     -- obj_VFX[3] 是特效所在的世界平面 z
@@ -457,9 +457,9 @@ function draw_VFX_game_scene_partical_3d_canvas(obj_VFX,shader,time,opacity)
     -- 下面两张表复用同一份,避免每帧新建(项目开了 nuGC)
     local obj_camera = obj_stage_game_scene_camera
     local camera_pos = {obj_camera[1],obj_camera[2],obj_camera[3]}
-    local width,height = CANVAS_VFX_PARTICAL:getDimensions()
+    local width,height = canvas_game_scene_vfx_partical:getDimensions()
     local partical_3d_res = {width,height}
-    love.graphics.setCanvas(CANVAS_VFX_PARTICAL)
+    love.graphics.setCanvas(canvas_game_scene_vfx_partical)
     love.graphics.clear(0,0,0,0)
     love.graphics.setShader(shader)
     shader:send("time",time)
@@ -472,7 +472,7 @@ function draw_VFX_game_scene_partical_3d_canvas(obj_VFX,shader,time,opacity)
     love.graphics.setCanvas()
     love.graphics.setBlendMode("add")
     love.graphics.setColor(1,1,1,1)
-    love.graphics.draw(CANVAS_VFX_PARTICAL)
+    love.graphics.draw(canvas_game_scene_vfx_partical)
     love.graphics.setBlendMode("alpha")
 end
 function draw_VFX_game_scene_partical_3d_counter_opacity(frame)

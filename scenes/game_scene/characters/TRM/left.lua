@@ -10132,7 +10132,7 @@ function draw_game_scene_char_LP_shadow()
         scale*(light_y - camera_y) + draw_resolution_correction(450)
     }
     local dx_light_char_2d = math.abs((light_x - camera_x))
-    love.graphics.setCanvas(CANVAS_CHARACTER_PRE_COMP)
+    love.graphics.setCanvas(canvas_game_scene_character_pre_comp)
     love.graphics.clear(0,0,0,0)
     draw_game_scene_char_LP()
     -- 所有飞行道具与角色一样获得阴影效果
@@ -10151,19 +10151,19 @@ function draw_game_scene_char_LP_shadow()
     local side_blur_start = 0.75
     local blur_start = side_blur_start - ((width - dx_light_char_2d)/width*(side_blur_start - center_blur_start))
     local blur_width = (1.0 - blur_start)*0.85
-    love.graphics.setCanvas(CANVAS_CHARACTER_SHADOW)
+    love.graphics.setCanvas(canvas_game_scene_character_shadow)
     love.graphics.clear(0,0,0,0)
     love.graphics.setShader(shader_game_scene_shadow_radial_blur)
     shader_game_scene_shadow_radial_blur:send("start_coods",cood_res)
     shader_game_scene_shadow_radial_blur:send("input_screen_coords",{width,height})
     shader_game_scene_shadow_radial_blur:send("blur_start",blur_start)
     shader_game_scene_shadow_radial_blur:send("blur_width",blur_width)
-    love.graphics.draw(CANVAS_CHARACTER_PRE_COMP,0,0)
+    love.graphics.draw(canvas_game_scene_character_pre_comp,0,0)
     love.graphics.setShader()
     love.graphics.setCanvas()
     -- local opacity = math.max(0,(obj["y"] - 345)/20)*0.5
     love.graphics.setColor(0,0,0,obj_char["shadow_opacity"])
-    love.graphics.draw(CANVAS_CHARACTER_SHADOW)
+    love.graphics.draw(canvas_game_scene_character_shadow)
     love.graphics.setColor(1,1,1,1)
 end
 function draw_game_scene_char_LP_attachment_front()

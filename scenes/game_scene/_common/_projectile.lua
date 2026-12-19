@@ -1831,7 +1831,7 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
         -- [1][2] 直接放世界坐标:shader 自己按 center 求值,不需要序列帧的锚点偏移
         obj_projectile[1] = obj_projectile["x"]
         obj_projectile[2] = obj_projectile["y"]
-        -- 画角色阴影时 projectile["draw"] 也会被调用一次(画进 CANVAS_CHARACTER_PRE_COMP),
+        -- 画角色阴影时 projectile["draw"] 也会被调用一次(画进 canvas_game_scene_character_pre_comp),
         -- 全屏 shader 会把那张 canvas 的 alpha 填满 -> 只在主画布(getCanvas() == nil)上画
         if love.graphics.getCanvas() == nil then
             draw_projectile_game_scene_burst_shockwave(

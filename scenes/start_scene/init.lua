@@ -1,8 +1,8 @@
 function load_start_scene_obj()
-    CANVAS_BAR = warm_up_record_canvas(232,16)
-    CANVAS_BAR_ALPHA_ONLY = warm_up_record_canvas(232,16)
-    CANVAS_RECORD = warm_up_record_canvas(320,40)
-    CANVAS_RECORD_ALPHA_ONLY = warm_up_record_canvas(320,40)
+    canvas_start_scene_bar = warm_up_record_canvas(232,16)
+    canvas_start_scene_bar_alpha_only = warm_up_record_canvas(232,16)
+    canvas_start_scene_record = warm_up_record_canvas(320,40)
+    canvas_start_scene_record_alpha_only = warm_up_record_canvas(320,40)
     -- x_y_z_opacity_sx_sy_r_f
     -- solid_color
     obj_UI_start_scene_solid_color = {0,0,0,1,1,1,0,0}
@@ -564,7 +564,7 @@ function load_start_scene_audio()
 end
 function unload_start_scene_all()
     for key in pairs(_G) do
-        if string.find(key,"start_scene") or string.find(key,"CANVAS")
+        if string.find(key,"start_scene")
         then -- 检查变量名是否以 "prefix_" 开头
             _G[key] = nil -- 删除该变量
         end

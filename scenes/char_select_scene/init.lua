@@ -3,11 +3,11 @@ function load_char_select_scene_obj()
     -- CANVAS
     local width = love.graphics.getWidth()
     local height = love.graphics.getHeight()
-    CANVAS = warm_up_record_canvas(width,height)
-    CANVAS_RADIAL_BLUR = warm_up_record_canvas(width,height)
-    CANVAS_ALPHA_COMP = warm_up_record_canvas(width,height)
-    CANVAS_ALPHA_ONLY = warm_up_record_canvas(width,height)
-    CANVAS_CHAR_COMP_LR = warm_up_record_canvas(1650,455)
+    canvas_char_select_scene_main = warm_up_record_canvas(width,height)
+    canvas_char_select_scene_radial_blur = warm_up_record_canvas(width,height)
+    canvas_char_select_scene_alpha_comp = warm_up_record_canvas(width,height)
+    canvas_char_select_scene_alpha_only = warm_up_record_canvas(width,height)
+    canvas_char_select_scene_char_comp_lr = warm_up_record_canvas(1650,455)
     -- black_solid
     obj_UI_char_select_scene_black_solid = {0,0,nil,1,1,1,0,0}
     obj_UI_char_select_scene_black_solid["FCT"] = {0,0,0,0,0,0,0,0}
@@ -544,7 +544,7 @@ function load_char_select_scene_shader(i)
 end
 function unload_char_select_scene_all()
     for key in pairs(_G) do
-        if string.find(key,"char_select_scene") or string.find(key,"CANVAS")
+        if string.find(key,"char_select_scene")
         then -- 检查变量名是否以 "prefix_" 开头
             _G[key] = nil -- 删除该变量
         end
