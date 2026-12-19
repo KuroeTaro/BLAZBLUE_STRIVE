@@ -59,11 +59,11 @@ function update_load_scene_general()
     )
     -- 加载图像的实际线程功能
     -- local loop_time = love.timer.getTime()
-    -- 纹理 / shader 建好之后由加载流程统一排进暖机队列,下一帧开始暖机(见 warm_up.lua)
-    run_table_order_load()
+    -- 纹理 / shader 建好之后由加载流程统一排进暖机队列,下一帧开始暖机(见 update_general_use_functions/load_sys.lua)
+    load_sys_run_table_order_load()
     -- 场景出口
     -- 最后一步 order_load 登记的暖机也要做完才出场景
-    if LOADING_FUNCTION_AMOUNT == 0 and #WARM_UP_QUEUE == 0 and SCENE_TIMER >= 60 then
+    if LOAD_SYS_ORDER_LOAD_FUNCTION_TABLE_SIZE == 0 and #LOAD_SYS_WARM_UP_QUEUE == 0 and SCENE_TIMER >= 60 then
         -- 将SCENE_TIMER设为 0
         -- 所有obj如果动画机正常运行应该处都处于正确的位置 不进行直接修改
         -- 如果出现了错误 请修改动画机
@@ -106,7 +106,7 @@ function update_load_scene_ease_out()
         obj_UI_load_scene_loading_text,anim_UI_frame_load_scene_loading_text_ease_out_opacity
     )
     -- 已经加载完了图像 不运行加载图像的实际线程功能
-    -- run_table_order_load()
+    -- load_sys_run_table_order_load()
     -- 场景出口
     if get_frame_anim_end_state(
         obj_UI_load_scene_dabo_trig,anim_UI_frame_load_scene_dabo_trig_ease_out_x
@@ -128,14 +128,14 @@ function update_load_scene_ease_out()
         -- 改变audio
         love.audio.stop()
         -- 初始化下一个场景所需要动画机器
-        -- NEXT_* 是 prep 里存的函数名(prep 的时候下一个场景的模块还没 require),这里再从 _G 取
-        _G[NEXT_PRESET]()
+        -- LOAD_SYS_NEXT_* 是 prep 里存的函数名(prep 的时候下一个场景的模块还没 require),这里再从 _G 取
+        _G[LOAD_SYS_NEXT_PRESET]()
         -- 下一个场景为 在prep预存的下一场景指针
-        CURRENT_UPDATE_BLOCK = _G[NEXT_UPDATE_BLOCK]
-        CURRENT_DRAW_BLOCK = _G[NEXT_DRAW_BLOCK]
+        CURRENT_UPDATE_BLOCK = _G[LOAD_SYS_NEXT_UPDATE_BLOCK]
+        CURRENT_DRAW_BLOCK = _G[LOAD_SYS_NEXT_DRAW_BLOCK]
         -- 初始化线程加载用function的输入
         -- 如果是一般的scene 需要使用 unload
-        init_order_load_table()
+        init_load_sys_table()
     end
 end
 -- load_prep

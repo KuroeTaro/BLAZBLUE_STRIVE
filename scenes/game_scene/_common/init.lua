@@ -17,10 +17,10 @@ end
 function load_game_scene_common_texture()
     local width = love.graphics.getWidth()
     local height = love.graphics.getHeight()
-    canvas_game_scene_character_main = warm_up_record_canvas(width,height)
-    canvas_game_scene_character_pre_comp = warm_up_record_canvas(width,height)
-    canvas_game_scene_character_shadow = warm_up_record_canvas(width,height)
-    canvas_game_scene_vfx_partical = warm_up_record_canvas(width,height)
+    canvas_game_scene_character_main = load_sys_warm_up_record_canvas(width,height)
+    canvas_game_scene_character_pre_comp = load_sys_warm_up_record_canvas(width,height)
+    canvas_game_scene_character_shadow = load_sys_warm_up_record_canvas(width,height)
+    canvas_game_scene_vfx_partical = load_sys_warm_up_record_canvas(width,height)
 end
 function load_game_scene_common_config()
     load_game_scene_config_char_LP()
@@ -34,7 +34,7 @@ function load_game_scene_common_audio()
     audio_SFX_game_scene_common["annoucer_ease_in"]["LCT"] = {0}
     audio_SFX_game_scene_common["annoucer_ease_in"]["LCD"] = {0}
     audio_SFX_game_scene_common["annoucer_ease_in"]["audio"] = love.audio.newSource(
-        ASSET_DATA[10]["annoucer_ease_in"],"static"
+        LOAD_SYS_ASSET_DATA[10]["annoucer_ease_in"],"static"
     )
     update_audio_sfx_volume(audio_SFX_game_scene_common["annoucer_ease_in"])
     -- throw_tech_SFX
@@ -42,7 +42,7 @@ function load_game_scene_common_audio()
     audio_SFX_game_scene_common["common_risk_force_counter"]["LCT"] = {0}
     audio_SFX_game_scene_common["common_risk_force_counter"]["LCD"] = {0}
     audio_SFX_game_scene_common["common_risk_force_counter"]["audio"] = love.audio.newSource(
-        ASSET_DATA[10]["common_risk_force_counter"],"static"
+        LOAD_SYS_ASSET_DATA[10]["common_risk_force_counter"],"static"
     )
     update_audio_sfx_volume(audio_SFX_game_scene_common["common_risk_force_counter"])
     -- throw_tech_SFX
@@ -50,46 +50,46 @@ function load_game_scene_common_audio()
     audio_SFX_game_scene_common["common_throw_tech"]["LCT"] = {0}
     audio_SFX_game_scene_common["common_throw_tech"]["LCD"] = {0}
     audio_SFX_game_scene_common["common_throw_tech"]["audio"] = love.audio.newSource(
-        ASSET_DATA[10]["common_throw_tech"],"static"
+        LOAD_SYS_ASSET_DATA[10]["common_throw_tech"],"static"
     )
     update_audio_sfx_volume(audio_SFX_game_scene_common["common_throw_tech"])
 end
 function load_game_scene_common_shader(i)
     local switch = {
         -- 场景光晕:全屏 rectangle 画进 canvas
-        [1] = function() shader_game_scene_fractal_noise = warm_up_record_shader(
+        [1] = function() shader_game_scene_fractal_noise = load_sys_warm_up_record_shader(
             "shaders/game_fractal_noise.glsl","alpha","rectangle"
         ) end,
         -- 场景光晕:把 canvas 画进 canvas
-        [2] = function() shader_game_scene_radial_blur = warm_up_record_shader(
+        [2] = function() shader_game_scene_radial_blur = load_sys_warm_up_record_shader(
             "shaders/radial_blur.glsl","alpha","texture"
         ) end,
         -- 角色阴影:把 canvas_game_scene_character_pre_comp 画进 canvas_game_scene_character_shadow
-        [3] = function() shader_game_scene_shadow_radial_blur = warm_up_record_shader(
+        [3] = function() shader_game_scene_shadow_radial_blur = load_sys_warm_up_record_shader(
             "shaders/shadow_radial_blur.glsl","alpha","texture"
         ) end,
         -- 角色 / 飞行道具:画 sprite_batch
-        [4] = function() shader_game_scene_brightness_contrast = warm_up_record_shader(
+        [4] = function() shader_game_scene_brightness_contrast = load_sys_warm_up_record_shader(
             "shaders/brightness_contrast.glsl","alpha","sprite_batch"
         ) end,
         -- counter 粒子:全屏 rectangle 画进 canvas_game_scene_vfx_partical
-        [5] = function() shader_game_scene_counter_partical_3d = warm_up_record_shader(
+        [5] = function() shader_game_scene_counter_partical_3d = load_sys_warm_up_record_shader(
             "shaders/counter_partical_3d.glsl","alpha","rectangle"
         ) end,
         -- overdrive 冲击波:全屏 rectangle,add
-        [6] = function() shader_game_scene_overdrive_badge_partical_3d = warm_up_record_shader(
+        [6] = function() shader_game_scene_overdrive_badge_partical_3d = load_sys_warm_up_record_shader(
             "shaders/overdrive_badge_partical_3d.glsl","add","rectangle"
         ) end,
         -- overdrive 粒子:画粒子 Mesh(顶点着色器),add
-        [7] = function() shader_game_scene_overdrive_badge_particle = warm_up_record_shader(
+        [7] = function() shader_game_scene_overdrive_badge_particle = load_sys_warm_up_record_shader(
             "shaders/overdrive_badge_particle.glsl","add","mesh"
         ) end,
         -- burst shockwave 飞行道具(程序化冲击波,不需要贴图):全屏 rectangle,add
-        [8] = function() shader_game_scene_burst_shockwave_projectile_3d = warm_up_record_shader(
+        [8] = function() shader_game_scene_burst_shockwave_projectile_3d = load_sys_warm_up_record_shader(
             "shaders/burst_shockwave_projectile_3d.glsl","add","rectangle"
         ) end,
         -- FD 屏障(FD_bubble 球罩 + block_FD 命中环,同一个 shader):全屏 rectangle,add
-        [9] = function() shader_game_scene_fd_block_3d = warm_up_record_shader(
+        [9] = function() shader_game_scene_fd_block_3d = load_sys_warm_up_record_shader(
             "shaders/fd_block_3d.glsl","add","rectangle"
         ) end
     }

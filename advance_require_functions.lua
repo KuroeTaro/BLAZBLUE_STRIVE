@@ -42,47 +42,7 @@ function require_unload_by_prefix(prefix)
     for i = 1,#INIT_LOAD_FUNCTION_MODULE_TABLE do
         local name = INIT_LOAD_FUNCTION_MODULE_TABLE[i]
         if name:sub(1,#prefix) == prefix then
-            require_queue_push_module(name)
+            load_sys_require_queue_push_module(name)
         end
-    end
-end
--- ---------------- require 队列(分帧 require) ----------------
--- 场景的 prep 不直接 require,只把要 require 的东西排进队列;
--- 加载画面里 run_table_order_load 每帧只做一项,队列空了才开线程、执行 order_load
--- (这块移动硬盘上每打开一个文件固定 20ms 以上,game_scene 一次 require 14 个文件曾经卡了 561ms)
--- 每一项:
---   {"folder",目录}:列出目录(和 require_load_all_in_folder 一样按 getDirectoryItems 的顺序),子项插到队列最前面
---   {"path",路径}:   getInfo 看是文件还是目录;.lua 文件就 require,目录就展开
---   {"module",模块名}:直接 require
--- prep 里的 ORDER_LOAD_TABLE / NEXT_* 因此都写函数名字符串,用到的时候再从 _G 取(那时模块已经 require 完了)
-REQUIRE_QUEUE = {}
-function require_queue_push_folder(folder)
-    REQUIRE_QUEUE[#REQUIRE_QUEUE + 1] = {"folder",folder}
-end
-function require_queue_push_module(name)
-    REQUIRE_QUEUE[#REQUIRE_QUEUE + 1] = {"module",name}
-end
-local function require_queue_expand_folder(folder)
-    local item_table = love.filesystem.getDirectoryItems(folder)
-    for i = #item_table,1,-1 do
-        table.insert(REQUIRE_QUEUE,1,{"path",folder .. "/" .. item_table[i]})
-    end
-end
--- 做队列里的第一项
-function require_queue_step()
-    local item = table.remove(REQUIRE_QUEUE,1)
-    local kind = item[1]
-    local value = item[2]
-    if kind == "folder" then
-        require_queue_expand_folder(value)
-    elseif kind == "path" then
-        local info = love.filesystem.getInfo(value)
-        if info.type == "directory" then
-            require_queue_expand_folder(value)
-        elseif info.type == "file" and value:sub(-4) == ".lua" then
-            require((value:gsub("%.lua$",""):gsub("/",".")))
-        end
-    else
-        require(value)
     end
 end

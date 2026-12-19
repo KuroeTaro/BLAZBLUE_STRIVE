@@ -1,5 +1,5 @@
 -- game_scene 公共 shader 的源码(load_game_scene_common_shader 见 scenes/game_scene/_common/init.lua)
--- 只读文本,主线程拿到后收进 FILE_TEXT_CACHE,编译时用 common_read_text 取
+-- 只读文本,主线程拿到后收进 LOAD_SYS_FILE_TEXT_CACHE,编译时用 common_read_text 取
 require "love.filesystem"
 local thread_common = require "threads/thread_common"
 local thread_text = {}

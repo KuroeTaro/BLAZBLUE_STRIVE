@@ -1,5 +1,5 @@
 function common_sprite_sheet_load(json_file,image)
-    -- 读取 JSON 文件(加载时优先用预读好的文本,见 thread_load.lua 的 common_read_text)
+    -- 读取 JSON 文件(加载时优先用预读好的文本,见 load_sys.lua 的 common_read_text)
     local file = common_read_text(json_file)
     local data = JSON.decode(file)
     -- 加载纹理
@@ -64,7 +64,7 @@ function common_particle_mesh_new(particle_count,mesh_usage)
     return love.graphics.newMesh(vertices,"triangles",usage)
 end
 function common_read_text(path)
-    local text = FILE_TEXT_CACHE[path]
+    local text = LOAD_SYS_FILE_TEXT_CACHE[path]
     if text == nil then
         text = love.filesystem.read(path)
     end

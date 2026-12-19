@@ -50,32 +50,26 @@ function love.run()
 	end
 end
 function love.load()
-	-- 启动时的暖机(见 update_general_use_functions/warm_up.lua)
-	init_warm_up()
+	-- 启动时的暖机(见 update_general_use_functions/load_sys.lua)
+	load_sys_init_warm_up()
 	-- 所有可调配置都在 scenes/_scene_config 下,启动时一次性全部加载
 	require_load_all_in_folder("scenes/_scene_config")
 	-- init_input_sys
 	init_input_sys()
 	-- read save data
-	read_audio_volume_config()
 	read_game_duration()
+	read_audio_volume_config()
 	get_current_resolution()
 	modify_quit_game_reocrd()
 	-- init_load_sys
-	THREAD_TABLE = {}
-	THREAD_AMOUNT = 0
-	THREAD_ONCE_TABLE = {}
-	ASSET_DATA = {}
-	ORDER_LOAD_TABLE = {}
-	ORDER_SIZE_TABLE = {}
-	LOAD_ONCE_TABLE = {}
-	LOADING_FUNCTION_AMOUNT = 0
+	init_load_sys_mesh()
+	init_load_sys_table()
 	-- load_scene
 	LOAD_SCENE_AUDIO_PLAYED_ONCE = false
 	-- 函数名字符串,由 load_scene 从 _G 取(disclaimer 的 prep 也会再设一次)
-	NEXT_UPDATE_BLOCK = "update_disclaimer_and_logos_scene_main"
-	NEXT_DRAW_BLOCK = "draw_disclaimer_and_logos_scene_main"
-	NEXT_PRESET = "preset_disclaimer_and_logos_scene"
+	LOAD_SYS_NEXT_UPDATE_BLOCK = "update_disclaimer_and_logos_scene_main"
+	LOAD_SYS_NEXT_DRAW_BLOCK = "draw_disclaimer_and_logos_scene_main"
+	LOAD_SYS_NEXT_PRESET = "preset_disclaimer_and_logos_scene"
 	--	general_scene_global_variable
 	FRAMES_DRAWN = 0
 	SCENE_TIMER = 0

@@ -1,5 +1,5 @@
 -- RP -> RP
--- ASSET_DATA[15] -> ASSET_DATA[15]  ASSET_DATA[16] -> ASSET_DATA[16]
+-- LOAD_SYS_ASSET_DATA[15] -> LOAD_SYS_ASSET_DATA[15]  LOAD_SYS_ASSET_DATA[16] -> LOAD_SYS_ASSET_DATA[16]
 -- "R" -> "R"
 -- obj_char_game_scene_char_RP = {0,0,0,1,-1,1,0,0} -> obj_char_game_scene_char_LP = {0,0,0,1,-1,1,0,0}
 -- obj_char_game_scene_char_RP["x"] = 320 -> obj_char_game_scene_char_LP["x"] = 320
@@ -865,13 +865,13 @@ function load_game_scene_texture_RP()
     texture_table_game_scene_RP = {}
     -- 6SP_P 诅咒光环用的 1x1 白图:shader 画在它上面,拉伸成所有粒子的包围盒
     quad_image_data:setPixel(0,0,1,1,1,1)
-    texture_table_game_scene_RP["6SP_P_arua_quad_image"] = warm_up_record_image(quad_image_data)
+    texture_table_game_scene_RP["6SP_P_arua_quad_image"] = load_sys_warm_up_record_image(quad_image_data)
     -- 6SP_P 诅咒光环的粒子数据贴图(rgba32f,宽 = max_particles,高 = 2):代替 uniform 数组
     -- 加载时建一次,同一侧释放的光环共用(每次 draw 前重新写入再上传,GL 按调用顺序执行,不会互相覆盖)
     texture_table_game_scene_RP["6SP_P_arua_particle_image_data"] = love.image.newImageData(
         config_game_scene_RP["6SP_P_arua"]["max_particles"],2,"rgba32f"
     )
-    texture_table_game_scene_RP["6SP_P_arua_particle_image"] = warm_up_record_image(
+    texture_table_game_scene_RP["6SP_P_arua_particle_image"] = load_sys_warm_up_record_image(
         texture_table_game_scene_RP["6SP_P_arua_particle_image_data"]
     )
     texture_table_game_scene_RP["6SP_P_arua_particle_image"]:setFilter("nearest","nearest")
@@ -1122,7 +1122,7 @@ function load_game_scene_wallbreak_end_init_RP()
 end
 -- order_load
 function order_load_game_scene_char_RP_audio(load_order)
-    local PLAYER_AUDIO_DATA = ASSET_DATA[15]
+    local PLAYER_AUDIO_DATA = LOAD_SYS_ASSET_DATA[15]
     local switch =
     {
         -- stage_interactive_SFX 通用 移动/跳跃/落地/墙
@@ -1329,7 +1329,7 @@ function order_load_game_scene_char_RP_audio(load_order)
     if this_function then this_function() end
 end
 function order_load_game_scene_char_RP_frames(load_order)
-    local PLAYER_ASSET_DATA = ASSET_DATA[16]
+    local PLAYER_LOAD_SYS_ASSET_DATA = LOAD_SYS_ASSET_DATA[16]
     local switch =
     {
         -- universal 0_ 通用受伤/击飞 part1
@@ -1346,7 +1346,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1363,7 +1363,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1379,7 +1379,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1397,7 +1397,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1414,7 +1414,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1429,7 +1429,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1447,7 +1447,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1466,7 +1466,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1482,7 +1482,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1502,7 +1502,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1519,7 +1519,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1535,7 +1535,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1552,7 +1552,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1571,7 +1571,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/universal/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1587,7 +1587,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1603,7 +1603,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1619,7 +1619,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1636,7 +1636,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1650,7 +1650,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1669,7 +1669,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1688,7 +1688,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1705,7 +1705,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1725,7 +1725,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1744,7 +1744,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1762,7 +1762,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1778,7 +1778,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1796,7 +1796,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_projectile_game_scene_RP[v.."_projectile"] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/projectile/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_projectile"])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v.."_projectile"])
                 )
             end
         end,
@@ -1815,7 +1815,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_projectile_game_scene_RP[v.."_projectile"] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/projectile/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_projectile"])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v.."_projectile"])
                 )
             end
         end,
@@ -1829,7 +1829,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_projectile_game_scene_RP[v.."_projectile"] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/projectile/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_projectile"])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v.."_projectile"])
                 )
             end
         end,
@@ -1843,7 +1843,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1855,7 +1855,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1867,7 +1867,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_char_game_scene_RP[v] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/attack/TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v])
                 )
             end
         end,
@@ -1890,7 +1890,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_VFX_game_scene_RP[v.."_move_VFX"] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/move_VFX/".."TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_move_VFX"])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v.."_move_VFX"])
                 )
             end
         end,
@@ -1905,7 +1905,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_VFX_game_scene_RP[v.."_move_VFX"] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/move_VFX/".."TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_move_VFX"])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v.."_move_VFX"])
                 )
             end
         end,
@@ -1919,7 +1919,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_VFX_game_scene_RP[v.."_move_VFX"] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/move_VFX/".."TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_move_VFX"])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v.."_move_VFX"])
                 )
             end
         end,
@@ -1943,7 +1943,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_VFX_game_scene_RP[v.."_move_VFX"] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/move_VFX/".."TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_move_VFX"])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v.."_move_VFX"])
                 )
             end
         end,
@@ -1955,7 +1955,7 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_VFX_game_scene_RP[v.."_move_VFX"] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/move_VFX/".."TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_move_VFX"])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v.."_move_VFX"])
                 )
             end
         end,
@@ -1967,25 +1967,25 @@ function order_load_game_scene_char_RP_frames(load_order)
                 image_sprite_sheet_table_VFX_game_scene_RP[v.."_move_VFX"] =
                 common_sprite_sheet_load(
                     "asset/game_scene/characters/TRM/texture/move_VFX/".."TRM_"..v..".json",
-                    warm_up_record_image(PLAYER_ASSET_DATA[v.."_move_VFX"])
+                    load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA[v.."_move_VFX"])
                 )
             end
         end,
         -- overdrive_badge(单张 static,缩放/透明度由 _VFX.lua 的时间轴重建)
         [39] = function()
             image_VFX_game_scene_RP_overdrive_badge_static =
-            warm_up_record_image(PLAYER_ASSET_DATA["overdrive_badge_static"])
+            load_sys_warm_up_record_image(PLAYER_LOAD_SYS_ASSET_DATA["overdrive_badge_static"])
         end
     }
     local this_function = switch[load_order]
     if this_function then this_function() end
 end
 function order_load_game_scene_char_RP_shader(load_order)
-    -- 每一步建一个 shader,暖机由加载流程排到下一帧(warm_up_record_shader 见 update_general_use_functions/warm_up.lua)
+    -- 每一步建一个 shader,暖机由加载流程排到下一帧(load_sys_warm_up_record_shader 见 update_general_use_functions/load_sys.lua)
     local switch =
     {
         -- 6SP_P 诅咒光环(程序化生成)
-        -- per_particle_noise 是编译期开关:按 config 传 define_table,warm_up_record_shader 在 #pragma 那行后面插 #define,
+        -- per_particle_noise 是编译期开关:按 config 传 define_table,load_sys_warm_up_record_shader 在 #pragma 那行后面插 #define,
         -- shader 里只编译用得到的那条路径(config 在 order_load_game_scene_common 里已经加载)
         -- 游戏里是 1x1 白图拉伸画在屏幕上,混合模式用 config 的;
         -- 暖机前按真实状态送一个粒子(float 数据贴图、循环里真的有粒子),
@@ -1997,7 +1997,7 @@ function order_load_game_scene_char_RP_shader(load_order)
             if config["per_particle_noise"] == 1 then
                 define_table[1] = "PER_PARTICLE"
             end
-            shader_game_scene_RP["6SP_P_arua"] = warm_up_record_shader(
+            shader_game_scene_RP["6SP_P_arua"] = load_sys_warm_up_record_shader(
                 "shaders/characters/TRM/6SP_P_arua.glsl",config["blend_mode"],"texture",function(shader)
                     local shader_config = config["shader"]
                     local unit = shader_config["unit"]

@@ -3,11 +3,11 @@ function load_char_select_scene_obj()
     -- CANVAS
     local width = love.graphics.getWidth()
     local height = love.graphics.getHeight()
-    canvas_char_select_scene_main = warm_up_record_canvas(width,height)
-    canvas_char_select_scene_radial_blur = warm_up_record_canvas(width,height)
-    canvas_char_select_scene_alpha_comp = warm_up_record_canvas(width,height)
-    canvas_char_select_scene_alpha_only = warm_up_record_canvas(width,height)
-    canvas_char_select_scene_char_comp_lr = warm_up_record_canvas(1650,455)
+    canvas_char_select_scene_main = load_sys_warm_up_record_canvas(width,height)
+    canvas_char_select_scene_radial_blur = load_sys_warm_up_record_canvas(width,height)
+    canvas_char_select_scene_alpha_comp = load_sys_warm_up_record_canvas(width,height)
+    canvas_char_select_scene_alpha_only = load_sys_warm_up_record_canvas(width,height)
+    canvas_char_select_scene_char_comp_lr = load_sys_warm_up_record_canvas(1650,455)
     -- black_solid
     obj_UI_char_select_scene_black_solid = {0,0,nil,1,1,1,0,0}
     obj_UI_char_select_scene_black_solid["FCT"] = {0,0,0,0,0,0,0,0}
@@ -437,86 +437,86 @@ function load_char_select_scene_audio()
     audio_SFX_char_select_scene_confirm_0 = {1}
     audio_SFX_char_select_scene_confirm_0["LCT"] = {0}
     audio_SFX_char_select_scene_confirm_0["LCD"] = {0}
-    audio_SFX_char_select_scene_confirm_0["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_confirm_0"],"static")
+    audio_SFX_char_select_scene_confirm_0["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_confirm_0"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_confirm_0)
     audio_SFX_char_select_scene_confirm_1 = {1}
     audio_SFX_char_select_scene_confirm_1["LCT"] = {0}
     audio_SFX_char_select_scene_confirm_1["LCD"] = {0}
-    audio_SFX_char_select_scene_confirm_1["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_confirm_1"],"static")
+    audio_SFX_char_select_scene_confirm_1["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_confirm_1"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_confirm_1)
     audio_SFX_char_select_scene_confirm_2 = {1}
     audio_SFX_char_select_scene_confirm_2["LCT"] = {0}
     audio_SFX_char_select_scene_confirm_2["LCD"] = {0}
-    audio_SFX_char_select_scene_confirm_2["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_confirm_2"],"static")
+    audio_SFX_char_select_scene_confirm_2["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_confirm_2"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_confirm_2)
     audio_SFX_char_select_scene_confirm_3 = {1}
     audio_SFX_char_select_scene_confirm_3["LCT"] = {0}
     audio_SFX_char_select_scene_confirm_3["LCD"] = {0}
-    audio_SFX_char_select_scene_confirm_3["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_confirm_3"],"static")
+    audio_SFX_char_select_scene_confirm_3["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_confirm_3"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_confirm_3)
     -- exit
     audio_SFX_char_select_scene_exit_0 = {1}
     audio_SFX_char_select_scene_exit_0["LCT"] = {0}
     audio_SFX_char_select_scene_exit_0["LCD"] = {0}
-    audio_SFX_char_select_scene_exit_0["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_exit_0"],"static")
+    audio_SFX_char_select_scene_exit_0["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_exit_0"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_exit_0)
     audio_SFX_char_select_scene_exit_1 = {1}
     audio_SFX_char_select_scene_exit_1["LCT"] = {0}
     audio_SFX_char_select_scene_exit_1["LCD"] = {0}
-    audio_SFX_char_select_scene_exit_1["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_exit_1"],"static")
+    audio_SFX_char_select_scene_exit_1["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_exit_1"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_exit_1)
     -- up_down_left_right
     audio_SFX_char_select_scene_up_0 = {1}
     audio_SFX_char_select_scene_up_0["LCT"] = {0}
     audio_SFX_char_select_scene_up_0["LCD"] = {0}
-    audio_SFX_char_select_scene_up_0["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_up_0"],"static")
+    audio_SFX_char_select_scene_up_0["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_up_0"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_up_0)
     audio_SFX_char_select_scene_up_1 = {1}
     audio_SFX_char_select_scene_up_1["LCT"] = {0}
     audio_SFX_char_select_scene_up_1["LCD"] = {0}
-    audio_SFX_char_select_scene_up_1["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_up_1"],"static")
+    audio_SFX_char_select_scene_up_1["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_up_1"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_up_1)
     audio_SFX_char_select_scene_down_0 = {1}
     audio_SFX_char_select_scene_down_0["LCT"] = {0}
     audio_SFX_char_select_scene_down_0["LCD"] = {0}
-    audio_SFX_char_select_scene_down_0["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_down_0"],"static")
+    audio_SFX_char_select_scene_down_0["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_down_0"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_down_0)
     audio_SFX_char_select_scene_down_1 = {1}
     audio_SFX_char_select_scene_down_1["LCT"] = {0}
     audio_SFX_char_select_scene_down_1["LCD"] = {0}
-    audio_SFX_char_select_scene_down_1["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_down_1"],"static")
+    audio_SFX_char_select_scene_down_1["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_down_1"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_down_1)
     audio_SFX_char_select_scene_left_0 = {1}
     audio_SFX_char_select_scene_left_0["LCT"] = {0}
     audio_SFX_char_select_scene_left_0["LCD"] = {0}
-    audio_SFX_char_select_scene_left_0["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_left_0"],"static")
+    audio_SFX_char_select_scene_left_0["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_left_0"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_left_0)
     audio_SFX_char_select_scene_left_1 = {1}
     audio_SFX_char_select_scene_left_1["LCT"] = {0}
     audio_SFX_char_select_scene_left_1["LCD"] = {0}
-    audio_SFX_char_select_scene_left_1["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_left_1"],"static")
+    audio_SFX_char_select_scene_left_1["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_left_1"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_left_1)
     audio_SFX_char_select_scene_right_0 = {1}
     audio_SFX_char_select_scene_right_0["LCT"] = {0}
     audio_SFX_char_select_scene_right_0["LCD"] = {0}
-    audio_SFX_char_select_scene_right_0["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_right_0"],"static")
+    audio_SFX_char_select_scene_right_0["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_right_0"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_right_0)
     audio_SFX_char_select_scene_right_1 = {1}
     audio_SFX_char_select_scene_right_1["LCT"] = {0}
     audio_SFX_char_select_scene_right_1["LCD"] = {0}
-    audio_SFX_char_select_scene_right_1["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_right_1"],"static")
+    audio_SFX_char_select_scene_right_1["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_right_1"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_right_1)
     -- scene_audio
     audio_SFX_char_select_scene_ease_out = {1}
     audio_SFX_char_select_scene_ease_out["LCT"] = {0}
     audio_SFX_char_select_scene_ease_out["LCD"] = {0}
-    audio_SFX_char_select_scene_ease_out["audio"] = love.audio.newSource(ASSET_DATA[1]["SFX_ease_out"],"static")
+    audio_SFX_char_select_scene_ease_out["audio"] = love.audio.newSource(LOAD_SYS_ASSET_DATA[1]["SFX_ease_out"],"static")
     update_audio_sfx_volume(audio_SFX_char_select_scene_ease_out)
     audio_BGM_char_select_scene_moonlight_re_edit = {1}
     audio_BGM_char_select_scene_moonlight_re_edit["LCT"] = {0}
     audio_BGM_char_select_scene_moonlight_re_edit["LCD"] = {0}
     audio_BGM_char_select_scene_moonlight_re_edit["audio"] = love.audio.newSource(
-        ASSET_DATA[1]["BGM_moonlight_re_edit"],"stream"
+        LOAD_SYS_ASSET_DATA[1]["BGM_moonlight_re_edit"],"stream"
     )
     update_audio_bgm_volume(audio_BGM_char_select_scene_moonlight_re_edit)
     -- audio_anim
@@ -531,11 +531,11 @@ end
 function load_char_select_scene_shader(i)
     local switch = {
         -- 背景光晕:全屏 rectangle 画进 canvas
-        [1] = function() shader_char_select_scene_fractal_noise = warm_up_record_shader(
+        [1] = function() shader_char_select_scene_fractal_noise = load_sys_warm_up_record_shader(
             "shaders/char_select_fractal_noise.glsl","alpha","rectangle"
         ) end,
         -- 背景光晕:把 canvas 画进 canvas
-        [2] = function() shader_char_select_scene_radial_blur = warm_up_record_shader(
+        [2] = function() shader_char_select_scene_radial_blur = load_sys_warm_up_record_shader(
             "shaders/radial_blur.glsl","alpha","texture"
         ) end
     }

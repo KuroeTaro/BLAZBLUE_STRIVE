@@ -10,7 +10,7 @@
 仓库**没有** `SCENE`/`scene_state` 之类的全局枚举, 场景切换由 **函数指针 block swap** 完成:
 
 - `CURRENT_UPDATE_BLOCK()` / `CURRENT_DRAW_BLOCK()` —— 每帧唯一活动的 update/draw 入口(`main.lua` 的 `love.update/draw` 只调这两个)。
-- `NEXT_UPDATE_BLOCK` / `NEXT_DRAW_BLOCK` / `NEXT_PRESET` —— 目标场景的入口/出场函数指针, 由 `load_<场景>_prep()` 预置。
+- `LOAD_SYS_NEXT_UPDATE_BLOCK` / `LOAD_SYS_NEXT_DRAW_BLOCK` / `LOAD_SYS_NEXT_PRESET` —— 目标场景的入口/出场函数指针, 由 `load_<场景>_prep()` 预置。
 - `SCENE_TIMER` —— 全局帧计数, 每个子块退出时清零(场景时钟)。
 - `load_scene` 不是「一关」, 而是**每次切场景都经过的全屏加载过渡**。
 - 跨场景全局携带: `GAME_MODE`(0 训练 /1 本地 /2 联机)、`START_SCENE_OPTION_ID`、`PLAYER_NUMBER`、`CHAR_SELECT_LR["L"/"R"]`、`CONTROL_METHOD["L"/"R"]`。
@@ -50,10 +50,10 @@ graph TD
 | start_scene | `update_start_scene_ease_in` | ease_out SFX 结束, 按 `START_SCENE_OPTION_ID` | `[0]`训练(`PLAYER_NUMBER=1`)、`[1]`2P(`PLAYER_NUMBER=2`)→`GAME_MODE` → char_select; `[4]`退出 |
 | char_select | `update_char_select_scene_ease_in_0f_36f` | 双方 `select_state=="locked"` | → `load_game_scene_prep()` |
 | game_scene | 按 `GAME_MODE`: 训练/本地/联机各自 `*_before_ease_in` | **未实现** | — |
-| load_scene | 4 个子块链(见下) | ease-out 完 | `NEXT_PRESET()` 提交切换 |
+| load_scene | 4 个子块链(见下) | ease-out 完 | `LOAD_SYS_NEXT_PRESET()` 提交切换 |
 
 ### load_scene 加载过渡内部链(main_blocks)
-`update_load_scene_load_pre_timer`(`≥20f`, 开机引导) → `update_load_scene_ease_in` → `update_load_scene_general`(等 `LOADING_FUNCTION_AMOUNT==0 && ≥60f`, 资源经 `run_table_order_load()` 流式加载) → `update_load_scene_ease_out` → `NEXT_PRESET()` 提交。
+`update_load_scene_load_pre_timer`(`≥20f`, 开机引导) → `update_load_scene_ease_in` → `update_load_scene_general`(等 `LOAD_SYS_ORDER_LOAD_FUNCTION_TABLE_SIZE==0 && ≥60f`, 资源经 `load_sys_run_table_order_load()` 流式加载) → `update_load_scene_ease_out` → `LOAD_SYS_NEXT_PRESET()` 提交。
 
 ---
 

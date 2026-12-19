@@ -5,10 +5,10 @@
 function load_game_scene_texture_stage()
     local width = love.graphics.getWidth()
     local height = love.graphics.getHeight()
-    canvas_game_scene_stage_glow = warm_up_record_canvas(width,height)
-    canvas_game_scene_stage_radial_blur = warm_up_record_canvas(width,height)
-    canvas_game_scene_stage_alpha_comp = warm_up_record_canvas(width,height)
-    canvas_game_scene_stage_alpha_only = warm_up_record_canvas(width,height)
+    canvas_game_scene_stage_glow = load_sys_warm_up_record_canvas(width,height)
+    canvas_game_scene_stage_radial_blur = load_sys_warm_up_record_canvas(width,height)
+    canvas_game_scene_stage_alpha_comp = load_sys_warm_up_record_canvas(width,height)
+    canvas_game_scene_stage_alpha_only = load_sys_warm_up_record_canvas(width,height)
 end
 function load_game_scene_obj_stage()
     obj_stage_game_scene_mid_collision_anchor = 0
@@ -289,30 +289,30 @@ function order_load_game_scene_stage_frames(load_order)
             image_sprite_sheet_stage_game_scene_wallbreak_after_debris =
             common_sprite_sheet_load(
                 "asset/game_scene/stage/alpha/texture/stage_obj/wallbreak_after_debris.json",
-                warm_up_record_image(ASSET_DATA[19][1])
+                load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19][1])
             )
             image_sprite_sheet_stage_game_scene_wallbreak_dynamic =
             common_sprite_sheet_load(
                 "asset/game_scene/stage/alpha/texture/stage_obj/wallbreak_dynamic.json",
-                warm_up_record_image(ASSET_DATA[19][2])
+                load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19][2])
             )
             image_stage_game_scene_wallbreak_glow = 
-                warm_up_record_image(ASSET_DATA[19][3])
+                load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19][3])
             image_sprite_sheet_stage_game_scene_wallbreak_smoke =
             common_sprite_sheet_load(
                 "asset/game_scene/stage/alpha/texture/stage_obj/wallbreak_smoke.json",
-                warm_up_record_image(ASSET_DATA[19][4])
+                load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19][4])
             )
             image_sprite_sheet_stage_game_scene_wallstick = {}
             image_sprite_sheet_stage_game_scene_wallstick[0] =
             common_sprite_sheet_load(
                 "asset/game_scene/stage/alpha/texture/stage_obj/wallstick_ver0.json",
-                warm_up_record_image(ASSET_DATA[19][5])
+                load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19][5])
             )
             image_sprite_sheet_stage_game_scene_wallstick[1] =
             common_sprite_sheet_load(
                 "asset/game_scene/stage/alpha/texture/stage_obj/wallstick_ver1.json",
-                warm_up_record_image(ASSET_DATA[19][6])
+                load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19][6])
             )
         end,
         [2] = function()
@@ -321,42 +321,42 @@ function order_load_game_scene_stage_frames(load_order)
             image_sprite_sheet_VFX_game_scene_air_dash_shockwave =
             common_sprite_sheet_load(
                 "asset/game_scene/stage/alpha/texture/stage_VFX/air_dash_shockwave.json",
-                warm_up_record_image(ASSET_DATA[19]["air_dash_shockwave"])
+                load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19]["air_dash_shockwave"])
             )
                 -- smoke
             image_sprite_sheet_VFX_game_scene_dash_shot =
             common_sprite_sheet_load(
                 "asset/game_scene/stage/alpha/texture/stage_VFX/dash_shot.json",
-                warm_up_record_image(ASSET_DATA[19]["dash_shot"])
+                load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19]["dash_shot"])
             )
             image_sprite_sheet_VFX_game_scene_horizontal_shot =
             common_sprite_sheet_load(
                 "asset/game_scene/stage/alpha/texture/stage_VFX/horizontal_shot.json",
-                warm_up_record_image(ASSET_DATA[19]["horizontal_shot"])
+                load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19]["horizontal_shot"])
             )
             image_sprite_sheet_VFX_game_scene_land_blow =
             common_sprite_sheet_load(
                 "asset/game_scene/stage/alpha/texture/stage_VFX/land_blow.json",
-                warm_up_record_image(ASSET_DATA[19]["land_blow"])
+                load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19]["land_blow"])
             )
             image_sprite_sheet_VFX_game_scene_vertical_shot =
             common_sprite_sheet_load(
                 "asset/game_scene/stage/alpha/texture/stage_VFX/vertical_shot.json",
-                warm_up_record_image(ASSET_DATA[19]["vertical_shot"])
+                load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19]["vertical_shot"])
             )
                 -- spark
             image_sprite_sheet_VFX_game_scene_dcc_blow =
             common_sprite_sheet_load(
                 "asset/game_scene/stage/alpha/texture/stage_VFX/dcc_blow.json",
-                warm_up_record_image(ASSET_DATA[19]["dcc_blow"])
+                load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19]["dcc_blow"])
             )
         end,
         [3] = function()
             -- stage_images
-            image_stage_game_scene_ground = warm_up_record_image(ASSET_DATA[19][7])
-            image_stage_game_scene_stage_liner_fade_alpha = warm_up_record_image(ASSET_DATA[19][8])
-            image_stage_game_scene_stair = warm_up_record_image(ASSET_DATA[19][9])
-            image_stage_game_scene_tile_map = warm_up_record_image(ASSET_DATA[19][10])
+            image_stage_game_scene_ground = load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19][7])
+            image_stage_game_scene_stage_liner_fade_alpha = load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19][8])
+            image_stage_game_scene_stair = load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19][9])
+            image_stage_game_scene_tile_map = load_sys_warm_up_record_image(LOAD_SYS_ASSET_DATA[19][10])
         end,
         [4] = function()
             -- stage_sprite_batch
@@ -380,7 +380,7 @@ function order_load_game_scene_stage_frames(load_order)
     if this_function then this_function() end
 end
 function order_load_game_scene_stage_audio(load_order)
-    local STAGE_AUDIO_DATA = ASSET_DATA[18]
+    local STAGE_AUDIO_DATA = LOAD_SYS_ASSET_DATA[18]
     local switch =
     {
         [1] = function()

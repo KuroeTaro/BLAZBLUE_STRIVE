@@ -96,7 +96,7 @@ function thread_common.read_text(path)
 end
 -- 包一层贴图读取函数:读完贴图顺手把同目录、同名的 .json(序列帧数据)也读成字符串,存进 text_table
 --   key = 把传进来的路径的扩展名换成 .json,和主线程 common_sprite_sheet_load 里写的路径一致
---   json 在包里紧挨着同名贴图;主线程拿到 ASSET_DATA 时一并收进 FILE_TEXT_CACHE,
+--   json 在包里紧挨着同名贴图;主线程拿到 LOAD_SYS_ASSET_DATA 时一并收进 LOAD_SYS_FILE_TEXT_CACHE,
 --   之后 common_read_text 直接取,主线程加载时就不用自己读盘
 function thread_common.with_sibling_json(load_function,text_table)
     return function(path)
