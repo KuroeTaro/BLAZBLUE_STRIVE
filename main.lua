@@ -54,7 +54,7 @@ function love.load()
 	init_warm_up()
 	-- 所有可调配置都在 scenes/_scene_config 下,启动时一次性全部加载
 	require_all_in_folder("scenes/_scene_config")
-	init_input()
+	init_input_sys()
 	-- read save data
 	read_audio_volume_config()
 	read_game_duration()
@@ -100,7 +100,7 @@ function love.update()
 	debug_set_throw_clash()
 	debug_set_spawn_pos()
 	-- input
-	update_input()
+	update_input_sys()
 	if not DEBUG_PAUSE then
 		update_record_game_duration()
 		current_update_block()
