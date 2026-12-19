@@ -549,7 +549,7 @@ function unload_char_select_scene_all()
             _G[key] = nil -- 删除该变量
         end
     end
-    unrequire_prefix("scenes.char_select_scene.")
+    require_unload_by_prefix("scenes.char_select_scene.")
 end
 function preset_char_select_scene()
     init_point_linear_anim_with(

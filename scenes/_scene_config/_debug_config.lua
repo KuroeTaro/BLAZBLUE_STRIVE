@@ -1,5 +1,5 @@
 -- 调试开关 / 训练模式调试默认值
--- 启动时由 main.lua 的 love.load 调用 require_all_in_folder("scenes/_scene_config") 一次加载
+-- 启动时由 main.lua 的 love.load 调用 require_load_all_in_folder("scenes/_scene_config") 一次加载
 DEBUG_PAUSE = false
 DEBUG_PAUSE_STATE = "Released"
 DEBUG_JUMPING_BREAKPOINT_STATE = "Stop"

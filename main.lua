@@ -3,9 +3,9 @@ require("jit.opt").start("hotloop=1","hotexit=120")
 ---- include required modules
 require("advance_require_functions")
 require("draw_general_use_functions")
-require_all_in_folder("update_general_use_functions")
-require_all_in_folder("scenes/load_scene")
-require_all_init_load_function()
+require_load_all_in_folder("update_general_use_functions")
+require_load_all_in_folder("scenes/load_scene")
+require_init_load_function()
 -- int main()/mandatory entry point
 function love.run()
 	if love.load then love.load(love.arg.parseGameArguments(arg),arg) end
@@ -53,7 +53,7 @@ function love.load()
 	-- 启动时的暖机(见 update_general_use_functions/warm_up.lua)
 	init_warm_up()
 	-- 所有可调配置都在 scenes/_scene_config 下,启动时一次性全部加载
-	require_all_in_folder("scenes/_scene_config")
+	require_load_all_in_folder("scenes/_scene_config")
 	-- init_input_sys
 	init_input_sys()
 	-- read save data

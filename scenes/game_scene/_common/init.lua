@@ -272,7 +272,7 @@ function unload_game_scene_all()
             _G[key] = nil -- 删除该变量
         end
     end
-    unrequire_prefix("scenes.game_scene.")
+    require_unload_by_prefix("scenes.game_scene.")
 end
 function preset_game_scene_training()
     local char_LP = obj_char_game_scene_char_LP
