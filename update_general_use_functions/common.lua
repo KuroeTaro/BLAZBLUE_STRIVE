@@ -1,17 +1,3 @@
-function common_table_deepcopy(v)
-    if type(v) ~= "table" then
-        return v
-    end
-    local res = {}
-    for k,x in pairs(v) do
-        if type(x) == "table" then
-            res[k] = common_table_deepcopy(x)
-        else
-            res[k] = x
-        end
-    end
-    return res
-end
 function common_sprite_sheet_load(json_file,image)
     -- 读取 JSON 文件(加载时优先用预读好的文本,见 thread_load.lua 的 common_read_text)
     local file = common_read_text(json_file)
@@ -76,6 +62,27 @@ function common_particle_mesh_new(particle_count,mesh_usage)
         end
     end
     return love.graphics.newMesh(vertices,"triangles",usage)
+end
+function common_read_text(path)
+    local text = FILE_TEXT_CACHE[path]
+    if text == nil then
+        text = love.filesystem.read(path)
+    end
+    return text
+end
+function common_table_deepcopy(v)
+    if type(v) ~= "table" then
+        return v
+    end
+    local res = {}
+    for k,x in pairs(v) do
+        if type(x) == "table" then
+            res[k] = common_table_deepcopy(x)
+        else
+            res[k] = x
+        end
+    end
+    return res
 end
 function common_queue_new(length)
     local res = {}

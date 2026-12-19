@@ -104,28 +104,39 @@ function run_table_order_load()
         i = i + 1
     end
 end
--- 读文本:线程读过的直接取(见上面的 __text),没读过的照常在主线程读盘
-function common_read_text(path)
-    local text = FILE_TEXT_CACHE[path]
-    if text == nil then
-        text = love.filesystem.read(path)
-    end
-    return text
-end
 function init_order_load_table()
     THREAD_TABLE = {}
     THREAD_AMOUNT = 0
+    THREAD_MAX_RUNNING = 2
     THREAD_ONCE_TABLE = {}
+    THREAD_OBJECT_TABLE = {}
     ASSET_DATA = {}
     ORDER_LOAD_TABLE = {}
     CURRENT_ORDER_TABLE = {}
     ORDER_SIZE_TABLE = {}
 	LOAD_ONCE_TABLE = {}
     LOADING_FUNCTION_AMOUNT = 0
-    THREAD_OBJECT_TABLE = {}
     FILE_TEXT_CACHE = {}
     WARM_UP_QUEUE = {}
 	NEXT_UPDATE_BLOCK = nil
 	NEXT_DRAW_BLOCK = nil
     NEXT_PRESET = nil
+end
+function init_load_sys_table()
+    LOAD_SYS_THREAD_TABLE = {}
+    LOAD_SYS_THREAD_AMOUNT = 0
+    LOAD_SYS_THREAD_MAX_RUNNING = 2
+    LOAD_SYS_THREAD_ONCE_TABLE = {}
+    LOAD_SYS_THREAD_OBJECT_TABLE = {}
+    LOAD_SYS_ASSET_DATA = {}
+    LOAD_SYS_ORDER_LOAD_FUNCTION_NAME_TABLE = {}
+    LOAD_SYS_ORDER_LOAD_FUNCTION_PROCESS_TABLE = {}
+    LOAD_SYS_ORDER_LOAD_FUNCTION_SIZE_TABLE = {}
+	LOAD_SYS_ORDER_LOAD_FUNCTION_FINISH_TABLE = {}
+    LOAD_SYS_ORDER_LOAD_FUNCTION_TABLE_SIZE = 0
+    LOAD_SYS_FILE_TEXT_CACHE = {}
+    LOAD_SYS_WARM_UP_QUEUE = {}
+	LOAD_SYS_NEXT_UPDATE_BLOCK = nil
+	LOAD_SYS_NEXT_DRAW_BLOCK = nil
+    LOAD_SYS_NEXT_PRESET = nil
 end
