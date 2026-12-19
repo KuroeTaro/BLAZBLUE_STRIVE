@@ -1,9 +1,9 @@
 -- setup force hot compilation
 require("jit.opt").start("hotloop=1","hotexit=120")
 ---- include required modules
-require("advance_require_functions")
-require("draw_general_use_functions")
-require_load_all_in_folder("update_general_use_functions")
+require("_base_require")
+require_load_all_in_folder("_update_general_use_functions")
+require_load_all_in_folder("_draw_general_use_functions")
 require_load_all_in_folder("scenes/load_scene")
 require_init_load_function()
 -- int main()/mandatory entry point
@@ -60,7 +60,7 @@ function love.load()
 	read_game_duration()
 	read_audio_volume_config()
 	get_current_resolution()
-	modify_quit_game_reocrd()
+	modify_game_duration_quit()
 	-- init_load_sys
 	init_load_sys_mesh()
 	init_load_sys_table()
@@ -98,7 +98,7 @@ function love.update()
 	-- input
 	update_input_sys()
 	if not DEBUG_PAUSE then
-		update_record_game_duration()
+		update_game_duration()
 		CURRENT_UPDATE_BLOCK()
 	end
 	FPS = love.timer.getFPS()

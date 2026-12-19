@@ -1,1 +1,0 @@
-Get-ChildItem -Recurse -Filter *.png | ForEach-Object { .\texconv.exe -f BC7_UNORM -bc x -m 1 -nologo -o $_.DirectoryName -y $_.FullName }
