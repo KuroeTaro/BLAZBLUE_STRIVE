@@ -17,10 +17,10 @@ end
 function load_game_scene_common_texture()
     local width = love.graphics.getWidth()
     local height = love.graphics.getHeight()
-    DRAW_MAIN_CHARACTER_CANVAS = warm_up_record_canvas(width,height)
-    DRAW_CHARACTER_CANVAS = warm_up_record_canvas(width,height)
-    DRAW_SHADOW_CANVAS = warm_up_record_canvas(width,height)
-    DRAW_VFX_PARTICAL_3D_CANVAS = warm_up_record_canvas(width,height)
+    CANVAS_CHARACTER_MAIN = warm_up_record_canvas(width,height)
+    CANVAS_CHARACTER_PRE_COMP = warm_up_record_canvas(width,height)
+    CANVAS_CHARACTER_SHADOW = warm_up_record_canvas(width,height)
+    CANVAS_VFX_PARTICAL = warm_up_record_canvas(width,height)
 end
 function load_game_scene_common_config()
     load_game_scene_config_char_LP()
@@ -36,7 +36,7 @@ function load_game_scene_common_audio()
     audio_SFX_game_scene_common["annoucer_ease_in"]["audio"] = love.audio.newSource(
         ASSET_DATA[10]["annoucer_ease_in"],"static"
     )
-    update_SFX_VOLUME(audio_SFX_game_scene_common["annoucer_ease_in"])
+    update_audio_sfx_volume(audio_SFX_game_scene_common["annoucer_ease_in"])
     -- throw_tech_SFX
     audio_SFX_game_scene_common["common_risk_force_counter"] = {1}
     audio_SFX_game_scene_common["common_risk_force_counter"]["LCT"] = {0}
@@ -44,7 +44,7 @@ function load_game_scene_common_audio()
     audio_SFX_game_scene_common["common_risk_force_counter"]["audio"] = love.audio.newSource(
         ASSET_DATA[10]["common_risk_force_counter"],"static"
     )
-    update_SFX_VOLUME(audio_SFX_game_scene_common["common_risk_force_counter"])
+    update_audio_sfx_volume(audio_SFX_game_scene_common["common_risk_force_counter"])
     -- throw_tech_SFX
     audio_SFX_game_scene_common["common_throw_tech"] = {1}
     audio_SFX_game_scene_common["common_throw_tech"]["LCT"] = {0}
@@ -52,7 +52,7 @@ function load_game_scene_common_audio()
     audio_SFX_game_scene_common["common_throw_tech"]["audio"] = love.audio.newSource(
         ASSET_DATA[10]["common_throw_tech"],"static"
     )
-    update_SFX_VOLUME(audio_SFX_game_scene_common["common_throw_tech"])
+    update_audio_sfx_volume(audio_SFX_game_scene_common["common_throw_tech"])
 end
 function load_game_scene_common_shader(i)
     local switch = {
@@ -64,7 +64,7 @@ function load_game_scene_common_shader(i)
         [2] = function() shader_game_scene_radial_blur = warm_up_record_shader(
             "shaders/radial_blur.glsl","alpha","texture"
         ) end,
-        -- 角色阴影:把 DRAW_CHARACTER_CANVAS 画进 DRAW_SHADOW_CANVAS
+        -- 角色阴影:把 CANVAS_CHARACTER_PRE_COMP 画进 CANVAS_CHARACTER_SHADOW
         [3] = function() shader_game_scene_shadow_radial_blur = warm_up_record_shader(
             "shaders/shadow_radial_blur.glsl","alpha","texture"
         ) end,
@@ -72,7 +72,7 @@ function load_game_scene_common_shader(i)
         [4] = function() shader_game_scene_brightness_contrast = warm_up_record_shader(
             "shaders/brightness_contrast.glsl","alpha","sprite_batch"
         ) end,
-        -- counter 粒子:全屏 rectangle 画进 DRAW_VFX_PARTICAL_3D_CANVAS
+        -- counter 粒子:全屏 rectangle 画进 CANVAS_VFX_PARTICAL
         [5] = function() shader_game_scene_counter_partical_3d = warm_up_record_shader(
             "shaders/counter_partical_3d.glsl","alpha","rectangle"
         ) end,

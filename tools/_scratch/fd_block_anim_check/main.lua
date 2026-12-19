@@ -29,8 +29,8 @@ local function install_stubs()
     collision_test_char_on_ground = function() return false end
     insert_VFX_game_scene_char_FD_block = function() return end
     insert_VFX_game_scene_stage_smoke_horizontal_shot = function() return end
-    play_obj_audio = function() end
-    stop_obj_audio = function() end
+    play_audio_obj = function() end
+    stop_audio_obj = function() end
     INPUT_SYS_COMMAND_TABLE = {
         "up","down","left","right",
         "P","S","H","K",

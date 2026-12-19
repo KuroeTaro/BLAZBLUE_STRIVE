@@ -51,7 +51,7 @@ end
 love.graphics.newSpriteBatch = function() return { clear = function() end, add = function() end, draw = function() end } end
 love.graphics.newMesh = function() return {} end
 _G.common_particle_mesh_new = function(n) return { n = n } end
-_G.OVERDRIVE_BADGE_PARTICAL_CONFIG = { particle_count = 8 }
+_G.GAME_SCENE_OVERDRIVE_BADGE_PARTICAL_CONFIG = { particle_count = 8 }
 local json_seen = {}
 _G.common_sprite_sheet_load = function(json_path, image)
     assert(image ~= nil, "image 为 nil (ASSET_DATA key 不匹配): " .. tostring(json_path))

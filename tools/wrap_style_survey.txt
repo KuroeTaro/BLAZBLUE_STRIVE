@@ -27,11 +27,11 @@ endswith '{'           delta=+4     323 次
         |    local cood_res = {
         |        scale*(x - camera_x) + draw_resolution_correction(800),
        main.lua:242
-        |    COLLSION_CONER_IN_STATE = {
+        |    GAME_SCENE_COLLSION_CONER_IN_STATE = {
         |        ["block"] = true,
        scenes/char_select_scene/common_functions.lua:3
         |    local side_table_char_pos = {
-        |        ["L"] = LEFT_CHAR_SELECT_CHAR_POSITION,["R"] = RIGHT_CHAR_SELECT_CHAR_POSITION
+        |        ["L"] = CHAR_SELECT_SCENE_LEFT_CHAR_POSITION,["R"] = CHAR_SELECT_SCENE_RIGHT_CHAR_POSITION
 
 endswith '='           delta=+0     278 次
        scenes/char_select_scene/load_function.lua:33
@@ -49,10 +49,10 @@ endswith '{'           delta=+0      29 次
         |    -- local draw_capsule = {
         |    --     obj_char["x"] + obj_char["pushbox"][1]*obj_char[5],
        main.lua:148
-        |	GAME_SPEED_APPLY_FIELD_NAME_TABLE = {
+        |	GAME_SCENE_GAME_SPEED_APPLY_FIELD_NAME_TABLE = {
         |		"0","game_speed","game_speed_subframe",
        main.lua:171
-        |	DISCLAIMER_AND_LOGOS_POSITION = {
+        |	DISCLAIMER_AND_LOGOS_SCENE_POSITION = {
         |		{175,125},
 
 endswith ','           delta=+4      26 次
@@ -105,7 +105,7 @@ endswith ' and'        delta=+0       9 次
         |    audio_UI_SFX_load_scene_general_loading["audio"]:isPlaying() == false and
        scenes/load_scene/main_blocks.lua:22
         |    audio_UI_SFX_load_scene_general_loading["audio"]:isPlaying() == false and
-        |    LOADING_AUDIO_PLAYED_ONCE == false then
+        |    LOAD_SCENE_AUDIO_PLAYED_ONCE == false then
        scenes/load_scene/main_blocks.lua:34
         |    if audio_UI_SFX_load_scene_general_start_load["audio"]:isPlaying() == false and
         |    SCENE_TIMER >= 5 then

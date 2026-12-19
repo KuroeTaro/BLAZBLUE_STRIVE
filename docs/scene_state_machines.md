@@ -13,7 +13,7 @@
 - `NEXT_UPDATE_BLOCK` / `NEXT_DRAW_BLOCK` / `NEXT_PRESET` —— 目标场景的入口/出场函数指针, 由 `load_<场景>_prep()` 预置。
 - `SCENE_TIMER` —— 全局帧计数, 每个子块退出时清零(场景时钟)。
 - `load_scene` 不是「一关」, 而是**每次切场景都经过的全屏加载过渡**。
-- 跨场景全局携带: `GAME_MODE`(0 训练 /1 本地 /2 联机)、`OPTION_ID`、`PLAYER_NUMBER`、`CHAR_SELECT_LR["L"/"R"]`、`CONTROL_METHOD["L"/"R"]`。
+- 跨场景全局携带: `GAME_MODE`(0 训练 /1 本地 /2 联机)、`START_SCENE_OPTION_ID`、`PLAYER_NUMBER`、`CHAR_SELECT_LR["L"/"R"]`、`CONTROL_METHOD["L"/"R"]`。
 
 ### 场景切换标准三连(每个场景退出时都调用)
 1. `load_<下一场景>_prep()` —— 懒加载下一场景模块, 预置 `NEXT_*`, 并**开线程后台加载资源**;
@@ -47,7 +47,7 @@ graph TD
 | 场景 | 入口(update block) | 出口条件 | 出口动作 |
 |---|---|---|---|
 | disclaimer_and_logos | `update_disclaimer_and_logos_scene_main` | 状态机 `state == "end"` | → `load_start_scene_prep()` |
-| start_scene | `update_start_scene_ease_in` | ease_out SFX 结束, 按 `OPTION_ID` | `[0]`训练(`PLAYER_NUMBER=1`)、`[1]`2P(`PLAYER_NUMBER=2`)→`GAME_MODE` → char_select; `[4]`退出 |
+| start_scene | `update_start_scene_ease_in` | ease_out SFX 结束, 按 `START_SCENE_OPTION_ID` | `[0]`训练(`PLAYER_NUMBER=1`)、`[1]`2P(`PLAYER_NUMBER=2`)→`GAME_MODE` → char_select; `[4]`退出 |
 | char_select | `update_char_select_scene_ease_in_0f_36f` | 双方 `select_state=="locked"` | → `load_game_scene_prep()` |
 | game_scene | 按 `GAME_MODE`: 训练/本地/联机各自 `*_before_ease_in` | **未实现** | — |
 | load_scene | 4 个子块链(见下) | ease-out 完 | `NEXT_PRESET()` 提交切换 |

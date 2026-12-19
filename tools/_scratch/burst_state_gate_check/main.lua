@@ -30,7 +30,7 @@ local function install_stubs()
     init_character_anim_with = function() end
     init_character_anim_without = function() end
     character_animator = function() end
-    update_SFX_VOLUME = function() end
+    update_audio_sfx_volume = function() end
     load_game_scene_anim_char_common_burst_burst = function() return "anim_burst" end
     load_game_scene_anim_char_TRM_5_stand_idle = function() return "anim_idle" end
     load_game_scene_anim_char_TRM_7_8_9_jump_air = function() return "anim_jump" end

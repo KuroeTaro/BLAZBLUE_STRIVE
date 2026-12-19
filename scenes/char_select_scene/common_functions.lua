@@ -1,10 +1,10 @@
 function common_char_select_scene_reset_char_text_ease_out(obj_char,obj_text,obj_icon_cover,input_id)
     local id = CHAR_SELECT_LR[input_id]
     local side_table_char_pos = {
-        ["L"] = LEFT_CHAR_SELECT_CHAR_POSITION,["R"] = RIGHT_CHAR_SELECT_CHAR_POSITION
+        ["L"] = CHAR_SELECT_SCENE_LEFT_CHAR_POSITION,["R"] = CHAR_SELECT_SCENE_RIGHT_CHAR_POSITION
     }
     local side_table_text_pos = {
-        ["L"] = LEFT_CHAR_SELECT_TEXT_POSITION,["R"] = RIGHT_CHAR_SELECT_TEXT_POSITION
+        ["L"] = CHAR_SELECT_SCENE_LEFT_TEXT_POSITION,["R"] = CHAR_SELECT_SCENE_RIGHT_TEXT_POSITION
     }
     obj_char[1] = side_table_char_pos[input_id][id][1] - 60
     obj_char[2] = side_table_char_pos[input_id][id][2]
@@ -20,10 +20,10 @@ end
 function common_char_select_scene_reset_char_text_ease_in(obj_char,obj_text,obj_icon_cover,input_id)
     local id = CHAR_SELECT_LR[input_id]
     local side_table_char_pos = {
-        ["L"] = LEFT_CHAR_SELECT_CHAR_POSITION,["R"] = RIGHT_CHAR_SELECT_CHAR_POSITION
+        ["L"] = CHAR_SELECT_SCENE_LEFT_CHAR_POSITION,["R"] = CHAR_SELECT_SCENE_RIGHT_CHAR_POSITION
     }
     local side_table_text_pos = {
-        ["L"] = LEFT_CHAR_SELECT_TEXT_POSITION,["R"] = RIGHT_CHAR_SELECT_TEXT_POSITION
+        ["L"] = CHAR_SELECT_SCENE_LEFT_TEXT_POSITION,["R"] = CHAR_SELECT_SCENE_RIGHT_TEXT_POSITION
     }
     obj_char[1] = side_table_char_pos[input_id][id][1]
     obj_char[2] = side_table_char_pos[input_id][id][2]
@@ -31,8 +31,8 @@ function common_char_select_scene_reset_char_text_ease_in(obj_char,obj_text,obj_
     obj_text[1] = side_table_text_pos[input_id][id][1]
     obj_text[2] = side_table_text_pos[input_id][id][2]
     obj_text[7] = side_table_text_pos[input_id][id][3]
-    obj_icon_cover[1] = ICON_COVER_POSITION[id][1]
-    obj_icon_cover[2] = ICON_COVER_POSITION[id][2]
+    obj_icon_cover[1] = CHAR_SELECT_SCENE_ICON_COVER_POSITION[id][1]
+    obj_icon_cover[2] = CHAR_SELECT_SCENE_ICON_COVER_POSITION[id][2]
     obj_icon_cover[8] = id
     obj_icon_cover[4] = 0
     init_point_linear_anim_with(

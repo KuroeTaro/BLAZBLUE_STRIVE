@@ -54,7 +54,7 @@ local function install_stubs()
     insert_VFX_game_scene_char_burst_front = function() end
     insert_projectile_game_scene_char_common_burst_shockwave = function() end
     insert_VFX_game_scene_char_burst_back = function() end
-    play_obj_audio = function() end
+    play_audio_obj = function() end
     init_point_linear_anim_without = function() end
     init_frame_anim_without = function() end
 end

@@ -25,9 +25,9 @@ function update_load_scene_ease_in()
     )
     if audio_UI_SFX_load_scene_general_start_load["audio"]:isPlaying() == false and
     audio_UI_SFX_load_scene_general_loading["audio"]:isPlaying() == false and
-    LOADING_AUDIO_PLAYED_ONCE == false then
-        play_obj_audio(audio_UI_SFX_load_scene_general_loading)
-        LOADING_AUDIO_PLAYED_ONCE = true
+    LOAD_SCENE_AUDIO_PLAYED_ONCE == false then
+        play_audio_obj(audio_UI_SFX_load_scene_general_loading)
+        LOAD_SCENE_AUDIO_PLAYED_ONCE = true
     end
     -- 场景出口
     -- SCENE_TIMER >= 7 是为了使得audio_UI_SFX_load_scene_start_load正常播放完
@@ -39,9 +39,9 @@ function update_load_scene_ease_in()
         SCENE_TIMER = 0
         -- 改变audio
         if audio_UI_SFX_load_scene_general_loading["audio"]:isPlaying() == false and
-        LOADING_AUDIO_PLAYED_ONCE == false then
-            play_obj_audio(audio_UI_SFX_load_scene_general_loading)
-            LOADING_AUDIO_PLAYED_ONCE = true
+        LOAD_SCENE_AUDIO_PLAYED_ONCE == false then
+            play_audio_obj(audio_UI_SFX_load_scene_general_loading)
+            LOAD_SCENE_AUDIO_PLAYED_ONCE = true
         end
         -- 初始化update所需要的动画机  obj对应的FCT设为0
         init_frame_anim_with(
@@ -70,7 +70,7 @@ function update_load_scene_general()
         SCENE_TIMER = 0
         -- 改变audio
         love.audio.stop()
-        play_obj_audio(audio_UI_SFX_load_scene_general_end_load)
+        play_audio_obj(audio_UI_SFX_load_scene_general_end_load)
         -- load_scene的AE文件为准进行直接修改
         obj_UI_load_scene_type_in_mark[4] = 0
         -- 初始化update所需要的动画机  obj对应的FCT设为0
@@ -147,7 +147,7 @@ function load_scene_prep_routine()
     init_load_scene_audio()
     -- 将SCENE_TIMER设为 0   所有obj的当前数据（ 场景时间 = 20 动画时间 = 0）load_scene的AE文件为准进行直接修改
     SCENE_TIMER = 0
-    LOADING_AUDIO_PLAYED_ONCE = false
+    LOAD_SCENE_AUDIO_PLAYED_ONCE = false
     obj_UI_load_scene_dabo_trig[4] = 1
     -- 初始化ease_in所需要的动画机  obj对应的FCT设为0
     ---------------------------------------------------------------------------------
@@ -164,7 +164,7 @@ function load_scene_prep_routine()
     init_frame_anim_with(
         obj_UI_load_scene_loading_text,anim_UI_frame_load_scene_loading_text_ease_in_opacity
     )
-    play_obj_audio(audio_UI_SFX_load_scene_general_start_load)
+    play_audio_obj(audio_UI_SFX_load_scene_general_start_load)
     -- 下一个场景为 update_load_scene_ease_in
     current_update_block = update_load_scene_ease_in
     current_draw_block = draw_load_scene_general

@@ -128,24 +128,24 @@ function insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(hit_side_obj
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_counter_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_counter_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             elseif not hurt_side_block_bool then
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             elseif hurt_side_block_bool then
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_block_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_block_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             end
             -- common_hurt_function
             common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
@@ -243,7 +243,7 @@ function load_game_scene_anim_char_TRM_5H_at_the_ready_projectile_main(
         -- draw_correction
         obj_projectile[8] = 0
         -- play_SFX
-        play_obj_audio(obj_projectile["hit_whiff_SFX"])
+        play_audio_obj(obj_projectile["hit_whiff_SFX"])
     end
     res[1] = function()
         -- state
@@ -853,9 +853,9 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
             -- insert_VFX
             obj_projectile["hit_VFX_insert_function"]()
             -- play_SFX
-            play_obj_audio(obj_projectile["hit_SFX"])
-            stop_obj_audio(obj_projectile["hit_whiff_SFX"])
-            stop_obj_audio(obj_projectile["ground_bounce_SFX"])
+            play_audio_obj(obj_projectile["hit_SFX"])
+            stop_audio_obj(obj_projectile["hit_whiff_SFX"])
+            stop_audio_obj(obj_projectile["ground_bounce_SFX"])
             -- gravity_update_function
             obj_projectile["gravity"] = 0
             -- animation
@@ -932,7 +932,7 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
                     obj_projectile["sprite_sheet"] = "6SP_P_curse_ball_blast_projectile"
                     obj_projectile["hitbox_table"] = {}
                     obj_projectile["projectile_active"] = false
-                    stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                    stop_audio_obj(obj_projectile["hit_whiff_SFX"])
                     obj_projectile["gravity"] = 0
                     obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_P_projectile_blast(
                         hit_side_obj_char,hurt_side_obj_char,obj_projectile
@@ -973,7 +973,7 @@ function insert_projectile_game_scene_char_TRM_6SP_P(hit_side_obj_char,hurt_side
                 if obj_projectile["y"] > -25 then
                     obj_projectile["y"] = -25
                     obj_projectile["velocity"] = {obj_projectile["sx"]*60,-62.5}
-                    play_obj_audio(obj_projectile["ground_bounce_SFX"])
+                    play_audio_obj(obj_projectile["ground_bounce_SFX"])
                 end
             end,
             ["blast"] = function()
@@ -1152,8 +1152,8 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
         -- collision
         projectile["hurtbox_table"] = {}
         -- play_SFX
-        play_obj_audio(projectile["ease_out_SFX"])
-        stop_obj_audio(projectile["ease_in_SFX"])
+        play_audio_obj(projectile["ease_out_SFX"])
+        stop_audio_obj(projectile["ease_in_SFX"])
     end
     -- common
     obj_projectile["type"] = "projectile"
@@ -1179,8 +1179,8 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
         obj_projectile["projectile_clash_box_table"] = {}
         obj_projectile["projectile_active"] = false
         -- play_SFX
-        play_obj_audio(obj_projectile["ease_out_SFX"])
-        stop_obj_audio(obj_projectile["ease_in_SFX"])
+        play_audio_obj(obj_projectile["ease_out_SFX"])
+        stop_audio_obj(obj_projectile["ease_in_SFX"])
         -- animation
         obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_K_projectile_hurt(
             active_op_side_obj_char,passive_op_side_obj_char,obj_projectile
@@ -1255,8 +1255,8 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
             -- shot_sys_scapegoat
             active_op_side_obj_char["shot_sys_scapegoat_exist"] = false
             -- play_SFX
-            play_obj_audio(obj_projectile["ease_out_SFX"])
-            stop_obj_audio(obj_projectile["ease_in_SFX"])
+            play_audio_obj(obj_projectile["ease_out_SFX"])
+            stop_audio_obj(obj_projectile["ease_in_SFX"])
         end
     end
     -- animation
@@ -1756,8 +1756,8 @@ function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_si
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_counter_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_counter_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             elseif not hurt_side_block_bool then
                 -- insert_VFX
                 insert_VFX_game_scene_char_blast_special_projectile(hit_side_obj_char,hurt_side_obj_char)
@@ -1765,16 +1765,16 @@ function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_si
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             elseif hurt_side_block_bool then
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_4SP_S_H_at_the_steady_projectile_hit_blast(
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_block_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_block_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             end
             -- common_hurt_function
             common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
@@ -1873,7 +1873,7 @@ function load_game_scene_anim_char_TRM_4SP_S_H_at_the_steady_projectile_main(
         -- draw_correction
         obj_projectile[8] = 0
         -- play_SFX
-        play_obj_audio(obj_projectile["hit_whiff_SFX"])
+        play_audio_obj(obj_projectile["hit_whiff_SFX"])
     end
     res[1] = function()
         -- state
@@ -2676,24 +2676,24 @@ function insert_projectile_game_scene_char_TRM_5UA_shoot_loop(hit_side_obj_char,
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_counter_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_counter_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             elseif not hurt_side_block_bool then
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             elseif hurt_side_block_bool then
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_block_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_block_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             end
             -- common_hurt_function
             common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
@@ -2791,7 +2791,7 @@ function load_game_scene_anim_char_TRM_5UA_shoot_loop_projectile_main(
         -- draw_correction
         obj_projectile[8] = 0
         -- play_SFX
-        play_obj_audio(obj_projectile["hit_whiff_SFX"])
+        play_audio_obj(obj_projectile["hit_whiff_SFX"])
     end
     res[1] = function()
         -- state
@@ -3472,24 +3472,24 @@ function insert_projectile_game_scene_char_TRM_5UA_last_blast_loop(hit_side_obj_
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_counter_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_counter_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             elseif not hurt_side_block_bool then
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             elseif hurt_side_block_bool then
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_block_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_block_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             end
             -- common_hurt_function
             common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
@@ -3587,7 +3587,7 @@ function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_main(
         -- draw_correction
         obj_projectile[8] = 0
         -- play_SFX
-        play_obj_audio(obj_projectile["hit_whiff_SFX"])
+        play_audio_obj(obj_projectile["hit_whiff_SFX"])
     end
     res[1] = function()
         -- state
@@ -4268,24 +4268,24 @@ function insert_projectile_game_scene_char_TRM_5UA_last_explosion_loop(hit_side_
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_counter_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_counter_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             elseif not hurt_side_block_bool then
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             elseif hurt_side_block_bool then
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_block_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_block_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             end
             -- common_hurt_function
             common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
@@ -4383,7 +4383,7 @@ function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_main(
         -- draw_correction
         obj_projectile[8] = 0
         -- play_SFX
-        play_obj_audio(obj_projectile["hit_whiff_SFX"])
+        play_audio_obj(obj_projectile["hit_whiff_SFX"])
     end
     res[1] = function()
         -- state

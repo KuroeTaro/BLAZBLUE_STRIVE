@@ -56,22 +56,20 @@ function love.load()
 	require_all_in_folder("scenes/_scene_config")
 	init_input()
 	-- read save data
-	read_volume_config()
+	read_audio_volume_config()
 	read_game_duration()
 	get_current_resolution()
 	modify_quit_game_reocrd()
-	JSON = require("dkjson")
 	-- load_scene
 	THREAD_TABLE = {}
 	THREAD_AMOUNT = 0
 	THREAD_ONCE_TABLE = {}
 	ASSET_DATA = {}
-	LOAD_FUNCTION_TABLE = {}
-	LOAD_ORDER_TABLE = {}
+	ORDER_LOAD_TABLE = {}
 	ORDER_SIZE_TABLE = {}
 	LOAD_ONCE_TABLE = {}
 	LOADING_FUNCTION_AMOUNT = 0
-	LOADING_AUDIO_PLAYED_ONCE = false
+	LOAD_SCENE_AUDIO_PLAYED_ONCE = false
 	-- 函数名字符串,由 load_scene 从 _G 取(disclaimer 的 prep 也会再设一次)
 	NEXT_UPDATE_BLOCK = "update_disclaimer_and_logos_scene_main"
 	NEXT_DRAW_BLOCK = "draw_disclaimer_and_logos_scene_main"
@@ -86,7 +84,7 @@ end
 function love.update()
 	-- http://127.0.0.1:8000
 	require("lovebird").update()
-	set_nuGC(0.001,10,true)
+	set_nuGC(0.001,32,true)
 	-- trainning_mode_debug_low_ver
 	-- change_later
 	debug_set_pause()

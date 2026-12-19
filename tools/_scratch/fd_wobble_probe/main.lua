@@ -45,7 +45,7 @@ function love.load()
     end
     test_input_sys_press_or_hold = function() return false end
 
-    local config = FD_BLOCK_VFX_CONFIG
+    local config = GAME_SCENE_FD_BLOCK_VFX_CONFIG
     local char = {["player_side"] = "L", ["x"] = 0, ["y"] = 0, [3] = 0, [5] = 1, [6] = 1,
         ["height"] = "stand", ["state"] = "active_FD_block",
         ["VFX_hit_front_table"] = {}, ["VFX_hit_back_table"] = {}}

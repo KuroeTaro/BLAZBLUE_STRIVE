@@ -37,7 +37,7 @@ local function savePng(data, name)
     if f then f:write(fd:getString()); f:close() end
 end
 
--- 与 _VFX.lua / OVERDRIVE_BADGE_ANIM 一致的近似包络(只用于观察)
+-- 与 _VFX.lua / GAME_SCENE_OVERDRIVE_BADGE_ANIM 一致的近似包络(只用于观察)
 local ALPHA = { 0.000, 0.105, 0.246, 0.344, 0.403, 0.448, 0.471, 0.478,
                 0.662, 0.863, 0.940, 1.000, 1.000, 0.926, 0.116, 0.013 }
 local AKEYS = { 0, 1, 4, 8, 13, 18, 25, 28, 29, 31, 33, 38, 57, 59, 67, 69 }
@@ -110,10 +110,10 @@ function love.load()
         local ok, err = pcall(loadfile(REPO .. "/" .. rel))
         log(string.format("load %-46s %s %s", rel, ok and "OK" or "FAIL", ok and "" or tostring(err)))
     end
-    DRAW_VFX_PARTICAL_3D_CANVAS = love.graphics.newCanvas(W, H)
+    CANVAS_VFX_PARTICAL = love.graphics.newCanvas(W, H)
     obj_stage_game_scene_camera = { 0, -365, -800 }
 
-    local cfg = OVERDRIVE_BADGE_PARTICAL_CONFIG
+    local cfg = GAME_SCENE_OVERDRIVE_BADGE_PARTICAL_CONFIG
     log(string.format("cfg charge: brightness=%s r_start=%s r_end=%s w_start=%s w_end=%s soft=%s",
         tostring(cfg.charge_brightness), tostring(cfg.charge_radius_start),
         tostring(cfg.charge_radius_end), tostring(cfg.charge_width_start),

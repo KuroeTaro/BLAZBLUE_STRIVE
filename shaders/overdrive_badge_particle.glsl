@@ -14,7 +14,7 @@
 //     phase = 1 爆发段(28 帧起):从随机内半径向外炸开
 //
 // 尺寸 / 转速 / 拖尾长度 / 收束范围都由 _overdrive_badge_partical_config.lua 的
-// OVERDRIVE_BADGE_PARTICAL_CONFIG 通过 uniform 控制,这里不再写死。
+// GAME_SCENE_OVERDRIVE_BADGE_PARTICAL_CONFIG 通过 uniform 控制,这里不再写死。
 
 extern float time;
 extern float opacity;

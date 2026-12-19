@@ -898,7 +898,7 @@ function insert_VFX_game_scene_char_TRM_6SP_P_arua(hit_side_obj_char,hurt_side_o
                     -- 结束:停止发射,等已有粒子自然死亡(最多一个 life)
                     obj_VFX["state"] = "end"
                     obj_VFX["emitting"] = false
-                    play_obj_audio(hit_side_move_SFX_table["6SP_P_curse_end"])
+                    play_audio_obj(hit_side_move_SFX_table["6SP_P_curse_end"])
                 end
                 if hurt_side_obj_char["state"] == "wallbreak_hurt" then
                     obj_VFX[4] = 0

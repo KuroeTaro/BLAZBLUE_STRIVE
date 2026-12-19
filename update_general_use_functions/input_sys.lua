@@ -149,7 +149,7 @@ function update_try_joystick_reconnect_offline()
     update_try_joystick_reconnect_iterate("R")
 end
 function update_try_joystick_reconnect_online()
-    update_try_joystick_reconnect_iterate(NETWORK_LOCAL_SIDE)
+    update_try_joystick_reconnect_iterate(GAME_SCENE_NETWORK_MODE_LOCAL_SIDE)
 end
 --加载手柄
 function update_controller()
@@ -157,11 +157,11 @@ function update_controller()
     if GAME_MODE == 2 then
         -- 如果掉线 尝试控制器重连
         update_try_joystick_reconnect_online()
-        INPUT_SYS_CURRENT_CONTROLLER[NETWORK_OTHER_SIDE] = {"network",ROLLBACK_INPUT_TABLE}
+        INPUT_SYS_CURRENT_CONTROLLER[GAME_SCENE_NETWORK_MODE_OTHER_SIDE] = {"network",GAME_SCENE_NETWORK_MODE_ROLLBACK_INPUT_TABLE}
         -- 检测键盘的按键 如果有键盘按键按下则设定键盘为本侧控制器
-        update_try_keyboard_assign(NETWORK_LOCAL_SIDE)
+        update_try_keyboard_assign(GAME_SCENE_NETWORK_MODE_LOCAL_SIDE)
         -- 检查手柄的按键 如果有手柄按键按下则设定手柄为本侧控制器
-        update_try_joystick_assign_iterate(NETWORK_LOCAL_SIDE)
+        update_try_joystick_assign_iterate(GAME_SCENE_NETWORK_MODE_LOCAL_SIDE)
     else
         -- 如果掉线 尝试控制器重连
         update_try_joystick_reconnect_offline()

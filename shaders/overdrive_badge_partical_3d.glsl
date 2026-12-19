@@ -115,7 +115,7 @@ void add_charge_shockwave(float d, float frame, inout vec3 accum) {
 }
 
 // 冲击波:主环向外扩散,内侧拖一条更细的回波
-// 环的厚度/半径/亮度由 OVERDRIVE_BADGE_PARTICAL_CONFIG 控制
+// 环的厚度/半径/亮度由 GAME_SCENE_OVERDRIVE_BADGE_PARTICAL_CONFIG 控制
 void add_shockwave(vec2 g, float frame, inout vec3 accum) {
     float t = frame - BURST_START;
     if (t < 0.0 || t > SHOCKWAVE_END) {

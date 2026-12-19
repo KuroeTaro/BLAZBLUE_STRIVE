@@ -3,7 +3,7 @@
 // 和 RC_shockwave 的序列帧不同,这里完全逐像素求值、不需要任何贴图:
 //   主环向外扩散 + 内侧一条更细的回波 + 起手瞬间的中心闪光,
 //   环的半径/厚度/亮度、回波、闪光、淡出曲线全部由
-//   BURST_SHOCKWAVE_PROJECTILE_CONFIG 送进来。
+//   GAME_SCENE_BURST_SHOCKWAVE_PROJECTILE_CONFIG 送进来。
 //
 // 坐标约定与 draw_3d_point_to_2D 一致:
 //     g = screen_coords / (resolution.x / 1600.0)  -> 1600x900 设计坐标

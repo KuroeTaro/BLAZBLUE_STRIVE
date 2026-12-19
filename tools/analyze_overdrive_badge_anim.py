@@ -5,7 +5,7 @@
 背景:
     TRM_overdrive_badge 已经改成单张 TRM_overdrive_badge_static (1000x1000,
     等于原序列第 40 帧)。原本烘焙在序列图里的缩放与透明度必须由
-    scenes/_scene_config/_overdrive_badge_anim.lua 的 OVERDRIVE_BADGE_ANIM 在运行时重建,
+    scenes/_scene_config/_overdrive_badge_anim.lua 的 GAME_SCENE_OVERDRIVE_BADGE_ANIM 在运行时重建,
     这个脚本就是那张表的数据来源。
 
 原理:

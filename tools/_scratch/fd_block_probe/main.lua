@@ -116,7 +116,7 @@ function love.load()
     stance_vfx["update"]()
     log("离开 FD 后 state = " .. tostring(stance_vfx["state"]) .. "(应为 ease_out)")
     local fade = {}
-    for i = 1, FD_BLOCK_VFX_CONFIG.ease_out_frame do
+    for i = 1, GAME_SCENE_FD_BLOCK_VFX_CONFIG.ease_out_frame do
         stance_vfx["update"]()
         fade[#fade + 1] = string.format("%.2f", stance_vfx["opacity"])
     end
@@ -142,7 +142,7 @@ function love.load()
         for k = 0,7 do
             quads[k] = love.graphics.newQuad(k*qw,0,qw,block_img:getHeight(),block_img:getDimensions())
         end
-        local config = FD_BLOCK_VFX_CONFIG
+        local config = GAME_SCENE_FD_BLOCK_VFX_CONFIG
         local frame_time = {0,12,14,17,20,23,27,31} -- 原 block_FD 贴图的 8 帧时间
         local function frameAt(age)
             local idx = 1

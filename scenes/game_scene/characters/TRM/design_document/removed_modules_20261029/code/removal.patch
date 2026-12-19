@@ -457,7 +457,7 @@ index b923e5e..51f2998 100644
 -        common_game_scene_hit_load_camera_shake_anim(0.25,15)
 -        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
 -        -- visual_front
--        CHARACTER_VISUAL_FRONT = hit_side
+-        GAME_SCENE_CHARACTER_VISUAL_FRONT = hit_side
 -    end
 -    res[4] = function()
 -        -- draw_correction
@@ -478,7 +478,7 @@ index b923e5e..51f2998 100644
 -        -- draw_correction
 -        hit_side_obj_char[8] = 3
 -        -- play_SFX
--        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+-        play_audio_obj(hit_side_obj_char["hit_whiff_SFX"])
 -    end
 -    res[12] = function()
 -        -- state
@@ -715,7 +715,7 @@ index b923e5e..51f2998 100644
 -        common_game_scene_hit_load_camera_shake_anim(0.25,15)
 -        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
 -        -- visual_front
--        CHARACTER_VISUAL_FRONT = hit_side
+-        GAME_SCENE_CHARACTER_VISUAL_FRONT = hit_side
 -    end
 -    res[1] = function()
 -        -- draw_correction
@@ -738,7 +738,7 @@ index b923e5e..51f2998 100644
 -        -- insert_VFX
 -        insert_VFX_game_scene_char_TRM_5P_move(hit_side_obj_char)
 -        -- play_SFX
--        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+-        play_audio_obj(hit_side_obj_char["hit_whiff_SFX"])
 -    end
 -    res[5] = function()
 -        -- draw_correction
@@ -940,7 +940,7 @@ index b923e5e..51f2998 100644
 -        common_game_scene_hit_load_camera_shake_anim(0.25,15)
 -        hit_side_obj_char["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
 -        -- visual_front
--        CHARACTER_VISUAL_FRONT = hit_side
+-        GAME_SCENE_CHARACTER_VISUAL_FRONT = hit_side
 -    end
 -    res[1] = function()
 -        -- draw_correction
@@ -963,7 +963,7 @@ index b923e5e..51f2998 100644
 -        -- insert_VFX
 -        insert_VFX_game_scene_char_TRM_5P_move(hit_side_obj_char)
 -        -- play_SFX
--        play_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+-        play_audio_obj(hit_side_obj_char["hit_whiff_SFX"])
 -    end
 -    res[5] = function()
 -        -- draw_correction
@@ -1089,7 +1089,7 @@ index b923e5e..51f2998 100644
 -        hit_side_obj_char[8] = 0
 -        hit_side_obj_char["anchor_pos"] = anchor_pos
 -        -- visual_front
--        CHARACTER_VISUAL_FRONT = hit_side
+-        GAME_SCENE_CHARACTER_VISUAL_FRONT = hit_side
 -    end
 -    res[4] = function()
 -        -- draw_correction
@@ -1213,7 +1213,7 @@ index b923e5e..51f2998 100644
 -        hit_side_obj_char[8] = 0
 -        hit_side_obj_char["anchor_pos"] = {370,330}
 -        -- visual_front
--        CHARACTER_VISUAL_FRONT = hit_side
+-        GAME_SCENE_CHARACTER_VISUAL_FRONT = hit_side
 -    end
 -    res[6] = function()
 -        -- draw_correction

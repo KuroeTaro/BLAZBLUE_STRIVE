@@ -157,7 +157,7 @@ function draw_start_scene_SP_record_100h_plus_time_indi(
     local y = draw_resolution_correction(obj[2])
     local sx = draw_resolution_correction(obj[5])
     local sy = draw_resolution_correction(obj[6])
-    local cto_25 = CTO_COUNT*25
+    local cto_25 = GAME_DURATION_CTO_COUNT*25
     love.graphics.setCanvas(CANVAS_RECORD)
     love.graphics.draw(image)
     love.graphics.setBlendMode('multiply','premultiplied')

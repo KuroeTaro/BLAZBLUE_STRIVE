@@ -66,7 +66,7 @@
   [ 5] order_load_game_scene_projectile size=1 done
   [ 6] order_load_game_scene_VFX_HUD    size=1 done
   [ 7] order_load_game_scene_VFX_move   size=4 done
-  !! order_load_game_scene_VFX_burst_overdrive_RC_UA(1) -> ...ZBLUE_STRIVE/scenes/game_scene/_common/load_function.lua:279: attempt to index global 'OVERDRIVE_BADGE_PARTICAL_CONFIG' (a function value)
+  !! order_load_game_scene_VFX_burst_overdrive_RC_UA(1) -> ...ZBLUE_STRIVE/scenes/game_scene/_common/load_function.lua:279: attempt to index global 'GAME_SCENE_OVERDRIVE_BADGE_PARTICAL_CONFIG' (a function value)
   [ 8] order_load_game_scene_VFX_burst_overdrive_RC_UA size=3 done
   [ 9] order_load_game_scene_char_LP_audio size=12 done
   [10] order_load_game_scene_char_LP_frames size=39 done
@@ -79,6 +79,6 @@
   请求的 shader: 1,2,3,4,5,6,7,8,9,10
 == 4. 关键变量 ==
   image_sprite_sheet_projectile_game_scene_RC_shockwave = true
-  未定义全局(已 no-op): OVERDRIVE_BADGE_PARTICAL_CONFIG,common_particle_mesh_new,load_game_scene_box_anchor_data,load_game_scene_common_anim,load_game_scene_common_audio,load_game_scene_common_obj
+  未定义全局(已 no-op): GAME_SCENE_OVERDRIVE_BADGE_PARTICAL_CONFIG,common_particle_mesh_new,load_game_scene_box_anchor_data,load_game_scene_common_anim,load_game_scene_common_audio,load_game_scene_common_obj
 
 RESULT: FAIL (1 处)

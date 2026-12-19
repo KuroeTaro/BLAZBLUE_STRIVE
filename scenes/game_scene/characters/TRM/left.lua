@@ -1142,7 +1142,7 @@ function order_load_game_scene_char_LP_audio(load_order)
                 audio_SFX_game_scene_stage_interactive_SFX_LP[v]["audio"] = love.audio.newSource(
                     PLAYER_AUDIO_DATA["stage_interactive_SFX"][v],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_stage_interactive_SFX_LP[v])
+                update_audio_sfx_volume(audio_SFX_game_scene_stage_interactive_SFX_LP[v])
             end
         end,
         -- move_SFX common + RC
@@ -1159,7 +1159,7 @@ function order_load_game_scene_char_LP_audio(load_order)
                 audio_SFX_game_scene_move_SFX_LP[v]["audio"] = love.audio.newSource(
                     PLAYER_AUDIO_DATA["move_SFX"][v],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_move_SFX_LP[v])
+                update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
             end
         end,
         -- move_SFX 地面P
@@ -1175,7 +1175,7 @@ function order_load_game_scene_char_LP_audio(load_order)
                 audio_SFX_game_scene_move_SFX_LP[v]["audio"] = love.audio.newSource(
                     PLAYER_AUDIO_DATA["move_SFX"][v],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_move_SFX_LP[v])
+                update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
             end
         end,
         -- move_SFX 地面K
@@ -1191,7 +1191,7 @@ function order_load_game_scene_char_LP_audio(load_order)
                 audio_SFX_game_scene_move_SFX_LP[v]["audio"] = love.audio.newSource(
                     PLAYER_AUDIO_DATA["move_SFX"][v],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_move_SFX_LP[v])
+                update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
             end
         end,
         -- move_SFX 地面S
@@ -1208,7 +1208,7 @@ function order_load_game_scene_char_LP_audio(load_order)
                 audio_SFX_game_scene_move_SFX_LP[v]["audio"] = love.audio.newSource(
                     PLAYER_AUDIO_DATA["move_SFX"][v],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_move_SFX_LP[v])
+                update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
             end
         end,
         -- move_SFX_5H
@@ -1225,7 +1225,7 @@ function order_load_game_scene_char_LP_audio(load_order)
                 audio_SFX_game_scene_move_SFX_LP[v]["audio"] = love.audio.newSource(
                     PLAYER_AUDIO_DATA["move_SFX"][v],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_move_SFX_LP[v])
+                update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
             end
         end,
         -- move_SFX 地面Launcher
@@ -1241,7 +1241,7 @@ function order_load_game_scene_char_LP_audio(load_order)
                 audio_SFX_game_scene_move_SFX_LP[v]["audio"] = love.audio.newSource(
                     PLAYER_AUDIO_DATA["move_SFX"][v],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_move_SFX_LP[v])
+                update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
             end
         end,
         -- move_SFX 空中j系 part1
@@ -1258,7 +1258,7 @@ function order_load_game_scene_char_LP_audio(load_order)
                 audio_SFX_game_scene_move_SFX_LP[v]["audio"] = love.audio.newSource(
                     PLAYER_AUDIO_DATA["move_SFX"][v],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_move_SFX_LP[v])
+                update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
             end
         end,
         -- move_SFX 空中j系 part2
@@ -1273,7 +1273,7 @@ function order_load_game_scene_char_LP_audio(load_order)
                 audio_SFX_game_scene_move_SFX_LP[v]["audio"] = love.audio.newSource(
                     PLAYER_AUDIO_DATA["move_SFX"][v],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_move_SFX_LP[v])
+                update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
             end
         end,
         -- move_SFX 必杀
@@ -1293,7 +1293,7 @@ function order_load_game_scene_char_LP_audio(load_order)
                 audio_SFX_game_scene_move_SFX_LP[v]["audio"] = love.audio.newSource(
                     PLAYER_AUDIO_DATA["move_SFX"][v],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_move_SFX_LP[v])
+                update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
             end
         end,
         -- move_SFX_overdrive
@@ -1307,7 +1307,7 @@ function order_load_game_scene_char_LP_audio(load_order)
                 audio_SFX_game_scene_move_SFX_LP[v]["audio"] = love.audio.newSource(
                     PLAYER_AUDIO_DATA["move_SFX"][v],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_move_SFX_LP[v])
+                update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
             end
         end,
         -- move_SFX_burst
@@ -1321,7 +1321,7 @@ function order_load_game_scene_char_LP_audio(load_order)
                 audio_SFX_game_scene_move_SFX_LP[v]["audio"] = love.audio.newSource(
                     PLAYER_AUDIO_DATA["move_SFX"][v],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_move_SFX_LP[v])
+                update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
             end
         end,
     }
@@ -6998,7 +6998,7 @@ function state_gate_game_scene_char_LP_from_7_8_9_jump_air(
         )
         self_side_obj_char["state"] = "7_8_9_jump_air"
         -- play_SFX
-        play_obj_audio(self_side_stage_interactive_SFX_table["air_jump"])
+        play_audio_obj(self_side_stage_interactive_SFX_table["air_jump"])
         return true
     end
 end
@@ -7196,8 +7196,8 @@ function state_gate_game_scene_char_LP_from_6dash_dash(
         self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char,"overdrive"
     ) then
         -- play_SFX
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_loop"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_loop"])
         return true
     end
     -- _BRC
@@ -7205,8 +7205,8 @@ function state_gate_game_scene_char_LP_from_6dash_dash(
         self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
     ) then
         -- play_SFX
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_loop"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_loop"])
         return true
     end
     -- _7_8_9_pre_jump
@@ -7216,9 +7216,9 @@ function state_gate_game_scene_char_LP_from_6dash_dash(
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
         )
-        play_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_skid"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_loop"])
+        play_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_skid"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_loop"])
         self_side_obj_char["state"] = "7_8_9_pre_jump"
         if state_gate_game_scene_char_LP_from_7_8_9_pre_jump(
             self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
@@ -7233,9 +7233,9 @@ function state_gate_game_scene_char_LP_from_6dash_dash(
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
         )
-        play_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_skid"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_loop"])
+        play_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_skid"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_loop"])
         self_side_obj_char["state"] = "4dash_backdash"
         return true
     end
@@ -7243,26 +7243,26 @@ function state_gate_game_scene_char_LP_from_6dash_dash(
         self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
     ) then
         -- play_SFX
-        play_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_skid"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_loop"])
+        play_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_skid"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_loop"])
         return true
     end
     if state_gate_game_scene_char_LP_common_ground_to_special_move_hold_ver(
         self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
     ) then
         -- play_SFX
-        play_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_skid"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_loop"])
+        play_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_skid"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_loop"])
         return true
     end
     if state_gate_game_scene_char_LP_common_ground_to_normal_move_hold_ver(
         self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
     ) then
-        play_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_skid"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_loop"])
+        play_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_skid"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_loop"])
         return true
     end
     -- _5_stand_dash_skid
@@ -7271,8 +7271,8 @@ function state_gate_game_scene_char_LP_from_6dash_dash(
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
         )
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_loop"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_loop"])
         self_side_obj_char["state"] = "5_stand_dash_skid"
         if state_gate_game_scene_char_LP_from_5_stand_dash_skid(
             self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
@@ -7360,16 +7360,16 @@ function state_gate_game_scene_char_LP_from_6dash_dash_cancel(
     if state_gate_game_scene_char_LP_common_to_burst_overdrive(
         self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char,"overdrive"
     ) then
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_loop"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_loop"])
         return true
     end
     -- _BRC
     if state_gate_game_scene_char_LP_common_to_burst_RC_blue(
         self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
     ) then
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_loop"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_loop"])
         return true
     end
     -- common_ground_to_special_move
@@ -7386,9 +7386,9 @@ function state_gate_game_scene_char_LP_from_6dash_dash_cancel(
             if self_side_obj_char["character_mode"] == "Good.Grief.MP" then
                 self_side_obj_char["hit_damage_correction_factor"] = 1
             end
-            play_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_skid"])
-            stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
-            stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_loop"])
+            play_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_skid"])
+            stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
+            stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_loop"])
             return true
         end
     end
@@ -7418,8 +7418,8 @@ function state_gate_game_scene_char_LP_from_6dash_dash_cancel(
         init_character_anim_with(
             self_side_obj_char,self_side_obj_char["character_animation"]
         )
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
-        stop_obj_audio(self_side_stage_interactive_SFX_table["ground_dash_loop"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_start_up"])
+        stop_audio_obj(self_side_stage_interactive_SFX_table["ground_dash_loop"])
         self_side_obj_char["state"] = "5_stand_dash_skid"
         -- input_sys_cache
         self_side_obj_char["input_sys_state"] = "load" -- none_save_load
@@ -9444,7 +9444,7 @@ function state_gate_game_scene_char_LP_from_j5S(
                 0.1,-11.5,-30,0,0,-30,0.1,11.5,-25
             )
             -- play_SFX
-            play_obj_audio(self_side_stage_interactive_SFX_table["air_jump"])
+            play_audio_obj(self_side_stage_interactive_SFX_table["air_jump"])
             return true
         end
     end
@@ -10132,7 +10132,7 @@ function draw_game_scene_char_LP_shadow()
         scale*(light_y - camera_y) + draw_resolution_correction(450)
     }
     local dx_light_char_2d = math.abs((light_x - camera_x))
-    love.graphics.setCanvas(DRAW_CHARACTER_CANVAS)
+    love.graphics.setCanvas(CANVAS_CHARACTER_PRE_COMP)
     love.graphics.clear(0,0,0,0)
     draw_game_scene_char_LP()
     -- 所有飞行道具与角色一样获得阴影效果
@@ -10151,19 +10151,19 @@ function draw_game_scene_char_LP_shadow()
     local side_blur_start = 0.75
     local blur_start = side_blur_start - ((width - dx_light_char_2d)/width*(side_blur_start - center_blur_start))
     local blur_width = (1.0 - blur_start)*0.85
-    love.graphics.setCanvas(DRAW_SHADOW_CANVAS)
+    love.graphics.setCanvas(CANVAS_CHARACTER_SHADOW)
     love.graphics.clear(0,0,0,0)
     love.graphics.setShader(shader_game_scene_shadow_radial_blur)
     shader_game_scene_shadow_radial_blur:send("start_coods",cood_res)
     shader_game_scene_shadow_radial_blur:send("input_screen_coords",{width,height})
     shader_game_scene_shadow_radial_blur:send("blur_start",blur_start)
     shader_game_scene_shadow_radial_blur:send("blur_width",blur_width)
-    love.graphics.draw(DRAW_CHARACTER_CANVAS,0,0)
+    love.graphics.draw(CANVAS_CHARACTER_PRE_COMP,0,0)
     love.graphics.setShader()
     love.graphics.setCanvas()
     -- local opacity = math.max(0,(obj["y"] - 345)/20)*0.5
     love.graphics.setColor(0,0,0,obj_char["shadow_opacity"])
-    love.graphics.draw(DRAW_SHADOW_CANVAS)
+    love.graphics.draw(CANVAS_CHARACTER_SHADOW)
     love.graphics.setColor(1,1,1,1)
 end
 function draw_game_scene_char_LP_attachment_front()

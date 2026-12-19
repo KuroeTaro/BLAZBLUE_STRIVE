@@ -240,15 +240,15 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
             if hurt_side_obj_char["hurt_state"] == "counter" then -- idle_unblock_punish_counter_GP_parry
                 obj_projectile["projectile_counter_ver_function"]()
                 obj_projectile["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
-                play_obj_audio(obj_projectile["hit_counter_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_counter_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             elseif not block_bool then
                 obj_projectile["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
-                play_obj_audio(obj_projectile["hit_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             else
-                play_obj_audio(obj_projectile["hit_block_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_block_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             end
             -- common_hurt_function
             common_game_scene_projectile_RC_red_yellow_hurt_function(
@@ -1098,15 +1098,15 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
             if hurt_side_obj_char["hurt_state"] == "counter" then -- idle_unblock_punish_counter_GP_parry
                 obj_projectile["projectile_counter_ver_function"]()
                 obj_projectile["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
-                play_obj_audio(obj_projectile["hit_counter_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_counter_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             elseif not block_bool then
                 obj_projectile["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
-                play_obj_audio(obj_projectile["hit_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             else
-                play_obj_audio(obj_projectile["hit_block_SFX"])
-                stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+                play_audio_obj(obj_projectile["hit_block_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
             end
             -- common_hurt_function
             common_game_scene_projectile_RC_red_yellow_hurt_function(
@@ -1667,7 +1667,7 @@ end
 -- 与 RC_shockwave_yellow 只有两处不同:
 --   1) 受击 / 格挡动画用 burst_shockwave_projectile_* 那一套;
 --   2) 画面不画序列帧,由 shaders/burst_shockwave_projectile_3d.glsl 程序化生成,
---      数值见 BURST_SHOCKWAVE_PROJECTILE_CONFIG。
+--      数值见 GAME_SCENE_BURST_SHOCKWAVE_PROJECTILE_CONFIG。
 function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_char,hurt_side_obj_char)
     local obj_projectile = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
@@ -1831,7 +1831,7 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
         -- [1][2] 直接放世界坐标:shader 自己按 center 求值,不需要序列帧的锚点偏移
         obj_projectile[1] = obj_projectile["x"]
         obj_projectile[2] = obj_projectile["y"]
-        -- 画角色阴影时 projectile["draw"] 也会被调用一次(画进 DRAW_CHARACTER_CANVAS),
+        -- 画角色阴影时 projectile["draw"] 也会被调用一次(画进 CANVAS_CHARACTER_PRE_COMP),
         -- 全屏 shader 会把那张 canvas 的 alpha 填满 -> 只在主画布(getCanvas() == nil)上画
         if love.graphics.getCanvas() == nil then
             draw_projectile_game_scene_burst_shockwave(

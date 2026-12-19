@@ -28,7 +28,7 @@ function love.load()
         log(string.format("load %-52s %s %s", rel, ok and "OK" or "FAIL", ok and "" or tostring(err)))
         if not ok then fails = fails + 1 end
     end
-    local count = OVERDRIVE_BADGE_PARTICAL_CONFIG.particle_count
+    local count = GAME_SCENE_OVERDRIVE_BADGE_PARTICAL_CONFIG.particle_count
     log("particle_count = " .. tostring(count))
 
     local t1 = love.timer.getTime()

@@ -3133,7 +3133,7 @@ D8a 明细：长字符串字面量 / 称名过长（6 处）
       single:138
   love.graphics.newImage                               总  138 换行   0  -
       single:138
-  play_obj_audio                                       总  133 换行   0  -
+  play_audio_obj                                       总  133 换行   0  -
       single:133
   common_sprite_sheet_load                             总  123 换行 123  首行止于`(` / 续行+4 / `)`独占 / `)`回原缩进
       OCV:120, OCG:3
@@ -3151,7 +3151,7 @@ D8a 明细：长字符串字面量 / 称名过长（6 处）
       OCG:94
   math.max                                             总   76 换行  24  首行止于`(` / 续行+4 / `)`独占 / `)`回原缩进
       single:52, OCG:20, OCV:4
-  stop_obj_audio                                       总   74 换行   0  -
+  stop_audio_obj                                       总   74 换行   0  -
       single:74
   math.cos                                             总   73 换行   0  -
       single:73
@@ -3247,7 +3247,7 @@ D8a 明细：长字符串字面量 / 称名过长（6 处）
       OCG:28
   state_gate_game_scene_char_RP_common_to_burst_overdrive 总   28 换行  28  首行止于`(` / 续行+4 / `)`独占 / `)`回原缩进
       OCG:28
-  update_SFX_VOLUME                                    总   28 换行   0  -
+  update_audio_sfx_volume                                    总   28 换行   0  -
       single:28
   common_game_scene_check_jump_direction               总   25 换行   0  -
       single:25

@@ -1679,9 +1679,9 @@ function load_game_scene_anim_char_common_0_Launcher_throw_tech(
             insert_VFX_game_scene_char_throw_tech(hit_side_obj_char,hurt_side_obj_char,-450,-900,1,1.2,1.2,0)
         -- play_SFX
         else
-            play_obj_audio(audio_SFX_game_scene_common["common_throw_tech"])
-            stop_obj_audio(hit_side_obj_char["hit_throw_SFX"])
-            stop_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+            play_audio_obj(audio_SFX_game_scene_common["common_throw_tech"])
+            stop_audio_obj(hit_side_obj_char["hit_throw_SFX"])
+            stop_audio_obj(hit_side_obj_char["hit_whiff_SFX"])
         end
         -- update
         update_1f_15f_air(0)
@@ -1796,7 +1796,7 @@ function load_game_scene_anim_char_common_0_general_hurt_soft_knockdown_wallstic
         obj_char[8] = 0
         obj_char["anchor_pos"] = anchor_data[sprite_sheet]
         -- play_SFX
-        play_obj_audio(stage_interactive_SFX_table["wall_wallstick"])
+        play_audio_obj(stage_interactive_SFX_table["wall_wallstick"])
     end
     res[1] = function()
         -- state
@@ -1907,7 +1907,7 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_down(
             0.5,1,1,0
         )
         -- play_SFX
-        play_obj_audio(hurt_side_stage_interactive_SFX_table["ground_hard_knockdown"])
+        play_audio_obj(hurt_side_stage_interactive_SFX_table["ground_hard_knockdown"])
         -- character_uncommon_init
         character_uncommon_init()
     end
@@ -2020,7 +2020,7 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_head_dow
             0.5,1,1,0
         )
         -- play_SFX
-        play_obj_audio(hurt_side_stage_interactive_SFX_table["ground_hard_knockdown"])
+        play_audio_obj(hurt_side_stage_interactive_SFX_table["ground_hard_knockdown"])
         -- character_uncommon_init
         character_uncommon_init()
     end
@@ -2133,7 +2133,7 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_up(
             0.5,1,1,0
         )
         -- play_SFX
-        play_obj_audio(hurt_side_stage_interactive_SFX_table["ground_hard_knockdown"])
+        play_audio_obj(hurt_side_stage_interactive_SFX_table["ground_hard_knockdown"])
         -- character_uncommon_init
         character_uncommon_init()
     end
@@ -2236,7 +2236,7 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_wallstic
         obj_char[8] = 0
         obj_char["anchor_pos"] = anchor_data[sprite_sheet]
         -- play_SFX
-        play_obj_audio(stage_interactive_SFX_table["wall_wallstick"])
+        play_audio_obj(stage_interactive_SFX_table["wall_wallstick"])
     end
     res[1] = function()
         -- state
@@ -2267,7 +2267,7 @@ function load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_wallstic
             0.5,1,1,0
         )
         -- play_SFX
-        play_obj_audio(stage_interactive_SFX_table["ground_hard_knockdown"])
+        play_audio_obj(stage_interactive_SFX_table["ground_hard_knockdown"])
     end
     res[72] = function()
         -- collide
@@ -2748,7 +2748,7 @@ function load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
             0.5,-1,1,0
         )
         -- play_SFX
-        play_obj_audio(hurt_side_stage_interactive_SFX_table["ground_soft_knockdown"])
+        play_audio_obj(hurt_side_stage_interactive_SFX_table["ground_soft_knockdown"])
         -- character_uncommon_init
         character_uncommon_init()
     end
@@ -2860,7 +2860,7 @@ function load_game_scene_anim_char_common_0_general_hurt_soft_recovery_wallstick
         obj_char[8] = 2
         obj_char["anchor_pos"] = anchor_data[sprite_sheet]
         -- play_SFX
-        play_obj_audio(stage_interactive_SFX_table["air_jump"])
+        play_audio_obj(stage_interactive_SFX_table["air_jump"])
     end
     res[1] = function()
         -- state
@@ -4862,7 +4862,7 @@ function load_game_scene_anim_char_common_burst_burst(
                 0.5,1,1,0
             )
             -- play_SFX
-            play_obj_audio(self_side_stage_interactive_SFX_table["ground_land"])
+            play_audio_obj(self_side_stage_interactive_SFX_table["ground_land"])
         end
     end
     res["prop_f"] = "f"
@@ -4970,7 +4970,7 @@ function load_game_scene_anim_char_common_burst_burst(
         insert_VFX_game_scene_char_burst_front(self_side_obj_char)
         insert_VFX_game_scene_char_burst_back(self_side_obj_char)
         -- play_SFX
-        play_obj_audio(self_side_move_SFX_table["burst"])
+        play_audio_obj(self_side_move_SFX_table["burst"])
     end
     res[13] = function()
         -- draw_correction
@@ -5228,7 +5228,7 @@ function load_game_scene_anim_char_common_burst_overdrive(
         insert_VFX_game_scene_char_overdrive_badge_partical(self_side_obj_char)
         insert_VFX_game_scene_char_overdrive_black_overlay(self_side_obj_char)
         -- play_SFX
-        play_obj_audio(self_side_move_SFX_table["overdrive"])
+        play_audio_obj(self_side_move_SFX_table["overdrive"])
         -- update
         update_move_overdrive_state()
         -- character_uncommon_init
@@ -5563,7 +5563,7 @@ function load_game_scene_anim_char_common_burst_RC_red(
         -- draw_correction
         self_side_obj_char[8] = 2
         -- play_SFX
-        play_obj_audio(self_side_move_SFX_table["red_RC_whiff"])
+        play_audio_obj(self_side_move_SFX_table["red_RC_whiff"])
         -- update
         update_state()
         update_heat_gauge_0_9f()
@@ -5823,7 +5823,7 @@ function load_game_scene_anim_char_common_burst_RC_blue(
         -- draw_correction
         self_side_obj_char[8] = 2
         -- play_SFX
-        play_obj_audio(self_side_move_SFX_table["blue_RC"])
+        play_audio_obj(self_side_move_SFX_table["blue_RC"])
         -- update
         update_state()
         update_heat_gauge_0_9f()
@@ -6090,7 +6090,7 @@ function load_game_scene_anim_char_common_burst_RC_purple(
         insert_VFX_game_scene_char_RC_partical(self_side_obj_char,{0.78,0.40,1.00})
         insert_VFX_game_scene_char_RC_black_overlay(self_side_obj_char)
         -- play_SFX
-        play_obj_audio(self_side_move_SFX_table["purple_RC"])
+        play_audio_obj(self_side_move_SFX_table["purple_RC"])
         -- update
         update_state()
         update_heat_gauge_0_9f()
@@ -6302,7 +6302,7 @@ function load_game_scene_anim_char_common_burst_RC_yellow(
         insert_VFX_game_scene_char_RC_partical(self_side_obj_char,{1.00,0.88,0.30})
         insert_VFX_game_scene_char_RC_black_overlay(self_side_obj_char)
         -- play_SFX
-        play_obj_audio(self_side_move_SFX_table["yellow_RC_whiff"])
+        play_audio_obj(self_side_move_SFX_table["yellow_RC_whiff"])
         -- update
         update_state()
         update_heat_gauge_0_9f()

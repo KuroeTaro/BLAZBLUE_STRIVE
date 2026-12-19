@@ -406,7 +406,7 @@ function order_load_game_scene_stage_audio(load_order)
                 audio_SFX_game_scene_stage["L"][name]["audio"] = love.audio.newSource(
                     STAGE_AUDIO_DATA["character_interactive_SFX"][name],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_stage["L"][name])
+                update_audio_sfx_volume(audio_SFX_game_scene_stage["L"][name])
             end
         end,
         [2] = function()
@@ -425,7 +425,7 @@ function order_load_game_scene_stage_audio(load_order)
                 audio_SFX_game_scene_stage["R"][name]["audio"] = love.audio.newSource(
                     STAGE_AUDIO_DATA["character_interactive_SFX"][name],"static"
                 )
-                update_SFX_VOLUME(audio_SFX_game_scene_stage["R"][name])
+                update_audio_sfx_volume(audio_SFX_game_scene_stage["R"][name])
             end
         end,
         [3] = function()
@@ -439,7 +439,7 @@ function order_load_game_scene_stage_audio(load_order)
                 audio_environment_game_scene_stage[name]["audio"] = love.audio.newSource(
                     STAGE_AUDIO_DATA["environment_SFX"][name],"static"
                 )
-                update_SFX_VOLUME(audio_environment_game_scene_stage[name])
+                update_audio_sfx_volume(audio_environment_game_scene_stage[name])
             end
         end
     }
@@ -577,7 +577,7 @@ function load_game_scene_stage_apply_wallbreak_start_init(
         obj_stage_game_scene_wallbreak_glow,anim_stage_point_linear_game_scene_wallbreak_glow_opacity
     )
     -- play_SFX
-    play_obj_audio(hit_side_stage_interactive_SFX_table["wall_wallbreak"])
+    play_audio_obj(hit_side_stage_interactive_SFX_table["wall_wallbreak"])
 end
 function load_game_scene_stage_apply_wallbreak_end_init(
     hit_side_obj_char,hurt_side_obj_char
@@ -1156,7 +1156,7 @@ function load_game_scene_anim_point_linear_character_hurt_side_wallbreak(
     -- stage_anim
     local hurt_side = hurt_side_obj_char["player_side"]
     anim_stage_game_scene_wallbreak_main[125] = function()
-        play_obj_audio(audio_environment_game_scene_stage["wallbreak_knockdown"])
+        play_audio_obj(audio_environment_game_scene_stage["wallbreak_knockdown"])
     end
     -- wallbreak_x
     anim_stage_point_linear_game_scene_char_hurt_side_wallbreak_x = {}

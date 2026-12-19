@@ -1,35 +1,35 @@
 -- game_scene
 -- collision
-COLLIDE_TICK = 16
+GAME_SCENE_COLLIDE_TICK = 16
 -- game_speed
-GAME_SPEED_APPLY_FIELD_NAME_TABLE = {
+GAME_SCENE_GAME_SPEED_APPLY_FIELD_NAME_TABLE = {
 	"0","game_speed","game_speed_subframe",
 	"game_speed_abnormal_realtime_countdown",
 	"game_speed_force_0_countdown","game_speed_force_1_countdown"
 }
 -- train_mode
-TRAINING_MODE_CONFIG = {}
-TRAINING_MODE_CONFIG["announcer"] = false
+GAME_SCENE_TRAINING_MODE_CONFIG = {}
+GAME_SCENE_TRAINING_MODE_CONFIG["announcer"] = false
 -- network
-NETWORK_LOCAL_SIDE = "L"
-NETWORK_OTHER_SIDE = "R"
-NETWORK_LOCAL_PEER = {}
-NETWORK_OTHER_PEER = {}
-ROLLBACK_INPUT_TABLE = {}
-ROLLBACK_GAME_CACHE_TABLE = {}
+GAME_SCENE_NETWORK_MODE_LOCAL_SIDE = "L"
+GAME_SCENE_NETWORK_MODE_OTHER_SIDE = "R"
+GAME_SCENE_NETWORK_MODE_LOCAL_PEER = {}
+GAME_SCENE_NETWORK_MODE_OTHER_PEER = {}
+GAME_SCENE_NETWORK_MODE_ROLLBACK_INPUT_TABLE = {}
+GAME_SCENE_NETWORK_MODE_ROLLBACK_GAME_CACHE_TABLE = {}
 -- draw & HUD
-ROUND_COUNTER = 1
-ROUND_FT = 2
-ROUND_TIMER = {9,9,6,0} -- 99s and 60f
-WIN_MARK = {}
-WIN_MARK["L"] = 0
-WIN_MARK["R"] = 0
-MATCH_POINT = {}
-MATCH_POINT["L"] = 0
-MATCH_POINT["R"] = 0
-CHARACTER_VISUAL_FRONT = "L"
+GAME_SCENE_ROUND_TIMER = {9,9,6,0} -- 99s and 60f
+GAME_SCENE_ROUND_COUNTER = 1
+GAME_SCENE_ROUND_FT = 2
+GAME_SCENE_WIN_MARK = {}
+GAME_SCENE_WIN_MARK["L"] = 0
+GAME_SCENE_WIN_MARK["R"] = 0
+GAME_SCENE_MATCH_POINT = {}
+GAME_SCENE_MATCH_POINT["L"] = 0
+GAME_SCENE_MATCH_POINT["R"] = 0
+GAME_SCENE_CHARACTER_VISUAL_FRONT = "L"
 -- collision
-COLLSION_CONER_IN_STATE = {
+GAME_SCENE_COLLSION_CONER_IN_STATE = {
     ["block"] = true,
     ["hurt"] = true,
     ["throw_hurt_success"] = true,
@@ -45,7 +45,7 @@ COLLSION_CONER_IN_STATE = {
     ["knockout"] = true
 }
 -- overdrive
-OVERDRIVE_BADGE_PARTICAL_CONFIG =
+GAME_SCENE_OVERDRIVE_BADGE_PARTICAL_CONFIG =
 {
     -- 粒子数量(两个阶段共用同一张 mesh,收缩段/爆发段各用这么多颗)
     particle_count = 300,
@@ -87,7 +87,7 @@ OVERDRIVE_BADGE_PARTICAL_CONFIG =
 -- burst shockwave 飞行道具:程序化冲击波(insert_projectile_game_scene_char_common_burst_shockwave)
 -- 全部由 shaders/burst_shockwave_projectile_3d.glsl 逐像素求值,不需要序列帧贴图。
 -- R = 基准半径(设计像素,已含透视),半径 / 厚度都是 × 倍率。
-BURST_SHOCKWAVE_PROJECTILE_CONFIG =
+GAME_SCENE_BURST_SHOCKWAVE_PROJECTILE_CONFIG =
 {
     -- 生命(帧):固定 11 帧(原 32 帧的扩散时长按 3 倍速压缩 → 10 帧走完 + 1 帧收尾)
     --   本体活到视觉放完为止,所以这份时长就是画面实际长度,不再有空转帧
@@ -116,7 +116,7 @@ BURST_SHOCKWAVE_PROJECTILE_CONFIG =
 }
 -- FD 屏障:把 FD_bubble(球罩)+ block_FD(8 帧命中环)合并成一个 shader
 -- 半径 / 环位置都是 × 基准半径(R = 设计像素,已含透视)
-FD_BLOCK_VFX_CONFIG =
+GAME_SCENE_FD_BLOCK_VFX_CONFIG =
 {
     -- FD_bubble / block_FD 贴图都是 600x600,半径 300
     base_radius = 300,
@@ -150,7 +150,7 @@ FD_BLOCK_VFX_CONFIG =
     -- 颜色
     color = {1.00,1.00,1.00},
 }
-OVERDRIVE_BADGE_ANIM =
+GAME_SCENE_OVERDRIVE_BADGE_ANIM =
 {
     -- 缩放:1.000 -> 0.790(收缩)-> 1.000(放大)-> 1.110(淡出时继续放大)
     scale =

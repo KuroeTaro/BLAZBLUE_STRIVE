@@ -124,19 +124,19 @@ function insert_projectile_game_scene_char_TRM_SP_H_chain(
                     hit_side_obj_char,hurt_side_obj_char
                 )
                 -- play_SFX
-                play_obj_audio(obj_projectile["hit_counter_SFX"])
+                play_audio_obj(obj_projectile["hit_counter_SFX"])
             -- hit
             elseif not hurt_side_block_bool then
                 insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
                     hit_side_obj_char,hurt_side_obj_char
                 )
-                play_obj_audio(obj_projectile["hit_SFX"])
+                play_audio_obj(obj_projectile["hit_SFX"])
             -- block
             else
                 insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
                     hit_side_obj_char,hurt_side_obj_char
                 )
-                play_obj_audio(obj_projectile["hit_block_SFX"])
+                play_audio_obj(obj_projectile["hit_block_SFX"])
             end
             -- common_hurt_function
             common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)

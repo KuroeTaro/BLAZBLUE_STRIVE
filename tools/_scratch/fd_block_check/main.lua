@@ -273,7 +273,7 @@ function love.load()
         and c3["VFX_hit_front_table"][1]["type"] == "FD_block", "进入时插了常驻屏障")
     local vfx3 = c3["VFX_hit_front_table"][1]
     for j = 1, 8 do vfx3["update"]() end
-    check(vfx3["opacity"] > 0.8 and vfx3["opacity"] <= FD_BLOCK_VFX_CONFIG.stance_opacity,
+    check(vfx3["opacity"] > 0.8 and vfx3["opacity"] <= GAME_SCENE_FD_BLOCK_VFX_CONFIG.stance_opacity,
         "渐入结束 opacity ≈ " .. string.format("%.2f", vfx3["opacity"]))
     check(vfx3["life"] > 0, "常驻屏障不会自己到期")
 
@@ -314,7 +314,7 @@ function love.load()
 
     log("")
     log("[屏障 VFX:循环环 / 渐入 / 状态清理 / 挡刀重置]")
-    local config = FD_BLOCK_VFX_CONFIG
+    local config = GAME_SCENE_FD_BLOCK_VFX_CONFIG
     pressed = { ["correction_left"] = true }
     local vc = new_char({ ["state"] = "active_FD_block" })
     local vfx = insert_VFX_game_scene_char_FD_block(vc)
@@ -362,7 +362,7 @@ function love.load()
     -- 离开 FD/block -> 进 ease_out:位置冻结 + 透明度渐出,然后清除
     local ve = new_char({ ["state"] = "active_FD_block", ["x"] = 0 })
     local vfxe = insert_VFX_game_scene_char_FD_block(ve)
-    for j = 1, FD_BLOCK_VFX_CONFIG.fade_in do vfxe["update"]() end
+    for j = 1, GAME_SCENE_FD_BLOCK_VFX_CONFIG.fade_in do vfxe["update"]() end
     local opacity_before = vfxe["opacity"]
     check(opacity_before > 0.5, "先渐入到 " .. string.format("%.2f", opacity_before))
     ve["state"] = "active_FD_block_to_idle"
@@ -373,7 +373,7 @@ function love.load()
     vfxe["draw_sync"]()
     check(vfxe[1] == pos_before, "ease_out 期间位置冻结(不跟角色走)")
     local samples = {}
-    for j = 1, FD_BLOCK_VFX_CONFIG.ease_out_frame - 1 do
+    for j = 1, GAME_SCENE_FD_BLOCK_VFX_CONFIG.ease_out_frame - 1 do
         vfxe["update"]()
         samples[#samples + 1] = vfxe["opacity"]
     end

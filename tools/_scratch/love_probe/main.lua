@@ -96,7 +96,7 @@ function love.load()
     end
     log("LOAD OK     draw_functions.lua")
 
-    DRAW_VFX_PARTICAL_3D_CANVAS = love.graphics.newCanvas(1600, 900)
+    CANVAS_VFX_PARTICAL = love.graphics.newCanvas(1600, 900)
     obj_stage_game_scene_camera = { 0, -365, -800 }
     local obj_VFX = { 0, 0, 0, 1, 1, 1, 0, 0 }
 
@@ -123,7 +123,7 @@ function love.load()
             for _, f in ipairs(job.frames) do
                 local op = job.envelope(f)
                 draw_VFX_game_scene_partical_3d_canvas(obj_VFX, shader, f, op)
-                local data = DRAW_VFX_PARTICAL_3D_CANVAS:newImageData()
+                local data = CANVAS_VFX_PARTICAL:newImageData()
                 local mean, lit, top, bot = stats(data)
                 savePng(data, job.name .. "_f" .. f)
                 log(string.format("  %-8s f%-3d opacity=%.2f mean=%.4f lit%%=%.2f  上半=%.4f 下半=%.4f",
@@ -132,9 +132,9 @@ function love.load()
             -- 逐帧变化率(衡量闪烁强度)
             local fa, fb = job.delta[1], job.delta[2]
             draw_VFX_game_scene_partical_3d_canvas(obj_VFX, shader, fa, job.envelope(fa))
-            local da = DRAW_VFX_PARTICAL_3D_CANVAS:newImageData()
+            local da = CANVAS_VFX_PARTICAL:newImageData()
             draw_VFX_game_scene_partical_3d_canvas(obj_VFX, shader, fb, job.envelope(fb))
-            local db = DRAW_VFX_PARTICAL_3D_CANVAS:newImageData()
+            local db = CANVAS_VFX_PARTICAL:newImageData()
             log(string.format("  %-8s frame-to-frame changed%%=%.2f  (原资产 counter = 2.1)",
                 job.name, frameDelta(da, db)))
         end
@@ -154,7 +154,7 @@ function love.load()
         local sok, shader = pcall(love.graphics.newShader, s)
         if sok then
             draw_VFX_game_scene_partical_3d_canvas(obj_VFX, shader, 12, 1.0)
-            local data = DRAW_VFX_PARTICAL_3D_CANVAS:newImageData()
+            local data = CANVAS_VFX_PARTICAL:newImageData()
             local mean, lit, top, bot = stats(data)
             local tag = gv[1] .. "_" .. gv[2]
             savePng(data, "grad_" .. tag:gsub("%.", "_"))
@@ -517,10 +517,10 @@ function love.load()
     -- ---- round timer state machine(off / on,状态由外部驱动)----
     if type(update_game_scene_HUD_timer) == "function" then
         obj_HUD_game_scene_timer = { 780, 85, nil, 1, 1, 1, 0, 0 }
-        ROUND_TIMER = { 9, 9, 5, 9 }
+        GAME_SCENE_ROUND_TIMER = { 9, 9, 5, 9 }
         local function show(tag)
             return string.format("  timer[%-16s] 显示=%d%d 帧=%d%d state=%s",
-                tag, ROUND_TIMER[1], ROUND_TIMER[2], ROUND_TIMER[3], ROUND_TIMER[4],
+                tag, GAME_SCENE_ROUND_TIMER[1], GAME_SCENE_ROUND_TIMER[2], GAME_SCENE_ROUND_TIMER[3], GAME_SCENE_ROUND_TIMER[4],
                 obj_HUD_game_scene_timer["state"])
         end
         local function tick(n)
@@ -533,17 +533,17 @@ function love.load()
         tick(59); log(show("60帧 应掉1秒"))
         tick(60); log(show("120帧 应再掉1秒"))
         -- 跨十位:90 秒 -> 89
-        ROUND_TIMER = { 9, 0, 5, 9 }
+        GAME_SCENE_ROUND_TIMER = { 9, 0, 5, 9 }
         tick(60); log(show("90秒跑60帧"))
         -- off 时完全不动
         obj_HUD_game_scene_timer["state"] = "off"
-        local snap = table.concat(ROUND_TIMER,",")
+        local snap = table.concat(GAME_SCENE_ROUND_TIMER,",")
         tick(300)
         log(string.format("  timer[off 300帧     ] %s (应不变) %s",
-            table.concat(ROUND_TIMER,","),
-            (table.concat(ROUND_TIMER,",") == snap) and "OK" or "MISMATCH"))
+            table.concat(GAME_SCENE_ROUND_TIMER,","),
+            (table.concat(GAME_SCENE_ROUND_TIMER,",") == snap) and "OK" or "MISMATCH"))
         -- 时间到停在 00 00(不内部改 state)
-        ROUND_TIMER = { 0, 0, 0, 1 }
+        GAME_SCENE_ROUND_TIMER = { 0, 0, 0, 1 }
         obj_HUD_game_scene_timer["state"] = "on"
         tick(2)
         log(show("倒数到 0"))
@@ -556,7 +556,7 @@ function love.load()
 
     -- ---- win marks:add_one 线性 + 绘制半透明余格 ----
     if type(update_game_scene_HUD_win_marks) == "function" then
-        WIN_MARK = { L = 0, R = 0 }
+        GAME_SCENE_WIN_MARK = { L = 0, R = 0 }
         local obj = { side = "L", state = "add_one", target = 1 }
         local frames = 0
         while obj["state"] == "add_one" and frames < 100 do
@@ -564,20 +564,20 @@ function love.load()
             frames = frames + 1
         end
         log(string.format("  win_marks add_one: %d 帧 value=%.2f state=%s target=%s",
-            frames, WIN_MARK["L"], obj["state"], tostring(obj["target"])))
+            frames, GAME_SCENE_WIN_MARK["L"], obj["state"], tostring(obj["target"])))
         obj["state"] = "add_one"; obj["target"] = 2; frames = 0
         while obj["state"] == "add_one" and frames < 100 do
             update_game_scene_HUD_win_marks(obj); frames = frames + 1
         end
-        log(string.format("  win_marks 第二次 add_one: %d 帧 value=%.2f (期望 2.00)", frames, WIN_MARK["L"]))
+        log(string.format("  win_marks 第二次 add_one: %d 帧 value=%.2f (期望 2.00)", frames, GAME_SCENE_WIN_MARK["L"]))
         -- 动画途中重复触发不应多算
-        WIN_MARK["R"] = 0
+        GAME_SCENE_WIN_MARK["R"] = 0
         local objR = { side = "R", state = "add_one", target = 1 }
         for i = 1,10 do update_game_scene_HUD_win_marks(objR) end
-        local mid = WIN_MARK["R"]
+        local mid = GAME_SCENE_WIN_MARK["R"]
         objR["state"] = "add_one"
         for i = 1,20 do update_game_scene_HUD_win_marks(objR) end
-        log(string.format("  win_marks 重复触发: 中途=%.2f 最终=%.2f (期望 1.00)", mid, WIN_MARK["R"]))
+        log(string.format("  win_marks 重复触发: 中途=%.2f 最终=%.2f (期望 1.00)", mid, GAME_SCENE_WIN_MARK["R"]))
     end
     if type(draw_game_scene_add_to_sprite_batch_round_win_marks) == "function" then
         local wimg = love.graphics.newImage(love.image.newImageData(4,4))
@@ -592,11 +592,11 @@ function love.load()
         end
     end
 
-    -- ---- match point:先到 ROUND_FT-1 的一方点亮 + ease_in ----
+    -- ---- match point:先到 GAME_SCENE_ROUND_FT-1 的一方点亮 + ease_in ----
     if type(update_game_scene_HUD_match_point) == "function" then
-        ROUND_FT = 2
-        WIN_MARK = { L = 1, R = 0 }
-        MATCH_POINT = { L = 0, R = 0 }
+        GAME_SCENE_ROUND_FT = 2
+        GAME_SCENE_WIN_MARK = { L = 1, R = 0 }
+        GAME_SCENE_MATCH_POINT = { L = 0, R = 0 }
         anim_UI_point_linear_game_scene_timer_ease_in_opacity_0_1 = {
             [0] = {0,10}, [10] = {1,10},
             prop = 4, length = 10, loop = false, fix_type = true
@@ -618,12 +618,12 @@ function love.load()
             if f <= 12 then samples[#samples+1] = string.format("%.2f", lp[4]) end
         end
         log("  match_point LP 透明度(每帧): " .. table.concat(samples, " "))
-        log(string.format("  match_point LP: state=%s opacity=%.2f MATCH_POINT=%s (期望 on/1.00/1)",
-            lp["state"], lp[4], tostring(MATCH_POINT["L"])))
-        log(string.format("  match_point RP: state=%s opacity=%.2f MATCH_POINT=%s (期望 off/0.00/0)",
-            rp["state"], rp[4], tostring(MATCH_POINT["R"])))
+        log(string.format("  match_point LP: state=%s opacity=%.2f GAME_SCENE_MATCH_POINT=%s (期望 on/1.00/1)",
+            lp["state"], lp[4], tostring(GAME_SCENE_MATCH_POINT["L"])))
+        log(string.format("  match_point RP: state=%s opacity=%.2f GAME_SCENE_MATCH_POINT=%s (期望 off/0.00/0)",
+            rp["state"], rp[4], tostring(GAME_SCENE_MATCH_POINT["R"])))
         -- 双方都到 match point
-        WIN_MARK["R"] = 1
+        GAME_SCENE_WIN_MARK["R"] = 1
         for f = 1,14 do update_game_scene_HUD_match_point(rp) end
         log(string.format("  match_point 双方: LP=%s RP=%s (期望 on/on)",
             lp["state"], rp["state"]))

@@ -150,7 +150,7 @@ index 3cbf3b6..0e217d6 100644
 +        insert_VFX_game_scene_char_RC_partical(self_side_obj_char,{0.78,0.40,1.00})
          insert_VFX_game_scene_char_RC_black_overlay(self_side_obj_char)
          -- play_SFX
-         play_obj_audio(self_side_move_SFX_table["purple_RC"])
+         play_audio_obj(self_side_move_SFX_table["purple_RC"])
 @@ -5596,6 +5600,8 @@ function load_game_scene_anim_char_common_burst_RC_purple(
      res[27] = function()
          -- draw_correction
@@ -168,7 +168,7 @@ index 3cbf3b6..0e217d6 100644
 +        insert_VFX_game_scene_char_RC_partical(self_side_obj_char,{1.00,0.88,0.30})
          insert_VFX_game_scene_char_RC_black_overlay(self_side_obj_char)
          -- play_SFX
-         play_obj_audio(self_side_move_SFX_table["yellow_RC_whiff"])
+         play_audio_obj(self_side_move_SFX_table["yellow_RC_whiff"])
 @@ -5777,6 +5783,8 @@ function load_game_scene_anim_char_common_burst_RC_yellow(
      res[27] = function()
          -- draw_correction

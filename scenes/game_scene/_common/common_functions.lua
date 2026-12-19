@@ -1,8 +1,8 @@
 function common_game_scene_HUD_timer_reset()
-    ROUND_TIMER[1] = 9
-    ROUND_TIMER[2] = 9
-    ROUND_TIMER[3] = 5
-    ROUND_TIMER[4] = 9
+    GAME_SCENE_ROUND_TIMER[1] = 9
+    GAME_SCENE_ROUND_TIMER[2] = 9
+    GAME_SCENE_ROUND_TIMER[3] = 5
+    GAME_SCENE_ROUND_TIMER[4] = 9
     if GAME_MODE == 0 then
         obj_HUD_game_scene_timer["state"] = "off"
     else
@@ -13,8 +13,8 @@ function common_game_scene_HUD_toggle_dynamic(toggle_value)
     obj_HUD_game_scene_timer[4] = toggle_value
     obj_HUD_game_scene_win_marks_LP[4] = toggle_value
     obj_HUD_game_scene_win_marks_RP[4] = toggle_value
-    obj_HUD_game_scene_match_point_LP[4] = toggle_value*MATCH_POINT["L"]
-    obj_HUD_game_scene_match_point_RP[4] = toggle_value*MATCH_POINT["R"]
+    obj_HUD_game_scene_match_point_LP[4] = toggle_value*GAME_SCENE_MATCH_POINT["L"]
+    obj_HUD_game_scene_match_point_RP[4] = toggle_value*GAME_SCENE_MATCH_POINT["R"]
     obj_HUD_game_scene_health_bar_LP[4] = toggle_value
     obj_HUD_game_scene_health_bar_RP[4] = toggle_value
     obj_HUD_game_scene_health_bar_LP_fade[4] = toggle_value*0.5
@@ -419,16 +419,16 @@ function common_game_scene_strike_hit_function(hit_side_obj_char,hurt_side_obj_c
     if hurt_side_obj_char["hurt_state"] == "counter" then -- idle_unblock_punish_counter_GP_parry
         hit_side_obj_char["hit_damage"] = hit_side_obj_char["hit_damage"]*1.1
         hit_side_obj_char["hit_counter_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
-        play_obj_audio(hit_side_obj_char["hit_counter_SFX"])
-        stop_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+        play_audio_obj(hit_side_obj_char["hit_counter_SFX"])
+        stop_audio_obj(hit_side_obj_char["hit_whiff_SFX"])
     elseif not block_bool then
         hit_side_obj_char["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
-        play_obj_audio(hit_side_obj_char["hit_SFX"])
-        stop_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+        play_audio_obj(hit_side_obj_char["hit_SFX"])
+        stop_audio_obj(hit_side_obj_char["hit_whiff_SFX"])
     elseif block_bool then
         hit_side_obj_char["hit_block_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
-        play_obj_audio(hit_side_obj_char["hit_block_SFX"])
-        stop_obj_audio(hit_side_obj_char["hit_whiff_SFX"])
+        play_audio_obj(hit_side_obj_char["hit_block_SFX"])
+        stop_audio_obj(hit_side_obj_char["hit_whiff_SFX"])
     end
     -- debug
     hit_side_obj_char["active_frame"] = hit_side_obj_char["active_frame"] + 1
@@ -440,7 +440,7 @@ function common_game_scene_strike_hurt_function(hit_side_obj_char,hurt_side_obj_
     local obj_camera = obj_stage_game_scene_camera
     local wallhurt_wallstick_on_side_cache = hurt_side_obj_char["wallhurt_wallstick_on_side"]
     -- change_draw_front
-    CHARACTER_VISUAL_FRONT = hit_side_obj_char["player_side"]
+    GAME_SCENE_CHARACTER_VISUAL_FRONT = hit_side_obj_char["player_side"]
     -- change_character_face
     if not common_game_scene_get_character_facing_currect(hurt_side_obj_char,hit_side_obj_char) then
         hurt_side_obj_char["sx"] = -hurt_side_obj_char["sx"]
@@ -728,16 +728,16 @@ function common_game_scene_projectile_hit_function(hit_side_obj_char,hurt_side_o
     if hurt_side_obj_char["hurt_state"] == "counter" then -- idle_unblock_punish_counter_GP_parry
         obj_projectile["hit_damage"] = obj_projectile["hit_damage"]*1.1
         obj_projectile["hit_counter_VFX_insert_function"](obj_projectile,hurt_side_obj_char)
-        play_obj_audio(obj_projectile["hit_counter_SFX"])
-        stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+        play_audio_obj(obj_projectile["hit_counter_SFX"])
+        stop_audio_obj(obj_projectile["hit_whiff_SFX"])
     elseif not block_bool then
         obj_projectile["hit_VFX_insert_function"](obj_projectile,hurt_side_obj_char)
-        play_obj_audio(obj_projectile["hit_SFX"])
-        stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+        play_audio_obj(obj_projectile["hit_SFX"])
+        stop_audio_obj(obj_projectile["hit_whiff_SFX"])
     elseif block_bool then
         obj_projectile["hit_block_VFX_insert_function"](obj_projectile,hurt_side_obj_char)
-        play_obj_audio(obj_projectile["hit_block_SFX"])
-        stop_obj_audio(obj_projectile["hit_whiff_SFX"])
+        play_audio_obj(obj_projectile["hit_block_SFX"])
+        stop_audio_obj(obj_projectile["hit_whiff_SFX"])
     end
 end
 function common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
@@ -747,7 +747,7 @@ function common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_
     local obj_camera = obj_stage_game_scene_camera
     local wallhurt_wallstick_on_side_cache = hurt_side_obj_char["wallhurt_wallstick_on_side"]
     -- change_draw_front
-    CHARACTER_VISUAL_FRONT = hit_side_obj_char["player_side"]
+    GAME_SCENE_CHARACTER_VISUAL_FRONT = hit_side_obj_char["player_side"]
     -- change_character_face
     if not common_game_scene_get_character_facing_currect(hurt_side_obj_char,hit_side_obj_char) then
         hurt_side_obj_char["sx"] = -hurt_side_obj_char["sx"]
@@ -1026,7 +1026,7 @@ function common_game_scene_projectile_RC_red_yellow_hurt_function(
     local obj_camera = obj_stage_game_scene_camera
     local wallhurt_wallstick_on_side_cache = hurt_side_obj_char["wallhurt_wallstick_on_side"]
     -- change_draw_front
-    CHARACTER_VISUAL_FRONT = hit_side_obj_char["player_side"]
+    GAME_SCENE_CHARACTER_VISUAL_FRONT = hit_side_obj_char["player_side"]
     -- change_character_face
     if not common_game_scene_get_character_facing_currect(hurt_side_obj_char,hit_side_obj_char) then
         hurt_side_obj_char["sx"] = -hurt_side_obj_char["sx"]
@@ -1204,7 +1204,7 @@ function common_game_scene_projectile_RC_blue_purple_hurt_function(
 )
     local hit_side = hit_side_obj_char["player_side"]
     -- change_draw_front
-    CHARACTER_VISUAL_FRONT = hit_side
+    GAME_SCENE_CHARACTER_VISUAL_FRONT = hit_side
     -- game_speed
     common_game_scene_game_speed_load_application(
         hurt_side_obj_char,game_speed_application
@@ -1214,7 +1214,7 @@ end
 function common_game_scene_throw_hit_function(hit_side_obj_char,hurt_side_obj_char)
     local hurt_side = hurt_side_obj_char["player_side"]
     -- change_draw_front
-    CHARACTER_VISUAL_FRONT = hurt_side
+    GAME_SCENE_CHARACTER_VISUAL_FRONT = hurt_side
     -- change_character_face
     if not common_game_scene_get_character_facing_currect(hit_side_obj_char,hurt_side_obj_char) then
         hit_side_obj_char["sx"] = -hit_side_obj_char["sx"]
@@ -1238,7 +1238,7 @@ function common_game_scene_throw_hit_function(hit_side_obj_char,hurt_side_obj_ch
     hit_side_obj_char["projectile_inv_countdown"] = 10
     hit_side_obj_char["velocity"] = {0,0}
     -- play_SFX
-    play_obj_audio(hit_side_obj_char["hit_throw_SFX"])
+    play_audio_obj(hit_side_obj_char["hit_throw_SFX"])
     -- game_speed
     common_game_scene_game_speed_load_application(
         hit_side_obj_char,{1,1,1,0,0,0}
@@ -1792,7 +1792,7 @@ function common_game_scene_game_speed_apply_application()
     if char_LP["game_speed_application"][1] == 1 then
         for i = 2,6 do
             if char_LP["game_speed_application"][i] ~= nil then
-                char_LP[GAME_SPEED_APPLY_FIELD_NAME_TABLE[i]] = char_LP["game_speed_application"][i]
+                char_LP[GAME_SCENE_GAME_SPEED_APPLY_FIELD_NAME_TABLE[i]] = char_LP["game_speed_application"][i]
             end
         end
         char_LP["game_speed_application"] = {0,nil,nil,nil,nil,nil}
@@ -1800,7 +1800,7 @@ function common_game_scene_game_speed_apply_application()
     if char_RP["game_speed_application"][1] == 1 then
         for i = 2,6 do
             if char_RP["game_speed_application"][i] ~= nil then
-                char_RP[GAME_SPEED_APPLY_FIELD_NAME_TABLE[i]] = char_RP["game_speed_application"][i]
+                char_RP[GAME_SCENE_GAME_SPEED_APPLY_FIELD_NAME_TABLE[i]] = char_RP["game_speed_application"][i]
             end
         end
         char_RP["game_speed_application"] = {0,nil,nil,nil,nil,nil}

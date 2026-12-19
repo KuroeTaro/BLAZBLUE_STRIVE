@@ -8,13 +8,13 @@ local function update_game_scene_match_black_solid_pause_offline()
         init_point_linear_anim_with(
             obj_UI_game_scene_black_solid,anim_UI_point_linear_game_scene_solid_ease_out_opacity_1_0
         )
-        if not TRAINING_MODE_CONFIG["announcer"] then
+        if not GAME_SCENE_TRAINING_MODE_CONFIG["announcer"] then
             current_update_block = update_game_scene_round_black_solid_ease_in
             common_game_scene_HUD_toggle_dynamic(1)
         else
             current_update_block = update_game_scene_round_annoucer_ease_in
             common_game_scene_HUD_toggle_ease_in(1)
-            play_obj_audio(audio_SFX_game_scene_common["annoucer_ease_in"])
+            play_audio_obj(audio_SFX_game_scene_common["annoucer_ease_in"])
         end
     end
 end
@@ -285,9 +285,9 @@ end
 function update_game_scene_core()
     -- 获得输入 更新角色 状态 速度 和 碰撞盒
     -- 更新VFX
-    -- loop * COLLIDE_TICK
-        -- 角色更新位置 1/COLLIDE_TICK
-        -- 飞行道具更新位置 1/COLLIDE_TICK
+    -- loop * GAME_SCENE_COLLIDE_TICK
+        -- 角色更新位置 1/GAME_SCENE_COLLIDE_TICK
+        -- 飞行道具更新位置 1/GAME_SCENE_COLLIDE_TICK
         -- 检测pushbox 更新Y位置
         -- 检测pushbox 更新X位置 static_relocate_x
         -- 检测pushbox 更新X位置 dynamic_relocate_x
@@ -375,62 +375,62 @@ function update_game_scene_core()
     local char_LP_final_game_speed = common_game_scene_get_character_effective_game_speed(char_LP)
     local char_RP_final_game_speed = common_game_scene_get_character_effective_game_speed(char_RP)
     -- 进行push box hit box hurt box的检测
-    for i = 1,COLLIDE_TICK do
+    for i = 1,GAME_SCENE_COLLIDE_TICK do
         -- 更新角色和飞行道具位置
         if char_LP["game_speed_force_0_countdown"] == 0 and not char_LP["physics_lock"] then
-            -- 角色更新位置 1/COLLIDE_TICK
-            char_LP["x"] = char_LP["x"] + char_LP_velocity[1]/(COLLIDE_TICK*char_LP_final_game_speed)
-            char_LP["y"] = char_LP["y"] + char_LP_velocity[2]/(COLLIDE_TICK*char_LP_final_game_speed)
-            -- RC更新位置 1/COLLIDE_TICK
+            -- 角色更新位置 1/GAME_SCENE_COLLIDE_TICK
+            char_LP["x"] = char_LP["x"] + char_LP_velocity[1]/(GAME_SCENE_COLLIDE_TICK*char_LP_final_game_speed)
+            char_LP["y"] = char_LP["y"] + char_LP_velocity[2]/(GAME_SCENE_COLLIDE_TICK*char_LP_final_game_speed)
+            -- RC更新位置 1/GAME_SCENE_COLLIDE_TICK
             for i = 1,#char_LP["projectile_burst_RC_table"] do
                 local current_projectile = char_LP["projectile_burst_RC_table"][i]
                 current_projectile["x"] =
-                current_projectile["x"] + current_projectile["velocity"][1]/(COLLIDE_TICK*char_LP_final_game_speed)
+                current_projectile["x"] + current_projectile["velocity"][1]/(GAME_SCENE_COLLIDE_TICK*char_LP_final_game_speed)
                 current_projectile["y"] =
-                current_projectile["y"] + current_projectile["velocity"][2]/(COLLIDE_TICK*char_LP_final_game_speed)
+                current_projectile["y"] + current_projectile["velocity"][2]/(GAME_SCENE_COLLIDE_TICK*char_LP_final_game_speed)
             end
-            -- 飞行道具更新位置 1/COLLIDE_TICK
+            -- 飞行道具更新位置 1/GAME_SCENE_COLLIDE_TICK
             for i = 1,#char_LP["projectile_front_table"] do
                 local current_projectile = char_LP["projectile_front_table"][i]
                 current_projectile["x"] =
-                current_projectile["x"] + current_projectile["velocity"][1]/(COLLIDE_TICK*char_LP_final_game_speed)
+                current_projectile["x"] + current_projectile["velocity"][1]/(GAME_SCENE_COLLIDE_TICK*char_LP_final_game_speed)
                 current_projectile["y"] =
-                current_projectile["y"] + current_projectile["velocity"][2]/(COLLIDE_TICK*char_LP_final_game_speed)
+                current_projectile["y"] + current_projectile["velocity"][2]/(GAME_SCENE_COLLIDE_TICK*char_LP_final_game_speed)
             end
             for i = 1,#char_LP["projectile_back_table"] do
                 local current_projectile = char_LP["projectile_back_table"][i]
                 current_projectile["x"] =
-                current_projectile["x"] + current_projectile["velocity"][1]/(COLLIDE_TICK*char_LP_final_game_speed)
+                current_projectile["x"] + current_projectile["velocity"][1]/(GAME_SCENE_COLLIDE_TICK*char_LP_final_game_speed)
                 current_projectile["y"] =
-                current_projectile["y"] + current_projectile["velocity"][2]/(COLLIDE_TICK*char_LP_final_game_speed)
+                current_projectile["y"] + current_projectile["velocity"][2]/(GAME_SCENE_COLLIDE_TICK*char_LP_final_game_speed)
             end
         end
         if char_RP["game_speed_force_0_countdown"] == 0 and not char_RP["physics_lock"] then
-            -- 角色更新位置 1/COLLIDE_TICK
-            char_RP["x"] = char_RP["x"] + char_RP_velocity[1]/(COLLIDE_TICK*char_RP_final_game_speed)
-            char_RP["y"] = char_RP["y"] + char_RP_velocity[2]/(COLLIDE_TICK*char_RP_final_game_speed)
-            -- RC更新位置 1/COLLIDE_TICK
+            -- 角色更新位置 1/GAME_SCENE_COLLIDE_TICK
+            char_RP["x"] = char_RP["x"] + char_RP_velocity[1]/(GAME_SCENE_COLLIDE_TICK*char_RP_final_game_speed)
+            char_RP["y"] = char_RP["y"] + char_RP_velocity[2]/(GAME_SCENE_COLLIDE_TICK*char_RP_final_game_speed)
+            -- RC更新位置 1/GAME_SCENE_COLLIDE_TICK
             for i = 1,#char_RP["projectile_burst_RC_table"] do
                 local current_projectile = char_RP["projectile_burst_RC_table"][i]
                 current_projectile["x"] =
-                current_projectile["x"] + current_projectile["velocity"][1]/(COLLIDE_TICK*char_RP_final_game_speed)
+                current_projectile["x"] + current_projectile["velocity"][1]/(GAME_SCENE_COLLIDE_TICK*char_RP_final_game_speed)
                 current_projectile["y"] =
-                current_projectile["y"] + current_projectile["velocity"][2]/(COLLIDE_TICK*char_RP_final_game_speed)
+                current_projectile["y"] + current_projectile["velocity"][2]/(GAME_SCENE_COLLIDE_TICK*char_RP_final_game_speed)
             end
-            -- 飞行道具更新位置 1/COLLIDE_TICK
+            -- 飞行道具更新位置 1/GAME_SCENE_COLLIDE_TICK
             for i = 1,#char_RP["projectile_front_table"] do
                 local current_projectile = char_RP["projectile_front_table"][i]
                 current_projectile["x"] =
-                current_projectile["x"] + current_projectile["velocity"][1]/(COLLIDE_TICK*char_RP_final_game_speed)
+                current_projectile["x"] + current_projectile["velocity"][1]/(GAME_SCENE_COLLIDE_TICK*char_RP_final_game_speed)
                 current_projectile["y"] =
-                current_projectile["y"] + current_projectile["velocity"][2]/(COLLIDE_TICK*char_RP_final_game_speed)
+                current_projectile["y"] + current_projectile["velocity"][2]/(GAME_SCENE_COLLIDE_TICK*char_RP_final_game_speed)
             end
             for i = 1,#char_RP["projectile_back_table"] do
                 local current_projectile = char_RP["projectile_back_table"][i]
                 current_projectile["x"] =
-                current_projectile["x"] + current_projectile["velocity"][1]/(COLLIDE_TICK*char_RP_final_game_speed)
+                current_projectile["x"] + current_projectile["velocity"][1]/(GAME_SCENE_COLLIDE_TICK*char_RP_final_game_speed)
                 current_projectile["y"] =
-                current_projectile["y"] + current_projectile["velocity"][2]/(COLLIDE_TICK*char_RP_final_game_speed)
+                current_projectile["y"] + current_projectile["velocity"][2]/(GAME_SCENE_COLLIDE_TICK*char_RP_final_game_speed)
             end
         end
         -- 检测pushbox 更新Y位置
@@ -1108,22 +1108,22 @@ function update_game_scene_HUD_timer(timer_obj)
         ["off"] = function()
         end,
         ["on"] = function()
-            ROUND_TIMER[4] = ROUND_TIMER[4] - 1
-            if ROUND_TIMER[4] < 0 then
-                ROUND_TIMER[4] = 9
-                ROUND_TIMER[3] = ROUND_TIMER[3] - 1
-                if ROUND_TIMER[3] < 0 then
-                    ROUND_TIMER[3] = 5
-                    if ROUND_TIMER[2] > 0 then
-                        ROUND_TIMER[2] = ROUND_TIMER[2] - 1
-                    elseif ROUND_TIMER[1] > 0 then
-                        ROUND_TIMER[1] = ROUND_TIMER[1] - 1
-                        ROUND_TIMER[2] = 9
+            GAME_SCENE_ROUND_TIMER[4] = GAME_SCENE_ROUND_TIMER[4] - 1
+            if GAME_SCENE_ROUND_TIMER[4] < 0 then
+                GAME_SCENE_ROUND_TIMER[4] = 9
+                GAME_SCENE_ROUND_TIMER[3] = GAME_SCENE_ROUND_TIMER[3] - 1
+                if GAME_SCENE_ROUND_TIMER[3] < 0 then
+                    GAME_SCENE_ROUND_TIMER[3] = 5
+                    if GAME_SCENE_ROUND_TIMER[2] > 0 then
+                        GAME_SCENE_ROUND_TIMER[2] = GAME_SCENE_ROUND_TIMER[2] - 1
+                    elseif GAME_SCENE_ROUND_TIMER[1] > 0 then
+                        GAME_SCENE_ROUND_TIMER[1] = GAME_SCENE_ROUND_TIMER[1] - 1
+                        GAME_SCENE_ROUND_TIMER[2] = 9
                     else
-                        ROUND_TIMER[1] = 0
-                        ROUND_TIMER[2] = 0
-                        ROUND_TIMER[3] = 0
-                        ROUND_TIMER[4] = 0
+                        GAME_SCENE_ROUND_TIMER[1] = 0
+                        GAME_SCENE_ROUND_TIMER[2] = 0
+                        GAME_SCENE_ROUND_TIMER[3] = 0
+                        GAME_SCENE_ROUND_TIMER[4] = 0
                     end
                 end
             end
@@ -1137,8 +1137,8 @@ function update_game_scene_HUD_win_marks(win_marks_obj)
         ["add_one"] = function()
             local side = win_marks_obj["side"]
             local target = win_marks_obj["target"]
-            WIN_MARK[side] = math.min(WIN_MARK[side] + 0.05,target)
-            if WIN_MARK[side] >= target then
+            GAME_SCENE_WIN_MARK[side] = math.min(GAME_SCENE_WIN_MARK[side] + 0.05,target)
+            if GAME_SCENE_WIN_MARK[side] >= target then
                 win_marks_obj["target"] = nil
                 win_marks_obj["state"] = "off"
             end
@@ -1151,12 +1151,12 @@ function update_game_scene_HUD_win_marks(win_marks_obj)
 end
 function update_game_scene_HUD_match_point(match_point_obj)
     local side = match_point_obj["side"]
-    local match_point_requirement = ROUND_FT - 1
+    local match_point_requirement = GAME_SCENE_ROUND_FT - 1
     local anim = anim_UI_point_linear_game_scene_timer_ease_in_opacity_0_1
     local switch = {
         ["stop"] = function()
-            -- if WIN_MARK[side] >= match_point_requirement then
-            --     MATCH_POINT[side] = 1
+            -- if GAME_SCENE_WIN_MARK[side] >= match_point_requirement then
+            --     GAME_SCENE_MATCH_POINT[side] = 1
             --     match_point_obj["state"] = "toggle"
             --     match_point_obj[4] = 0
             --     init_point_linear_anim_with(match_point_obj,anim)

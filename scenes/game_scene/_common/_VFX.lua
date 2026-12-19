@@ -118,7 +118,7 @@ function insert_VFX_game_scene_char_overdrive_badge(obj_char)
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     local image = common_game_scene_get_overdrive_badge_image_table(obj_char["player_side"])
-    local anim = OVERDRIVE_BADGE_ANIM
+    local anim = GAME_SCENE_OVERDRIVE_BADGE_ANIM
     if obj_char["height"] == "air" then
         obj_VFX["y_offset"] = 715
     else
@@ -195,7 +195,7 @@ function insert_VFX_game_scene_char_overdrive_badge_partical(obj_char)
     obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCT"]["scale_anim"] = 0
     obj_VFX["LCD"]["scale_anim"] = 0
-    init_point_linear_anim_without(obj_VFX,OVERDRIVE_BADGE_ANIM.scale)
+    init_point_linear_anim_without(obj_VFX,GAME_SCENE_OVERDRIVE_BADGE_ANIM.scale)
     obj_VFX["update"] = function()
         -- 帧号只用于粒子的 phase / 时间轴;缩放交给 point_linear_anim
         obj_VFX["f"] = obj_VFX["f"] + 1
@@ -203,7 +203,7 @@ function insert_VFX_game_scene_char_overdrive_badge_partical(obj_char)
             obj_VFX["f"] = 0
             obj_VFX[8] = obj_VFX[8] + 1
         end
-        point_linear_animator(obj_VFX,OVERDRIVE_BADGE_ANIM.scale)
+        point_linear_animator(obj_VFX,GAME_SCENE_OVERDRIVE_BADGE_ANIM.scale)
         obj_VFX["life"] = obj_VFX["life"] - 1
         if obj_char["state"] ~= "burst_overdrive" then
             obj_VFX["life"] = 0
@@ -3283,7 +3283,7 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
 end
 -- block
 function insert_VFX_game_scene_char_FD_block(obj_char)
-    local config = FD_BLOCK_VFX_CONFIG
+    local config = GAME_SCENE_FD_BLOCK_VFX_CONFIG
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     local anchor_table =

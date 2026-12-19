@@ -37,7 +37,7 @@ EDITS = [
         -- insert_VFX
         hit_side_obj_char["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
         -- play_SFX
-        play_obj_audio(hit_side_move_SFX_table["4_6Launcher_hit"])
+        play_audio_obj(hit_side_move_SFX_table["4_6Launcher_hit"])
         -- draw_correction
         hit_side_obj_char[8] = 5
     end""",
@@ -47,7 +47,7 @@ EDITS = [
         -- insert_VFX
         hit_side_obj_char["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
         -- play_SFX
-        play_obj_audio(hit_side_move_SFX_table["4_6Launcher_hit"])
+        play_audio_obj(hit_side_move_SFX_table["4_6Launcher_hit"])
         -- draw_correction
         hit_side_obj_char[8] = 5
     end"""),
@@ -60,7 +60,7 @@ EDITS = [
         -- insert_VFX
         hit_side_obj_char["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
         -- play_SFX
-        play_obj_audio(hit_side_move_SFX_table["j4_6Launcher_hit"])
+        play_audio_obj(hit_side_move_SFX_table["j4_6Launcher_hit"])
         -- draw_correction
         hit_side_obj_char[8] = 4
     end""",
@@ -70,7 +70,7 @@ EDITS = [
         -- insert_VFX
         hit_side_obj_char["hit_VFX_insert_function"](hit_side_obj_char,hurt_side_obj_char)
         -- play_SFX
-        play_obj_audio(hit_side_move_SFX_table["j4_6Launcher_hit"])
+        play_audio_obj(hit_side_move_SFX_table["j4_6Launcher_hit"])
         -- draw_correction
         hit_side_obj_char[8] = 4
     end"""),
@@ -146,7 +146,7 @@ EDITS = [
         obj_char["shot_sys_reticle"][8] = 0
         obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
         -- play_SFX
-        play_obj_audio(move_SFX_table["5H_reticle_ease_in"])
+        play_audio_obj(move_SFX_table["5H_reticle_ease_in"])
     end
     res[1] = function()
         obj_char["shot_sys_reticle"][4] = 0.4
@@ -166,7 +166,7 @@ EDITS = [
         obj_char["shot_sys_reticle"][8] = 0
         obj_char["shot_sys_reticle_sprite_sheet"] = "5H_reticle_unlocked"
         -- play_SFX
-        play_obj_audio(move_SFX_table["5H_reticle_ease_in"])
+        play_audio_obj(move_SFX_table["5H_reticle_ease_in"])
     end
     res[1] = function()
         -- shot_sys
@@ -193,7 +193,7 @@ EDITS = [
         obj_char["shot_sys_reticle"][8] = 0
         -- play_SFX
         if sprite_sheet == "5H_reticle_locking" then
-            play_obj_audio(move_SFX_table["5H_reticle_locking"])
+            play_audio_obj(move_SFX_table["5H_reticle_locking"])
         end
     end
     res[1] = function()
@@ -215,7 +215,7 @@ EDITS = [
         obj_char["shot_sys_reticle"][8] = 0
         -- play_SFX
         if sprite_sheet == "5H_reticle_locking" then
-            play_obj_audio(move_SFX_table["5H_reticle_locking"])
+            play_audio_obj(move_SFX_table["5H_reticle_locking"])
         end
     end
     res[1] = function()
@@ -276,7 +276,7 @@ EDITS = [
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
         -- play_SFX
-        play_obj_audio(move_SFX_table["5H_reticle_ease_out"])
+        play_audio_obj(move_SFX_table["5H_reticle_ease_out"])
     end
     res[2] = function()
         obj_char["shot_sys_reticle"][8] = 1
@@ -290,7 +290,7 @@ EDITS = [
         obj_char["shot_sys_reticle"][4] = 1
         obj_char["shot_sys_reticle"][8] = 0
         -- play_SFX
-        play_obj_audio(move_SFX_table["5H_reticle_ease_out"])
+        play_audio_obj(move_SFX_table["5H_reticle_ease_out"])
     end
     res[2] = function()
         -- shot_sys

@@ -55,7 +55,7 @@ function love.load()
     log("shader compile: " .. (ok and "OK" or ("FAIL " .. tostring(err))))
     if not ok then bad("shader compile"); flush(); love.event.quit(1); return end
 
-    local config = BURST_SHOCKWAVE_PROJECTILE_CONFIG
+    local config = GAME_SCENE_BURST_SHOCKWAVE_PROJECTILE_CONFIG
     log(string.format(
         "config: life=%s radius=%s r_start=%s r_grow=%s w_base=%s w_grow=%s bright=%s",
         tostring(config.life), tostring(config.radius), tostring(config.radius_start),

@@ -172,8 +172,8 @@ local function install_stubs()
     _G.load_game_scene_common_shader = function(i)
         _G.requested_shaders[#_G.requested_shaders + 1] = i
     end
-    _G.update_SFX_VOLUME = function() end
-    _G.update_BGM_VOLUME = function() end
+    _G.update_audio_sfx_volume = function() end
+    _G.update_audio_bgm_volume = function() end
     -- 其余未定义全局:返回 no-op 函数(只影响初始化类调用,不影响贴图 key 检查)
     setmetatable(_G, {
         __index = function(t, k)

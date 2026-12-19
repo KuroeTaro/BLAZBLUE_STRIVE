@@ -25,7 +25,7 @@ function draw_game_scene_main()
     draw_game_scene_char_LP_attachment_back()
     draw_game_scene_char_RP_attachment_back()
     -- 绘制角色
-    love.graphics.setCanvas(DRAW_MAIN_CHARACTER_CANVAS)
+    love.graphics.setCanvas(CANVAS_CHARACTER_MAIN)
     love.graphics.clear()
     local side_table = {
         ["L"] = function()
@@ -37,9 +37,9 @@ function draw_game_scene_main()
             draw_game_scene_char_RP()
         end
     }
-    side_table[CHARACTER_VISUAL_FRONT]()
+    side_table[GAME_SCENE_CHARACTER_VISUAL_FRONT]()
     love.graphics.setCanvas()
-    love.graphics.draw(DRAW_MAIN_CHARACTER_CANVAS)
+    love.graphics.draw(CANVAS_CHARACTER_MAIN)
     -- 绘制上帝光
     draw_game_scene_stage_glow() -- 5 draw calls 10
     -- 绘制静态HUD
@@ -65,10 +65,10 @@ function draw_game_scene_main()
     draw_game_scene_add_to_sprite_batch_round_timer(obj_HUD_game_scene_timer,image_sprite_sheet)
     -- round_win_mark
     draw_game_scene_add_to_sprite_batch_round_win_marks(
-        obj_HUD_game_scene_win_marks_LP,image_sprite_sheet,"HUD_win_mark",WIN_MARK["L"]
+        obj_HUD_game_scene_win_marks_LP,image_sprite_sheet,"HUD_win_mark",GAME_SCENE_WIN_MARK["L"]
     )
     draw_game_scene_add_to_sprite_batch_round_win_marks(
-        obj_HUD_game_scene_win_marks_RP,image_sprite_sheet,"HUD_win_mark",WIN_MARK["R"]
+        obj_HUD_game_scene_win_marks_RP,image_sprite_sheet,"HUD_win_mark",GAME_SCENE_WIN_MARK["R"]
     )
     -- health
     draw_game_scene_add_to_sprite_batch_linear_bars(
@@ -154,7 +154,7 @@ function draw_game_scene_main()
     draw_game_scene_char_RP_VFX_HUD()
     -- 透过上帝光和HUD
     love.graphics.setColor(1,1,1,0.5)
-    love.graphics.draw(DRAW_MAIN_CHARACTER_CANVAS) -- 1 draw call 13
+    love.graphics.draw(CANVAS_CHARACTER_MAIN) -- 1 draw call 13
     love.graphics.setColor(1,1,1,1)
     -- 绘制前侧挂件
     draw_game_scene_char_LP_attachment_front()
@@ -177,7 +177,7 @@ function draw_game_scene_main()
     end
     obj = obj_annoucer_game_scene_act_num
     if obj[4] ~= 0 then
-        image_sprite_sheet = image_sprite_sheet_table_announcer_game_scene_act_number[ROUND_COUNTER]
+        image_sprite_sheet = image_sprite_sheet_table_announcer_game_scene_act_number[GAME_SCENE_ROUND_COUNTER]
         image_sprite_sheet["sprite_batch"]:clear()
         draw_2d_image_sprite_batch(obj,image_sprite_sheet,obj[8])
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
@@ -190,7 +190,7 @@ function draw_game_scene_main()
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
     end
     -- draw_game_scene_act_common(obj_annoucer_game_scene_act_common,image_table_announcer_game_scene_act_common)
-    -- draw_2d_image_table(obj_annoucer_game_scene_act_num,image_table_announcer_game_scene_act_number[ROUND_COUNTER]) -- 1 draw call 15
+    -- draw_2d_image_table(obj_annoucer_game_scene_act_num,image_table_announcer_game_scene_act_number[GAME_SCENE_ROUND_COUNTER]) -- 1 draw call 15
     -- draw_2d_image_table(obj_annoucer_game_scene_lets_dance,image_table_announcer_game_scene_lets_dance) -- 1 draw call 17
     obj = obj_UI_game_scene_movie_cover
     image_sprite_sheet = image_sprite_sheet_UI_game_scene_movie_cover
@@ -242,7 +242,7 @@ function draw_game_scene_add_to_sprite_batch_round_timer(
     image_sprite_sheet["sprite_batch"]:setColor(1,1,1,opacity)
     for i = 1,2,1 do
         image_sprite_sheet["sprite_batch"]:add(
-            quads[ROUND_TIMER[i] + 1],x + draw_resolution_correction((i - 1)*23),y,r,sx,sy
+            quads[GAME_SCENE_ROUND_TIMER[i] + 1],x + draw_resolution_correction((i - 1)*23),y,r,sx,sy
         )
     end
     image_sprite_sheet["sprite_batch"]:setColor(1,1,1,1)
@@ -447,7 +447,7 @@ function draw_game_scene_act_common(obj,image_sprite_sheet)
 end
 -- glsl_draws
 function draw_VFX_game_scene_partical_3d_canvas(obj_VFX,shader,time,opacity)
-    -- DRAW_VFX_PARTICAL_3D_CANVAS 固定贴在 (0,0),不随摄像机移动。
+    -- CANVAS_VFX_PARTICAL 固定贴在 (0,0),不随摄像机移动。
     -- 每次绘制都把摄像机位置与特效平面 z 送进 shader,由 shader 重建世界空间粒子场,
     -- 因此摄像机横移/推拉时粒子会产生真实视差,而画面四周永远是满的。
     -- obj_VFX[3] 是特效所在的世界平面 z
@@ -457,9 +457,9 @@ function draw_VFX_game_scene_partical_3d_canvas(obj_VFX,shader,time,opacity)
     -- 下面两张表复用同一份,避免每帧新建(项目开了 nuGC)
     local obj_camera = obj_stage_game_scene_camera
     local camera_pos = {obj_camera[1],obj_camera[2],obj_camera[3]}
-    local width,height = DRAW_VFX_PARTICAL_3D_CANVAS:getDimensions()
+    local width,height = CANVAS_VFX_PARTICAL:getDimensions()
     local partical_3d_res = {width,height}
-    love.graphics.setCanvas(DRAW_VFX_PARTICAL_3D_CANVAS)
+    love.graphics.setCanvas(CANVAS_VFX_PARTICAL)
     love.graphics.clear(0,0,0,0)
     love.graphics.setShader(shader)
     shader:send("time",time)
@@ -472,7 +472,7 @@ function draw_VFX_game_scene_partical_3d_canvas(obj_VFX,shader,time,opacity)
     love.graphics.setCanvas()
     love.graphics.setBlendMode("add")
     love.graphics.setColor(1,1,1,1)
-    love.graphics.draw(DRAW_VFX_PARTICAL_3D_CANVAS)
+    love.graphics.draw(CANVAS_VFX_PARTICAL)
     love.graphics.setBlendMode("alpha")
 end
 function draw_VFX_game_scene_partical_3d_counter_opacity(frame)
@@ -488,7 +488,7 @@ function draw_VFX_game_scene_char_FD_block(shader,obj_VFX,opacity)
     if opacity <= 0.0 then
         return
     end
-    local config = FD_BLOCK_VFX_CONFIG
+    local config = GAME_SCENE_FD_BLOCK_VFX_CONFIG
     local obj_camera = obj_stage_game_scene_camera
     local width,height = love.graphics.getDimensions()
     local projection = draw_resolution_correction(800)/(obj_VFX[3] - obj_camera[3])
@@ -533,7 +533,7 @@ function draw_VFX_game_scene_overdrive_badge_partical(
     local coords = draw_3d_point_to_2D(obj_camera,obj_VFX)
     local projection = draw_resolution_correction(800)/(obj_VFX[3] - obj_camera[3])
     local radius = 500*projection
-    local config = OVERDRIVE_BADGE_PARTICAL_CONFIG
+    local config = GAME_SCENE_OVERDRIVE_BADGE_PARTICAL_CONFIG
     local particle_mesh = image_mesh_VFX_game_scene_overdrive_badge_partical
     love.graphics.setBlendMode("add")
     love.graphics.setColor(1,1,1,1)
@@ -589,8 +589,8 @@ function draw_projectile_game_scene_burst_shockwave(shader,obj_projectile,frame,
     -- projectile:burst shockwave —— 程序化冲击波飞行道具的全屏绘制入口
     -- 和 overdrive badge 的冲击波同一套坐标约定:shader 内部把屏幕像素换算成
     -- 1600x900 设计坐标,center / radius 都按设计像素送,所以分辨率变化不用重算。
-    -- 数值全部来自 BURST_SHOCKWAVE_PROJECTILE_CONFIG。
-    local config = BURST_SHOCKWAVE_PROJECTILE_CONFIG
+    -- 数值全部来自 GAME_SCENE_BURST_SHOCKWAVE_PROJECTILE_CONFIG。
+    local config = GAME_SCENE_BURST_SHOCKWAVE_PROJECTILE_CONFIG
     local obj_camera = obj_stage_game_scene_camera
     local width,height = love.graphics.getDimensions()
     local projection = draw_resolution_correction(800)/(obj_projectile[3] - obj_camera[3])

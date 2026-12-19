@@ -114,13 +114,13 @@ function load_start_scene_obj()
     obj_UI_start_scene_config_audio_SFX_bar_light["LCD"] = {0,0,0,0,0,0,0,0}
     obj_UI_start_scene_config_audio_SFX_bar_light["state"] = "default"
     -- BGM_bar_alpha
-    obj_UI_start_scene_config_audio_BGM_bar_alpha = {BGM_VOLUME*23,0,nil,0,1,1,0,0}
+    obj_UI_start_scene_config_audio_BGM_bar_alpha = {AUDIO_BGM_VOLUME*23,0,nil,0,1,1,0,0}
     obj_UI_start_scene_config_audio_BGM_bar_alpha["FCT"] = {0,0,0,0,0,0,0,0}
     obj_UI_start_scene_config_audio_BGM_bar_alpha["LCT"] = {0,0,0,0,0,0,0,0}
     obj_UI_start_scene_config_audio_BGM_bar_alpha["LCD"] = {0,0,0,0,0,0,0,0}
     obj_UI_start_scene_config_audio_BGM_bar_alpha["state"] = "default"
     -- SFX_bar_alpha
-    obj_UI_start_scene_config_audio_SFX_bar_alpha = {SFX_VOLUME*23,0,nil,0,1,1,0,0}
+    obj_UI_start_scene_config_audio_SFX_bar_alpha = {AUDIO_SFX_VOLUME*23,0,nil,0,1,1,0,0}
     obj_UI_start_scene_config_audio_SFX_bar_alpha["FCT"] = {0,0,0,0,0,0,0,0}
     obj_UI_start_scene_config_audio_SFX_bar_alpha["LCT"] = {0,0,0,0,0,0,0,0}
     obj_UI_start_scene_config_audio_SFX_bar_alpha["LCD"] = {0,0,0,0,0,0,0,0}
@@ -450,95 +450,95 @@ function load_start_scene_audio()
     audio_SFX_start_scene_confirm_0["LCT"] = {0}
     audio_SFX_start_scene_confirm_0["LCD"] = {0}
     audio_SFX_start_scene_confirm_0["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_confirm_0"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_confirm_0)
+    update_audio_sfx_volume(audio_SFX_start_scene_confirm_0)
     audio_SFX_start_scene_confirm_1 = {1}
     audio_SFX_start_scene_confirm_1["LCT"] = {0}
     audio_SFX_start_scene_confirm_1["LCD"] = {0}
     audio_SFX_start_scene_confirm_1["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_confirm_1"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_confirm_1)
+    update_audio_sfx_volume(audio_SFX_start_scene_confirm_1)
     audio_SFX_start_scene_confirm_2 = {1}
     audio_SFX_start_scene_confirm_2["LCT"] = {0}
     audio_SFX_start_scene_confirm_2["LCD"] = {0}
     audio_SFX_start_scene_confirm_2["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_confirm_2"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_confirm_2)
+    update_audio_sfx_volume(audio_SFX_start_scene_confirm_2)
     audio_SFX_start_scene_confirm_3 = {1}
     audio_SFX_start_scene_confirm_3["LCT"] = {0}
     audio_SFX_start_scene_confirm_3["LCD"] = {0}
     audio_SFX_start_scene_confirm_3["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_confirm_3"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_confirm_3)
+    update_audio_sfx_volume(audio_SFX_start_scene_confirm_3)
     -- exit
     audio_SFX_start_scene_exit_0 = {1}
     audio_SFX_start_scene_exit_0["LCT"] = {0}
     audio_SFX_start_scene_exit_0["LCD"] = {0}
     audio_SFX_start_scene_exit_0["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_exit_0"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_exit_0)
+    update_audio_sfx_volume(audio_SFX_start_scene_exit_0)
     audio_SFX_start_scene_exit_1 = {1}
     audio_SFX_start_scene_exit_1["LCT"] = {0}
     audio_SFX_start_scene_exit_1["LCD"] = {0}
     audio_SFX_start_scene_exit_1["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_exit_1"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_exit_1)
+    update_audio_sfx_volume(audio_SFX_start_scene_exit_1)
     -- up_down_left_right
     audio_SFX_start_scene_up_0 = {1}
     audio_SFX_start_scene_up_0["LCT"] = {0}
     audio_SFX_start_scene_up_0["LCD"] = {0}
     audio_SFX_start_scene_up_0["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_up_0"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_up_0)
+    update_audio_sfx_volume(audio_SFX_start_scene_up_0)
     audio_SFX_start_scene_up_1 = {1}
     audio_SFX_start_scene_up_1["LCT"] = {0}
     audio_SFX_start_scene_up_1["LCD"] = {0}
     audio_SFX_start_scene_up_1["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_up_1"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_up_1)
+    update_audio_sfx_volume(audio_SFX_start_scene_up_1)
     audio_SFX_start_scene_down_0 = {1}
     audio_SFX_start_scene_down_0["LCT"] = {0}
     audio_SFX_start_scene_down_0["LCD"] = {0}
     audio_SFX_start_scene_down_0["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_down_0"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_down_0)
+    update_audio_sfx_volume(audio_SFX_start_scene_down_0)
     audio_SFX_start_scene_down_1 = {1}
     audio_SFX_start_scene_down_1["LCT"] = {0}
     audio_SFX_start_scene_down_1["LCD"] = {0}
     audio_SFX_start_scene_down_1["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_down_1"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_down_1)
+    update_audio_sfx_volume(audio_SFX_start_scene_down_1)
     audio_SFX_start_scene_left_0 = {1}
     audio_SFX_start_scene_left_0["LCT"] = {0}
     audio_SFX_start_scene_left_0["LCD"] = {0}
     audio_SFX_start_scene_left_0["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_left_0"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_left_0)
+    update_audio_sfx_volume(audio_SFX_start_scene_left_0)
     audio_SFX_start_scene_left_1 = {1}
     audio_SFX_start_scene_left_1["LCT"] = {0}
     audio_SFX_start_scene_left_1["LCD"] = {0}
     audio_SFX_start_scene_left_1["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_left_1"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_left_1)
+    update_audio_sfx_volume(audio_SFX_start_scene_left_1)
     audio_SFX_start_scene_right_0 = {1}
     audio_SFX_start_scene_right_0["LCT"] = {0}
     audio_SFX_start_scene_right_0["LCD"] = {0}
     audio_SFX_start_scene_right_0["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_right_0"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_right_0)
+    update_audio_sfx_volume(audio_SFX_start_scene_right_0)
     audio_SFX_start_scene_right_1 = {1}
     audio_SFX_start_scene_right_1["LCT"] = {0}
     audio_SFX_start_scene_right_1["LCD"] = {0}
     audio_SFX_start_scene_right_1["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_right_1"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_right_1)
+    update_audio_sfx_volume(audio_SFX_start_scene_right_1)
     -- other
     audio_SFX_start_scene_blazblue_click_echo = {1}
     audio_SFX_start_scene_blazblue_click_echo["LCT"] = {0}
     audio_SFX_start_scene_blazblue_click_echo["LCD"] = {0}
     audio_SFX_start_scene_blazblue_click_echo["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_blazblue_confirm_echo"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_blazblue_click_echo)
+    update_audio_sfx_volume(audio_SFX_start_scene_blazblue_click_echo)
     audio_SFX_start_scene_scene_out = {1}
     audio_SFX_start_scene_scene_out["LCT"] = {0}
     audio_SFX_start_scene_scene_out["LCD"] = {0}
     audio_SFX_start_scene_scene_out["audio"] = love.audio.newSource(ASSET_DATA[4]["SFX_scene_out"],"static")
-    update_SFX_VOLUME(audio_SFX_start_scene_scene_out)
+    update_audio_sfx_volume(audio_SFX_start_scene_scene_out)
     audio_BGM_start_scene_NOC_high = {1}
     audio_BGM_start_scene_NOC_high["LCT"] = {0}
     audio_BGM_start_scene_NOC_high["LCD"] = {0}
     audio_BGM_start_scene_NOC_high["audio"] = love.audio.newSource(ASSET_DATA[4]["BGM_NOC_high"],"stream")
-    update_BGM_VOLUME(audio_BGM_start_scene_NOC_high)
+    update_audio_bgm_volume(audio_BGM_start_scene_NOC_high)
     audio_BGM_start_scene_NOC_low = {0}
     audio_BGM_start_scene_NOC_low["LCT"] = {0}
     audio_BGM_start_scene_NOC_low["LCD"] = {0}
     audio_BGM_start_scene_NOC_low["audio"] = love.audio.newSource(ASSET_DATA[4]["BGM_NOC_low"],"stream")
-    update_BGM_VOLUME(audio_BGM_start_scene_NOC_low)
+    update_audio_bgm_volume(audio_BGM_start_scene_NOC_low)
     -- audio_anim
     anim_UI_point_linear_start_scene_audio_ease_in_0_1_volume = {}
     anim_UI_point_linear_start_scene_audio_ease_in_0_1_volume[0] = {0,5}
@@ -576,6 +576,6 @@ function preset_start_scene()
         obj_UI_start_scene_solid_color,anim_UI_point_linear_start_scene_solid_ease_in_opacity
     )
     state_machine_UI_start_scene_noise_BG_static_loop(obj_UI_start_scene_noise_bg)
-    play_obj_audio(audio_BGM_start_scene_NOC_high)
-    play_obj_audio(audio_BGM_start_scene_NOC_low)
+    play_audio_obj(audio_BGM_start_scene_NOC_high)
+    play_audio_obj(audio_BGM_start_scene_NOC_low)
 end
