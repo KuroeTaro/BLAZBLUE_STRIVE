@@ -315,17 +315,6 @@ function init_input_sys()
     INPUT_SYS_LAST_JOYSTICK_ID["L"] = nil
     INPUT_SYS_LAST_JOYSTICK_ID["R"] = nil
     --加载手柄按键 键盘按键 手柄z轴 对于指令的表
-    -- SP + 1/4/7 = 拉盾
-    -- SP + 3/6/9 + P = SPM1
-    -- SP + 2/5/8 + P = SPM2
-    -- SP + 3/6/9 + K = SPM3
-    -- SP + 2/5/8 + K = SPM4
-    -- SP + 3/6/9 + S = SPM5
-    -- SP + 2/5/8 + S = SPM6
-    -- SP + 3/6/9 + H = SPM7
-    -- SP + 2/5/8 + H = SPM8
-    -- SP + 3/6/9 + Launcher = 26D
-    -- SP + 2/5/8 + Launcher = 24D
     INPUT_SYS_COMMAND_TABLE = {
         "up","down","left","right",
         "P","S","H","K",
