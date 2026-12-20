@@ -56,6 +56,11 @@ local move_SFX_folder_table = {
         }
     },
     {folder = "special/6SP_S",files = {"6SP_S_block","6SP_S_counter","6SP_S_hit","6SP_S_whiff"}},
+    {folder = "UA/5UA",files = {
+            "5UA_projectile_loop_shot_block","5UA_projectile_loop_shot_counter","5UA_projectile_loop_shot_hit",
+            "5UA_projectile_whiff"
+        }
+    },
     -- overdrive
     {folder = "overdrive",files = {"overdrive"}},
     {folder = "burst",files = {"burst"}}

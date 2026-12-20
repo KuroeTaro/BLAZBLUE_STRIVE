@@ -1324,6 +1324,21 @@ function order_load_game_scene_char_LP_audio(load_order)
                 update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
             end
         end,
+        -- move_SFX_UA
+        [13] = function()
+            local load_name_table = {
+                "5UA_projectile_loop_shot_block","5UA_projectile_loop_shot_counter","5UA_projectile_loop_shot_hit",
+                "5UA_projectile_whiff"
+            }
+            for i = 1,#load_name_table do
+                local v = load_name_table[i]
+                audio_SFX_game_scene_move_SFX_LP[v] = {1,LCT = {0},LCD = {0}}
+                audio_SFX_game_scene_move_SFX_LP[v]["audio"] = love.audio.newSource(
+                    PLAYER_AUDIO_DATA["move_SFX"][v],"static"
+                )
+                update_audio_sfx_volume(audio_SFX_game_scene_move_SFX_LP[v])
+            end
+        end,
     }
     local this_function = switch[load_order]
     if this_function then this_function() end
