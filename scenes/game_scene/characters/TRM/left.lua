@@ -881,6 +881,10 @@ function load_game_scene_texture_LP()
         texture_table_game_scene_LP["6SP_P_arua_particle_image_data"]
     )
     texture_table_game_scene_LP["6SP_P_arua_particle_image"]:setFilter("nearest","nearest")
+    -- 5UA loop_shot 命中附加特效的粒子 mesh(按本侧 config 的 particle_count 建一次, 同一侧共用)
+    texture_table_game_scene_LP["5UA_partical_particle_mesh"] = common_particle_mesh_new(
+        config_game_scene_LP["5UA_partical"].particle_count
+    )
 end
 function load_game_scene_config_char_LP()
     config_game_scene_LP = {}
@@ -954,6 +958,37 @@ function load_game_scene_config_char_LP()
             lum_max = 1.0,           -- 最亮处亮度(1 = tint 原色)
             lum_gamma = 2.0   -- 亮度曲线:1 = 线性;>1 中间调变暗、整体更暗(最亮处不变);<1 反之
         }
+    }
+    -- 5UA loop_shot 命中附加特效: 圆形冲击波 + 向外冲的粒子(程序化绘制, 无序列帧贴图)
+    --   shader: shaders/characters/TRM/5UA_partical_shockwave.glsl(独立副本, 全屏 rectangle, 1600x900 设计坐标)
+    --           shaders/characters/TRM/5UA_partical_particle.glsl(独立副本, 顶点着色器生成 quad, 屏幕像素)
+    --   粒子 mesh 在 load_game_scene_texture_LP 里按 particle_count 建
+    -- 半径 / 厚度都是 × 基准半径 R(设计像素,已含透视); life 也是粒子爆发段的总时长
+    config_game_scene_LP["5UA_partical"] = {
+        -- 生命(帧) / 基准半径(设计像素)
+        life = 24,
+        radius = 250,
+        -- 冲击波主环:起始半径(× R)、扩散量(× R)、厚度(× R)从 base 长到 grow
+        radius_start = 0.50,
+        radius_grow = 1.20,
+        width_base = 0.10,
+        width_grow = 0.28,
+        brightness = 1.15,
+        -- 内侧回波:半径倍率 + 亮度倍率(0 = 不要回波)
+        echo_scale = 0.72,
+        echo_strength = 0.40,
+        -- 起手中心闪光:强度 + 大小(× R)
+        flash_strength = 0.70,
+        flash_size = 0.45,
+        -- 淡出曲线:越大结尾收得越快
+        fade_power = 12.50,
+        -- 颜色:暖白
+        color = {1.00,0.93,0.80},
+        -- 粒子: 数量(建 mesh 用)
+        particle_count = 64,
+        -- 粒子大小倍率 / 拖尾长度倍率(传给 5UA_partical_particle.glsl)
+        particle_size_scale = 0.25,
+        particle_trail_scale = 2.0,
     }
 end
 function load_game_scene_wallbreak_start_init_LP()
@@ -2041,9 +2076,17 @@ function order_load_game_scene_char_LP_shader(load_order)
                 end,define_table
             )
         end,
+        -- 5UA loop_shot 命中附加特效: 圆形冲击波(程序化)
         [2] = function()
+            shader_game_scene_LP["5UA_partical_shockwave"] = load_sys_warm_up_record_shader(
+                "shaders/characters/TRM/5UA_partical_shockwave.glsl","add","rectangle"
+            )
         end,
+        -- 5UA loop_shot 命中附加特效: 向外冲的粒子(顶点着色器生成 quad)
         [3] = function()
+            shader_game_scene_LP["5UA_partical_particle"] = load_sys_warm_up_record_shader(
+                "shaders/characters/TRM/5UA_partical_particle.glsl","add","mesh"
+            )
         end
     }
     local this_function = switch[load_order]

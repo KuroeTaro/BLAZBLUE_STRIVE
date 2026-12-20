@@ -1158,7 +1158,9 @@ function insert_VFX_game_scene_char_TRM_5UA_blast(obj_char,x,y,sx,sy)
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
         )
+        love.graphics.setBlendMode("add")
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
     end
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
@@ -1231,7 +1233,9 @@ function insert_VFX_game_scene_char_TRM_5UA_drone(hit_side_obj_char,hurt_side_ob
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
         )
+        love.graphics.setBlendMode("add")
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
     end
     table.insert(hit_side_obj_char["VFX_common_front_table"],obj_VFX)
 end
@@ -1254,7 +1258,7 @@ function insert_VFX_game_scene_char_TRM_5UA_halo(obj_char,ease_out_countdown)
         ["knockout"] = true
     }
     obj_VFX["life"] = ease_out_countdown + 40
-    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(20)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(30)
     obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-640)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
@@ -1364,7 +1368,9 @@ function insert_VFX_game_scene_char_TRM_5UA_halo(obj_char,ease_out_countdown)
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
         )
+        love.graphics.setBlendMode("add")
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
     end
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
@@ -1376,7 +1382,7 @@ function insert_VFX_game_scene_char_TRM_5UA_smoke_burst(obj_char)
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["5UA_smoke_burst_move_VFX"]
     obj_VFX["life"] = 40
-    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-450)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-460)
     obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-200)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = 1
@@ -1404,7 +1410,7 @@ function insert_VFX_game_scene_char_TRM_5UA_smoke_burst(obj_char)
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-450)
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-460)
         obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-200)
         obj_VFX[3] = obj_char[3]
         obj_VFX[4] = 1
@@ -1555,7 +1561,9 @@ function insert_VFX_game_scene_char_TRM_5UA_smoke_loop(obj_char,ease_out_countdo
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
         )
+        love.graphics.setBlendMode("add")
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
     end
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
@@ -1661,6 +1669,54 @@ function insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(hit_side_obj_char,hurt
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
     end
     table.insert(hurt_side_obj_char["VFX_hit_front_table"],obj_VFX)
+end
+function insert_VFX_game_scene_char_TRM_5UA_partical(hit_side_obj_char,hurt_side_obj_char)
+    -- 5UA loop_shot 命中附加特效:敌方角色中心为圆心的圆形冲击波 + 向外冲的粒子
+    -- 程序化绘制(无序列帧贴图), 由 _character_function.lua 的 character_function_game_scene_TRM_5UA_partical_draw 负责画
+    -- x_y_z_opacity_sx_sy_r_f
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local hit_side = hit_side_obj_char["player_side"]
+    local hit_side_config = common_game_scene_get_config(hit_side)
+    local hit_side_shader_table = common_game_scene_get_shader(hit_side)
+    local hit_side_texture_table = common_game_scene_get_texture_table(hit_side)
+    local config = hit_side_config["5UA_partical"]
+    local shockwave_shader = hit_side_shader_table["5UA_partical_shockwave"]
+    local particle_shader = hit_side_shader_table["5UA_partical_particle"]
+    local particle_mesh = hit_side_texture_table["5UA_partical_particle_mesh"]
+    local height_offset = { -- pushbox高度 -> 准星视觉高度偏移
+        [370] = 315,
+        [285] = 200,
+        [200] = 100,
+        [130] = 100
+    }
+    -- 中心: 对方角色中心(与 drone / loop_shot_hit 同一算法)
+    local target_center_x = hurt_side_obj_char["x"]
+    local target_center_y = hurt_side_obj_char["y"] - height_offset[hurt_side_obj_char["pushbox"][4]]
+    obj_VFX["config"] = config
+    obj_VFX["particle_mesh"] = particle_mesh
+    obj_VFX["life"] = config.life
+    obj_VFX["f"] = 0 -- 已经过的帧数(0 = 生成帧)
+    obj_VFX[1] = target_center_x
+    obj_VFX[2] = target_center_y
+    obj_VFX[3] = hurt_side_obj_char[3]
+    obj_VFX[4] = 1
+    obj_VFX[5] = 1
+    obj_VFX[6] = 1
+    obj_VFX[7] = 0
+    obj_VFX[8] = 0
+    obj_VFX["update"] = function()
+        obj_VFX["f"] = obj_VFX["f"] + 1
+        obj_VFX["life"] = obj_VFX["life"] - 1
+    end
+    obj_VFX["draw_sync"] = function() end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        character_function_game_scene_TRM_5UA_partical_draw(
+            obj_camera,obj_VFX,shockwave_shader,particle_shader
+        )
+    end
+    table.insert(hurt_side_obj_char["VFX_common_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)
     local obj_VFX = {0,0,0,1,1,1,0,0}

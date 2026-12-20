@@ -1135,3 +1135,51 @@ function character_function_game_scene_TRM_6SP_P_arua_draw(obj_camera,obj_VFX,sh
     love.graphics.setColor(1,1,1,1)
     love.graphics.setShader(previous_shader)
 end
+function character_function_game_scene_TRM_5UA_partical_draw(
+    obj_camera,obj_VFX,shockwave_shader,particle_shader
+)
+    -- 5UA loop_shot 命中附加特效:敌方角色中心为圆心的圆形冲击波 + 向外冲的粒子
+    -- 冲击波: shaders/characters/TRM/5UA_partical_shockwave.glsl(1600x900 设计坐标)
+    -- 粒子  : shaders/characters/TRM/5UA_partical_particle.glsl(顶点着色器, 屏幕像素)
+    local config = obj_VFX["config"]
+    local frame = obj_VFX["f"]
+    local opacity = obj_VFX[4]
+    local width,height = love.graphics.getDimensions()
+    local projection = draw_resolution_correction(800)/(obj_VFX[3] - obj_camera[3])
+    local coords = draw_3d_point_to_2D(obj_camera,obj_VFX)
+    local design_scale = 1600/width
+    local radius_screen = config.radius*projection
+    love.graphics.setBlendMode("add")
+    love.graphics.setColor(1,1,1,1)
+    -- 粒子: 5UA 专用爆发段 shader(time 从 0 = 爆发第一帧起算)
+    particle_shader:send("time",frame)
+    particle_shader:send("opacity",opacity)
+    particle_shader:send("center",coords)
+    particle_shader:send("radius",radius_screen)
+    particle_shader:send("size_scale",config.particle_size_scale)
+    particle_shader:send("trail_scale",config.particle_trail_scale)
+    love.graphics.setShader(particle_shader)
+    love.graphics.draw(obj_VFX["particle_mesh"])
+    -- 冲击波:全屏 rectangle
+    shockwave_shader:send("time",frame)
+    shockwave_shader:send("life",config.life)
+    shockwave_shader:send("opacity",opacity)
+    shockwave_shader:send("center",{coords[1]*design_scale,coords[2]*design_scale})
+    shockwave_shader:send("radius",radius_screen*design_scale)
+    shockwave_shader:send("resolution",{width,height})
+    shockwave_shader:send("tint",config.color)
+    shockwave_shader:send("shockwave_radius_start",config.radius_start)
+    shockwave_shader:send("shockwave_radius_grow",config.radius_grow)
+    shockwave_shader:send("shockwave_width_base",config.width_base)
+    shockwave_shader:send("shockwave_width_grow",config.width_grow)
+    shockwave_shader:send("shockwave_brightness",config.brightness)
+    shockwave_shader:send("shockwave_echo_scale",config.echo_scale)
+    shockwave_shader:send("shockwave_echo_strength",config.echo_strength)
+    shockwave_shader:send("shockwave_flash_strength",config.flash_strength)
+    shockwave_shader:send("shockwave_flash_size",config.flash_size)
+    shockwave_shader:send("shockwave_fade_power",config.fade_power)
+    love.graphics.setShader(shockwave_shader)
+    love.graphics.rectangle("fill",0,0,width,height)
+    love.graphics.setShader()
+    love.graphics.setBlendMode("alpha")
+end

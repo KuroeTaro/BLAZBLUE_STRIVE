@@ -9115,6 +9115,9 @@ function load_game_scene_anim_char_TRM_5UA(
                     hurt_side_obj_char,
                     shoting_VFX_pos_r[shoting_VFX_index]
                 )
+                insert_VFX_game_scene_char_TRM_5UA_partical(
+                    hit_side_obj_char,hurt_side_obj_char
+                )
             end
         elseif is_draw_frame then
             res[i+64] = function()
@@ -9141,6 +9144,9 @@ function load_game_scene_anim_char_TRM_5UA(
                     hit_side_obj_char,
                     hurt_side_obj_char,
                     shoting_VFX_pos_r[shoting_VFX_index]
+                )
+                insert_VFX_game_scene_char_TRM_5UA_partical(
+                    hit_side_obj_char,hurt_side_obj_char
                 )
             end
         end
