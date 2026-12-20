@@ -10684,6 +10684,10 @@ function update_game_scene_char_RP_heat_penalty_countdown()
 end
 function update_game_scene_char_RP_overdrive_countdown()
     local obj_char = obj_char_game_scene_char_RP
+    local UA_state = obj_char["state"] == "5UA"
+    or obj_char["state"] == "4UA"
+    or obj_char["state"] == "4SP_S_6UA"
+    -- state
     if obj_char["state"] == "hitstop"
     or obj_char["state"] == "hurtstop"
     or obj_char["state"] == "blockstop" then
@@ -10694,11 +10698,10 @@ function update_game_scene_char_RP_overdrive_countdown()
     end
     local t = obj_char["overdrive_timer"]
     -- 归零判定 (逐位判断, 到 00:00 才结束)
-    if t[1]+t[2]+t[3]+t[4] == 0
-    and obj_char["state"] ~= "5UA"
-    and obj_char["state"] ~= "4UA"
-    and obj_char["state"] ~= "4SP_S_6UA"
-    then
+    if t[1]+t[2]+t[3]+t[4] == 0 and UA_state then
+        obj_char["overdrive_timer"] = {0,0,0,0}
+        return
+    elseif t[1]+t[2]+t[3]+t[4] == 0 then
         obj_char["overdrive_timer"] = {0,0,0,0}
         obj_char["overdrive_gauge"][3] = "off"
         return

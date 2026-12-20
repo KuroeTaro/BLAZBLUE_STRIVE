@@ -1597,6 +1597,8 @@ function insert_VFX_game_scene_char_TRM_5UA_black_overlay(obj_char,time)
     end
     table.insert(obj_char["VFX_black_overlay_table"],obj_VFX)
 end
+function insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(obj_char,angle)
+end
 function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera

@@ -9081,7 +9081,7 @@ function load_game_scene_anim_char_TRM_5UA(
     local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     local obj_camera = obj_stage_game_scene_camera
     local obj_stage_main = obj_stage_game_scene_main
-    local shooting_loop_last_frame = 64 + 56 --120
+    local shooting_loop_last_frame = 64 + 56 + 24--120
     local shooting_overdrive = (hit_side_obj_char["overdrive_gauge"][3] == "on")
     local shooting_100_heat_gauge = (hit_side_obj_char["heat_gauge"][1] == hit_side_obj_char["heat_gauge"][2])
     local shooting_VFX_pos_x = {-220,-170,-220,-165}
@@ -9146,7 +9146,7 @@ function load_game_scene_anim_char_TRM_5UA(
         hit_side_obj_char["heat_gauge"][1] = hit_side_obj_char["heat_gauge"][1] - heat_gauge_decrease
     end
     if shooting_overdrive then
-        shooting_loop_last_frame = shooting_loop_last_frame + 60 --180
+        shooting_loop_last_frame = shooting_loop_last_frame + 60 + 24 --180
     end
     res["prop_f"] = "f"
     res["anim_length"] = shooting_loop_last_frame + 55
