@@ -1158,9 +1158,7 @@ function insert_VFX_game_scene_char_TRM_5UA_blast(obj_char,x,y,sx,sy)
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
         )
-        love.graphics.setBlendMode("add")
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
-        love.graphics.setBlendMode("alpha")
     end
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
@@ -1233,9 +1231,7 @@ function insert_VFX_game_scene_char_TRM_5UA_drone(hit_side_obj_char,hurt_side_ob
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
         )
-        love.graphics.setBlendMode("add")
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
-        love.graphics.setBlendMode("alpha")
     end
     table.insert(hit_side_obj_char["VFX_common_front_table"],obj_VFX)
 end
@@ -1368,9 +1364,7 @@ function insert_VFX_game_scene_char_TRM_5UA_halo(obj_char,ease_out_countdown)
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
         )
-        love.graphics.setBlendMode("add")
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
-        love.graphics.setBlendMode("alpha")
     end
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end

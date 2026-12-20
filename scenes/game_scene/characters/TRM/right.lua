@@ -383,7 +383,6 @@ function load_game_scene_obj_char_RP()
         ["4_6Launcher"] = true,
         ["j4_6Launcher"] = true,
         ["4SP_P"] = true,
-        ["4SP_S"] = true,
         ["4UA"] = true,
         ["5UA"] = true,
         ["4SP_S_6UA"] = true
