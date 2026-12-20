@@ -2588,7 +2588,7 @@ function insert_projectile_game_scene_char_TRM_5UA_shot_loop(hit_side_obj_char,h
     obj_projectile["hitbox_table"] = {}
     obj_projectile["hit_type"] = "strike"
     obj_projectile["hit_guard_type"] = "all"
-    obj_projectile["hit_hurt_blockstop_countdown"] = 1
+    obj_projectile["hit_hurt_blockstop_countdown"] = 3
     obj_projectile["hit_damage"] = 300.0
     obj_projectile["hit_damage_correction_factor"] = 0.9
     obj_projectile["hit_heat_gain"] = 5.0
@@ -2868,11 +2868,11 @@ function load_game_scene_anim_char_TRM_5UA_shot_loop_projectile_ground_block(
         -- character_uncommon_init
         character_uncommon_init()
     end
-    res[3] = function()
+    res[4] = function()
         -- draw_correction
         hurt_side_obj_char[8] = 3
     end
-    res[6] = function()
+    res[7] = function()
         -- input_sys_cache
         hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
         common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
@@ -3237,13 +3237,252 @@ end
 --                              hurt_block_VFX_insert_function
 -- animation                    projectile_animation camera_x_shake_anim camera_y_shake_anim camera_enclosing_anim enclose_position_offset
 -- update/update_sub_frame/draw
--- uncommon
+-- uncommon wallbreaks
 -- projectile_init_fix
-function insert_projectile_game_scene_char_TRM_5UA_last_blast(hit_side_obj_char,hurt_side_obj_char)
+function insert_projectile_game_scene_char_TRM_5UA_last_blast(hit_side_obj_char,hurt_side_obj_char,wallbreaks)
+    -- x_y_z_opacity_sx_sy_r_f
+    local obj_projectile = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local hit_side = hit_side_obj_char["player_side"]
+    local hit_side_projectile_sprite_sheet_table = common_game_scene_get_projectile_sprite_sheet_table(hit_side)
+    local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
+    -- common
+    obj_projectile["type"] = "projectile"
+    obj_projectile["life"] = 24 -- 12 帧, 每 2 tick 换 1 帧(60fps 下等效 30fps)
+    obj_projectile["x"] = hurt_side_obj_char["x"]
+    obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
+    obj_projectile["velocity"] = {0,0}
+    obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
+    obj_projectile["f"] = -1
+    obj_projectile["sprite_sheet"] = "5UA_last_blast_projectile"
+    -- wallbreaks: true=可上墙/碎墙 false=不可; 同时影响受击动画里 wallhurt_* 标记
+    obj_projectile["wallbreaks"] = (wallbreaks == true)
+    -- projectile_clashed_function_nil
+    -- enemy_interact_function
+    obj_projectile["hitbox_table"] = {}
+    obj_projectile["hit_type"] = "strike"
+    obj_projectile["hit_guard_type"] = "all"
+    obj_projectile["hit_hurt_blockstop_countdown"] = 1
+    obj_projectile["hit_damage"] = 300.0
+    obj_projectile["hit_damage_correction_factor"] = 0.9
+    obj_projectile["hit_heat_gain"] = 5.0
+    obj_projectile["hit_wallbreak_damage"] = 20.0
+    obj_projectile["hurt_heat_gain"] = 2.0
+    obj_projectile["blocked_heat_gain"] = 8.0
+    obj_projectile["block_heat_gain"] = 2.0
+    obj_projectile["block_risk_gauge_gain"] = 25.0
+    obj_projectile["FD_block_heat_drain"] = 5.0
+    -- 受击动画类型与 shot_loop 一致: 全部高度共用 air_and_OTG_hurt(浮空击飞)
+    -- 具体击飞速度/阻力/重力等先沿用 shot_loop 的数值, 之后可单独调整
+    obj_projectile["stand_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
+        2.5,5,1.0,-7.5,1.5,1.0,
+        nil,
+        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+            nil,nil,nil,nil,nil,nil,
+            nil,nil,nil,nil,function() end
+        ),
+        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+    )
+    obj_projectile["stand_block_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_ground_block(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"4_stand_block_high","stand","5_stand_idle",
+        8,5,1.00,0,2.5,1.00,
+        nil,nil,nil,nil,false,"character",function() end
+    )
+    obj_projectile["crouch_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
+        2.5,5,1.0,-7.5,1.5,1.0,
+        nil,
+        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+            nil,nil,nil,nil,nil,nil,
+            nil,nil,nil,nil,function() end
+        ),
+        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+    )
+    obj_projectile["crouch_block_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_ground_block(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"1_crouch_block","crouch","1_2_3_crouch",
+        8,5,1.00,0,2.5,1.00,
+        nil,nil,nil,nil,false,"character",function() end
+    )
+    obj_projectile["air_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
+        2.5,5,1.0,-7.5,1.5,1.0,
+        nil,
+        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+            nil,nil,nil,nil,nil,nil,
+            nil,nil,nil,nil,function() end
+        ),
+        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+    )
+    obj_projectile["air_block_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_block(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"1_4_7_air_block","air","5_stand_idle",
+        12.5,5,1.00,-7.5,12.5,1.00,
+        nil,nil,nil,nil,false,"character",function() end
+    )
+    obj_projectile["OTG_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
+        2.5,5,1.0,-7.5,1.5,1.0,
+        nil,
+        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+            nil,nil,nil,nil,nil,nil,
+            nil,nil,nil,nil,function() end
+        ),
+        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+    )
+    obj_projectile["wallstick_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
+        2.5,5,1.0,-7.5,1.5,1.0,
+        nil,
+        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+            nil,nil,nil,nil,nil,nil,
+            nil,nil,nil,nil,function() end
+        ),
+        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+    )
+    if obj_projectile["wallbreaks"] then
+        -- wallbreaks=true: 上墙时切到通用碎墙受击动画(会再次设置 wallhurt_* 标记)
+        obj_projectile["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,true
+        )
+    end
+    obj_projectile["projectile_active"] = false
+    obj_projectile["projectile_counter_ver_function"] = common_game_scene_counter_ver0
+    obj_projectile["hit_SFX"] = hit_side_move_SFX_table["5UA_projectile_loop_shot_hit"] -- 暂时沿用 5UA 射击循环音效
+    obj_projectile["hit_block_SFX"] = hit_side_move_SFX_table["5UA_projectile_loop_shot_block"]
+    obj_projectile["hit_counter_SFX"] = hit_side_move_SFX_table["5UA_projectile_loop_shot_counter"]
+    obj_projectile["hit_whiff_SFX"] = hit_side_move_SFX_table["5UA_projectile_whiff"]
+    obj_projectile["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+    obj_projectile["enemy_interact_function"] = function()
+        if collision_projectile_hit_confirm_test(obj_projectile,hurt_side_obj_char) then
+            -- projectile_active
+            obj_projectile["projectile_active"] = false
+            -- block_test
+            local hurt_side_block_bool = character_function_game_scene_TRM_shot_sys_at_the_ready_block_test(
+                obj_projectile,hurt_side_obj_char
+            )
+            -- risk_gauge
+            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] and
+            (not hurt_side_block_bool) then
+                hurt_side_obj_char["hurt_state"] = "counter"
+            end
+            -- counter/hit/block
+            if hurt_side_obj_char["hurt_state"] == "counter" then -- idle_unblock_punish_counter_GP_parry
+                -- state_number
+                obj_projectile["hit_damage"] = obj_projectile["hit_damage"]*1.1
+                -- play_SFX
+                play_audio_obj(obj_projectile["hit_counter_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
+            elseif not hurt_side_block_bool then
+                -- play_SFX
+                play_audio_obj(obj_projectile["hit_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
+            elseif hurt_side_block_bool then
+                -- play_SFX
+                play_audio_obj(obj_projectile["hit_block_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
+            end
+            -- common_hurt_function
+            common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
+        end
+    end
+    -- friendly_interact_function_nil
+    -- friction_update_function_nil
+    -- gravity_update_function_nil
+    -- animation
+        -- projectile_animation
+        -- this projectile is spwaned by an attchment of charcter,so the animation is init and play at same frame with spawning.
+    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_main(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile
+    )
+    init_character_anim_with(
+        obj_projectile,obj_projectile["projectile_animation"]
+    )
+        -- camera_animation
+    obj_projectile["camera_x_shake_anim"] = nil
+    obj_projectile["camera_y_shake_anim"] = nil
+    obj_projectile["camera_enclosing_anim"] = nil
+    obj_projectile["enclose_position_offset"] = nil
+    obj_projectile["camera_x_shake_anim"],obj_projectile["camera_y_shake_anim"] =
+    common_game_scene_hit_load_camera_shake_anim(0.25,15)
+    obj_projectile["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+    -- update
+    obj_projectile["update"] = function()
+        obj_projectile["x"] = hurt_side_obj_char["x"]
+        obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
+        character_animator(
+            obj_projectile,obj_projectile["projectile_animation"]
+        )
+        obj_projectile["life"] = obj_projectile["life"] - 1
+    end
+    -- update_sub_frame
+    obj_projectile["update_sub_frame"] = function()
+        obj_projectile["x"] = hurt_side_obj_char["x"]
+        obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
+    end
+    -- draw
+    obj_projectile["draw"] = function()
+        local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
+        -- 贴图 1000x1000, 视觉中心在帧中心(500,500); 绘制坐标为左上角
+        obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*500
+        obj_projectile[2] = obj_projectile["y"] - obj_projectile["sy"]*500
+        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+        obj_projectile[6] = obj_projectile["sy"]
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    -- uncommon
+    -- projectile_init_fix
+    obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*500
+    obj_projectile[2] = obj_projectile["y"] - obj_projectile["sy"]*500
+    obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+    obj_projectile[6] = obj_projectile["sy"]
+    -- hitbox 依据美术资产实体范围(alpha>128 约 790~870px)取 800x800, 中心对齐帧中心
+    obj_projectile["hitbox_table"] = {{0,0,800,800}}
+    obj_projectile["projectile_active"] = true
+    -- insert_projectile
+    table.insert(hit_side_obj_char["projectile_front_table"],obj_projectile)
 end
 function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_main(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile
 )
+    local res = {}
+    res["prop_f"] = "f"
+    res["anim_length"] = 24
+    for i = 0,11 do
+        res[i*2] = function()
+            -- draw_correction
+            obj_projectile[8] = i
+        end
+    end
+    res[0] = function()
+        -- draw_correction
+        obj_projectile[8] = 0
+        -- play_SFX
+        play_audio_obj(obj_projectile["hit_whiff_SFX"])
+    end
+    res[16] = function()
+        -- collide
+        obj_projectile["hitbox_table"] = {}
+        obj_projectile["projectile_active"] = false
+        -- draw_correction
+        obj_projectile[8] = 8
+    end
+    res[24] = function()
+        -- animation_end
+    end
+    return res
 end
 function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_ground_block(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
@@ -3254,6 +3493,95 @@ function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_ground_block(
     fix_direction,velocity_center,
     character_uncommon_init
 )
+    local res = {}
+    local hurt_side = hurt_side_obj_char["player_side"]
+    local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
+    local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
+    local hurt_side_anchor_data = common_game_scene_get_anchor(hurt_side)
+    local hurt_side_VFX_spawn_anchor_data = common_game_scene_get_VFX_spawn_anchor(hurt_side)
+    res["prop_f"] = "f"
+    res["anim_length"] = 12
+    res["block_type"] = "normal"
+    res[0] = function()
+        -- state
+        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
+        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
+        hurt_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hurt_side_obj_char["idle_cancel"] = false
+        -- state_number
+        local hurt_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hurt_side]
+        local hurt_side_FD_block =
+            test_input_sys_press_or_hold(hurt_side_input["correction_left"])
+            or test_input_sys_press_or_hold(hurt_side_input["correction_right"])
+        common_game_scene_projectile_apply_hurt_velocity(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
+            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
+            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
+            fix_direction,velocity_center
+        )
+        common_game_scene_projectile_apply_damage(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"block",hurt_side_FD_block
+        )
+        -- enemy_friend_interaction
+        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
+        hurt_side_obj_char["wallhurt_wallstickable"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
+        hurt_side_obj_char["strike_inv"] = false
+        hurt_side_obj_char["strike_inv_countdown"] = 0
+        hurt_side_obj_char["throw_inv"] = true
+        hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5
+        hurt_side_obj_char["projectile_inv"] = false
+        hurt_side_obj_char["projectile_inv_countdown"] = 0
+        -- frame_data
+        hurt_side_obj_char["startup_frame"] = 0
+        hurt_side_obj_char["active_frame"] = 0
+        hurt_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
+        -- collide
+        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
+        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
+        hurt_side_obj_char["hitbox_table"] = {}
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
+        hurt_side_obj_char["collision_ground_height_offset"] = 0
+        -- draw_correction
+        hurt_side_obj_char[8] = 5
+        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
+            hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][2],0.5,-1,1,0
+        )
+        -- character_uncommon_init
+        character_uncommon_init()
+    end
+    res[3] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 3
+    end
+    res[6] = function()
+        -- input_sys_cache
+        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
+        -- draw_correction
+        hurt_side_obj_char[8] = 2
+    end
+    res[9] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 1
+    end
+    res[10] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 0
+    end
+    res[12] = function()
+        -- animation_end
+    end
+    return res
 end
 function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_block(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
@@ -3264,6 +3592,150 @@ function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_block(
     fix_direction,velocity_center,
     character_uncommon_init
 )
+    local res = {}
+    local hurt_side = hurt_side_obj_char["player_side"]
+    local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
+    local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
+    local hurt_side_anchor_data = common_game_scene_get_anchor(hurt_side)
+    local hurt_side_VFX_spawn_anchor_data = common_game_scene_get_VFX_spawn_anchor(hurt_side)
+    local function update_before_land()
+        hurt_side_obj_char["throw_inv"] = true
+        hurt_side_obj_char["throw_inv_countdown"] = 1
+        if collision_test_char_on_ground(hurt_side_obj_char) then
+            -- state
+            hurt_side_obj_char["y"] = 0
+            hurt_side_obj_char["f"] = 13
+            hurt_side_obj_char["height"] = "stand"
+            hurt_side_obj_char["throw_inv"] = true
+            hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5 - 13
+            hurt_side_obj_char["friction"] = 7
+            hurt_side_obj_char["gravity"] = 2.5
+            -- collide
+            hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][6]
+            hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][6]
+            hurt_side_obj_char["collision_ground_height_offset"] = 0
+            -- draw_correction
+            hurt_side_obj_char[8] = 6
+            -- insert_VFX
+            insert_VFX_game_scene_stage_smoke_land_blow(
+                hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
+                hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][2],0.5,1,1,0
+            )
+        end
+    end
+    res["prop_f"] = "f"
+    res["anim_length"] = 32
+    res["block_type"] = "normal"
+    res[0] = function()
+        -- state
+        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
+        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
+        hurt_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hurt_side_obj_char["idle_cancel"] = false
+        -- state_number
+        local hurt_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hurt_side]
+        local hurt_side_FD_block =
+            test_input_sys_press_or_hold(hurt_side_input["correction_left"])
+            or test_input_sys_press_or_hold(hurt_side_input["correction_right"])
+        common_game_scene_projectile_apply_hurt_velocity(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
+            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
+            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
+            fix_direction,velocity_center
+        )
+        common_game_scene_projectile_apply_damage(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"block",hurt_side_FD_block
+        )
+        -- enemy_friend_interaction
+        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
+        hurt_side_obj_char["wallhurt_wallstickable"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
+        hurt_side_obj_char["strike_inv"] = false
+        hurt_side_obj_char["strike_inv_countdown"] = 0
+        hurt_side_obj_char["throw_inv"] = true
+        hurt_side_obj_char["throw_inv_countdown"] = 1
+        hurt_side_obj_char["projectile_inv"] = false
+        hurt_side_obj_char["projectile_inv_countdown"] = 0
+        -- frame_data
+        hurt_side_obj_char["startup_frame"] = 0
+        hurt_side_obj_char["active_frame"] = 0
+        hurt_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
+        -- collide
+        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
+        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
+        hurt_side_obj_char["hitbox_table"] = {}
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
+        hurt_side_obj_char["collision_ground_height_offset"] = 185
+        -- draw_correction
+        hurt_side_obj_char[8] = 5
+        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
+        -- character_uncommon_init
+        character_uncommon_init()
+    end
+    res[3] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 4
+        -- update
+        update_before_land()
+    end
+    res[6] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 3
+        -- update
+        update_before_land()
+    end
+    res[9] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 2
+        -- update
+        update_before_land()
+    end
+    res[12] = function()
+        -- state
+        hurt_side_obj_char["f"] = 3
+        -- draw_correction
+        hurt_side_obj_char[8] = 4
+        -- update
+        update_before_land()
+    end
+    res[13] = function()
+        -- land_animation_start
+    end
+    res[16] = function()
+        -- collide
+        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][6]
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][6]
+        hurt_side_obj_char["collision_ground_height_offset"] = 0
+        -- draw_correction
+        hurt_side_obj_char[8] = 6
+    end
+    res[22] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][7]
+        -- draw_correction
+        hurt_side_obj_char[8] = 7
+    end
+    res[26] = function()
+        -- input_sys_cache
+        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
+    end
+    res[28] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][8]
+        -- draw_correction
+        hurt_side_obj_char[8] = 8
+    end
+    res[32] = function()
+        -- animation_end
+    end
+    return res
 end
 function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_ground_hurt(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
@@ -3274,6 +3746,16 @@ function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_ground_hurt(
     fix_direction,velocity_center,
     character_uncommon_init
 )
+    -- 与 shot_loop 一致: 地面受击也使用浮空受击动画
+    return load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
+        hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
+        hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
+        self_knockdown_animation,self_knockdown_recovery_animation,
+        self_wallbounce_hurt_animation,self_groundbounce_hurt_animation,
+        fix_direction,velocity_center,
+        character_uncommon_init
+    )
 end
 function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
@@ -3284,8 +3766,173 @@ function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hur
     fix_direction,velocity_center,
     character_uncommon_init
 )
+    local res = {}
+    local hurt_side = hurt_side_obj_char["player_side"]
+    local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
+    local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
+    local hurt_side_anchor_data = common_game_scene_get_anchor(hurt_side)
+    local hurt_side_VFX_spawn_anchor_data = common_game_scene_get_VFX_spawn_anchor(hurt_side)
+    local function update_before_land()
+        hurt_side_obj_char["throw_inv"] = true
+        hurt_side_obj_char["throw_inv_countdown"] = 1
+    end
+    res["prop_f"] = "f"
+    res["anim_length"] = 34
+    for i = 0,33 do
+        res[i] = function()
+            update_before_land()
+        end
+    end
+    res[0] = function()
+        -- state
+        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
+        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
+        hurt_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hurt_side_obj_char["idle_cancel"] = false
+        -- state_number
+        common_game_scene_projectile_apply_hurt_velocity(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
+            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
+            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
+            fix_direction,velocity_center
+        )
+        common_game_scene_projectile_apply_damage(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"hurt",false
+        )
+        -- enemy_friend_interaction
+        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
+        hurt_side_obj_char["wallhurt_wallstickable"] = (obj_projectile["wallbreaks"] == true)
+        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = (obj_projectile["wallbreaks"] == true)
+        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
+        hurt_side_obj_char["self_wallbounce_hurt_animation"] = self_wallbounce_hurt_animation
+        hurt_side_obj_char["self_groundbounce_hurt_animation"] = self_groundbounce_hurt_animation
+        hurt_side_obj_char["self_knockdown_animation"] = self_knockdown_animation
+        hurt_side_obj_char["self_knockdown_recovery_animation"] = self_knockdown_recovery_animation
+        hurt_side_obj_char["strike_inv"] = false
+        hurt_side_obj_char["strike_inv_countdown"] = 0
+        hurt_side_obj_char["throw_inv"] = true
+        hurt_side_obj_char["throw_inv_countdown"] = 1
+        hurt_side_obj_char["projectile_inv"] = false
+        hurt_side_obj_char["projectile_inv_countdown"] = 0
+        -- frame_data
+        hurt_side_obj_char["startup_frame"] = 0
+        hurt_side_obj_char["active_frame"] = 0
+        hurt_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
+        -- collide
+        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
+        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
+        hurt_side_obj_char["hitbox_table"] = {}
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
+        hurt_side_obj_char["collision_ground_height_offset"] = 185
+        -- draw_correction
+        hurt_side_obj_char[8] = 0
+        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
+        -- update
+        update_before_land()
+        -- character_uncommon_init
+        character_uncommon_init()
+    end
+    res[1] = function()
+        -- state
+        hurt_side_obj_char["state_cache"] = state_cache
+        -- update
+        update_before_land()
+    end
+    res[3] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][1]
+        -- draw_correction
+        hurt_side_obj_char[8] = 2
+        -- update
+        update_before_land()
+    end
+    res[9] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][3]
+        -- draw_correction
+        hurt_side_obj_char[8] = 3
+        -- update
+        update_before_land()
+    end
+    res[12] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 4
+        -- update
+        update_before_land()
+    end
+    res[15] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][5]
+        -- draw_correction
+        hurt_side_obj_char[8] = 5
+        -- update
+        update_before_land()
+    end
+    res[18] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 6
+        -- update
+        update_before_land()
+    end
+    res[21] = function()
+        -- state
+        if hurt_side_obj_char["velocity"][2] <= math.abs(hurt_side_obj_char["velocity"][1])*2 then
+            -- collide
+            hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][7]
+            -- draw_correction
+            hurt_side_obj_char[8] = 7
+        else
+            -- state
+            hurt_side_obj_char["f"] = 15
+            -- draw_correction
+            hurt_side_obj_char[8] = 5
+        end
+        -- update
+        update_before_land()
+    end
+    res[24] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][8]
+        -- draw_correction
+        hurt_side_obj_char[8] = 8
+        -- update
+        update_before_land()
+    end
+    res[27] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][9]
+        -- draw_correction
+        hurt_side_obj_char[8] = 9
+        -- update
+        update_before_land()
+    end
+    res[30] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 10
+        -- update
+        update_before_land()
+    end
+    res[33] = function()
+        -- state
+        hurt_side_obj_char["f"] = 27
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][9]
+        -- draw_correction
+        hurt_side_obj_char[8] = 9
+        -- update
+        update_before_land()
+    end
+    res[34] = function()
+        -- animation_end
+    end
+    return res
 end
--- insert_projectile_game_scene_char_TRM_5UA_last_blast
+-- insert_projectile_game_scene_char_TRM_5UA_last_explosion
 -- 1-8 type life x y velocity projectile_clash_type f
 -- sprite_sheet
 -- enemy_interact_function		hitbox hit_type	hit_guard_type hit_hurt_blockstop_countdown
@@ -3303,11 +3950,242 @@ end
 -- update/update_sub_frame/draw
 -- uncommon
 -- projectile_init_fix
-function insert_projectile_game_scene_char_TRM_5UA_last_explosion_loop(hit_side_obj_char,hurt_side_obj_char)
+function insert_projectile_game_scene_char_TRM_5UA_last_explosion(hit_side_obj_char,hurt_side_obj_char)
+    -- x_y_z_opacity_sx_sy_r_f
+    local obj_projectile = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local hit_side = hit_side_obj_char["player_side"]
+    local hit_side_projectile_sprite_sheet_table = common_game_scene_get_projectile_sprite_sheet_table(hit_side)
+    local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
+    -- common
+    obj_projectile["type"] = "projectile"
+    obj_projectile["life"] = 32 -- 16 帧, 每 2 tick 换 1 帧(60fps 下等效 30fps)
+    obj_projectile["x"] = hurt_side_obj_char["x"]
+    obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
+    obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离)
+    obj_projectile["sy"] = 1 -- 逻辑 y 缩放(与绘制缓存 [6] 分离)
+    obj_projectile["velocity"] = {0,0}
+    obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
+    obj_projectile["f"] = -1
+    obj_projectile["sprite_sheet"] = "5UA_last_explosion_projectile"
+    -- projectile_clashed_function_nil
+    -- enemy_interact_function
+    obj_projectile["hitbox_table"] = {}
+    obj_projectile["hit_type"] = "strike"
+    obj_projectile["hit_guard_type"] = "all"
+    obj_projectile["hit_hurt_blockstop_countdown"] = 1
+    obj_projectile["hit_damage"] = 300.0
+    obj_projectile["hit_damage_correction_factor"] = 0.9
+    obj_projectile["hit_heat_gain"] = 5.0
+    obj_projectile["hit_wallbreak_damage"] = 20.0
+    obj_projectile["hurt_heat_gain"] = 2.0
+    obj_projectile["blocked_heat_gain"] = 8.0
+    obj_projectile["block_heat_gain"] = 2.0
+    obj_projectile["block_risk_gauge_gain"] = 25.0
+    obj_projectile["FD_block_heat_drain"] = 5.0
+    -- 受击动画类型与 shot_loop 一致: 全部高度共用 air_and_OTG_hurt(浮空击飞)
+    -- 具体击飞速度/阻力/重力等先沿用 shot_loop 的数值, 之后可单独调整
+    obj_projectile["stand_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
+        2.5,5,1.0,-7.5,1.5,1.0,
+        nil,
+        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+            nil,nil,nil,nil,nil,nil,
+            nil,nil,nil,nil,function() end
+        ),
+        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+    )
+    obj_projectile["stand_block_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_ground_block(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"4_stand_block_high","stand","5_stand_idle",
+        8,5,1.00,0,2.5,1.00,
+        nil,nil,nil,nil,false,"character",function() end
+    )
+    obj_projectile["crouch_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
+        2.5,5,1.0,-7.5,1.5,1.0,
+        nil,
+        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+            nil,nil,nil,nil,nil,nil,
+            nil,nil,nil,nil,function() end
+        ),
+        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+    )
+    obj_projectile["crouch_block_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_ground_block(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"1_crouch_block","crouch","1_2_3_crouch",
+        8,5,1.00,0,2.5,1.00,
+        nil,nil,nil,nil,false,"character",function() end
+    )
+    obj_projectile["air_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
+        2.5,5,1.0,-7.5,1.5,1.0,
+        nil,
+        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+            nil,nil,nil,nil,nil,nil,
+            nil,nil,nil,nil,function() end
+        ),
+        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+    )
+    obj_projectile["air_block_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_block(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"1_4_7_air_block","air","5_stand_idle",
+        12.5,5,1.00,-7.5,12.5,1.00,
+        nil,nil,nil,nil,false,"character",function() end
+    )
+    obj_projectile["OTG_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
+        2.5,5,1.0,-7.5,1.5,1.0,
+        nil,
+        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+            nil,nil,nil,nil,nil,nil,
+            nil,nil,nil,nil,function() end
+        ),
+        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+    )
+    obj_projectile["wallstick_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
+        2.5,5,1.0,-7.5,1.5,1.0,
+        nil,
+        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+            nil,nil,nil,nil,nil,nil,
+            nil,nil,nil,nil,function() end
+        ),
+        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+    )
+    obj_projectile["projectile_active"] = false
+    obj_projectile["projectile_counter_ver_function"] = common_game_scene_counter_ver0
+    obj_projectile["hit_SFX"] = hit_side_move_SFX_table["5UA_projectile_loop_shot_hit"] -- 暂时沿用 5UA 射击循环音效
+    obj_projectile["hit_block_SFX"] = hit_side_move_SFX_table["5UA_projectile_loop_shot_block"]
+    obj_projectile["hit_counter_SFX"] = hit_side_move_SFX_table["5UA_projectile_loop_shot_counter"]
+    obj_projectile["hit_whiff_SFX"] = hit_side_move_SFX_table["5UA_projectile_whiff"]
+    obj_projectile["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
+    obj_projectile["enemy_interact_function"] = function()
+        if collision_projectile_hit_confirm_test(obj_projectile,hurt_side_obj_char) then
+            -- projectile_active
+            obj_projectile["projectile_active"] = false
+            -- block_test
+            local hurt_side_block_bool = character_function_game_scene_TRM_shot_sys_at_the_ready_block_test(
+                obj_projectile,hurt_side_obj_char
+            )
+            -- risk_gauge
+            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] and
+            (not hurt_side_block_bool) then
+                hurt_side_obj_char["hurt_state"] = "counter"
+            end
+            -- counter/hit/block
+            if hurt_side_obj_char["hurt_state"] == "counter" then -- idle_unblock_punish_counter_GP_parry
+                -- state_number
+                obj_projectile["hit_damage"] = obj_projectile["hit_damage"]*1.1
+                -- play_SFX
+                play_audio_obj(obj_projectile["hit_counter_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
+            elseif not hurt_side_block_bool then
+                -- play_SFX
+                play_audio_obj(obj_projectile["hit_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
+            elseif hurt_side_block_bool then
+                -- play_SFX
+                play_audio_obj(obj_projectile["hit_block_SFX"])
+                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
+            end
+            -- common_hurt_function
+            common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
+        end
+    end
+    -- friendly_interact_function_nil
+    -- friction_update_function_nil
+    -- gravity_update_function_nil
+    -- animation
+        -- projectile_animation
+        -- this projectile is spwaned by an attchment of charcter,so the animation is init and play at same frame with spawning.
+    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_main(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile
+    )
+    init_character_anim_with(
+        obj_projectile,obj_projectile["projectile_animation"]
+    )
+        -- camera_animation
+    obj_projectile["camera_x_shake_anim"] = nil
+    obj_projectile["camera_y_shake_anim"] = nil
+    obj_projectile["camera_enclosing_anim"] = nil
+    obj_projectile["enclose_position_offset"] = nil
+    obj_projectile["camera_x_shake_anim"],obj_projectile["camera_y_shake_anim"] =
+    common_game_scene_hit_load_camera_shake_anim(0.25,15)
+    obj_projectile["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
+    -- update
+    obj_projectile["update"] = function()
+        obj_projectile["x"] = hurt_side_obj_char["x"]
+        obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
+        character_animator(
+            obj_projectile,obj_projectile["projectile_animation"]
+        )
+        obj_projectile["life"] = obj_projectile["life"] - 1
+    end
+    -- update_sub_frame
+    obj_projectile["update_sub_frame"] = function()
+        obj_projectile["x"] = hurt_side_obj_char["x"]
+        obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
+    end
+    -- draw
+    obj_projectile["draw"] = function()
+        local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
+        -- 贴图 1000x1000, 视觉中心在帧中心(500,500); 绘制坐标为左上角
+        obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*500
+        obj_projectile[2] = obj_projectile["y"] - obj_projectile["sy"]*500
+        obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+        obj_projectile[6] = obj_projectile["sy"]
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    -- uncommon
+    -- projectile_init_fix
+    obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*500
+    obj_projectile[2] = obj_projectile["y"] - obj_projectile["sy"]*500
+    obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
+    obj_projectile[6] = obj_projectile["sy"]
+    -- hitbox 依据美术资产实体范围(alpha>128 约 745px)取 760x760, 中心对齐帧中心
+    obj_projectile["hitbox_table"] = {{0,0,760,760}}
+    obj_projectile["projectile_active"] = true
+    -- insert_projectile
+    table.insert(hit_side_obj_char["projectile_front_table"],obj_projectile)
 end
 function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_main(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile
 )
+    local res = {}
+    res["prop_f"] = "f"
+    res["anim_length"] = 32
+    for i = 0,15 do
+        res[i*2] = function()
+            -- draw_correction
+            obj_projectile[8] = i
+        end
+    end
+    res[0] = function()
+        -- draw_correction
+        obj_projectile[8] = 0
+        -- play_SFX
+        play_audio_obj(obj_projectile["hit_whiff_SFX"])
+    end
+    res[26] = function()
+        -- collide
+        obj_projectile["hitbox_table"] = {}
+        obj_projectile["projectile_active"] = false
+        -- draw_correction
+        obj_projectile[8] = 13
+    end
+    res[32] = function()
+        -- animation_end
+    end
+    return res
 end
 function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_ground_block(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
@@ -3318,6 +4196,95 @@ function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_ground_bloc
     fix_direction,velocity_center,
     character_uncommon_init
 )
+    local res = {}
+    local hurt_side = hurt_side_obj_char["player_side"]
+    local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
+    local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
+    local hurt_side_anchor_data = common_game_scene_get_anchor(hurt_side)
+    local hurt_side_VFX_spawn_anchor_data = common_game_scene_get_VFX_spawn_anchor(hurt_side)
+    res["prop_f"] = "f"
+    res["anim_length"] = 12
+    res["block_type"] = "normal"
+    res[0] = function()
+        -- state
+        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
+        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
+        hurt_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hurt_side_obj_char["idle_cancel"] = false
+        -- state_number
+        local hurt_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hurt_side]
+        local hurt_side_FD_block =
+            test_input_sys_press_or_hold(hurt_side_input["correction_left"])
+            or test_input_sys_press_or_hold(hurt_side_input["correction_right"])
+        common_game_scene_projectile_apply_hurt_velocity(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
+            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
+            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
+            fix_direction,velocity_center
+        )
+        common_game_scene_projectile_apply_damage(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"block",hurt_side_FD_block
+        )
+        -- enemy_friend_interaction
+        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
+        hurt_side_obj_char["wallhurt_wallstickable"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
+        hurt_side_obj_char["strike_inv"] = false
+        hurt_side_obj_char["strike_inv_countdown"] = 0
+        hurt_side_obj_char["throw_inv"] = true
+        hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5
+        hurt_side_obj_char["projectile_inv"] = false
+        hurt_side_obj_char["projectile_inv_countdown"] = 0
+        -- frame_data
+        hurt_side_obj_char["startup_frame"] = 0
+        hurt_side_obj_char["active_frame"] = 0
+        hurt_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
+        -- collide
+        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
+        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
+        hurt_side_obj_char["hitbox_table"] = {}
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
+        hurt_side_obj_char["collision_ground_height_offset"] = 0
+        -- draw_correction
+        hurt_side_obj_char[8] = 5
+        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
+        -- insert_VFX
+        insert_VFX_game_scene_stage_smoke_horizontal_shot(
+            hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
+            hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][2],0.5,-1,1,0
+        )
+        -- character_uncommon_init
+        character_uncommon_init()
+    end
+    res[3] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 3
+    end
+    res[6] = function()
+        -- input_sys_cache
+        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
+        -- draw_correction
+        hurt_side_obj_char[8] = 2
+    end
+    res[9] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 1
+    end
+    res[10] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 0
+    end
+    res[12] = function()
+        -- animation_end
+    end
+    return res
 end
 function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_block(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
@@ -3328,6 +4295,150 @@ function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_block(
     fix_direction,velocity_center,
     character_uncommon_init
 )
+    local res = {}
+    local hurt_side = hurt_side_obj_char["player_side"]
+    local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
+    local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
+    local hurt_side_anchor_data = common_game_scene_get_anchor(hurt_side)
+    local hurt_side_VFX_spawn_anchor_data = common_game_scene_get_VFX_spawn_anchor(hurt_side)
+    local function update_before_land()
+        hurt_side_obj_char["throw_inv"] = true
+        hurt_side_obj_char["throw_inv_countdown"] = 1
+        if collision_test_char_on_ground(hurt_side_obj_char) then
+            -- state
+            hurt_side_obj_char["y"] = 0
+            hurt_side_obj_char["f"] = 13
+            hurt_side_obj_char["height"] = "stand"
+            hurt_side_obj_char["throw_inv"] = true
+            hurt_side_obj_char["throw_inv_countdown"] = res["anim_length"] + 5 - 13
+            hurt_side_obj_char["friction"] = 7
+            hurt_side_obj_char["gravity"] = 2.5
+            -- collide
+            hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][6]
+            hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][6]
+            hurt_side_obj_char["collision_ground_height_offset"] = 0
+            -- draw_correction
+            hurt_side_obj_char[8] = 6
+            -- insert_VFX
+            insert_VFX_game_scene_stage_smoke_land_blow(
+                hurt_side_obj_char,hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][1],
+                hurt_side_VFX_spawn_anchor_data["stage_VFX_spawn_anchor"][sprite_sheet][2],0.5,1,1,0
+            )
+        end
+    end
+    res["prop_f"] = "f"
+    res["anim_length"] = 32
+    res["block_type"] = "normal"
+    res[0] = function()
+        -- state
+        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
+        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
+        hurt_side_obj_char["hurt_state_target"] = "idle" -- idle_unblock_punish_counter_GP_parry
+        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hurt_side_obj_char["idle_cancel"] = false
+        -- state_number
+        local hurt_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hurt_side]
+        local hurt_side_FD_block =
+            test_input_sys_press_or_hold(hurt_side_input["correction_left"])
+            or test_input_sys_press_or_hold(hurt_side_input["correction_right"])
+        common_game_scene_projectile_apply_hurt_velocity(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
+            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
+            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
+            fix_direction,velocity_center
+        )
+        common_game_scene_projectile_apply_damage(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"block",hurt_side_FD_block
+        )
+        -- enemy_friend_interaction
+        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
+        hurt_side_obj_char["wallhurt_wallstickable"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
+        hurt_side_obj_char["strike_inv"] = false
+        hurt_side_obj_char["strike_inv_countdown"] = 0
+        hurt_side_obj_char["throw_inv"] = true
+        hurt_side_obj_char["throw_inv_countdown"] = 1
+        hurt_side_obj_char["projectile_inv"] = false
+        hurt_side_obj_char["projectile_inv_countdown"] = 0
+        -- frame_data
+        hurt_side_obj_char["startup_frame"] = 0
+        hurt_side_obj_char["active_frame"] = 0
+        hurt_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
+        -- collide
+        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
+        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
+        hurt_side_obj_char["hitbox_table"] = {}
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
+        hurt_side_obj_char["collision_ground_height_offset"] = 185
+        -- draw_correction
+        hurt_side_obj_char[8] = 5
+        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
+        -- character_uncommon_init
+        character_uncommon_init()
+    end
+    res[3] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 4
+        -- update
+        update_before_land()
+    end
+    res[6] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 3
+        -- update
+        update_before_land()
+    end
+    res[9] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 2
+        -- update
+        update_before_land()
+    end
+    res[12] = function()
+        -- state
+        hurt_side_obj_char["f"] = 3
+        -- draw_correction
+        hurt_side_obj_char[8] = 4
+        -- update
+        update_before_land()
+    end
+    res[13] = function()
+        -- land_animation_start
+    end
+    res[16] = function()
+        -- collide
+        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][6]
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][6]
+        hurt_side_obj_char["collision_ground_height_offset"] = 0
+        -- draw_correction
+        hurt_side_obj_char[8] = 6
+    end
+    res[22] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][7]
+        -- draw_correction
+        hurt_side_obj_char[8] = 7
+    end
+    res[26] = function()
+        -- input_sys_cache
+        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
+    end
+    res[28] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][8]
+        -- draw_correction
+        hurt_side_obj_char[8] = 8
+    end
+    res[32] = function()
+        -- animation_end
+    end
+    return res
 end
 function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_ground_hurt(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
@@ -3338,6 +4449,16 @@ function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_ground_hurt
     fix_direction,velocity_center,
     character_uncommon_init
 )
+    -- 与 shot_loop 一致: 地面受击也使用浮空受击动画
+    return load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
+        hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
+        hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
+        self_knockdown_animation,self_knockdown_recovery_animation,
+        self_wallbounce_hurt_animation,self_groundbounce_hurt_animation,
+        fix_direction,velocity_center,
+        character_uncommon_init
+    )
 end
 function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
@@ -3348,4 +4469,169 @@ function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG
     fix_direction,velocity_center,
     character_uncommon_init
 )
+    local res = {}
+    local hurt_side = hurt_side_obj_char["player_side"]
+    local hurt_side_pushbox_data = common_game_scene_get_pushbox(hurt_side)
+    local hurt_side_hurtbox_data = common_game_scene_get_hurtbox(hurt_side)
+    local hurt_side_anchor_data = common_game_scene_get_anchor(hurt_side)
+    local hurt_side_VFX_spawn_anchor_data = common_game_scene_get_VFX_spawn_anchor(hurt_side)
+    local function update_before_land()
+        hurt_side_obj_char["throw_inv"] = true
+        hurt_side_obj_char["throw_inv_countdown"] = 1
+    end
+    res["prop_f"] = "f"
+    res["anim_length"] = 34
+    for i = 0,33 do
+        res[i] = function()
+            update_before_land()
+        end
+    end
+    res[0] = function()
+        -- state
+        hurt_side_obj_char["sprite_sheet"] = sprite_sheet
+        hurt_side_obj_char["height"] = height -- stand_crouch_air_OTG_wallstick
+        hurt_side_obj_char["hurt_state_target"] = "unblock" -- idle_unblock_punish_counter_GP_parry
+        hurt_side_obj_char["move_state"] = "recovery" -- none_startup_active_recovery
+        hurt_side_obj_char["idle_cancel"] = false
+        -- state_number
+        common_game_scene_projectile_apply_hurt_velocity(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,
+            hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
+            hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
+            fix_direction,velocity_center
+        )
+        common_game_scene_projectile_apply_damage(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,"hurt",false
+        )
+        -- enemy_friend_interaction
+        hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
+        hurt_side_obj_char["wallhurt_wallstickable"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
+        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
+        hurt_side_obj_char["self_wallbounce_hurt_animation"] = self_wallbounce_hurt_animation
+        hurt_side_obj_char["self_groundbounce_hurt_animation"] = self_groundbounce_hurt_animation
+        hurt_side_obj_char["self_knockdown_animation"] = self_knockdown_animation
+        hurt_side_obj_char["self_knockdown_recovery_animation"] = self_knockdown_recovery_animation
+        hurt_side_obj_char["strike_inv"] = false
+        hurt_side_obj_char["strike_inv_countdown"] = 0
+        hurt_side_obj_char["throw_inv"] = true
+        hurt_side_obj_char["throw_inv_countdown"] = 1
+        hurt_side_obj_char["projectile_inv"] = false
+        hurt_side_obj_char["projectile_inv_countdown"] = 0
+        -- frame_data
+        hurt_side_obj_char["startup_frame"] = 0
+        hurt_side_obj_char["active_frame"] = 0
+        hurt_side_obj_char["recovery_frame"] = 0
+        -- input_sys_cache
+        hurt_side_obj_char["input_sys_state"] = "save" -- none_save_load
+        common_game_scene_get_input_sys_cache_init(hurt_side)(hurt_side_obj_char)
+        -- collide
+        hurt_side_obj_char["pushbox"] = hurt_side_pushbox_data[sprite_sheet][0]
+        hurt_side_obj_char["pushbox_opponent_collision_active"] = true
+        hurt_side_obj_char["hitbox_table"] = {}
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][0]
+        hurt_side_obj_char["collision_ground_height_offset"] = 185
+        -- draw_correction
+        hurt_side_obj_char[8] = 0
+        hurt_side_obj_char["anchor_pos"] = hurt_side_anchor_data[sprite_sheet]
+        -- update
+        update_before_land()
+        -- character_uncommon_init
+        character_uncommon_init()
+    end
+    res[1] = function()
+        -- state
+        hurt_side_obj_char["state_cache"] = state_cache
+        -- update
+        update_before_land()
+    end
+    res[3] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][1]
+        -- draw_correction
+        hurt_side_obj_char[8] = 2
+        -- update
+        update_before_land()
+    end
+    res[9] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][3]
+        -- draw_correction
+        hurt_side_obj_char[8] = 3
+        -- update
+        update_before_land()
+    end
+    res[12] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 4
+        -- update
+        update_before_land()
+    end
+    res[15] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][5]
+        -- draw_correction
+        hurt_side_obj_char[8] = 5
+        -- update
+        update_before_land()
+    end
+    res[18] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 6
+        -- update
+        update_before_land()
+    end
+    res[21] = function()
+        -- state
+        if hurt_side_obj_char["velocity"][2] <= math.abs(hurt_side_obj_char["velocity"][1])*2 then
+            -- collide
+            hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][7]
+            -- draw_correction
+            hurt_side_obj_char[8] = 7
+        else
+            -- state
+            hurt_side_obj_char["f"] = 15
+            -- draw_correction
+            hurt_side_obj_char[8] = 5
+        end
+        -- update
+        update_before_land()
+    end
+    res[24] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][8]
+        -- draw_correction
+        hurt_side_obj_char[8] = 8
+        -- update
+        update_before_land()
+    end
+    res[27] = function()
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][9]
+        -- draw_correction
+        hurt_side_obj_char[8] = 9
+        -- update
+        update_before_land()
+    end
+    res[30] = function()
+        -- draw_correction
+        hurt_side_obj_char[8] = 10
+        -- update
+        update_before_land()
+    end
+    res[33] = function()
+        -- state
+        hurt_side_obj_char["f"] = 27
+        -- collide
+        hurt_side_obj_char["hurtbox_table"] = hurt_side_hurtbox_data[sprite_sheet][9]
+        -- draw_correction
+        hurt_side_obj_char[8] = 9
+        -- update
+        update_before_land()
+    end
+    res[34] = function()
+        -- animation_end
+    end
+    return res
 end

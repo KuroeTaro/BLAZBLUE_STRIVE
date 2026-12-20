@@ -9274,7 +9274,7 @@ function load_game_scene_anim_char_TRM_5UA(
         )
         -- game_speed_application
         common_game_scene_game_speed_load_application(
-            hurt_side_obj_char,{1,nil,nil,nil,46,nil}
+            hurt_side_obj_char,{1,nil,nil,nil,50,nil}
         )
     end
     res[17] = function()

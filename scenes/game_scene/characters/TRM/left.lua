@@ -967,13 +967,13 @@ function load_game_scene_config_char_LP()
     config_game_scene_LP["5UA_partical"] = {
         -- 生命(帧) / 基准半径(设计像素)
         life = 24,
-        radius = 250,
+        radius = 420,
         -- 冲击波主环:起始半径(× R)、扩散量(× R)、厚度(× R)从 base 长到 grow
-        radius_start = 0.50,
+        radius_start = 0.80,
         radius_grow = 1.20,
         width_base = 0.10,
         width_grow = 0.28,
-        brightness = 1.15,
+        brightness = 1.07,
         -- 内侧回波:半径倍率 + 亮度倍率(0 = 不要回波)
         echo_scale = 0.72,
         echo_strength = 0.40,
@@ -981,7 +981,7 @@ function load_game_scene_config_char_LP()
         flash_strength = 0.70,
         flash_size = 0.45,
         -- 淡出曲线:越大结尾收得越快
-        fade_power = 12.50,
+        fade_power = 13.50,
         -- 颜色:暖白
         color = {1.00,0.93,0.80},
         -- 粒子: 数量(建 mesh 用)
