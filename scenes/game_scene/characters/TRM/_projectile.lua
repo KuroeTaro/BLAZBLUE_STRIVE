@@ -2696,7 +2696,7 @@ function insert_projectile_game_scene_char_TRM_5UA_shot_loop(hit_side_obj_char,h
                 obj_projectile["hit_damage"] = obj_projectile["hit_damage"]*1.1
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(
-                    hurt_side_obj_char,obj_projectile["angle"]
+                    hit_side_obj_char,hurt_side_obj_char,obj_projectile["angle"]
                 )
                 -- play_SFX
                 play_audio_obj(obj_projectile["hit_counter_SFX"])
@@ -2704,7 +2704,7 @@ function insert_projectile_game_scene_char_TRM_5UA_shot_loop(hit_side_obj_char,h
             elseif not hurt_side_block_bool then
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(
-                    hurt_side_obj_char,obj_projectile["angle"]
+                    hit_side_obj_char,hurt_side_obj_char,obj_projectile["angle"]
                 )
                 -- play_SFX
                 play_audio_obj(obj_projectile["hit_SFX"])
@@ -2712,7 +2712,7 @@ function insert_projectile_game_scene_char_TRM_5UA_shot_loop(hit_side_obj_char,h
             elseif hurt_side_block_bool then
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(
-                    hurt_side_obj_char,obj_projectile["angle"]
+                    hit_side_obj_char,hurt_side_obj_char,obj_projectile["angle"]
                 )
                 -- play_SFX
                 play_audio_obj(obj_projectile["hit_block_SFX"])

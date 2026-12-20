@@ -1164,20 +1164,24 @@ function insert_VFX_game_scene_char_TRM_5UA_blast(obj_char,x,y,sx,sy)
     end
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
-function insert_VFX_game_scene_char_TRM_5UA_drone(hit_side_obj_char,opponent_side_obj_char,angle)
+function insert_VFX_game_scene_char_TRM_5UA_drone(hit_side_obj_char,hurt_side_obj_char,angle)
     -- 一次性 VFX: 12 帧, 每 2 tick 换 1 帧(60fps 下等效 30fps)
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     local side = hit_side_obj_char["player_side"]
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["5UA_drone_move_VFX"]
+    local height_offset = { -- pushbox高度 -> 准星视觉高度偏移
+        [370] = 315,
+        [285] = 200,
+        [200] = 100,
+        [130] = 100
+    }
     -- 计算贴图左上角绘制坐标(使用调用时/当前帧结束时的角色状态)
     local function get_draw_pos()
         -- 对方角色中心同 reticle(reticle 贴图 320x320, 实际中心在精灵中央)
-        local target_center_x = opponent_side_obj_char["x"]
-        local target_center_y =
-            opponent_side_obj_char["y"] -
-            opponent_side_obj_char["shot_sys_reticle_height_offset"][opponent_side_obj_char["pushbox"][4]]
+        local target_center_x = hurt_side_obj_char["x"]
+        local target_center_y = hurt_side_obj_char["y"] - height_offset[hurt_side_obj_char["pushbox"][4]]
         -- 锚点世界位置: 对方中心圆周 306 像素处, 角度 angle 为弧度(0 指向 +x)
         local orbit_radius = 360
         local anchor_world_x = target_center_x + orbit_radius*math.cos(angle)
@@ -1597,13 +1601,19 @@ function insert_VFX_game_scene_char_TRM_5UA_black_overlay(obj_char,time)
     end
     table.insert(obj_char["VFX_black_overlay_table"],obj_VFX)
 end
-function insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(obj_char,angle)
+function insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(hit_side_obj_char,hurt_side_obj_char,angle)
     -- x_y_z_opacity_sx_sy_r_f
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     -- 美术资产与 insert_VFX_game_scene_char_block_ver1 相同
     local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_block_ver1
-    -- 旋转锚点(贴图内坐标)与命中点(受击方中心, 与 5UA 无人机环绕中心一致)
+    local height_offset = { -- pushbox高度 -> 准星视觉高度偏移
+        [370] = 315,
+        [285] = 200,
+        [200] = 100,
+        [130] = 100
+    }
+    -- 旋转锚点(贴图内坐标), 旋转中心为对方角色中心(与 5UA 无人机环绕中心一致)
     local rotation_anchor_x = 220
     local rotation_anchor_y = 255
     local r = angle or 0
@@ -1612,12 +1622,13 @@ function insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(obj_char,angle)
     -- 旋转后贴图左上角相对旋转锚点的偏移: p = center + R(r)*(-anchor)
     local rot_dx = -rotation_anchor_x*cos_r + rotation_anchor_y*sin_r
     local rot_dy = -rotation_anchor_x*sin_r - rotation_anchor_y*cos_r
-    local hit_center_y_offset =
-        obj_char["shot_sys_reticle_height_offset"][obj_char["pushbox"][4]] or obj_char["pushbox"][4]/2
+    -- 对方角色中心同 reticle(reticle 贴图 320x320, 实际中心在精灵中央)
+    local target_center_x = hurt_side_obj_char["x"]
+    local target_center_y = hurt_side_obj_char["y"] - height_offset[hurt_side_obj_char["pushbox"][4]]
     obj_VFX["life"] = 31
-    obj_VFX[1] = obj_char["x"] + rot_dx
-    obj_VFX[2] = obj_char["y"] - obj_char["sy"]*hit_center_y_offset + rot_dy
-    obj_VFX[3] = obj_char[3]
+    obj_VFX[1] = target_center_x + rot_dx
+    obj_VFX[2] = target_center_y + rot_dy
+    obj_VFX[3] = hurt_side_obj_char[3]
     obj_VFX[4] = 1
     obj_VFX[5] = 1
     obj_VFX[6] = 1
@@ -1656,7 +1667,7 @@ function insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(obj_char,angle)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
         love.graphics.setColor(1,1,1,1)
     end
-    table.insert(obj_char["VFX_hit_front_table"],obj_VFX)
+    table.insert(hurt_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)
     local obj_VFX = {0,0,0,1,1,1,0,0}
