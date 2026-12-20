@@ -9097,6 +9097,11 @@ function load_game_scene_anim_char_TRM_5UA(
                 -- draw_correction
                 hit_side_obj_char[8] = loop_frame
                 -- insert_projectile
+                insert_projectile_game_scene_char_TRM_5UA_shot_loop(
+                    hit_side_obj_char,
+                    hurt_side_obj_char,
+                    shoting_VFX_pos_r[shoting_VFX_index]
+                )
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5UA_blast(
                     hit_side_obj_char,
@@ -9119,6 +9124,11 @@ function load_game_scene_anim_char_TRM_5UA(
         elseif is_shot_frame then
             res[i+64] = function()
                 -- insert_projectile
+                insert_projectile_game_scene_char_TRM_5UA_shot_loop(
+                    hit_side_obj_char,
+                    hurt_side_obj_char,
+                    shoting_VFX_pos_r[shoting_VFX_index]
+                )
                 -- insert_VFX
                 insert_VFX_game_scene_char_TRM_5UA_blast(
                     hit_side_obj_char,

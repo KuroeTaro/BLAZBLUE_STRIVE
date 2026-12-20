@@ -379,7 +379,14 @@ function load_game_scene_obj_char_LP()
         ["burst_RC_red"] = true,
         ["burst_RC_yellow"] = true,
         ["burst_overdrive"] = true,
-        ["burst_burst"] = true
+        ["burst_burst"] = true,
+        ["4_6Launcher"] = true,
+        ["j4_6Launcher"] = true,
+        ["4SP_P"] = true,
+        ["4SP_S"] = true,
+        ["4UA"] = true,
+        ["5UA"] = true,
+        ["4SP_S_6UA"] = true
     }
     obj_char_game_scene_char_LP["shot_sys_at_the_steady_quick_clean_hit_state"] = {
         ["hurt"] = true,

@@ -1605,48 +1605,49 @@ function insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(hit_side_obj_char,hurt
     -- x_y_z_opacity_sx_sy_r_f
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
-    -- 美术资产与 insert_VFX_game_scene_char_block_ver1 相同
-    local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_block_ver1
+    -- 美术资产与 image_sprite_sheet_VFX_game_scene_blast_ver0 相同
+    local image_sprite_sheet = image_sprite_sheet_VFX_game_scene_blast_ver0
     local height_offset = { -- pushbox高度 -> 准星视觉高度偏移
         [370] = 315,
         [285] = 200,
         [200] = 100,
         [130] = 100
     }
-    -- 旋转锚点(贴图内坐标), 旋转中心为对方角色中心(与 5UA 无人机环绕中心一致)
-    local rotation_anchor_x = 220
-    local rotation_anchor_y = 255
-    local r = angle or 0
-    local cos_r = math.cos(r)
-    local sin_r = math.sin(r)
-    -- 旋转后贴图左上角相对旋转锚点的偏移: p = center + R(r)*(-anchor)
-    local rot_dx = -rotation_anchor_x*cos_r + rotation_anchor_y*sin_r
-    local rot_dy = -rotation_anchor_x*sin_r - rotation_anchor_y*cos_r
-    -- 对方角色中心同 reticle(reticle 贴图 320x320, 实际中心在精灵中央)
-    local target_center_x = hurt_side_obj_char["x"]
-    local target_center_y = hurt_side_obj_char["y"] - height_offset[hurt_side_obj_char["pushbox"][4]]
+    -- 计算贴图左上角绘制坐标
+    local function get_draw_pos()
+        -- 对方角色中心同 reticle(reticle 贴图 320x320, 实际中心在精灵中央)
+        local target_center_x = hurt_side_obj_char["x"]
+        local target_center_y = hurt_side_obj_char["y"] - height_offset[hurt_side_obj_char["pushbox"][4]]
+        -- 旋转锚点(贴图内坐标), 旋转中心为对方角色中心(与 5UA 无人机环绕中心一致)
+        local anchor_x = 220
+        local anchor_y = 255
+        local r = angle or 0
+        local cos_r = math.cos(r)
+        local sin_r = math.sin(r)
+        -- 旋转后贴图左上角相对旋转锚点的偏移: p = center + R(r)*(-anchor)
+        local rot_dx = -anchor_x*cos_r + anchor_y*sin_r
+        local rot_dy = -anchor_x*sin_r - anchor_y*cos_r
+        return target_center_x + rot_dx,target_center_y + rot_dy
+    end
     obj_VFX["life"] = 31
-    obj_VFX[1] = target_center_x + rot_dx
-    obj_VFX[2] = target_center_y + rot_dy
+    obj_VFX[1],obj_VFX[2] = get_draw_pos()
     obj_VFX[3] = hurt_side_obj_char[3]
     obj_VFX[4] = 1
     obj_VFX[5] = 1
     obj_VFX[6] = 1
-    obj_VFX[7] = r
+    obj_VFX[7] = angle
     obj_VFX[8] = 0
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
     obj_VFX["animation"] = {}
     obj_VFX["animation"][0] = 0
-    obj_VFX["animation"][12] = 1
-    obj_VFX["animation"][14] = 2
-    obj_VFX["animation"][17] = 3
-    obj_VFX["animation"][20] = 4
-    obj_VFX["animation"][23] = 5
-    obj_VFX["animation"][27] = 6
+    obj_VFX["animation"][1] = 1
+    obj_VFX["animation"][3] = 2
+    obj_VFX["animation"][6] = 3
+    obj_VFX["animation"][8] = 4
     obj_VFX["animation"]["prop"] = 8
-    obj_VFX["animation"]["length"] = 31
+    obj_VFX["animation"]["length"] = 11
     obj_VFX["animation"]["loop"] = false
     init_frame_anim_without(
         obj_VFX,obj_VFX["animation"]
@@ -1663,9 +1664,7 @@ function insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(hit_side_obj_char,hurt
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
         )
-        love.graphics.setColor(35/255,35/255,35/255,175/255)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
-        love.graphics.setColor(1,1,1,1)
     end
     table.insert(hurt_side_obj_char["VFX_hit_front_table"],obj_VFX)
 end
