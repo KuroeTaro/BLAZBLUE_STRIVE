@@ -663,7 +663,9 @@ function insert_VFX_game_scene_char_UA(obj_char,layer,x_offset,y_offset)
         draw_3d_image_sprite_batch(
             obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
         )
+        love.graphics.setColor(1.00,0.83,0.33)
         love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setColor(1,1,1,1)
     end
     table.insert(obj_char[VFX_insert_table],obj_VFX)
 end

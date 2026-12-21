@@ -902,7 +902,7 @@ function load_game_scene_config_char_RP()
                               -- 稳定时同时存在的粒子数 ≈ emit_rate * life
         max_particles = 128,  -- 同时存在的粒子上限(也是粒子数据贴图的宽度)
         prewarm = false,      -- true = 一出现就按稳定状态铺满;false = 从 0 个开始发射
-        blend_mode = "add", -- 绘制混合模式:"alpha" / "add" / "subtract"
+        blend_mode = "alpha", -- 绘制混合模式:"alpha" / "add" / "subtract"
         spawn_r = 0.50,       -- 出生范围半径
         spawn_pow = 1.25,     -- 出生位置分布:<1 往外散,>1 往中心挤
         spawn_y = 0.175,      -- 出生范围中心的竖直偏移(正 = 往下)
@@ -942,7 +942,7 @@ function load_game_scene_config_char_RP()
             particle_fade_out = 0.25,   -- 单个粒子死亡淡出(占寿命比例,>0)
             particle_opacity = 0.825,   -- 单个粒子本身的不透明度(0-1),不是整体透明度
             -- alpha 软硬 / 烟丝
-            edge_softness = 0.25,    -- 实心块边缘宽度:越大越软(>0)
+            edge_softness = 0.5,    -- 实心块边缘宽度:越大越软(>0)
             haze_strength = 0.4,     -- 半透明烟丝的不透明度
             haze_width = 1.6,        -- 烟丝比实心块多扩出去多少(>0)
             -- 整体

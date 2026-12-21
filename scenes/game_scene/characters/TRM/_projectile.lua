@@ -3257,8 +3257,6 @@ function insert_projectile_game_scene_char_TRM_5UA_last_blast(hit_side_obj_char,
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
     obj_projectile["sprite_sheet"] = "5UA_last_blast_projectile"
-    -- wallbreaks: true=可上墙/碎墙 false=不可; 同时影响受击动画里 wallhurt_* 标记
-    obj_projectile["wallbreaks"] = (wallbreaks == true)
     -- projectile_clashed_function_nil
     -- enemy_interact_function
     obj_projectile["hitbox_table"] = {}
@@ -3277,15 +3275,24 @@ function insert_projectile_game_scene_char_TRM_5UA_last_blast(hit_side_obj_char,
     -- 受击动画类型与 shot_loop 一致: 全部高度共用 air_and_OTG_hurt(浮空击飞)
     -- 具体击飞速度/阻力/重力等先沿用 shot_loop 的数值, 之后可单独调整
     obj_projectile["stand_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
-        2.5,5,1.0,-7.5,1.5,1.0,
-        nil,
-        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
-            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown",
+        7.5,5,1.125,-37.5,2.5,1.07,
+        load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_knockdown_up","air","knockdown_recovery",
+            -12,5,1.00,-10,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        ),
+        load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_recovery_up","OTG","5_stand_idle",
             nil,nil,nil,nil,nil,nil,
             nil,nil,nil,nil,function() end
         ),
-        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        nil,nil,false,"character",function() 
+            hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200)
+            hurt_side_obj_char["wallhurt_wallstickable"] = wallbreaks
+            hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = wallbreaks
+            hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = wallbreaks
+        end
     )
     obj_projectile["stand_block_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_ground_block(
         hit_side_obj_char,hurt_side_obj_char,obj_projectile,"4_stand_block_high","stand","5_stand_idle",
@@ -3293,15 +3300,24 @@ function insert_projectile_game_scene_char_TRM_5UA_last_blast(hit_side_obj_char,
         nil,nil,nil,nil,false,"character",function() end
     )
     obj_projectile["crouch_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
-        2.5,5,1.0,-7.5,1.5,1.0,
-        nil,
-        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
-            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown",
+        7.5,5,1.125,-37.5,2.5,1.07,
+        load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_knockdown_up","air","knockdown_recovery",
+            -12,5,1.00,-10,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        ),
+        load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_recovery_up","OTG","5_stand_idle",
             nil,nil,nil,nil,nil,nil,
             nil,nil,nil,nil,function() end
         ),
-        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        nil,nil,false,"character",function() 
+            hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200)
+            hurt_side_obj_char["wallhurt_wallstickable"] = wallbreaks
+            hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = wallbreaks
+            hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = wallbreaks
+        end
     )
     obj_projectile["crouch_block_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_ground_block(
         hit_side_obj_char,hurt_side_obj_char,obj_projectile,"1_crouch_block","crouch","1_2_3_crouch",
@@ -3309,15 +3325,24 @@ function insert_projectile_game_scene_char_TRM_5UA_last_blast(hit_side_obj_char,
         nil,nil,nil,nil,false,"character",function() end
     )
     obj_projectile["air_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
-        2.5,5,1.0,-7.5,1.5,1.0,
-        nil,
-        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
-            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown",
+        7.5,5,1.125,-37.5,2.5,1.07,
+        load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_knockdown_up","air","knockdown_recovery",
+            -12,5,1.00,-10,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        ),
+        load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_recovery_up","OTG","5_stand_idle",
             nil,nil,nil,nil,nil,nil,
             nil,nil,nil,nil,function() end
         ),
-        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        nil,nil,false,"character",function() 
+            hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200)
+            hurt_side_obj_char["wallhurt_wallstickable"] = wallbreaks
+            hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = wallbreaks
+            hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = wallbreaks
+        end
     )
     obj_projectile["air_block_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_block(
         hit_side_obj_char,hurt_side_obj_char,obj_projectile,"1_4_7_air_block","air","5_stand_idle",
@@ -3325,33 +3350,28 @@ function insert_projectile_game_scene_char_TRM_5UA_last_blast(hit_side_obj_char,
         nil,nil,nil,nil,false,"character",function() end
     )
     obj_projectile["OTG_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
-        2.5,5,1.0,-7.5,1.5,1.0,
-        nil,
-        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
-            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown",
+        7.5,5,1.125,-37.5,2.5,1.07,
+        load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_knockdown_up","air","knockdown_recovery",
+            -12,5,1.00,-10,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        ),
+        load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_recovery_up","OTG","5_stand_idle",
             nil,nil,nil,nil,nil,nil,
             nil,nil,nil,nil,function() end
         ),
-        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+        nil,nil,false,"character",function() 
+            hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200)
+            hurt_side_obj_char["wallhurt_wallstickable"] = wallbreaks
+            hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = wallbreaks
+            hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = wallbreaks
+        end
     )
-    obj_projectile["wallstick_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
-        2.5,5,1.0,-7.5,1.5,1.0,
-        nil,
-        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
-            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
-            nil,nil,nil,nil,nil,nil,
-            nil,nil,nil,nil,function() end
-        ),
-        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+    obj_projectile["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,true
     )
-    if obj_projectile["wallbreaks"] then
-        -- wallbreaks=true: 上墙时切到通用碎墙受击动画(会再次设置 wallhurt_* 标记)
-        obj_projectile["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
-            hit_side_obj_char,hurt_side_obj_char,obj_projectile,true
-        )
-    end
     obj_projectile["projectile_active"] = false
     obj_projectile["projectile_counter_ver_function"] = common_game_scene_counter_ver0
     obj_projectile["hit_SFX"] = hit_side_move_SFX_table["5UA_projectile_loop_shot_hit"] -- 暂时沿用 5UA 射击循环音效
@@ -3737,26 +3757,6 @@ function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_block(
     end
     return res
 end
-function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_ground_hurt(
-    hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
-    hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-    hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-    self_knockdown_animation,self_knockdown_recovery_animation,
-    self_wallbounce_hurt_animation,self_groundbounce_hurt_animation,
-    fix_direction,velocity_center,
-    character_uncommon_init
-)
-    -- 与 shot_loop 一致: 地面受击也使用浮空受击动画
-    return load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
-        hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-        hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-        self_knockdown_animation,self_knockdown_recovery_animation,
-        self_wallbounce_hurt_animation,self_groundbounce_hurt_animation,
-        fix_direction,velocity_center,
-        character_uncommon_init
-    )
-end
 function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hurt(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
     hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
@@ -3802,8 +3802,8 @@ function load_game_scene_anim_char_TRM_5UA_last_blast_projectile_air_and_OTG_hur
         )
         -- enemy_friend_interaction
         hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
-        hurt_side_obj_char["wallhurt_wallstickable"] = (obj_projectile["wallbreaks"] == true)
-        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = (obj_projectile["wallbreaks"] == true)
+        hurt_side_obj_char["wallhurt_wallstickable"] = false
+        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
         hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
         hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
         hurt_side_obj_char["self_wallbounce_hurt_animation"] = self_wallbounce_hurt_animation
@@ -3986,11 +3986,15 @@ function insert_projectile_game_scene_char_TRM_5UA_last_explosion(hit_side_obj_c
     -- 受击动画类型与 shot_loop 一致: 全部高度共用 air_and_OTG_hurt(浮空击飞)
     -- 具体击飞速度/阻力/重力等先沿用 shot_loop 的数值, 之后可单独调整
     obj_projectile["stand_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
-        2.5,5,1.0,-7.5,1.5,1.0,
-        nil,
-        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
-            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown",
+        7.5,5,1.125,-37.5,2.5,1.07,
+        load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_knockdown_up","air","knockdown_recovery",
+            -12,5,1.00,-10,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        ),
+        load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_recovery_up","OTG","5_stand_idle",
             nil,nil,nil,nil,nil,nil,
             nil,nil,nil,nil,function() end
         ),
@@ -4002,11 +4006,15 @@ function insert_projectile_game_scene_char_TRM_5UA_last_explosion(hit_side_obj_c
         nil,nil,nil,nil,false,"character",function() end
     )
     obj_projectile["crouch_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
-        2.5,5,1.0,-7.5,1.5,1.0,
-        nil,
-        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
-            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown",
+        7.5,5,1.125,-37.5,2.5,1.07,
+        load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_knockdown_up","air","knockdown_recovery",
+            -12,5,1.00,-10,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        ),
+        load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_recovery_up","OTG","5_stand_idle",
             nil,nil,nil,nil,nil,nil,
             nil,nil,nil,nil,function() end
         ),
@@ -4018,11 +4026,15 @@ function insert_projectile_game_scene_char_TRM_5UA_last_explosion(hit_side_obj_c
         nil,nil,nil,nil,false,"character",function() end
     )
     obj_projectile["air_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
-        2.5,5,1.0,-7.5,1.5,1.0,
-        nil,
-        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
-            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown",
+        7.5,5,1.125,-37.5,2.5,1.07,
+        load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_knockdown_up","air","knockdown_recovery",
+            -12,5,1.00,-10,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        ),
+        load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_recovery_up","OTG","5_stand_idle",
             nil,nil,nil,nil,nil,nil,
             nil,nil,nil,nil,function() end
         ),
@@ -4034,26 +4046,22 @@ function insert_projectile_game_scene_char_TRM_5UA_last_explosion(hit_side_obj_c
         nil,nil,nil,nil,false,"character",function() end
     )
     obj_projectile["OTG_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
-        2.5,5,1.0,-7.5,1.5,1.0,
-        nil,
-        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
-            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown",
+        7.5,5,1.125,-37.5,2.5,1.07,
+        load_game_scene_anim_char_common_0_general_hurt_hard_knockdown_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_knockdown_up","air","knockdown_recovery",
+            -12,5,1.00,-10,2.5,1.00,
+            nil,nil,nil,nil,function() end
+        ),
+        load_game_scene_anim_char_common_0_general_hurt_hard_recovery_up(
+            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_hard_recovery_up","OTG","5_stand_idle",
             nil,nil,nil,nil,nil,nil,
             nil,nil,nil,nil,function() end
         ),
         nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
     )
-    obj_projectile["wallstick_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
-        2.5,5,1.0,-7.5,1.5,1.0,
-        nil,
-        load_game_scene_anim_char_common_0_general_hurt_soft_recovery_ground(
-            hit_side_obj_char,hurt_side_obj_char,"0_general_hurt_soft_recovery_ground","stand","5_stand_idle",
-            nil,nil,nil,nil,nil,nil,
-            nil,nil,nil,nil,function() end
-        ),
-        nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
+    obj_projectile["wallstick_hurt_animation"] = load_game_scene_anim_char_common_0_general_hurt_wallbreak(
+        hit_side_obj_char,hurt_side_obj_char,obj_projectile,true
     )
     obj_projectile["projectile_active"] = false
     obj_projectile["projectile_counter_ver_function"] = common_game_scene_counter_ver0
@@ -4440,26 +4448,6 @@ function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_block(
     end
     return res
 end
-function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_ground_hurt(
-    hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
-    hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-    hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-    self_knockdown_animation,self_knockdown_recovery_animation,
-    self_wallbounce_hurt_animation,self_groundbounce_hurt_animation,
-    fix_direction,velocity_center,
-    character_uncommon_init
-)
-    -- 与 shot_loop 一致: 地面受击也使用浮空受击动画
-    return load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
-        hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
-        hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
-        hurt_vertical_velocity,hurt_vertical_gravity,hurt_vertical_gravity_correction,
-        self_knockdown_animation,self_knockdown_recovery_animation,
-        self_wallbounce_hurt_animation,self_groundbounce_hurt_animation,
-        fix_direction,velocity_center,
-        character_uncommon_init
-    )
-end
 function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG_hurt(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,sprite_sheet,height,state_cache,
     hurt_horizontal_velocity,hurt_horizontal_friction,hurt_horizontal_velocity_correction,
@@ -4505,10 +4493,10 @@ function load_game_scene_anim_char_TRM_5UA_last_explosion_projectile_air_and_OTG
         )
         -- enemy_friend_interaction
         hurt_side_obj_char["wallhurt_wallstick_on_side"] = 0
-        hurt_side_obj_char["wallhurt_wallstickable"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = false
-        hurt_side_obj_char["wallhurt_wallbreak_adv"] = false
+        hurt_side_obj_char["wallhurt_wallstickable"] = true
+        hurt_side_obj_char["wallhurt_wallbreakable_with_wallstick"] = true
+        hurt_side_obj_char["wallhurt_wallbreakable_without_wallstick"] = true
+        hurt_side_obj_char["wallhurt_wallbreak_adv"] = true
         hurt_side_obj_char["self_wallbounce_hurt_animation"] = self_wallbounce_hurt_animation
         hurt_side_obj_char["self_groundbounce_hurt_animation"] = self_groundbounce_hurt_animation
         hurt_side_obj_char["self_knockdown_animation"] = self_knockdown_animation

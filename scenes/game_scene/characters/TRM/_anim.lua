@@ -9333,6 +9333,11 @@ function load_game_scene_anim_char_TRM_5UA(
         insert_VFX_game_scene_char_TRM_5UA_halo(hit_side_obj_char,shoting_loop_last_frame-64)
         insert_VFX_game_scene_char_TRM_5UA_smoke_loop(hit_side_obj_char,shoting_loop_last_frame-64)
         -- insert_projectile
+        insert_projectile_game_scene_char_TRM_5UA_shot_loop(
+            hit_side_obj_char,
+            hurt_side_obj_char,
+            shoting_VFX_pos_r[shoting_VFX_index]
+        )
     end
     for i = 68,shoting_loop_last_frame do
         shoting_loop_anim_apply(i-64)
@@ -9353,6 +9358,12 @@ function load_game_scene_anim_char_TRM_5UA(
             1,
             1
         )
+        -- insert_projectile
+        insert_projectile_game_scene_char_TRM_5UA_last_blast(
+            hit_side_obj_char,
+            hurt_side_obj_char,
+            not shoting_overdrive
+        )
     end
     res[shoting_loop_last_frame+17] = function()
         -- draw_correction
@@ -9365,6 +9376,13 @@ function load_game_scene_anim_char_TRM_5UA(
     res[shoting_loop_last_frame+30] = function()
         -- draw_correction
         hit_side_obj_char[8] = 16
+        -- insert_projectile
+        if shoting_overdrive then
+            insert_projectile_game_scene_char_TRM_5UA_last_explosion(
+                hit_side_obj_char,
+                hurt_side_obj_char
+            )
+        end
     end
     res[shoting_loop_last_frame+36] = function()
         -- draw_correction
