@@ -878,11 +878,11 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
     local active_op_sub_dx = -50*active_op_sx
     local active_op_sub_dy = -200*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_cos(active_op_center_r)
     if not active_op_fix_pos then
         if active_op_negative_side then
             active_op_center_x = math.max(-center_dx,active_op_x)
@@ -939,11 +939,11 @@ function insert_VFX_game_scene_char_blast_attack_socket_ver1(active_op_side_obj_
         local active_op_sub_dx = -50*active_op_sx
         local active_op_sub_dy = -200*active_op_sy
         local active_op_rot_dx =
-            active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
-            active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math_cos(active_op_center_r) -
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math_sin(active_op_center_r)
         local active_op_rot_dy =
-            active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
-            active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math_sin(active_op_center_r) +
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math_cos(active_op_center_r)
         if not active_op_fix_pos then
             if active_op_negative_side then
                 active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1190,11 +1190,11 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     local active_op_sub_dx = -50*active_op_sx
     local active_op_sub_dy = -200*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_cos(active_op_center_r)
     if not active_op_fix_pos then
         if active_op_negative_side then
             active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1251,11 +1251,11 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
         local active_op_sub_dx = -50*active_op_sx
         local active_op_sub_dy = -200*active_op_sy
         local active_op_rot_dx =
-            active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
-            active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math_cos(active_op_center_r) -
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math_sin(active_op_center_r)
         local active_op_rot_dy =
-            active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
-            active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math_sin(active_op_center_r) +
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math_cos(active_op_center_r)
         if not active_op_fix_pos then
             if active_op_negative_side then
                 active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1294,11 +1294,11 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
     local active_op_sub_dx = 45*active_op_sx
     local active_op_sub_dy = 30*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_cos(active_op_center_r)
     if not active_op_fix_pos then
         if active_op_negative_side then
             active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1346,11 +1346,11 @@ function insert_VFX_game_scene_char_counter_blast_attack_socket_ver1(active_op_s
         local active_op_sub_dx = 45*active_op_sx
         local active_op_sub_dy = 30*active_op_sy
         local active_op_rot_dx =
-            active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
-            active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math_cos(active_op_center_r) -
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math_sin(active_op_center_r)
         local active_op_rot_dy =
-            active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
-            active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math_sin(active_op_center_r) +
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math_cos(active_op_center_r)
         if not active_op_fix_pos then
             if active_op_negative_side then
                 active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1628,11 +1628,11 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
     local active_op_sub_dx = -50*active_op_sx
     local active_op_sub_dy = -200*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_cos(active_op_center_r)
     if not active_op_fix_pos then
         if active_op_negative_side then
             active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1689,11 +1689,11 @@ function insert_VFX_game_scene_char_block_blast_attack_socket_ver1(active_op_sid
         local active_op_sub_dx = -50*active_op_sx
         local active_op_sub_dy = -200*active_op_sy
         local active_op_rot_dx =
-            active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
-            active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math_cos(active_op_center_r) -
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math_sin(active_op_center_r)
         local active_op_rot_dy =
-            active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
-            active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+            active_op_sub_dx*active_op_side_obj_char["sx"]*math_sin(active_op_center_r) +
+            active_op_sub_dy*active_op_side_obj_char["sy"]*math_cos(active_op_center_r)
         if not active_op_fix_pos then
             if active_op_negative_side then
                 active_op_center_x = math.max(-center_dx,active_op_x)
@@ -1870,11 +1870,11 @@ function insert_VFX_game_scene_char_blast_dynamic_ver1(active_op_side_obj_char,p
     local active_op_sub_dx = -50*active_op_sx
     local active_op_sub_dy = -200*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_cos(active_op_center_r)
     active_op_center_x = active_op_center_x - 300*active_op_sx*active_op_side_obj_char["sx"]
     active_op_center_y = active_op_center_y - 300*active_op_sy*active_op_side_obj_char["sy"]
     obj_VFX["life"] = 16
@@ -2083,11 +2083,11 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     local active_op_sub_dx = -50*active_op_sx
     local active_op_sub_dy = -200*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_cos(active_op_center_r)
     obj_VFX["life"] = 16
     obj_VFX[1] = active_op_center_x + active_op_rot_dx
     obj_VFX[2] = active_op_center_y + active_op_rot_dy
@@ -2146,11 +2146,11 @@ function insert_VFX_game_scene_char_counter_blast_dynamic_ver1(active_op_side_ob
     local active_op_sub_dx = 45*active_op_sx
     local active_op_sub_dy = 30*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_cos(active_op_center_r)
     obj_VFX["life"] = 5
     obj_VFX[1] = active_op_center_x + active_op_rot_dx
     obj_VFX[2] = active_op_center_y + active_op_rot_dy
@@ -2384,11 +2384,11 @@ function insert_VFX_game_scene_char_block_blast_dynamic_ver1(active_op_side_obj_
     local active_op_sub_dx = -50*active_op_sx
     local active_op_sub_dy = -200*active_op_sy
     local active_op_rot_dx =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.cos(active_op_center_r) -
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.sin(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_cos(active_op_center_r) -
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_sin(active_op_center_r)
     local active_op_rot_dy =
-        active_op_sub_dx*active_op_side_obj_char["sx"]*math.sin(active_op_center_r) +
-        active_op_sub_dy*active_op_side_obj_char["sy"]*math.cos(active_op_center_r)
+        active_op_sub_dx*active_op_side_obj_char["sx"]*math_sin(active_op_center_r) +
+        active_op_sub_dy*active_op_side_obj_char["sy"]*math_cos(active_op_center_r)
     active_op_center_x = active_op_center_x - 300*active_op_sx*active_op_side_obj_char["sx"]
     active_op_center_y = active_op_center_y - 300*active_op_sy*active_op_side_obj_char["sy"]
     obj_VFX["life"] = 16
@@ -2455,32 +2455,32 @@ function insert_VFX_game_scene_char_blast_special(active_op_side_obj_char,passiv
     local dy = -200
     local center_black_offset = {}
     local center_white_offset = {}
-    local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
+    local active_op_r0 = (0.523 + (math_random_get(MATH_RANDOM_GENERAL)*0.087))*active_op_side_obj_char["sx"]
     local r_table_cache = {
         active_op_r0,
-        active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-        active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-        active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
+        active_op_r0 + (1.570 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (3.141 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (4.712 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"]
     }
     local rot_x_table_cache = {
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[1]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[2]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[3]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[4]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[4])
     }
     local rot_y_table_cache = {
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[1]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[2]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[3]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[4]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[4])
     }
     local obj_x_table = {
         active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
@@ -2546,32 +2546,32 @@ function insert_VFX_game_scene_char_blast_special(active_op_side_obj_char,passiv
         local dy = -200
         local center_black_offset = {}
         local center_white_offset = {}
-        local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
+        local active_op_r0 = (0.523 + (math_random_get(MATH_RANDOM_GENERAL)*0.087))*active_op_side_obj_char["sx"]
         local r_table_cache = {
             active_op_r0,
-            active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-            active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-            active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
+            active_op_r0 + (1.570 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (3.141 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (4.712 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"]
         }
         local rot_x_table_cache = {
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[1]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[2]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[3]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[4]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[4])
         }
         local rot_y_table_cache = {
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[1]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[2]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[3]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[4]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[4])
         }
         local obj_x_table = {
             active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
@@ -2644,32 +2644,32 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
     local dy = -200
     local center_black_offset = {}
     local center_white_offset = {}
-    local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
+    local active_op_r0 = (0.523 + (math_random_get(MATH_RANDOM_GENERAL)*0.087))*active_op_side_obj_char["sx"]
     local r_table_cache = {
         active_op_r0,
-        active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-        active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-        active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
+        active_op_r0 + (1.570 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (3.141 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (4.712 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"]
     }
     local rot_x_table_cache = {
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[1]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[2]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[3]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[4]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[4])
     }
     local rot_y_table_cache = {
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[1]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[2]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[3]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[4]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[4])
     }
     local obj_x_table = {
         active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
@@ -2735,32 +2735,32 @@ function insert_VFX_game_scene_char_counter_blast_special(active_op_side_obj_cha
         local dy = -200
         local center_black_offset = {}
         local center_white_offset = {}
-        local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
+        local active_op_r0 = (0.523 + (math_random_get(MATH_RANDOM_GENERAL)*0.087))*active_op_side_obj_char["sx"]
         local r_table_cache = {
             active_op_r0,
-            active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-            active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-            active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
+            active_op_r0 + (1.570 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (3.141 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (4.712 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"]
         }
         local rot_x_table_cache = {
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[1]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[2]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[3]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[4]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[4])
         }
         local rot_y_table_cache = {
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[1]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[2]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[3]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[4]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[4])
         }
         local obj_x_table = {
             active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
@@ -2874,32 +2874,32 @@ function insert_VFX_game_scene_char_blast_special_projectile(active_op_side_obj_
     local dy = -200
     local center_black_offset = {}
     local center_white_offset = {}
-    local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
+    local active_op_r0 = (0.523 + (math_random_get(MATH_RANDOM_GENERAL)*0.087))*active_op_side_obj_char["sx"]
     local r_table_cache = {
         active_op_r0,
-        active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-        active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-        active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
+        active_op_r0 + (1.570 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (3.141 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (4.712 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"]
     }
     local rot_x_table_cache = {
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[1]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[2]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[3]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[4]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[4])
     }
     local rot_y_table_cache = {
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[1]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[2]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[3]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[4]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[4])
     }
     local obj_x_table = {
         active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
@@ -2965,32 +2965,32 @@ function insert_VFX_game_scene_char_blast_special_projectile(active_op_side_obj_
         local dy = -200
         local center_black_offset = {}
         local center_white_offset = {}
-        local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
+        local active_op_r0 = (0.523 + (math_random_get(MATH_RANDOM_GENERAL)*0.087))*active_op_side_obj_char["sx"]
         local r_table_cache = {
             active_op_r0,
-            active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-            active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-            active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
+            active_op_r0 + (1.570 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (3.141 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (4.712 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"]
         }
         local rot_x_table_cache = {
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[1]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[2]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[3]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[4]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[4])
         }
         local rot_y_table_cache = {
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[1]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[2]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[3]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[4]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[4])
         }
         local obj_x_table = {
             active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
@@ -3063,32 +3063,32 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
     local dy = -200
     local center_black_offset = {}
     local center_white_offset = {}
-    local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
+    local active_op_r0 = (0.523 + (math_random_get(MATH_RANDOM_GENERAL)*0.087))*active_op_side_obj_char["sx"]
     local r_table_cache = {
         active_op_r0,
-        active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-        active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-        active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
+        active_op_r0 + (1.570 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (3.141 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+        active_op_r0 + (4.712 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"]
     }
     local rot_x_table_cache = {
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
-        dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
-        dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[1]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[2]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[3]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[4]) -
+        dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[4])
     }
     local rot_y_table_cache = {
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
-        dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
-        dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[1]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[1]),
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[2]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[2]),
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[3]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[3]),
+        dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[4]) +
+        dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[4])
     }
     local obj_x_table = {
         active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
@@ -3154,32 +3154,32 @@ function insert_VFX_game_scene_char_counter_blast_special_projectile(active_op_s
         local dy = -200
         local center_black_offset = {}
         local center_white_offset = {}
-        local active_op_r0 = (0.523 + (math.random()*0.087))*active_op_side_obj_char["sx"]
+        local active_op_r0 = (0.523 + (math_random_get(MATH_RANDOM_GENERAL)*0.087))*active_op_side_obj_char["sx"]
         local r_table_cache = {
             active_op_r0,
-            active_op_r0 + (1.570 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-            active_op_r0 + (3.141 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"],
-            active_op_r0 + (4.712 + (math.random() - 0.5)*0.174)*active_op_side_obj_char["sx"]
+            active_op_r0 + (1.570 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (3.141 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"],
+            active_op_r0 + (4.712 + (math_random_get(MATH_RANDOM_GENERAL) - 0.5)*0.174)*active_op_side_obj_char["sx"]
         }
         local rot_x_table_cache = {
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[1]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[1]),
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[2]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[2]),
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[3]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[3]),
-            dx*active_op_side_obj_char["sx"]*math.cos(r_table_cache[4]) -
-            dy*active_op_side_obj_char["sy"]*math.sin(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[1]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[2]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[3]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math_cos(r_table_cache[4]) -
+            dy*active_op_side_obj_char["sy"]*math_sin(r_table_cache[4])
         }
         local rot_y_table_cache = {
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[1]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[1]),
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[2]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[2]),
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[3]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[3]),
-            dx*active_op_side_obj_char["sx"]*math.sin(r_table_cache[4]) +
-            dy*active_op_side_obj_char["sy"]*math.cos(r_table_cache[4])
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[1]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[1]),
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[2]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[2]),
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[3]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[3]),
+            dx*active_op_side_obj_char["sx"]*math_sin(r_table_cache[4]) +
+            dy*active_op_side_obj_char["sy"]*math_cos(r_table_cache[4])
         }
         local obj_x_table = {
             active_op_side_obj_char["x"] + active_op_side_obj_char["sx"]*(x) + rot_x_table_cache[1],
@@ -3761,14 +3761,14 @@ function insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,x,y,opacity,sx,sy,
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
     obj_VFX["life"] = 30
-    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x - math.random()*150)
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x - math_random_get(MATH_RANDOM_GENERAL)*150)
     obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
     obj_VFX[3] = obj_char[3]
     obj_VFX[4] = opacity
     obj_VFX[5] = obj_char["sx"]*sx
     obj_VFX[6] = obj_char["sy"]*sy
     obj_VFX[7] = r
-    obj_VFX[8] = math.random(5)
+    obj_VFX[8] = math_random_get(MATH_RANDOM_GENERAL,5)
     obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
     obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
@@ -3797,12 +3797,12 @@ function insert_VFX_game_scene_stage_smoke_dash_shot(obj_char,x,y,opacity,sx,sy,
         obj_VFX["life"] = obj_VFX["life"] - 1
     end
     obj_VFX["draw_sync"] = function()
-        -- obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x-math.random()*150)
+        -- obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x-math_random_get(MATH_RANDOM_GENERAL)*150)
         -- obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y)
         -- obj_VFX[3] = obj_char[3]
         -- obj_VFX[5] = obj_char["sx"]*sx
         -- obj_VFX[6] = obj_char["sy"]*sy
-        -- obj_VFX[8] = math.random(5)
+        -- obj_VFX[8] = math_random_get(MATH_RANDOM_GENERAL,5)
         -- obj_VFX["draw_sync"] = function() end
     end
     obj_VFX["draw"] = function()

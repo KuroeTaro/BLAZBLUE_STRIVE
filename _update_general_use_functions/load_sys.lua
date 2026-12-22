@@ -49,19 +49,19 @@ end
     -- 纹理 / shader:上传 / 编译 / 链接被驱动拖到第一次绘制 -> 加载流程里的暖机队列
     -- 平时很少走到的 C 函数,第一次调用时它所在的代码页(在 lua51.dll / C 运行库 / love.dll 里)
     -- 才从磁盘读进内存。文件缓存是冷的(清过 standby list / working set、或刚开机)时,
-    -- 这一次读盘会卡在对局里。实测:全项目只有 TRM 射击系统的 aim_r_calculation 调 math.atan2,
+    -- 这一次读盘会卡在对局里。实测:全项目只有 TRM 射击系统的 aim_r_calculation 以前调 math.atan2,
     -- 5H / 4SP_S_H 第一次用时卡 20ms 左右,文件缓存是热的就不卡。
-    -- 启动时把项目里用到的数学函数都先调一次,让读盘发生在这里
+    -- 现在三角函数已改用 _update_general_use_functions/math.lua 的查表实现,这里暖机这几个函数
+    -- 以及它们内部用到的 math.floor / math.sqrt;启动时把项目里用到的数学函数都先调一次,让读盘发生在这里
     -- (love.math 没有三角函数 / sqrt,而且它在 love.dll 里同样是用到才读盘,换过去解决不了)
     -- main.lua 的 love.load 开头调用;以后发现别的 C 函数第一次用时卡,加在这里
 function load_sys_init_warm_up()
     local warm_up_value = 0
-    warm_up_value = warm_up_value + math.sin(0.5) + math.cos(0.5) + math.atan(0.5) + math.atan2(1,1)
+    warm_up_value = warm_up_value + math_sin(0.5) + math_cos(0.5) + math_atan(0.5) + math_atan2(1,1)
     warm_up_value = warm_up_value + math.sqrt(2) + math.floor(1.5) + math.ceil(1.5) + math.abs(-1)
     warm_up_value = warm_up_value + math.min(1,2) + math.max(1,2)
     -- ^ 运算符走 C 运行库的 pow(例如 aim_process 里的 velocity^2)
     warm_up_value = warm_up_value + 2^0.5
-    -- 随机数:不调 math.random / love.math.random(会消耗全局随机序列,项目里没有 randomseed),
     -- 用一个临时的生成器走一遍同一段代码
     warm_up_value = warm_up_value + love.math.newRandomGenerator(1):random()
     -- 带小数的数字转字符串 / 字符串转数字也走 C 运行库

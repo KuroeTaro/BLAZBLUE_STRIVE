@@ -10097,8 +10097,8 @@ function draw_game_scene_char_LP_logic_graphic_pos_sync()
     -- x_y_z_opacity_sx_sy_r_f
     -- shot_sys_oroboros_back
     obj = obj_char["shot_sys_oroboros_back"]
-    obj[1] = oroboros_ease_current[1] + oroboros_ease_current[3]*(dx - math.cos(shot_r)*shot_offset_amount*0.5)
-    obj[2] = oroboros_ease_current[2] + oroboros_ease_current[4]*(dy - math.sin(shot_r)*shot_offset_amount*0.5)
+    obj[1] = oroboros_ease_current[1] + oroboros_ease_current[3]*(dx - math_cos(shot_r)*shot_offset_amount*0.5)
+    obj[2] = oroboros_ease_current[2] + oroboros_ease_current[4]*(dy - math_sin(shot_r)*shot_offset_amount*0.5)
     obj[3] = obj_char[3]
     obj[5] = obj_char["sx"]
     obj[6] = obj_char["sy"]
@@ -10116,8 +10116,8 @@ function draw_game_scene_char_LP_logic_graphic_pos_sync()
     obj = obj_char["shot_sys_oroboros_mid"]
     dx = -80
     dy = -95
-    rot_dx = dx*oroboros_ease_current[3]*math.cos(shot_r) - dy*oroboros_ease_current[4]*math.sin(shot_r)
-    rot_dy = dx*oroboros_ease_current[3]*math.sin(shot_r) + dy*oroboros_ease_current[4]*math.cos(shot_r)
+    rot_dx = dx*oroboros_ease_current[3]*math_cos(shot_r) - dy*oroboros_ease_current[4]*math_sin(shot_r)
+    rot_dy = dx*oroboros_ease_current[3]*math_sin(shot_r) + dy*oroboros_ease_current[4]*math_cos(shot_r)
     obj[1] = oroboros_ease_current[1] + rot_dx
     obj[2] = oroboros_ease_current[2] + rot_dy
     obj[3] = obj_char[3]
@@ -10128,8 +10128,8 @@ function draw_game_scene_char_LP_logic_graphic_pos_sync()
     obj = obj_char["shot_sys_oroboros_front"]
     dx = -80
     dy = -80
-    obj[1] = oroboros_ease_current[1] + oroboros_ease_current[3]*(dx - math.cos(shot_r)*shot_offset_amount*0.7)
-    obj[2] = oroboros_ease_current[2] + oroboros_ease_current[4]*(dy - math.sin(shot_r)*shot_offset_amount*0.7)
+    obj[1] = oroboros_ease_current[1] + oroboros_ease_current[3]*(dx - math_cos(shot_r)*shot_offset_amount*0.7)
+    obj[2] = oroboros_ease_current[2] + oroboros_ease_current[4]*(dy - math_sin(shot_r)*shot_offset_amount*0.7)
     obj[3] = obj_char[3]
     obj[5] = obj_char["sx"]
     obj[6] = obj_char["sy"]

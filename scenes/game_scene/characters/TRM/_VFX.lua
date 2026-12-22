@@ -407,7 +407,7 @@ function insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
         obj_VFX[1] = hit_side_obj_char["shot_sys_reticle"][1] + 230 + 160
         obj_VFX[5] = -1
     elseif hit_side_obj_char["x"] == hurt_side_obj_char["x"] then
-        if math.random(0,1) == 0 then
+        if math_random_get(MATH_RANDOM_GENERAL,0,1) == 0 then
             obj_VFX[1] = hit_side_obj_char["shot_sys_reticle"][1] + 230 + 160
             obj_VFX[5] = -1
         end
@@ -423,7 +423,7 @@ function insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
             obj_VFX[1] = hit_side_obj_char["shot_sys_reticle"][1] + 230 + 160
             obj_VFX[5] = -1
         elseif hit_side_obj_char["x"] == hurt_side_obj_char["x"] then
-            if math.random(0,1) == 0 then
+            if math_random_get(MATH_RANDOM_GENERAL,0,1) == 0 then
                 obj_VFX[1] = hit_side_obj_char["shot_sys_reticle"][1] + 230 + 160
                 obj_VFX[5] = -1
             end
@@ -987,11 +987,11 @@ function insert_VFX_game_scene_char_TRM_4SP_S_H_at_the_steady_projectile_hit_bla
     local center_r = character_function_game_scene_TRM_shot_sys_at_the_ready_aim_r_calculation(
         hit_side_obj_char,oroboros_pos,reticle_pos
     )
-    local rot_dx = center_dx*math.cos(center_r) - center_dy*math.sin(center_r)
-    local rot_dy = center_dx*math.sin(center_r) + center_dy*math.cos(center_r)
+    local rot_dx = center_dx*math_cos(center_r) - center_dy*math_sin(center_r)
+    local rot_dy = center_dx*math_sin(center_r) + center_dy*math_cos(center_r)
     -- 反向情况(命中方在受击方右侧)贴图水平翻转, 偏移量的 x 分量同步取反
-    local rot_dx_reverse = -center_dx*math.cos(center_r) - center_dy*math.sin(center_r)
-    local rot_dy_reverse = -center_dx*math.sin(center_r) + center_dy*math.cos(center_r)
+    local rot_dx_reverse = -center_dx*math_cos(center_r) - center_dy*math_sin(center_r)
+    local rot_dy_reverse = -center_dx*math_sin(center_r) + center_dy*math_cos(center_r)
     obj_VFX["life"] = 17
     obj_VFX[1] = reticle_pos[1] + rot_dx
     obj_VFX[2] = reticle_pos[2] + rot_dy
@@ -1030,7 +1030,7 @@ function insert_VFX_game_scene_char_TRM_4SP_S_H_at_the_steady_projectile_hit_bla
             obj_VFX[2] = reticle_pos[2] + rot_dy_reverse
             obj_VFX[5] = -1
         elseif hit_side_obj_char["x"] == hurt_side_obj_char["x"] then
-            if math.random(0,1) == 0 then
+            if math_random_get(MATH_RANDOM_GENERAL,0,1) == 0 then
                 obj_VFX[1] = reticle_pos[1] + rot_dx_reverse
                 obj_VFX[2] = reticle_pos[2] + rot_dy_reverse
                 obj_VFX[5] = -1
@@ -1184,14 +1184,14 @@ function insert_VFX_game_scene_char_TRM_5UA_drone(hit_side_obj_char,hurt_side_ob
         local target_center_y = hurt_side_obj_char["y"] - height_offset[hurt_side_obj_char["pushbox"][4]]
         -- 锚点世界位置: 对方中心圆周 306 像素处, 角度 angle 为弧度(0 指向 +x)
         local orbit_radius = 360
-        local anchor_world_x = target_center_x + orbit_radius*math.cos(angle)
-        local anchor_world_y = target_center_y + orbit_radius*math.sin(angle)
+        local anchor_world_x = target_center_x + orbit_radius*math_cos(angle)
+        local anchor_world_y = target_center_y + orbit_radius*math_sin(angle)
         -- 贴图锚点 (35,210), 贴图指向方向为 +x; 指向对方中心需旋转 angle + pi
         local anchor_x = 35
         local anchor_y = 210
         local r = angle + math.pi
-        local cos_r = math.cos(r)
-        local sin_r = math.sin(r)
+        local cos_r = math_cos(r)
+        local sin_r = math_sin(r)
         local rotated_anchor_x = anchor_x*cos_r - anchor_y*sin_r
         local rotated_anchor_y = anchor_x*sin_r + anchor_y*cos_r
         return anchor_world_x - rotated_anchor_x,anchor_world_y - rotated_anchor_y
@@ -1624,8 +1624,8 @@ function insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(hit_side_obj_char,hurt
         local anchor_x = 220
         local anchor_y = 255
         local r = angle or 0
-        local cos_r = math.cos(r)
-        local sin_r = math.sin(r)
+        local cos_r = math_cos(r)
+        local sin_r = math_sin(r)
         -- 旋转后贴图左上角相对旋转锚点的偏移: p = center + R(r)*(-anchor)
         local rot_dx = -anchor_x*cos_r + anchor_y*sin_r
         local rot_dy = -anchor_x*sin_r - anchor_y*cos_r
@@ -1798,11 +1798,11 @@ function insert_VFX_game_scene_char_TRM_oroboros_blast(obj_char,sprite_sheet)
         obj_char,oroboros_pos,reticle_pos
     )
     local rot_dx =
-        center_dx*obj_char["shot_sys_oroboros_ease_current"][3]*math.cos(center_r) -
-        center_dy*obj_char["shot_sys_oroboros_ease_current"][4]*math.sin(center_r)
+        center_dx*obj_char["shot_sys_oroboros_ease_current"][3]*math_cos(center_r) -
+        center_dy*obj_char["shot_sys_oroboros_ease_current"][4]*math_sin(center_r)
     local rot_dy =
-        center_dx*obj_char["shot_sys_oroboros_ease_current"][3]*math.sin(center_r) +
-        center_dy*obj_char["shot_sys_oroboros_ease_current"][4]*math.cos(center_r)
+        center_dx*obj_char["shot_sys_oroboros_ease_current"][3]*math_sin(center_r) +
+        center_dy*obj_char["shot_sys_oroboros_ease_current"][4]*math_cos(center_r)
     local side = obj_char["player_side"]
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table[sprite_sheet]
@@ -1850,11 +1850,11 @@ function insert_VFX_game_scene_char_TRM_oroboros_blast(obj_char,sprite_sheet)
             obj_char,oroboros_pos,reticle_pos
         )
         local rot_dx =
-            center_dx*obj_char["shot_sys_oroboros_ease_current"][3]*math.cos(center_r) -
-            center_dy*obj_char["shot_sys_oroboros_ease_current"][4]*math.sin(center_r)
+            center_dx*obj_char["shot_sys_oroboros_ease_current"][3]*math_cos(center_r) -
+            center_dy*obj_char["shot_sys_oroboros_ease_current"][4]*math_sin(center_r)
         local rot_dy =
-            center_dx*obj_char["shot_sys_oroboros_ease_current"][3]*math.sin(center_r) +
-            center_dy*obj_char["shot_sys_oroboros_ease_current"][4]*math.cos(center_r)
+            center_dx*obj_char["shot_sys_oroboros_ease_current"][3]*math_sin(center_r) +
+            center_dy*obj_char["shot_sys_oroboros_ease_current"][4]*math_cos(center_r)
         obj_VFX[1] = obj_char["shot_sys_oroboros_ease_current"][1] + rot_dx
         obj_VFX[2] = obj_char["shot_sys_oroboros_ease_current"][2] + rot_dy
         obj_VFX[3] = obj_char[3]

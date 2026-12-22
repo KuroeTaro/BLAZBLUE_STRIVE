@@ -5097,9 +5097,9 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success_hurt(
             hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_y_animation"]
         )
         hurt_side_obj_char["hurtstop_wiggle_current_x"] =
-        (hurt_side_obj_char["hurtstop_wiggle_x"]*(math.random() - 0.5)*2)
+        (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
         hurt_side_obj_char["hurtstop_wiggle_current_y"] =
-        (hurt_side_obj_char["hurtstop_wiggle_y"]*(math.random() - 0.5)*2)
+        (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
     end
     local function update_y_37f_43f(i)
         hurt_side_obj_char["y"] = 2.5*(i - 39)^2 - 180
@@ -5214,9 +5214,9 @@ function load_game_scene_anim_char_TRM_4_6Launcher_success_hurt(
             hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_y_animation"]
         )
         hurt_side_obj_char["hurtstop_wiggle_current_x"] =
-        (hurt_side_obj_char["hurtstop_wiggle_x"]*(math.random() - 0.5)*2)
+        (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
         hurt_side_obj_char["hurtstop_wiggle_current_y"] =
-        (hurt_side_obj_char["hurtstop_wiggle_y"]*(math.random() - 0.5)*2)
+        (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
     end
     res[37] = function()
         -- state
@@ -7024,9 +7024,9 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success_hurt(
             hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_y_animation"]
         )
         hurt_side_obj_char["hurtstop_wiggle_current_x"] =
-        (hurt_side_obj_char["hurtstop_wiggle_x"]*(math.random() - 0.5)*2)
+        (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
         hurt_side_obj_char["hurtstop_wiggle_current_y"] =
-        (hurt_side_obj_char["hurtstop_wiggle_y"]*(math.random() - 0.5)*2)
+        (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
     end
     local function update_y_29f_45f(i)
         hurt_side_obj_char["y"] = 1*(i - 37)^2 - 64
@@ -7130,9 +7130,9 @@ function load_game_scene_anim_char_TRM_j4_6Launcher_success_hurt(
             hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_y_animation"]
         )
         hurt_side_obj_char["hurtstop_wiggle_current_x"] =
-        (hurt_side_obj_char["hurtstop_wiggle_x"]*(math.random() - 0.5)*2)
+        (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
         hurt_side_obj_char["hurtstop_wiggle_current_y"] =
-        (hurt_side_obj_char["hurtstop_wiggle_y"]*(math.random() - 0.5)*2)
+        (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
     end
     res[19] = function()
         -- state

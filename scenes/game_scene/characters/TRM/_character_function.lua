@@ -114,22 +114,22 @@ end
 function character_function_game_scene_TRM_shot_sys_init_new_reticle_pos(
     self_side_obj_char,opponent_side_obj_char,offset_multiplier
 )
-    local random_index = math.random(1,2)
+    local random_index = math_random_get(MATH_RANDOM_GENERAL,1,2)
     if self_side_obj_char["shot_sys_curse"] then
         offset_multiplier = offset_multiplier*0.25
     end
     if random_index == 1 then
         self_side_obj_char["shot_sys_reticle_stage_pos_current"][1] = opponent_side_obj_char["x"] - 160
-            + (math.random()*2 - 1)*offset_multiplier
+            + (math_random_get(MATH_RANDOM_GENERAL)*2 - 1)*offset_multiplier
         self_side_obj_char["shot_sys_reticle_stage_pos_current"][2] = opponent_side_obj_char["y"]
             - opponent_side_obj_char["shot_sys_reticle_height_offset"][opponent_side_obj_char["pushbox"][4]] - 160
-            + ((math.random(2) == 1) and 1 or -1)*offset_multiplier
+            + ((math_random_get(MATH_RANDOM_GENERAL,2) == 1) and 1 or -1)*offset_multiplier
     else
         self_side_obj_char["shot_sys_reticle_stage_pos_current"][1] = opponent_side_obj_char["x"] - 160
-            + ((math.random(2) == 1) and 1 or -1)*offset_multiplier
+            + ((math_random_get(MATH_RANDOM_GENERAL,2) == 1) and 1 or -1)*offset_multiplier
         self_side_obj_char["shot_sys_reticle_stage_pos_current"][2] = opponent_side_obj_char["y"]
             - opponent_side_obj_char["shot_sys_reticle_height_offset"][opponent_side_obj_char["pushbox"][4]] - 160
-            + (math.random()*2 - 1)*offset_multiplier
+            + (math_random_get(MATH_RANDOM_GENERAL)*2 - 1)*offset_multiplier
     end
     self_side_obj_char["shot_sys_reticle"][1] = self_side_obj_char["shot_sys_reticle_stage_pos_current"][1]
     self_side_obj_char["shot_sys_reticle"][2] = self_side_obj_char["shot_sys_reticle_stage_pos_current"][2]
@@ -199,7 +199,7 @@ end
 function character_function_game_scene_TRM_shot_sys_at_the_ready_aim_r_calculation(
     obj_char,oroboros_pos,reticle_pos
 )
-    local center_r = math.atan2((reticle_pos[2] - oroboros_pos[2]),(reticle_pos[1] - oroboros_pos[1]))
+    local center_r = math_atan2((reticle_pos[2] - oroboros_pos[2]),(reticle_pos[1] - oroboros_pos[1]))
     if obj_char["sx"] < 0 then
         center_r = center_r + 3.1416
     end
@@ -1007,8 +1007,8 @@ function character_function_game_scene_TRM_6SP_P_arua_spawn_particle(obj_VFX,par
     local angle = RNG:random()*math.pi*2
     local unit = config["shader"]["unit"]
     local radius = config["spawn_r"]*rr*unit
-    particle[1] = center_x + math.cos(angle)*radius
-    particle[2] = center_y + math.sin(angle)*radius + config["spawn_y"]*unit
+    particle[1] = center_x + math_cos(angle)*radius
+    particle[2] = center_y + math_sin(angle)*radius + config["spawn_y"]*unit
     particle[3] = birth
     particle[4] = RNG:random()*1000
     particle[5] = 1

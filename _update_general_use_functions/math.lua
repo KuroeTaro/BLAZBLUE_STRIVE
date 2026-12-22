@@ -3,8 +3,6 @@
 --     运行时不再调用 math.sin / math.cos / math.atan 等 C 函数(不同平台 libm 的结果可能差最后一位),
 --     同一角度在 Windows / Linux / macOS 上得到完全相同的数值。
 --   · 随机数:Xorshift32 + 种子。状态是 32 位无符号整数(0..4294967295),
---     不依赖 math.random / love.math.random,同一种子在所有平台产生完全相同的序列。
---     需要回滚 / 同步时,状态就是 rng["state"],用 math_random_get_state / math_random_set_state 存取。
 --   · 用法:
 --       math_sin(radian) / math_cos(radian) / math_tan(radian)
 --       math_asin(x) / math_acos(x) / math_atan(x) / math_atan2(y,x)
@@ -13,6 +11,7 @@
 --       math_random_get(rng, 6)     -- 1..6 整数,同 math.random(6)
 --       math_random_get(rng, 1, 6)  -- 1..6 整数,同 math.random(1,6)
 --       math_random_uint32(rng)     -- 直接取一个 0..4294967295 的 32 位无符号整数
+--       math_random_get(MATH_RANDOM_GENERAL, ...) -- 项目通用发生器(原来 math.random(...) 的调用都改用它)
 local math_bit = bit or bit32
 local MATH_PI = 3.14159265358979323846
 local MATH_HALF_PI = 1.57079632679489661923
@@ -770,3 +769,6 @@ function math_random_get(rng,a,b)
     until value < limit
     return minimum + (value % range)
 end
+-- 项目通用随机数发生器:替代原来的 math.random(全局共享序列)
+-- 需要回滚 / 同步时:math_random_get_state(MATH_RANDOM_GENERAL) / math_random_set_state(MATH_RANDOM_GENERAL,state)
+MATH_RANDOM_GENERAL = math_random_new(MATH_RANDOM_DEFAULT_SEED)
