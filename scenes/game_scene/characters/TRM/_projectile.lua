@@ -1236,8 +1236,8 @@ function insert_projectile_game_scene_char_TRM_6SP_K(active_op_side_obj_char,pas
             init_point_linear_anim_with(
                 obj_projectile,obj_projectile["hurtstop_wiggle_y_animation"]
             )
-            obj_projectile["hurtstop_wiggle_current_x"] = (obj_projectile["hurtstop_wiggle_x"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
-            obj_projectile["hurtstop_wiggle_current_y"] = (obj_projectile["hurtstop_wiggle_y"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
+            obj_projectile["hurtstop_wiggle_current_x"] = (obj_projectile["hurtstop_wiggle_x"]*(math_random_get() - 0.5)*2)
+            obj_projectile["hurtstop_wiggle_current_y"] = (obj_projectile["hurtstop_wiggle_y"]*(math_random_get() - 0.5)*2)
             -- animation
             obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_6SP_K_projectile_hurt(
                 active_op_side_obj_char,passive_op_side_obj_char,obj_projectile

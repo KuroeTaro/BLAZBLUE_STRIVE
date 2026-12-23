@@ -11,7 +11,7 @@
 --       math_random_get(rng, 6)     -- 1..6 整数,同 math.random(6)
 --       math_random_get(rng, 1, 6)  -- 1..6 整数,同 math.random(1,6)
 --       math_random_uint32(rng)     -- 直接取一个 0..4294967295 的 32 位无符号整数
---       math_random_get(MATH_RANDOM_GENERAL, ...) -- 项目通用发生器(原来 math.random(...) 的调用都改用它)
+--       math_random_get(MATH_RANDOM_DEFAULT_RNG, ...) -- 项目通用发生器(原来 math.random(...) 的调用都改用它)
 local math_bit = bit or bit32
 local MATH_PI = 3.14159265358979323846
 local MATH_HALF_PI = 1.57079632679489661923
@@ -725,6 +725,10 @@ function math_random_set_state(rng,state)
     rng["state"] = math_random_state_normalize(state)
 end
 function math_random_uint32(rng)
+    -- 没有指定随机数生成器时使用默认随机数生成器
+    if rng == nil then
+        rng = MATH_RANDOM_DEFAULT_RNG
+    end
     -- Xorshift32:x ^= x << 13; x ^= x >> 17; x ^= x << 5
     local x = rng["state"]
     x = math_bit.bxor(x,math_bit.lshift(x,13))
@@ -740,6 +744,7 @@ function math_random_float(rng)
 end
 function math_random_get(rng,a,b)
     -- 参数含义和 math.random 一样:
+    --   ()          -> 使用默认随机数生成器
     --   (rng)       -> [0,1) 小数
     --   (rng,m)     -> 1..m 整数
     --   (rng,m,n)   -> m..n 整数
@@ -770,5 +775,5 @@ function math_random_get(rng,a,b)
     return minimum + (value % range)
 end
 -- 项目通用随机数发生器:替代原来的 math.random(全局共享序列)
--- 需要回滚 / 同步时:math_random_get_state(MATH_RANDOM_GENERAL) / math_random_set_state(MATH_RANDOM_GENERAL,state)
-MATH_RANDOM_GENERAL = math_random_new(MATH_RANDOM_DEFAULT_SEED)
+-- 需要回滚 / 同步时:math_random_get_state() / math_random_set_state(MATH_RANDOM_DEFAULT_RNG,state)
+MATH_RANDOM_DEFAULT_RNG = math_random_new(MATH_RANDOM_DEFAULT_SEED)

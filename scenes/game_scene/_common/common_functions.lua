@@ -537,8 +537,8 @@ function common_game_scene_strike_hurt_function_common_block(
     init_point_linear_anim_with(
         hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_y_animation"]
     )
-    hurt_side_obj_char["hurtstop_wiggle_current_x"] = (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
-    hurt_side_obj_char["hurtstop_wiggle_current_y"] = (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
+    hurt_side_obj_char["hurtstop_wiggle_current_x"] = (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get() - 0.5)*2)
+    hurt_side_obj_char["hurtstop_wiggle_current_y"] = (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get() - 0.5)*2)
     -- block_animation
     if common_game_scene_check_crouch_direction(hurt_side_obj_char) and hurt_side_obj_char["height"] == "stand" then
         hurt_side_obj_char["height"] = "crouch"
@@ -652,8 +652,8 @@ function common_game_scene_strike_hurt_function_common_hurt(
     init_point_linear_anim_with(
         hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_y_animation"]
     )
-    hurt_side_obj_char["hurtstop_wiggle_current_x"] = (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
-    hurt_side_obj_char["hurtstop_wiggle_current_y"] = (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
+    hurt_side_obj_char["hurtstop_wiggle_current_x"] = (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get() - 0.5)*2)
+    hurt_side_obj_char["hurtstop_wiggle_current_y"] = (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get() - 0.5)*2)
     -- hurt_animation
     if hurt_side_obj_char["height"] == "stand" then
         hurt_side_obj_char["character_animation"] = hit_side_obj_char["stand_hurt_animation"]
@@ -709,8 +709,8 @@ function common_game_scene_strike_hurt_function_common_armor(
     init_point_linear_anim_with(
         hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_y_animation"]
     )
-    hurt_side_obj_char["hurtstop_wiggle_current_x"] = (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
-    hurt_side_obj_char["hurtstop_wiggle_current_y"] = (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
+    hurt_side_obj_char["hurtstop_wiggle_current_x"] = (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get() - 0.5)*2)
+    hurt_side_obj_char["hurtstop_wiggle_current_y"] = (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get() - 0.5)*2)
     -- insert_GP_VFX
     insert_VFX_game_scene_char_armor(hurt_side_obj_char)
 end
@@ -841,8 +841,8 @@ function common_game_scene_projectile_hurt_function_common_block(
     init_point_linear_anim_with(
         hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_y_animation"]
     )
-    hurt_side_obj_char["hurtstop_wiggle_current_x"] = (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
-    hurt_side_obj_char["hurtstop_wiggle_current_y"] = (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
+    hurt_side_obj_char["hurtstop_wiggle_current_x"] = (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get() - 0.5)*2)
+    hurt_side_obj_char["hurtstop_wiggle_current_y"] = (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get() - 0.5)*2)
     -- block_animation
     if common_game_scene_check_crouch_direction(hurt_side_obj_char) and hurt_side_obj_char["height"] == "stand" then
         hurt_side_obj_char["height"] = "crouch"
@@ -953,8 +953,8 @@ function common_game_scene_projectile_hurt_function_common_hurt(
     init_point_linear_anim_with(
         hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_y_animation"]
     )
-    hurt_side_obj_char["hurtstop_wiggle_current_x"] = (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
-    hurt_side_obj_char["hurtstop_wiggle_current_y"] = (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
+    hurt_side_obj_char["hurtstop_wiggle_current_x"] = (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get() - 0.5)*2)
+    hurt_side_obj_char["hurtstop_wiggle_current_y"] = (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get() - 0.5)*2)
     -- hurt_animation
     if hurt_side_obj_char["height"] == "stand" then
         hurt_side_obj_char["character_animation"] = obj_projectile["stand_hurt_animation"]
@@ -1011,9 +1011,9 @@ function common_game_scene_projectile_hurt_function_common_armor(
         hurt_side_obj_char,hurt_side_obj_char["hurtstop_wiggle_y_animation"]
     )
     hurt_side_obj_char["hurtstop_wiggle_current_x"] =
-    (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*200)
+    (hurt_side_obj_char["hurtstop_wiggle_x"]*(math_random_get() - 0.5)*200)
     hurt_side_obj_char["hurtstop_wiggle_current_y"] =
-    (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*200)
+    (hurt_side_obj_char["hurtstop_wiggle_y"]*(math_random_get() - 0.5)*200)
     -- insert_GP_VFX
     insert_VFX_game_scene_char_armor(hurt_side_obj_char)
 end
@@ -2093,8 +2093,8 @@ function common_update_game_scene_char_blockstop_hurtstop_countdown(obj_char)
         point_linear_animator(
             obj_char,obj_char["hurtstop_wiggle_y_animation"]
         )
-        obj_char["hurtstop_wiggle_current_x"] = (obj_char["hurtstop_wiggle_x"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
-        obj_char["hurtstop_wiggle_current_y"] = (obj_char["hurtstop_wiggle_y"]*(math_random_get(MATH_RANDOM_GENERAL) - 0.5)*2)
+        obj_char["hurtstop_wiggle_current_x"] = (obj_char["hurtstop_wiggle_x"]*(math_random_get() - 0.5)*2)
+        obj_char["hurtstop_wiggle_current_y"] = (obj_char["hurtstop_wiggle_y"]*(math_random_get() - 0.5)*2)
     else
         if obj_char["hit_hurt_block_slowdown_countdown"] > 0 then
             common_game_scene_game_speed_load_application(

@@ -114,22 +114,22 @@ end
 function character_function_game_scene_TRM_shot_sys_init_new_reticle_pos(
     self_side_obj_char,opponent_side_obj_char,offset_multiplier
 )
-    local random_index = math_random_get(MATH_RANDOM_GENERAL,1,2)
+    local random_index = math_random_get(MATH_RANDOM_DEFAULT_RNG,1,2)
     if self_side_obj_char["shot_sys_curse"] then
         offset_multiplier = offset_multiplier*0.25
     end
     if random_index == 1 then
         self_side_obj_char["shot_sys_reticle_stage_pos_current"][1] = opponent_side_obj_char["x"] - 160
-            + (math_random_get(MATH_RANDOM_GENERAL)*2 - 1)*offset_multiplier
+            + (math_random_get()*2 - 1)*offset_multiplier
         self_side_obj_char["shot_sys_reticle_stage_pos_current"][2] = opponent_side_obj_char["y"]
             - opponent_side_obj_char["shot_sys_reticle_height_offset"][opponent_side_obj_char["pushbox"][4]] - 160
-            + ((math_random_get(MATH_RANDOM_GENERAL,2) == 1) and 1 or -1)*offset_multiplier
+            + ((math_random_get(MATH_RANDOM_DEFAULT_RNG,2) == 1) and 1 or -1)*offset_multiplier
     else
         self_side_obj_char["shot_sys_reticle_stage_pos_current"][1] = opponent_side_obj_char["x"] - 160
-            + ((math_random_get(MATH_RANDOM_GENERAL,2) == 1) and 1 or -1)*offset_multiplier
+            + ((math_random_get(MATH_RANDOM_DEFAULT_RNG,2) == 1) and 1 or -1)*offset_multiplier
         self_side_obj_char["shot_sys_reticle_stage_pos_current"][2] = opponent_side_obj_char["y"]
             - opponent_side_obj_char["shot_sys_reticle_height_offset"][opponent_side_obj_char["pushbox"][4]] - 160
-            + (math_random_get(MATH_RANDOM_GENERAL)*2 - 1)*offset_multiplier
+            + (math_random_get()*2 - 1)*offset_multiplier
     end
     self_side_obj_char["shot_sys_reticle"][1] = self_side_obj_char["shot_sys_reticle_stage_pos_current"][1]
     self_side_obj_char["shot_sys_reticle"][2] = self_side_obj_char["shot_sys_reticle_stage_pos_current"][2]

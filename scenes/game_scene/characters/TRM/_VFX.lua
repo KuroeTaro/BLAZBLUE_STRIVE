@@ -407,7 +407,7 @@ function insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
         obj_VFX[1] = hit_side_obj_char["shot_sys_reticle"][1] + 230 + 160
         obj_VFX[5] = -1
     elseif hit_side_obj_char["x"] == hurt_side_obj_char["x"] then
-        if math_random_get(MATH_RANDOM_GENERAL,0,1) == 0 then
+        if math_random_get(MATH_RANDOM_DEFAULT_RNG,0,1) == 0 then
             obj_VFX[1] = hit_side_obj_char["shot_sys_reticle"][1] + 230 + 160
             obj_VFX[5] = -1
         end
@@ -423,7 +423,7 @@ function insert_VFX_game_scene_char_TRM_5H_at_the_ready_projectile_hit_blast(
             obj_VFX[1] = hit_side_obj_char["shot_sys_reticle"][1] + 230 + 160
             obj_VFX[5] = -1
         elseif hit_side_obj_char["x"] == hurt_side_obj_char["x"] then
-            if math_random_get(MATH_RANDOM_GENERAL,0,1) == 0 then
+            if math_random_get(MATH_RANDOM_DEFAULT_RNG,0,1) == 0 then
                 obj_VFX[1] = hit_side_obj_char["shot_sys_reticle"][1] + 230 + 160
                 obj_VFX[5] = -1
             end
@@ -873,7 +873,7 @@ function insert_VFX_game_scene_char_TRM_6SP_P_arua(hit_side_obj_char,hurt_side_o
     obj_VFX["area_size"] = {0,0}
     -- config 里的 shader 参数在释放时送一次(shader 会一直保留 uniform 的值,不用每帧送)
     -- shader 子表里的每一项都必须是 shader 里用到的 uniform
-    for name,value in pairs(obj_VFX["config"]["shader"]) do
+    for name,value in ipairs(obj_VFX["config"]["shader"]) do
         hit_side_shader:send(name,value)
     end
     -- shader 用的连续时间(单位:序列帧,1 序列帧 = 2 tick),只增不跳
@@ -1030,7 +1030,7 @@ function insert_VFX_game_scene_char_TRM_4SP_S_H_at_the_steady_projectile_hit_bla
             obj_VFX[2] = reticle_pos[2] + rot_dy_reverse
             obj_VFX[5] = -1
         elseif hit_side_obj_char["x"] == hurt_side_obj_char["x"] then
-            if math_random_get(MATH_RANDOM_GENERAL,0,1) == 0 then
+            if math_random_get(MATH_RANDOM_DEFAULT_RNG,0,1) == 0 then
                 obj_VFX[1] = reticle_pos[1] + rot_dx_reverse
                 obj_VFX[2] = reticle_pos[2] + rot_dy_reverse
                 obj_VFX[5] = -1

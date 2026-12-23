@@ -1,7 +1,7 @@
 -- setup force hot compilation
 require("jit.opt").start("hotloop=1","hotexit=120")
 ---- include required modules
-require("_base_require")
+require("_base_functions")
 require_load_all_in_folder("_update_general_use_functions")
 require_load_all_in_folder("_draw_general_use_functions")
 require_load_all_in_folder("scenes/load_scene")
