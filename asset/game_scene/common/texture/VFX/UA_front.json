@@ -163,10 +163,10 @@
 "meta": {
 	"app": "https://www.codeandweb.com/texturepacker",
 	"version": "1.0",
-	"image": "UA_front",
+	"image": "UA_front.png",
 	"format": "RGBA8888",
 	"size": {"w":16000,"h":2400},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:1bb58f11ae8fe6f1126712dd923f03c8:36d880702b8fd629cd2bb3cb64e452b7:152483ad46d8010bc772c424ae8f41e6$"
+	"smartupdate": "$TexturePacker:SmartUpdate:0a708729a032e3927857c8d2e6781e91:7c696cb0a140bf9d69c9102f6df3e846:152483ad46d8010bc772c424ae8f41e6$"
 }
 }

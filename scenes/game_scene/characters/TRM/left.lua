@@ -37,6 +37,14 @@ function load_game_scene_obj_char_LP()
     obj_char_game_scene_char_LP["air_move"] = {}
     obj_char_game_scene_char_LP["air_move"]["jump"] = {1,1}
     obj_char_game_scene_char_LP["air_move"]["air_dash"] = {1,1}
+    obj_char_game_scene_char_LP["burst_ban"] = false
+    obj_char_game_scene_char_LP["burst_ban_vaild_state"] = {
+        ["hurt"] = true,
+        ["hurtstop"] = true,
+        ["knockdown"] = true,
+        ["knockdown_recovery"] = true,
+        ["knockout"] = true
+    }
     -- state_number
     obj_char_game_scene_char_LP["velocity"] = {0,0}
     obj_char_game_scene_char_LP["velocity_debug"] = {0,0}
@@ -1097,6 +1105,7 @@ function load_game_scene_wallbreak_end_init_LP()
     obj_char_game_scene_char_LP["air_move"] = {}
     obj_char_game_scene_char_LP["air_move"]["jump"] = {1,1}
     obj_char_game_scene_char_LP["air_move"]["air_dash"] = {1,1}
+    obj_char_game_scene_char_LP["burst_ban"] = false
     -- state_number
     obj_char_game_scene_char_LP["velocity"] = {0,0}
     obj_char_game_scene_char_LP["velocity_debug"] = {0,0}
@@ -2848,6 +2857,7 @@ function state_machine_char_game_scene_char_LP()
         end
     }
     if run_at_current_frame then
+        update_game_scene_char_LP_ban()
         update_game_scene_char_LP_gauge_update_function()
         update_game_scene_char_LP_countdown()
     end
@@ -5439,7 +5449,7 @@ function state_gate_game_scene_char_LP_from_hurt(
     self_side_input,opponent_side_input,self_side_obj_char,opponent_side_obj_char
 )
     -- burst
-    if test_input_sys_press(self_side_input["burst"]) 
+    if test_input_sys_press(self_side_input["burst"]) and (not self_side_obj_char["burst_ban"])
     and self_side_obj_char["overdrive_gauge"][1] >= self_side_obj_char["overdrive_gauge"][2] then
         -- animation
         self_side_obj_char["character_animation"] =
@@ -10562,6 +10572,16 @@ function draw_game_scene_char_LP_black_overlay()
         local object = obj_char_game_scene_char_LP["VFX_black_overlay_table"][i]
         object["draw"]()
     end
+end
+-- ban_update_function
+function update_game_scene_char_LP_burst_ban()
+    local obj_char = obj_char_game_scene_char_LP
+    if not (obj_char["burst_ban"] and obj_char["burst_ban_vaild_state"][obj_char["state"]]) then
+        obj_char["burst_ban"] = false
+    end
+end
+function update_game_scene_char_LP_ban()
+    update_game_scene_char_LP_burst_ban()
 end
 -- gauge_update_function
 function update_game_scene_char_LP_health_gauge_update_function()
