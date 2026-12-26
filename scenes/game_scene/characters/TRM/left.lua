@@ -2857,8 +2857,8 @@ function state_machine_char_game_scene_char_LP()
         end
     }
     if run_at_current_frame then
-        update_game_scene_char_LP_ban()
-        update_game_scene_char_LP_gauge_update_function()
+        update_game_scene_char_LP_state()
+        update_game_scene_char_LP_gauge()
         update_game_scene_char_LP_countdown()
     end
     local this_function = switch[self_side_obj_char["state"]]
@@ -10573,18 +10573,18 @@ function draw_game_scene_char_LP_black_overlay()
         object["draw"]()
     end
 end
--- ban_update_function
+-- state_update_function
 function update_game_scene_char_LP_burst_ban()
     local obj_char = obj_char_game_scene_char_LP
     if not (obj_char["burst_ban"] and obj_char["burst_ban_vaild_state"][obj_char["state"]]) then
         obj_char["burst_ban"] = false
     end
 end
-function update_game_scene_char_LP_ban()
+function update_game_scene_char_LP_state()
     update_game_scene_char_LP_burst_ban()
 end
 -- gauge_update_function
-function update_game_scene_char_LP_health_gauge_update_function()
+function update_game_scene_char_LP_health_gauge()
     local obj_char = obj_char_game_scene_char_LP
     -- update_if_not_health_gauge_update_pause
     if obj_char["health_gauge_update_pause_state"][obj_char["state"]] then
@@ -10596,10 +10596,10 @@ function update_game_scene_char_LP_health_gauge_update_function()
         math.max(obj_char["health_gauge"][1],obj_char["health_gauge"][2] - 25)
     end
 end
-function update_game_scene_char_LP_ability_gauge_update_function()
+function update_game_scene_char_LP_ability_gauge()
     -- no_update_in_this_character
 end
-function update_game_scene_char_LP_heat_gauge_update_function()
+function update_game_scene_char_LP_heat_gauge()
     local self_side_obj_char = obj_char_game_scene_char_LP
     local opponent_side_obj_char = obj_char_game_scene_char_RP
     -- update_if_positive_bonus
@@ -10622,7 +10622,7 @@ function update_game_scene_char_LP_heat_gauge_update_function()
         )
     end
 end
-function update_game_scene_char_LP_overdrive_gauge_update_function()
+function update_game_scene_char_LP_overdrive_gauge()
     local obj_char = obj_char_game_scene_char_LP
     -- update_if_positive_bonus
     if obj_char["positive_bonus"] then
@@ -10630,7 +10630,7 @@ function update_game_scene_char_LP_overdrive_gauge_update_function()
         math.min(obj_char["overdrive_gauge"][1] + 200/300,obj_char["overdrive_gauge"][2])
     end
 end
-function update_game_scene_char_LP_risk_gauge_update_function()
+function update_game_scene_char_LP_risk_gauge()
     local obj_char = obj_char_game_scene_char_LP
     -- update_if_not_risk_gauge_update_pause
     if obj_char["risk_gauge_update_pause_state"][obj_char["state"]] then
@@ -10642,7 +10642,7 @@ function update_game_scene_char_LP_risk_gauge_update_function()
         math.max(obj_char["risk_gauge"][1] - 1.25,0)
     end
 end
-function update_game_scene_char_LP_wallstick_gauge_update_function()
+function update_game_scene_char_LP_wallstick_gauge()
     local obj_char = obj_char_game_scene_char_LP
     -- update_if_not_wallstick_gauge_update_pause
     if obj_char["wallstick_gauge_update_pause_state"][obj_char["state"]] then
@@ -10654,13 +10654,13 @@ function update_game_scene_char_LP_wallstick_gauge_update_function()
         math.max(obj_char["wallstick_gauge"][1] - 0.25,0)
     end
 end
-function update_game_scene_char_LP_gauge_update_function()
-    update_game_scene_char_LP_health_gauge_update_function()
-    update_game_scene_char_LP_ability_gauge_update_function()
-    update_game_scene_char_LP_heat_gauge_update_function()
-    update_game_scene_char_LP_overdrive_gauge_update_function()
-    update_game_scene_char_LP_risk_gauge_update_function()
-    update_game_scene_char_LP_wallstick_gauge_update_function()
+function update_game_scene_char_LP_gauge()
+    update_game_scene_char_LP_health_gauge()
+    update_game_scene_char_LP_ability_gauge()
+    update_game_scene_char_LP_heat_gauge()
+    update_game_scene_char_LP_overdrive_gauge()
+    update_game_scene_char_LP_risk_gauge()
+    update_game_scene_char_LP_wallstick_gauge()
 end
 -- countdown
     -- inv
