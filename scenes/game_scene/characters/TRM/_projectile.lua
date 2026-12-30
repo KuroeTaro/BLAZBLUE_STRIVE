@@ -115,8 +115,8 @@ function insert_projectile_game_scene_char_TRM_5H_at_the_ready_shot(hit_side_obj
                 obj_projectile,hurt_side_obj_char
             )
             -- risk_gauge
-            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] and
-            (not hurt_side_block_bool) then
+            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] 
+            and (not hurt_side_block_bool) then
                 hurt_side_obj_char["hurt_state"] = "counter"
             end
             -- counter/hit/block
@@ -1742,8 +1742,8 @@ function insert_projectile_game_scene_char_TRM_4SP_S_H_at_the_steady_shot(hit_si
                 obj_projectile,hurt_side_obj_char
             )
             -- risk_gauge
-            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] and
-            (not hurt_side_block_bool) then
+            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2]
+            and (not hurt_side_block_bool) then
                 hurt_side_obj_char["hurt_state"] = "counter"
             end
             -- counter/hit/block
@@ -2686,8 +2686,8 @@ function insert_projectile_game_scene_char_TRM_5UA_shot_loop(hit_side_obj_char,h
                 obj_projectile,hurt_side_obj_char
             )
             -- risk_gauge
-            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] and
-            (not hurt_side_block_bool) then
+            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2]
+            and (not hurt_side_block_bool) then
                 hurt_side_obj_char["hurt_state"] = "counter"
             end
             -- counter/hit/block
@@ -3388,8 +3388,8 @@ function insert_projectile_game_scene_char_TRM_5UA_last_blast(hit_side_obj_char,
                 obj_projectile,hurt_side_obj_char
             )
             -- risk_gauge
-            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] and
-            (not hurt_side_block_bool) then
+            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2]
+            and (not hurt_side_block_bool) then
                 hurt_side_obj_char["hurt_state"] = "counter"
             end
             -- counter/hit/block
@@ -4075,8 +4075,8 @@ function insert_projectile_game_scene_char_TRM_5UA_last_explosion(hit_side_obj_c
                 obj_projectile,hurt_side_obj_char
             )
             -- risk_gauge
-            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2] and
-            (not hurt_side_block_bool) then
+            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2]
+            and (not hurt_side_block_bool) then
                 hurt_side_obj_char["hurt_state"] = "counter"
             end
             -- counter/hit/block

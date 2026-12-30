@@ -843,12 +843,19 @@ function update_game_scene_application_table_validation()
     local char_RP = obj_char_game_scene_char_RP
     if #obj_stage_main["wallstick_stage_obj_active_application_table"] > 1
     or #obj_stage_main["wallstick_char_obj_active_application_table"] > 1
-    or (#obj_stage_main["wallstick_stage_obj_active_application_table"] > 0 and
-    (char_LP["wallhurt_wallstick_on_side"] ~= 0 or
-    char_RP["wallhurt_wallstick_on_side"] ~= 0))
-    or (#obj_stage_main["wallstick_char_obj_active_application_table"] > 0 and
-    (char_LP["state"] == "wallbreak_hurt" or
-    char_RP["state"] == "wallbreak_hurt"))
+    or (
+        #obj_stage_main["wallstick_stage_obj_active_application_table"] > 0
+        and (
+            char_LP["wallhurt_wallstick_on_side"] ~= 0 
+            or char_RP["wallhurt_wallstick_on_side"] ~= 0
+        )
+    )
+    or (
+        #obj_stage_main["wallstick_char_obj_active_application_table"] > 0
+        and (
+            char_LP["state"] == "wallbreak_hurt" 
+            or char_RP["state"] == "wallbreak_hurt")
+        )
     then
         print("Did you code a guarantee projectile that active after the owner was hurt?")
         print(

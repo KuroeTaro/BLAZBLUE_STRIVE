@@ -367,14 +367,14 @@ function common_game_scene_test_block(hit_obj,hurt_side_obj_char)
         end
     end
     -- cross_up_protection_for_ass_long_active_projectile
-    if hurt_side_obj_char["hurt_state"] == "idle" and
-    (hurt_side_obj_char["state"] == "block" or hurt_side_obj_char["state"] == "blockstop") then
+    if hurt_side_obj_char["hurt_state"] == "idle"
+    and (hurt_side_obj_char["state"] == "block" or hurt_side_obj_char["state"] == "blockstop") then
         if hurt_side_obj_char["height"] == "air" then
             block_bool = true
         elseif common_game_scene_check_crouch_direction(hurt_side_obj_char) and hit_obj["hit_guard_type"] == "low" then
             block_bool = true
-        elseif ( not common_game_scene_check_crouch_direction(hurt_side_obj_char)) and
-        hit_obj["hit_guard_type"] == "mid" then
+        elseif ( not common_game_scene_check_crouch_direction(hurt_side_obj_char)) 
+        and hit_obj["hit_guard_type"] == "mid" then
             block_bool = true
         elseif hit_obj["hit_guard_type"] == "all" then
             block_bool = true
@@ -1688,13 +1688,13 @@ function common_game_scene_projectile_apply_hurt_velocity(
     fix_direction,velocity_center
 )
     hurt_horizontal_velocity = (fix_direction and (projectile[5]*hurt_horizontal_velocity))
-    or (velocity_center == "character" and
-            common_game_scene_get_character_hurt_direction(
+    or (velocity_center == "character" 
+            and common_game_scene_get_character_hurt_direction(
                 hit_side_obj_char,hurt_side_obj_char,hurt_horizontal_velocity
             )
         )
-    or (velocity_center == "projectile" and
-            common_game_scene_get_character_hurt_direction(
+    or (velocity_center == "projectile" 
+            and common_game_scene_get_character_hurt_direction(
                 projectile,hurt_side_obj_char,hurt_horizontal_velocity
             )
         )

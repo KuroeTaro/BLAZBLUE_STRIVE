@@ -23,23 +23,23 @@ function update_load_scene_ease_in()
     frame_animator(
         obj_UI_load_scene_loading_text,anim_UI_frame_load_scene_loading_text_ease_in_opacity
     )
-    if audio_UI_SFX_load_scene_general_start_load["audio"]:isPlaying() == false and
-    audio_UI_SFX_load_scene_general_loading["audio"]:isPlaying() == false and
-    LOAD_SCENE_AUDIO_PLAYED_ONCE == false then
+    if audio_UI_SFX_load_scene_general_start_load["audio"]:isPlaying() == false
+    and audio_UI_SFX_load_scene_general_loading["audio"]:isPlaying() == false
+    and LOAD_SCENE_AUDIO_PLAYED_ONCE == false then
         play_audio_obj(audio_UI_SFX_load_scene_general_loading)
         LOAD_SCENE_AUDIO_PLAYED_ONCE = true
     end
     -- 场景出口
     -- SCENE_TIMER >= 7 是为了使得audio_UI_SFX_load_scene_start_load正常播放完
-    if audio_UI_SFX_load_scene_general_start_load["audio"]:isPlaying() == false and
-    SCENE_TIMER >= 5 then
+    if audio_UI_SFX_load_scene_general_start_load["audio"]:isPlaying() == false
+    and SCENE_TIMER >= 5 then
         -- 将SCENE_TIMER设为 0
         -- 所有obj如果动画机正常运行应该处都处于正确的位置 不进行直接修改
         -- 如果出现了错误 请修改动画机
         SCENE_TIMER = 0
         -- 改变audio
-        if audio_UI_SFX_load_scene_general_loading["audio"]:isPlaying() == false and
-        LOAD_SCENE_AUDIO_PLAYED_ONCE == false then
+        if audio_UI_SFX_load_scene_general_loading["audio"]:isPlaying() == false
+        and LOAD_SCENE_AUDIO_PLAYED_ONCE == false then
             play_audio_obj(audio_UI_SFX_load_scene_general_loading)
             LOAD_SCENE_AUDIO_PLAYED_ONCE = true
         end
@@ -110,17 +110,17 @@ function update_load_scene_ease_out()
     -- 场景出口
     if get_frame_anim_end_state(
         obj_UI_load_scene_dabo_trig,anim_UI_frame_load_scene_dabo_trig_ease_out_x
-    ) and
-    get_frame_anim_end_state(
+    )
+    and get_frame_anim_end_state(
         obj_UI_load_scene_dabo_trig,anim_UI_frame_load_scene_dabo_trig_ease_out_opacity
-    ) and
-    get_frame_anim_end_state(
+    )
+    and get_frame_anim_end_state(
         obj_UI_load_scene_loading_text,anim_UI_frame_load_scene_loading_text_ease_out_x
-    ) and
-    get_frame_anim_end_state(
+    )
+    and get_frame_anim_end_state(
         obj_UI_load_scene_loading_text,anim_UI_frame_load_scene_loading_text_ease_out_opacity
-    ) and
-    SCENE_TIMER >= 5 then
+    )
+    and SCENE_TIMER >= 5 then
         -- 将SCENE_TIMER设为 0
         -- 所有obj如果动画机正常运行应该处都处于正确的位置 不进行直接修改
         -- 如果出现了错误 请修改动画机

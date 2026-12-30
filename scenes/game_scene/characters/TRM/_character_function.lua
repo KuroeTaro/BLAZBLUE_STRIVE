@@ -354,9 +354,11 @@ function character_function_game_scene_TRM_shot_sys_at_the_steady_quick_aim_clea
     local quick_clean_hit_from_all_state =
         (self_side_obj_char["shot_sys_at_the_steady_quick_clean_hit_state"][opponent_side_obj_char["state"]])
     local quick_clean_hit_from_at_the_ready_state =
-        (self_side_obj_char["shot_sys_at_the_ready_state_table"][self_side_shot_sys_state_cache]) and
-        (self_side_obj_char["shot_sys_at_the_steady_quick_clean_hit_from_at_the_ready_state"][opponent_side_obj_char["state"]] or
-        self_side_obj_char["shot_sys_aim_process"][1] >= self_side_obj_char["shot_sys_aim_process"][3])
+        (self_side_obj_char["shot_sys_at_the_ready_state_table"][self_side_shot_sys_state_cache]) 
+        and (
+            self_side_obj_char["shot_sys_at_the_steady_quick_clean_hit_from_at_the_ready_state"][opponent_side_obj_char["state"]] 
+            or self_side_obj_char["shot_sys_aim_process"][1] >= self_side_obj_char["shot_sys_aim_process"][3]
+        )
     local quick_clean_hit_cache =
         quick_clean_hit_from_all_state or quick_clean_hit_from_at_the_ready_state
     local quick_aim_cache = quick_clean_hit_cache or self_side_obj_char["shot_sys_curse"]
