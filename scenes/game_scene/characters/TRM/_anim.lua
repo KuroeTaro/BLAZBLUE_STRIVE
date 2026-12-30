@@ -9401,6 +9401,10 @@ function load_game_scene_anim_char_TRM_5UA(
     end
     return res
 end
+function load_game_scnen_anim_char_TRM_5UA_overdrive(
+    hit_side_obj_char,hurt_side_obj_char,sprite_sheet,anchor_pos
+)
+end
 -- _4SP_S_UA
 -- attachment_animation
 -- 5H
