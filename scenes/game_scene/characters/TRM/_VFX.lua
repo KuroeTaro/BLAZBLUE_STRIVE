@@ -1116,6 +1116,7 @@ function insert_VFX_game_scene_char_TRM_6SP_S_move(obj_char)
     end
     table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
+-- 5UA_old_versions
 function insert_VFX_game_scene_char_TRM_5UA_blast(obj_char,x,y,sx,sy)
     -- 一次性 VFX: 9 帧, 每 2 tick 换 1 帧(60fps 下等效 30fps)
     local obj_VFX = {0,0,0,1,1,1,0,0}
@@ -1718,6 +1719,26 @@ function insert_VFX_game_scene_char_TRM_5UA_partical(hit_side_obj_char,hurt_side
     end
     table.insert(hurt_side_obj_char["VFX_common_front_table"],obj_VFX)
 end
+-- 5UA_new_versions_start
+function insert_VFX_game_scene_char_TRM_5UA_hit_mass_partical(hit_side_obj_char,hurt_side_obj_char)
+end
+function insert_VFX_game_scene_char_TRM_5UA_hit_slash(hit_side_obj_char,hurt_side_obj_char,x_offset,y_offset,r)
+end
+function insert_VFX_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,hurt_side_obj_char,x_offset,y_offset,r)
+end
+function insert_VFX_game_scene_char_TRM_5UA_hit_special(hit_side_obj_char,hurt_side_obj_char,x_offset,y_offset,r,sprite_sheet_name)
+end
+function insert_VFX_game_scene_char_TRM_5UA_drone(hit_side_obj_char,hurt_side_obj_char,x_offset,y_offset,r,sprite_sheet_name)
+end
+function insert_VFX_game_scene_char_TRM_5UA_halo_blast(obj_char,x_offset,y_offset)
+end
+function insert_VFX_game_scene_char_TRM_5UA_halo(obj_char,x_offset,y_offset,ease_out_countdown)
+end
+function insert_VFX_game_scene_char_TRM_5UA_smoke(obj_char,x_offset,y_offset,ease_out_countdown)
+end
+function insert_VFX_game_scene_char_TRM_5UA_arua(obj_char,x_offset,y_offset,ease_out_countdown)
+end
+-- 5UA_new_versions_end
 function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
