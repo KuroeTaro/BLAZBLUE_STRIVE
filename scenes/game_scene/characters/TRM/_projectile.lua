@@ -4637,11 +4637,9 @@ function insert_projectile_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,h
     -- x_y_z_opacity_sx_sy_r_f
     local obj_projectile = {0,0,0,0.75,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
-    local hit_side = hit_side_obj_char["player_side"]
-    local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     -- common
     obj_projectile["type"] = "projectile"
-    obj_projectile["life"] = 5
+    obj_projectile["life"] = 40
     obj_projectile["x"] = hurt_side_obj_char["x"]
     obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
     obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离)
@@ -4649,17 +4647,15 @@ function insert_projectile_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,h
     obj_projectile["velocity"] = {0,0}
     obj_projectile["projectile_clash_type"] = 0 -- -1: 只要接触双方同时必然消失 0: 不与其他飞道交互 1-3：飞行道具等级
     obj_projectile["f"] = -1
-    -- 不使用 5H_miss_projectile / 5H_hit_projectile 美术资产, 不设置 sprite_sheet, draw 为空
-    -- 命中VFX(insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit)的旋转角, 由发射方传入
-    obj_projectile["angle"] = angle or 0
+    obj_projectile["sprite_sheet"] = "5UA_hit_blast_projectile"
     -- projectile_clashed_function_nil
     -- enemy_interact_function
     obj_projectile["hitbox_table"] = {}
     obj_projectile["hit_type"] = "strike"
     obj_projectile["hit_guard_type"] = "all"
-    obj_projectile["hit_hurt_blockstop_countdown"] = 3
+    obj_projectile["hit_hurt_blockstop_countdown"] = 1
     obj_projectile["hit_damage"] = 300.0
-    obj_projectile["hit_damage_correction_factor"] = 0.9
+    obj_projectile["hit_damage_correction_factor"] = 1
     obj_projectile["hit_heat_gain"] = 5.0
     obj_projectile["hit_wallbreak_damage"] = 20.0
     obj_projectile["hurt_heat_gain"] = 2.0
@@ -4667,9 +4663,7 @@ function insert_projectile_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,h
     obj_projectile["block_heat_gain"] = 2.0
     obj_projectile["block_risk_gauge_gain"] = 25.0
     obj_projectile["FD_block_heat_drain"] = 5.0
-    -- 受击只用浮空动画, 命中即击飞: stand/crouch/air/OTG 全部共用 air_and_OTG_hurt
-    -- 不上墙不碎墙
-    obj_projectile["stand_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_shot_loop_projectile_air_and_OTG_hurt(
+    obj_projectile["stand_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_hit_blast_projectile_ground_hurt(
         hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
         2.5,5,1.0,-7.5,1.5,1.0,
         nil,
@@ -4680,12 +4674,12 @@ function insert_projectile_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,h
         ),
         nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
     )
-    obj_projectile["stand_block_animation"] = load_game_scene_anim_char_TRM_5UA_shot_loop_projectile_ground_block(
+    obj_projectile["stand_block_animation"] = load_game_scene_anim_char_TRM_5UA_hit_blast_projectile_ground_block(
         hit_side_obj_char,hurt_side_obj_char,obj_projectile,"4_stand_block_high","stand","5_stand_idle",
         8,5,1.00,0,2.5,1.00,
         nil,nil,nil,nil,false,"character",function() end
     )
-    obj_projectile["crouch_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_shot_loop_projectile_air_and_OTG_hurt(
+    obj_projectile["crouch_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_hit_blast_projectile_ground_hurt(
         hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
         2.5,5,1.0,-7.5,1.5,1.0,
         nil,
@@ -4696,12 +4690,12 @@ function insert_projectile_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,h
         ),
         nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
     )
-    obj_projectile["crouch_block_animation"] = load_game_scene_anim_char_TRM_5UA_shot_loop_projectile_ground_block(
+    obj_projectile["crouch_block_animation"] = load_game_scene_anim_char_TRM_5UA_hit_blast_projectile_ground_block(
         hit_side_obj_char,hurt_side_obj_char,obj_projectile,"1_crouch_block","crouch","1_2_3_crouch",
         8,5,1.00,0,2.5,1.00,
         nil,nil,nil,nil,false,"character",function() end
     )
-    obj_projectile["air_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_shot_loop_projectile_air_and_OTG_hurt(
+    obj_projectile["air_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_hit_blast_projectile_air_and_OTG_hurt(
         hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
         2.5,5,1.0,-7.5,1.5,1.0,
         nil,
@@ -4712,12 +4706,12 @@ function insert_projectile_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,h
         ),
         nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
     )
-    obj_projectile["air_block_animation"] = load_game_scene_anim_char_TRM_5UA_shot_loop_projectile_air_block(
+    obj_projectile["air_block_animation"] = load_game_scene_anim_char_TRM_5UA_hit_blast_projectile_air_block(
         hit_side_obj_char,hurt_side_obj_char,obj_projectile,"1_4_7_air_block","air","5_stand_idle",
         12.5,5,1.00,-7.5,12.5,1.00,
         nil,nil,nil,nil,false,"character",function() end
     )
-    obj_projectile["OTG_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_shot_loop_projectile_air_and_OTG_hurt(
+    obj_projectile["OTG_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_hit_blast_projectile_air_and_OTG_hurt(
         hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
         2.5,5,1.0,-7.5,1.5,1.0,
         nil,
@@ -4728,7 +4722,7 @@ function insert_projectile_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,h
         ),
         nil,nil,false,"character",function() hurt_side_obj_char["y"] = math.min(hurt_side_obj_char["y"],-200) end
     )
-    obj_projectile["wallstick_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_shot_loop_projectile_air_and_OTG_hurt(
+    obj_projectile["wallstick_hurt_animation"] = load_game_scene_anim_char_TRM_5UA_hit_blast_projectile_air_and_OTG_hurt(
         hit_side_obj_char,hurt_side_obj_char,obj_projectile,"0_general_hurt_launched_high","air","knockdown_recovery",
         2.5,5,1.0,-7.5,1.5,1.0,
         nil,
@@ -4741,52 +4735,11 @@ function insert_projectile_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,h
     )
     obj_projectile["projectile_active"] = false
     obj_projectile["projectile_counter_ver_function"] = common_game_scene_counter_ver0
-    obj_projectile["hit_SFX"] = hit_side_move_SFX_table["5UA_projectile_loop_shot_hit"]
-    obj_projectile["hit_block_SFX"] = hit_side_move_SFX_table["5UA_projectile_loop_shot_block"]
-    obj_projectile["hit_counter_SFX"] = hit_side_move_SFX_table["5UA_projectile_loop_shot_counter"]
-    obj_projectile["hit_whiff_SFX"] = hit_side_move_SFX_table["5UA_projectile_whiff"]
     obj_projectile["hurt_block_VFX_insert_function"] = insert_VFX_game_scene_char_block_ver1
     obj_projectile["enemy_interact_function"] = function()
         if collision_projectile_hit_confirm_test(obj_projectile,hurt_side_obj_char) then
             -- projectile_active
             obj_projectile["projectile_active"] = false
-            -- block_test
-            local hurt_side_block_bool = character_function_game_scene_TRM_shot_sys_at_the_ready_block_test(
-                obj_projectile,hurt_side_obj_char
-            )
-            -- risk_gauge
-            if hurt_side_obj_char["risk_gauge"][1] >= hurt_side_obj_char["risk_gauge"][2]
-            and (not hurt_side_block_bool) then
-                hurt_side_obj_char["hurt_state"] = "counter"
-            end
-            -- counter/hit/block
-            if hurt_side_obj_char["hurt_state"] == "counter" then -- idle_unblock_punish_counter_GP_parry
-                -- state_number
-                obj_projectile["hit_damage"] = obj_projectile["hit_damage"]*1.1
-                -- insert_VFX
-                insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(
-                    hit_side_obj_char,hurt_side_obj_char,obj_projectile["angle"]
-                )
-                -- play_SFX
-                play_audio_obj(obj_projectile["hit_counter_SFX"])
-                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
-            elseif not hurt_side_block_bool then
-                -- insert_VFX
-                insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(
-                    hit_side_obj_char,hurt_side_obj_char,obj_projectile["angle"]
-                )
-                -- play_SFX
-                play_audio_obj(obj_projectile["hit_SFX"])
-                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
-            elseif hurt_side_block_bool then
-                -- insert_VFX
-                insert_VFX_game_scene_char_TRM_5UA_loop_shot_hit(
-                    hit_side_obj_char,hurt_side_obj_char,obj_projectile["angle"]
-                )
-                -- play_SFX
-                play_audio_obj(obj_projectile["hit_block_SFX"])
-                stop_audio_obj(obj_projectile["hit_whiff_SFX"])
-            end
             -- common_hurt_function
             common_game_scene_projectile_hurt_function(hit_side_obj_char,hurt_side_obj_char,obj_projectile)
         end
@@ -4797,7 +4750,7 @@ function insert_projectile_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,h
     -- animation
         -- projectile_animation
         -- this projectile is spwaned by an attchment of charcter,so the animation is init and play at same frame with spawning.
-    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_5UA_shot_loop_projectile_main(
+    obj_projectile["projectile_animation"] = load_game_scene_anim_char_TRM_5UA_hit_blast_projectile_main(
         hit_side_obj_char,hurt_side_obj_char,obj_projectile
     )
     init_character_anim_with(
@@ -4827,14 +4780,22 @@ function insert_projectile_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,h
     end
     -- draw
     obj_projectile["draw"] = function()
-        -- 不使用 5H_miss_projectile 美术资产, 不进行实际绘制
+        local image_sprite_sheet = hit_side_projectile_sprite_sheet_table[obj_projectile["sprite_sheet"]]
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_projectile,image_sprite_sheet,obj_projectile[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
     end
     -- uncommon_nil
     -- projectile_init_fix
-    obj_projectile[1] = obj_projectile["x"]
-    obj_projectile[2] = obj_projectile["y"]
+    obj_projectile[1] = obj_projectile["x"] - obj_projectile["sx"]*(x_offset)
+    obj_projectile[2] = obj_projectile["y"] - obj_projectile["sx"]*(y_offset)
     obj_projectile[5] = obj_projectile["sx"] -- 绘制缓存: 由逻辑 sx/sy 派生
     obj_projectile[6] = obj_projectile["sy"]
+    obj_projectile[7] = angle
     obj_projectile["hitbox_table"] = {{0,0,200,200}}
     obj_projectile["projectile_active"] = true
     -- insert_projectile
@@ -4845,19 +4806,25 @@ function load_game_scene_anim_char_TRM_5UA_hit_blast_projectile_main(
 )
     local res = {}
     res["prop_f"] = "f"
-    res["anim_length"] = 5
+    res["anim_length"] = 40
+    for i = 0,19 do
+        res[i*2] = function()
+            -- draw_correction
+            obj_projectile[8] = i
+        end
+    end
     res[0] = function()
         -- draw_correction
         obj_projectile[8] = 0
-        -- play_SFX
-        play_audio_obj(obj_projectile["hit_whiff_SFX"])
     end
     res[2] = function()
         -- collide
         obj_projectile["hitbox_table"] = {}
         obj_projectile["projectile_active"] = false
+        -- draw_correction
+        obj_projectile[8] = 1
     end
-    res[5] = function()
+    res[40] = function()
         -- animation_end
     end
     return res
@@ -5410,12 +5377,9 @@ function insert_projectile_game_scene_char_TRM_5UA_hit_blast_mass(hit_side_obj_c
     -- x_y_z_opacity_sx_sy_r_f
     local obj_projectile = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
-    local hit_side = hit_side_obj_char["player_side"]
-    local hit_side_projectile_sprite_sheet_table = common_game_scene_get_projectile_sprite_sheet_table(hit_side)
-    local hit_side_move_SFX_table = common_game_scene_get_SFX_move(hit_side)
     -- common
     obj_projectile["type"] = "projectile"
-    obj_projectile["life"] = 24 -- 12 帧, 每 2 tick 换 1 帧(60fps 下等效 30fps)
+    obj_projectile["life"] = 60
     obj_projectile["x"] = hurt_side_obj_char["x"]
     obj_projectile["y"] = hurt_side_obj_char["y"] - hurt_side_obj_char["sy"]*hurt_side_obj_char["pushbox"][4]/2
     obj_projectile["sx"] = 1 -- 逻辑朝向(与绘制缓存 [5] 分离)
@@ -5642,8 +5606,8 @@ function load_game_scene_anim_char_TRM_5UA_hit_blast_mass_projectile_main(
 )
     local res = {}
     res["prop_f"] = "f"
-    res["anim_length"] = 24
-    for i = 0,11 do
+    res["anim_length"] = 60
+    for i = 0,29 do
         res[i*2] = function()
             -- draw_correction
             obj_projectile[8] = i
@@ -5652,8 +5616,6 @@ function load_game_scene_anim_char_TRM_5UA_hit_blast_mass_projectile_main(
     res[0] = function()
         -- draw_correction
         obj_projectile[8] = 0
-        -- play_SFX
-        play_audio_obj(obj_projectile["hit_whiff_SFX"])
     end
     res[16] = function()
         -- collide
@@ -5662,7 +5624,7 @@ function load_game_scene_anim_char_TRM_5UA_hit_blast_mass_projectile_main(
         -- draw_correction
         obj_projectile[8] = 8
     end
-    res[24] = function()
+    res[60] = function()
         -- animation_end
     end
     return res
