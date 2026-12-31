@@ -1169,8 +1169,8 @@ function insert_VFX_game_scene_char_TRM_5UA_drone(hit_side_obj_char,hurt_side_ob
     -- 一次性 VFX: 12 帧, 每 2 tick 换 1 帧(60fps 下等效 30fps)
     local obj_VFX = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
-    local side = hit_side_obj_char["player_side"]
-    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
+    local hit_side = hit_side_obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(hit_side)
     local image_sprite_sheet = image_sprite_sheet_table["5UA_drone_move_VFX"]
     local height_offset = { -- pushbox高度 -> 准星视觉高度偏移
         [370] = 315,
@@ -1436,7 +1436,7 @@ function insert_VFX_game_scene_char_TRM_5UA_smoke_loop(obj_char,ease_out_countdo
     local side = obj_char["player_side"]
     local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
     local image_sprite_sheet = image_sprite_sheet_table["5UA_smoke_loop_move_VFX"]
-    local _5UA_smoke_loop_ease_out_state = {
+    local _5UA_smoke_ease_out_state = {
         ["hurt"] = true,
         ["throw_hurt_success"] = true,
         ["throw_tested"] = true,
@@ -1467,10 +1467,10 @@ function insert_VFX_game_scene_char_TRM_5UA_smoke_loop(obj_char,ease_out_countdo
     -- 写状态机
         -- ease_in 动画放完转loop
         -- ease_in ease_out_countdown 结束转 ease_out
-        -- ease_in 如果角色处于_5UA_smoke_loop_ease_out_state 转 ease_out
+        -- ease_in 如果角色处于_5UA_smoke_ease_out_state 转 ease_out
         -- loop 动画放完回归继续播放
         -- loop ease_out_countdown 结束转 ease_out
-        -- loop 如果角色处于_5UA_smoke_loop_ease_out_state 转 ease_out
+        -- loop 如果角色处于_5UA_smoke_ease_out_state 转 ease_out
         -- ease_out 动画放完 obj_VFX生命结束删除
     obj_VFX["ease_in_animation"] = {}
     obj_VFX["ease_in_animation"][0] = {0,10}
@@ -1516,7 +1516,7 @@ function insert_VFX_game_scene_char_TRM_5UA_smoke_loop(obj_char,ease_out_countdo
                 )
                 obj_VFX["ease_out_countdown"] = obj_VFX["ease_out_countdown"] - 1
                 if obj_VFX["ease_out_countdown"] <= 0
-                or _5UA_smoke_loop_ease_out_state[obj_char["state"]] then
+                or _5UA_smoke_ease_out_state[obj_char["state"]] then
                     obj_VFX["state"] = "ease_out"
                     obj_VFX[4] = 1
                     init_point_linear_anim_without(
@@ -1532,7 +1532,7 @@ function insert_VFX_game_scene_char_TRM_5UA_smoke_loop(obj_char,ease_out_countdo
             ["loop"] = function()
                 obj_VFX["ease_out_countdown"] = obj_VFX["ease_out_countdown"] - 1
                 if obj_VFX["ease_out_countdown"] <= 0
-                or _5UA_smoke_loop_ease_out_state[obj_char["state"]] then
+                or _5UA_smoke_ease_out_state[obj_char["state"]] then
                     obj_VFX["state"] = "ease_out"
                     obj_VFX[4] = 1
                     init_point_linear_anim_without(
@@ -1721,22 +1721,816 @@ function insert_VFX_game_scene_char_TRM_5UA_partical(hit_side_obj_char,hurt_side
 end
 -- 5UA_new_versions_start
 function insert_VFX_game_scene_char_TRM_5UA_hit_mass_partical(hit_side_obj_char,hurt_side_obj_char)
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local hit_side = hit_side_obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(hit_side)
+    local image_sprite_sheet = image_sprite_sheet_table["5UA_hit_mass_partical_move_VFX"]
+    local height_offset = { -- pushbox高度 -> 准星视觉高度偏移
+        [370] = 315,
+        [285] = 200,
+        [200] = 100,
+        [130] = 100
+    }
+    obj_VFX["life"] = 60
+    obj_VFX[1] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*(-415)
+    obj_VFX[2] = hurt_side_obj_char["y"] + hurt_side_obj_char["sy"]*(-392 - height_offset[hurt_side_obj_char["pushbox"][4]])
+    obj_VFX[3] = hit_side_obj_char[3]
+    obj_VFX[4] = 1
+    obj_VFX[5] = 1
+    obj_VFX[6] = 1
+    obj_VFX[7] = 0
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["animation"] = {}
+    for i = 0,29 do
+        obj_VFX["animation"][i*2] = i
+    end
+    obj_VFX["animation"]["prop"] = 8
+    obj_VFX["animation"]["length"] = 60
+    obj_VFX["animation"]["loop"] = false
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["animation"]
+    )
+    obj_VFX["update"] = function()
+        frame_animator(
+            obj_VFX,obj_VFX["animation"]
+        )
+        obj_VFX["life"] = obj_VFX["life"] - 1
+    end
+    obj_VFX["draw_sync"] = function()
+        obj_VFX[1] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*(-415)
+        obj_VFX[2] = hurt_side_obj_char["y"] + hurt_side_obj_char["sy"]*(-392 - height_offset[hurt_side_obj_char["pushbox"][4]])
+        obj_VFX["draw_sync"] = function() end
+    end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(hit_side_obj_char["VFX_common_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_TRM_5UA_hit_slash(hit_side_obj_char,hurt_side_obj_char,x_offset,y_offset,r)
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local hit_side = hit_side_obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(hit_side)
+    local image_sprite_sheet = image_sprite_sheet_table["5UA_hit_slash_move_VFX"]
+    local height_offset = { -- pushbox高度 -> 准星视觉高度偏移
+        [370] = 315,
+        [285] = 200,
+        [200] = 100,
+        [130] = 100
+    }
+    obj_VFX["life"] = 10
+    obj_VFX[1] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*(x_offset)
+    obj_VFX[2] = hurt_side_obj_char["y"] + hurt_side_obj_char["sy"]*(y_offset - height_offset[hurt_side_obj_char["pushbox"][4]])
+    obj_VFX[3] = hit_side_obj_char[3]
+    obj_VFX[4] = 1
+    obj_VFX[5] = 1
+    obj_VFX[6] = 1
+    obj_VFX[7] = r
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["animation"] = {}
+    for i = 0,4 do
+        obj_VFX["animation"][i*2] = i
+    end
+    obj_VFX["animation"]["prop"] = 8
+    obj_VFX["animation"]["length"] = 10
+    obj_VFX["animation"]["loop"] = false
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["animation"]
+    )
+    obj_VFX["update"] = function()
+        frame_animator(
+            obj_VFX,obj_VFX["animation"]
+        )
+        obj_VFX["life"] = obj_VFX["life"] - 1
+    end
+    obj_VFX["draw_sync"] = function()
+        obj_VFX[1] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*(x_offset)
+        obj_VFX[2] = hurt_side_obj_char["y"] + hurt_side_obj_char["sy"]*(y_offset - height_offset[hurt_side_obj_char["pushbox"][4]])
+        obj_VFX["draw_sync"] = function() end
+    end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(hit_side_obj_char["VFX_common_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,hurt_side_obj_char,x_offset,y_offset,r)
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local hit_side = hit_side_obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(hit_side)
+    local image_sprite_sheet = image_sprite_sheet_table["5UA_hit_blast_move_VFX"]
+    local height_offset = { -- pushbox高度 -> 准星视觉高度偏移
+        [370] = 315,
+        [285] = 200,
+        [200] = 100,
+        [130] = 100
+    }
+    obj_VFX["life"] = 12
+    obj_VFX[1] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*(x_offset)
+    obj_VFX[2] = hurt_side_obj_char["y"] + hurt_side_obj_char["sy"]*(y_offset - height_offset[hurt_side_obj_char["pushbox"][4]])
+    obj_VFX[3] = hit_side_obj_char[3]
+    obj_VFX[4] = 1
+    obj_VFX[5] = 1
+    obj_VFX[6] = 1
+    obj_VFX[7] = r
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["animation"] = {}
+    for i = 0,5 do
+        obj_VFX["animation"][i*2] = i
+    end
+    obj_VFX["animation"]["prop"] = 8
+    obj_VFX["animation"]["length"] = 12
+    obj_VFX["animation"]["loop"] = false
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["animation"]
+    )
+    obj_VFX["update"] = function()
+        frame_animator(
+            obj_VFX,obj_VFX["animation"]
+        )
+        obj_VFX["life"] = obj_VFX["life"] - 1
+    end
+    obj_VFX["draw_sync"] = function()
+        obj_VFX[1] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*(x_offset)
+        obj_VFX[2] = hurt_side_obj_char["y"] + hurt_side_obj_char["sy"]*(y_offset - height_offset[hurt_side_obj_char["pushbox"][4]])
+        obj_VFX["draw_sync"] = function() end
+    end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(hit_side_obj_char["VFX_common_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_TRM_5UA_hit_special(hit_side_obj_char,hurt_side_obj_char,x_offset,y_offset,r,sprite_sheet_name)
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local hit_side = hit_side_obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(hit_side)
+    local image_sprite_sheet = image_sprite_sheet_table[sprite_sheet_name]
+    local height_offset = { -- pushbox高度 -> 准星视觉高度偏移
+        [370] = 315,
+        [285] = 200,
+        [200] = 100,
+        [130] = 100
+    }
+    obj_VFX["life"] = 14
+    obj_VFX[1] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*(x_offset)
+    obj_VFX[2] = hurt_side_obj_char["y"] + hurt_side_obj_char["sy"]*(y_offset - height_offset[hurt_side_obj_char["pushbox"][4]])
+    obj_VFX[3] = hit_side_obj_char[3]
+    obj_VFX[4] = 1
+    obj_VFX[5] = 1
+    obj_VFX[6] = 1
+    obj_VFX[7] = r
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["animation"] = {}
+    for i = 0,6 do
+        obj_VFX["animation"][i*2] = i
+    end
+    obj_VFX["animation"]["prop"] = 8
+    obj_VFX["animation"]["length"] = 14
+    obj_VFX["animation"]["loop"] = false
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["animation"]
+    )
+    obj_VFX["update"] = function()
+        frame_animator(
+            obj_VFX,obj_VFX["animation"]
+        )
+        obj_VFX["life"] = obj_VFX["life"] - 1
+    end
+    obj_VFX["draw_sync"] = function()
+        obj_VFX[1] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*(x_offset)
+        obj_VFX[2] = hurt_side_obj_char["y"] + hurt_side_obj_char["sy"]*(y_offset - height_offset[hurt_side_obj_char["pushbox"][4]])
+        obj_VFX["draw_sync"] = function() end
+    end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(hit_side_obj_char["VFX_common_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_TRM_5UA_drone(hit_side_obj_char,hurt_side_obj_char,x_offset,y_offset,r,sprite_sheet_name)
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local hit_side = hit_side_obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(hit_side)
+    local image_sprite_sheet = image_sprite_sheet_table[sprite_sheet_name]
+    local height_offset = { -- pushbox高度 -> 准星视觉高度偏移
+        [370] = 315,
+        [285] = 200,
+        [200] = 100,
+        [130] = 100
+    }
+    obj_VFX["life"] = 25
+    obj_VFX[1] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*(x_offset)
+    obj_VFX[2] = hurt_side_obj_char["y"] + hurt_side_obj_char["sy"]*(y_offset - height_offset[hurt_side_obj_char["pushbox"][4]])
+    obj_VFX[3] = hit_side_obj_char[3]
+    obj_VFX[4] = 1
+    obj_VFX[5] = 1
+    obj_VFX[6] = 1
+    obj_VFX[7] = r
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["animation"] = {}
+    for i = 0,24 do
+        obj_VFX["animation"][i] = i
+    end
+    obj_VFX["animation"]["prop"] = 8
+    obj_VFX["animation"]["length"] = 25
+    obj_VFX["animation"]["loop"] = false
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["animation"]
+    )
+    obj_VFX["update"] = function()
+        frame_animator(
+            obj_VFX,obj_VFX["animation"]
+        )
+        obj_VFX["life"] = obj_VFX["life"] - 1
+    end
+    obj_VFX["draw_sync"] = function()
+        obj_VFX[1] = hurt_side_obj_char["x"] + hurt_side_obj_char["sx"]*(x_offset)
+        obj_VFX[2] = hurt_side_obj_char["y"] + hurt_side_obj_char["sy"]*(y_offset - height_offset[hurt_side_obj_char["pushbox"][4]])
+        obj_VFX["draw_sync"] = function() end
+    end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(hit_side_obj_char["VFX_common_front_table"],obj_VFX)
 end
 function insert_VFX_game_scene_char_TRM_5UA_halo_blast(obj_char,x_offset,y_offset)
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local side = obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
+    local image_sprite_sheet = image_sprite_sheet_table[sprite_sheet_name]
+    obj_VFX["life"] = 9
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*x_offset
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*y_offset
+    obj_VFX[3] = hit_side_obj_char[3]
+    obj_VFX[4] = 1
+    obj_VFX[5] = 1
+    obj_VFX[6] = 1
+    obj_VFX[7] = r
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["animation"] = {}
+    for i = 0,8 do
+        obj_VFX["animation"][i] = i
+    end
+    obj_VFX["animation"]["prop"] = 8
+    obj_VFX["animation"]["length"] = 9
+    obj_VFX["animation"]["loop"] = false
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["animation"]
+    )
+    obj_VFX["update"] = function()
+        frame_animator(
+            obj_VFX,obj_VFX["animation"]
+        )
+        obj_VFX["life"] = obj_VFX["life"] - 1
+    end
+    obj_VFX["draw_sync"] = function()
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*x_offset
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*y_offset
+        obj_VFX["draw_sync"] = function() end
+    end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(hit_side_obj_char["VFX_common_front_table"],obj_VFX)
 end
-function insert_VFX_game_scene_char_TRM_5UA_halo(obj_char,x_offset,y_offset,ease_out_countdown)
+function insert_VFX_game_scene_char_TRM_5UA_halo_blast_final(obj_char,x_offset,y_offset)
+    local obj_VFX = {0,0,0,1,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local side = obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
+    local image_sprite_sheet = image_sprite_sheet_table[sprite_sheet_name]
+    obj_VFX["life"] = 18
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*x_offset
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*y_offset
+    obj_VFX[3] = hit_side_obj_char[3]
+    obj_VFX[4] = 1
+    obj_VFX[5] = 1
+    obj_VFX[6] = 1
+    obj_VFX[7] = r
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["animation"] = {}
+    for i = 0,8 do
+        obj_VFX["animation"][i*2] = i
+    end
+    obj_VFX["animation"]["prop"] = 8
+    obj_VFX["animation"]["length"] = 18
+    obj_VFX["animation"]["loop"] = false
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["animation"]
+    )
+    obj_VFX["update"] = function()
+        frame_animator(
+            obj_VFX,obj_VFX["animation"]
+        )
+        obj_VFX["life"] = obj_VFX["life"] - 1
+    end
+    obj_VFX["draw_sync"] = function()
+        obj_VFX[1] = obj_char["x"] + obj_char["sx"]*x_offset
+        obj_VFX[2] = obj_char["y"] + obj_char["sy"]*y_offset
+        obj_VFX["draw_sync"] = function() end
+    end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(hit_side_obj_char["VFX_common_front_table"],obj_VFX)
 end
-function insert_VFX_game_scene_char_TRM_5UA_smoke(obj_char,x_offset,y_offset,ease_out_countdown)
+function insert_VFX_game_scene_char_TRM_5UA_halo(obj_char,ease_out_countdown)
+    local obj_VFX = {0,0,0,0,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local side = obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
+    local image_sprite_sheet = image_sprite_sheet_table["5UA_halo_move_VFX"]
+    local _5UA_halo_ease_out_state = {
+        ["hurt"] = true,
+        ["throw_hurt_success"] = true,
+        ["throw_tested"] = true,
+        ["hurtstop"] = true,
+        ["wallstick"] = true,
+        ["wallbreak_hurt"] = true,
+        ["knockdown"] = true,
+        ["knockdown_recovery"] = true,
+        ["knockout"] = true
+    }
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-375)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-875)
+    obj_VFX[3] = obj_char[3]
+    obj_VFX[4] = 0
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
+    obj_VFX[7] = obj_char[7]
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    -- animation
+    obj_VFX["frame_ease_in_animation"] = {}
+    for i = 0,7 do
+        obj_VFX["frame_ease_in_animation"][i*2] = i
+    end
+    obj_VFX["frame_ease_in_animation"]["prop"] = 8
+    obj_VFX["frame_ease_in_animation"]["length"] = 16
+    obj_VFX["frame_ease_in_animation"]["loop"] = false
+    obj_VFX["frame_loop_animation"] = {}
+    for i = 0,59 do
+        obj_VFX["frame_loop_animation"][i*2] = i+8
+    end
+    obj_VFX["frame_loop_animation"]["prop"] = 8
+    obj_VFX["frame_loop_animation"]["length"] = 120
+    obj_VFX["frame_loop_animation"]["loop"] = true
+    obj_VFX["frame_ease_out_animation"] = {}
+    for i = 0,6 do
+        obj_VFX["frame_ease_out_animation"][i*2] = i+68
+    end
+    obj_VFX["frame_ease_out_animation"]["prop"] = 8
+    obj_VFX["frame_ease_out_animation"]["length"] = 14
+    obj_VFX["frame_ease_out_animation"]["loop"] = false
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["frame_ease_in_animation"]
+    )
+    -- state
+    obj_VFX["state"] = "ease_in"
+    obj_VFX["ease_out_countdown"] = ease_out_countdown
+    obj_VFX["update"] = function()
+        local switch = {
+            ["ease_in"] = function()
+                frame_animator(
+                    obj_VFX,obj_VFX["frame_ease_in_animation"]
+                )
+                obj_VFX["ease_out_countdown"] = obj_VFX["ease_out_countdown"] - 1
+                if obj_VFX["ease_out_countdown"] <= 0
+                or _5UA_halo_ease_out_state[obj_char["state"]] then
+                    obj_VFX["state"] = "ease_out"
+                    obj_VFX[4] = 1
+                    init_frame_anim_with(
+                        obj_VFX,obj_VFX["frame_ease_out_animation"]
+                    )
+                elseif get_frame_anim_end_state(obj_VFX,obj_VFX["frame_ease_in_animation"]) then
+                    init_frame_anim_with(
+                        obj_VFX,obj_VFX["frame_loop_animation"]
+                    )
+                    obj_VFX["state"] = "loop"
+                    obj_VFX[4] = 1
+                end
+            end,
+            ["loop"] = function()
+                frame_animator(
+                    obj_VFX,obj_VFX["frame_loop_animation"]
+                )
+                obj_VFX["ease_out_countdown"] = obj_VFX["ease_out_countdown"] - 1
+                if obj_VFX["ease_out_countdown"] <= 0
+                or _5UA_halo_ease_out_state[obj_char["state"]] then
+                    obj_VFX["state"] = "ease_out"
+                    obj_VFX[4] = 1
+                    init_frame_anim_with(
+                        obj_VFX,obj_VFX["frame_ease_out_animation"]
+                    )
+                end
+            end,
+            ["ease_out"] = function()
+                frame_animator(
+                    obj_VFX,obj_VFX["frame_ease_out_animation"]
+                )
+                if get_frame_anim_end_state(
+                    obj_VFX,obj_VFX["frame_ease_out_animation"]
+                ) then
+                    obj_VFX[4] = 0
+                    obj_VFX["life"] = 0
+                end
+            end
+        }
+        local this_function = switch[obj_VFX["state"]]
+        if this_function then this_function() end
+    end
+    obj_VFX["draw_sync"] = function() end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(obj_char["VFX_common_front_table"],obj_VFX)
 end
-function insert_VFX_game_scene_char_TRM_5UA_arua(obj_char,x_offset,y_offset,ease_out_countdown)
+function insert_VFX_game_scene_char_TRM_5UA_smoke(obj_char,x_offset,y_offset,ease_out_countdown,layer)
+    local obj_VFX = {0,0,0,0,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local side = obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
+    local image_sprite_sheet = image_sprite_sheet_table["5UA_smoke_move_VFX"]
+    local _5UA_smoke_ease_out_state = {
+        ["hurt"] = true,
+        ["throw_hurt_success"] = true,
+        ["throw_tested"] = true,
+        ["hurtstop"] = true,
+        ["wallstick"] = true,
+        ["wallbreak_hurt"] = true,
+        ["knockdown"] = true,
+        ["knockdown_recovery"] = true,
+        ["knockout"] = true
+    }
+    local VFX_insert_table = nil
+    if layer == "front" then
+        VFX_insert_table = "VFX_common_front_table"
+    elseif layer == "back" then
+        VFX_insert_table = "VFX_common_back_table"
+    end
+    obj_VFX["life"] = 42
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(x_offset)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(y_offset)
+    obj_VFX[3] = obj_char[3]
+    obj_VFX[4] = 0
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
+    obj_VFX[7] = obj_char[7]
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    -- animation
+    obj_VFX["point_linear_ease_in_animation"] = {}
+    obj_VFX["point_linear_ease_in_animation"][0] = {0,10}
+    obj_VFX["point_linear_ease_in_animation"][10] = {1,10}
+    obj_VFX["point_linear_ease_in_animation"]["prop"] = 4
+    obj_VFX["point_linear_ease_in_animation"]["length"] = 10
+    obj_VFX["point_linear_ease_in_animation"]["loop"] = false
+    obj_VFX["point_linear_ease_out_animation"] = {}
+    obj_VFX["point_linear_ease_out_animation"][0] = {1,10}
+    obj_VFX["point_linear_ease_out_animation"][10] = {0,10}
+    obj_VFX["point_linear_ease_out_animation"]["prop"] = 4
+    obj_VFX["point_linear_ease_out_animation"]["length"] = 10
+    obj_VFX["point_linear_ease_out_animation"]["loop"] = false
+    init_point_linear_anim_without(
+        obj_VFX,obj_VFX["point_linear_ease_in_animation"]
+    )
+    obj_VFX["frame_ease_in_animation"] = {}
+    for i = 0,4 do
+        obj_VFX["frame_ease_in_animation"][i*2] = i
+    end
+    obj_VFX["frame_ease_in_animation"]["prop"] = 8
+    obj_VFX["frame_ease_in_animation"]["length"] = 10
+    obj_VFX["frame_ease_in_animation"]["loop"] = false
+    obj_VFX["frame_loop_animation"] = {}
+    for i = 0,14 do
+        obj_VFX["frame_loop_animation"][i*2] = i+5
+    end
+    obj_VFX["frame_loop_animation"]["prop"] = 8
+    obj_VFX["frame_loop_animation"]["length"] = 30
+    obj_VFX["frame_loop_animation"]["loop"] = true
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["frame_ease_in_animation"]
+    )
+    -- state
+    obj_VFX["state"] = "ease_in"
+    obj_VFX["ease_out_countdown"] = ease_out_countdown
+    obj_VFX["update"] = function()
+        local switch = {
+            ["ease_in"] = function()
+                frame_animator(
+                    obj_VFX,obj_VFX["frame_ease_in_animation"]
+                )
+                point_linear_animator(
+                    obj_VFX,obj_VFX["ease_in_animation"]
+                )
+                obj_VFX["ease_out_countdown"] = obj_VFX["ease_out_countdown"] - 1
+                if obj_VFX["ease_out_countdown"] <= 0
+                or _5UA_smoke_ease_out_state[obj_char["state"]] then
+                    obj_VFX["state"] = "ease_out"
+                    obj_VFX[4] = 1
+                    init_frame_anim_with(
+                        obj_VFX,obj_VFX["frame_loop_animation"]
+                    )
+                    init_point_linear_anim_with(
+                        obj_VFX,obj_VFX["point_linear_ease_out_animation"]
+                    )
+                elseif get_point_linear_anim_end_state(obj_VFX,obj_VFX["point_linear_ease_in_animation"])
+                and get_frame_anim_end_state(obj_VFX,obj_VFX["frame_ease_in_animation"]) then
+                    init_frame_anim_with(
+                        obj_VFX,obj_VFX["frame_loop_animation"]
+                    )
+                    obj_VFX["state"] = "loop"
+                    obj_VFX[4] = 1
+                end
+            end,
+            ["loop"] = function()
+                frame_animator(
+                    obj_VFX,obj_VFX["frame_loop_animation"]
+                )
+                obj_VFX["ease_out_countdown"] = obj_VFX["ease_out_countdown"] - 1
+                if obj_VFX["ease_out_countdown"] <= 0
+                or _5UA_smoke_ease_out_state[obj_char["state"]] then
+                    obj_VFX["state"] = "ease_out"
+                    obj_VFX[4] = 1
+                    init_point_linear_anim_with(
+                        obj_VFX,obj_VFX["point_linear_ease_out_animation"]
+                    )
+                end
+            end,
+            ["ease_out"] = function()
+                frame_animator(
+                    obj_VFX,obj_VFX["frame_loop_animation"]
+                )
+                point_linear_animator(
+                    obj_VFX,obj_VFX["point_linear_ease_out_animation"]
+                )
+                if get_point_linear_anim_end_state(
+                    obj_VFX,obj_VFX["point_linear_ease_out_animation"]
+                ) then
+                    obj_VFX[4] = 0
+                    obj_VFX["life"] = 0
+                end
+            end
+        }
+        local this_function = switch[obj_VFX["state"]]
+        if this_function then this_function() end
+    end
+    obj_VFX["draw_sync"] = function() end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(obj_char[VFX_insert_table],obj_VFX)
+end
+function insert_VFX_game_scene_char_TRM_5UA_arua(obj_char,ease_out_countdown)
+    local obj_VFX = {0,0,0,0,1,1,0,0}
+    local obj_camera = obj_stage_game_scene_camera
+    local side = obj_char["player_side"]
+    local image_sprite_sheet_table = common_game_scene_get_VFX_sprite_sheet_table(side)
+    local image_sprite_sheet = image_sprite_sheet_table["5UA_arua_move_VFX"]
+    local _5UA_arua_ease_out_state = {
+        ["hurt"] = true,
+        ["throw_hurt_success"] = true,
+        ["throw_tested"] = true,
+        ["hurtstop"] = true,
+        ["wallstick"] = true,
+        ["wallbreak_hurt"] = true,
+        ["knockdown"] = true,
+        ["knockdown_recovery"] = true,
+        ["knockout"] = true
+    }
+    obj_VFX["life"] = 42
+    obj_VFX[1] = obj_char["x"] + obj_char["sx"]*(-860)
+    obj_VFX[2] = obj_char["y"] + obj_char["sy"]*(-600)
+    obj_VFX[3] = obj_char[3]
+    obj_VFX[4] = 0
+    obj_VFX[5] = obj_char["sx"]
+    obj_VFX[6] = obj_char["sy"]
+    obj_VFX[7] = obj_char[7]
+    obj_VFX[8] = 0
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    -- animation
+    obj_VFX["point_linear_ease_in_animation"] = {}
+    obj_VFX["point_linear_ease_in_animation"][0] = {0,10}
+    obj_VFX["point_linear_ease_in_animation"][10] = {1,10}
+    obj_VFX["point_linear_ease_in_animation"]["prop"] = 4
+    obj_VFX["point_linear_ease_in_animation"]["length"] = 10
+    obj_VFX["point_linear_ease_in_animation"]["loop"] = false
+    obj_VFX["point_linear_ease_out_animation"] = {}
+    obj_VFX["point_linear_ease_out_animation"][0] = {1,10}
+    obj_VFX["point_linear_ease_out_animation"][10] = {0,10}
+    obj_VFX["point_linear_ease_out_animation"]["prop"] = 4
+    obj_VFX["point_linear_ease_out_animation"]["length"] = 10
+    obj_VFX["point_linear_ease_out_animation"]["loop"] = false
+    init_point_linear_anim_without(
+        obj_VFX,obj_VFX["point_linear_ease_in_animation"]
+    )
+    obj_VFX["frame_loop_animation"] = {}
+    for i = 0,59 do
+        obj_VFX["frame_loop_animation"][i*2] = i
+    end
+    obj_VFX["frame_loop_animation"]["prop"] = 8
+    obj_VFX["frame_loop_animation"]["length"] = 120
+    obj_VFX["frame_loop_animation"]["loop"] = true
+    init_frame_anim_without(
+        obj_VFX,obj_VFX["frame_loop_animation"]
+    )
+    -- state
+    obj_VFX["state"] = "ease_in"
+    obj_VFX["ease_out_countdown"] = ease_out_countdown
+    obj_VFX["update"] = function()
+        local switch = {
+            ["ease_in"] = function()
+                frame_animator(
+                    obj_VFX,obj_VFX["frame_loop_animation"]
+                )
+                point_linear_animator(
+                    obj_VFX,obj_VFX["point_linear_ease_in_animation"]
+                )
+                obj_VFX["ease_out_countdown"] = obj_VFX["ease_out_countdown"] - 1
+                if obj_VFX["ease_out_countdown"] <= 0
+                or _5UA_arua_ease_out_state[obj_char["state"]] then
+                    obj_VFX["state"] = "ease_out"
+                    obj_VFX[4] = 1
+                    init_point_linear_anim_with(
+                        obj_VFX,obj_VFX["point_linear_ease_out_animation"]
+                    )
+                elseif get_point_linear_anim_end_state(obj_VFX,obj_VFX["point_linear_ease_in_animation"]) then
+                    obj_VFX["state"] = "loop"
+                    obj_VFX[4] = 1
+                end
+            end,
+            ["loop"] = function()
+                frame_animator(
+                    obj_VFX,obj_VFX["frame_loop_animation"]
+                )
+                obj_VFX["ease_out_countdown"] = obj_VFX["ease_out_countdown"] - 1
+                if obj_VFX["ease_out_countdown"] <= 0
+                or _5UA_arua_ease_out_state[obj_char["state"]] then
+                    obj_VFX["state"] = "ease_out"
+                    obj_VFX[4] = 1
+                    init_point_linear_anim_with(
+                        obj_VFX,obj_VFX["point_linear_ease_out_animation"]
+                    )
+                end
+            end,
+            ["ease_out"] = function()
+                frame_animator(
+                    obj_VFX,obj_VFX["frame_loop_animation"]
+                )
+                point_linear_animator(
+                    obj_VFX,obj_VFX["point_linear_ease_out_animation"]
+                )
+                if get_point_linear_anim_end_state(
+                    obj_VFX,obj_VFX["point_linear_ease_out_animation"]
+                ) then
+                    obj_VFX[4] = 0
+                    obj_VFX["life"] = 0
+                end
+            end
+        }
+        local this_function = switch[obj_VFX["state"]]
+        if this_function then this_function() end
+    end
+    obj_VFX["draw_sync"] = function() end
+    obj_VFX["draw"] = function()
+        obj_VFX["draw_sync"]()
+        image_sprite_sheet["sprite_batch"]:clear()
+        draw_3d_image_sprite_batch(
+            obj_camera,obj_VFX,image_sprite_sheet,obj_VFX[8]
+        )
+        love.graphics.setBlendMode("add")
+        love.graphics.draw(image_sprite_sheet["sprite_batch"])
+        love.graphics.setBlendMode("alpha")
+    end
+    table.insert(obj_char["VFX_common_back_table"],obj_VFX)
+end
+function insert_VFX_game_scene_char_TRM_5UA_black_overlay(obj_char,ease_out_countdown)
+    local obj_VFX = {0,0,0,0,0,0,0,0}
+    obj_VFX["FCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCT"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["LCD"] = {0,0,0,0,0,0,0,0}
+    obj_VFX["life"] = ease_out_countdown + 10
+    obj_VFX["opacity_anim"] = {}
+    obj_VFX["opacity_anim"][0] = {0.00,10}
+    obj_VFX["opacity_anim"][10] = {0.5,ease_out_countdown}
+    obj_VFX["opacity_anim"][ease_out_countdown] = {0.5,ease_out_countdown+10}
+    obj_VFX["opacity_anim"][ease_out_countdown+10] = {0,ease_out_countdown+10}
+    obj_VFX["opacity_anim"]["prop"] = 4
+    obj_VFX["opacity_anim"]["length"] = ease_out_countdown + 10
+    obj_VFX["opacity_anim"]["loop"] = false
+    obj_VFX["opacity_anim"]["fix_type"] = true
+    init_point_linear_anim_without(
+        obj_VFX,obj_VFX["opacity_anim"]
+    )
+    obj_VFX["update"] = function()
+        point_linear_animator(
+            obj_VFX,obj_VFX["opacity_anim"]
+        )
+        obj_VFX["life"] = obj_VFX["life"] - 1
+    end
+    obj_VFX["draw_sync"] = function()
+        -- obj_VFX["draw_sync"] = function() end
+    end
+    obj_VFX["draw"] = function()
+        -- obj_VFX["draw_sync"]()
+        love.graphics.setColor(0,0,0,obj_VFX[4])
+        love.graphics.rectangle("fill",0,0,love.graphics.getWidth(),love.graphics.getHeight())
+        love.graphics.setColor(1,1,1,1)
+    end
+    table.insert(obj_char["VFX_black_overlay_table"],obj_VFX)
 end
 -- 5UA_new_versions_end
 function insert_VFX_game_scene_char_TRM_oroboros_switch(obj_char,sprite_sheet)

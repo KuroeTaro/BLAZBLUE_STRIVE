@@ -4633,7 +4633,7 @@ end
 -- update/update_sub_frame/draw
 -- uncommon
 -- projectile_init_fix
-function insert_projectile_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,hurt_side_obj_char,angle)
+function insert_projectile_game_scene_char_TRM_5UA_hit_blast(hit_side_obj_char,hurt_side_obj_char,x_offset,y_offset,angle)
     -- x_y_z_opacity_sx_sy_r_f
     local obj_projectile = {0,0,0,0.75,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
@@ -5406,7 +5406,7 @@ end
 -- update/update_sub_frame/draw
 -- uncommon wallbreaks
 -- projectile_init_fix
-function insert_projectile_game_scene_char_TRM_5UA_hit_blast_mass(hit_side_obj_char,hurt_side_obj_char,wallbreaks)
+function insert_projectile_game_scene_char_TRM_5UA_hit_blast_mass(hit_side_obj_char,hurt_side_obj_char)
     -- x_y_z_opacity_sx_sy_r_f
     local obj_projectile = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
