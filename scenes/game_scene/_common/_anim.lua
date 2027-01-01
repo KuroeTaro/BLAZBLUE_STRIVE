@@ -1238,7 +1238,7 @@ function load_game_scene_anim_char_common_0_ground_FD_block(
     local block_type = block_animation["block_type"]
     res["prop_f"] = prop_f
     res["anim_length"] = anim_length
-    res["block_type"] = anim_length
+    res["block_type"] = block_type
     for i = 0,anim_length do
         local block_frame_function = block_animation[i]
         local FD_frame = 2 + math.floor(i/4)%3

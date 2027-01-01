@@ -151,11 +151,19 @@ local load_move_VFX_name_table = {
     "4SP_S_H_hit_blast",
     "4SP_S_H_shot_oroboros_blast",
     "6SP_S",
-    "5UA_blast",
-    "5UA_drone",
+    "5UA_arua",
+    "5UA_drone_0",
+    "5UA_drone_1",
+    "5UA_drone_2",
+    "5UA_drone_3",
     "5UA_halo",
-    "5UA_smoke_burst",
-    "5UA_smoke_loop"
+    "5UA_halo_blast",
+    "5UA_hit_blast",
+    "5UA_hit_blast_special_0",
+    "5UA_hit_blast_special_1",
+    "5UA_hit_mass_partical",
+    "5UA_hit_slash",
+    "5UA_smoke"
 }
 local load_projectile_name_table = {
     "4SP_S_H_hit",
@@ -169,8 +177,8 @@ local load_projectile_name_table = {
     "6SP_K_scapegoat_ease_out",
     "6SP_K_scapegoat_hurt",
     "6SP_K_scapegoat_idle",
-    "5UA_last_blast",
-    "5UA_last_explosion"
+    "5UA_hit_blast",
+    "5UA_hit_blast_mass"
 }
 local thread_common = require "threads/thread_common"
 local filesys_module = require "love.filesystem"

@@ -1017,6 +1017,164 @@ function common_game_scene_projectile_hurt_function_common_armor(
     -- insert_GP_VFX
     insert_VFX_game_scene_char_armor(hurt_side_obj_char)
 end
+function common_game_scene_projectile_burst_burst_hurt_function(
+    hit_side_obj_char,hurt_side_obj_char,obj_projectile
+)
+    -- idle_unblock_punish_counter_GP_parry
+    -- stand_crouch_air_OTG_wallstick
+    local obj_stage_main = obj_stage_game_scene_main
+    local obj_camera = obj_stage_game_scene_camera
+    local wallhurt_wallstick_on_side_cache = hurt_side_obj_char["wallhurt_wallstick_on_side"]
+    -- change_draw_front
+    GAME_SCENE_CHARACTER_VISUAL_FRONT = hit_side_obj_char["player_side"]
+    -- change_character_face
+    if not common_game_scene_get_character_facing_currect(hurt_side_obj_char,hit_side_obj_char) then
+        hurt_side_obj_char["sx"] = -hurt_side_obj_char["sx"]
+    end
+    -- state
+    hurt_side_obj_char["physics_lock"] = false
+    -- block_test
+    local block_bool = common_game_scene_test_block(obj_projectile,hurt_side_obj_char)
+    if hurt_side_obj_char["height"] ~= "air" and block_bool then
+        if common_game_scene_check_crouch_direction(hurt_side_obj_char) then
+            hurt_side_obj_char["height"] = "crouch"
+        else
+            hurt_side_obj_char["height"] = "stand"
+        end
+    end
+    -- if_block
+    if block_bool then
+        common_game_scene_projectile_burst_burstw_hurt_function_common_block(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,obj_stage_main,obj_camera
+        )
+    else
+        -- insert_VFX
+        if hurt_side_obj_char["hurt_state"] == "punish" then
+            insert_VFX_HUD_game_scene_punish(hit_side_obj_char)
+        end
+        common_game_scene_projectile_burst_burst_hurt_function_common_hurt(
+            hit_side_obj_char,hurt_side_obj_char,obj_projectile,obj_stage_main,obj_camera
+        )
+    end
+end
+function common_game_scene_projectile_burst_burstw_hurt_function_common_block(
+    hit_side_obj_char,hurt_side_obj_char,obj_projectile,obj_stage_main,obj_camera
+)
+    local hurt_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hurt_side_obj_char["player_side"]]
+    local hurt_side_FD_block =
+        test_input_sys_press_or_hold(hurt_side_input["correction_left"])
+        or test_input_sys_press_or_hold(hurt_side_input["correction_right"])
+    -- state
+    hurt_side_obj_char["state_cache"] = "block"
+    hurt_side_obj_char["state"] = "block"
+    -- hit_hurt_blockstop_countdown
+    hurt_side_obj_char["hit_hurt_blockstop_countdown"] = obj_projectile["hit_hurt_blockstop_countdown"]
+    hurt_side_obj_char["last_hitstop_frame"] = 0
+    -- camera_shake_enclose
+    table.insert(
+        obj_stage_main["camera_active_application_table"],
+        function()
+            anim_stage_point_linear_game_scene_camera_shake_x = obj_projectile["camera_x_shake_anim"]
+            anim_stage_point_linear_game_scene_camera_shake_y = obj_projectile["camera_y_shake_anim"]
+            init_point_linear_anim_without(
+                obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+            )
+            init_point_linear_anim_without(
+                obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+            )
+            obj_camera["state"] = "active"
+        end
+    )
+    -- block_animation
+    if common_game_scene_check_crouch_direction(hurt_side_obj_char) and hurt_side_obj_char["height"] == "stand" then
+        hurt_side_obj_char["height"] = "crouch"
+    elseif common_game_scene_check_stand_direction(hurt_side_obj_char) and hurt_side_obj_char["height"] == "crouch" then
+        hurt_side_obj_char["height"] = "stand"
+    end
+    -- FD_block
+    if hurt_side_FD_block then
+        if hurt_side_obj_char["height"] == "stand" then
+            hurt_side_obj_char["FD_block_state_cache"] = true
+            hurt_side_obj_char["FD_block_height_cache"] = hurt_side_obj_char["height"]
+            hurt_side_obj_char["character_animation"] = obj_projectile["stand_block_animation"]
+            common_game_scene_init_FD_block_animation(obj_projectile,hurt_side_obj_char)
+        elseif hurt_side_obj_char["height"] == "crouch" then
+            hurt_side_obj_char["FD_block_state_cache"] = true
+            hurt_side_obj_char["FD_block_height_cache"] = hurt_side_obj_char["height"]
+            hurt_side_obj_char["character_animation"] = obj_projectile["crouch_block_animation"]
+            common_game_scene_init_FD_block_animation(obj_projectile,hurt_side_obj_char)
+        elseif hurt_side_obj_char["height"] == "air" then
+            hurt_side_obj_char["FD_block_state_cache"] = false
+            hurt_side_obj_char["FD_block_height_cache"] = "none"
+            hurt_side_obj_char["character_animation"] = obj_projectile["air_block_animation"]
+        end
+    else
+        hurt_side_obj_char["FD_block_state_cache"] = false
+        hurt_side_obj_char["FD_block_height_cache"] = "none"
+        if hurt_side_obj_char["height"] == "stand" then
+            hurt_side_obj_char["character_animation"] = obj_projectile["stand_block_animation"]
+        elseif hurt_side_obj_char["height"] == "crouch" then
+            hurt_side_obj_char["character_animation"] = obj_projectile["crouch_block_animation"]
+        elseif hurt_side_obj_char["height"] == "air" then
+            hurt_side_obj_char["character_animation"] = obj_projectile["air_block_animation"]
+        end
+    end
+    init_character_anim_with(
+        hurt_side_obj_char,hurt_side_obj_char["character_animation"]
+    )
+    -- block_VFX
+    if hurt_side_FD_block then
+        insert_VFX_game_scene_char_FD_block(hurt_side_obj_char)
+    else
+        obj_projectile["hurt_block_VFX_insert_function"](hurt_side_obj_char)
+    end
+end
+function common_game_scene_projectile_burst_burst_hurt_function_common_hurt(
+    hit_side_obj_char,hurt_side_obj_char,obj_projectile,obj_stage_main,obj_camera
+)
+    -- state
+    hurt_side_obj_char["state_cache"] = "hurt"
+    hurt_side_obj_char["state"] = "hurt"
+    -- collide
+    hurt_side_obj_char["collision_move_available_cache"] = {1,1}
+    -- hit_hurt_blockstop_countdown
+    hurt_side_obj_char["hit_hurt_blockstop_countdown"] = obj_projectile["hit_hurt_blockstop_countdown"]
+    hurt_side_obj_char["last_hitstop_frame"] = 0
+    -- strike_counter_ver_function
+    if hurt_side_obj_char["hurt_state"] == "counter" then
+        obj_projectile["projectile_counter_ver_function"](hit_side_obj_char,hurt_side_obj_char)
+    end
+    -- insert_camera_shake_enclose
+    table.insert(
+        obj_stage_main["camera_active_application_table"],
+        function()
+            anim_stage_point_linear_game_scene_camera_shake_x = obj_projectile["camera_x_shake_anim"]
+            anim_stage_point_linear_game_scene_camera_shake_y = obj_projectile["camera_y_shake_anim"]
+            init_point_linear_anim_without(
+                obj_camera,anim_stage_point_linear_game_scene_camera_shake_x
+            )
+            init_point_linear_anim_without(
+                obj_camera,anim_stage_point_linear_game_scene_camera_shake_y
+            )
+            obj_camera["state"] = "active"
+        end
+    )
+    -- hurt_animation
+    if hurt_side_obj_char["height"] == "stand" then
+        hurt_side_obj_char["character_animation"] = obj_projectile["stand_hurt_animation"]
+    elseif hurt_side_obj_char["height"] == "crouch" then
+        hurt_side_obj_char["character_animation"] = obj_projectile["crouch_hurt_animation"]
+    elseif hurt_side_obj_char["height"] == "air" then
+        hurt_side_obj_char["character_animation"] = obj_projectile["air_hurt_animation"]
+    elseif hurt_side_obj_char["height"] == "OTG" then
+        hurt_side_obj_char["character_animation"] = obj_projectile["OTG_hurt_animation"]
+    elseif hurt_side_obj_char["height"] == "wallstick" then
+        hurt_side_obj_char["character_animation"] = obj_projectile["wallstick_hurt_animation"]
+    end
+    init_character_anim_with(
+        hurt_side_obj_char,hurt_side_obj_char["character_animation"]
+    )
+end
 function common_game_scene_projectile_RC_red_yellow_hurt_function(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile
 )
@@ -1056,15 +1214,6 @@ function common_game_scene_projectile_RC_red_yellow_hurt_function(
             hit_side_obj_char,hurt_side_obj_char,obj_projectile,obj_stage_main,obj_camera
         )
     end
-    -- wallbreak_test_and_apply
-    local wallbreak_side = common_game_scene_test_wallbreak(
-        hurt_side_obj_char,wallhurt_wallstick_on_side_cache
-    )
-    if wallbreak_side ~= 0 then
-        common_game_scene_apply_wallbreak(
-            hit_side_obj_char,hurt_side_obj_char,wallbreak_side
-        )
-    end
 end
 function common_game_scene_projectile_RC_red_yellow_hurt_function_common_block(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,obj_stage_main,obj_camera
@@ -1080,8 +1229,6 @@ function common_game_scene_projectile_RC_red_yellow_hurt_function_common_block(
     hurt_side_obj_char["hit_hurt_blockstop_countdown"] = obj_projectile["hit_hurt_blockstop_countdown"]
     hurt_side_obj_char["last_hitstop_frame"] = 0
     -- camera_shake_enclose
-    obj_projectile["camera_x_shake_anim"],obj_projectile["camera_y_shake_anim"] =
-    common_game_scene_hit_load_camera_shake_anim(0.35,30)
     table.insert(
         obj_stage_main["camera_active_application_table"],
         function()
@@ -1156,14 +1303,6 @@ function common_game_scene_projectile_RC_red_yellow_hurt_function_common_hurt(
         obj_projectile["projectile_counter_ver_function"](hit_side_obj_char,hurt_side_obj_char)
     end
     -- insert_camera_shake_enclose
-    obj_projectile["camera_x_shake_anim"],obj_projectile["camera_y_shake_anim"] =
-    common_game_scene_hit_load_camera_shake_anim(0.35,30)
-    obj_projectile["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_red_RC_hit()
-    obj_projectile["enclose_position_offset"] = {
-        0,
-        37.5,
-        75
-    }
     table.insert(
         obj_stage_main["camera_active_application_table"],
         function()
@@ -2014,7 +2153,7 @@ function common_game_scene_load_camera_enclose_anim_nil()
     anim["nil_mark"] = true
     return anim
 end
-function common_game_scene_load_camera_enclose_anim_red_RC_hit()
+function common_game_scene_load_camera_enclose_anim_red_yellow_RC_hit()
     local anim = {}
     local obj_camera = obj_stage_game_scene_camera
     anim[0] = {obj_camera["enclose_percentage"],2}

@@ -262,11 +262,11 @@ function insert_projectile_game_scene_char_common_RC_shockwave_red(hit_side_obj_
     init_character_anim_without(
         obj_projectile,obj_projectile["projectile_animation"]
     )
-        -- camera_animation
-    obj_projectile["camera_x_shake_anim"] = nil
-    obj_projectile["camera_y_shake_anim"] = nil
-    obj_projectile["camera_enclosing_anim"] = nil
-    obj_projectile["enclose_position_offset"] = {0,0,0}
+    -- camera_animation
+    obj_projectile["camera_x_shake_anim"],
+    obj_projectile["camera_y_shake_anim"] = common_game_scene_hit_load_camera_shake_anim(0.35,30)
+    obj_projectile["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_red_yellow_RC_hit()
+    obj_projectile["enclose_position_offset"] = {0,37.5,75}
     -- update
     obj_projectile["update"] = function()
         if hit_side_obj_char["height"] == "air" then
@@ -1120,11 +1120,11 @@ function insert_projectile_game_scene_char_common_RC_shockwave_yellow(hit_side_o
     init_character_anim_without(
         obj_projectile,obj_projectile["projectile_animation"]
     )
-        -- camera_animation
-    obj_projectile["camera_x_shake_anim"] = nil
-    obj_projectile["camera_y_shake_anim"] = nil
-    obj_projectile["camera_enclosing_anim"] = nil
-    obj_projectile["enclose_position_offset"] = {0,0,0}
+    -- camera_animation
+    obj_projectile["camera_x_shake_anim"],
+    obj_projectile["camera_y_shake_anim"] = common_game_scene_hit_load_camera_shake_anim(0.35,30)
+    obj_projectile["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_red_yellow_RC_hit()
+    obj_projectile["enclose_position_offset"] = {0,37.5,75}
     -- update
     obj_projectile["update"] = function()
         if hit_side_obj_char["height"] == "air" then
@@ -1664,10 +1664,6 @@ end
 -- update/update_sub_frame/draw
 -- uncommon
 -- projectile_init_fix
--- 与 RC_shockwave_yellow 只有两处不同:
---   1) 受击 / 格挡动画用 burst_shockwave_projectile_* 那一套;
---   2) 画面不画序列帧,由 shaders/burst_shockwave_projectile_3d.glsl 程序化生成,
---      数值见 GAME_SCENE_BURST_SHOCKWAVE_PROJECTILE_CONFIG。
 function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_char,hurt_side_obj_char)
     local obj_projectile = {0,0,0,1,1,1,0,0}
     local obj_camera = obj_stage_game_scene_camera
@@ -1787,7 +1783,7 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
                 hurt_side_obj_char["hurt_state"] = "counter"
             end
             -- common_hurt_function
-            common_game_scene_projectile_RC_red_yellow_hurt_function(
+            common_game_scene_projectile_burst_burst_hurt_function(
                 hit_side_obj_char,hurt_side_obj_char,obj_projectile
             )
         end
@@ -1798,10 +1794,10 @@ function insert_projectile_game_scene_char_common_burst_shockwave(hit_side_obj_c
     init_character_anim_without(
         obj_projectile,obj_projectile["projectile_animation"]
     )
-        -- camera_animation
-    obj_projectile["camera_x_shake_anim"] = nil
-    obj_projectile["camera_y_shake_anim"] = nil
-    obj_projectile["camera_enclosing_anim"] = nil
+    -- camera_animation
+    obj_projectile["camera_x_shake_anim"],
+    obj_projectile["camera_y_shake_anim"] = common_game_scene_hit_load_camera_shake_anim(0.35,30)
+    obj_projectile["camera_enclosing_anim"] = common_game_scene_load_camera_enclose_anim_nil()
     obj_projectile["enclose_position_offset"] = {0,0,0}
     -- update
     obj_projectile["update"] = function()

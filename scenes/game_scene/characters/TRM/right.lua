@@ -1886,8 +1886,8 @@ function order_load_game_scene_char_RP_frames(load_order)
         end,
         [29] = function()
             local load_name_table = {
-                "5UA_last_blast",
-                "5UA_last_explosion"
+                "5UA_hit_blast",
+                "5UA_hit_blast_mass"
             }
             for i = 1,#load_name_table do
                 local v = load_name_table[i]
@@ -1997,11 +1997,19 @@ function order_load_game_scene_char_RP_frames(load_order)
                 "4SP_S_H_hit_blast",
                 "4SP_S_H_shot_oroboros_blast",
                 "6SP_S",
-                "5UA_blast",
-                "5UA_drone",
+                "5UA_arua",
+                "5UA_drone_0",
+                "5UA_drone_1",
+                "5UA_drone_2",
+                "5UA_drone_3",
                 "5UA_halo",
-                "5UA_smoke_burst",
-                "5UA_smoke_loop"
+                "5UA_halo_blast",
+                "5UA_hit_blast",
+                "5UA_hit_blast_special_0",
+                "5UA_hit_blast_special_1",
+                "5UA_hit_mass_partical",
+                "5UA_hit_slash",
+                "5UA_smoke"
             }
             for i = 1,#load_name_table do
                 local v = load_name_table[i]
@@ -4715,11 +4723,11 @@ function state_gate_game_scene_char_RP_common_to_burst_RC_red(
             elseif test_input_sys_press_or_hold(self_side_input["down"]) then
                 self_side_obj_char["velocity"] = {0,12.5}
             elseif test_input_sys_press_or_hold(self_side_input["left"]) then
-                self_side_obj_char["velocity"] = {-12.5,0}
+                self_side_obj_char["velocity"] = {-6.25,0}
             elseif test_input_sys_press_or_hold(self_side_input["right"]) then
-                self_side_obj_char["velocity"] = {12.5,0}
+                self_side_obj_char["velocity"] = {6.25,0}
             else
-                self_side_obj_char["velocity"] = {12.5*self_side_obj_char["sx"],0}
+                self_side_obj_char["velocity"] = {6.25*self_side_obj_char["sx"],0}
             end
         else
             self_side_obj_char["velocity"] = {0,0}
@@ -4775,14 +4783,14 @@ function state_gate_game_scene_char_RP_common_to_burst_RC_blue(
             elseif test_input_sys_press_or_hold(self_side_input["down"]) then
                 self_side_obj_char["velocity"] = {0,12.5}
             elseif test_input_sys_press_or_hold(self_side_input["left"]) then
-                self_side_obj_char["velocity"] = {-12.5,0}
+                self_side_obj_char["velocity"] = {-6.25,0}
             elseif test_input_sys_press_or_hold(self_side_input["right"]) then
-                self_side_obj_char["velocity"] = {12.5,0}
+                self_side_obj_char["velocity"] = {6.25,0}
             else
-                self_side_obj_char["velocity"] = {12.5*self_side_obj_char["sx"],0}
+                self_side_obj_char["velocity"] = {6.25*self_side_obj_char["sx"],0}
             end
         elseif forward_dash_state[self_side_obj_char["state"]] then
-            self_side_obj_char["velocity"] = {12.5*self_side_obj_char["sx"],0}
+            self_side_obj_char["velocity"] = {6.25*self_side_obj_char["sx"],0}
         else
             self_side_obj_char["velocity"] = {0,0}
         end
@@ -4838,11 +4846,11 @@ function state_gate_game_scene_char_RP_common_to_burst_RC_purple(
             elseif test_input_sys_press_or_hold(self_side_input["down"]) then
                 self_side_obj_char["velocity"] = {0,12.5}
             elseif test_input_sys_press_or_hold(self_side_input["left"]) then
-                self_side_obj_char["velocity"] = {-12.5,0}
+                self_side_obj_char["velocity"] = {-6.25,0}
             elseif test_input_sys_press_or_hold(self_side_input["right"]) then
-                self_side_obj_char["velocity"] = {12.5,0}
+                self_side_obj_char["velocity"] = {6.25,0}
             else
-                self_side_obj_char["velocity"] = {12.5*self_side_obj_char["sx"],0}
+                self_side_obj_char["velocity"] = {6.25*self_side_obj_char["sx"],0}
             end
         else
             self_side_obj_char["velocity"] = {0,0}
@@ -8402,7 +8410,7 @@ function state_gate_game_scene_char_RP_from_2K(
             return true
         end
         -- _5Launcher
-        if (self_side_obj_char["direction_input"] ~= 4 and self_side_obj_char["direction_input"] ~= 6)、
+        if (self_side_obj_char["direction_input"] ~= 4 and self_side_obj_char["direction_input"] ~= 6)
         and test_input_sys_press(self_side_input["Launcher"]) then
             if not common_game_scene_get_character_facing_currect(self_side_obj_char,opponent_side_obj_char) then
                 self_side_obj_char["sx"] = -self_side_obj_char["sx"]

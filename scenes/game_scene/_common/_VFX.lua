@@ -3342,35 +3342,39 @@ function insert_VFX_game_scene_char_FD_block(obj_char)
     obj_VFX[7] = 0
     obj_VFX[8] = 0
     obj_VFX["update"] = function()
-        if obj_VFX["state"] == "active" then
-            -- active:持续跟踪角色位置 + 循环命中环
-            local char_state = obj_char["state"]
-            if char_state ~= "active_FD_block" and string.sub(char_state,1,5) ~= "block" then
-                -- 离开 FD / block:进 ease_out,先把当前透明度存下来
-                obj_VFX["state"] = "ease_out"
-                obj_VFX["ease_out_age"] = 0
-                obj_VFX["opacity_cache"] = obj_VFX["opacity"]
-                obj_VFX["impact_alpha_cache"] = obj_VFX["impact_alpha"]
-                return
+        local switch = {
+            ["active"] = function()
+                local char_state = obj_char["state"]
+                if char_state ~= "active_FD_block" 
+                and char_state ~= "block"
+                and char_state ~= "blockstop"
+                then
+                    -- 离开 FD / block:进 ease_out,先把当前透明度存下来
+                    obj_VFX["state"] = "ease_out"
+                    obj_VFX["ease_out_age"] = 0
+                    obj_VFX["opacity_cache"] = obj_VFX["opacity"]
+                    obj_VFX["impact_alpha_cache"] = obj_VFX["impact_alpha"]
+                    return
+                end
+                obj_VFX["fade_age"] = obj_VFX["fade_age"] + 1
+                obj_VFX["frame_age"] = obj_VFX["frame_age"] + 1
+                FD_block_apply_frame(obj_VFX,config)
+                obj_VFX["opacity"] = math.min(1.0,obj_VFX["fade_age"]/math.max(config.fade_in,1)) * config.stance_opacity
+            end,
+            ["ease_out"] = function()
+                obj_VFX["ease_out_age"] = obj_VFX["ease_out_age"] + 1
+                local ratio = 1.0 - obj_VFX["ease_out_age"]/math.max(config.ease_out_frame,1)
+                obj_VFX["opacity"] = obj_VFX["opacity_cache"] * ratio
+                obj_VFX["impact_alpha"] = obj_VFX["impact_alpha_cache"] * ratio
+                if ratio <= 0.0 then
+                    obj_VFX["opacity"] = 0.0
+                    obj_VFX["impact_alpha"] = 0.0
+                    obj_VFX["life"] = 0
+                end
             end
-            obj_VFX["fade_age"] = obj_VFX["fade_age"] + 1
-            obj_VFX["frame_age"] = obj_VFX["frame_age"] + 1
-            FD_block_apply_frame(obj_VFX,config)
-            obj_VFX["opacity"] =
-                math.min(1.0,obj_VFX["fade_age"]/math.max(config.fade_in,1)) * config.stance_opacity
-            return
-        end
-        -- ease_out:不再跟踪角色位置,只把透明度(和环)淡出
-        obj_VFX["ease_out_age"] = obj_VFX["ease_out_age"] + 1
-        local ratio = 1.0 - obj_VFX["ease_out_age"]/math.max(config.ease_out_frame,1)
-        if ratio <= 0.0 then
-            obj_VFX["opacity"] = 0.0
-            obj_VFX["impact_alpha"] = 0.0
-            obj_VFX["life"] = 0
-            return
-        end
-        obj_VFX["opacity"] = obj_VFX["opacity_cache"] * ratio
-        obj_VFX["impact_alpha"] = obj_VFX["impact_alpha_cache"] * ratio
+        }
+        local this_function = switch[obj_VFX["state"]]
+        if this_function then this_function() end
     end
     obj_VFX["draw_sync"] = function()
         if obj_VFX["state"] ~= "active" then
