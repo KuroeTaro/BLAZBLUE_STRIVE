@@ -1044,7 +1044,7 @@ function common_game_scene_projectile_burst_burst_hurt_function(
     end
     -- if_block
     if block_bool then
-        common_game_scene_projectile_burst_burstw_hurt_function_common_block(
+        common_game_scene_projectile_burst_burst_hurt_function_common_block(
             hit_side_obj_char,hurt_side_obj_char,obj_projectile,obj_stage_main,obj_camera
         )
     else
@@ -1057,7 +1057,7 @@ function common_game_scene_projectile_burst_burst_hurt_function(
         )
     end
 end
-function common_game_scene_projectile_burst_burstw_hurt_function_common_block(
+function common_game_scene_projectile_burst_burst_hurt_function_common_block(
     hit_side_obj_char,hurt_side_obj_char,obj_projectile,obj_stage_main,obj_camera
 )
     local hurt_side_input = INPUT_SYS_CURRENT_COMMAND_STATE[hurt_side_obj_char["player_side"]]
